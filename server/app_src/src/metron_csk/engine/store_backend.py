@@ -1,0 +1,706 @@
+"""Storage backends (in-memory validated bundle & PostgreSQL 17 with RLS) for M6 engine."""
+
+from __future__ import annotations
+
+import json
+import uuid
+from collections.abc import Mapping, Sequence
+from copy import deepcopy
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Protocol
+
+import psycopg
+
+from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
+from metron_csk.engine.retrieval import RetrievalHit, hybrid_search_entities
+from metron_csk.logic import StateVar, StateVocabulary, ValueType, VarScope, VarSource
+from metron_csk.store.exposure import (
+    ExposureContext,
+    apply_db_security_context,
+    redact_entity_for_exposure,
+)
+
+
+@dataclass(slots=True)
+class SessionRecord:
+    session_id: str
+    user_subject: str
+    user_id: str
+    client_id: str
+    role: str
+    app_id: str
+    app_version: str
+    capability_digest: str
+    release_id: str
+    autonomy_level: int
+    lang: str
+    exposure_ctx: ExposureContext
+    closed: bool = False
+    facts: dict[str, Any] = field(default_factory=dict)
+    plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    evaluations: list[dict[str, Any]] = field(default_factory=list)
+
+
+class KnowledgeBackend(Protocol):
+    """Storage interface used by MetronEngine (in-memory bundle or PostgreSQL)."""
+
+    @property
+    def release_id(self) -> str: ...
+
+    @property
+    def capability_digest(self) -> str: ...
+
+    @property
+    def vocabulary(self) -> StateVocabulary: ...
+
+    def create_session(
+        self,
+        *,
+        user_subject: str,
+        user_id: str,
+        client_id: str,
+        role: str,
+        app_id: str,
+        app_version: str,
+        capability_digest: str,
+        autonomy_level: int,
+        lang: str,
+        exposure_ctx: ExposureContext,
+        agent_id: str | None = None,
+    ) -> SessionRecord: ...
+
+    def get_session(self, session_id: str) -> SessionRecord: ...
+
+    def append_facts(
+        self,
+        session_id: str,
+        facts: Mapping[str, Any],
+        *,
+        source: str | None = None,
+        evidence_ref: str | None = None,
+    ) -> None: ...
+
+    def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None: ...
+
+    def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None: ...
+
+    def log_access(
+        self,
+        *,
+        user_id: str,
+        client_id: str,
+        session_id: str | None,
+        tool_name: str,
+        entity_ids: Sequence[str],
+        exposure_applied: str,
+        duration_ms: int = 0,
+    ) -> None: ...
+
+    def close_session(self, session_id: str) -> None: ...
+
+    def list_entities(
+        self,
+        ctx: ExposureContext,
+        *,
+        kind: str | None = None,
+        include_unredacted_internal: bool = False,
+    ) -> list[dict[str, Any]]: ...
+
+    def get_entity(
+        self,
+        ctx: ExposureContext,
+        entity_id: str,
+        *,
+        include_unredacted_internal: bool = False,
+    ) -> dict[str, Any] | None: ...
+
+    def get_translation(
+        self, entity_id: str, version: str, field_name: str, lang: str
+    ) -> str | None: ...
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None: ...
+
+    def search_entities(
+        self,
+        ctx: ExposureContext,
+        query: str,
+        *,
+        kind: str | None = None,
+        lang: str = "en",
+        limit: int = 10,
+    ) -> list[tuple[dict[str, Any], RetrievalHit]]: ...
+
+
+class InMemoryBundleBackend:
+    """Deterministic in-memory backend backed by a validated release bundle."""
+
+    def __init__(
+        self,
+        bundle: Mapping[str, Any],
+        vocab: StateVocabulary | None = None,
+    ) -> None:
+        self._bundle = dict(deepcopy(dict(bundle)))
+        self._release_id = str(self._bundle["release_id"])
+        self._capability_digest = str(self._bundle.get("capability_digest") or "")
+        self._entities: list[dict[str, Any]] = list(self._bundle.get("entities", []))
+        self._entity_by_id: dict[str, dict[str, Any]] = {
+            str(e["entity_id"]): e for e in self._entities
+        }
+        self._relations: list[dict[str, Any]] = list(self._bundle.get("relations", []))
+        self._claims_by_id: dict[str, dict[str, Any]] = {
+            str(c["claim_id"]): c for c in self._bundle.get("claims", [])
+        }
+        self._translations: dict[tuple[str, str, str, str], str] = {}
+        self._tr_search_by_lang: dict[str, dict[str, dict[str, str]]] = {}
+        for tr in self._bundle.get("translations", []):
+            key = (str(tr["entity_id"]), str(tr["version"]), str(tr["field"]), str(tr["lang"]))
+            self._translations[key] = str(tr["text"])
+            by_ent = self._tr_search_by_lang.setdefault(str(tr["lang"]), {}).setdefault(
+                str(tr["entity_id"]), {}
+            )
+            by_ent[str(tr["field"])] = str(tr["text"])
+
+        if vocab is not None:
+            self._vocab = vocab
+        else:
+            svs: list[StateVar] = []
+            for ent in self._entities:
+                if ent["kind"] != "variable":
+                    continue
+                b = ent["body"]
+                svs.append(
+                    StateVar(
+                        var_name=str(b["var_name"]),
+                        value_type=ValueType(str(b["value_type"])),
+                        enum_values=tuple(str(x) for x in b.get("enum_values", []) or []),
+                        unit=b.get("unit"),
+                        min_value=b.get("min_value"),
+                        max_value=b.get("max_value"),
+                        scope=VarScope(str(b["scope"])) if b.get("scope") else None,
+                        source=VarSource(str(b["source"])) if b.get("source") else None,
+                        entity_id=str(ent["entity_id"]),
+                    )
+                )
+            self._vocab = StateVocabulary(svs)
+
+        self._sessions: dict[str, SessionRecord] = {}
+        self.access_log: list[dict[str, Any]] = []
+
+    @classmethod
+    def from_json_files(
+        cls,
+        bundle_path: Path,
+        vocab_path: Path | None = None,
+    ) -> InMemoryBundleBackend:
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        vocab = None
+        if vocab_path is not None:
+            vocab, _ = load_vocabulary_yaml(vocab_path)
+        return cls(bundle, vocab=vocab)
+
+    @property
+    def release_id(self) -> str:
+        return self._release_id
+
+    @property
+    def capability_digest(self) -> str:
+        return self._capability_digest
+
+    @property
+    def vocabulary(self) -> StateVocabulary:
+        return self._vocab
+
+    def _is_visible(self, ent: Mapping[str, Any], ctx: ExposureContext) -> bool:
+        if not ctx.include_drafts and str(ent["status"]) not in {"reviewed", "published"}:
+            return False
+        if str(ent["visibility"]) not in ctx.allowed_visibilities:
+            return False
+        ent_modules = set(ent.get("product_modules", []))
+        return not (ctx.allowed_modules and not ent_modules.intersection(ctx.allowed_modules))
+
+    def create_session(
+        self,
+        *,
+        user_subject: str,
+        user_id: str,
+        client_id: str,
+        role: str,
+        app_id: str,
+        app_version: str,
+        capability_digest: str,
+        autonomy_level: int,
+        lang: str,
+        exposure_ctx: ExposureContext,
+        agent_id: str | None = None,
+    ) -> SessionRecord:
+        sid = str(uuid.uuid4())
+        rec = SessionRecord(
+            session_id=sid,
+            user_subject=user_subject,
+            user_id=user_id,
+            client_id=client_id,
+            role=role,
+            app_id=app_id,
+            app_version=app_version,
+            capability_digest=capability_digest,
+            release_id=self._release_id,
+            autonomy_level=autonomy_level,
+            lang=lang,
+            exposure_ctx=exposure_ctx,
+        )
+        self._sessions[sid] = rec
+        return rec
+
+    def get_session(self, session_id: str) -> SessionRecord:
+        rec = self._sessions.get(session_id)
+        if rec is None:
+            raise KeyError(f"Unknown session_id: {session_id!r}")
+        if rec.closed:
+            raise ValueError(f"Session {session_id!r} is already closed")
+        return rec
+
+    def append_facts(
+        self,
+        session_id: str,
+        facts: Mapping[str, Any],
+        *,
+        source: str | None = None,
+        evidence_ref: str | None = None,
+    ) -> None:
+        rec = self.get_session(session_id)
+        for k, v in facts.items():
+            rec.facts[k] = deepcopy(v)
+
+    def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None:
+        rec = self.get_session(session_id)
+        rec.plans[str(plan_record["plan_id"])] = dict(deepcopy(dict(plan_record)))
+
+    def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None:
+        rec = self.get_session(session_id)
+        rec.evaluations.append(dict(deepcopy(dict(eval_record))))
+
+    def log_access(
+        self,
+        *,
+        user_id: str,
+        client_id: str,
+        session_id: str | None,
+        tool_name: str,
+        entity_ids: Sequence[str],
+        exposure_applied: str,
+        duration_ms: int = 0,
+    ) -> None:
+        self.access_log.append(
+            {
+                "accessed_at": datetime.now(UTC).isoformat(),
+                "user_id": user_id,
+                "client_id": client_id,
+                "session_id": session_id,
+                "tool_name": tool_name,
+                "entity_ids": list(entity_ids),
+                "exposure_applied": exposure_applied,
+                "duration_ms": duration_ms,
+            }
+        )
+
+    def close_session(self, session_id: str) -> None:
+        rec = self.get_session(session_id)
+        rec.closed = True
+
+    def list_entities(
+        self,
+        ctx: ExposureContext,
+        *,
+        kind: str | None = None,
+        include_unredacted_internal: bool = False,
+    ) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for ent in self._entities:
+            if kind is not None and ent["kind"] != kind:
+                continue
+            if not self._is_visible(ent, ctx):
+                continue
+            out.append(
+                dict(deepcopy(ent))
+                if include_unredacted_internal
+                else redact_entity_for_exposure(ent)
+            )
+        return out
+
+    def get_entity(
+        self,
+        ctx: ExposureContext,
+        entity_id: str,
+        *,
+        include_unredacted_internal: bool = False,
+    ) -> dict[str, Any] | None:
+        ent = self._entity_by_id.get(entity_id)
+        if ent is None or not self._is_visible(ent, ctx):
+            return None
+        return dict(deepcopy(ent)) if include_unredacted_internal else redact_entity_for_exposure(ent)
+
+    def get_translation(
+        self, entity_id: str, version: str, field_name: str, lang: str
+    ) -> str | None:
+        return self._translations.get((entity_id, version, field_name, lang))
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None:
+        clm = self._claims_by_id.get(claim_id)
+        return dict(deepcopy(clm)) if clm is not None else None
+
+    def search_entities(
+        self,
+        ctx: ExposureContext,
+        query: str,
+        *,
+        kind: str | None = None,
+        lang: str = "en",
+        limit: int = 10,
+    ) -> list[tuple[dict[str, Any], RetrievalHit]]:
+        visible = self.list_entities(ctx, kind=kind)
+        hits = hybrid_search_entities(
+            query,
+            visible,
+            self._relations,
+            translations_by_entity=self._tr_search_by_lang.get(lang),
+            kind=kind,
+            limit=limit,
+        )
+        by_id = {str(e["entity_id"]): e for e in visible}
+        return [(by_id[h.entity_id], h) for h in hits if h.entity_id in by_id]
+
+
+class PostgresBackend:
+    """PostgreSQL 17 backend with real RLS (csk_service) and append-only runtime tables."""
+
+    def __init__(self, database_url: str, vocab_path: Path, channel: str = "production") -> None:
+        self._dsn = database_url
+        self._channel = channel
+        self._vocab, _ = load_vocabulary_yaml(vocab_path)
+        self._sessions: dict[str, SessionRecord] = {}
+        self._release_id, self._capability_digest = self._load_channel_meta()
+
+    def _load_channel_meta(self) -> tuple[str, str]:
+        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+            row = cur.execute(
+                """
+                SELECT r.release_id, COALESCE(r.capability_digest, '')
+                FROM csk_core.channel_pointers cp
+                JOIN csk_core.releases r ON r.release_id = cp.release_id
+                WHERE cp.channel = %s
+                """,
+                (self._channel,),
+            ).fetchone()
+            if row is None:
+                raise RuntimeError(f"No release published on channel {self._channel!r}")
+            return str(row[0]), str(row[1])
+
+    @property
+    def release_id(self) -> str:
+        return self._release_id
+
+    @property
+    def capability_digest(self) -> str:
+        return self._capability_digest
+
+    @property
+    def vocabulary(self) -> StateVocabulary:
+        return self._vocab
+
+    def create_session(
+        self,
+        *,
+        user_subject: str,
+        user_id: str,
+        client_id: str,
+        role: str,
+        app_id: str,
+        app_version: str,
+        capability_digest: str,
+        autonomy_level: int,
+        lang: str,
+        exposure_ctx: ExposureContext,
+        agent_id: str | None = None,
+    ) -> SessionRecord:
+        sid = str(uuid.uuid4())
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, exposure_ctx)
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO csk_runtime.sessions
+                      (session_id, user_id, client_id, agent_id, app_id, app_version,
+                       capability_digest, release_id, autonomy_level)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        sid,
+                        user_id,
+                        client_id,
+                        agent_id,
+                        app_id,
+                        app_version,
+                        capability_digest,
+                        self._release_id,
+                        autonomy_level,
+                    ),
+                )
+            finally:
+                cur.execute("RESET ROLE")
+        rec = SessionRecord(
+            session_id=sid,
+            user_subject=user_subject,
+            user_id=user_id,
+            client_id=client_id,
+            role=role,
+            app_id=app_id,
+            app_version=app_version,
+            capability_digest=capability_digest,
+            release_id=self._release_id,
+            autonomy_level=autonomy_level,
+            lang=lang,
+            exposure_ctx=exposure_ctx,
+        )
+        self._sessions[sid] = rec
+        return rec
+
+    def get_session(self, session_id: str) -> SessionRecord:
+        rec = self._sessions.get(session_id)
+        if rec is None:
+            raise KeyError(f"Unknown session_id: {session_id!r}")
+        if rec.closed:
+            raise ValueError(f"Session {session_id!r} is already closed")
+        return rec
+
+    def append_facts(
+        self,
+        session_id: str,
+        facts: Mapping[str, Any],
+        *,
+        source: str | None = None,
+        evidence_ref: str | None = None,
+    ) -> None:
+        rec = self.get_session(session_id)
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, rec.exposure_ctx)
+            try:
+                for var_name, value in facts.items():
+                    cur.execute(
+                        """
+                        INSERT INTO csk_runtime.facts
+                          (session_id, var_name, value, source, evidence_ref)
+                        VALUES (%s, %s, %s::jsonb, %s, %s)
+                        """,
+                        (session_id, var_name, json.dumps(value), source, evidence_ref),
+                    )
+                    rec.facts[var_name] = deepcopy(value)
+            finally:
+                cur.execute("RESET ROLE")
+
+    def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None:
+        rec = self.get_session(session_id)
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, rec.exposure_ctx)
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO csk_runtime.plans
+                      (plan_id, session_id, method_id, method_version, release_id,
+                       plan, plan_hash, verdict, verdict_detail)
+                    VALUES (%s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s::jsonb)
+                    """,
+                    (
+                        plan_record["plan_id"],
+                        session_id,
+                        plan_record["method_id"],
+                        plan_record["method_version"],
+                        self._release_id,
+                        json.dumps(plan_record["steps"]),
+                        plan_record["plan_hash"],
+                        plan_record["verdict"],
+                        json.dumps(plan_record.get("verdict_detail", {})),
+                    ),
+                )
+            finally:
+                cur.execute("RESET ROLE")
+        rec.plans[str(plan_record["plan_id"])] = dict(deepcopy(dict(plan_record)))
+
+    def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None:
+        rec = self.get_session(session_id)
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, rec.exposure_ctx)
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO csk_runtime.evaluations
+                      (session_id, plan_id, rule_id, rule_version, result, inputs, outcome)
+                    VALUES (%s, %s, %s, %s, %s, %s::jsonb, %s)
+                    """,
+                    (
+                        session_id,
+                        eval_record.get("plan_id"),
+                        eval_record["rule_id"],
+                        eval_record["rule_version"],
+                        eval_record["result"],
+                        json.dumps(eval_record["inputs"]),
+                        eval_record["outcome"],
+                    ),
+                )
+            finally:
+                cur.execute("RESET ROLE")
+        rec.evaluations.append(dict(deepcopy(dict(eval_record))))
+
+    def log_access(
+        self,
+        *,
+        user_id: str,
+        client_id: str,
+        session_id: str | None,
+        tool_name: str,
+        entity_ids: Sequence[str],
+        exposure_applied: str,
+        duration_ms: int = 0,
+    ) -> None:
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            cur.execute("SET LOCAL ROLE csk_service")
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO csk_gov.access_log
+                      (user_id, client_id, session_id, tool_name, entity_ids, exposure_applied, duration_ms)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        user_id,
+                        client_id,
+                        session_id,
+                        tool_name,
+                        list(entity_ids),
+                        exposure_applied,
+                        duration_ms,
+                    ),
+                )
+            finally:
+                cur.execute("RESET ROLE")
+
+    def close_session(self, session_id: str) -> None:
+        rec = self.get_session(session_id)
+        rec.closed = True
+
+    def list_entities(
+        self,
+        ctx: ExposureContext,
+        *,
+        kind: str | None = None,
+        include_unredacted_internal: bool = False,
+    ) -> list[dict[str, Any]]:
+        clauses = ["channel = %s"]
+        params: list[Any] = [ctx.channel]
+        if kind is not None:
+            clauses.append("kind::text = %s")
+            params.append(kind)
+        sql = f"""
+            SELECT entity_id, kind::text AS kind, slug, version, canonical_lang,
+                   status::text AS status, visibility::text AS visibility,
+                   exposure::text AS exposure, app_ids, product_modules, domains,
+                   label, summary, body, review, ip_clearance
+            FROM csk_core.v_live
+            WHERE {" AND ".join(clauses)}
+            ORDER BY entity_id
+        """
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, ctx)
+            try:
+                rows = cur.execute(sql, params).fetchall()
+                cols = [d.name for d in cur.description or ()]
+            finally:
+                cur.execute("RESET ROLE")
+        out: list[dict[str, Any]] = []
+        for row in rows:
+            rec = dict(zip(cols, row, strict=True))
+            out.append(rec if include_unredacted_internal else redact_entity_for_exposure(rec))
+        return out
+
+    def get_entity(
+        self,
+        ctx: ExposureContext,
+        entity_id: str,
+        *,
+        include_unredacted_internal: bool = False,
+    ) -> dict[str, Any] | None:
+        sql = """
+            SELECT entity_id, kind::text AS kind, slug, version, canonical_lang,
+                   status::text AS status, visibility::text AS visibility,
+                   exposure::text AS exposure, app_ids, product_modules, domains,
+                   label, summary, body, review, ip_clearance
+            FROM csk_core.v_live
+            WHERE channel = %s AND entity_id = %s
+        """
+        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, ctx)
+            try:
+                row = cur.execute(sql, (ctx.channel, entity_id)).fetchone()
+                cols = [d.name for d in cur.description or ()]
+            finally:
+                cur.execute("RESET ROLE")
+        if row is None:
+            return None
+        rec = dict(zip(cols, row, strict=True))
+        return rec if include_unredacted_internal else redact_entity_for_exposure(rec)
+
+    def get_translation(
+        self, entity_id: str, version: str, field_name: str, lang: str
+    ) -> str | None:
+        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+            row = cur.execute(
+                """
+                SELECT text
+                FROM csk_core.translations
+                WHERE entity_id = %s AND version = %s AND field = %s AND lang = %s
+                """,
+                (entity_id, version, field_name, lang),
+            ).fetchone()
+            return str(row[0]) if row is not None else None
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None:
+        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+            row = cur.execute(
+                """
+                SELECT claim_id, chunk_id, claim_kind, canonical_lang, statement,
+                       formal, locator, verification_level
+                FROM csk_core.claims
+                WHERE claim_id = %s
+                """,
+                (claim_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            cols = [d.name for d in cur.description or ()]
+            return dict(zip(cols, row, strict=True))
+
+    def search_entities(
+        self,
+        ctx: ExposureContext,
+        query: str,
+        *,
+        kind: str | None = None,
+        lang: str = "en",
+        limit: int = 10,
+    ) -> list[tuple[dict[str, Any], RetrievalHit]]:
+        visible = self.list_entities(ctx, kind=kind)
+        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+            rels = cur.execute(
+                "SELECT src_id, rel_type, dst_id FROM csk_core.relations"
+            ).fetchall()
+        relations = [{"src_id": r[0], "rel_type": r[1], "dst_id": r[2]} for r in rels]
+        hits = hybrid_search_entities(
+            query,
+            visible,
+            relations,
+            kind=kind,
+            limit=limit,
+        )
+        by_id = {str(e["entity_id"]): e for e in visible}
+        return [(by_id[h.entity_id], h) for h in hits if h.entity_id in by_id]

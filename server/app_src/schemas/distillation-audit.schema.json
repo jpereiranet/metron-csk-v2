@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metron-csk.local/schemas/distillation-audit.schema.json",
+  "title": "Metron CSK v2 Distillation Audit Verdict (Pass 2)",
+  "description": "Independent auditor verdict schema over Distillation Record items (design §18.5.4).",
+  "type": "object",
+  "required": ["item_verdicts", "omissions", "equation_audit", "global_flags"],
+  "additionalProperties": false,
+  "properties": {
+    "item_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_ref", "verdict", "reason", "checked_page"],
+        "additionalProperties": false,
+        "properties": {
+          "item_ref": { "type": "string", "minLength": 1 },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "partially_supported",
+              "unsupported",
+              "wrong_value",
+              "wrong_unit",
+              "wrong_locator",
+              "quote_not_verbatim",
+              "missing_condition",
+              "overgeneralized",
+              "wrong_origin"
+            ]
+          },
+          "reason": { "type": "string", "minLength": 1 },
+          "checked_page": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "omissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["module", "description", "page_pdf", "quote", "severity"],
+        "additionalProperties": false,
+        "properties": {
+          "module": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+          "description": { "type": "string", "minLength": 1 },
+          "page_pdf": { "type": "integer", "minimum": 1 },
+          "quote": { "type": "string", "minLength": 5 },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] }
+        }
+      }
+    },
+    "equation_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "equation_id",
+          "latex_faithful",
+          "symbols_defined",
+          "dimensions_consistent",
+          "orientation_accurate",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "equation_id": { "type": "string", "minLength": 1 },
+          "latex_faithful": { "type": "boolean" },
+          "symbols_defined": { "type": "boolean" },
+          "dimensions_consistent": { "type": "boolean" },
+          "orientation_accurate": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "global_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

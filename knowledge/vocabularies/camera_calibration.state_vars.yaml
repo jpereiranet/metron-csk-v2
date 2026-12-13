@@ -1,0 +1,506 @@
+schema_version: "1.0"
+app_id: camera_calibration
+version: "1.0.0"
+variables:
+  - entity_id: VAR-000001
+    var_name: gui_attached
+    value_type: bool
+    scope: session
+    source: app_state
+    label: GUI attached
+    summary: Whether a live PySide6 desktop GUI is attached to the MCP controller.
+
+  - entity_id: VAR-000002
+    var_name: workflow_mode
+    value_type: enum
+    enum_values: [RAW_TO_DCP, TIFF_TO_ICC]
+    scope: session
+    source: app_state
+    label: Workflow mode
+    summary: Active colorimetric calibration pipeline modality.
+
+  - entity_id: VAR-000003
+    var_name: manual_gates.stage_01_raw_initiated
+    value_type: bool
+    scope: session
+    source: app_state
+    label: Stage 01 manual gate initiated
+    summary: Whether the user has manually loaded a RAW/TIFF capture in Stage 01.
+
+  - entity_id: VAR-000004
+    var_name: manual_gates.stage_02_target_initiated
+    value_type: bool
+    scope: session
+    source: app_state
+    label: Stage 02 manual gate initiated
+    summary: Whether the user has manually initiated target geometry selection in Stage 02.
+
+  - entity_id: VAR-000005
+    var_name: manual_gates.stages_01_02_initiated
+    value_type: bool
+    scope: session
+    source: derived
+    label: Stages 01-02 manual gates initiated
+    summary: Combined readiness gate for Stage 01 capture loading and Stage 02 target selection.
+
+  - entity_id: VAR-000006
+    var_name: manual_gates.stages_03_04_initiated
+    value_type: bool
+    scope: session
+    source: derived
+    label: Stages 03-04 manual gates initiated
+    summary: Combined readiness gate for Stage 03 reference loading and Stage 04 sampling.
+
+  - entity_id: VAR-000007
+    var_name: manual_gates.autonomous_pipeline_unlocked
+    value_type: bool
+    scope: session
+    source: derived
+    label: Autonomous pipeline unlocked
+    summary: Whether Stages 01-04 manual gates are satisfied so Stages 05-09 can run autonomously.
+
+  - entity_id: VAR-000008
+    var_name: raw_loaded
+    value_type: bool
+    scope: capture
+    source: app_state
+    label: RAW capture loaded
+    summary: Whether a linear RAW or TIFF capture is loaded in the active session.
+
+  - entity_id: VAR-000009
+    var_name: camera.raw_path
+    value_type: path
+    scope: capture
+    source: app_state
+    label: Capture file path
+    summary: Filesystem path of the loaded RAW/DNG/TIFF capture.
+
+  - entity_id: VAR-000010
+    var_name: camera.source_kind
+    value_type: enum
+    enum_values: [RAW, TIFF]
+    scope: capture
+    source: app_state
+    label: Capture source kind
+    summary: Physical ingestion origin of the loaded image capture.
+
+  - entity_id: VAR-000011
+    var_name: camera.file_format
+    value_type: string
+    scope: capture
+    source: app_state
+    label: Capture file format
+    summary: Container or extension format of the loaded image file.
+
+  - entity_id: VAR-000012
+    var_name: camera.camera_make
+    value_type: string
+    scope: capture
+    source: app_state
+    label: Camera manufacturer
+    summary: EXIF/DNG camera manufacturer identifier.
+
+  - entity_id: VAR-000013
+    var_name: camera.camera_model
+    value_type: string
+    scope: capture
+    source: app_state
+    label: Camera model
+    summary: EXIF/DNG camera model identifier.
+
+  - entity_id: VAR-000014
+    var_name: camera.iso
+    value_type: int
+    min_value: 1
+    scope: capture
+    source: app_state
+    label: Capture ISO sensitivity
+    summary: ISO sensitivity metadata of the loaded capture.
+
+  - entity_id: VAR-000015
+    var_name: layout_id
+    value_type: string
+    scope: session
+    source: user_input
+    label: Target layout identifier
+    summary: Catalog identifier of the active color calibration target chart.
+
+  - entity_id: VAR-000016
+    var_name: target_detected
+    value_type: bool
+    scope: capture
+    source: tool_output
+    label: Target detected
+    summary: Whether target corners/ROIs have been detected in the preview image.
+
+  - entity_id: VAR-000017
+    var_name: target_geometry_confirmed
+    value_type: bool
+    scope: capture
+    source: app_state
+    label: Target geometry confirmed
+    summary: Whether the 4-corner ROI projection has been confirmed for sampling.
+
+  - entity_id: VAR-000018
+    var_name: result.detected_count
+    value_type: int
+    min_value: 0
+    scope: capture
+    source: tool_output
+    label: Detected patch count
+    summary: Number of patches or candidate targets detected by target detection.
+
+  - entity_id: VAR-000019
+    var_name: cgats_path
+    value_type: path
+    scope: dataset
+    source: user_input
+    label: CGATS reference file path
+    summary: Path to the loaded CGATS/IT8 spectral or colorimetric reference file.
+
+  - entity_id: VAR-000020
+    var_name: reference_loaded
+    value_type: bool
+    scope: dataset
+    source: app_state
+    label: Reference dataset loaded
+    summary: Whether the target reference colorimetric dataset is loaded.
+
+  - entity_id: VAR-000021
+    var_name: reference_available
+    value_type: bool
+    scope: dataset
+    source: derived
+    label: Reference dataset available
+    summary: Trace-aligned alias indicating a usable reference dataset is present.
+
+  - entity_id: VAR-000022
+    var_name: measurements_sampled
+    value_type: bool
+    scope: dataset
+    source: tool_output
+    label: Measurements sampled
+    summary: Whether per-patch RGB measurements have been extracted in Stage 04.
+
+  - entity_id: VAR-000023
+    var_name: capture_count
+    value_type: int
+    min_value: 0
+    scope: session
+    source: app_state
+    label: Multicapture queue count
+    summary: Number of captures currently loaded in the Stage 04b multicapture queue.
+
+  - entity_id: VAR-000024
+    var_name: captures
+    value_type: list
+    scope: session
+    source: app_state
+    label: Multicapture queue items
+    summary: Collection of capture descriptors in the multicapture project queue.
+
+  - entity_id: VAR-000025
+    var_name: capture.polarization
+    value_type: enum
+    enum_values: [none, parallel, crossed, linear_angle]
+    scope: capture
+    source: app_state
+    label: Capture polarization mode
+    summary: Polarization filter modality recorded for a capture in the multicapture queue.
+
+  - entity_id: VAR-000026
+    var_name: captures.clipped_ratio
+    value_type: float
+    min_value: 0.0
+    max_value: 1.0
+    unit: ratio
+    scope: capture
+    source: tool_output
+    label: Capture clipped pixel ratio
+    summary: Fraction of clipped/saturated pixels in a capture.
+
+  - entity_id: VAR-000027
+    var_name: dolp_max
+    value_type: float
+    min_value: 0.0
+    unit: ratio
+    scope: dataset
+    source: tool_output
+    label: Maximum degree of linear polarization
+    summary: Peak measured DoLP across patches during polarized multicapture analysis.
+
+  - entity_id: VAR-000028
+    var_name: fusion_done
+    value_type: bool
+    scope: dataset
+    source: tool_output
+    label: Multicapture fusion completed
+    summary: Whether Stage 04b multicapture fusion has completed successfully.
+
+  - entity_id: VAR-000029
+    var_name: uniformity_checked
+    value_type: bool
+    scope: dataset
+    source: tool_output
+    label: Spatial uniformity checked
+    summary: Whether Stage 05 spatial uniformity / virtual flat-field analysis was run.
+
+  - entity_id: VAR-000030
+    var_name: prepared_dataset_id
+    value_type: string
+    scope: dataset
+    source: tool_output
+    label: Prepared dataset identifier
+    summary: Identifier of the Stage 05-06 PreparedCalibrationDataset.
+
+  - entity_id: VAR-000031
+    var_name: prepared_dataset_available
+    value_type: bool
+    scope: dataset
+    source: derived
+    label: Prepared dataset available
+    summary: Whether a prepared calibration dataset is available for model fitting.
+
+  - entity_id: VAR-000032
+    var_name: independent_test_loaded
+    value_type: bool
+    scope: dataset
+    source: app_state
+    label: Independent test dataset loaded
+    summary: Whether an independent validation dataset is loaded.
+
+  - entity_id: VAR-000033
+    var_name: fitted_models
+    value_type: list
+    scope: model
+    source: tool_output
+    label: Fitted models
+    summary: List of Stage 07 fitted RGB-to-XYZ model identifiers.
+
+  - entity_id: VAR-000034
+    var_name: fitted_model_count
+    value_type: int
+    min_value: 0
+    scope: model
+    source: derived
+    label: Fitted model count
+    summary: Number of fitted calibration models in the current session.
+
+  - entity_id: VAR-000035
+    var_name: cv_models
+    value_type: list
+    scope: model
+    source: tool_output
+    label: Cross-validated models
+    summary: List of models with grouped cross-validation results.
+
+  - entity_id: VAR-000036
+    var_name: validated_models
+    value_type: list
+    scope: model
+    source: tool_output
+    label: Statistically validated models
+    summary: List of models validated in Stage 08.
+
+  - entity_id: VAR-000037
+    var_name: tone_curve_preset
+    value_type: string
+    scope: profile
+    source: config
+    label: Tone curve preset
+    summary: Active Stage 08b tone reproduction curve preset name.
+
+  - entity_id: VAR-000038
+    var_name: exported_profiles
+    value_type: list
+    scope: profile
+    source: tool_output
+    label: Exported profiles
+    summary: List of exported calibration profile artifacts and validation statuses.
+
+  - entity_id: VAR-000039
+    var_name: profile_exported
+    value_type: bool
+    scope: profile
+    source: derived
+    label: Profile exported
+    summary: Whether at least one calibration profile artifact has been exported.
+
+  - entity_id: VAR-000040
+    var_name: default_profile_format
+    value_type: enum
+    enum_values: [DCP, CAL, DCP+CAL, ICC, CUBE, LUT2D]
+    scope: profile
+    source: derived
+    label: Default profile format
+    summary: Default export format implied by the active workflow mode.
+
+  - entity_id: VAR-000041
+    var_name: saturated
+    value_type: bool
+    scope: capture
+    source: tool_output
+    label: Capture saturation flag
+    summary: Whether clipped or saturated patches were detected in the capture.
+
+  - entity_id: VAR-000042
+    var_name: gram_condition_number
+    value_type: float
+    min_value: 0.0
+    scope: model
+    source: tool_output
+    label: Gram matrix condition number
+    summary: Condition number of the color regression Gram matrix during Stage 07 fitting.
+
+  - entity_id: VAR-000043
+    var_name: cv_delta_e00_mean
+    value_type: float
+    min_value: 0.0
+    unit: delta_e00
+    scope: model
+    source: tool_output
+    label: Cross-validated mean ΔE00
+    summary: Mean CIEDE2000 color difference across grouped cross-validation folds.
+
+  - entity_id: VAR-000044
+    var_name: train_delta_e00_mean
+    value_type: float
+    min_value: 0.0
+    unit: delta_e00
+    scope: model
+    source: tool_output
+    label: Training mean ΔE00
+    summary: Mean CIEDE2000 color difference on the calibration training set.
+
+  - entity_id: VAR-000045
+    var_name: exposure_homogeneity_max_rel_err
+    value_type: float
+    min_value: 0.0
+    unit: ratio
+    scope: model
+    source: tool_output
+    label: Exposure homogeneity max relative error
+    summary: Maximum relative deviation of a fitted model under exposure scaling.
+
+  - entity_id: VAR-000046
+    var_name: kish_effective_sample_size
+    value_type: float
+    min_value: 0.0
+    scope: dataset
+    source: tool_output
+    label: Kish effective sample size
+    summary: Effective sample size (N_eff) under weighted regression in Stage 07.
+
+  - entity_id: VAR-000047
+    var_name: jacobian_min_det
+    value_type: float
+    scope: profile
+    source: tool_output
+    label: Minimum LUT Jacobian determinant
+    summary: Minimum determinant of the 3D LUT Jacobian evaluated in Stage 08/10 inspection.
+
+  - entity_id: VAR-000048
+    var_name: illuminant_declared
+    value_type: bool
+    scope: dataset
+    source: app_state
+    label: Reference illuminant declared
+    summary: Whether the CGATS/reference file explicitly declares its illuminant.
+
+  - entity_id: VAR-000049
+    var_name: observer_declared
+    value_type: bool
+    scope: dataset
+    source: app_state
+    label: Standard observer declared
+    summary: Whether the CGATS/reference file explicitly declares the CIE standard observer.
+
+  - entity_id: VAR-000050
+    var_name: xyz_scale_declared
+    value_type: bool
+    scope: dataset
+    source: app_state
+    label: XYZ scale declared
+    summary: Whether the CGATS/reference file explicitly declares its XYZ normalization scale.
+
+  - entity_id: VAR-000051
+    var_name: delta_e00_p95
+    value_type: float
+    min_value: 0.0
+    unit: delta_e00
+    scope: model
+    source: tool_output
+    label: 95th percentile ΔE00
+    summary: 95th percentile CIEDE2000 error on the validated calibration model or rendered target.
+
+  - entity_id: VAR-000052
+    var_name: delta_e76_max
+    value_type: float
+    min_value: 0.0
+    unit: delta_e76
+    scope: model
+    source: tool_output
+    label: Maximum ΔE76
+    summary: Maximum CIE76 color difference on the validated target evaluation.
+
+  - entity_id: VAR-000053
+    var_name: delta_l_abs_max
+    value_type: float
+    min_value: 0.0
+    unit: lstar
+    scope: model
+    source: tool_output
+    label: Maximum absolute ΔL*
+    summary: Maximum absolute lightness error across neutral/gray patches.
+
+  - entity_id: VAR-000054
+    var_name: uniformity_delta_l_max
+    value_type: float
+    min_value: 0.0
+    unit: lstar
+    scope: dataset
+    source: tool_output
+    label: Maximum spatial uniformity ΔL*
+    summary: Maximum lightness non-uniformity across the Stage 05 field evaluation.
+
+  - entity_id: VAR-000055
+    var_name: white_preserving_ccm_excluded
+    value_type: bool
+    scope: model
+    source: derived
+    label: White-preserving CCM excluded
+    summary: Whether white-preserving CCM fitting is excluded due to white-patch saturation.
+
+  - entity_id: VAR-000056
+    var_name: ridge_regularization_enforced
+    value_type: bool
+    scope: model
+    source: derived
+    label: Ridge regularization enforced
+    summary: Whether Ridge regularization (lambda >= 0.01) is enforced due to ill-conditioned Gram matrix.
+
+  - entity_id: VAR-000057
+    var_name: compliance_standard
+    value_type: enum
+    enum_values: [iso_19264_1_2021, fadgi_2023, metamorfoze_2012]
+    scope: session
+    source: user_input
+    label: Target compliance standard
+    summary: Selected archival/imaging compliance standard for evaluation.
+
+  - entity_id: VAR-000058
+    var_name: compliance_tier
+    value_type: string
+    scope: session
+    source: user_input
+    label: Target compliance tier
+    summary: Selected quality tier within the target compliance standard.
+
+  - entity_id: VAR-000059
+    var_name: compliance_verdict
+    value_type: enum
+    enum_values: [PASS, FAIL, INCONCLUSIVE]
+    scope: profile
+    source: derived
+    label: Compliance verdict
+    summary: Fail-closed compliance verdict produced by rule evaluation.

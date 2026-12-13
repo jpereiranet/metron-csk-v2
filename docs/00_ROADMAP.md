@@ -1,0 +1,266 @@
+# Hoja de ruta de desarrollo — Metron CSK v2
+
+> Documento de trabajo del autor (castellano). Base: `docs/design/DISENO_METRON_CSK_V2.md`. Las referencias `§n` son secciones de ese diseño.
+> Estado de cada hito se actualiza aquí (columna *Estado* y casillas).
+
+## 1. Cómo leer este plan
+
+- **Hitos generalistas (M0–M9).** Cada uno entrega algo verificable por sí mismo y acota el siguiente.
+- **Pistas paralelas.** Algunos hitos no dependen entre sí y pueden avanzar a la vez (diagrama 2).
+- **Regla de avance.** Un hito se cierra solo si cumple su *criterio de salida*. Lo que se descubra y quede fuera pasa a *deuda* del hito o a un ADR.
+- **Primer caso real de punta a punta (“rebanada vertical”).** *Perfil desde multicaptura con luz normal y polarizada*. Todos los hitos se orientan a que ese caso funcione al final de M6, aunque sea con contenido mínimo.
+
+## 2. Mapa de dependencias
+
+```mermaid
+flowchart LR
+  M0["M0 Fundamentos<br/>del repositorio"] --> M1["M1 Núcleo lógico"]
+  M0 --> M2["M2 Almacén y esquema"]
+  M0 --> M4["M4 Fábrica de destilación"]
+  M0 --> M3["M3 Vocabulario y capacidades"]
+  M1 --> M2
+  M1 --> M5["M5 Reglas y procedimientos curados"]
+  M2 --> M5
+  M3 --> M5
+  M4 --> M5
+  M2 --> M6["M6 API y MCP de agente"]
+  M5 --> M6
+  M6 --> M7["M7 Minería de trazas v2"]
+  M3 --> M7
+  M6 --> M8["M8 Evaluación y endurecimiento"]
+  M7 --> M8
+  M8 --> M9["M9 Segunda aplicación<br/>e idiomas adicionales"]
+```
+
+**Pistas paralelas recomendadas tras M0:**
+- Pista A (lógica y datos): M1 → M2.
+- Pista B (contratos): M3 (incluye cambios en `camera-calibrations`).
+- Pista C (conocimiento): M4 (incluye el conjunto de oro y la prueba de modelos).
+Convergen en M5.
+
+## 3. Resumen de hitos
+
+| Hito | Nombre | Resultado | Diseño | Depende de | Estado |
+|---|---|---|---|---|---|
+| **M0** | Fundamentos del repositorio | Repo ejecutable: entorno, CI local, convenciones, ADR iniciales, esqueleto de paquetes | §2, §8 AGENTS | — | Completado |
+| **M1** | Núcleo lógico | Evaluador de predicados de cuatro valores y simulador de efectos, probados | §7 | M0 | Completado |
+| **M2** | Almacén de conocimiento | PostgreSQL 17 con `csk_core`, `csk_logic`, `csk_runtime`, `csk_gov`; publicador y validador de releases; i18n base | §6, §17 | M0, M1 | Completado |
+| **M3** | Vocabulario y capacidades | Manifiesto MCP exportado por `camera_calibration`; `state_vars` y `CAP` generados | §11.1 | M0 | Completado |
+| **M4** | Fábrica de destilación | Esquema DR, puertas, prompts, conjunto de oro y selección de modelo | §18 | M0 | En curso |
+| **M5** | Reglas y procedimientos curados | `RUL/STD/DIA`, `GOL/MTH`, `RPT` mínimos para el caso de referencia | §5, §11.3-4 | M1–M4 | Pendiente |
+| **M6** | API y MCP de agente | Herramientas `csk_*` funcionando; caso de referencia con un agente real | §8, §9 | M2, M5 | Pendiente |
+| **M7** | Minería de trazas v2 | `trace_bridge` enriquecido y pipeline M0–M10 de minería | §10 | M3, M6 | Pendiente |
+| **M8** | Evaluación y endurecimiento | Suite bilingüe en CI, RLS, límites de tasa, auditoría | §13, §14 | M6, M7 | Pendiente |
+| **M9** | Segunda aplicación e idiomas | `imageqa` incorporada; canal de traducción completo | §15 H7, §17 | M8 | Pendiente |
+
+> Equivalencia con la hoja de ruta del diseño (§15): H0 → M0+M1+M2; H1 → M3; H2 → M4+parte de M5; H3 → M5; H4 → M6; H5 → M7; H6 → M8; H7 → M9.
+
+---
+
+## 4. Detalle de hitos
+
+### M0 — Fundamentos del repositorio
+
+**Objetivo.** Dejar un proyecto que se pueda instalar, probar y extender sin fricción, con las decisiones iniciales registradas.
+
+**Entregables**
+- [x] `AGENTS.md`, `README.md`, `pyproject.toml`, `.gitignore`, `.env.example`.
+- [x] Este plan y el inventario de reutilización (`docs/01_REUSE_FROM_V1.md`).
+- [x] Entorno conda `metron-csk-v2` creado (`python>=3.11`) y `pip install -e ".[dev]"` funcionando.
+- [x] Repositorio git inicializado (`main`), primer commit realizado.
+- [x] Esqueleto de paquetes `src/metron_csk/*` con `__init__.py` y un test de humo.
+- [x] `ruff`, `mypy` y `pytest` ejecutables con un único comando (`scripts/check.ps1`).
+- [x] ADR 0001–0004 aceptados (idioma, inmutabilidad, lógica de cuatro valores, vocabulario cerrado).
+- [ ] `docker/compose.yml` con PostgreSQL 17 + `pgvector` para desarrollo local (archivo validado con `docker compose config`; pendiente levantar el daemon Docker y probar el servicio).
+- [x] Copia de los documentos de diseño y análisis bajo `docs/design/`.
+- [ ] Índice GitNexus del repositorio (cuando tenga código funcional en `src/`).
+
+**Criterio de salida.** `scripts/check.ps1` pasa en limpio desde un clon nuevo; los ADR están aceptados.
+
+**Primeras tareas (orden sugerido).** Crear entorno → `git init` → esqueleto + humo → `check.ps1` → compose de PostgreSQL → ADR.
+
+---
+
+### M1 — Núcleo lógico
+
+**Objetivo.** Un motor simbólico puro (sin base de datos ni red) en el que confiar antes de construir nada encima (§7).
+
+**Entregables**
+- [x] Esquema JSON del AST de predicados (`schemas/predicate.schema.json`) con operadores cerrados: `and, or, not, eq, ne, lt, le, gt, ge, in, between, exists, exists_distinct, count, all, any, implies`.
+- [x] Modelo de hechos y vocabulario: tipos (`bool, int, float, enum, string, path, list, object`), unidades, dominios.
+- [x] Evaluador de cuatro valores (`true/false/unknown/error`) con lógica de Kleene, devolviendo **árbol de evaluación** (qué hijo dio qué valor y qué dato faltó).
+- [x] Política de uso (`on_unknown`: `block|warn|ask|ignore`) y restricción fail-closed para `safety` y `compliance`.
+- [x] Efectos como asignaciones tipadas y **simulador** que propaga efectos sobre un estado y detecta bloqueos.
+- [x] Validador estático de predicados contra un vocabulario (variables existentes, tipos y dominios compatibles).
+- [x] Batería de pruebas: tablas de verdad, propiedades con `hypothesis` (De Morgan en Kleene, idempotencia, determinismo), regresiones de los defectos conocidos de v1 (predicados con `not`, `in`, rutas, excepciones silenciosas, `PASS` con todo `unknown`).
+- [x] `mypy --strict` limpio en `logic/`.
+
+**Criterio de salida.** Pruebas de propiedades y regresiones verdes; ningún camino devuelve `PASS` con entradas `unknown` en reglas de seguridad o conformidad.
+
+**Riesgos.** Sobrediseñar el lenguaje. Mitigación: empezar solo con los operadores listados y ampliar por ADR.
+
+---
+
+### M2 — Almacén de conocimiento
+
+**Objetivo.** La base de datos nueva y el camino completo *fichero versionado → validación → release → consulta* (§6, §17.6).
+
+**Entregables**
+- [x] Migraciones `001…`: extensiones, `csk_core` (entidades, versiones inmutables, releases, miembros, punteros de canal, relaciones con FK, documentos, chunks, afirmaciones), `csk_logic`, `csk_runtime`, `csk_gov`.
+- [x] Tablas i18n: `translations`, `glossary`, `aliases`; estado de obsolescencia por hash (`v_field_hashes`, `v_translation_state`).
+- [x] Runner de migraciones idempotente y prueba de recreación desde cero (`store/migrate.py`).
+- [x] Esquemas JSON por tipo de entidad (`schemas/entity.schema.json`, `schemas/release.schema.json`) y validador de releases (`store/validator.py`).
+- [x] **Publicador atómico** (`store/publisher.py`): carga una release en transacción, valida referencias, estado y traducciones, y mueve el puntero de canal.
+- [x] Vista `v_live` (`security_invoker`) y políticas RLS iniciales (`005_rls_policies.sql` + `store/exposure.py`).
+- [x] Permisos append-only en `csk_runtime` y `csk_gov.access_log` bajo el rol `csk_service`.
+- [x] Pruebas de integración contra PostgreSQL 17 real (`tests/test_store_postgres.py`).
+
+**Criterio de salida.** Se publica una release sintética con entidades de todos los tipos; una referencia colgante, un predicado inválido o una traducción obsoleta de texto de usuario **bloquean** la publicación; producción no sirve `draft`.
+
+**Notas.** Las consultas de búsqueda híbrida con `unaccent`, vectores y RRF entran aquí a nivel de SQL y se completan en M6.
+
+---
+
+### M3 — Vocabulario y capacidades
+
+**Objetivo.** Que los contratos de las herramientas MCP salgan de la aplicación, no de la mano (§11.1).
+
+**Entregables**
+- [x] **Contrato de manifiesto** (`schemas/capability-manifest.schema.json`): herramientas, esquemas de entrada y salida, errores, `read_only`, variables que lee y escribe, campos de salida que son métricas o hechos, nivel de autonomía.
+- [x] **Exportador en `camera-calibrations`** (cambio en el otro repositorio) que genera el manifiesto y su huella (`capability_digest`) desde `McpCapabilityRegistry`.
+- [x] Vocabulario inicial `state_vars` derivado de `get_session_overview` y de los `facts` de la traza real (`knowledge/vocabularies/camera_calibration.state_vars.yaml`).
+- [x] Ingestor en `src/metron_csk/capabilities/` que genera `CAP-*`, `cap_reads_writes`, `cap_outputs`, `cap_errors`.
+- [x] Regla de cobertura: toda herramienta del manifiesto tiene `CAP` y viceversa (`check_manifest_coverage` + bloqueo en `validate_release_bundle`).
+- [x] Prueba de compatibilidad de versión (`app_version_range`, `capabilities/versioning.py`).
+
+**Criterio de salida.** El 100 % de las herramientas de `camera_calibration` tiene `CAP` con esquemas; un cambio de firma en la aplicación hace fallar la verificación.
+
+**Dependencia externa.** Requiere cambios en `camera-calibrations`; se trata como subproyecto con su propio seguimiento.
+
+---
+
+### M4 — Fábrica de destilación
+
+**Objetivo.** Un proceso que convierta fuentes de Zotero en conocimiento verificable, y la decisión de modelos basada en datos (§18).
+
+**Entregables**
+- [x] Esquemas del registro de destilación (módulos A–F) y del veredicto de auditoría (`schemas/distillation-record.schema.json`, `schemas/distillation-audit.schema.json`, `distill/schemas.py`).
+- [x] **P0** de preparación: texto paginado con mapa PDF↔página impresa, secciones, tablas, ecuaciones candidatas, recorte de referencias, imágenes de páginas clave (`distill/prepare.py`).
+- [x] **Puertas 1 y 2** deterministas (cita literal, números, unidades, localizador, LaTeX, cobertura; `distill/gates.py`).
+- [x] Cliente OpenRouter con salida estructurada estricta, reintento dirigido, caché, registro de ejecución (`distillation_runs.jsonl`) y comprobación del catálogo vivo (`distill/openrouter.py`, `config/distill_models.example.yaml`).
+- [x] Prompts versionados (`src/metron_csk/distill/prompts/v1/`).
+- [x] Render determinista a Markdown L4 y a filas `CLM` (`distill/render.py`).
+- [ ] **Conjunto de oro** de 10–12 documentos con anotación de 25–40 elementos cada uno (candidatos y plantilla en `benchmarks/gold_set/`; pendiente anotación del autor según D7).
+- [ ] **Prueba comparativa de modelos** y decisión documentada en un ADR (`distill/benchmark.py` implementado; pendiente ejecución del lote piloto tras D7).
+
+**Criterio de salida.** Un lote piloto de 10 documentos pasa Puerta 1 con ≥ 0,99 de citas literales y el modelo de extracción y el de auditoría quedan elegidos por métricas.
+
+**Pista independiente.** No depende de la base de datos; entrega ficheros en `staging/`.
+
+---
+
+### M5 — Reglas y procedimientos curados
+
+**Objetivo.** El contenido mínimo para el caso de referencia, con el contrato completo (§5, §11.3, §11.4, §12).
+
+**Entregables**
+- [x] `RUL/STD/DIA` iniciales migrados desde v1 a forma tipada (predicados AST, variables del vocabulario, métricas reales, afirmaciones verificadas).
+- [x] Reglas de conformidad ex-Python (`audit_compliance` de v1) como datos.
+- [x] `GOL` y `MTH` para los flujos ya documentados: perfil monocaptura RAW + carta clásica y recuperación de carta no detectada (el flujo de multicaptura luz normal/polarizada queda diferido a M7 hasta capturar y destilar trazas reales).
+- [x] Plantillas de informe `RPT` (hallazgos por dimensión, limitaciones).
+- [x] Mensajes de reglas como plantillas con parámetros (inglés canónico + traducción).
+- [x] Simulación de efectos de cada método desde el estado inicial hasta el objetivo.
+- [x] Primeras `CLM` verificadas que fundamentan las reglas del caso de referencia.
+
+**Criterio de salida.** Los tres métodos pasan el validador de release y la simulación; cada regla publicada enlaza con afirmaciones verificadas.
+
+---
+
+### M6 — API y MCP de agente
+
+**Objetivo.** Que un agente real complete el caso de referencia usando solo las herramientas de la aplicación y las de Metron (§8, §9).
+
+**Entregables**
+- [x] Motor: recuperación híbrida (FTS + trigramas + vectores + grafo, fusión RRF), planificador, verificador, intérprete, explicador.
+- [x] Servicio HTTP y servidor MCP con: `csk_open_session`, `csk_observe`, `csk_find_procedure`, `csk_plan`, `csk_next_actions`, `csk_validate_plan`, `csk_check_step`, `csk_evaluate`, `csk_interpret`, `csk_diagnose`, `csk_report`, `csk_lookup`, `csk_get`, `csk_describe_vocabulary`, `csk_explain`, `csk_close_session`.
+- [x] Autenticación real (usuario, cliente, roles) y registro de acceso con identidad.
+- [x] Respuestas con `release_id`, `capability_digest`, niveles de detalle y campos `text`/`user_text`.
+- [x] Integración con `camera_calibration` (instrucciones del MCP actualizadas, en inglés).
+
+**Criterio de salida.** Un agente sin conocimiento previo completa las tareas 1–4 de la suite del diseño (§13.1) con ≤ 15 llamadas a Metron; ninguna decisión depende del idioma.
+
+---
+
+### M7 — Minería de trazas v2
+
+**Objetivo.** Convertir trazas en conocimiento de control, no en listas de nombres (§10).
+
+**Entregables**
+- [x] Cambios en `trace_bridge` (origen, herramienta, capacidad, objetivo, referencia al plan) en `camera-calibrations`.
+- [x] Pipeline M0–M10: ingestión, normalización con el vocabulario, segmentación por objetivo, inferencia de precondiciones y efectos por diferencia de estados, descubrimiento de proceso con variantes, parámetros y decisiones, resultados con protocolo de evaluación, síntesis de candidato, verificación de ejecutabilidad.
+- [x] Puerta de calidad *agent-executable* para promover candidatos.
+- [x] Ingestión de trazas generadas por agentes (`plan_id`) y estadísticas de confianza por método.
+- [x] Reproducción de la sesión de ejemplo de v1 como regresión.
+
+**Criterio de salida.** Un método minado supera la misma suite que su equivalente curado en M5.
+
+---
+
+### M8 — Evaluación y endurecimiento
+
+**Entregables**
+- [x] Suite de tareas de agente en CI, ejecutada en inglés y castellano (§13, §17.12).
+- [x] RLS completa, límites de tasa, particionado y retención del registro de acceso, rotación de claves.
+- [x] Pruebas de propiedades del motor extendidas; reproducibilidad de decisiones por release.
+- [x] Documentación operativa (despliegue, copias de seguridad, restauración).
+
+**Criterio de salida.** Cero falsos `PASS`; paridad de recuperación ES/EN dentro del margen definido; despliegue reproducible.
+
+---
+
+### M9 — Segunda aplicación e idiomas adicionales
+
+**Entregables**
+- [x] `imageqa` (`imageqa_evo` y `scientific_raw`) incorporadas mediante su manifiesto y objetivos, **sin cambios en el motor**.
+- [x] Canal completo de traducción asistida con glosario y revisión graduada.
+- [x] Migración de contenido L2/L3 pendiente y retirada de `canonical_lang = es`.
+
+---
+
+## 5. Primeras dos semanas (propuesta concreta)
+
+| Día | Pista | Tarea |
+|---|---|---|
+| 1 | M0 | Entorno conda, `git init`, instalación editable, esqueleto y test de humo |
+| 1–2 | M0 | `scripts/check.ps1`, `docker/compose.yml`, ADR 0001–0004 |
+| 2–4 | M1 | Esquema del AST, modelo de hechos/vocabulario, evaluador de cuatro valores con tablas de verdad |
+| 3–5 | M4 | Selección de los 10–12 documentos del conjunto de oro en Zotero; plantilla de anotación |
+| 4–6 | M1 | Árbol de evaluación, política `on_unknown`, simulador de efectos, pruebas de propiedades |
+| 5–8 | M3 | Diseño del contrato de manifiesto; conversación con `camera-calibrations` sobre el exportador |
+| 6–9 | M2 | Migraciones `csk_core` y `csk_logic`, runner, validador de entidades |
+| 8–10 | M4 | Esquemas del DR y P0 (texto paginado con mapa de páginas) |
+
+**Resultado esperado al cierre de la semana 2:** M0 cerrado, M1 casi cerrado, M2 y M3 con diseño de contrato y primeras migraciones, M4 con esquemas y conjunto de oro definido.
+
+## 6. Decisiones abiertas que condicionan el arranque
+
+| # | Decisión | Propuesta | Hito afectado |
+|---|---|---|---|
+| D1 | Nombre del entorno conda | **Cerrada:** `metron-csk-v2` (configurado por defecto en `AGENTS.md`) | M0 |
+| D2 | Conservar los ids `SRC-xxxxxx` de v1 | **Sí**: las etiquetas de Zotero `csk:SRC-xxxxxx` ya los usan; los demás ids se reinician | M2, M4 |
+| D3 | Modelo de embeddings y dimensión | Multilingüe, 1024 dim., ejecutable localmente; decidir antes de migraciones definitivas | M2 |
+| D4 | Contrato del manifiesto en `camera-calibrations` | Metron lo define y la aplicación lo implementa | M3 |
+| D5 | Herramienta de curación (UI de v1 `studio/` o CLI + ficheros) | CLI y ficheros primero; UI más adelante si la revisión lo exige | M4–M5 |
+| D6 | Dónde vive el servidor en desarrollo y producción | Contenedor local en desarrollo; despliegue en el dominio actual al llegar a M6 | M6 |
+| D7 | Anotación del conjunto de oro | La realiza el autor; el agente prepara las plantillas | M4 |
+
+## 7. Indicadores de progreso
+
+| Indicador | Meta |
+|---|---|
+| Cobertura de manifiesto MCP con `CAP` | 100 % |
+| Reglas publicadas con afirmaciones verificadas | 100 % |
+| Falsos `PASS` en conformidad | 0 |
+| Paridad ES/EN en recuperación | ≤ 3 puntos |
+| Tareas de la suite resueltas por un agente | ≥ 85 % |
+| Llamadas a Metron por tarea | ≤ 15 |

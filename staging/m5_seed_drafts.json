@@ -1,0 +1,1404 @@
+{
+  "release_id": "m5-seed-drafts",
+  "channel": "staging",
+  "required_user_langs": [
+    "es"
+  ],
+  "entities": [
+    {
+      "entity_id": "RUL-000001",
+      "kind": "rule",
+      "slug": "white_patch_saturation_guard",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "White-patch saturation guard",
+      "summary": "Excludes white_preserving_ccm when brightest reference patch exhibits channel clipping.",
+      "body": {
+        "scope": "safety",
+        "predicate": {
+          "op": "eq",
+          "var": "saturated",
+          "value": true
+        },
+        "on_true": "exclude_white_preserving_ccm_and_warn",
+        "on_false": "allow_white_preserving_ccm",
+        "on_unknown": "block",
+        "severity": "warn",
+        "message_key": "rule.white_patch_saturation_guard",
+        "message_template": "White-preserving CCM is excluded because patch saturation was detected (saturated={saturated}).",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000002",
+      "kind": "rule",
+      "slug": "gram_ill_conditioning_ridge",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "Gram ill-conditioning Ridge trigger",
+      "summary": "Raises regularization to 0.01 and prioritizes regularized_ccm when Gram condition number > 1000.",
+      "body": {
+        "scope": "applicability",
+        "predicate": {
+          "op": "gt",
+          "var": "gram_condition_number",
+          "value": 1000.0
+        },
+        "on_true": "enforce_ridge_regularization_0_01",
+        "on_false": "allow_unregularized_ols",
+        "on_unknown": "warn",
+        "severity": "warn",
+        "message_key": "rule.gram_ill_conditioning_ridge",
+        "message_template": "Gram matrix is ill-conditioned (cond={gram_condition_number}); enforce Ridge regularization (lambda >= 0.01).",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000003",
+      "kind": "rule",
+      "slug": "overfitting_cv_train_divergence",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "device_characterization",
+        "colorimetry"
+      ],
+      "label": "CV vs Train overfitting detector",
+      "summary": "Flags overfitting when grouped CV ΔE00 / Train ΔE00 > 1.5 and CV - Train > 0.25.",
+      "body": {
+        "scope": "acceptance",
+        "predicate": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "var": "cv_delta_e00_mean",
+              "value": 1.5
+            },
+            {
+              "op": "lt",
+              "var": "train_delta_e00_mean",
+              "value": 1.0
+            }
+          ]
+        },
+        "on_true": "emit_overfitting_warning_and_reject_strict",
+        "on_false": "accept_generalization_gap",
+        "on_unknown": "ask",
+        "severity": "warn",
+        "message_key": "rule.overfitting_cv_train_divergence",
+        "message_template": "Grouped-CV mean ΔE00 ({cv_delta_e00_mean}) diverges from training mean ΔE00 ({train_delta_e00_mean}); inspect overfitting.",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000004",
+      "kind": "rule",
+      "slug": "exposure_homogeneity_gate",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "Exposure homogeneity gate",
+      "summary": "Rejects non-homogeneous models when max relative error across k in {0.25..4.0} >= 1e-6.",
+      "body": {
+        "scope": "compliance",
+        "predicate": {
+          "op": "lt",
+          "var": "exposure_homogeneity_max_rel_err",
+          "value": 1e-06
+        },
+        "on_true": "homogeneity_verified_for_dcp_and_heritage",
+        "on_false": "block_dcp_and_heritage_non_homogeneous",
+        "on_unknown": "block",
+        "severity": "block",
+        "message_key": "rule.exposure_homogeneity_gate",
+        "message_template": "Exposure homogeneity relative error ({exposure_homogeneity_max_rel_err}) must be below 1e-6 for DCP and heritage compliance.",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000005",
+      "kind": "rule",
+      "slug": "kish_neff_weight_collapse_floor",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "Kish N_eff minimum floor",
+      "summary": "Blocks adaptive/weighted refinement acceptance if Kish N_eff < 6.0.",
+      "body": {
+        "scope": "safety",
+        "predicate": {
+          "op": "ge",
+          "var": "kish_effective_sample_size",
+          "value": 6.0
+        },
+        "on_true": "effective_sample_size_sufficient",
+        "on_false": "block_weight_collapse",
+        "on_unknown": "block",
+        "severity": "block",
+        "message_key": "rule.kish_neff_weight_collapse_floor",
+        "message_template": "Kish effective sample size ({kish_effective_sample_size}) must be at least 6.0 to prevent weight collapse.",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000006",
+      "kind": "rule",
+      "slug": "hexahedral_jacobian_folding_check",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "profile_engineering"
+      ],
+      "label": "3D LUT hexahedral non-folding check",
+      "summary": "Flags topological folding whenever Bernstein-bounded minimum Jacobian determinant <= 0.",
+      "body": {
+        "scope": "safety",
+        "predicate": {
+          "op": "gt",
+          "var": "jacobian_min_det",
+          "value": 0.0
+        },
+        "on_true": "lut_orientation_preserving",
+        "on_false": "flag_non_invertible_lut",
+        "on_unknown": "block",
+        "severity": "error",
+        "message_key": "rule.hexahedral_jacobian_folding_check",
+        "message_template": "3D LUT minimum Jacobian determinant ({jacobian_min_det}) must be strictly positive to avoid topological folding.",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000007",
+      "kind": "rule",
+      "slug": "cgats_metadata_completeness_check",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "CGATS metadata completeness check",
+      "summary": "Returns unknown/incomplete when illuminant, observer, or XYZ scale is undeclared in CGATS.",
+      "body": {
+        "scope": "compliance",
+        "predicate": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "var": "illuminant_declared",
+              "value": true
+            },
+            {
+              "op": "eq",
+              "var": "observer_declared",
+              "value": true
+            },
+            {
+              "op": "eq",
+              "var": "xyz_scale_declared",
+              "value": true
+            }
+          ]
+        },
+        "on_true": "cgats_metadata_complete",
+        "on_false": "block_silent_inference",
+        "on_unknown": "block",
+        "severity": "block",
+        "message_key": "rule.cgats_metadata_completeness_check",
+        "message_template": "CGATS reference must explicitly declare illuminant ({illuminant_declared}), observer ({observer_declared}), and XYZ scale ({xyz_scale_declared}).",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000008",
+      "kind": "rule",
+      "slug": "multicapture_dolp_physical_bounds",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "core_science",
+        "heritage_compliance_kaas"
+      ],
+      "domains": [
+        "multicapture_optics"
+      ],
+      "label": "Multicapture DoLP physical bounds",
+      "summary": "Flags unphysical polarization state when Degree of Linear Polarization DoLP > 1.0.",
+      "body": {
+        "scope": "safety",
+        "predicate": {
+          "op": "le",
+          "var": "dolp_max",
+          "value": 1.0
+        },
+        "on_true": "dolp_within_physical_bounds",
+        "on_false": "abstain_polarimetric_inversion",
+        "on_unknown": "ask",
+        "severity": "block",
+        "message_key": "rule.multicapture_dolp_physical_bounds",
+        "message_template": "Maximum degree of linear polarization (dolp_max={dolp_max}) must not exceed 1.0.",
+        "std_entity": null,
+        "grounds": []
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000001",
+      "kind": "diagnostic",
+      "slug": "dark_patch_reference_mismatch",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry",
+        "cultural_heritage_compliance"
+      ],
+      "label": "Dark semi-gloss patch CGATS mismatch",
+      "summary": "Concentrated ΔE00 errors in black/dark semi-gloss patches caused by generic manufacturer table vs physical chart.",
+      "body": {
+        "symptoms": [
+          "Concentrated ΔE00 errors in dark and semi-gloss patches"
+        ],
+        "causes": [
+          "generic_cgats_reference_table",
+          "specular_glare_on_dark_patches"
+        ],
+        "discriminating_checks": [
+          "Compare measured dark patch L* against batch-measured CGATS reference vs generic table"
+        ],
+        "remedies": [
+          "Load batch-specific CGATS reference or inspect capture specular geometry"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000002",
+      "kind": "diagnostic",
+      "slug": "exposure_dependent_hue_shift",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "Exposure-dependent hue/chroma shift",
+      "summary": "Hue/chroma drift across exposure brackets caused by selecting a non-homogeneous model (PCC/LUT3D/KPLS) or unlinearized input.",
+      "body": {
+        "symptoms": [
+          "Hue or chroma drift across exposure brackets"
+        ],
+        "causes": [
+          "non_homogeneous_model_selected",
+          "unlinearized_input_data"
+        ],
+        "discriminating_checks": [
+          "Evaluate exposure_homogeneity_max_rel_err across exposure-scaled test vectors"
+        ],
+        "remedies": [
+          "Switch to a homogeneous linear/matrix model or linearize Stage 01 input"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000003",
+      "kind": "diagnostic",
+      "slug": "spatial_irradiance_gradient",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "radiometry",
+        "device_characterization"
+      ],
+      "label": "Spatial irradiance gradient contamination",
+      "summary": "Regressor learns spurious spatial shading coupled to patch position when flat-field correction is omitted.",
+      "body": {
+        "symptoms": [
+          "Spurious spatial shading learned as colorimetric correction"
+        ],
+        "causes": [
+          "missing_flat_field_correction",
+          "non_uniform_illumination"
+        ],
+        "discriminating_checks": [
+          "Run Stage 05 virtual flat-field uniformity check and inspect uniformity_delta_l_max"
+        ],
+        "remedies": [
+          "Apply flat-field illumination correction before Stage 07 fitting"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000004",
+      "kind": "diagnostic",
+      "slug": "white_clipping_anchor_bias",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "White-clipping neutral anchor bias",
+      "summary": "Global matrix skew caused by enforcing white-point constraint on a channel-clipped white patch.",
+      "body": {
+        "symptoms": [
+          "Global matrix skew toward clipped white patch"
+        ],
+        "causes": [
+          "white_patch_channel_clipping",
+          "overexposed_capture"
+        ],
+        "discriminating_checks": [
+          "Inspect per-channel raw values of brightest patch and check saturated flag"
+        ],
+        "remedies": [
+          "Exclude white_preserving_ccm and re-capture with lower exposure"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000005",
+      "kind": "diagnostic",
+      "slug": "small_sample_overfitting",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "device_characterization"
+      ],
+      "label": "Small-sample polynomial overfitting",
+      "summary": "Low training ΔE00 paired with degraded grouped-CV ΔE00 due to excessive polynomial degree vs unique patch count.",
+      "body": {
+        "symptoms": [
+          "Low training ΔE00 paired with high grouped cross-validation ΔE00"
+        ],
+        "causes": [
+          "excessive_polynomial_degree",
+          "insufficient_unique_patches"
+        ],
+        "discriminating_checks": [
+          "Compare train_delta_e00_mean vs cv_delta_e00_mean and check gram_condition_number"
+        ],
+        "remedies": [
+          "Reduce model degree or enable Ridge regularization"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000006",
+      "kind": "diagnostic",
+      "slug": "lut_topological_folding",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "profile_engineering"
+      ],
+      "label": "3D LUT cell inversion / topological folding",
+      "summary": "Non-monotonic LUT region causing color reversals and failed round-trip inversion.",
+      "body": {
+        "symptoms": [
+          "Color reversals or failed round-trip LUT inversion"
+        ],
+        "causes": [
+          "negative_lut_jacobian_determinant",
+          "overfitted_3d_lut"
+        ],
+        "discriminating_checks": [
+          "Compute minimum 3D LUT Jacobian determinant (jacobian_min_det <= 0)"
+        ],
+        "remedies": [
+          "Increase smoothness regularization or fall back to monotonic 3x3 + 1D TRC"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000007",
+      "kind": "diagnostic",
+      "slug": "cross_polarization_spectral_shift",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "multicapture_optics",
+        "colorimetry"
+      ],
+      "label": "Cross-polarization spectral transmittance shift",
+      "summary": "Residual chromatic bias in polarized capture due to polarizer spectral transmittance or DoLP > 1 anomaly.",
+      "body": {
+        "symptoms": [
+          "Chromatic bias in polarized fusion or DoLP > 1.0"
+        ],
+        "causes": [
+          "polarizer_spectral_transmittance_shift",
+          "polarimetric_registration_or_clipping"
+        ],
+        "discriminating_checks": [
+          "Inspect dolp_max and compare normal vs parallel/crossed neutral-patch chromaticity"
+        ],
+        "remedies": [
+          "Abstain polarimetric inversion if dolp_max > 1.0 or calibrate polarizer white"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000008",
+      "kind": "diagnostic",
+      "slug": "acr_black_render_curve_mismatch",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "pro_calibration",
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "profile_engineering"
+      ],
+      "label": "External renderer tone-curve / BlackRender mismatch",
+      "summary": "Color discrepancy between linear model evaluation and ACR/Lightroom output caused by non-linear ProfileToneCurve or DefaultBlackRender.",
+      "body": {
+        "symptoms": [
+          "Color discrepancy between linear validation and ACR/Lightroom rendering"
+        ],
+        "causes": [
+          "nonlinear_profile_tone_curve",
+          "default_black_render_offset"
+        ],
+        "discriminating_checks": [
+          "Compare linear Stage 08 evaluation against Stage 08b tone-curve rendered target"
+        ],
+        "remedies": [
+          "Inspect ProfileToneCurve and DefaultBlackRender tags in DCP export"
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "STD-000001",
+      "kind": "standard",
+      "slug": "iso_19264_1_2021_compliance",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "heritage_compliance_kaas",
+        "imageqa_pro",
+        "enterprise_oem"
+      ],
+      "domains": [
+        "cultural_heritage_compliance",
+        "colorimetry",
+        "spatial_image_quality"
+      ],
+      "label": "ISO 19264-1:2021 Archiving Compliance Pack",
+      "summary": "Requires ΔE00 with lightness weighting SL=1 and full imaging-chain target evaluation.",
+      "body": {
+        "authority_body": "ISO",
+        "edition_year": 2021,
+        "quality_tiers": [
+          "Level_A",
+          "Level_B",
+          "Level_C"
+        ],
+        "applicability_conditions": [
+          "Requires ΔE00 with lightness weighting SL=1 and full imaging-chain target evaluation."
+        ],
+        "rule_bindings": [
+          "RUL-000003",
+          "RUL-000004",
+          "RUL-000007"
+        ],
+        "non_equivalence_warnings": [
+          "Isolated 3x3 matrix fit error never certifies full standard compliance."
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "STD-000002",
+      "kind": "standard",
+      "slug": "fadgi_2023_3rd_ed_compliance",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "heritage_compliance_kaas",
+        "imageqa_pro",
+        "enterprise_oem"
+      ],
+      "domains": [
+        "cultural_heritage_compliance",
+        "colorimetry",
+        "spatial_image_quality"
+      ],
+      "label": "FADGI 2023 (3rd Ed.) Compliance Pack",
+      "summary": "Material-category dependent tolerances (bound, unbound, paintings, film) across color, OECF, and uniformity.",
+      "body": {
+        "authority_body": "FADGI",
+        "edition_year": 2023,
+        "quality_tiers": [
+          "4_Star",
+          "3_Star",
+          "2_Star",
+          "1_Star"
+        ],
+        "applicability_conditions": [
+          "Material-category dependent tolerances (bound, unbound, paintings, film) across color, OECF, and uniformity."
+        ],
+        "rule_bindings": [
+          "RUL-000003",
+          "RUL-000004",
+          "RUL-000007"
+        ],
+        "non_equivalence_warnings": [
+          "Isolated 3x3 matrix fit error never certifies full standard compliance."
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "STD-000003",
+      "kind": "standard",
+      "slug": "metamorfoze_preservation_compliance",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "draft",
+      "visibility": "licensed",
+      "exposure": "eval_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "heritage_compliance_kaas",
+        "imageqa_pro",
+        "enterprise_oem"
+      ],
+      "domains": [
+        "cultural_heritage_compliance",
+        "colorimetry",
+        "spatial_image_quality"
+      ],
+      "label": "Metamorfoze Preservation Imaging Compliance Pack",
+      "summary": "Distinguishes v1.0 (2012, CIE76) from v2.0 (2025) thresholds without mixing editions.",
+      "body": {
+        "authority_body": "Metamorfoze",
+        "edition_year": 2012,
+        "quality_tiers": [
+          "Strict",
+          "Light",
+          "Extra_Light"
+        ],
+        "applicability_conditions": [
+          "Distinguishes v1.0 (2012, CIE76) from v2.0 (2025) thresholds without mixing editions."
+        ],
+        "rule_bindings": [
+          "RUL-000003",
+          "RUL-000004",
+          "RUL-000007"
+        ],
+        "non_equivalence_warnings": [
+          "Isolated 3x3 matrix fit error never certifies full standard compliance."
+        ]
+      },
+      "review": {
+        "verification_level": "pending_visual_check"
+      },
+      "ip_clearance": "proprietary_formalization"
+    }
+  ],
+  "translations": [
+    {
+      "entity_id": "RUL-000001",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Se excluye el ajuste white_preserving_ccm porque se detectó saturación en parches (saturated={saturated}).",
+      "translated_from_sha": "ce33146d893a87acbc86bcf1ef654988b40b13f1d5366c2cb277a14794214c6d",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000001",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Guarda de saturación en parche blanco",
+      "translated_from_sha": "6d588bbc2bb2dac6175d51dc327060844e04ddba489c7a07e0fd3a8668247993",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000001",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Excluye white_preserving_ccm cuando el parche más brillante presenta recorte de canal.",
+      "translated_from_sha": "6c7a34a406c77f9e06578e507d39ab290a170e51ea9cb5a9d8d6e2d3aa94c95c",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000002",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "La matriz de Gram está mal condicionada (cond={gram_condition_number}); aplicar regularización Ridge (lambda >= 0.01).",
+      "translated_from_sha": "f5b59eb500834081174697c88d8e8ec20f0278cca314ea1c9847a35dde249620",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000002",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Disparador Ridge por mal condicionamiento de Gram",
+      "translated_from_sha": "c9c716982eed3632dd27de3b799515e85e9110a9e0caa28ab37a5bb295b176d6",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000002",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Eleva la regularización a 0.01 y prioriza regularized_ccm cuando el número de condición de Gram > 1000.",
+      "translated_from_sha": "f24b11bc0f92e88d4737554309cd148508ddd831cb78830e09ed7d8b39c99a76",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000003",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "El ΔE00 medio en validación cruzada ({cv_delta_e00_mean}) diverge del de entrenamiento ({train_delta_e00_mean}); revisar sobreajuste.",
+      "translated_from_sha": "ac0345c473afacd8a835bc2f45490a1f178ac6d2ed1681f19000f0d8c5d059c4",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000003",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Detector de sobreajuste CV frente a Train",
+      "translated_from_sha": "80387bdcdd229f38e9f78901f1bfee27f71906f2b9648b1f42becc42b7ea4214",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000003",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Marca sobreajuste cuando CV ΔE00 / Train ΔE00 > 1.5 y CV - Train > 0.25.",
+      "translated_from_sha": "b3f43a4219531be93cbab933684f1a49593cd39282d2c94ddcee3a1c4202a5d8",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000004",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "El error relativo de homogeneidad de exposición ({exposure_homogeneity_max_rel_err}) debe ser inferior a 1e-6 para DCP y conformidad patrimonial.",
+      "translated_from_sha": "7ba602ecbfbf2eb69e55201d8a534686aaca38fd3e59c7241f55ca807143a604",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000004",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Compuerta de homogeneidad frente a exposición",
+      "translated_from_sha": "101e5aa5da3292ed21187fbe5c2f6c50c7e00704e5e427df0780600aef8f1fd9",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000004",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Rechaza modelos no homogéneos cuando el error relativo máximo en k in {0.25..4.0} >= 1e-6.",
+      "translated_from_sha": "e7bee960026bd57904f353d86cb2b5dbb9bb3a222560934cd0a61bde06db78fc",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000005",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "El tamaño muestral efectivo de Kish ({kish_effective_sample_size}) debe ser al menos 6.0 para evitar colapso de pesos.",
+      "translated_from_sha": "1337d17b314e8709432243753f242ecfcc3446f7e22308cd6db8d982017768d6",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000005",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Suelo mínimo de tamaño efectivo Kish N_eff",
+      "translated_from_sha": "c367146c4569e76afe9d89a1efe6e2d6f4c63a76a9b6cb60d71783ec25f42592",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000005",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Bloquea la aceptación de refinamiento ponderado si Kish N_eff < 6.0.",
+      "translated_from_sha": "00bfa9394aa177893da37584b53003c16f0a6fc55cd67cae3452b633ed768ed0",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000006",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "El determinante jacobiano mínimo de la LUT 3D ({jacobian_min_det}) debe ser estrictamente positivo para evitar plegamiento topológico.",
+      "translated_from_sha": "0ff91db2bace552e9185383458c98778b3f517256e0764bc1da0687c4285d721",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000006",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Comprobación de no plegamiento Jacobiano en LUT 3D",
+      "translated_from_sha": "7e2bdf4dc570916137aa63f6448d9b30460d700b60b54bc3754ee2fe26a61491",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000006",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Marca plegamiento topológico cuando el determinante mínimo del Jacobiano acotado por Bernstein <= 0.",
+      "translated_from_sha": "9f059b97a3531ab59732b593805af5056172a013cbc447ef93ba285f85562d06",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000007",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "La referencia CGATS debe declarar explícitamente iluminante ({illuminant_declared}), observador ({observer_declared}) y escala XYZ ({xyz_scale_declared}).",
+      "translated_from_sha": "33bca96a93a3d08878ce8ce827d0103bc92b1cb25da2c8e340b5844d90f184aa",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000007",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Comprobación de completitud de metadatos CGATS",
+      "translated_from_sha": "390189ef134ab3890344a3ed0340cf4adbc2f4401ac374fe98dcaeb2217f266a",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000007",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Devuelve unknown/incompleto cuando iluminante, observador o escala XYZ faltan en el CGATS.",
+      "translated_from_sha": "4a3954d654ea872d3616615ed0029480018b5b9625ac60f9615d2dfb5f821f91",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000008",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "El grado máximo de polarización lineal (dolp_max={dolp_max}) no debe superar 1.0.",
+      "translated_from_sha": "bd88c2750303283c3e483bdff12f83985d2fa4e91ec6dbbafa9a31a344aaaaef",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000008",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Límites físicos de DoLP en multicaptura",
+      "translated_from_sha": "81be5f00a1bd6ddaea2b61d61711ed2eed2538ed5e8122206cc929e9515b773a",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000008",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Marca estado polarimétrico no físico cuando el Grado de Polarización Lineal DoLP > 1.0.",
+      "translated_from_sha": "842edd1f7c7cbcace27f1c93104fda37af2066b44d4dc33a78325fabfab4e2f8",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000001",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Discrepancia en parches oscuros por referencia CGATS genérica",
+      "translated_from_sha": "eb4f8da111cb9491092979961506a302ba55923700b0ce850c383bc5cbe5050c",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000001",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Errores ΔE00 concentrados en parches oscuros semibrillantes por tabla genérica frente a carta física.",
+      "translated_from_sha": "e7ffcac1be3c0e85a1a77fafb0ae70ea93a344bbba315f64e4679c641b778ebb",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000002",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Deriva cromática dependiente de la exposición",
+      "translated_from_sha": "f6108f631e605b4aab67b0447c6ea54b8431c6fdd9ef6cb6cb3d74fb625c71d5",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000002",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Deriva de tono/croma entre exposiciones por uso de modelo no homogéneo o entrada no linealizada.",
+      "translated_from_sha": "26bef6fc60c3b39c810b568a157547ba7eab6163d3f960b93afff6e851b8284e",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000003",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Contaminación por gradiente espacial de irradiancia",
+      "translated_from_sha": "cee53a3fc67777897409a0a56ff32ff872aa597cdde0359fdb8d4a6fb7f1e91e",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000003",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "El regresor aprende sombreado espacial espurio ligado a la posición al omitir corrección flat-field.",
+      "translated_from_sha": "ea527f9f70f642a7478e1260dc8a84327c0498e7e5d60f5056a2131e3c8f8a02",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000004",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Sesgo de anclaje neutro por recorte en blancos",
+      "translated_from_sha": "5f26c08c04e1d0802cf431aeff22f4487098e4d47fa622fe1da75189361d8357",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000004",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Desviación global de la matriz al forzar restricción de blanco sobre un parche saturado.",
+      "translated_from_sha": "a37c75038d569078d209391ca7be9b50c5b9ddbef5ea6b067bec11ed01f2a351",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000005",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Sobreajuste polinómico con muestra insuficiente",
+      "translated_from_sha": "ecbbfd00ee85a7799692fc611965f9e648db333df55098a5fe8025c2d5d3cf2a",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000005",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Bajo ΔE00 en entrenamiento con degradación en CV agrupada por exceso de grado frente a parches únicos.",
+      "translated_from_sha": "ea972de479ca8f82634c6d3e9ba836e7842cc907f96998bc8f91fdb0e5e605ad",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000006",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Plegamiento topológico e inversión de celda en LUT 3D",
+      "translated_from_sha": "8ccc5e9963f1a1b4dff2ba67c351da29d29d38cdecf1d978337eb3a3ab5f04b6",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000006",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Región no monótona en LUT 3D que provoca inversiones de color y fallo en round-trip.",
+      "translated_from_sha": "d533b5fc493996d657bbc395a27da8cecd6ca2915ced12f4188130a8bb62ffc1",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000007",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Deriva espectral por polarización cruzada",
+      "translated_from_sha": "054dd225285a3a06fb2c6992087c143f85a2bcf5ca376af56b287025cee35db3",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000007",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Sesgo cromático residual en captura polarizada por transmitancia espectral del polarizador o DoLP > 1.",
+      "translated_from_sha": "ad21c97241d1dec159d849bbff0e024e77f4bf62d1b18c94cf1b153c67152ce4",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000008",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Desajuste por curva tonal / DefaultBlackRender en revelador externo",
+      "translated_from_sha": "ce411911f5bd1681226e7801cd37b94dd7433d665129af5083ecfcfdfb61fc35",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "DIA-000008",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Discrepancia entre evaluación lineal y salida ACR/Lightroom por ProfileToneCurve no lineal o DefaultBlackRender.",
+      "translated_from_sha": "ed0e5d3f42368d39382a5d596077b8799e5426dc34ea9262bb85069c6e81318e",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000001",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Paquete Normativo ISO 19264-1:2021 (Archivo)",
+      "translated_from_sha": "236d75dc389f30507d28fe572f2e19e16118b88efecd83af8194e1ef77aa3180",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000001",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Exige ΔE00 con ponderación de claridad SL=1 y evaluación sobre cadena completa en carta.",
+      "translated_from_sha": "750c310afe9e3a330a29ae5cdcf86240dd87edaa8db8d8f40f10dba5334b1a02",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000002",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Paquete Normativo FADGI 2023 (3.ª Edición)",
+      "translated_from_sha": "89fe6fe1e658f054f4adbca387c7e8d9b878a8ea6b4cff95309f369f983562ce",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000002",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Tolerancias dependientes de categoría material en color, OECF y uniformidad.",
+      "translated_from_sha": "3dabbaf6dfc3ce62f7cb606871c08cc7d63ec88b0f387cff02bef62cfcccfe16",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000003",
+      "version": "1.0.0",
+      "field": "label",
+      "lang": "es",
+      "text": "Paquete Normativo Metamorfoze (Patrimonio)",
+      "translated_from_sha": "2eec8ef5dabcf36c0f42da7119d069f1906f21a898b906d2d11124bd01ec330a",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "STD-000003",
+      "version": "1.0.0",
+      "field": "summary",
+      "lang": "es",
+      "text": "Distingue umbrales de edición v1.0 (2012, CIE76) frente a v2.0 (2025) sin mezclar ediciones.",
+      "translated_from_sha": "82e5b14e7adfc90bda88e38477d3e04dfd958d4dd6cdc33ec7b382e9ab1acf36",
+      "method": "machine_draft",
+      "reviewer": null,
+      "reviewed_at": null,
+      "glossary_version": "1.0.0"
+    }
+  ]
+}

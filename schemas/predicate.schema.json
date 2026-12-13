@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metron-csk.local/schemas/predicate.schema.json",
+  "title": "Metron CSK v2 Predicate AST",
+  "description": "Closed-operator four-valued predicate AST schema (design §7.1, ADR 0003).",
+  "$ref": "#/$defs/predicate",
+  "$defs": {
+    "varName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]*$"
+    },
+    "scalar": {
+      "type": ["boolean", "integer", "number", "string"]
+    },
+    "number": {
+      "type": ["integer", "number"]
+    },
+    "predicate": {
+      "oneOf": [
+        { "$ref": "#/$defs/andOp" },
+        { "$ref": "#/$defs/orOp" },
+        { "$ref": "#/$defs/notOp" },
+        { "$ref": "#/$defs/impliesOp" },
+        { "$ref": "#/$defs/eqOp" },
+        { "$ref": "#/$defs/neOp" },
+        { "$ref": "#/$defs/ltOp" },
+        { "$ref": "#/$defs/leOp" },
+        { "$ref": "#/$defs/gtOp" },
+        { "$ref": "#/$defs/geOp" },
+        { "$ref": "#/$defs/inOp" },
+        { "$ref": "#/$defs/betweenOp" },
+        { "$ref": "#/$defs/existsOp" },
+        { "$ref": "#/$defs/existsDistinctOp" },
+        { "$ref": "#/$defs/countOp" },
+        { "$ref": "#/$defs/allOp" },
+        { "$ref": "#/$defs/anyOp" }
+      ]
+    },
+    "andOp": {
+      "type": "object",
+      "required": ["op", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "and" },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/predicate" }
+        }
+      }
+    },
+    "orOp": {
+      "type": "object",
+      "required": ["op", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "or" },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/predicate" }
+        }
+      }
+    },
+    "notOp": {
+      "type": "object",
+      "required": ["op", "arg"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "not" },
+        "arg": { "$ref": "#/$defs/predicate" }
+      }
+    },
+    "impliesOp": {
+      "type": "object",
+      "required": ["op", "if", "then"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "implies" },
+        "if": { "$ref": "#/$defs/predicate" },
+        "then": { "$ref": "#/$defs/predicate" }
+      }
+    },
+    "eqOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "eq" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/scalar" }
+      }
+    },
+    "neOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "ne" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/scalar" }
+      }
+    },
+    "ltOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "lt" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/number" }
+      }
+    },
+    "leOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "le" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/number" }
+      }
+    },
+    "gtOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "gt" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/number" }
+      }
+    },
+    "geOp": {
+      "type": "object",
+      "required": ["op", "var", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "ge" },
+        "var": { "$ref": "#/$defs/varName" },
+        "value": { "$ref": "#/$defs/number" }
+      }
+    },
+    "inOp": {
+      "type": "object",
+      "required": ["op", "var", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "in" },
+        "var": { "$ref": "#/$defs/varName" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/scalar" }
+        }
+      }
+    },
+    "betweenOp": {
+      "type": "object",
+      "required": ["op", "var", "min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "between" },
+        "var": { "$ref": "#/$defs/varName" },
+        "min": { "$ref": "#/$defs/number" },
+        "max": { "$ref": "#/$defs/number" },
+        "inclusive": { "type": "boolean", "default": true }
+      }
+    },
+    "existsOp": {
+      "type": "object",
+      "required": ["op", "var"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "exists" },
+        "var": { "$ref": "#/$defs/varName" }
+      }
+    },
+    "existsDistinctOp": {
+      "type": "object",
+      "required": ["op", "var"],
+      "anyOf": [
+        { "required": ["min"] },
+        { "required": ["max"] }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "exists_distinct" },
+        "var": { "$ref": "#/$defs/varName" },
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "countOp": {
+      "type": "object",
+      "required": ["op", "var"],
+      "anyOf": [
+        { "required": ["min"] },
+        { "required": ["max"] }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "count" },
+        "var": { "$ref": "#/$defs/varName" },
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 },
+        "where": { "$ref": "#/$defs/predicate" }
+      }
+    },
+    "allOp": {
+      "type": "object",
+      "required": ["op", "var", "predicate"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "all" },
+        "var": { "$ref": "#/$defs/varName" },
+        "predicate": { "$ref": "#/$defs/predicate" }
+      }
+    },
+    "anyOp": {
+      "type": "object",
+      "required": ["op", "var", "predicate"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "any" },
+        "var": { "$ref": "#/$defs/varName" },
+        "predicate": { "$ref": "#/$defs/predicate" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metron-csk"
+version = "0.0.1"
+description = "Metron CSK v2 — knowledge, rules and procedures service for autonomous laboratory agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9.0",
+    "jsonschema>=4.23.0",
+    "pyyaml>=6.0.2",
+    "psycopg[binary,pool]>=3.2.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115.0", "uvicorn>=0.32.0", "mcp>=1.0.0"]
+distill = ["pymupdf>=1.25.0", "pint>=0.24"]
+mining = ["polars>=1.0.0", "pyarrow>=17.0.0", "duckdb>=1.1.0", "networkx>=3.4"]
+dev = ["pytest>=8.3.0", "hypothesis>=6.112.0", "ruff>=0.7.0", "mypy>=1.13.0", "types-PyYAML", "types-jsonschema"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/metron_csk/logic", "src/metron_csk/store", "src/metron_csk/capabilities", "src/metron_csk/i18n", "src/metron_csk/distill"]

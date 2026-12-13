@@ -1,0 +1,21 @@
+services:
+  metron-csk-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: metron-csk-v2-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+      METRON_CSK_AUTH_SECRET: "${METRON_CSK_AUTH_SECRET}"
+      METRON_CSK_AUTH_SECRETS: "${METRON_CSK_AUTH_SECRETS:-}"
+      METRON_CSK_CHANNEL: "${METRON_CSK_CHANNEL:-production}"
+      METRON_CSK_RATE_LIMIT: "${METRON_CSK_RATE_LIMIT:-120}"
+      METRON_CSK_ALLOW_INMEMORY: "${METRON_CSK_ALLOW_INMEMORY:-0}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

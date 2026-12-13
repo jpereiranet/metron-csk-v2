@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metron-csk.local/schemas/capability-manifest.schema.json",
+  "title": "Metron CSK v2 Application Capability Manifest",
+  "description": "Exported MCP tool capability manifest and digest for an application (design §11.1, milestone M3).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "app_id",
+    "app_version",
+    "capability_digest",
+    "tools"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "app_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "app_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "capability_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "generated_at": {
+      "type": ["string", "null"]
+    },
+    "ui_catalog": {
+      "type": "object",
+      "required": ["default_lang", "supported_langs", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "default_lang": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "supported_langs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ui_id",
+              "context",
+              "stage_key",
+              "kind",
+              "label_en",
+              "translations"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ui_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+              },
+              "context": { "type": "string", "minLength": 1 },
+              "stage_key": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 },
+              "label_en": { "type": "string", "minLength": 1 },
+              "translations": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
+              "mcp_tools": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+              },
+              "help_anchor": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "tool_name",
+          "description",
+          "stage",
+          "read_only",
+          "autonomy",
+          "idempotent",
+          "input_schema",
+          "output_schema",
+          "reads_writes",
+          "outputs",
+          "errors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "read_only": {
+            "type": "boolean"
+          },
+          "autonomy": {
+            "type": "string",
+            "enum": ["read_only", "reversible", "irreversible", "user_gate"]
+          },
+          "idempotent": {
+            "type": "boolean"
+          },
+          "app_version_range": {
+            "type": "string",
+            "minLength": 1
+          },
+          "est_cost": {
+            "type": ["string", "null"]
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "product_modules": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "ui_element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+            }
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["public", "licensed", "internal"]
+          },
+          "exposure": {
+            "type": "string",
+            "enum": ["full", "bounded", "decision_only", "eval_only"]
+          },
+          "input_schema": {
+            "type": "object"
+          },
+          "output_schema": {
+            "type": "object"
+          },
+          "reads_writes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["var_name", "mode"],
+              "additionalProperties": false,
+              "properties": {
+                "var_name": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" },
+                "mode": { "type": "string", "enum": ["reads", "requires", "writes", "clears"] }
+              }
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["json_path", "var_name"],
+              "additionalProperties": false,
+              "properties": {
+                "json_path": { "type": "string", "minLength": 1 },
+                "var_name": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" },
+                "metric_id": { "type": ["string", "null"], "pattern": "^MET-[0-9]{6}$" }
+              }
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["error_code", "meaning"],
+              "additionalProperties": false,
+              "properties": {
+                "error_code": { "type": "string", "minLength": 1 },
+                "meaning": { "type": "string", "minLength": 1 },
+                "remedy": { "type": ["object", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

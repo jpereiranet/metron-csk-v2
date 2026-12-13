@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metron-csk.local/schemas/release.schema.json",
+  "title": "Metron CSK v2 Release Bundle",
+  "description": "Release bundle schema validated before atomic publication (milestone M2).",
+  "type": "object",
+  "required": ["release_id", "channel", "entities"],
+  "additionalProperties": false,
+  "properties": {
+    "release_id": { "type": "string", "minLength": 1 },
+    "channel": { "type": "string", "enum": ["staging", "production"] },
+    "git_sha": { "type": ["string", "null"] },
+    "capability_digest": { "type": ["string", "null"] },
+    "required_user_langs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" }
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "./entity.schema.json" }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["src_id", "rel_type", "dst_id"],
+        "additionalProperties": false,
+        "properties": {
+          "src_id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{6}$" },
+          "rel_type": { "type": "string", "minLength": 1 },
+          "dst_id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{6}$" },
+          "attrs": { "type": "object" }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "version", "layer", "doc_type", "canonical_lang", "status", "visibility", "verification_level", "frontmatter"],
+        "properties": {
+          "document_id": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "enum": ["L2", "L3", "L4"] },
+          "doc_type": { "type": "string", "minLength": 1 },
+          "canonical_lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "status": { "type": "string", "enum": ["draft", "in_review", "reviewed", "published", "deprecated"] },
+          "visibility": { "type": "string", "enum": ["public", "licensed", "internal"] },
+          "product_modules": { "type": "array", "items": { "type": "string" } },
+          "source_id": { "type": ["string", "null"] },
+          "verification_level": { "type": "string", "minLength": 1 },
+          "frontmatter": { "type": "object" }
+        }
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "document_id", "doc_version", "anchor_id", "language", "ordinal", "content"],
+        "properties": {
+          "chunk_id": { "type": "string", "minLength": 1 },
+          "document_id": { "type": "string", "minLength": 1 },
+          "doc_version": { "type": "string", "minLength": 1 },
+          "anchor_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "translation_of": { "type": ["string", "null"] },
+          "translated_from_sha": { "type": ["string", "null"] },
+          "heading": { "type": ["string", "null"] },
+          "ordinal": { "type": "integer", "minimum": 0 },
+          "content": { "type": "string" },
+          "printed_locator": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "claim_kind", "canonical_lang", "statement", "locator", "verification_level"],
+        "properties": {
+          "claim_id": { "type": "string", "pattern": "^CLM-[0-9]{6}$" },
+          "chunk_id": { "type": ["string", "null"] },
+          "claim_kind": {
+            "type": "string",
+            "enum": ["threshold", "convention", "precondition", "limitation", "definition", "procedure_hint"]
+          },
+          "canonical_lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "statement": { "type": "string", "minLength": 1 },
+          "formal": { "type": ["object", "null"] },
+          "locator": { "type": "string", "minLength": 1 },
+          "verification_level": { "type": "string", "enum": ["pending_visual_check", "verified"] }
+        }
+      }
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "version",
+          "field",
+          "lang",
+          "text",
+          "translated_from_sha",
+          "method",
+          "glossary_version"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{6}$" },
+          "version": { "type": "string", "minLength": 1 },
+          "field": { "type": "string", "minLength": 1 },
+          "lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "text": { "type": "string", "minLength": 1 },
+          "translated_from_sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "method": { "type": "string", "enum": ["human", "machine_reviewed", "machine_draft"] },
+          "reviewer": { "type": ["string", "null"] },
+          "reviewed_at": { "type": ["string", "null"] },
+          "glossary_version": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term_id", "lang", "term", "kind"],
+        "properties": {
+          "term_id": { "type": "string", "minLength": 1 },
+          "entity_id": { "type": ["string", "null"], "pattern": "^[A-Z]{3}-[0-9]{6}$" },
+          "lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "term": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["preferred", "alias", "deprecated", "abbreviation"] },
+          "definition": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "lang", "alias"],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{6}$" },
+          "lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "alias": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

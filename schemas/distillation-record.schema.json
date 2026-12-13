@@ -1,0 +1,513 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metron-csk.local/schemas/distillation-record.schema.json",
+  "title": "Metron CSK v2 Distillation Record (DR v1)",
+  "description": "Modular structured scientific literature extraction record (design §18.4).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_id",
+    "module_a",
+    "module_b",
+    "module_c",
+    "module_d",
+    "module_e"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "source_id": { "type": "string", "pattern": "^SRC-[0-9]{6}$" },
+    "module_a": { "$ref": "#/$defs/moduleA" },
+    "module_b": { "$ref": "#/$defs/moduleB" },
+    "module_c": { "$ref": "#/$defs/moduleC" },
+    "module_d": { "$ref": "#/$defs/moduleD" },
+    "module_e": { "$ref": "#/$defs/moduleE" },
+    "module_f": { "type": ["object", "null"] }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["page_printed", "page_pdf", "locator", "quote", "quote_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "page_printed": { "type": "string", "minLength": 1 },
+        "page_pdf": { "type": "integer", "minimum": 1 },
+        "locator": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 5 },
+        "quote_kind": {
+          "type": "string",
+          "enum": ["text", "table_cell", "equation", "caption", "footnote"]
+        }
+      }
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["stated_by_authors", "cited_from_other_work", "required_by_standard"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["explicit", "implicit_but_unambiguous"]
+    },
+    "condition": {
+      "type": "object",
+      "required": ["variable", "operator", "value", "free_text"],
+      "additionalProperties": false,
+      "properties": {
+        "variable": { "type": ["string", "null"] },
+        "operator": { "type": ["string", "null"] },
+        "value": { "type": ["string", "number", "boolean", "null"] },
+        "free_text": { "type": ["string", "null"] }
+      }
+    },
+    "moduleA": {
+      "type": "object",
+      "required": [
+        "document_kind",
+        "contribution_type",
+        "problem",
+        "hypothesis",
+        "scope_in",
+        "scope_out",
+        "setup"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_kind": {
+          "type": "string",
+          "enum": [
+            "journal_article",
+            "conference_paper",
+            "standard",
+            "technical_report",
+            "thesis",
+            "book_chapter",
+            "guideline",
+            "software_documentation"
+          ]
+        },
+        "contribution_type": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "method",
+              "measurement_protocol",
+              "benchmark",
+              "review",
+              "normative_requirement",
+              "dataset",
+              "tool"
+            ]
+          }
+        },
+        "problem": {
+          "type": "object",
+          "required": ["statement", "evidence"],
+          "additionalProperties": false,
+          "properties": {
+            "statement": { "type": "string", "minLength": 1 },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/evidence" }
+            }
+          }
+        },
+        "hypothesis": {
+          "type": ["object", "null"],
+          "required": ["statement", "evidence"],
+          "additionalProperties": false,
+          "properties": {
+            "statement": { "type": "string", "minLength": 1 },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/evidence" }
+            }
+          }
+        },
+        "scope_in": { "type": "array", "items": { "type": "string" } },
+        "scope_out": { "type": "array", "items": { "type": "string" } },
+        "setup": {
+          "type": "object",
+          "required": ["devices", "targets", "illumination", "measurement", "datasets", "software"],
+          "additionalProperties": false,
+          "properties": {
+            "devices": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } },
+            "targets": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } },
+            "illumination": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } },
+            "measurement": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } },
+            "datasets": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } },
+            "software": { "type": "array", "items": { "$ref": "#/$defs/setupItem" } }
+          }
+        }
+      }
+    },
+    "setupItem": {
+      "type": "object",
+      "required": ["name", "details", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "details": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "moduleB": {
+      "type": "object",
+      "required": ["terms", "symbols", "equations"],
+      "additionalProperties": false,
+      "properties": {
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["term", "definition_quote", "scope", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "term": { "type": "string", "minLength": 1 },
+              "definition_quote": { "type": "string", "minLength": 1 },
+              "scope": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "meaning", "dimension", "unit", "convention", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "symbol": { "type": "string", "minLength": 1 },
+              "meaning": { "type": "string", "minLength": 1 },
+              "dimension": { "type": ["string", "null"] },
+              "unit": { "type": ["string", "null"] },
+              "convention": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "latex",
+              "role",
+              "variables",
+              "dimensions",
+              "assumptions",
+              "convention",
+              "transcription",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "latex": { "type": "string", "minLength": 1 },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "loss",
+                  "metric",
+                  "constraint",
+                  "transform",
+                  "estimator",
+                  "normalization",
+                  "derivation_step"
+                ]
+              },
+              "variables": { "type": "array", "items": { "type": "string" } },
+              "dimensions": { "type": ["string", "null"] },
+              "assumptions": { "type": "array", "items": { "type": "string" } },
+              "convention": { "type": ["string", "null"] },
+              "transcription": { "type": "string", "enum": ["from_text", "from_image"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        }
+      }
+    },
+    "moduleC": {
+      "type": "object",
+      "required": ["procedures", "parameters", "normative_requirements", "acceptance_criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "procedures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["procedure_id", "name", "purpose", "steps", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "procedure_id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "purpose": { "type": "string", "minLength": 1 },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["order", "action", "inputs", "outputs", "parameters", "preconditions", "evidence"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "order": { "type": "integer", "minimum": 1 },
+                    "action": { "type": "string", "minLength": 1 },
+                    "inputs": { "type": "array", "items": { "type": "string" } },
+                    "outputs": { "type": "array", "items": { "type": "string" } },
+                    "parameters": { "type": "array", "items": { "type": "string" } },
+                    "preconditions": { "type": "array", "items": { "type": "string" } },
+                    "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+                  }
+                }
+              },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "unit", "range", "kind", "applies_when", "rationale_quote", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string", "boolean", "null"] },
+              "unit": { "type": ["string", "null"] },
+              "range": { "type": ["string", "null"] },
+              "kind": {
+                "type": "string",
+                "enum": ["required", "recommended", "default", "observed_optimum", "example"]
+              },
+              "applies_when": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+              "rationale_quote": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "normative_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["req_id", "modality", "text_quote", "applies_when", "test_method", "acceptance_criterion", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "req_id": { "type": "string", "minLength": 1 },
+              "modality": { "type": "string", "enum": ["shall", "should", "may", "shall_not"] },
+              "text_quote": { "type": "string", "minLength": 1 },
+              "applies_when": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+              "test_method": { "type": ["string", "null"] },
+              "acceptance_criterion": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["metric", "comparator", "threshold", "unit", "condition", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "metric": { "type": "string", "minLength": 1 },
+              "comparator": { "type": "string", "enum": ["<", "<=", ">", ">=", "==", "!=", "between"] },
+              "threshold": { "type": ["number", "string"] },
+              "unit": { "type": ["string", "null"] },
+              "condition": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        }
+      }
+    },
+    "moduleD": {
+      "type": "object",
+      "required": ["results", "comparisons", "internal_inconsistencies"],
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "value",
+              "unit",
+              "condition",
+              "dataset_ref",
+              "baseline",
+              "uncertainty",
+              "n",
+              "evaluation_protocol",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string"] },
+              "unit": { "type": ["string", "null"] },
+              "condition": { "type": ["string", "null"] },
+              "dataset_ref": { "type": ["string", "null"] },
+              "baseline": { "type": ["string", "null"] },
+              "uncertainty": { "type": ["string", "number", "null"] },
+              "n": { "type": ["integer", "null"] },
+              "evaluation_protocol": {
+                "type": "string",
+                "enum": ["training_fit", "cross_validation", "independent_test", "not_stated"]
+              },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["method_a", "method_b", "metric", "outcome", "significance", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "method_a": { "type": "string", "minLength": 1 },
+              "method_b": { "type": "string", "minLength": 1 },
+              "metric": { "type": "string", "minLength": 1 },
+              "outcome": { "type": "string", "minLength": 1 },
+              "significance": { "type": ["string", "null"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "internal_inconsistencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["description", "evidence_a", "evidence_b"],
+            "additionalProperties": false,
+            "properties": {
+              "description": { "type": "string", "minLength": 1 },
+              "evidence_a": { "$ref": "#/$defs/evidence" },
+              "evidence_b": { "$ref": "#/$defs/evidence" }
+            }
+          }
+        }
+      }
+    },
+    "moduleE": {
+      "type": "object",
+      "required": ["assumptions", "invariances", "limitations", "claims"],
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["statement", "kind", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "statement": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "enum": ["mathematical", "physical", "experimental", "statistical"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "invariances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["property", "behavior", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "property": { "type": "string", "minLength": 1 },
+              "behavior": { "type": "string", "minLength": 1 },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["condition", "effect", "detection_signal", "mitigation", "origin", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "condition": { "type": "string", "minLength": 1 },
+              "effect": { "type": "string", "minLength": 1 },
+              "detection_signal": { "type": ["string", "null"] },
+              "mitigation": { "type": ["string", "null"] },
+              "origin": { "$ref": "#/$defs/origin" },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_key",
+              "claim_type",
+              "statement",
+              "conditions",
+              "payload",
+              "evidence_strength",
+              "origin",
+              "confidence",
+              "evidence",
+              "operationalizable",
+              "predicate_sketch"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "claim_key": { "type": "string", "pattern": "^C-[0-9]{3,}$" },
+              "claim_type": {
+                "type": "string",
+                "enum": [
+                  "threshold",
+                  "convention",
+                  "precondition",
+                  "limitation",
+                  "definition",
+                  "empirical_result",
+                  "recommendation",
+                  "procedure_hint",
+                  "mathematical_property"
+                ]
+              },
+              "statement": { "type": "string", "minLength": 1 },
+              "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+              "payload": {
+                "type": "object",
+                "required": ["value", "unit", "comparator"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": { "type": ["number", "string", "null"] },
+                  "unit": { "type": ["string", "null"] },
+                  "comparator": { "type": ["string", "null"] }
+                }
+              },
+              "evidence_strength": {
+                "type": "string",
+                "enum": [
+                  "derivation",
+                  "single_dataset",
+                  "multiple_datasets",
+                  "normative_requirement",
+                  "expert_statement",
+                  "cited_work"
+                ]
+              },
+              "origin": { "$ref": "#/$defs/origin" },
+              "confidence": { "$ref": "#/$defs/confidence" },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+              "operationalizable": { "type": "boolean" },
+              "predicate_sketch": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
