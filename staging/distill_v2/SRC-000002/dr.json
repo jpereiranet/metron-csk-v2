@@ -1,0 +1,4483 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000002",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Camera RGB responses are device dependent and must be mapped to a device-independent colour space such as XYZ; the simple 3x3 linear colour correction (LCC) is exposure independent but can map RGBs to XYZs with high error, while polynomial colour correction (PCC) reduces error at fixed calibration but its fit depends on exposure, producing hue and saturation shifts.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "Cameras record three colour responses (RGB) which are device dependent.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "it can map RGBs to XYZs with high error. The advantage of the LCC is that it is independent of camera exposure.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "the PCC fit depends on exposure i.e. as exposure changes the vector of polynomial components is altered in a non-linear way which results in hue and saturation shifts",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "I. INTRODUCTION",
+          "quote": "While colour correction cannot resolve metamerism per se, it aims at establishing the best possible mapping from camera RGBs to device independent XYZs",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "By taking the kth root of each k-degree polynomial term, the resulting terms all scale with a single factor k under exposure change, so that root-polynomial regression can deliver polynomial-type fitting power while remaining invariant to exposure and scene radiance.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "Our idea is to take each term in a polynomial expansion and take its kth root of each k-degree term.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "It is easy to show terms defined in this way scale with exposure. RPCC is a simple (low complexity) extension of LCC.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "III. ROOT-POLYNOMIAL COLOUR CORRECTION",
+          "quote": "taking the degree-root will result in terms which have the same k scalar",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section I",
+          "quote": "we develop a new Root Polynomial Colour Correction (RPCC). By taking the kth root of k-degree polynomial terms, we show RPCC is independent of exposure (like LCC).",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Mapping camera RGBs to device-independent XYZs (or display sRGBs) by regression.",
+      "Polynomial expansions up to degree four, and corresponding root-polynomial expansions.",
+      "Real camera characterisation with two cameras and synthetic simulations using two sensor sensitivity sets.",
+      "Evaluation under fixed exposure and under changed exposure/scene radiance.",
+      "Comparison with LCC, PCC (degrees 1 to 4), a tri-linear LUT interpolation and HPPCC."
+    ],
+    "scope_out": [
+      "Colour correction cannot resolve metamerism per se.",
+      "The LUT and HPPCC methods were not tested beyond the first two experiments.",
+      "Negative-power terms (e.g. r2g-1) are inapplicable because terms containing a negative power become unstable as sensor responses tend to zero."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Nikon D70 camera",
+          "details": "Camera used in the real camera characterisation.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "imaged with Nikon D70 and Sigma SD15 cameras",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sigma SD15 camera",
+          "details": "Camera used in the real camera characterisation.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "imaged with Nikon D70 and Sigma SD15 cameras",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Specim VNIR hyperspectral camera",
+          "details": "Used to capture the scene containing the Macbeth colour chart and a pepper fruit under the D65 illuminant.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section I",
+              "quote": "was captured with the Specim VNIR hyperspectral camera 1 and integrated with the sRGB sensors",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sony DXC-930 camera",
+          "details": "Sensitivity set used in the synthetic data experiments.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "we used the Sony DXC-930 camera [19] and Foveon sensor sensitivities [20] to integrate the spectral data",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Foveon sensor sensitivities",
+          "details": "Sensitivity set used in the synthetic data experiments; also used in the hyperspectral example.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "we used the Sony DXC-930 camera [19] and Foveon sensor sensitivities [20] to integrate the spectral data",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Gamma Scientific RS-5B LED illuminator",
+          "details": "Produced the D65 metamer used for the viewing box illumination.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "illuminated with a D65 metamer [18] produced by Gamma Scientific RS-5B LED illuminator [33]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Photo Research PR-650 spectrophotometer",
+          "details": "Used to measure XYZs of each of the 96 patches.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "We also measured XYZs of each of the 96 patches using a Photo Research PR-650 spectrophotometer",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "sRGB sensors",
+          "details": "Sensitivity set used to integrate the hyperspectral image.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section I",
+              "quote": "was captured with the Specim VNIR hyperspectral camera 1 and integrated with the sRGB sensors",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "X-rite SG colour chart",
+          "details": "96 patches; used in the real camera experiments and, with border patches excluded, as the SG synthetic dataset.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "The X-rite SG colour chart was positioned in a viewing box",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "96 reflectances of the X-rite SG colour chart (border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth DC chart",
+          "details": "180 patches, border patches excluded; used as the DC synthetic dataset.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "the second 180 patches of the Macbeth DC chart (again border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SFU 1995 surface reflectance dataset",
+          "details": "1995 surfaces collated at the Simon Fraser University; used as the SFU synthetic dataset.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "the third 1995 surfaces collated at the Simon Fraser University [19]",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D65 metamer",
+          "details": "Produced by a Gamma Scientific RS-5B LED illuminator in the viewing box.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "illuminated with a D65 metamer [18] produced by Gamma Scientific RS-5B LED illuminator [33]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "D65 illuminant",
+          "details": "Used in the synthetic simulations for integrating sensor sensitivities and colour matching functions.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "under D65 illuminant producing corresponding sets of camera responses (RGBs) and XYZs",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Illuminant A",
+          "details": "Used for additional-illuminant experiments on the SFU dataset with the Sony sensor.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "IV-B-4 Additional illuminants",
+              "quote": "Table V contains the results of the same experiments for illuminants A and F11 [18] for the SFU dataset.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Illuminant F11",
+          "details": "Used for additional-illuminant experiments on the SFU dataset with the Sony sensor.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "IV-B-4 Additional illuminants",
+              "quote": "Table V contains the results of the same experiments for illuminants A and F11 [18] for the SFU dataset.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Mean CIELUV colour difference",
+          "details": "Colour correction error reported as mean, median and 95 percentile error in the CIELUV colour space.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "we repeated this for all the patches in the dataset and calculated mean \u0394E in the CIELUV colour space",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "SG dataset",
+          "details": "96 reflectances of the X-rite SG colour chart, border patches excluded.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "96 reflectances of the X-rite SG colour chart (border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "DC dataset",
+          "details": "180 patches of the Macbeth DC chart, border patches excluded.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "the second 180 patches of the Macbeth DC chart (again border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SFU dataset",
+          "details": "1995 surfaces collated at the Simon Fraser University.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-B Synthetic data experiments",
+              "quote": "the third 1995 surfaces collated at the Simon Fraser University [19]",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "DCRAW",
+          "details": "Used to extract linear 16-bit images from Nikon camera raw images.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "The linear 16-bit images were extracted from the camera raw images using DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) packages.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "PROXEL X3F",
+          "details": "Used to extract linear 16-bit images from Sigma camera raw images.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "IV-A Real camera experiments",
+              "quote": "The linear 16-bit images were extracted from the camera raw images using DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) packages.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "13x13x13 LUT with Graph Hessian Regularizer",
+          "details": "Tri-linear LUT interpolation implemented as suggested in the cited reference.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "IV. EXPERIMENTS",
+              "quote": "Here, we used 13\u00d713\u00d713 LUT and employed the Graph Hessian Regularizer also described in the above reference.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "LCC (linear colour correction)",
+        "definition_quote": "This mapping, which we will refer to as LCC (linear colour correction), has been demonstrated to work well in the number of studies.",
+        "scope": "Mapping from camera RGB coordinates to a standard colour space such as XYZ by a simple 3 \u00d7 3 linear transform, usually derived through regression.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "This mapping, which we will refer to as LCC (linear colour correction), has been demonstrated to work well in the number of studies.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "PCC (polynomial colour correction)",
+        "definition_quote": "An alternative and potentially more powerful method for colour correction is polynomial colour correction (PCC).",
+        "scope": "Colour correction in which the R, G and B values at a pixel are extended by polynomial terms, followed by regression.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "An alternative and potentially more powerful method for colour correction is polynomial colour correction (PCC).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "RPCC (Root-Polynomial Colour Correction)",
+        "definition_quote": "This paper proposes a new polynomial-type regression loosely related to the idea of fractional polynomials which we call \u2018Root-Polynomial Colour Correction\u2019 (RPCC).",
+        "scope": "Polynomial-type regression in which each term of a polynomial expansion is raised to the inverse of its degree, i.e. the kth root of each k-degree term is taken.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "This paper proposes a new polynomial-type regression loosely related to the idea of fractional polynomials which we call \u2018Root-Polynomial Colour Correction\u2019 (RPCC).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "WPCC (white preserving colour correction)",
+        "definition_quote": "The authors call this transform the white preserving colour correction (WPCC).",
+        "scope": "Constrained least-squares regression in which the 3 \u00d7 3 linear transform is constrained to map one (or possibly 2) colour patches exactly.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "The authors call this transform the white preserving colour correction (WPCC).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "HPPCC (Hue Plane Preserving Colour Correction)",
+        "definition_quote": "Andersen and Hardeberg proposed the Hue Plane Preserving Colour Correction (HPPCC) [26], which maps RGBs to XYZs using a finite (on the order of a dozen) set of linear transforms",
+        "scope": "Method that maps RGBs to XYZs using a finite set of linear transforms, each applied in a different hue slice of the colour space.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "Andersen and Hardeberg proposed the Hue Plane Preserving Colour Correction (HPPCC) [26], which maps RGBs to XYZs using a finite (on the order of a dozen) set of linear transforms",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "tri-linear LUT interpolation",
+        "definition_quote": "We also compared the above with the colour correction using the tri-linear LUT interpolation implemented as suggested in [32].",
+        "scope": "Colour correction using a look-up table with tri-linear interpolation; in this work a 13\u00d713\u00d713 LUT with a Graph Hessian Regularizer.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section IV",
+            "quote": "We also compared the above with the colour correction using the tri-linear LUT interpolation implemented as suggested in [32].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "camera-eye metamerism",
+        "definition_quote": "The violation of the Luther conditions results in camera-eye metamerism [4]",
+        "scope": "Phenomenon, resulting from violation of the Luther conditions, in which some surfaces that differ to the eye induce the same camera responses and vice-versa.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "The violation of the Luther conditions results in camera-eye metamerism [4]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "multi-index",
+        "definition_quote": "is a multi-index that is n-tuple of non-negative integers and its size is defined as |\u03b1| = \u03b11 + ... + \u03b1N",
+        "scope": "An n-tuple of non-negative integers \u03b1 = (\u03b11, ..., \u03b1N)T whose size is the sum of its components.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "is a multi-index that is n-tuple of non-negative integers and its size is defined as |\u03b1| = \u03b11 + ... + \u03b1N",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "leave-one-out validation",
+        "definition_quote": "we built the model using all but one of the surfaces from the dataset and tested that model on the remaining patch",
+        "scope": "Model evaluation in which the model is built using all but one of the surfaces from the dataset and tested on the remaining patch, repeated for all patches.",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "we built the model using all but one of the surfaces from the dataset and tested that model on the remaining patch",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "shot noise",
+        "definition_quote": "A random noise with \u03c3 = \u221aN, where N denotes a single channel value was added to each channel",
+        "scope": "Random noise with standard deviation \u03c3 = \u221aN, where N denotes a single channel value, added to each channel before colour correction.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221aN, where N denotes a single channel value was added to each channel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "hue slice",
+        "definition_quote": "where each transform is applied in a different hue slice of the colour space",
+        "scope": "Region of the colour space within which a single 3 \u00d7 3 linear transform of the HPPCC method is applied.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "where each transform is applied in a different hue slice of the colour space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "fractional polynomials",
+        "definition_quote": "Our proposition of root-polynomials is related to the fractional polynomials (termed by Royston and Altman in [29]",
+        "scope": "Extension of the Box\u2013Tidwell power transformation in which the powers are chosen from a restricted set, used in polynomial fitting in statistics.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-B",
+            "quote": "Our proposition of root-polynomials is related to the fractional polynomials (termed by Royston and Altman in [29]",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\rho",
+        "meaning": "Three element vector representing the three camera responses; also used to denote responses from N sensors.",
+        "dimension": null,
+        "unit": null,
+        "convention": "Column vector; for N = 3, \u03c1 = (r, g, b)T.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "Let \u03c1 define a three element vector representing the three camera responses and q their corresponding tristimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "Corresponding tristimulus values of the camera response vector \u03c1.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "and q their corresponding tristimulus values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "Colour correction matrix of the linear transform q = M\u03c1, generally found by least-squares regression; 3 \u00d7 3 for LCC.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "The matrix M is generally found by some sort of least-squares regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q",
+        "meaning": "Set of N known XYZs for a reflectance target.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "Let us denote a set of N known XYZs for a reflectance target as Q and the corresponding camera responses as the 3 \u00d7 N matrix R.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "3 \u00d7 N matrix of camera responses corresponding to Q; in general, the polynomial response of N surfaces. The letter R also appears as a component of the image RGB 9-vector in the 2nd degree PCC.",
+        "dimension": null,
+        "unit": null,
+        "convention": "Matrix of size 3 \u00d7 N.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "and the corresponding camera responses as the 3 \u00d7 N matrix R",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Number of sensors (also used for the number of surfaces and the number of variables in a polynomial expansion).",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "Formally, let \u03c1 denote responses from N sensors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "Maximum degree of the polynomial expansion.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "the set of up to Kth degree polynomial terms in N variables is defined as",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "Multi-index, an n-tuple of non-negative integers, with size |\u03b1| = \u03b11 + ... + \u03b1N.",
+        "dimension": null,
+        "unit": null,
+        "convention": "\u03b1 = (\u03b11, ..., \u03b1N)T.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "where \u03b1 = (\u03b11, ..., \u03b1N)T is a multi-index that is n-tuple of non-negative integers",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P_{K,N}",
+        "meaning": "Set of up to Kth degree polynomial terms in N variables.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "Then, the set of up to Kth degree polynomial terms in N variables is defined as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "Number of polynomials of up to Kth degree in N variables.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "the number of polynomials of up to Kth degree in N variables is h",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "First camera response component of the three-element vector \u03c1.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "For a typical case when N = 3 i.e. \u03c1 = (r, g, b)T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "Second camera response component of the three-element vector \u03c1.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "i.e. \u03c1 = (r, g, b)T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "b",
+        "meaning": "Third camera response component of the three-element vector \u03c1.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "\u03c1 = (r, g, b)T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "Scaling factor of the surface radiance (exposure scaling).",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "where k denotes a scaling factor of the surface radiance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "V",
+        "meaning": "Real vector space generated by the set of root-polynomials P K,N.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Let V be a real vector space generated by the set of root-polynomials P K,N.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "Standard deviation of the shot noise added to each channel; \u03c3 = \u221aN, where N denotes a single channel value.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221aN, where N denotes a single channel value was added to each channel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "l",
+        "meaning": "Exponent chosen so that the corresponding root powers become positive integers.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "(l is chosen so that the corresponding root powers become positive integers)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mathcal{P}^{K,N}",
+        "meaning": "Set of up to Kth degree root-polynomial terms in N variables.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "Formally, the set of up to Kth degree root-polynomial terms in N variables is defined as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\rho_{d,3}",
+        "meaning": "Ordered vector of polynomial terms of degree d in the three variables r, g, b (e.g. \u03c12,3, \u03c13,3, \u03c14,3).",
+        "dimension": null,
+        "unit": null,
+        "convention": "Column vector.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "the polynomial expansions of the 2nd, 3rd and 4th degree investigated in this work are given by the sets P2,3, P3,3 and P4,3",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P_{3,2}",
+        "meaning": "3rd degree polynomial basis in two sensors r and g.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "The 3rd degree polynomial basis has the additional terms r3, g3, r2g and g2r",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mathcal{P}_{3,2}",
+        "meaning": "Root-polynomial expansion corresponding to the 3rd degree polynomial expansion P3,2.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "The root-polynomial expansion corresponding to the aforementioned 3rd degree polynomial expansion is equal to:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat{P}",
+        "meaning": "Set of 6th degree unique polynomials obtained from P 3,2 by the substitution r = \u02c6rl and g = \u02c6gl.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "\u02c6P is a set of 6th degree unique polynomials and hence its elements are linearly independent.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat{r}",
+        "meaning": "Substituted variable such that r = \u02c6rl.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Let r = \u02c6rl and g = \u02c6gl",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat{g}",
+        "meaning": "Substituted variable such that g = \u02c6gl.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Let r = \u02c6rl and g = \u02c6gl",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "Component of the image RGB 9-vector in the 2nd degree PCC.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "In the 2nd degree PCC each image RGB is represented by the 9-vector [R G B R2 G2 B2 RG RB GB].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Component of the image RGB 9-vector in the 2nd degree PCC.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "In the 2nd degree PCC each image RGB is represented by the 9-vector [R G B R2 G2 B2 RG RB GB].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq1",
+        "latex": "q = M\\rho",
+        "role": "model",
+        "variables": [
+          "q",
+          "M",
+          "\\rho"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Linear 3 \u00d7 3 colour correction transform."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "q = M\u03c1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq2",
+        "latex": "M = Q R^{T} (R R^{T})^{-1}",
+        "role": "model",
+        "variables": [
+          "M",
+          "Q",
+          "R"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Least-squares mapping from R to Q using the Moore-Penrose inverse."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "M = QRT (RRT )\u22121",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq3",
+        "latex": "P_{K,N} = \\{\\rho^{\\alpha} : |\\alpha| \\le K\\}",
+        "role": "model",
+        "variables": [
+          "P_{K,N}",
+          "\\rho",
+          "\\alpha",
+          "K",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "\u03b1 is a multi-index of non-negative integers with size |\u03b1| = \u03b11 + ... + \u03b1N."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (3)",
+            "quote": "PK,N = {\u03c1\u03b1 : |\u03b1| \u2264K}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq4",
+        "latex": "P_{3,2} = \\{r, g, r^2, g^2, rg, r^3, g^3, r^2g, g^2r\\}",
+        "role": "model",
+        "variables": [
+          "P_{3,2}",
+          "r",
+          "g"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 2 sensors, K = 3."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (4)",
+            "quote": "r, g, r2, g2, rg, r3, g3, r2g, g2r",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq5",
+        "latex": "\\mathcal{P}_{3,2} = \\{r, g, \\sqrt{rg}, \\sqrt[3]{r^2g}, \\sqrt[3]{gr^2}\\}",
+        "role": "model",
+        "variables": [
+          "\\mathcal{P}_{3,2}",
+          "r",
+          "g"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Root-polynomial expansion corresponding to the 3rd degree polynomial expansion."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (5)",
+            "quote": "r, g, \u221arg,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq6",
+        "latex": "\\hat{P} = \\{\\hat{r}^6, \\hat{g}^6, \\hat{r}^3\\hat{g}^3, \\hat{r}^2\\hat{g}^4, \\hat{g}^2\\hat{r}^4\\}",
+        "role": "model",
+        "variables": [
+          "\\hat{P}",
+          "\\hat{r}",
+          "\\hat{g}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Obtained from P 3,2 with r = \u02c6r6 and g = \u02c6g6."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (6)",
+            "quote": "\u02c6r6, \u02c6g6, \u02c6r3\u02c6g3, \u02c6r2\u02c6g4, \u02c6g2\u02c6r4",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_multindex",
+        "latex": "\\rho^{\\alpha} = \\prod_{i=1}^{N} \\rho_i^{\\alpha_i}",
+        "role": "model",
+        "variables": [
+          "\\rho",
+          "\\alpha",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Multi-index notation."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "In multi-index notation, \u03c1\u03b1 = QN i=1 \u03c1\u03b1i i",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_pcc9",
+        "latex": "\\rho_{2,3} = [R\\; G\\; B\\; R^2\\; G^2\\; B^2\\; RG\\; RB\\; GB]",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "2nd degree PCC representation of an image RGB pixel."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "In the 2nd degree PCC each image RGB is represented by the 9-vector [R G B R2 G2 B2 RG RB GB].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_poly23",
+        "latex": "\\rho_{2,3} = \\{r, g, b, r^2, g^2, b^2, rg, gb, rb\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 2nd degree polynomial expansion after ordering."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "r, g, b, r2, g2, b2, rg, gb, rb,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_poly33",
+        "latex": "\\rho_{3,3} = \\{r, g, b, r^2, g^2, b^2, rg, gb, rb, r^3, g^3, b^3, rg^2, gb^2, rb^2, gr^2, bg^2, br^2, rgb\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 3rd degree polynomial expansion (19 elements)."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "r3, g3, b3, rg2, gb2, rb2, gr2, bg2, br2, rgb",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_poly43",
+        "latex": "\\rho_{4,3} = \\{r, g, b, r^2, g^2, b^2, rg, gb, rb, r^3, g^3, b^3, rg^2, gb^2, rb^2, gr^2, bg^2, br^2, rgb, r^4, g^4, b^4, r^3g, r^3b, g^3r, g^3b, b^3r, b^3g, r^2g^2, g^2b^2, r^2b^2, r^2gb, g^2rb, b^2rg\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 4th degree polynomial expansion (34 elements)."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "r4, g4, b4, r3g, r3b, g3r, g3b, b3r, b3g,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_rpset",
+        "latex": "\\mathcal{P}^{K,N} = \\{\\rho^{\\alpha/|\\alpha|} : |\\alpha| \\le K\\}",
+        "role": "model",
+        "variables": [
+          "\\mathcal{P}^{K,N}",
+          "\\rho",
+          "\\alpha",
+          "K",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Each pth degree polynomial term is raised to the inverse of its degree."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "Formally, the set of up to Kth degree root-polynomial terms in N variables is defined as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_rootpoly23",
+        "latex": "\\rho_{2,3} = \\{r, g, b, \\sqrt{rg}, \\sqrt{gb}, \\sqrt{rb}\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 2nd degree root-polynomial expansion."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "r, g, b, \u221arg,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_rootpoly33",
+        "latex": "\\rho_{3,3} = \\{r, g, b, \\sqrt{rg}, \\sqrt{gb}, \\sqrt{rb}, \\sqrt[3]{rg^2}, \\sqrt[3]{gb^2}, \\sqrt[3]{gr^2}, \\sqrt[3]{bg^2}, \\sqrt[3]{rb^2}, \\sqrt[3]{br^2}, \\sqrt[3]{rgb}\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 3rd degree root-polynomial expansion (13 terms)."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "3p rg2, 3p gb2, 3p gr2, 3p bg2, 3p rgb",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_rootpoly43",
+        "latex": "\\rho_{4,3} = \\{r, g, b, \\sqrt{rg}, \\sqrt{gb}, \\sqrt{rb}, \\sqrt[3]{rg^2}, \\sqrt[3]{gb^2}, \\sqrt[3]{gr^2}, \\sqrt[3]{bg^2}, \\sqrt[3]{rb^2}, \\sqrt[3]{br^2}, \\sqrt[3]{rgb}, \\sqrt[4]{r^3g}, \\sqrt[4]{g^3r}, \\sqrt[4]{g^3b}, \\sqrt[4]{b^3g}, \\sqrt[4]{r^3b}, \\sqrt[4]{b^3r}, \\sqrt[4]{r^2gb}, \\sqrt[4]{g^2rb}, \\sqrt[4]{b^2rg}\\}",
+        "role": "model",
+        "variables": [
+          "\\rho_{d,3}",
+          "r",
+          "g",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N = 3, 4th degree root-polynomial expansion (22 terms)."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "4\u221a r3b, 4\u221a b3r, 4p r3g, 4p g3r, 4p g3b, 4p b3g,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_noise",
+        "latex": "\\sigma = \\sqrt{N}",
+        "role": "metric",
+        "variables": [
+          "\\sigma",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N denotes a single channel value; well capacity set to 4000."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221aN, where N denotes a single channel value was added to each channel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_unnum_substitution",
+        "latex": "r = \\hat{r}^{l}, \\quad g = \\hat{g}^{l}",
+        "role": "model",
+        "variables": [
+          "r",
+          "g",
+          "l",
+          "\\hat{r}",
+          "\\hat{g}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "l is chosen so that the corresponding root powers become positive integers; for P 3,2, l = 6."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Let r = \u02c6rl and g = \u02c6gl (l is chosen so that the corresponding root powers become positive integers).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "C-P1",
+        "name": "Real camera characterisation setup",
+        "purpose": "Acquire images of the X-rite SG colour chart with two cameras under a controlled D65 metamer.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Position the X-rite SG colour chart in a viewing box.",
+            "inputs": [
+              "X-rite SG colour chart"
+            ],
+            "outputs": [],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "The X-rite SG colour chart was",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Illuminate the chart with a D65 metamer produced by a Gamma Scientific RS-5B LED illuminator and image it with Nikon D70 and Sigma SD15 cameras.",
+            "inputs": [
+              "D65 metamer illuminant",
+              "Nikon D70 camera",
+              "Sigma SD15 camera"
+            ],
+            "outputs": [],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "positioned in a viewing box, illuminated with a D65 metamer [18] produced by Gamma Scienti\ufb01c RS-5B LED illuminator [33] and imaged with Nikon D70 and Sigma SD15 cameras.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "positioned in a viewing box, illuminated with a D65 metamer [18] produced by Gamma Scienti\ufb01c RS-5B LED illuminator [33] and imaged with Nikon D70 and Sigma SD15 cameras.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P2",
+        "name": "Ground-truth XYZ measurement",
+        "purpose": "Measure reference XYZs of each patch of the chart.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Measure XYZs of each of the 96 patches using a Photo Research PR-650 spectrophotometer.",
+            "inputs": [
+              "X-rite SG colour chart"
+            ],
+            "outputs": [
+              "XYZ values of 96 patches"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "We also measured XYZs of each of the 96 patches using a Photo Research PR-650 spectrophotometer (see Fig. 5a).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "We also measured XYZs of each of the 96 patches using a Photo Research PR-650 spectrophotometer (see Fig. 5a).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P3",
+        "name": "Raw image extraction",
+        "purpose": "Obtain linear 16-bit camera images from the raw files.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Extract linear 16-bit images from the camera raw images using DCRAW (Nikon) and PROXEL X3F (Sigma) packages.",
+            "inputs": [
+              "camera raw images"
+            ],
+            "outputs": [
+              "linear 16-bit images"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "The linear 16-bit images were extracted from the camera raw images using DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) packages.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "The linear 16-bit images were extracted from the camera raw images using DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) packages.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P4",
+        "name": "Patch segmentation, averaging and dark-level subtraction",
+        "purpose": "Derive per-patch camera responses used for training and testing.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Manually segment the 96 patches and use the average RGB of each patch.",
+            "inputs": [
+              "linear 16-bit images"
+            ],
+            "outputs": [
+              "average RGB per patch"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "The 96 patches were manually segmented and for the purpose of this exercise we used the average RGB of each patch.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Capture dark levels with the lens cap on and subtract them from the average camera responses.",
+            "inputs": [
+              "dark-level images"
+            ],
+            "outputs": [
+              "dark-subtracted average RGB"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "The dark levels were captured with the lens cap on and subtracted from the average camera responses [19].",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "The dark levels were captured with the lens cap on and subtracted from the average camera responses [19].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P5",
+        "name": "Leave-one-out validation",
+        "purpose": "Evaluate colour correction models with a leave-one-out procedure and CIELUV error metrics.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Build the model using all but one of the surfaces from the dataset and test that model on the remaining patch; repeat for all patches.",
+            "inputs": [
+              "dark-subtracted average RGB",
+              "measured XYZ"
+            ],
+            "outputs": [
+              "per-patch colour correction errors"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "The models were evaluated using the leave-one-out method",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate the mean \u2206E in the CIELUV colour space.",
+            "inputs": [
+              "per-patch colour correction errors"
+            ],
+            "outputs": [
+              "mean \u2206E in CIELUV"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "calculated mean \u2206E in the CIELUV colour space [18]",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "The models were evaluated using the leave-one-out method",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P6",
+        "name": "Real-camera exposure variation test",
+        "purpose": "Test model behaviour after scaling the RGBs by the factors 1/2 and 2 (as printed: \"1 2 and 2\").",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Multiply all RGBs by the factors 1/2 and 2 (as printed: \"1 2 and 2\") and exclude those patches whose at least one sensor response (R, G or B) exceeded the corresponding sensor response of the white patch at the original exposure.",
+            "inputs": [
+              "dark-subtracted average RGB"
+            ],
+            "outputs": [
+              "scaled RGB sets for the reduced patch sets"
+            ],
+            "parameters": [
+              "scaling factors 1/2 and 2 (as printed: \"1 2 and 2\")"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "multiplying all RGBs by the factors of 1 2 and 2",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "excluding those patches whose at least one sensor response (R, G or B) exceeded the corresponding sensor response of the white patch",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Report that after multiplying RGBs by the factor of 2, 66 out of the original 96 patches remain for the Nikon camera and 73 patches for the Sigma camera.",
+            "inputs": [],
+            "outputs": [
+              "reduced patch counts"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section IV-A",
+                "quote": "we are left with 66 out of the original 96 patches for the Nikon camera and with 73 patches for the Sigma camera",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "multiplying all RGBs by the factors of 1 2 and 2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P7",
+        "name": "Synthetic data simulation",
+        "purpose": "Generate synthetic camera responses and XYZs from spectral reflectance datasets and sensor sensitivities.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Use the Sony DXC-930 camera and Foveon sensor sensitivities to integrate the spectral data from three surface reflectance datasets.",
+            "inputs": [
+              "Sony DXC-930 sensitivities",
+              "Foveon sensor sensitivities",
+              "three surface reflectance datasets"
+            ],
+            "outputs": [
+              "integrated camera responses"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-B",
+                "quote": "Here, we used the Sony DXC-930 camera [19] and Foveon sensor sensitivities [20] to integrate the spectral data from three surface re\ufb02ectance datasets.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Integrate both sensor sensitivities and the colour matching functions under D65 illuminant, producing corresponding sets of camera responses (RGBs) and XYZs.",
+            "inputs": [
+              "sensor sensitivities",
+              "colour matching functions",
+              "D65 illuminant"
+            ],
+            "outputs": [
+              "RGBs",
+              "XYZs"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-B",
+                "quote": "we integrated both sensor sensitivities and the colour matching functions under D65 illuminant producing corresponding sets of camera responses (RGBs) and XYZs",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Perform spectra calculations for 31 spectral channels - 400-700nm sampled every 10nm.",
+            "inputs": [
+              "spectral reflectance data"
+            ],
+            "outputs": [
+              "spectral samples"
+            ],
+            "parameters": [
+              "31 spectral channels",
+              "400-700 nm",
+              "10 nm sampling interval"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-B",
+                "quote": "Spectra calculations were carried out for 31 spectral channels - 400-700nm sampled every 10nm.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Perform leave-one-out validation for each of the three datasets in the same manner as in the real camera experiments.",
+            "inputs": [
+              "RGBs",
+              "XYZs"
+            ],
+            "outputs": [
+              "validation errors"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-B",
+                "quote": "we performed the leave-one-out validation in the same manner as in the earlier real camera experiments",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-B",
+            "quote": "Here, we used the Sony DXC-930 camera [19] and Foveon sensor sensitivities [20] to integrate the spectral data from three surface re\ufb02ectance datasets.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P8",
+        "name": "Reference comparison methods (LUT and HPPCC)",
+        "purpose": "Configure the tri-linear LUT interpolation and the HPPCC reference methods used for comparison.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Use a 13\u00d713\u00d713 LUT with the Graph Hessian Regularizer as described in the cited reference.",
+            "inputs": [],
+            "outputs": [
+              "LUT-based colour correction"
+            ],
+            "parameters": [
+              "13\u00d713\u00d713 LUT"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section IV",
+                "quote": "we used 13\u00d713\u00d713 LUT and employed the Graph Hessian Regularizer also described in the above reference",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Partition the hue circle into twelve slices and perform sample selection based on relative susceptibility to noise for the HPPCC method.",
+            "inputs": [],
+            "outputs": [
+              "HPPCC colour correction"
+            ],
+            "parameters": [
+              "twelve hue slices"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section IV",
+                "quote": "we partitioned the hue circle into twelve slices and performed sample selection based on relative susceptibility to noise",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section IV",
+            "quote": "we used 13\u00d713\u00d713 LUT and employed the Graph Hessian Regularizer also described in the above reference",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P9",
+        "name": "Shot noise simulation",
+        "purpose": "Investigate the influence of shot noise on the PCC and RPCC models.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Add random noise with \u03c3 = \u221aN, where N denotes a single channel value, to each channel before transforming the patch with the colour correction matrix, assuming a well capacity of 4000.",
+            "inputs": [
+              "camera responses"
+            ],
+            "outputs": [
+              "noisy camera responses"
+            ],
+            "parameters": [
+              "\u03c3 = \u221aN (N = single channel value)",
+              "well capacity 4000"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section IV-B-3",
+                "quote": "A random noise with \u03c3 = \u221a N, where N denotes a single channel value was added to each channel before transforming the patch with the colour correction matrix.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section IV-B-3",
+                "quote": "We assumed the well capacity [34] of 4000.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221a N, where N denotes a single channel value was added to each channel before transforming the patch with the colour correction matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-P10",
+        "name": "Additional illuminants test",
+        "purpose": "Check whether results are affected by the choice of illuminant.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Repeat the same experiments for illuminants A and F11 for the SFU dataset.",
+            "inputs": [
+              "SFU dataset",
+              "illuminant A",
+              "illuminant F11"
+            ],
+            "outputs": [
+              "validation errors for illuminants A and F11"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section IV-B-4",
+                "quote": "Table V contains the results of the same experiments for illuminants A and F11 [18] for the SFU dataset.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-4",
+            "quote": "Table V contains the results of the same experiments for illuminants A and F11 [18] for the SFU dataset.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Real-camera exposure scaling factors applied to RGBs",
+        "value": "1 2 and 2",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera",
+            "operator": "in",
+            "value": "Nikon D70, Sigma SD15",
+            "free_text": null
+          },
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "X-rite SG colour chart, 96 patches",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "multiplying all RGBs by the factors of 1 2 and 2",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "multiplying all RGBs by the factors of 1 2 and 2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic-data exposure scaling factors applied to camera responses and ground truth XYZs",
+        "value": "1 2 and 2",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "DC, SFU",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "multiplying camera responses and the ground truth XYZs by factors 1 2 and 2",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-B-2",
+            "quote": "we simulated an increase and decrease in the scene radiance by multiplying camera responses and the ground truth XYZs by factors 1 2 and 2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Polynomial expansion length for PCC degrees 2, 3 and 4",
+        "value": "9, 19 and 34",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "=",
+            "value": "PCC, N = 3",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "represented by 9, 19 and 34 numbers respectively",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "the 3 numbers recorded in a pixel are represented by 9, 19 and 34 numbers respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Root-polynomial colour correction matrix sizes",
+        "value": "3 \u00d7 6, 3 \u00d7 13 and 3 \u00d7 22",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "=",
+            "value": "RPCC, N = 3",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "colour correction is now carried out by 3 \u00d7 6, 3 \u00d7 13 and 3 \u00d7 22 matrices",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "colour correction is now carried out by 3 \u00d7 6, 3 \u00d7 13 and 3 \u00d7 22 matrices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tri-linear LUT size",
+        "value": "13\u00d713\u00d713",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "=",
+            "value": "LUT interpolation",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we used 13\u00d713\u00d713 LUT and employed the Graph Hessian Regularizer",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section IV",
+            "quote": "we used 13\u00d713\u00d713 LUT and employed the Graph Hessian Regularizer also described in the above reference",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of hue slices used for HPPCC",
+        "value": "twelve",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "=",
+            "value": "HPPCC",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we partitioned the hue circle into twelve slices",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section IV",
+            "quote": "we partitioned the hue circle into twelve slices and performed sample selection based on relative susceptibility to noise",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral sampling for synthetic simulations",
+        "value": "31 spectral channels - 400-700nm sampled every 10nm",
+        "unit": "nm",
+        "range": "400-700",
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "data type",
+            "operator": "=",
+            "value": "synthetic spectral simulations",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "31 spectral channels - 400-700nm sampled every 10nm",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-B",
+            "quote": "Spectra calculations were carried out for 31 spectral channels - 400-700nm sampled every 10nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Assumed sensor well capacity for the shot-noise simulation",
+        "value": "4000",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "=",
+            "value": "shot noise influence (DC and SFU datasets)",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "We assumed the well capacity [34] of 4000.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "We assumed the well capacity [34] of 4000.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Shot-noise standard deviation per channel",
+        "value": "\u03c3 = \u221a N, where N denotes a single channel value",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "=",
+            "value": "shot noise influence (DC and SFU datasets)",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "A random noise with \u03c3 = \u221a N, where N denotes a single channel value",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221a N, where N denotes a single channel value was added to each channel before transforming the patch with the colour correction matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic dataset sizes",
+        "value": "96 re\ufb02ectances of the X-rite SG colour chart (border patches excluded), 180 patches of the Macbeth DC chart (border patches excluded), 1995 surfaces collated at the Simon Fraser University",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "data type",
+            "operator": "=",
+            "value": "synthetic spectral simulations",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "the second 180 patches of the Macbeth DC chart (again border patches excluded)",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-B",
+            "quote": "The \ufb01rst dataset comprised 96 re\ufb02ectances of the X-rite SG colour chart (border patches excluded), the second 180 patches of the Macbeth DC chart",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-B",
+            "quote": "the third 1995 surfaces collated at the Simon Fraser University [19]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of chart patches measured in the real-camera experiment",
+        "value": "96",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "X-rite SG colour chart",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "XYZs of each of the 96 patches",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "We also measured XYZs of each of the 96 patches using a Photo Research PR-650 spectrophotometer (see Fig. 5a).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Patch counts remaining after multiplying RGBs by 2 (real-camera experiment)",
+        "value": "66 out of the original 96 patches for the Nikon camera and 73 patches for the Sigma camera",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "exposure",
+            "operator": "=",
+            "value": "RGBs multiplied by 2",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we are left with 66 out of the original 96 patches for the Nikon camera and with 73 patches for the Sigma camera",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-A",
+            "quote": "we are left with 66 out of the original 96 patches for the Nikon camera and with 73 patches for the Sigma camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Model degrees compared in the experiments",
+        "value": "up to degree of four",
+        "unit": null,
+        "range": "LCC, PCC degree 2 to 4, RPCC",
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "=",
+            "value": "real camera and synthetic data experiments",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we compared the performance of RPCC with the LCC and PCC up to degree of four",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section IV",
+            "quote": "we compared the performance of RPCC with the LCC and PCC up to degree of four",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [],
+    "comparisons": [
+      {
+        "method_a": "RPCC",
+        "method_b": "LCC",
+        "metric": "colour correction error",
+        "outcome": "RPCC performs better than LCC and is invariant to change of illumination intensity",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text after Fig. 5",
+            "quote": "Table I shows that the RPCC performs better than the LCC and is invariant with respect to the change of illumination intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "PCC",
+        "method_b": "exposure change",
+        "metric": "colour correction error",
+        "outcome": "PCC fails under the change of illumination condition",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text after Table I",
+            "quote": "It is also clear that PCC fails under the change of illumination condition.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Nikon D70",
+        "method_b": "Sigma SD15",
+        "metric": "colour correction error",
+        "outcome": "Nikon sensors are more colorimetric than Sigma sensors",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text after Table I",
+            "quote": "The smaller errors for the Nikon sensors than those for the Sigma suggest that the former are more colorimetric than the latter.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LUT",
+        "method_b": "PCC, LCC, RPCC",
+        "metric": "colour correction error",
+        "outcome": "LUT comparable to PCC at original exposure, outperforms LCC, not exposure invariant so worse than RPCC when exposure varies",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text after Table I",
+            "quote": "The LUT method provides comparable performance to the PCC, i.e. it outperforms the LCC for the original exposure, but is not exposure invariant so it is clearly worse than RPCC as the exposure level is varied.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "LCC",
+        "metric": "colour correction error",
+        "outcome": "HPPCC does not provide clearly better results than LCC",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text after Table I",
+            "quote": "Against our expectations, HPPCC does not provide clearly better results than the LCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "RPCC",
+        "method_b": "PCC of higher degree",
+        "metric": "colour correction error",
+        "outcome": "RPCC usually performs similarly to PCC of higher degree",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.1 Fixed exposure",
+            "quote": "We can see that the RPCC usually performs similarly to the PCC of higher degree. However, it clearly outperforms the LCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "RPCC",
+        "method_b": "PCC",
+        "metric": "colour correction error",
+        "outcome": "for DC dataset RPCC worse than PCC, for SG dataset situation reversed",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.1 Fixed exposure",
+            "quote": "for the DC dataset the RPCC performs worse than PCC, but for the smaller SG dataset the situation is reversed",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LUT",
+        "method_b": "other methods",
+        "metric": "colour correction error",
+        "outcome": "LUT best for larger datasets for Sony sensor",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.1 Fixed exposure",
+            "quote": "The LUT method provided the best results for the larger datasets for the Sony sensor.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "PCC",
+        "method_b": "RPCC",
+        "metric": "exposure invariance",
+        "outcome": "PCC and LUT deteriorate under exposure change, RPCC remains invariant",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "PCC (as well as LUT) models deteriorate under change of scene radiance/exposure condition, whereas the RPCC models remain invariant.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "RPCC",
+        "method_b": "LCC",
+        "metric": "exposure invariance",
+        "outcome": "RPCC always better than LCC, the only invariant polynomial model",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "the RPCC results are always better than the results obtained for the LCC - the only polynomial model, which is invariant to the change of radiance or exposure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LUT",
+        "method_b": "high-degree polynomials",
+        "metric": "exposure invariance",
+        "outcome": "LUT interpolation exhibits same drawback of high-degree polynomials",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "The LUT interpolation exhibits the same drawback of the high-degree polynomials.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Foveon sensor",
+        "method_b": "Sony sensor",
+        "metric": "exposure impact",
+        "outcome": "varying exposure has larger negative impact on PCC and LUT models for Foveon than for Sony",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "varying the exposure has a larger negative impact on the PCC and LUT models for the Foveon sensor than for the Sony.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "RPCC",
+        "metric": "colour correction error",
+        "outcome": "HPPCC does not compare favourably with RPCC",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "The HPPCC method does not compare favourably with the RPCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "LCC and PCC degree 2",
+        "metric": "colour correction error",
+        "outcome": "HPPCC better than LCC and better or comparable with PCC of degree 2 for Sony SG and DC datasets",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2 Variable exposure",
+            "quote": "the HPPCC results are better than LCC and also better (or at least comparable) with PCC of degree 2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "polynomial models of higher degree and root-polynomials",
+        "metric": "colour correction error",
+        "outcome": "HPPCC worse for smaller datasets, but not for largest SFU dataset",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text after Table III",
+            "quote": "HPPCC is worse than polynomial models of higher degree and all the root-polynomials. However, this is no longer the case for the largest SFU dataset.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "other methods",
+        "metric": "training sample usage",
+        "outcome": "HPPCC failure on SFU due to small subset of 1995 samples versus leave-one-out 1994 samples",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text after Table III",
+            "quote": "The failure of HPPCC here comes from the fact that it uses only a small subset of 1995 samples to learn the colour correction matrices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "training sample selection",
+        "metric": "sensitivity",
+        "outcome": "HPPCC very sensitive to selection of training samples",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text after Table III",
+            "quote": "HPPCC is very sensitive to the selection of the training samples.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC",
+        "method_b": "LCC",
+        "metric": "colour correction error",
+        "outcome": "For Foveon sensor, HPPCC provides even worse results than LCC",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text after Table III",
+            "quote": "For the Foveon sensor, the HPPCC provides even worse results than the LCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "RPCC",
+        "method_b": "PCC",
+        "metric": "colour correction error with shot noise",
+        "outcome": "RPCC produces better or comparable results with best PCC when shot noise added",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.3 Noise influence",
+            "quote": "in general it is the RPCC which produces better or at least the results that are comparable with the best PCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "decreased exposure",
+        "method_b": "original exposure",
+        "metric": "SNR and colour correction error",
+        "outcome": "decreasing exposure decreases SNR and results are clearly worse",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.3 Noise influence",
+            "quote": "decreasing the exposure that is equivalent to placing an object in a shadow will decrease SNR",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "polynomial models",
+        "method_b": "root-polynomials",
+        "metric": "exposure change under brighter light",
+        "outcome": "polynomial models affected by exposure change, root-polynomials improve more",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.3 Noise influence",
+            "quote": "the polynomial models are affected by the exposure change and this is the reason why they do not improve as much as the root-polynomials.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "F11 illuminant",
+        "method_b": "A and D65 illuminants",
+        "metric": "colour correction difficulty",
+        "outcome": "colour correction easier for F11; LCC only slightly worse than PCC or RPCC",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.4 Additional illuminants",
+            "quote": "colour correction is easier for the F11 illuminant i.e. the LCC provides results which are only slightly worse than any of the PCC or RPCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "F11 illuminant",
+        "method_b": "A and D65 illuminants",
+        "metric": "colour error",
+        "outcome": "colour error for F11 significantly smaller than for A and D65",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.4 Additional illuminants",
+            "quote": "The colour error for this illuminant is significantly smaller than for A and D65.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "RPCC degrees",
+        "method_b": "each other",
+        "metric": "colour correction error",
+        "outcome": "results for different degrees relatively similar, particularly for Sony sensor",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V Discussion",
+            "quote": "the results obtained for different degrees are relatively similar, which is particularly true for the Sony sensor.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2nd degree RPCC (6 terms)",
+        "method_b": "4th degree PCC (34 terms)",
+        "metric": "colour correction error",
+        "outcome": "2nd degree RPCC outperforms 4th degree PCC for SG dataset",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V Discussion",
+            "quote": "the 2nd degree RPCC (6 terms) outperforms even 4th degree PCC (34 terms) for the SG dataset",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "root-polynomials",
+        "method_b": "polynomials",
+        "metric": "number of terms",
+        "outcome": "smaller number of terms is advantage of root-polynomials",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V Discussion",
+            "quote": "the smaller number of terms of root-polynomials is their yet another advantage over the polynomials.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "root-polynomials",
+        "method_b": "polynomials",
+        "metric": "improvement visibility by sensor",
+        "outcome": "improvement more visible for Sony than Foveon",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V Discussion",
+            "quote": "the improvement of root-polynomials over polynomials was more visible for the Sony sensor than for the Foveon.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "95 percentile error",
+        "method_b": "mean and median error",
+        "metric": "increase under exposure change",
+        "outcome": "95 percentile error increases faster than mean and median",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section V Discussion",
+            "quote": "the 95 percentile error increases faster than the mean error and even faster than the median.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "Text reports 95th percentile and median errors for 3rd degree PCC in three consecutive columns of Table I as 3.1, 9.7, 23 and 1.6, 1.9, 2.5, but Table I lists 3.1, 4.4, 23 and 1.6, 1.8, 2.5.",
+        "evidence_a": {
+          "page_printed": "11",
+          "page_pdf": 11,
+          "locator": "Section V Discussion",
+          "quote": "the 95 percentile errors for the 3rd degree PCC in the 3 consecutive columns were 3.1; 9.7 and 23 and the corresponding median errors are 1.6; 1.9 and 2.5.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "8",
+          "page_pdf": 8,
+          "locator": "Table I, Nikon D70, row PCC,3",
+          "quote": "PCC,3 1.7 1.6 3.1 2.1 1.8 4.4 5.7 2.5 23",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Camera sensor sensitivities cannot be represented as the linear combination of CIE colour matching functions; they violate the Luther conditions.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "camera sensor sensitivities cannot be represented as the linear combination of CIE colour matching functions [1] (they violate the Luther conditions [2], [3]).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Reflectances can be represented by a 3 dimensional linear model (approximately the case).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "if we assume that re\ufb02ectances can be represented by 3 dimensional linear model (approximately the case) [16]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Marimont and Wandell proposed that a linear model should account only for that part of the reflectance measurable by a camera or a human eye or any set of sensors under different lights; typical lights and surfaces interact with typical cameras as if reflectances and illuminants were well described by 3 dimensional linear models.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "They found that typical lights and surfaces interact with typical cameras as if re\ufb02ectances and illuminants were well described by the 3 dimensional linear models.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Both v and kv are in the unsaturated range of the camera.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "an additional assumption is that both v and kv are in the unsaturated range of the camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "High degree polynomial data expansions can result in unstable (rank deficient) data sets; regularising the regression can mitigate this problem.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "Of course high degree data expansions can result in unstable (rank de\ufb01cient) data sets. This problem can be mitigated by regularising the regression [21], [24].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For a given pth degree polynomial expansion, each term is raised to the inverse of its degree; the unique individual terms left are used in Root-Polynomial Colour Correction.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "For a given pth degree polynomial expansion, we take each term and raise it to the inverse of its degree.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "All root-polynomial terms are multi-variable polynomials (monomials) of degree 1.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "of degree 1 as we took the pth root of every pth degree polynomial term",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The proof of linear independence assumes N = 2 (2 sensors) and K = 3 (3rd degree root-polynomial expansion); arguments naturally extend to higher numbers of sensors and higher degree expansions.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "We prove the above assuming N = 2 (2 sensors) and K = 3 (3rd degree root-polynomial expansion).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "r and g can take on arbitrary values in the range 0 to 1.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "where it is understood that that r and g can take on arbitrary values in the range 0 to 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For P 3,2, l = 6 in the substitution r = \u02c6r^l and g = \u02c6g^l so that corresponding root powers become positive integers.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Note that for P 3,2, l = 6 i.e. r = \u02c6r6 and g = \u02c6g6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Shot noise is modelled as random noise with \u03c3 = \u221aN, where N denotes a single channel value, added to each channel before transforming the patch with the colour correction matrix; the well capacity is assumed to be 4000.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "A random noise with \u03c3 = \u221a N, where N denotes a single channel value was added to each channel before transforming the patch with the colour correction matrix.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV-B-3",
+            "quote": "We assumed the well capacity [34] of 4000.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Spectra calculations in synthetic experiments were carried out for 31 spectral channels - 400-700nm sampled every 10nm.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B",
+            "quote": "Spectra calculations were carried out for 31 spectral channels - 400-700nm sampled every 10nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "In synthetic experiments, both sensor sensitivities and colour matching functions were integrated under D65 illuminant to produce corresponding sets of camera responses (RGBs) and XYZs.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B",
+            "quote": "we integrated both sensor sensitivities and the colour matching functions under D65 illuminant producing corresponding sets of camera responses (RGBs) and XYZs.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The root-polynomial regression is typically regularized, effectively limiting the norm of the coefficient vector.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "Typically, our root-polynomial regression is regularized and this effectively limits the norm of the coe\ufb03cient vector [21].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "LCC maps kv to kw when v maps to w, where k denotes a scaling factor of surface radiance.",
+        "behavior": "The LCC has this property; as surface radiance and the RGBs are scaled up and down, the corresponding XYZ values are scaled accordingly.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "LCC has this important property i.e. as surface radiance and so the RGBs are scaled up and down, the corresponding XYZ values will be scaled accordingly.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "LCC is invariant to changes in camera exposure settings.",
+        "behavior": "The correct linear map taking RGBs to XYZs is the same for both v and kv.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "By a similar reasoning, LCC is also invariant to the changes in camera exposure settings.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "RPCC is independent of exposure, like LCC.",
+        "behavior": "Taking the kth root of k-degree polynomial terms yields exposure-independent terms.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "By taking the kth root of k-degree polynomial terms, we show RPCC is independent of exposure (like LCC).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Root-polynomial terms scale with the same exposure scalar k.",
+        "behavior": "(kR)1/1 = kR, (k2RG)1/2 = k(RG)1/2, (k3R2B)1/3 = k(R2B)1/3.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "taking the degree-root will result in terms which have the same k scalar: (kR)1/1 = kR, (k2RG)1/2 = k(RG)1/2, (k3R2B)1/3 = k(R2B)1/3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "RPCC models remain invariant under change of scene radiance or exposure.",
+        "behavior": "PCC and LUT models deteriorate under change of scene radiance/exposure condition, whereas RPCC models remain invariant.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2",
+            "quote": "the RPCC models remain invariant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Root-polynomial regression tends to correctly preserve colors that are achromatic.",
+        "behavior": "The inherent property of the root-polynomial terms ensures this preservation.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "ensures root-polynomial regression tends to correctly preserve colors that are achromatic",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "they all intersect at the achromatic line",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Root-polynomial basis functions are relatively flat in the neighbourhood of the achromatic line and all intersect at the achromatic line.",
+        "behavior": "The surface of the \u221arg function is relatively flat in that neighbourhood; higher degree root-polynomials are also relatively flat there.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "the surface of the \u221arg function is relatively \ufb02at in the neighbourhood of the achromatic line.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "they all intersect at the achromatic line",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Multi-linear polynomials from multi-linear LUT interpolation do not have the degree 1 property and will not demonstrate exposure invariance.",
+        "behavior": "The root-polynomials are related to multi-linear polynomials, but the latter lack the desired property of degree 1.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-B",
+            "quote": "However, the latter do not have the desired property of degree 1 and hence will not demonstrate the aforementioned exposure invariance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "WPCC can achieve a white-point preserving mapping within its framework.",
+        "behavior": "Constrained least-squares regression can constrain the 3 \u00d7 3 linear transform to map one or two colour patches exactly.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "it is often bene\ufb01cial to have the white-point preserving mapping which can be achieved within the framework of their method.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "LCC mapping from RGBs to XYZs",
+        "effect": "LCC can map RGBs to XYZs with high error.",
+        "detection_signal": "High error in mapping.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "However, it can map RGBs to XYZs with high error.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LCC for some surfaces",
+        "effect": "Errors for individual surfaces can be in excess of 10 CIE \u2206E.",
+        "detection_signal": "10\u2206E differences are highly visually different.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "errors for individual surfaces can be in excess of 10 CIE \u2206E",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC under changing exposure",
+        "effect": "The PCC fit depends on exposure; as exposure changes the vector of polynomial components is altered in a non-linear way, resulting in hue and saturation shifts.",
+        "detection_signal": "Hue and saturation shifts.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "However, the PCC \ufb01t depends on exposure i.e. as exposure changes the vector of polynomial components is altered in a non-linear way which results in hue and saturation shifts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Scaling RGB data by k, e.g. by changing scene radiance or exposure",
+        "effect": "The individual components of the 9-vector either scale by k or k2; the best 3 \u00d7 9 colour correction matrix must also change.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "if the RGB is scaled by k, the individual components of the 9-vector either scale by k or k2.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "then the best 3 \u00d7 9 colour correction matrix must also change.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC with changing exposure",
+        "effect": "The scene physical input chromaticity might be mapped to a range of outputs depending on exposure.",
+        "detection_signal": "Red lines in Fig. 1 show chromatic shifts.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "The red lines show that the scene physical input chromaticity might be mapped to a range of outputs depending on exposure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC in a real image example",
+        "effect": "Colours of some patches changed as the exposure changed; an orange patch is corrected to pink as exposure changes.",
+        "detection_signal": "Visible colour changes in patches.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "One can see that the colours of some patches have changed as the exposure changed e.g. an orange patch is corrected to pink as exposure changes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC with increased illumination on hyperspectral/Foveon image",
+        "effect": "Some colours were rendered inaccurately, e.g. the cyan patch and the pepper highlight, although these patches are still below the sensor saturation level.",
+        "detection_signal": "Inaccurate rendering of cyan patch and pepper highlight.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "we can see that some colours were rendered inaccurately (e.g. the cyan patch and the pepper highlight). Note, that these patches are still below the sensor saturation level",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "High degree polynomial data expansions",
+        "effect": "High degree data expansions can result in unstable (rank deficient) data sets.",
+        "detection_signal": "Rank deficiency.",
+        "mitigation": "Regularising the regression.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "high degree data expansions can result in unstable (rank de\ufb01cient) data sets",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LUT method under varying exposure",
+        "effect": "The LUT method is not exposure invariant and is clearly worse than RPCC as the exposure level is varied.",
+        "detection_signal": "Performance degradation with exposure variation.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "but is not exposure invariant so it is clearly worse than RPCC as the exposure level is varied.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "HPPCC on real camera data",
+        "effect": "HPPCC does not provide clearly better results than the LCC.",
+        "detection_signal": "No clear improvement over LCC.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "Against our expectations, HPPCC does not provide clearly better results than the LCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "HPPCC with Foveon sensor",
+        "effect": "HPPCC provides even worse results than the LCC due to the broad shape of the sensors, which require a more aggressive colour correction.",
+        "detection_signal": "Worse results than LCC.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV.B.2",
+            "quote": "For the Foveon sensor, the HPPCC provides even worse results than the LCC. This is due to the broad shape of the sensors, that require a more \u201daggressive\u201d colour correction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "HPPCC on the SFU dataset",
+        "effect": "HPPCC fails because it uses only a small subset of 1995 samples to learn the colour correction matrices; HPPCC is very sensitive to the selection of the training samples.",
+        "detection_signal": "Failure on largest dataset; sensitivity to training sample selection.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV.B.2",
+            "quote": "The failure of HPPCC here comes from the fact that it uses only a small subset of 1995 samples to learn the colour correction matrices",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV.B.2",
+            "quote": "very sensitive to the selection of the training samples",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "HPPCC for desaturated sensor responses",
+        "effect": "HPPCC is calculated in each hue slice based on only three patches: white and two certain chromatic patches; if the two chromatic patches are relatively close to white, the plane through these points is more difficult to determine.",
+        "detection_signal": "Difficulty in determining the plane.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV.B.2",
+            "quote": "The fact that the responses are desaturated means they are located nearer the white point in the chromaticity space.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.2",
+            "quote": "The fact that these two patches are relatively close to white means that the plane through these points is more di\ufb03cult to determine.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "RPCC noise behaviour",
+        "effect": "The RPCC will undoubtedly boost noise more than the LCC.",
+        "detection_signal": "Noise amplification.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "While the RPCC will undoubtedly boost noise more than the LCC",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Negative power approach at low sensor responses",
+        "effect": "As sensor responses tend to zero, the term containing the negative power becomes unstable, making the approach inapplicable.",
+        "detection_signal": "Instability at low sensor responses.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section V",
+            "quote": "As sensor responses tend to zero, the term containing the negative power becomes unstable. This effect makes the above approach inapplicable to our problem.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC failure across patches",
+        "effect": "The failure of the PCC does not manifest itself in all patches equally; the 95 percentile error increases faster than the mean error and even faster than the median.",
+        "detection_signal": "Large error increases for the top 5% worst patches.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section V",
+            "quote": "the 95 percentile error increases faster than the mean error and even faster than the median.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Low-degree RPCC versus PCC",
+        "effect": "The performance of the low-degree RPCC against the PCC depends on the shape of the sensor sensitivities in question.",
+        "detection_signal": "Varying relative performance across sensors.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "The performance of the low-degree RPCC against the PCC will depend on the shape of the sensor sensitivities in question.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Smallest dataset (SG) despite leave-one-out cross-validation",
+        "effect": "There is some over-fitting taking place; the lower dimensionality of the root-polynomial model provides a smoother solution less prone to over-fitting.",
+        "detection_signal": "Over-fitting despite leave-one-out validation.",
+        "mitigation": "Use lower dimensionality of the root-polynomial model.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "there is some over-\ufb01tting taking place",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LCC noise trade-off across exposure levels",
+        "effect": "For low exposure, a less aggressive colour correction is performed as a suboptimal colour correction acceptable trade-off for improved noise variance; for high exposure, the colour transform matrix can become more aggressive.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "a suboptimal colour correction is an acceptable trade-off for improved noise variance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCC across different exposures",
+        "effect": "Unlike the other three methods, the PCC will not preserve hue planes across different exposures.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "cited_from_other_work",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "the authors point out that unlike the other three methods, the PCC will not preserve hue planes across different exposures.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "convention",
+        "statement": "Colour correction cannot resolve metamerism per se; it aims at establishing the best possible mapping from camera RGBs to device independent XYZs or display sRGBs.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "While colour correction cannot resolve metamerism per se, it aims at establishing the best possible mapping from camera RGBs to device independent XYZs",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "For a given calibration training set, PCC can significantly reduce the colorimetric error.",
+        "conditions": [
+          {
+            "variable": "calibration_training_set",
+            "operator": "equals",
+            "value": "given",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "For a given calibration training set PCC can signi\ufb01cantly reduce the colorimetric error.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "For fixed calibration settings, a polynomial fit can reduce the mapping error even in excess of 50%.",
+        "conditions": [
+          {
+            "variable": "calibration_settings",
+            "operator": "equals",
+            "value": "fixed",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 50,
+          "unit": "%",
+          "comparator": "exceeds"
+        },
+        "evidence_strength": "cited_work",
+        "origin": "cited_from_other_work",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "a polynomial \ufb01t can - for \ufb01xed calibration settings - reduce the mapping error (even in excess of 50%) [11].",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "definition",
+        "statement": "In the 2nd degree PCC, each image RGB is represented by a 9-vector; the 3rd degree extends the RGB vector to 19 elements; the 4th degree extends it to 34 elements.",
+        "conditions": [
+          {
+            "variable": "model",
+            "operator": "equals",
+            "value": "PCC",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "In the 2nd degree PCC each image RGB is represented by the 9-vector [R G B R2 G2 B2 RG RB GB].",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "the 3rd degree where the RGB vector is extended to 19 elements and the 4th degree where it is extended to 34 elements.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "definition",
+        "statement": "RPCC is a simple (low complexity) extension of LCC.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "RPCC is a simple (low complexity) extension of LCC.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "The experiments presented in the paper demonstrate that RPCC enhances colour correction performance on real and synthetic data.",
+        "conditions": [
+          {
+            "variable": "data_type",
+            "operator": "in",
+            "value": "real, synthetic",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "The experiments presented in the paper demonstrate that RPCC enhances colour correction performance on real and synthetic data.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "definition",
+        "statement": "RPCC colour correction is carried out by 3 \u00d7 6, 3 \u00d7 13 and 3 \u00d7 22 matrices for 2nd, 3rd and 4th degree root-polynomial expansions.",
+        "conditions": [
+          {
+            "variable": "model",
+            "operator": "equals",
+            "value": "RPCC",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "Thus, colour correction is now carried out by 3 \u00d7 6, 3 \u00d7 13 and 3 \u00d7 22 matrices.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "mathematical_property",
+        "statement": "Elements of P K,N are linearly independent and hence form a basis of V.",
+        "conditions": [
+          {
+            "variable": "space",
+            "operator": "equals",
+            "value": "V generated by P K,N",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Proposition 1",
+            "quote": "Elements of P K,N are linearly independent and hence form a basis of V.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "mathematical_property",
+        "statement": "P K+1,N has more linearly independent elements than P K,N.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Proposition 2",
+            "quote": "P K+1,N has more linearly independent elements than P K,N",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "mathematical_property",
+        "statement": "In the limit, the root-polynomial expansion can, like conventional polynomial regression, provide a basis for any m dimensional vector space.",
+        "conditions": [
+          {
+            "variable": "limit",
+            "operator": "equals",
+            "value": "root-polynomial expansion",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section III-A",
+            "quote": "In the limit the root-polynomial expansion can, like conventional polynomial regression, provide a basis for any",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "definition",
+        "statement": "The root-polynomials discussed here are not fractional polynomials in the strict sense as they all have degree 1.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-B",
+            "quote": "The root-polynomials discussed here are not fractional polynomials in the strict sense as they all have degree 1.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "definition",
+        "statement": "Root-polynomials are related to multi-linear polynomials, which arise in a multi-linear LUT interpolation, but the latter do not have the desired property of degree 1.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-B",
+            "quote": "the latter do not have the desired property of degree 1",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "empirical_result",
+        "statement": "For real camera data, RPCC performs better than LCC and is invariant with respect to the change of illumination intensity.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "equals",
+            "value": "real camera",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "Table I shows that the RPCC performs better than the LCC and is invariant with respect to the change of illumination intensity.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "empirical_result",
+        "statement": "PCC fails under the change of illumination condition.",
+        "conditions": [
+          {
+            "variable": "condition",
+            "operator": "equals",
+            "value": "change of illumination",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "It is also clear that PCC fails under the change of illumination condition.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "empirical_result",
+        "statement": "The LUT method provides comparable performance to the PCC; it outperforms the LCC for the original exposure, but is not exposure invariant.",
+        "conditions": [
+          {
+            "variable": "exposure",
+            "operator": "equals",
+            "value": "original and varied",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "The LUT method provides comparable performance to the PCC, i.e. it outperforms the LCC for the original exposure, but is not exposure invariant",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "empirical_result",
+        "statement": "HPPCC does not provide clearly better results than the LCC.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "equals",
+            "value": "real camera",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV.A",
+            "quote": "Against our expectations, HPPCC does not provide clearly better results than the LCC.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-017",
+        "claim_type": "empirical_result",
+        "statement": "For fixed exposure synthetic data, RPCC usually performs similarly to higher-degree PCC and clearly outperforms LCC.",
+        "conditions": [
+          {
+            "variable": "exposure",
+            "operator": "equals",
+            "value": "fixed",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.1",
+            "quote": "We can see that the RPCC usually performs similarly to the PCC of higher degree. However, it clearly outperforms the LCC.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-018",
+        "claim_type": "empirical_result",
+        "statement": "Under change of scene radiance/exposure, PCC and LUT models deteriorate, whereas RPCC models remain invariant; RPCC results are always better than LCC.",
+        "conditions": [
+          {
+            "variable": "condition",
+            "operator": "equals",
+            "value": "change of scene radiance/exposure",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2",
+            "quote": "the PCC (as well as LUT) models deteriorate under change of scene radiance/exposure condition, whereas the RPCC models remain invariant",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2",
+            "quote": "An important observation is the fact that the RPCC results are always better than the results obtained for the LCC",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-019",
+        "claim_type": "empirical_result",
+        "statement": "Under shot noise, RPCC produces better or at least comparable results with the best PCC.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "equals",
+            "value": "shot noise, \u03c3 = \u221aN, well capacity 4000",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.3",
+            "quote": "in general it is the RPCC which produces better or at least the results that are comparable with the best PCC",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-020",
+        "claim_type": "empirical_result",
+        "statement": "For the F11 illuminant, LCC provides results only slightly worse than any PCC or RPCC, and the colour error is significantly smaller than for illuminants A and D65.",
+        "conditions": [
+          {
+            "variable": "illuminant",
+            "operator": "in",
+            "value": "A, F11, D65",
+            "free_text": null
+          },
+          {
+            "variable": "dataset",
+            "operator": "equals",
+            "value": "SFU",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.4",
+            "quote": "colour correction is easier for the F11 illuminant i.e. the LCC provides results which are only slightly worse than any of the PCC or RPCC",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section IV.B.4",
+            "quote": "The colour error for this illuminant is signi\ufb01cantly smaller than for A and D65.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-021",
+        "claim_type": "empirical_result",
+        "statement": "For the Sony sensor and the SG dataset, the 2nd degree RPCC (6 terms) outperforms even 4th degree PCC (34 terms).",
+        "conditions": [
+          {
+            "variable": "sensor",
+            "operator": "equals",
+            "value": "Sony",
+            "free_text": null
+          },
+          {
+            "variable": "dataset",
+            "operator": "equals",
+            "value": "SG",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "for the Sony sensor the 2nd degree RPCC (6 terms) outperforms even 4th degree PCC (34 terms) for the SG dataset",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-022",
+        "claim_type": "empirical_result",
+        "statement": "3rd degree RPCC (13 terms) is comparable to the best performing 4th degree PCC (34 terms).",
+        "conditions": [
+          {
+            "variable": "comparison",
+            "operator": "equals",
+            "value": "RPCC degree 3 vs PCC degree 4",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "3rd degree RPCC (13 terms) is comparable to the best performing 4th degree PCC (34 terms)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-023",
+        "claim_type": "empirical_result",
+        "statement": "The improvement of root-polynomials over polynomials was more visible for the Sony sensor than for the Foveon.",
+        "conditions": [
+          {
+            "variable": "sensor",
+            "operator": "in",
+            "value": "Sony, Foveon",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "We have seen in Table II that the improvement of root-polynomials over polynomials was more visible for the Sony sensor than for the Foveon.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-024",
+        "claim_type": "convention",
+        "statement": "The smaller number of terms of root-polynomials is an advantage over the polynomials.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "Thus, the smaller number of terms of root-polynomials is their yet another advantage over the polynomials.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-025",
+        "claim_type": "mathematical_property",
+        "statement": "The root-polynomial cross-term basis functions are different from the polynomial cross-terms; in particular they are smoother around the achromatic region.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V",
+            "quote": "the root-polynomial cross-term basis functions are di\ufb00erent than the polynomial cross-terms, in particular they are smoother around the achromatic region",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-026",
+        "claim_type": "empirical_result",
+        "statement": "Real-world objects, statistically, are desaturated; colours which are very saturated are rare.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "cited_work",
+        "origin": "cited_from_other_work",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-A",
+            "quote": "many studies (e.g. [28]) have shown that real-world objects, statistically, are desaturated. Colours which are very saturated are rare.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-027",
+        "claim_type": "empirical_result",
+        "statement": "If na\u00efve polynomial regression is used to fit data at different exposures, high error can result; conversely, RPCC works well independent of exposure.",
+        "conditions": [
+          {
+            "variable": "exposure",
+            "operator": "varies",
+            "value": "different exposures",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2",
+            "quote": "If you carry out na\u00a8\u0131ve polynomial regression to \ufb01t data at different exposures, high error can result. Conversely, the RPCC works well independent of exposure.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-028",
+        "claim_type": "empirical_result",
+        "statement": "The LUT interpolation exhibits the same drawback of the high-degree polynomials.",
+        "conditions": [
+          {
+            "variable": "exposure",
+            "operator": "varies",
+            "value": "change of scene radiance/exposure",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV.B.2",
+            "quote": "the LUT interpolation exhibits the same drawback of the high-degree polynomials.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": null
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-013",
+        "target_id": "VAR-000027",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns RPCC invariance to illumination intensity, which is not directly measured by the dolp_max variable, so only a weak diagnostic reference is possible.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary variable covers colour correction mapping or metamerism; null is returned.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary entry measures colorimetric error for a calibration training set; null is returned.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The 50% error reduction concerns mapping error, which loosely relates to the cross-validated mean delta E00 metric but is a cited, different quantity.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-018",
+        "target_id": "VAR-000045",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim that PCC and LUT deteriorate while RPCC stays invariant under exposure change relates to the exposure homogeneity max relative error metric.",
+        "confidence": 0.35
+      },
+      {
+        "claim_key": "C-027",
+        "target_id": "VAR-000045",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim that naive polynomial fits at different exposures yield high error relates to the exposure homogeneity max relative error metric.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-019",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Shot-noise robustness is not represented by any listed variable; null is returned.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-020",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Illuminant effects on colour error have no matching closed vocabulary entry; null is returned.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-021",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Term-count comparisons between RPCC and PCC have no matching vocabulary entry; null is returned.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "colour_correction_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source compares LCC, PCC, RPCC, LUT and HPPCC models; no closed-vocabulary variable identifies the correction method."
+      },
+      {
+        "name": "mean_delta_e_cieluv",
+        "kind": "metric",
+        "unit": "CIELUV delta E",
+        "rationale": "Source reports mean, median and 95 percentile CIELUV colour difference, which is absent from the list (only CIEDE2000 and CIE76 metrics exist)."
+      },
+      {
+        "name": "polynomial_degree",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source varies polynomial degree from 1 to 4 for PCC and RPCC; no degree variable exists."
+      },
+      {
+        "name": "shot_noise_sigma",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source models shot noise with sigma = sqrt(N) and well capacity 4000; no noise variable exists."
+      },
+      {
+        "name": "well_capacity",
+        "kind": "variable",
+        "unit": "electrons",
+        "rationale": "Source assumes a well capacity of 4000 for the noise simulation; no matching variable exists."
+      },
+      {
+        "name": "illuminant_id",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses D65, A and F11 illuminants in experiments; the list has no illuminant identifier variable."
+      },
+      {
+        "name": "sensor_id",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source compares Nikon D70, Sigma SD15, Sony DXC-930 and Foveon sensors; no sensor identifier exists."
+      },
+      {
+        "name": "dataset_id",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses SG, DC and SFU datasets; no dataset identifier variable is present in the list."
+      },
+      {
+        "name": "patch_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source reports 96 patches and 180 patches; detected_count covers detection only, not reference patch totals."
+      },
+      {
+        "name": "exposure_scale_factor",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "Source applies exposure scaling factors 1/2 and 2 to RGBs; no scaling factor variable exists."
+      }
+    ],
+    "operational_summary": "SRC-000002 is a journal article proposing Root-Polynomial Colour Correction (RPCC), a polynomial-type regression mapping camera RGB to XYZ that takes the kth root of each k-degree term to achieve exposure invariance like linear colour correction (LCC). The record reports experiments with Nikon D70 and Sigma SD15 cameras on a 96-patch X-rite SG chart, plus synthetic SG, DC and SFU datasets, comparing LCC, PCC (degrees 1 to 4), tri-linear LUT and HPPCC. Reported findings: RPCC beats LCC and stays invariant under exposure change while PCC and LUT deteriorate; RPCC is comparable to higher-degree PCC; HPPCC gives no clear gain over LCC. Stated limitations include rank-deficient high-degree expansions, noise amplification, and HPPCC sensitivity to training samples. The record flags one internal inconsistency in Table I values. No numeric threshold with explicit conditions was found, so no rule sketches are proposed. The closed vocabulary lacks a method, degree, sensor, dataset, illuminant, and noise identifier, so most claims receive null links."
+  }
+}

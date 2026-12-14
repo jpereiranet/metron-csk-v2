@@ -1,0 +1,456 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-001",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "Linear reference values encode zero light as 0.0 and the maximum useful value as 1.0.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "Maximum useful value is limited by sensor saturation or analog-to-digital-converter clipping."
+        }
+      ],
+      "payload": {
+        "value": "0.0 and 1.0",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "zero_light == 0.0 && maximum_useful_value == 1.0"
+    },
+    "locator": "p. 99, Mapping Raw Values to Linear Reference Values",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-002",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The normalized NoiseProfile model is N_i(x)=\u221a(S_i x+O_i).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "x",
+          "operator": "in",
+          "value": "[0,1]",
+          "free_text": "Recorded linear signal"
+        }
+      ],
+      "payload": {
+        "value": "N_i(x)=\u221a(S_i x+O_i)",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "N_i(x) == sqrt(S_i*x + O_i)"
+    },
+    "locator": "p. 59, displayed equation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-003",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Every NoiseProfile scale term must be positive and every offset term must be non-negative.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "NoiseProfile",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "S_i > 0 and O_i \u2265 0",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "forall i: S_i > 0 && O_i >= 0"
+    },
+    "locator": "p. 59, NoiseProfile",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-004",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The total noise variance is the sum of the squared photon-noise and readout-noise terms.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "Photon noise and readout noise are independent random variables."
+        }
+      ],
+      "payload": {
+        "value": "N^2=p^2+r^2",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "N^2 == p^2+r^2"
+    },
+    "locator": "p. 60, displayed equation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-005",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "ImageStats sample lists contain at least 1 and at most 1024 samples.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ImageStats sample list",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "1 and 1024",
+        "unit": null,
+        "comparator": "between"
+      },
+      "predicate_sketch": "1 <= M && M <= 1024"
+    },
+    "locator": "p. 92, ImageStats; Notes and restrictions on child tags 2 and 5",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-006",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "For RGB data with P=3, the weighted image statistic is y=k\u2081r+k\u2082g+k\u2083b.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "P",
+          "operator": "==",
+          "value": 3,
+          "free_text": "RGB data"
+        }
+      ],
+      "payload": {
+        "value": "y=k_1r+k_2g+k_3b",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "y == k1*r + k2*g + k3*b"
+    },
+    "locator": "p. 91, ImageStats child tag 1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-007",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The XYZ-to-camera transform is constructed as XYZtoCamera=AB\u00b7CC\u00b7CM.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "n",
+          "operator": null,
+          "value": null,
+          "free_text": "Camera color-space dimensionality"
+        }
+      ],
+      "payload": {
+        "value": "XYZtoCamera=AB\u00b7CC\u00b7CM",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "XYZtoCamera == AB * CC * CM"
+    },
+    "locator": "p. 101, displayed equation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-008",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "If calibration signatures do not match, identity matrices are used instead of the camera calibration tags.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "CameraCalibrationSignature",
+          "operator": "!=",
+          "value": "ProfileCalibrationSignature",
+          "free_text": "Selected camera profile"
+        }
+      ],
+      "payload": {
+        "value": "identity matrices",
+        "unit": null,
+        "comparator": "use"
+      },
+      "predicate_sketch": "if signatures_mismatch then CC == identity"
+    },
+    "locator": "p. 100, Camera Calibration Matrices",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-009",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "When ForwardMatrix tags are included, the camera-to-XYZ(D50) transform is CameraToXYZ_D50=FM\u00b7D\u00b7Inverse(AB\u00b7CC).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ForwardMatrix tags",
+          "operator": "present",
+          "value": true,
+          "free_text": "Camera profile"
+        }
+      ],
+      "payload": {
+        "value": "CameraToXYZ_D50=FM\u00b7D\u00b7Inverse(AB\u00b7CC)",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "CameraToXYZ_D50 == FM * D * inverse(AB * CC)"
+    },
+    "locator": "p. 103, displayed equation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-010",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "When ForwardMatrix tags are absent and n=3, CameraToXYZ is the inverse of XYZtoCamera.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ForwardMatrix tags",
+          "operator": "absent",
+          "value": true,
+          "free_text": "n=3"
+        }
+      ],
+      "payload": {
+        "value": "CameraToXYZ=Inverse(XYZtoCamera)",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "if n == 3 then CameraToXYZ == inverse(XYZtoCamera)"
+    },
+    "locator": "p. 102, displayed equation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000011",
+    "local_claim_key": "C-011",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "WarpRectilinear2 valid-radius parameters must satisfy 0.0\u2264min_valid_radius<max_valid_radius\u22641.0.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "WarpRectilinear2",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "0.0 \u2264 min_valid_radius < max_valid_radius \u2264 1.0",
+        "unit": null,
+        "comparator": "satisfies"
+      },
+      "predicate_sketch": "0.0 <= min_valid_radius && min_valid_radius < max_valid_radius && max_valid_radius <= 1.0"
+    },
+    "locator": "p. 121, WarpRectilinear2; Additional details",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000012",
+    "local_claim_key": "C-012",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "HDR encoding maps the overrange domain [0,16] to the normalized range [0,1] using f(x)=x(256+x)/(256(1+x)).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera profile",
+          "operator": "==",
+          "value": "HDR",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "f(x)=x(256+x)/(256(1+x))",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "HDR && x in [0,16] => f(x) in [0,1]"
+    },
+    "locator": "p. 95, ProfileDynamicRange, encoding function",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000013",
+    "local_claim_key": "C-013",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "When both NoiseProfile and BaselineNoise are present, readers should prefer NoiseProfile because it describes noise levels more precisely.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "NoiseProfile",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        },
+        {
+          "variable": "BaselineNoise",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "NoiseProfile",
+        "unit": null,
+        "comparator": "prefer"
+      },
+      "predicate_sketch": "if both_present then reader_input == NoiseProfile"
+    },
+    "locator": "p. 60, NoiseProfile description",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000014",
+    "local_claim_key": "C-014",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "If ProfileGainTableMap2 and ProfileGainTableMap are both present, ProfileGainTableMap2 supersedes ProfileGainTableMap.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ProfileGainTableMap2",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        },
+        {
+          "variable": "ProfileGainTableMap",
+          "operator": "present",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "ProfileGainTableMap2",
+        "unit": null,
+        "comparator": "supersedes"
+      },
+      "predicate_sketch": "if both_present then apply(ProfileGainTableMap2) && ignore(ProfileGainTableMap)"
+    },
+    "locator": "p. 88, Compatibility with ProfileGainTableMap",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000015",
+    "local_claim_key": "C-015",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "JPEG XL compression requires either 1 or 3 image planes.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "JPEG XL compression",
+          "operator": "used",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "1 or 3",
+        "unit": null,
+        "comparator": "image-plane count"
+      },
+      "predicate_sketch": "JPEG_XL => planes == 1 || planes == 3"
+    },
+    "locator": "p. 21, Compression; JPEG XL compression",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000016",
+    "local_claim_key": "C-016",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The JPEG XL distance value 0.0 denotes lossless compression.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "JPEG XL compression",
+          "operator": "used",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "0.0",
+        "unit": null,
+        "comparator": "means lossless compression"
+      },
+      "predicate_sketch": "JXLDistance == 0.0 => lossless"
+    },
+    "locator": "p. 97, JXLDistance",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000017",
+    "local_claim_key": "C-017",
+    "chunk_id": "CHK-SRC-000036-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "ImageStats values should be treated as approximate when writers compute them from downsampled images.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ImageStats",
+          "operator": "computed_from",
+          "value": "downsampled images",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "approximate",
+        "unit": null,
+        "comparator": "treat as"
+      },
+      "predicate_sketch": "downsampled_source => ImageStats_approximate == true"
+    },
+    "locator": "p. 93, ImageStats",
+    "verification_level": "pending_visual_check"
+  }
+]

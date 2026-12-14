@@ -1,0 +1,24 @@
+# External model configuration for Metron CSK v2 distillation (design §18.9.3).
+# Cost-optimized cross-family configuration (DeepSeek v4.1 Flash + Anthropic Haiku 5.5):
+#   - Extractor: deepseek/deepseek-v4.1-flash ($0.05/M in, $0.48/M out, 1.05M ctx)
+#   - Auditor + Synthesis: anthropic/claude-haiku-5.5 ($0.10/M in, $0.50/M out, 1M ctx)
+#   - Arbitrator (P2b disputes only): anthropic/claude-sonnet-5.5 ($2.00/M in, $10.00/M out)
+
+extractor_model: deepseek/deepseek-v4.1-flash
+auditor_model: anthropic/claude-haiku-5.5
+arbitrator_model: anthropic/claude-sonnet-5.5
+synthesis_model: anthropic/claude-haiku-5.5
+
+max_tokens: 32768
+timeout_seconds: 180.0
+max_retries: 2
+restricted_license: false
+production_mode: true
+p1_reasoning_effort: low
+p2_reasoning_effort: medium
+max_price_drift_ratio: 0.25
+
+expected_prices_per_m:
+  deepseek/deepseek-v4.1-flash: [0.05, 0.48]
+  anthropic/claude-haiku-5.5: [0.10, 0.50]
+  anthropic/claude-sonnet-5.5: [2.00, 10.00]

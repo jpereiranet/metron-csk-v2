@@ -292,21 +292,33 @@ def _invoke_with_cache(
     ).hexdigest()
 
     cache_file = (cache_dir / f"{cache_key}.json") if cache_dir is not None else None
+    def _parse_choice_json(resp: Mapping[str, Any]) -> dict[str, Any]:
+        c = resp["choices"][0]
+        cnt = c["message"]["content"]
+        if cnt is None:
+            raise ValueError(f"Empty content (finish_reason={c.get('finish_reason')!r})")
+        return dict(json.loads(cnt) if isinstance(cnt, str) else cnt)
+
     t0 = time.monotonic()
     cache_hit = False
     if cache_file is not None and cache_file.is_file():
         raw_resp = dict(json.loads(cache_file.read_text(encoding="utf-8")))
         cache_hit = True
+        parsed_json = _parse_choice_json(raw_resp)
     else:
         raw_resp = transport(payload)
-        if cache_file is not None:
-            cache_file.parent.mkdir(parents=True, exist_ok=True)
-            cache_file.write_text(json.dumps(raw_resp, ensure_ascii=False), encoding="utf-8")
+        try:
+            parsed_json = _parse_choice_json(raw_resp)
+        except (ValueError, json.JSONDecodeError):
+            bumped_payload = dict(payload)
+            bumped_payload["max_tokens"] = min(int(payload.get("max_tokens", 16384)) * 2, 65536)
+            raw_resp = transport(bumped_payload)
+            parsed_json = _parse_choice_json(raw_resp)
     latency_ms = (time.monotonic() - t0) * 1000.0
 
-    choice = raw_resp["choices"][0]
-    content = choice["message"]["content"]
-    parsed_json = json.loads(content) if isinstance(content, str) else dict(content)
+    if not cache_hit and cache_file is not None:
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(raw_resp, ensure_ascii=False), encoding="utf-8")
 
     usage = raw_resp.get("usage", {}) or {}
     comp_details = usage.get("completion_tokens_details", {}) or {}

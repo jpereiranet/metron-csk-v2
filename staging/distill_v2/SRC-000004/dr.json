@@ -1,0 +1,3588 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000004",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "dataset",
+      "benchmark",
+      "review"
+    ],
+    "problem": {
+      "statement": "Device RGB values from scanners, color copiers, and color cameras are not colorimetric and are not a linear transformation away from XYZ tristimulus values. Least-squares linear regression minimizes residual squared error but does not control which colors are mapped well or poorly. Because white and gray-scale preservation is important in color reproduction, a correction method is needed that preserves achromatic colors.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Color sensors in scanners, color copiers and color cameras are not colorimetric, in the sense that device RGB values are not a linear transformation away from the X,Y,Z tristimulus values",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Achromatic colors should be preserved in color correction. A white-point preserving least-squares (WPPLS) regression can perform as well as or better than unconstrained least-squares regression in terms of CMC color difference, despite being constrained to map white and grays without error.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "we argue that achromatic colors should be preserved in color correction.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "we present a number of simulation experiments which show that the WPPLS procedure performs as well or better than the LS regression.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "linear color correction",
+      "white-point preserving least-squares (WPPLS)",
+      "simulation experiments"
+    ],
+    "scope_out": [
+      "interpolation",
+      "look-up tables"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Sharp JX450 color scanner",
+          "details": "Used to generate RGB responses for simulation experiments.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "RGBs were generated for a Sharp JX450 color scanner along with the corresponding XYZs.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Macbeth ColorChecker",
+          "details": "24 patches used as a spectral reflectance data set.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 3",
+              "quote": "the 24 Macbeth Color checker[10] patches",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D65",
+          "details": "Viewing illuminant used to generate XYZ tristimuli.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Figure 1",
+              "quote": "viewing illuminant D65",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "CMC color difference formulae",
+          "details": "Used to calculate residual error after applying transforms.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 3",
+              "quote": "we calculated the residual error using the CMC[7] color di\ufb00erence formulae.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Munsell",
+          "details": "462 Munsells measured by Nickerson.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 3",
+              "quote": "the 462 Munsells measured by Nickerson[9]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth",
+          "details": "24 Macbeth ColorChecker patches.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 3",
+              "quote": "the 24 Macbeth Color checker[10] patches",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Object",
+          "details": "170 real object reflectances measured by Vrhel et al.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 3",
+              "quote": "the 170 real object re\ufb02ectances measured by Vrhel et al[11].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "linear color correction",
+        "definition_quote": "The aim of linear color correction is to find a 3x3 matrix T such that M is approximately equal to N T.",
+        "scope": "Mapping device RGB responses to XYZ tristimuli by a single linear transform.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "linear color correction is to \ufb01nd a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "least-squares (LS)",
+        "definition_quote": "Method that finds the transform T which minimizes the residual squared error.",
+        "scope": "Unconstrained linear regression from RGB to XYZ.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "squares (LS) we wish to \ufb01nd the transform",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white-point preserving least-squares (WPPLS)",
+        "definition_quote": "Correction method specifically designed to preserve white and the gray-scale while minimizing the overall residual squared error.",
+        "scope": "Constrained linear regression from RGB to XYZ.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "white-point preserving least-squares (WPPLS) procedure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "residual squared error",
+        "definition_quote": "Numerical error criterion minimized by the least-squares regression.",
+        "scope": "Global error criterion of the linear transform.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "minimize the residual squared error it makes no a priori",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "maximum ignorance",
+        "definition_quote": "Assumption that all reflectance functions occur with equal likelihood, so that the correction transform can be derived without a calibration set.",
+        "scope": "Statistical assumption for deriving the correction transform.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "imum ignorance assumption the correction transform can",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CMC color difference",
+        "definition_quote": "Color difference formula used to compute the residual error after applying the correction transforms.",
+        "scope": "Colorimetric error metric.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "calculated the residual error using the CMC[7] color differ-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "gray-scale",
+        "definition_quote": "Achromatic series preserved when white is mapped correctly.",
+        "scope": "Achromatic colors in color reproduction.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1, Introduction",
+            "quote": "when white is mapped correctly then this implies that the",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "achromatic colors",
+        "definition_quote": "Colors that should be preserved in color correction.",
+        "scope": "White and gray-scale colors.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "achromatic colors should be preserved in color correction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "device-independent description",
+        "definition_quote": "Description of color for a device obtained by transforming device RGB values to XYZ tristimulus values.",
+        "scope": "Color characterization of scanners, copiers and cameras.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1, Introduction",
+            "quote": "in developing a device\u2013independent de-",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "n",
+        "meaning": "Number of surfaces in the calibration set.",
+        "dimension": "count",
+        "unit": null,
+        "convention": "scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "n surfaces and place them in the rows of an",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "Matrix whose rows are the XYZ tristimuli of the measured surfaces.",
+        "dimension": "n x 3",
+        "unit": null,
+        "convention": "rows correspond to surfaces",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "M. We measure the RGB response for the same",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Matrix whose rows are the RGB response triplets of the measured surfaces.",
+        "dimension": "n x 3",
+        "unit": null,
+        "convention": "rows correspond to surfaces",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "n rgb response triplets in an",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T",
+        "meaning": "Linear color correction transform mapping RGB responses to XYZ tristimuli.",
+        "dimension": "3 x 3",
+        "unit": null,
+        "convention": "matrix",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "T such that:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2248",
+        "meaning": "Symbol for approximation.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "(the symbol for approximation)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "(x_w, y_w, z_w)",
+        "meaning": "XYZ response to a white reflectance.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "let us suppose that the XYZ response to a white re\ufb02ectance is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "(r_w, g_w, b_w)",
+        "meaning": "Device RGB response to white.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "sponse to white (r_w, g_w, b_w)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u",
+        "meaning": "Row vector equal to (1,1,1) representing white.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "equal to (1,1,1), representing white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "Transpose operation.",
+        "dimension": null,
+        "unit": null,
+        "convention": "superscript operator",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "t denotes the transpose operation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "0",
+        "meaning": "Normalizing to white.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "Here 0 represents normalizing to white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "Coefficient vector which is to be solved for.",
+        "dimension": "3 x 1",
+        "unit": null,
+        "convention": "column vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Appendix",
+            "quote": "coef\ufb01cient vector (which is to be solved for)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "v",
+        "meaning": "Data vector.",
+        "dimension": "n x 1",
+        "unit": null,
+        "convention": "column vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Appendix",
+            "quote": "an n\u00d71 data vector",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J",
+        "meaning": "Objective function minimized in the regression.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Appendix",
+            "quote": "by differentiating J and equating to 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb",
+        "meaning": "Lagrange multiplier.",
+        "dimension": null,
+        "unit": null,
+        "convention": "scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Appendix",
+            "quote": "Differentiating with respect to the Lagrange multiplier",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "||\u00b7||",
+        "meaning": "L2 norm (vector length).",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (1)",
+            "quote": "is the L2 norm (i.e., vector length)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "(x_i, y_i, z_i)",
+        "meaning": "XYZ tristimulus of the ith surface normalized to white.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "this tristimulus normalized to white is de\ufb01ned to be equal to",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "(r_i, g_i, b_i)",
+        "meaning": "Device RGB response of the ith surface normalized to white.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the ith row of the device response matrix N normalized",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "linear-color-correction",
+        "latex": "M \\approx N T",
+        "role": "model",
+        "variables": [
+          "M",
+          "N",
+          "T"
+        ],
+        "dimensions": "M: n x 3, N: n x 3, T: 3 x 3",
+        "assumptions": [
+          "RGBs are approximately linearly related to XYZs"
+        ],
+        "convention": "rows of M and N correspond to surfaces",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "linear color correction is to \ufb01nd a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "white-point-preserving-color-correction",
+        "latex": "M \\approx N T \\quad \\text{AND} \\quad u^t T = u^t",
+        "role": "model",
+        "variables": [
+          "M",
+          "N",
+          "T",
+          "u"
+        ],
+        "dimensions": "M: n x 3, N: n x 3, T: 3 x 3, u: 1 x 3",
+        "assumptions": [
+          "white and grays are preserved"
+        ],
+        "convention": "u is a row vector equal to (1,1,1)",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "The white-point preserving color correction problem is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-1",
+        "latex": "J = \\|Nc - v\\|^2",
+        "role": "loss",
+        "variables": [
+          "J",
+          "N",
+          "c",
+          "v"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (1)",
+            "quote": "is the L2 norm (i.e., vector length)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-2",
+        "latex": "J = c^t N^t N c - 2c^t N^t v + v^t v",
+        "role": "loss",
+        "variables": [
+          "J",
+          "N",
+          "c",
+          "v"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (2)",
+            "quote": "It follows that",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-3",
+        "latex": "\\frac{\\partial J}{\\partial c} = 2N^t N c - 2N^t v = 0",
+        "role": "derivation_step",
+        "variables": [
+          "J",
+          "N",
+          "c",
+          "v"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (3)",
+            "quote": "which minimizes (2) by differentiating",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-4",
+        "latex": "c = [N^t N]^{-1} N^t v",
+        "role": "estimator",
+        "variables": [
+          "c",
+          "N",
+          "v"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (4)",
+            "quote": "Equation (4) is the solution to the least-squares (LS)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-5",
+        "latex": "J = c^t N^t N c - 2c^t N^t v + v^t v + \\lambda(c^t u - 1)",
+        "role": "loss",
+        "variables": [
+          "J",
+          "N",
+          "c",
+          "v",
+          "u",
+          "\u03bb"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1, u: 1 x 3",
+        "assumptions": [
+          "augmented with a Lagrange multiplier term"
+        ],
+        "convention": "u = (1,1,1)",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (5)",
+            "quote": "Let us augment the minimization of (2) with a La-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-6",
+        "latex": "\\frac{\\partial J}{\\partial \\lambda} = c^t u - 1 = 0 \\Rightarrow c^t u = 1",
+        "role": "constraint",
+        "variables": [
+          "J",
+          "c",
+          "u",
+          "\u03bb"
+        ],
+        "dimensions": "c: 3 x 1, u: 1 x 3",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (6)",
+            "quote": "Relation (6) tells us that when we \ufb01nd the stationary point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-7",
+        "latex": "\\frac{\\partial J}{\\partial c} = 2N^t N c - 2N^t v + \\lambda u = 0",
+        "role": "derivation_step",
+        "variables": [
+          "J",
+          "N",
+          "c",
+          "v",
+          "u",
+          "\u03bb"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1, u: 1 x 3",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (7)",
+            "quote": "Differentiating (5) with respect to",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq-8",
+        "latex": "c = [N^t N]^{-1} v + [N^t N]^{-1} u \\frac{(1 - v^t N [N^t N]^{-1} u)}{(u^t [N^t N]^{-1} u)}",
+        "role": "estimator",
+        "variables": [
+          "c",
+          "N",
+          "v",
+          "u"
+        ],
+        "dimensions": "N: n x 3, c: 3 x 1, v: n x 1, u: 1 x 3",
+        "assumptions": [
+          "white-point preserving minimization"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, equation (8)",
+            "quote": "Equation (8) provides a solutionto the white-point pre-",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "C1",
+        "name": "Least-squares (LS) color correction",
+        "purpose": "Find the linear transform T that maps device RGBs to XYZ tristimuli by minimizing the residual squared error for a calibration data set.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Measure XYZ tristimuli values for a set of n surfaces and place them in the rows of an n x 3 matrix M.",
+            "inputs": [
+              "XYZ tristimuli"
+            ],
+            "outputs": [
+              "M"
+            ],
+            "parameters": [
+              "n"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 2, Linear Color Correction",
+                "quote": "Suppose that we measure the XYZ tristimuli values for a set of n surfaces",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "minimizes the residual squared error",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C2",
+        "name": "White-point preserving least-squares (WPPLS)",
+        "purpose": "Find the linear transform T that minimizes the overall residual squared error subject to the constraint that white and grays are preserved.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Normalize matrices M and N with respect to white.",
+            "inputs": [
+              "M",
+              "N"
+            ],
+            "outputs": [
+              "normalized M",
+              "normalized N"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 2, Linear Color Correction",
+                "quote": "this tristimulus normalized to white is",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Enforce that the sum of components in each column of T equals 1 using the method of Lagrange multipliers.",
+            "inputs": [
+              "T"
+            ],
+            "outputs": [
+              "T with column sums equal to 1"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 2, Linear Color Correction",
+                "quote": "the sum of the components in each column of T must equal 1",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Solve the closed-form solution given in Equation (8).",
+            "inputs": [
+              "N",
+              "M",
+              "u"
+            ],
+            "outputs": [
+              "T"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Appendix, Equation (8)",
+                "quote": "Equation (8) provides a solution",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "preserves white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C3",
+        "name": "Simulation experiments",
+        "purpose": "Compare LS and WPPLS correction transforms using generated XYZ tristimuli and scanner RGB responses for several spectral reflectance data sets.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Generate XYZ tristimuli for viewing illuminant D65 for 3 spectral reflectance data sets: the 462 Munsells measured by Nickerson, the 24 Macbeth Color checker patches, and the 170 real object reflectances measured by Vrhel et al.",
+            "inputs": [
+              "spectral reflectance data sets"
+            ],
+            "outputs": [
+              "XYZ tristimuli"
+            ],
+            "parameters": [
+              "viewing illuminant D65",
+              "462 Munsells",
+              "24 Macbeth Color checker patches",
+              "170 real object reflectances"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "for viewing illuminant D65",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "the 462 Munsells",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "the 24 Macbeth Color checker[10]",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "the 170 real object re\ufb02ectances",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Generate corresponding RGB responses for a Sharp JX450 color scanner.",
+            "inputs": [
+              "spectral reflectance data sets"
+            ],
+            "outputs": [
+              "RGB responses"
+            ],
+            "parameters": [
+              "Sharp JX450 color scanner"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "Corresponding RGB responses were generated for a Sharp JX450 color scanner.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate LS and WPPLS correction transforms for each of the data sets.",
+            "inputs": [
+              "RGB responses",
+              "XYZ tristimuli"
+            ],
+            "outputs": [
+              "LS transform",
+              "WPPLS transform"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "We calculated the LS and WPPLS correction transforms for each of the data sets.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply the transforms to the RGB data and calculate the residual error using the CMC color difference formulae.",
+            "inputs": [
+              "RGB data",
+              "LS transform",
+              "WPPLS transform"
+            ],
+            "outputs": [
+              "residual error"
+            ],
+            "parameters": [
+              "CMC[7] color difference formulae"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "calculated the residual error using the CMC[7]",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "Corresponding RGB responses were generated for a Sharp JX450 color scanner.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C4",
+        "name": "Maximum ignorance color correction",
+        "purpose": "Derive the correction transform under the maximum ignorance assumption via a numerical procedure involving the spectral sensitivity functions of the color device and the XYZ color matching curves.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Derive the correction transform via a numerical procedure involving the spectral sensitivity functions of the color device and the XYZ color matching curves.",
+            "inputs": [
+              "spectral sensitivity functions",
+              "XYZ color matching curves"
+            ],
+            "outputs": [
+              "correction transform"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "maximum ignorance assumption"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 3, Simulation Experiments",
+                "quote": "the correction transform can be derived via a numerical procedure",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "the correction transform can be derived via a numerical procedure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C5",
+        "name": "Appendix least-squares solution",
+        "purpose": "Provide the closed-form solution to the least-squares color correction problem.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute c = [N^t N]^{-1} N^t v for each column of M substituted for v.",
+            "inputs": [
+              "N",
+              "v"
+            ],
+            "outputs": [
+              "c"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Appendix, Equation (4)",
+                "quote": "Equation (4) is the solution to the least-squares (LS) color correction problem.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, Equation (4)",
+            "quote": "Equation (4) is the solution to the least-squares (LS) color correction problem.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C6",
+        "name": "Appendix WPPLS solution",
+        "purpose": "Provide the closed-form solution to the white-point preserving least-squares color correction problem.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute c using Equation (8) for each column of M substituted for v.",
+            "inputs": [
+              "N",
+              "v",
+              "u"
+            ],
+            "outputs": [
+              "c"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Appendix, Equation (8)",
+                "quote": "Equation (8) provides a solution",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix, Equation (8)",
+            "quote": "Equation (8) provides a solution",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "value": "n",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "linear color correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "linear color correction"
+          }
+        ],
+        "rationale_quote": "Suppose that we measure the XYZ tristimuli values for a set of n surfaces",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "Suppose that we measure the XYZ tristimuli values for a set of n surfaces",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "M",
+        "value": "n x 3 matrix of XYZ tristimuli",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "linear color correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "linear color correction"
+          }
+        ],
+        "rationale_quote": "matrix M",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "matrix M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "N",
+        "value": "n x 3 matrix of RGB responses",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "linear color correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "linear color correction"
+          }
+        ],
+        "rationale_quote": "matrix N",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "matrix N",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "T",
+        "value": "3 x 3 matrix",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "linear color correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "linear color correction"
+          }
+        ],
+        "rationale_quote": "matrix T",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "matrix T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "white XYZ response",
+        "value": "(x_w, y_w, z_w)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "white reflectance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "white reflectance"
+          }
+        ],
+        "rationale_quote": "the XYZ response to a white re\ufb02ectance is",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the XYZ response to a white re\ufb02ectance is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "white RGB response",
+        "value": "(r_w, g_w, b_w)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "white reflectance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "white reflectance"
+          }
+        ],
+        "rationale_quote": "sponse to white",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "sponse to white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "normalized white",
+        "value": "(1,1,1)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "normalization to white",
+            "operator": "=",
+            "value": "true",
+            "free_text": "normalization to white"
+          }
+        ],
+        "rationale_quote": "both be equal to (1,1,1)",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "both be equal to (1,1,1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "XYZ normalized to white",
+        "value": "(x_i/x_w, y_i/y_w, z_i/z_w)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "normalization to white",
+            "operator": "=",
+            "value": "true",
+            "free_text": "normalization to white"
+          }
+        ],
+        "rationale_quote": "this tristimulus normalized to white is",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "this tristimulus normalized to white is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "RGB normalized to white",
+        "value": "(r_i/r_w, g_i/g_w, b_i/b_w)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "normalization to white",
+            "operator": "=",
+            "value": "true",
+            "free_text": "normalization to white"
+          }
+        ],
+        "rationale_quote": "to white is equal to",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "to white is equal to",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LS CMC error range in Figure 1",
+        "value": "1.7 to 6.9",
+        "unit": null,
+        "range": "1.7 to 6.9",
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "LS correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS correction"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "ranging from 1.7 to 6.9 CMC[7]",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 discussion",
+            "quote": "ranging from 1.7 to 6.9 CMC[7]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LS white CMC error in Figure 1",
+        "value": "1.9",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "LS corrected white response",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS corrected white response"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "a CMC error of 1.9 has been incurred",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 discussion",
+            "quote": "a CMC error of 1.9 has been incurred",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "WPPLS white CMC error in Figure 1",
+        "value": "0",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "WPPLS corrected white response",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS corrected white response"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "white has been perfectly corrected and as such has 0 CMC error",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 discussion",
+            "quote": "white has been perfectly corrected and as such has 0 CMC error",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Munsell LS",
+        "value": "\u03bc=1.54, sd=1.45, white=1.71",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Munsell dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Munsell dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Munsell WPPLS",
+        "value": "\u03bc=1.75, sd=1.57, white=0.41",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Munsell dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Munsell dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Macbeth LS",
+        "value": "\u03bc=2.01, sd=1.29, white=1.55",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Macbeth dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Macbeth dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Macbeth WPPLS",
+        "value": "\u03bc=1.86, sd=1.51, white=0.40",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Macbeth dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Macbeth dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Object LS",
+        "value": "\u03bc=1.53, sd=1.63, white=1.51",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Object dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Object dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 1 Object WPPLS",
+        "value": "\u03bc=1.60, sd=1.72, white=0.40",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "Object dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "Object dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 MUN LS",
+        "value": "\u03bc=6.31, sd=2.25, white=12.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "MUN dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "MUN dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 MUN WPPLS",
+        "value": "\u03bc=3.44, sd=2.15, white=0.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "MUN dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "MUN dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 MAC LS",
+        "value": "\u03bc=6.49, sd=2.87, white=12.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "MAC dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "MAC dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 MAC WPPLS",
+        "value": "\u03bc=4.03, sd=3.12, white=0.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "MAC dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "MAC dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 OBJ LS",
+        "value": "\u03bc=6.20, sd=2.72, white=12.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "OBJ dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "OBJ dataset"
+          },
+          {
+            "variable": "LS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "LS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table 2 OBJ WPPLS",
+        "value": "\u03bc=4.14, sd=2.51, white=0.70",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "OBJ dataset",
+            "operator": "=",
+            "value": "true",
+            "free_text": "OBJ dataset"
+          },
+          {
+            "variable": "WPPLS regression",
+            "operator": "=",
+            "value": "true",
+            "free_text": "WPPLS regression"
+          },
+          {
+            "variable": "maximum ignorance",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance"
+          },
+          {
+            "variable": "CMC color difference units",
+            "operator": "=",
+            "value": "true",
+            "free_text": "CMC color difference units"
+          }
+        ],
+        "rationale_quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "dataset sizes",
+        "value": "462 Munsells, 24 Macbeth Color checker patches, 170 real object re\ufb02ectances",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "simulation experiments",
+            "operator": "=",
+            "value": "true",
+            "free_text": "simulation experiments"
+          }
+        ],
+        "rationale_quote": "the 462 Munsells",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "the 462 Munsells",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "the 24 Macbeth Color checker[10]",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "the 170 real object re\ufb02ectances",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "viewing illuminant",
+        "value": "D65",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "simulation experiments",
+            "operator": "=",
+            "value": "true",
+            "free_text": "simulation experiments"
+          }
+        ],
+        "rationale_quote": "for viewing illuminant D65",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "for viewing illuminant D65",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "scanner",
+        "value": "Sharp JX450",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "simulation experiments",
+            "operator": "=",
+            "value": "true",
+            "free_text": "simulation experiments"
+          }
+        ],
+        "rationale_quote": "Corresponding RGB responses were generated for a Sharp JX450 color scanner.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "Corresponding RGB responses were generated for a Sharp JX450 color scanner.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "color difference formula",
+        "value": "CMC[7]",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "simulation experiments",
+            "operator": "=",
+            "value": "true",
+            "free_text": "simulation experiments"
+          }
+        ],
+        "rationale_quote": "calculated the residual error using the CMC[7]",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "calculated the residual error using the CMC[7]",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "C-N1",
+        "modality": "should",
+        "text_quote": "achromatic colors should be preserved in color correction",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "achromatic colors should be preserved in color correction",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-N2",
+        "modality": "should",
+        "text_quote": "correction transforms should preserve white",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "correction transforms should preserve white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-N3",
+        "modality": "should",
+        "text_quote": "the white-point preserving regression is used",
+        "applies_when": [
+          {
+            "variable": "maximum ignorance color correction",
+            "operator": "=",
+            "value": "true",
+            "free_text": "maximum ignorance color correction"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": "maximum ignorance color correction is acceptable if and only if the white-point preserving regression is used",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "the white-point preserving regression is used",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-N4",
+        "modality": "may",
+        "text_quote": "the WPPLS regression must, in terms of squared error, deliver poorer color correction compared with the LS procedure",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "deliver poorer color correction compared with the LS procedure",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "CMC color difference error for LS correction in Figure 1",
+        "comparator": "between",
+        "threshold": "1.7 to 6.9",
+        "unit": null,
+        "condition": "LS correction, Figure 1 example",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 discussion",
+            "quote": "ranging from 1.7 to 6.9 CMC[7]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CMC color difference error for WPPLS corrected white in Figure 1",
+        "comparator": "==",
+        "threshold": "0",
+        "unit": null,
+        "condition": "WPPLS corrected white response, Figure 1 example",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 discussion",
+            "quote": "white has been perfectly corrected and as such has 0 CMC error",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "colorimetric overhead of preserving white",
+        "comparator": "==",
+        "threshold": "no significant colorimetric overhead",
+        "unit": null,
+        "condition": "compared with unconstrained LS regression",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "a correction transform which preserves white (and correction transforms should preserve white) does not incur a signi\ufb01cant colorimetric overhead compared with the unconstrained LS regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "WPPLS performance under maximum ignorance",
+        "comparator": ">",
+        "threshold": "substantially better performance",
+        "unit": null,
+        "condition": "all cases, maximum ignorance assumption",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "substantially better performance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "WPPLS performance relative to unconstrained linear regression",
+        "comparator": ">=",
+        "threshold": "at least as well as",
+        "unit": null,
+        "condition": "colorimetric error",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Conclusions",
+            "quote": "always performs at least as well as unconstrained linear regression",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.54,
+        "unit": "CMC",
+        "condition": "LS regression; Munsell data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column LS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.45,
+        "unit": "CMC",
+        "condition": "LS regression; Munsell data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column LS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.71,
+        "unit": "CMC",
+        "condition": "LS regression; Munsell data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column LS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.75,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Munsell data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column WPPLS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.57,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Munsell data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column WPPLS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.41,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Munsell data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Munsell, column WPPLS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.01,
+        "unit": "CMC",
+        "condition": "LS regression; Macbeth data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column LS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.29,
+        "unit": "CMC",
+        "condition": "LS regression; Macbeth data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column LS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.55,
+        "unit": "CMC",
+        "condition": "LS regression; Macbeth data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column LS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.86,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Macbeth data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column WPPLS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.51,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Macbeth data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column WPPLS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.4,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Macbeth data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Macbeth, column WPPLS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.53,
+        "unit": "CMC",
+        "condition": "LS regression; Object data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column LS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.63,
+        "unit": "CMC",
+        "condition": "LS regression; Object data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column LS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.51,
+        "unit": "CMC",
+        "condition": "LS regression; Object data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column LS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.6,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Object data set; mean over the data set",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column WPPLS mean",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.72,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Object data set; standard deviation",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column WPPLS sd",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.4,
+        "unit": "CMC",
+        "condition": "WPPLS regression; Object data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1, row Object, column WPPLS white",
+            "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 6.31,
+        "unit": "CMC",
+        "condition": "LS regression; MUN data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column LS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.25,
+        "unit": "CMC",
+        "condition": "LS regression; MUN data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column LS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 12.7,
+        "unit": "CMC",
+        "condition": "LS regression; MUN data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column LS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 3.44,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MUN data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column WPPLS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.15,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MUN data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column WPPLS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.7,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MUN data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MUN, column WPPLS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 6.49,
+        "unit": "CMC",
+        "condition": "LS regression; MAC data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column LS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.87,
+        "unit": "CMC",
+        "condition": "LS regression; MAC data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column LS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 12.7,
+        "unit": "CMC",
+        "condition": "LS regression; MAC data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column LS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 4.03,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MAC data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column WPPLS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 3.12,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MAC data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column WPPLS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.7,
+        "unit": "CMC",
+        "condition": "WPPLS regression; MAC data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row MAC, column WPPLS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 6.2,
+        "unit": "CMC",
+        "condition": "LS regression; OBJ data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column LS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.72,
+        "unit": "CMC",
+        "condition": "LS regression; OBJ data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column LS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 12.7,
+        "unit": "CMC",
+        "condition": "LS regression; OBJ data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column LS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 4.14,
+        "unit": "CMC",
+        "condition": "WPPLS regression; OBJ data set; mean over the data set",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column WPPLS mean",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 2.51,
+        "unit": "CMC",
+        "condition": "WPPLS regression; OBJ data set; standard deviation",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column WPPLS sd",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0.7,
+        "unit": "CMC",
+        "condition": "WPPLS regression; OBJ data set; whitest Munsell reflectance",
+        "dataset_ref": "Table 2",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2, row OBJ, column WPPLS white",
+            "quote": "Table 2: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": "1.7 to 6.9",
+        "unit": "CMC",
+        "condition": "LS regression; 6 Macbeth checker patches (red, purple, blue, green, red and yellow) plus a perfect diffusing white; Sharp JX450 scanner; viewing illuminant D65; responses normalized to white",
+        "dataset_ref": "Figure 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, text describing Figure 1",
+            "quote": "ranging from 1.7 to 6.9 CMC[7] units",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 1.9,
+        "unit": "CMC",
+        "condition": "LS regression; white patch; LS corrected RGB response equal to (99.8,100.0,104.1); Sharp JX450 scanner; viewing illuminant D65; responses normalized to white",
+        "dataset_ref": "Figure 1",
+        "baseline": "LS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, text describing Figure 1",
+            "quote": "a CMC error of 1.9 has been incurred",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CMC colorimetric error",
+        "value": 0,
+        "unit": "CMC",
+        "condition": "WPPLS regression; white patch; Sharp JX450 scanner; viewing illuminant D65; responses normalized to white",
+        "dataset_ref": "Figure 1",
+        "baseline": "WPPLS",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, text describing Figure 1",
+            "quote": "white has been perfectly corrected and as such has 0 CMC error",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "CMC colorimetric error",
+        "outcome": "For the Munsell and Object reflectance data sets the LS regression delivers slightly better performance than the WPPLS procedure (Table 1: Munsell mean 1.54 vs 1.75; Object mean 1.53 vs 1.60).",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, text after Table 1",
+            "quote": "the LS regression delivers slightly better performance than the new WPPLS procedure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "CMC colorimetric error",
+        "outcome": "WPPLS provides better performance for the Macbeth checker (Table 1: mean 1.86 vs 2.01), attributed to the high number (25%) of achromatic colors on the chart.",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, text after Table 1",
+            "quote": "the WPPLS, provides better performance for the Macbeth checker",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "CMC colorimetric error for the whitest Munsell reflectance",
+        "outcome": "The WPPLS transform maps the whitest Munsell reflectance with lower colorimetric error than the LS procedure (Table 1 white column: Munsell 0.41 vs 1.71; Macbeth 0.40 vs 1.55; Object 0.40 vs 1.51).",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, text after Table 1",
+            "quote": "the WP-PLS transform maps this refl ectance with lower colorimetric error compared with the LS procedure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "CMC colorimetric error under the maximum ignorance assumption",
+        "outcome": "In all cases the WPPLS regression delivers substantially better performance than the LS regression (Table 2: MUN 3.44 vs 6.31; MAC 4.03 vs 6.49; OBJ 4.14 vs 6.20).",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, text after Table 2",
+            "quote": "It is apparent that, in all cases, the WPPLS regression",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "CMC colorimetric error for the 6 Macbeth checker patches and white (Figure 1 example)",
+        "outcome": "The white-point preserving correction attains broadly similar performance for the 6 Macbeth checker patches, while white is perfectly corrected with 0 CMC error.",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, text describing Figure 1",
+            "quote": "The white-point preserving correction attains broadly similar performance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "overall colorimetric performance",
+        "outcome": "The authors state that the simulation experiments show the WPPLS procedure performs as well or better than the LS regression.",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the WPPLS procedure performs as well or better than the LS regression",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "overall colorimetric performance",
+        "outcome": "The authors state that in terms of colorimetric error the WPPLS regression always performs at least as well as unconstrained linear regression and sometimes substantially better.",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 4, Conclusions",
+            "quote": "the WPPLS regression always performs at least as well as unconstrained linear regression and sometimes substantially better",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "LS regression",
+        "method_b": "WPPLS regression",
+        "metric": "achromatic color error",
+        "outcome": "When a real calibration set is used, WPPLS maps achromatic colors with much smaller error than LS.",
+        "significance": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1, Introduction",
+            "quote": "though of course WPPLS maps achromatic colors with much smaller error",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The conclusions state that the WPPLS regression always performs at least as well as unconstrained linear regression, whereas Table 1 reports a lower mean CMC error for the LS regression than for WPPLS on the Munsell (1.54 vs 1.75) and Object (1.53 vs 1.60) data sets, and the text states that the LS regression delivers slightly better performance for these two data sets.",
+        "evidence_a": {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 4, Conclusions",
+          "quote": "the WPPLS regression always performs at least as well as unconstrained linear regression and sometimes substantially better",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 3, text after Table 1",
+          "quote": "the LS regression delivers slightly better performance than the new WPPLS procedure",
+          "quote_kind": "text"
+        }
+      },
+      {
+        "description": "The abstract states that the simulation experiments show the WPPLS procedure performs as well or better than the LS regression, whereas Table 1 reports lower mean CMC error for LS than for WPPLS on the Munsell (1.54 vs 1.75) and Object (1.53 vs 1.60) data sets.",
+        "evidence_a": {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "the WPPLS procedure performs as well or better than the LS regression",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Table 1, rows Munsell and Object",
+          "quote": "Table 1: Colorimetric (CMC) error in mapping scanner RGBs to XYZs using the LS and WPPLS regressions",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "RGBs are approximately linearly related to XYZs.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Often it is assumed that RGBs are approximately linearly related to XYZs and so this transformation is determined by least\u2013squares (LS) linear regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Linear color correction model: M \u2248 N T.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "The aim of linear color correction is to \ufb01nd a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "White-point preserving constraint: u^t T = u^t.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "The white-point preserving color correction problem is",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the sum of the components in each column of T must equal 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Normalization to white: perfect white diffuser XYZ and RGB both (1,1,1).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the XYZ tristimulusand RGB response for a perfect white diffuser are both be equal to (1,1,1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Maximum ignorance: all reflectances occur with equal likelihood.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "all re\ufb02ectances occur with equal likelihood",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "CMC units correlate with CIELAB units; the CMC formula more accurately explains experimental color-difference data.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Footnote 1",
+            "quote": "Broadly speaking CMC units correlate with CIELAB units.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Footnote 1",
+            "quote": "the CMC formula more accurately explains experimental color-difference data",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "L2 norm used for residual.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix",
+            "quote": "where j:j is the L2 norm (i.e., vector length).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Lagrange multiplier method used for constraint.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix",
+            "quote": "Let us augment the minimization of (2) with a Lagrange multiplier term",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sum of components in each column of T must equal 1 if u^t T = u^t.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the sum of the components in each column of T must equal 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "c^t u = 1 condition for white-point preserving minimization.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Appendix",
+            "quote": "Relation (6) tells us that when we \ufb01nd the stationary point",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "white_point",
+        "behavior": "White point is preserved.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "The white-point preserving least-squares procedures \ufb01nds the transform T that minimizes the overall residual squared error and at the same time preserves white.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "gray_scale",
+        "behavior": "Gray-scale is preserved when white is mapped correctly.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "when white is mapped correctly then this implies that the gray-scale is also preserved.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "normalization",
+        "behavior": "Perfect white diffuser XYZ and RGB both equal (1,1,1).",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, Linear Color Correction",
+            "quote": "the XYZ tristimulusand RGB response for a perfect white diffuser are both be equal to (1,1,1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "illuminant",
+        "behavior": "XYZ tristimuli generated for viewing illuminant D65.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3, Simulation Experiments",
+            "quote": "We generated XYZ tristimuli, for viewing illuminant D65",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "in terms of squared error",
+        "effect": "WPPLS regression must deliver poorer color correction compared with LS in terms of squared error.",
+        "detection_signal": "WPPLS regression must deliver poorer color correction compared with LS.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "by de\ufb01nition, the WPPLS regression must, in terms of squared error, deliver poorer color correction compared with the LS procedure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LS method",
+        "effect": "LS method makes no a priori statement about which colors will be mapped well and which poorly.",
+        "detection_signal": "LS method makes no a priori statement about which colors will be mapped well and which poorly.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it makes no a priori statement about which colors will be mapped well and which will be mapped poorly.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LS method",
+        "effect": "There is no mechanism for choosing surfaces mapped well/poorly in LS.",
+        "detection_signal": "There is no mechanism for choosing surfaces mapped well/poorly in LS.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "there is no mechanism for choosing the surfaces which will be mapped well and those which will be mapped poorly.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LS method",
+        "effect": "It is possible that for one calibration set a white reflectance may be mapped exactly and for another with high colorimetric error.",
+        "detection_signal": "It is possible that for one calibration set a white reflectance may be mapped exactly and for another with high colorimetric error.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "it is possible that for one calibration set a white re\ufb02ectance may be mapped exactly and for another it may be mapped with a high colorimetric error.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LS corrected B(lue) response",
+        "effect": "The LS corrected B(lue) response is bigger than 100 and physically impossible since white is most reflective.",
+        "detection_signal": "The LS corrected B(lue) response is bigger than 100 and physically impossible since white is most reflective.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, text describing Figure 1",
+            "quote": "the LS corrected B(lue) response is equal to 104.1 is bigger than 100 and this is physically impossible since white is the most re\ufb02ective surface re\ufb02ectance.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": []
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "module_a.hypothesis.statement",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "Hypothesis concerns regression fitting behaviour, which the Gram matrix condition number diagnoses only loosely; no direct condition number is reported.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "module_d.results.CMC_colorimetric_error_Munsell_LS_mean",
+        "target_id": "VAR-000044",
+        "relation": "diagnostic_reference",
+        "rationale": "Reported CMC errors are mean colorimetric errors on Munsell data, which is a related but different metric from training mean \u0394E00.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "module_d.results.Table2_WPPLS_vs_LS_under_maximum_ignorance",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Table 2 maximum ignorance CMC errors have no matching vocabulary entry because CMC is not in the closed list.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "module_b.equations.white-point-preserving-color-correction",
+        "target_id": "VAR-000055",
+        "relation": "diagnostic_reference",
+        "rationale": "The white-point preserving CCM exclusion flag concerns white-patch saturation, which is not the constraint u^t T = u^t described in the paper.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "module_e.limitations.LS_method_no_control",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "The stated lack of control over which colors are mapped well motivates the WPPLS constraint, but no vocabulary entry captures this.",
+        "confidence": 0.5
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "module_c.acceptance_criteria.CMC_error_LS_Figure1"
+        ],
+        "rule_sketch": "Report LS CMC error for Figure 1 example as the interval 1.7 to 6.9 when LS correction, CMC units and the Figure 1 example conditions hold.",
+        "scope": "Figure 1 example only (Sharp JX450, six Macbeth patches plus white, D65, normalized to white)",
+        "notes": "Threshold is an example range from one figure, not a general acceptance criterion; no vocabulary id exists for CMC error."
+      },
+      {
+        "claim_keys": [
+          "module_c.acceptance_criteria.CMC_error_WPPLS_white_Figure1"
+        ],
+        "rule_sketch": "WPPLS corrected white CMC error equals 0 for the Figure 1 example.",
+        "scope": "Figure 1 example only",
+        "notes": "Equality threshold stated by the authors for a single example; no general rule."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "cmc_color_difference",
+        "kind": "metric",
+        "unit": "CMC",
+        "rationale": "Source reports mean, standard deviation and whitest-reflectance CMC errors across Munsell, Macbeth, Object and MUN/MAC/OBJ datasets; no closed-vocabulary id covers CMC."
+      },
+      {
+        "name": "wppls_regression_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source's central method (white-point preserving least squares) has no closed-vocabulary variable for regression method choice."
+      },
+      {
+        "name": "maximum_ignorance_assumption",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses a maximum ignorance statistical assumption that governs Table 2 results; not present in the closed list."
+      },
+      {
+        "name": "scanner_rgb_responses",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses Sharp JX450 scanner RGB responses as the input dataset; no closed-vocabulary id for device RGB input."
+      },
+      {
+        "name": "viewing_illuminant",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source specifies viewing illuminant D65 for XYZ generation; the closed list has no illuminant variable (VAR-000048 only declares whether a reference file states its illuminant)."
+      }
+    ],
+    "operational_summary": "The record describes SRC-000004, a conference paper proposing white-point preserving least-squares (WPPLS) linear color correction that maps device RGB to XYZ while preserving white and gray. Simulation experiments use a Sharp JX450 scanner, D65 illuminant, and three spectral datasets (462 Munsells, 24 Macbeth patches, 170 Object reflectances), with CMC color difference as the error metric. Table 1 reports LS and WPPLS mean CMC errors; WPPLS is better on Macbeth and across the maximum-ignorance Table 2 datasets, while LS is slightly better on Munsell and Object. The record flags internal inconsistencies: the abstract and conclusions claim WPPLS performs at least as well as LS, which Table 1 partly contradicts. No closed-vocabulary ids were confidently matched to the paper's claims, so most links are null or low-confidence."
+  }
+}
