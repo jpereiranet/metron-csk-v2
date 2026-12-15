@@ -1,0 +1,1982 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000041",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Multiple-exposure HDR methods assume independent color channels and a constant camera response function (CRF) across exposures; these assumptions do not hold for digital cameras causing color errors in HDR outputs.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "color channels are independent, and that the camera response function (CRF) remains constant while changing the exposure.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "do not hold in general for digital cameras.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A color-stabilization method that couples all color channels and stabilizes the CRF across exposures will produce more accurate, artifact-free HDR images for both static and dynamic scenes.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "propose a method to stabilize the CRF while coupling all color channels,",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "can be applied to both static and dynamic scenes, and yields artifact-free results",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "multiple-exposure HDR generation from LDR images",
+      "static scenes",
+      "dynamic scenes"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [
+        {
+          "name": "consumer cameras (examples used)",
+          "details": "Sequences taken with various camera models (Nikon, Pentax, Panasonic, Canon) during capture only exposure time changed.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Figure 3 caption",
+              "quote": "Cameras used: Nikon (\ufb01rst row, from the HDR Survey [7]), Pentax (second row), Panasonic (third row), Canon (fourth row).",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "LuxoDoubleChecker scene",
+          "details": "Example scene used to illustrate CRF behavior and plots.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2 / Figure 1",
+              "quote": "LuxoDoubleChecker HDR image",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "estimation of matrix A and gamma (\u03b3) from RAW and JPEG",
+          "details": "Values for \u03b3 and matrix A estimated using RAW data for [R,G,B]^t_out and comparing linear and non-linear images.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2",
+              "quote": "allows us to estimate the values for \u03b3 and the matrix A with Equation (2.1), using the RAW data for the [R, G, B]t_out values.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "weighting function for HDR merge",
+          "details": "Weighting function chosen for GT merging: t^2 where t is exposure time.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 4.3",
+              "quote": "we have chosen to use as weighting function t2 , where t is the exposure time,",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "HDR Survey dataset (Mark Fairchild)",
+          "details": "Online public-domain database containing 105 different scenes acquired using a Nikon D2x DSLR camera; corresponding JPEG and RAW images for different exposures.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.2",
+              "quote": "the HDR Survey dataset by Mark Fairchild [7]. The online public-domain database contains 105 di\ufb00erent scenes acquired using a Nikon D2x DSLR camera.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "proposed method code",
+          "details": "Code for implementation made available online.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3 / implementation note",
+              "quote": "We have made the code for our implementation available at http://ip4ec.upf.edu/HDR code.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SIFT",
+          "details": "Used to compute correspondences between images.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 3.1",
+              "quote": "we use SIFT [20],",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "HDR Toolbox (Banterle et al.)",
+          "details": "Used to obtain public available codes for some comparative methods.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 4.4",
+              "quote": "HDR Toolbox from Banterle et al. [1] for Debevec and Malik [5], and Mitsunaga and Nayar [28].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "dynamic range",
+        "definition_quote": "the dynamic range of light intensities in a natural scene, defined as the ratio between the highest and the lowest luminance values",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction, lines 15-17",
+            "quote": "the dynamic range of light intensities in a natural scene, defined as the ratio between the highest and the lowest luminance values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "camera response function (CRF)",
+        "definition_quote": "parametric method to estimate the camera response function (CRF) that transforms the linear data into non-linear form",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction, lines 24-27",
+            "quote": "parametric method to estimate the camera response function (CRF) that transforms the linear data into non-linear form",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "RAW",
+        "definition_quote": "The images were captured in RAW format, alongside the non-linearly corrected counterparts.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2, lines 81-83",
+            "quote": "The images were captured in RAW format, alongside the non-linearly corrected counterparts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "camera color processing pipeline",
+        "definition_quote": "Digital cameras follow a typical camera color processing pipeline [3] that can be expressed as",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, lines 60-65",
+            "quote": "Digital cameras follow a typical camera color processing pipeline [3] that can be expressed as",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "matrix A (camera color transform)",
+        "definition_quote": "A is a 3\u00d73 matrix that combines the different color channels taking into account white-balance, color encoding, color characterization and a gain value",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2, lines 67-69",
+            "quote": "A is a 3\u00d73 matrix that combines the different color channels taking into account white-balance, color encoding, color characterization and a gain value",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "gamma correction (\u03b3)",
+        "definition_quote": "\u03b3 is a value, typically between 1/1.8 and 1/3, performing gamma correction",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2, lines 69-70",
+            "quote": "\u03b3 is a value, typically between 1/1.8 and 1/3, performing gamma correction",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "color-matching transform (Hsrc) and gamma values (\u03b3ref, \u03b3src)",
+        "definition_quote": "obtain a 3 \u00d7 3 matrix Hsrc, and two \u03b3ref, \u03b3src gamma correction values, such that a source image Isrc can be color corrected to match the colors of a given reference Iref",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 144-148",
+            "quote": "obtain a 3 \u00d7 3 matrix Hsrc, and two \u03b3ref, \u03b3src gamma correction values, such that a source image Isrc can be color corrected to match the colors of a given reference Iref",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "intermediate HDR (HDRref)",
+        "definition_quote": "we produce an intermediate HDR result HDRref by performing a weighted average with a trapezoidal weighting function \u03c9T",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 176-178",
+            "quote": "we produce an intermediate HDR result HDRref by performing a weighted average with a trapezoidal weighting function \u03c9T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ground-truth RAW HDR (HDRL)",
+        "definition_quote": "The first one is the merging step, where the N RAW images are combined to obtain a RAW HDR image HDRL",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.3, lines 225-232",
+            "quote": "The first one is the merging step, where the N RAW images are combined to obtain a RAW HDR image HDRL",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "J(p)",
+        "meaning": "pixel value of the resulting LDR image for one color channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.1)",
+            "quote": "J(p) = f (E(p)\u2206t)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "non-linear transform usually denoted as the CRF (camera response function)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, lines 35-37",
+            "quote": "f is a non-linear transform usually denoted as the CRF",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E(p)",
+        "meaning": "scene radiance value at pixel location p",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.1) and surrounding text",
+            "quote": "E(p) is the scene radiance value at p",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2206t, \u2206ti",
+        "meaning": "exposure time",
+        "dimension": "time",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.1) and surrounding text",
+            "quote": "where \u2206t is the exposure time",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ji(p)",
+        "meaning": "image value of the i-th exposure for one color channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.2)",
+            "quote": "Ji(p) = f (E(p)\u2206ti) , i = 1, . . . , N,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "inverse of the camera response function: g \u2261 f^{-1}",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.3)",
+            "quote": "g \u2261f\u22121",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ri(p)",
+        "meaning": "RAW sensor measurement for the i-th exposure at pixel p",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2.2)",
+            "quote": "Ri(p) = E(p)\u2206ti, i = 1, . . . , N,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "[R,G,B]^t_in, [R,G,B]^t_out",
+        "meaning": "sensor triplet before (in) and after (out) the camera processing pipeline",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "column-vector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, lines 65-67",
+            "quote": "where [R, G, B]t_in is the sensor triplet (usually in 12 or 14 bits), [R, G, B]t_out is the pixel value at the end of the pipeline",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "3\u00d73 matrix combining color processing steps (white-balance, encoding, characterization, gain)",
+        "dimension": "3\u00d73 matrix",
+        "unit": null,
+        "convention": "matrix",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2, lines 67-69",
+            "quote": "A is a 3\u00d73 matrix that combines the different color channels taking into account white-balance, color encoding, color characterization and a gain value",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Hsrc, Href",
+        "meaning": "3\u00d73 color-matching matrices relating source and reference images",
+        "dimension": "3\u00d73 matrix",
+        "unit": null,
+        "convention": "matrix",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 144-151",
+            "quote": "obtain a 3 \u00d7 3 matrix Hsrc, and two \u03b3ref, \u03b3src gamma correction values, such that a source image Isrc can be color corrected to match the colors of a given reference Iref",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "HDRref",
+        "meaning": "intermediate HDR image obtained by weighted averaging of linearized, color-matched images",
+        "dimension": "image",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (3.5)",
+            "quote": "HDRref = (\\sum_i \\omega_i I'_i)/(\\sum_i \\omega_i)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c9_i",
+        "meaning": "weighting function used in averaging exposures (trapezoidal weighting function \u03c9T mentioned)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 176-178",
+            "quote": "performing a weighted average with a trapezoidal weighting function \u03c9T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "HDRL",
+        "meaning": "merged RAW HDR image produced from RAW images and exposure times",
+        "dimension": "image",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation (4.1)",
+            "quote": "HDRL = (\\sum_i \\omega_i (RAW_i/\\Delta t_i))/(\\sum_i \\omega_i)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1.1",
+        "latex": "J(p) = f\\bigl(E(p)\\,\\Delta t\\bigr)",
+        "role": "model",
+        "variables": [
+          "J(p)",
+          "f",
+          "E(p)",
+          "\\Delta t"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "single color channel expression"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.1)",
+            "quote": "J(p) = f (E(p)\u2206t)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "1.2",
+        "latex": "J_i(p) = f\\bigl(E(p)\\,\\Delta t_i\\bigr), \\quad i = 1,\\dots,N",
+        "role": "model",
+        "variables": [
+          "J_i(p)",
+          "f",
+          "E(p)",
+          "\\Delta t_i",
+          "i",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "static scene (E(p) constant across exposures)",
+          "f remains constant in classical formulation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.2)",
+            "quote": "Ji(p) = f (E(p)\u2206ti) , i = 1, . . . , N,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "1.3",
+        "latex": "g(J_i(p)) = E(p), \\quad g \\equiv f^{-1}",
+        "role": "estimator",
+        "variables": [
+          "g",
+          "J_i(p)",
+          "E(p)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "g is inverse of f"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1.3) and surrounding text",
+            "quote": "g \u2261f\u22121",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "2.2",
+        "latex": "R_i(p) = E(p)\\,\\Delta t_i, \\quad i = 1,\\dots,N",
+        "role": "model",
+        "variables": [
+          "R_i(p)",
+          "E(p)",
+          "\\Delta t_i",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "valid for sensor linear range (above black pedestal and below saturation)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2.2)",
+            "quote": "Ri(p) = E(p)\u2206ti, i = 1, . . . , N,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2.3",
+        "latex": "\\log\\frac{R_i(p)}{\\Delta t_i} = \\log E(p), \\quad i = 1,\\dots,N",
+        "role": "transform",
+        "variables": [
+          "R_i(p)",
+          "\\Delta t_i",
+          "E(p)",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "logarithm applied to linear RAW model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2.3)",
+            "quote": "log Ri(p) = log(E(p)), i = 1, . . . , N,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2.1_matrix_pipeline",
+        "latex": "\\begin{pmatrix}R\\\\G\\\\B\\end{pmatrix}_{out}=\\left(\\begin{array}{c}\\text{gamma and matrix}\\end{array}\\right) =\\,\\,\\text{(camera pipeline expression)}",
+        "role": "model",
+        "variables": [
+          "[R,G,B]^t_{in}",
+          "A",
+          "\\gamma",
+          "[R,G,B]^t_{out}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "omits demosaicing, denoising, compression"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, lines 64-71",
+            "quote": "out is the pixel value at the end of the pipeline (in 8 bits per channel), A is a 3\u00d73 matrix ... and \u03b3 is a value, typically between 1/1.8 and 1/3, performing gamma correction",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3.1_color_match",
+        "latex": "H_{src}\\cdot I_{src}^{1/\\gamma_{src}}\\sim I_{ref}^{1/\\gamma_{ref}}",
+        "role": "transform",
+        "variables": [
+          "H_{src}",
+          "I_{src}",
+          "\\gamma_{src}",
+          "I_{ref}",
+          "\\gamma_{ref}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "color matching from source to reference via matrix and gamma adjustments"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 144-151",
+            "quote": "obtain a 3 \u00d7 3 matrix Hsrc, and two \u03b3ref, \u03b3src gamma correction values, such that a source image Isrc can be color corrected to match the colors of a given reference Iref",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3.3_objective",
+        "latex": "E(V)=\\sum_{ptsi,ptsref} \\|I_{ref}(ptsref)-g^1_V(I_i(ptsi))\\|^2 + \\|I_i(ptsi)-g^2_V(I_{ref}(ptsref))\\|^2",
+        "role": "loss",
+        "variables": [
+          "E(V)",
+          "V",
+          "I_{ref}",
+          "I_i",
+          "g^1_V",
+          "g^2_V",
+          "ptsi",
+          "ptsref"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "single optimization with constraint Href \u00b7 Hi \u223c Id"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, lines 162-166",
+            "quote": "we define the objective function as 2 , where V = {\u03b3ref, \u03b3src, Href, Hsrc} is the set of unknowns",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3.4_linearized_image",
+        "latex": "I'_i = H_i\\cdot I_i^{1/\\gamma_i}",
+        "role": "transform",
+        "variables": [
+          "I'_i",
+          "H_i",
+          "I_i",
+          "\\gamma_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "matrix and non-linearity applied to entire image"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1, line 171-173",
+            "quote": "Thus, we define the objective function ... the matrix and non-linearity {\u03b3i, Hi} are applied to the entire image Ii as in Equation (3.1), and we obtain the linear color-matched image:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3.5_hdr_merge",
+        "latex": "HDR_{ref}=\\frac{\\sum_{i=1}^N \\omega_i I'_i}{\\sum_{i=1}^N \\omega_i}",
+        "role": "model",
+        "variables": [
+          "HDR_{ref}",
+          "\\omega_i",
+          "I'_i",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "trapezoidal weighting function in range [0,1]"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (3.5)",
+            "quote": "HDRref = PN i=1 \u03c9i I'i / PN i=1 wi",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4.1_groundtruth_merge",
+        "latex": "HDR_L=\\frac{\\sum_i \\omega_i (RAW_i/\\Delta t_i)}{\\sum_i \\omega_i}",
+        "role": "model",
+        "variables": [
+          "HDR_L",
+          "RAW_i",
+          "\\Delta t_i",
+          "\\omega_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "weighting function chosen as t^2 in experiments"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation (4.1)",
+            "quote": "HDRL = PP i=1 \u03c9i(RAWi/\u2206ti) PP i=1 \u03c9i",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4.2_projective",
+        "latex": "\\begin{pmatrix}A_{3\\times3} &|& w\\\\ v^T \\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "A_{3\\times3}",
+          "w",
+          "v^T"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "(A3\u00d73|w) is an affine transformation and v^T represents the transformation of the line at infinity"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.4.1, lines 286-288",
+            "quote": "where (A3\u00d73|w) is an a\ufb03ne transformation, and vT represents the transformation of the \u2018line at in\ufb01nity\u2019.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_step1_color_stabilization",
+        "name": "Step 1: Color-match and linearize images with respect to a reference",
+        "purpose": "For each chosen reference image, color-match and linearize all images in the exposure stack relative to that reference to produce an intermediate HDR picture.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Select P reference images from the input set of N non-linear LDR images.",
+            "inputs": [
+              "N non-linear LDR images",
+              "P (number of reference images to select)"
+            ],
+            "outputs": [
+              "Selected reference image identifiers"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Input is a set of N non-linear LDR images acquired under different exposure times."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3",
+                "quote": "The input is a set of N non-linear LDR images acquired under di\ufb00erent exposure times.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For each reference image I_ref_k, compute pixel correspondences between I_ref_k and each other image Ii (SIFT suggested).",
+            "inputs": [
+              "Reference image I_ref_k",
+              "Other image Ii"
+            ],
+            "outputs": [
+              "Correspondence sets pts_ref and pts_i"
+            ],
+            "parameters": [
+              "Feature matching method (SIFT suggested)"
+            ],
+            "preconditions": [
+              "Corresponding content between images sufficient for feature matching"
+            ],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section 3.1",
+                "quote": "We compute a set of correspondences ptsref and ptsi; we use SIFT [20], although it can be exchanged by any other method.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Estimate unknowns {gamma_ref, gamma_i, H_ref, H_i} by minimizing the objective function built from corresponding pixel equations, with constraint H_ref \u00b7 H_i \u223c I_d.",
+            "inputs": [
+              "Correspondence sets pts_ref and pts_i",
+              "Pixel values Ii(pts_i) and Iref(pts_ref)"
+            ],
+            "outputs": [
+              "Estimated gamma_ref, gamma_i, H_ref, H_i"
+            ],
+            "parameters": [
+              "Optimization variables {gamma_ref, gamma_i, H_ref, H_i}"
+            ],
+            "preconditions": [
+              "Sufficient correspondences to form an overdetermined system"
+            ],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section 3.1",
+                "quote": "Note that we perform a single optimization process, where the only constraint is Href \u00b7Hi \u223cId (the identity).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply the estimated transformation Hi and non-linearity gamma_i to each source image Ii to obtain a linear color-matched image I'i = Hi \u00b7 Ii^{1/gamma_i}.",
+            "inputs": [
+              "Ii",
+              "Hi",
+              "gamma_i"
+            ],
+            "outputs": [
+              "Linear color-matched image I'i"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Estimated Hi and gamma_i available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Equation (3.4)",
+                "quote": "i = Hi \u00b7 I1/\u03b3i",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section 3.1",
+                "quote": "At this point, we want to mention that we have considered di\ufb00erent sizes for the matrices Hi and Href",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Produce an intermediate HDR picture HDR_ref by weighted averaging of the linearized images using a trapezoidal weighting function \u03c9_T in range [0,1] that discards extreme pixel values.",
+            "inputs": [
+              "Linear color-matched images I'i for i=1..N",
+              "Trapezoidal weighting \u03c9_T"
+            ],
+            "outputs": [
+              "Intermediate HDR image HDR_ref"
+            ],
+            "parameters": [
+              "Weighting function \u03c9_T (trapezoidal, range [0,1])"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Section 3.1",
+                "quote": "we produce an intermediate HDR result HDRref by performing a weighted average with a trapezoidal weighting function \u03c9T , in the range [0, 1], that discards extreme pixel values:",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "Step 1. For each reference image Irefk, all images in the stack are color-matched and linearized with respect to Irefk and then averaged to produce an intermediate HDR picture HDRrefk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_step2_fuse_intermediate_hdrs",
+        "name": "Step 2: Combine intermediate HDR images",
+        "purpose": "Combine the P intermediate HDR images into a final HDR output by scaling to a common reference (trimean) and summing.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute the trimean of each intermediate HDRref_i (trimean = 1/4 (Q1 + 2 Q2 + Q3)).",
+            "inputs": [
+              "Intermediate HDR images HDRref_i for i=1..P"
+            ],
+            "outputs": [
+              "Trimean values for each HDRref_i"
+            ],
+            "parameters": [
+              "Trimean formula 1/4(Q1 + 2 Q2 + Q3)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 3.2",
+                "quote": "we compute the trimean, de\ufb01ned as 1 4(Q1 + 2Q2 + Q3) where Q1, Q2, Q3 are the quartiles;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Scale each HDRref_i so its trimean equals the trimean of a selected HDRref_sel (typically the middle-exposure reference).",
+            "inputs": [
+              "Trimean of each HDRref_i",
+              "Selected HDRref_sel"
+            ],
+            "outputs": [
+              "Scaled HDRref_i with matched trimeans"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 3.2",
+                "quote": "we scale the values of each HDRrefi so that the resulting image has the same trimean as the one of a selected HDRrefsel",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Sum the scaled intermediate HDR images to obtain the final HDR image.",
+            "inputs": [
+              "Scaled HDRref_i for i=1..P"
+            ],
+            "outputs": [
+              "Final HDR image"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 3.2",
+                "quote": "Finally, we sum the scaled set {HDRrefi}i=1,...,P to obtain the \ufb01nal HDR image",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "Step 2. The P intermediate HDR images HDRrefk for k = 1, ..., P are combined to produce the \ufb01nal HDR output.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "gamma (\u03b3) typical range",
+        "value": "between 1/1.8 and 1/3",
+        "unit": null,
+        "range": "1/1.8 to 1/3",
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "\u03b3 is a value, typically between 1/1.8 and 1/3, performing gamma correction",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of reference images P (3\u00d73 experiment)",
+        "value": 3,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "H dimension",
+            "operator": "==",
+            "value": "3\u00d73",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "In the case of considering H a 3 \u00d7 3 matrix, we perform three intermediate HDR images",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Selected references for 3\u00d73 experiment",
+        "value": "HDRref4,5,6 (middle and two around it)",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "H dimension",
+            "operator": "==",
+            "value": "3\u00d73",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "We select the middle exposure together with the two around it: HDRref4,5,6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of unknowns per image pair (3\u00d73 case)",
+        "value": 11,
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "H dimension",
+            "operator": "==",
+            "value": "3\u00d73",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "In the optimization process in Step 1, we estimate 11 unknowns for each image pair (2 \u03b3 values, and 9 elements of the matrix).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of reference images P (4\u00d74 projective experiment)",
+        "value": 3,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "H dimension",
+            "operator": "==",
+            "value": "4\u00d74",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "In this case, we perform as well three intermediate HDR images, but this time we select the middle exposure, and the \ufb01rst and last exposures: HDRref1,5,9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of unknowns per image pair (4\u00d74 projective case)",
+        "value": 17,
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "H dimension",
+            "operator": "==",
+            "value": "4\u00d74",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "In the optimization process in Step 1, we estimate 17 unknowns for each image pair (2 \u03b3 values, and 15 elements of the matrix).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Trapezoidal weighting function range",
+        "value": "[0, 1]",
+        "unit": null,
+        "range": "[0,1]",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1",
+            "quote": "a trapezoidal weighting function \u03c9T , in the range [0, 1], that discards extreme pixel values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Trimean formula",
+        "value": "1/4(Q1 + 2Q2 + Q3)",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "we compute the trimean, de\ufb01ned as 1 4(Q1 + 2Q2 + Q3) where Q1, Q2, Q3 are the quartiles;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Weighting function for RAW HDR merging (ground-truth)",
+        "value": "t^2",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Ground-truth merging",
+            "operator": "==",
+            "value": "combining RAW images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4.3",
+            "quote": "We have chosen to use as weighting function t2 , where t is the exposure time, for its simplicity and good performance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Image downscaling for experiments",
+        "value": "reduced by a factor of 1/4 to 1072 \u00d7 712",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Dataset HDR Survey",
+            "operator": "applies",
+            "value": "experiments and evaluation",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.2",
+            "quote": "For the experiments and evaluation we reduce all images by a factor of 1/4, so the image size equals 1072 \u00d7 712.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "PSNR L",
+        "value": 33.45,
+        "unit": "dB",
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR L",
+        "value": 32.68,
+        "unit": "dB",
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "SSIM L",
+        "value": 0.93,
+        "unit": null,
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CID",
+        "value": 0.11,
+        "unit": null,
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "L2 (RGB)",
+        "value": 3.39,
+        "unit": null,
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 (\u2206E*00)",
+        "value": 3.39,
+        "unit": null,
+        "condition": "mean over dataset",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 104,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "HDR-VDP-2",
+        "value": 60.0,
+        "unit": "score",
+        "condition": "mean over subset of 42 images with photometer readings",
+        "dataset_ref": "HDR Survey [7]",
+        "baseline": "ground-truth HDR computed from RAW",
+        "uncertainty": null,
+        "n": 42,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed",
+        "method_b": "Projective",
+        "metric": "CID and CIEDE2000 (color metrics)",
+        "outcome": "Projective is superior",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (evaluation discussion)",
+            "quote": "except for color metrics CID and \u2206E\u2217 00, where Projective is superior.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed",
+        "method_b": "DM [5]",
+        "metric": "HDR-VDP-2",
+        "outcome": "DM performs better",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (evaluation discussion)",
+            "quote": "Also HDR-VDP-2, where DM [5] performs better.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed",
+        "method_b": "other methods in Table 1",
+        "metric": "overall (multiple metrics)",
+        "outcome": "Proposed outperforms the others according to most metrics (mean values)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (evaluation discussion)",
+            "quote": "We can see that our method outperforms the others according to all metrics,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Di\ufb00erent color channels are independent in multi-exposure HDR modeling.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "lines 50-52",
+            "quote": "Di\ufb00erent color channels are independent.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The camera response remains constant while changing the exposure (single CRF for a sequence).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "lines 51-53",
+            "quote": "The camera response remains constant while changing the exposure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For RAW images in the sensor linear range, log(Ri/\u0394ti) versus log(E) should be a single line of slope one.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "lines 90-93",
+            "quote": "therefore if we plot log (Ri(p)/\u0394ti) versus log(E) we should get a single line of slope one.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Slope-one relation between log(Ri/\u0394ti) and log(E) for RAW sensor linear data across exposures",
+        "behavior": "expected invariant (single line of slope one) if sensor linearity and constant capture model hold",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "lines 90-93",
+            "quote": "therefore if we plot log (Ri(p)/\u0394ti) versus log(E) we should get a single line of slope one.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Slope-one relation between log(g(Ji)/\u0394ti) and log(E) after CRF inversion if CRF is constant",
+        "behavior": "expected invariant (single line of slope one) under constant CRF assumption",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "lines 94-97",
+            "quote": "if we plot log (g(Ji)/\u0394ti) versus log(E) we should also get a single line of slope one.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Use of 4\u00d74 projective matrix H when exposure differences are large",
+        "effect": "projective offset w may affect dark/bright areas, making them darker/brighter and causing loss of relevant data during optimization",
+        "detection_signal": "appearance of darker/brighter regions and loss of information in linearization",
+        "mitigation": "prefer 3\u00d73 H when large exposure differences to avoid affecting dark/bright areas",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "lines 285-292",
+            "quote": "in images with a large difference in exposure time, the o\ufb00set w might a\ufb00ect dark/bright areas containing relevant data, by making them darker/brighter",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Mitsunaga and Nayar (MN) method on certain scenes",
+        "effect": "MN is not able to produce a reliable result for the Zentrum image",
+        "detection_signal": "failure to produce reliable result for that image",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "lines 261-263",
+            "quote": "we use all the images except Zentrum, since MN [28] is not able to produce a reliable result for this image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Method of Hu et al. implementation availability",
+        "effect": "algorithm of Hu et al. produces outputs for only 64 out of 105 scenes",
+        "detection_signal": "no output produced for remaining scenes",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "lines 262-264",
+            "quote": "the algorithm of Hu et al. [13] only produces an output for 64 out of the total 105 scenes",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1001",
+        "claim_type": "empirical_result",
+        "statement": "The three channels R, G, B are not independent because the matrix A is not diagonal.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Measured across multiple image sequences and cameras using Equation (2.1) and estimated A matrices."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "lines 72-75",
+            "quote": "The three channels R, G, B are not independent, because the matrix A is not diagonal",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Estimate A from RAW/JPEG pairs and test non-diagonality (non-zero off-diagonal entries)."
+      },
+      {
+        "claim_key": "C-1002",
+        "claim_type": "empirical_result",
+        "statement": "The camera response function changes from one picture to the next in multi-exposure sequences.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Observed when only exposure time changes; changes in \u03b3 and A detected across images."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "lines 76-79",
+            "quote": "The CRF changes from one picture to the next in the multi-exposure scenario.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "lines 114-116",
+            "quote": "we can see that, for all sequences, as the exposure time increases the value of 1/\u03b3 also increases, and the change is quite substantial.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Estimate \u03b3 and A per image; test for systematic variation across exposures."
+      },
+      {
+        "claim_key": "C-1003",
+        "claim_type": "empirical_result",
+        "statement": "Values measuring non-diagonality of A are consistently above 0.1 across tested sequences, showing channel coupling.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Computed as average absolute value of non-diagonal elements of A normalized by its maximum value, across sequences and HDR Survey average."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "lines 111-114",
+            "quote": "The fact that these values are consistently above 0.1 shows that the three channels R, G, B are not independent.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute normalized mean absolute off-diagonal A entries and check >0.1."
+      },
+      {
+        "claim_key": "C-1004",
+        "claim_type": "empirical_result",
+        "statement": "As exposure time increases the value of 1/\u03b3 also increases substantially for all tested sequences.",
+        "conditions": [
+          {
+            "variable": "exposure time",
+            "operator": "increases",
+            "value": null,
+            "free_text": "Measured across image sequences ordered from shortest to longest exposure."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "lines 114-116",
+            "quote": "for all sequences, as the exposure time increases the value of 1/\u03b3 also increases, and the change is quite substantial.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Estimate \u03b3 per image and test monotonic increase of 1/\u03b3 with exposure."
+      },
+      {
+        "claim_key": "C-1005",
+        "claim_type": "empirical_result",
+        "statement": "The proposed method (Proposed, 3\u00d73 H, HDRref4,5,6) outperforms other compared methods on most evaluated metrics averaged over the dataset.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Evaluation versus computed GT on HDR Survey dataset; metrics: PSNR, CPSNR, SSIM, HDR-VDP-2, L2, CID, CIEDE2000."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "outperforms others on most metrics (see Table 1)"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "lines 258-261",
+            "quote": "We can see that our method outperforms the others according to all metrics, except for color metrics CID and \u2206E\u2217 00, where Projective is superior.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Proposed \u00afx 33.45 32.68 0.930 0.110 0.033 3.39 60.00",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run methods on HDR Survey, compute listed metrics vs GT and compare averages."
+      },
+      {
+        "claim_key": "C-1006",
+        "claim_type": "empirical_result",
+        "statement": "Projective experiment (4\u00d74 H) yields superior results on color metrics CID and \u2206E*00 compared to Proposed (3\u00d73 H).",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Projective uses HDRref1,5,9 and 4\u00d74 projective matrices."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "Projective superior on CID and \u2206E*00"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "lines 258-261",
+            "quote": "except for color metrics CID and \u2206E\u2217 00, where Projective is superior.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 1",
+            "quote": "Projective \u00afx 32.18 31.62 0.882 0.093 0.041 2.44 59.22",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare CID and \u2206E*00 means for Proposed vs Projective on dataset."
+      },
+      {
+        "claim_key": "C-1007",
+        "claim_type": "empirical_result",
+        "statement": "Using Step 1 of the proposed method as a linearization pre-processing improves appearance and contrast for dynamic-scene HDR methods compared to other linearization techniques.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Illustrated on Skater sequence (5 JPEG images) with Sen et al. HDR method inputs; SIFT used for correspondences."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "lines 314-319",
+            "quote": "linearization by [5] (left) produces artifacts in overexposed areas, whereas linearization with [18] produces results that, although free from artifacts, have lower contrast and less saturated colors than what can be obtained with our method.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "lines 315-317",
+            "quote": "We conducted this experiment on a stack of five images from the dataset presented in [32], the Skater sequence (that comes in JPEG format).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Apply different linearizations before Sen et al. method and compare visual/artifact metrics."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1001",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim about non-diagonal A concerns colour regression matrix structure, which is only loosely related to the Gram condition number variable; no direct measurement link is stated.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary variable captures a per-image CRF or gamma estimate, so no link fits.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-1003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary variable captures normalized off-diagonal matrix A magnitude, so no link fits.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-1004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary variable captures gamma or 1/gamma as a function of exposure time, so no link fits.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-1005",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The reported mean CIEDE2000 values are comparable to the cross-validated mean delta E00 variable, though the source's evaluation is against computed ground truth rather than CV.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1005",
+        "target_id": "VAR-000051",
+        "relation": "benchmark_only",
+        "rationale": "The source reports mean CIEDE2000 rather than a 95th percentile, so this link is only a loose metric-family match.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-1006",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The Projective CIEDE2000 comparison relates to the mean delta E00 variable in the metric family.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1007",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Visual artifact and contrast comparison has no matching vocabulary variable, so no link fits.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "psnr_l_mean",
+        "kind": "metric",
+        "unit": "dB",
+        "rationale": "The source reports mean PSNR L over the HDR Survey dataset (33.45 dB), which has no vocabulary entry."
+      },
+      {
+        "name": "cpsnr_l_mean",
+        "kind": "metric",
+        "unit": "dB",
+        "rationale": "The source reports mean CPSNR L (32.68 dB), which has no vocabulary entry."
+      },
+      {
+        "name": "ssim_l_mean",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source reports mean SSIM L (0.93), which has no vocabulary entry."
+      },
+      {
+        "name": "hdr_vdp2_mean",
+        "kind": "metric",
+        "unit": "score",
+        "rationale": "The source reports mean HDR-VDP-2 (60.0) over a 42-image subset, which has no vocabulary entry."
+      },
+      {
+        "name": "ridge_lambda",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source uses Ridge regularization parameters, but the vocabulary only has a boolean enforcement flag."
+      },
+      {
+        "name": "gamma_exponent",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source's gamma (typically 1/1.8 to 1/3) is a per-image estimated variable absent from the vocabulary."
+      },
+      {
+        "name": "hdr_reference_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The number of intermediate HDR reference images P (3 in both experiments) is not captured in the vocabulary."
+      }
+    ],
+    "operational_summary": "SRC-000041 is a journal article proposing a multiple-exposure HDR method that couples color channels and stabilizes the camera response function across exposures, evaluated on the HDR Survey dataset (104 scenes after exclusion of Zentrum, per the record). The proposed 3x3 method reports mean PSNR L 33.45 dB, CPSNR L 32.68 dB, SSIM L 0.93, CID 0.11, L2 3.39, CIEDE2000 3.39 and HDR-VDP-2 60.00 against computed RAW ground truth. The authors state the Projective variant is superior on CID and CIEDE2000, while DM performs better on HDR-VDP-2. Claims that channels are not independent (non-diagonal A, mean off-diagonal above 0.1) and that 1/gamma increases with exposure are empirical results. Stated limitations include offset artifacts with 4x4 H under large exposure differences and the Hu et al. method producing outputs for only 64 of 105 scenes. No vocabulary entries map cleanly to the reported claims, so most links are null or low-confidence. No numeric threshold with explicit conditions was found that warrants a rule sketch beyond the stated 0.1 off-diagonal criterion, which was left unformalized."
+  }
+}

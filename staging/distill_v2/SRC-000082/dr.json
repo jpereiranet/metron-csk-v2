@@ -1,0 +1,2724 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000082",
+  "module_a": {
+    "document_kind": "standard",
+    "contribution_type": [
+      "measurement_protocol",
+      "normative_requirement"
+    ],
+    "problem": {
+      "statement": "Provide a unified method to measure, compute and present specification parameters and characterization data for cameras and image sensors used for machine vision applications.",
+      "evidence": [
+        {
+          "page_printed": "p.2",
+          "page_pdf": 2,
+          "locator": "About this Standard",
+          "quote": "EMVA has started the initiative to de\ufb01ne a uni\ufb01ed method to measure, compute and present speci\ufb01cation parameters and characterization data for cameras and image sensors used for machine vision applications.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Cameras and image sensors with a linear photo response characteristic (linear model).",
+      "Area-scan and line-scan cameras.",
+      "Monochrome, color, and multichannel sensors (including polarization, multispectral, time-of-flight) provided raw channel data are available."
+    ],
+    "scope_out": [
+      "Cameras or sensors that cannot be described by the linear model; such devices require Release 4 General.",
+      "Intensi\ufb01ed and electron multiplying cameras (EM CCD) because temporal noise includes only dark noise and photon shot noise.",
+      "Measurements in deep ultraviolet where one photon generates more than one charge unit."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Camera or image sensor under test",
+          "details": "Area-scan or line-scan digital cameras or image sensors described by the linear model.",
+          "evidence": [
+            {
+              "page_printed": "p.6",
+              "page_pdf": 6,
+              "locator": "Introduction and Scope",
+              "quote": "As already indicated in the preface, this release of the standard covers all digital cameras with linear photo response characteristics.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Integrating sphere or homogeneous diffuse disk-shaped light source",
+          "details": "Homogeneous light source recommended to irradiate sensor without a lens; sensor must receive light from whole disk under an angle corresponding to f# = d/D; integrating sphere recommended.",
+          "evidence": [
+            {
+              "page_printed": "p.18",
+              "page_pdf": 18,
+              "locator": "Geometry of Homogeneous Light Source",
+              "quote": "The best available homogeneous light source is an integrating sphere.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Calibrated photodiode (radiometer)",
+          "details": "Reference photodiode used for absolute calibration of irradiance at sensor plane; calibration accuracy typically 3%\u20135%.",
+          "evidence": [
+            {
+              "page_printed": "p.20",
+              "page_pdf": 20,
+              "locator": "Calibration of Irradiation",
+              "quote": "The irradiance must be calibrated absolutely by using a calibrated photodiode put at the place of the image sensor.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Lens (optional) or circular aperture",
+          "details": "Optional measurements may be performed with camera/lens combinations set to f-number 8 and infinity focus; alternatively a circular hole can mimic lens geometry.",
+          "evidence": [
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Geometry of Homogeneous Light Source",
+              "quote": "optional EMVA 1288 measurements can also be done with camera lens combinations.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.18",
+              "page_pdf": 18,
+              "locator": "Geometry of Homogeneous Light Source",
+              "quote": "For the measurement of the sensitivity, linearity and nonuniformity, a setup with a light source is required that irradiates the image sensor homogeneously without a mounted lens.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Climate exposure cabinet or temperature control",
+          "details": "Means to control camera housing temperature for dark current temperature-dependence measurements.",
+          "evidence": [
+            {
+              "page_printed": "p.29",
+              "page_pdf": 29,
+              "locator": "Evaluation of Dark Current at Multiple Temperatures",
+              "quote": "Put a capped camera in a climate exposure cabinet or control its temperature in another suitable way",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Monochromator or narrow-band spectral light source",
+          "details": "Light source capable of scanning wavelength range for spectral sensitivity measurements; FWHM preferably < 10 nm (allowed up to 50 nm with reporting).",
+          "evidence": [
+            {
+              "page_printed": "p.37",
+              "page_pdf": 37,
+              "locator": "Spectral Light Source Setup",
+              "quote": "The measurement of the spectral dependence of the quantum e\ufb03ciency requires a separate experimental setup with a light source that can be scanned over a certain wavelength range.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Area-scan cameras",
+          "details": "Area sensors (full 2D arrays) characterized under the linear model.",
+          "evidence": [
+            {
+              "page_printed": "p.6",
+              "page_pdf": 6,
+              "locator": "Introduction and Scope",
+              "quote": "It is valid for area scan and line scan cameras.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Line-scan cameras",
+          "details": "Line-scan sensors treated as area-scan sensors by acquiring at least 100 lines into one image for evaluations.",
+          "evidence": [
+            {
+              "page_printed": "p.17",
+              "page_pdf": 17,
+              "locator": "Overview Measurement Setup and Methods",
+              "quote": "Line-scan sensors are treated as if they were area-scan sensors. Acquire at least 100 lines into one image and then proceed as with area-scan cameras",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.18",
+              "page_pdf": 18,
+              "locator": "Geometry of Homogeneous Light Source",
+              "quote": "For line-scan cameras only a horizontal 5 \u00d7 1 box \ufb01lter is applied.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Multichannel/multimodal sensors (e.g., polarization, multispectral, ToF)",
+          "details": "Channels can be characterized individually if raw data available; polarization cameras require linear polarized illumination at multiple orientations.",
+          "evidence": [
+            {
+              "page_printed": "p.2",
+              "page_pdf": 2,
+              "locator": "About this Standard",
+              "quote": "Release 4 takes into account the signi\ufb01cant advance of multimodal imaging, including polarization, multispectral and time-of-\ufb02ight (depth imaging).",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.8",
+              "page_pdf": 8,
+              "locator": "Description of Polarized Light",
+              "quote": "For the measurement of polarization cameras or to test whether a normal camera shows any polarization-dependent e\ufb00ects, linear polarized light is required.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Narrow-band LED or filtered broadband source for sensitivity/linearity",
+          "details": "Use narrow-band irradiation so photon exposure \u00b5p can be computed from irradiance; recommended FWHM < 50 nm for monochrome, < bandwidth of channel for color.",
+          "evidence": [
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Spectral and Polarization Properties of Light Source",
+              "quote": "The FWHM of the light source should be less than 50 nm.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Linearly polarized illumination (for polarization cameras)",
+          "details": "Linear polarization required; circular polarization not considered; multiple orientations (Q \u2265 4) recommended.",
+          "evidence": [
+            {
+              "page_printed": "p.8",
+              "page_pdf": 8,
+              "locator": "Description of Polarized Light",
+              "quote": "For the measurement of polarization cameras ... linear polarized light is required. Circular polarized light is not yet considered",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Irradiation variation method I: constant illumination with variable exposure time",
+          "details": "Change radiant exposure by varying exposure time; measure dark image at every exposure time.",
+          "evidence": [
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Variation of Irradiation",
+              "quote": "I. Constant illumination with variable exposure time.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Irradiation variation method II: variable continuous illumination with constant exposure time",
+          "details": "Vary radiance of light source (e.g., LED current) keeping exposure time constant.",
+          "evidence": [
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Variation of Irradiation",
+              "quote": "II. Variable continuous illumination with constant exposure time.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.20",
+              "page_pdf": 20,
+              "locator": "Variation of Irradiation",
+              "quote": "The calibration accuracy of the photodiode as given by the calibration agency plus possible additional errors related to the measuring setup must be specified together with the data.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Irradiation variation method III: pulsed illumination with constant exposure time",
+          "details": "Use LED pulse length to vary radiant exposure; camera exposure set larger than pulse; avoid rolling shutter.",
+          "evidence": [
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Variation of Irradiation",
+              "quote": "III. Pulsed illumination with constant exposure time.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.19",
+              "page_pdf": 19,
+              "locator": "Variation of Irradiation",
+              "quote": "The pulsed illumination technique must not be used with rolling shutter mode.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Spectral calibration measurement",
+          "details": "Monochromator or scanned narrow-band source used with calibrated photodiode; compute \u00b5p(\u03bb) from measured irradiance.",
+          "evidence": [
+            {
+              "page_printed": "p.38",
+              "page_pdf": 38,
+              "locator": "Evaluation",
+              "quote": "From the measured irradiance at the sensor surface, the number of photons \u00b5p(\u03bb) collected during the exposure time are computed using Eq. (3).",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "p.37",
+              "page_pdf": 37,
+              "locator": "Spectral Light Source Setup",
+              "quote": "The FWHM (full width at half maximum) bandwidth of the light source shall be less than 10 nm.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "EMVA 1288 standard",
+        "definition_quote": "This document describes Release 4.0 Linear of the EMVA standard 1288",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "preface/first paragraph",
+            "quote": "This document describes Release 4.0 Linear of the EMVA standard 1288",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "total quantum efficiency",
+        "definition_quote": "The total quantum e\ufb03ciency as de\ufb01ned here refers to the total area occupied by a single sensor element (pixel)",
+        "scope": "wavelength dependent",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 paragraph about quantum efficiency",
+            "quote": "The total quantum e\ufb03ciency as de\ufb01ned here refers to the total area occupied by a single sensor element (pixel)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "dark signal nonuniformity (DSNU)",
+        "definition_quote": "The dark signal varying from pixel to pixel is called dark signal nonuniformity, abbreviated to DSNU.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 4.1 Types of Nonuniformities",
+            "quote": "The dark signal varying from pixel to pixel is called dark signal nonuniformity, abbreviated to DSNU.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "photo response nonuniformity (PRNU)",
+        "definition_quote": "The variation of the sensitivity is called photo response nonuniformity, abbreviated to PRNU.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 4.1 Types of Nonuniformities",
+            "quote": "The variation of the sensitivity is called photo response nonuniformity, abbreviated to PRNU.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "saturation capacity",
+        "definition_quote": "The saturation capacity \u00b5e.sat can be computed:",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.7 Signal Saturation",
+            "quote": "The saturation capacity \u00b5e.sat can be computed:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "dynamic range (DR)",
+        "definition_quote": "The ratio of the signal saturation to the absolute sensitivity threshold is de\ufb01ned as the dynamic range (DR):",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 2.7 Signal Saturation and Absolute Sensitivity Threshold",
+            "quote": "The ratio of the signal saturation to the absolute sensitivity threshold is de\ufb01ned as the dynamic range (DR):",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "K",
+        "meaning": "overall system gain of a digital camera",
+        "dimension": "dimensionless per charge",
+        "unit": "DN/e\u2212",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.1 paragraph on system gain",
+            "quote": "the overall system gain K with units DN/e\u2212, i. e., digits per electrons.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\eta(\\lambda)",
+        "meaning": "total quantum efficiency (wavelength dependent)",
+        "dimension": "dimensionless",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 discussion of quantum efficiency",
+            "quote": "As expressed in Eq. (2), the quantum e\ufb03ciency depends on the wavelength of the photons irradiating the pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_p",
+        "meaning": "mean number of photons that hit a pixel during the exposure time",
+        "dimension": "count",
+        "unit": "photons",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 paragraph on mean number of photons",
+            "quote": "The mean number of photons that hit a pixel with the area A during the exposure time texp can be computed from the irradiance E on the sensor surface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_e",
+        "meaning": "mean number of charge units (electrons) accumulated",
+        "dimension": "count",
+        "unit": "e\u2212",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 figure caption and paragraph",
+            "quote": "A fraction of them, the total quantum e\ufb03ciency, is absorbed and accumulates \u00b5e charge units.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_y",
+        "meaning": "mean digital gray value (signal)",
+        "dimension": "dimensionless digital number",
+        "unit": "DN",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.1 paragraph with Eq. (5)",
+            "quote": "the mean digital signal \u00b5y results in \u00b5y = K(\u00b5e + \u00b5d)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_{y.dark}",
+        "meaning": "mean dark gray value (zero radiant exposure)",
+        "dimension": "dimensionless digital number",
+        "unit": "DN",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.1 paragraph with Eq. (5)",
+            "quote": "where \u00b5d is the mean number electrons present without light, which result in the mean dark signal \u00b5y.dark = K\u00b5d in units DN with zero radiant exposure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma^2_e",
+        "meaning": "variance of electron (shot) noise",
+        "dimension": "count variance",
+        "unit": "e\u2212^2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.4 Noise Model equation",
+            "quote": "The number of charge units (electrons) \ufb02uctuates statistically. ... the variance of the \ufb02uctuations is equal to the mean number of accumulated electrons:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma^2_q",
+        "meaning": "variance of quantization noise (ADC)",
+        "dimension": "DN^2",
+        "unit": "DN^2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.4 Noise Model paragraph",
+            "quote": "The \ufb01nal analog digital conversion ... has a variance \u03c32 q = 1/12 DN2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "SNR",
+        "meaning": "signal-to-noise ratio",
+        "dimension": "ratio",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 definition",
+            "quote": "The quality of the signal is expressed by the signal-to-noise ratio (SNR), which is de\ufb01ned as",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Eq.(1)",
+        "latex": "H = \\int_{0}^{t_{exp}} E(t)\\,dt",
+        "role": "transform",
+        "variables": [
+          "H",
+          "E(t)",
+          "t_{exp}"
+        ],
+        "dimensions": "energy per area; photons/pixel",
+        "assumptions": [
+          "Irradiance integrated over exposure time"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 1.2 Equation (1)",
+            "quote": "H = \\int_{0}^{t_{exp}} E(t) dt",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(2)",
+        "latex": "\\eta(\\lambda) = \\frac{\\mu_e}{\\mu_p}",
+        "role": "transform",
+        "variables": [
+          "\\eta(\\lambda)",
+          "\\mu_e",
+          "\\mu_p",
+          "\\lambda"
+        ],
+        "dimensions": "dimensionless",
+        "assumptions": [
+          "wavelength dependent total quantum efficiency"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 relation between electrons and photons",
+            "quote": "A fraction of them, the total quantum e\ufb03ciency, is absorbed and accumulates \u00b5e charge units.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(3)",
+        "latex": "\\mu_p = \\dfrac{A\\,E\\,t_{exp}}{h\\nu} = \\dfrac{A\\,E\\,t_{exp}}{hc/\\lambda}",
+        "role": "transform",
+        "variables": [
+          "\\mu_p",
+          "A",
+          "E",
+          "t_{exp}",
+          "h",
+          "c",
+          "\\lambda"
+        ],
+        "dimensions": "photons",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.1 photon irradiance relation",
+            "quote": "The mean number of photons that hit a pixel with the area A during the exposure time texp can be computed from the irradiance E on the sensor surface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(5)",
+        "latex": "\\mu_y = K(\\mu_e + \\mu_d)",
+        "role": "transform",
+        "variables": [
+          "\\mu_y",
+          "K",
+          "\\mu_e",
+          "\\mu_d"
+        ],
+        "dimensions": "DN",
+        "assumptions": [
+          "linear camera electronics"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.1 relation between electrons and digital signal",
+            "quote": "the mean digital signal \u00b5y results in \u00b5y = K(\u00b5e + \u00b5d)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(13)",
+        "latex": "\\sigma_e^2 = \\mu_e",
+        "role": "model",
+        "variables": [
+          "\\sigma_e^2",
+          "\\mu_e"
+        ],
+        "dimensions": "e\u2212 variance",
+        "assumptions": [
+          "Poisson distribution of photon/electron generation (shot noise)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.4 Noise Model equation (13)",
+            "quote": "the variance of the \ufb02uctuations is equal to the mean number of accumulated electrons:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(15)",
+        "latex": "\\sigma_y^2 = K^2\\sigma_d^2 + \\sigma_q^2 + K(\\mu_y - \\mu_{y.dark})",
+        "role": "model",
+        "variables": [
+          "\\sigma_y^2",
+          "K",
+          "\\sigma_d^2",
+          "\\sigma_q^2",
+          "\\mu_y",
+          "\\mu_{y.dark}"
+        ],
+        "dimensions": "DN^2",
+        "assumptions": [
+          "additive independent noise sources, linear camera model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 2.4 central equation (15)",
+            "quote": "\u03c32_y = K2\u03c32_d + \u03c32_q + K(\u00b5y \u2212\u00b5y.dark).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(20)",
+        "latex": "SNR = \\dfrac{\\mu_y - \\mu_{y.dark}}{\\sigma_y}",
+        "role": "metric",
+        "variables": [
+          "SNR",
+          "\\mu_y",
+          "\\mu_{y.dark}",
+          "\\sigma_y"
+        ],
+        "dimensions": "ratio",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 SNR definition",
+            "quote": "SNR = \u00b5y \u2212\u00b5y.dark / \u03c3y",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(21)",
+        "latex": "SNR(\\mu_p) = \\dfrac{\\eta\\,\\mu_p}{\\sqrt{\\sigma_d^2 + \\sigma_q^2/K^2 + \\eta\\,\\mu_p}}",
+        "role": "metric",
+        "variables": [
+          "SNR(\\mu_p)",
+          "\\eta",
+          "\\mu_p",
+          "\\sigma_d",
+          "\\sigma_q",
+          "K"
+        ],
+        "dimensions": "ratio",
+        "assumptions": [
+          "uses relations between photo-electrons, gain, and digital variance"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 SNR expression",
+            "quote": "Using Eqs. (6) and (14), the SNR can then be written as SNR(\u00b5p) = \u03b7\u00b5p / sqrt{d + \u03c32q/K2 + \u03b7\u00b5p}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(23)",
+        "latex": "SNR_{ideal} = \\sqrt{\\mu_p}",
+        "role": "metric",
+        "variables": [
+          "SNR_{ideal}",
+          "\\mu_p"
+        ],
+        "dimensions": "ratio",
+        "assumptions": [
+          "ideal sensor: \u03b7 = 1, \u03c3_d = 0, negligible quantization noise"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 ideal sensor SNR",
+            "quote": "SNRideal = \u221a\u00b5p.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(24)",
+        "latex": "\\mu_{e.sat} = \\eta\\,\\mu_{p.sat}",
+        "role": "transform",
+        "variables": [
+          "\\mu_{e.sat}",
+          "\\eta",
+          "\\mu_{p.sat}"
+        ],
+        "dimensions": "electrons",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 2.7 saturation capacity relation (24)",
+            "quote": "\u00b5e.sat = \u03b7\u00b5p.sat.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(26)",
+        "latex": "\\mu_{p.min} = \\dfrac{1}{\\eta}\\left[\\dfrac{1}{2}+\\sqrt{\\dfrac{1}{4}+\\dfrac{\\sigma_d^2+\\sigma_q^2/K^2}{\\eta}}\\right]",
+        "role": "transform",
+        "variables": [
+          "\\mu_{p.min}",
+          "\\eta",
+          "\\sigma_d",
+          "\\sigma_q",
+          "K"
+        ],
+        "dimensions": "photons",
+        "assumptions": [
+          "inversion of SNR(\u00b5p) = 1 to compute absolute sensitivity threshold"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 2.7 absolute sensitivity threshold",
+            "quote": "The absolute sensitivity threshold in units of photons ... \u00b5p.min is then given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(29)",
+        "latex": "\\mu_d = \\mu_{d.0} + \\mu_I\\,t_{exp}",
+        "role": "model",
+        "variables": [
+          "\\mu_d",
+          "\\mu_{d.0}",
+          "\\mu_I",
+          "t_{exp}"
+        ],
+        "dimensions": "electrons",
+        "assumptions": [
+          "dark signal offset and linear increase with exposure time"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 3.1 Mean and Variance of dark signal",
+            "quote": "The dark signal ... has an o\ufb00set of \u00b5d.0 (value at zero exposure time) and increases linearly with the exposure time",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(30)",
+        "latex": "\\sigma_d^2 = \\sigma_{d.0}^2 + \\mu_I\\,t_{exp}",
+        "role": "model",
+        "variables": [
+          "\\sigma_d^2",
+          "\\sigma_{d.0}^2",
+          "\\mu_I",
+          "t_{exp}"
+        ],
+        "dimensions": "e\u2212^2",
+        "assumptions": [
+          "Poisson distribution of thermally induced electrons"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 3.1 dark variance relation (30)",
+            "quote": "the variance of the dark signal is then given as \\sigma^2_d.0 + \\mu_I texp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(31)",
+        "latex": "\\mu_I = \\mu_{I.ref} \\cdot 2^{(T-T_{ref})/T_d}",
+        "role": "model",
+        "variables": [
+          "\\mu_I",
+          "\\mu_{I.ref}",
+          "T",
+          "T_{ref}",
+          "T_d"
+        ],
+        "dimensions": "e\u2212/s",
+        "assumptions": [
+          "exponential approx. for temperature dependence of dark current (legacy model)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 3.2 Temperature Dependence Eq. (31)",
+            "quote": "\u00b5I = \u00b5I.ref \u00b7 2(T \u2212Tref)/Td.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(66)",
+        "latex": "DSNU_{1288} = s_{y.dark}/K",
+        "role": "metric",
+        "variables": [
+          "DSNU_{1288}",
+          "s_{y.dark}",
+          "K"
+        ],
+        "dimensions": "electrons",
+        "assumptions": [
+          "computed from highpass-filtered images"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Section 8.3 DSNU and PRNU definition (Eq. 66)",
+            "quote": "The DSNU1288 and PRNU1288 values are then given by DSNU1288 = sy.dark/K",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(67)",
+        "latex": "PRNU_{1288} = \\dfrac{\\sqrt{s_{y.50}^2 - s_{y.dark}^2}}{\\mu_{y.50} - \\mu_{y.dark}}",
+        "role": "metric",
+        "variables": [
+          "PRNU_{1288}",
+          "s_{y.50}",
+          "s_{y.dark}",
+          "\\mu_{y.50}",
+          "\\mu_{y.dark}"
+        ],
+        "dimensions": "relative (fraction)",
+        "assumptions": [
+          "computed from highpass-filtered images"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Section 8.3 DSNU and PRNU definition (Eq. 67)",
+            "quote": "The DSNU1288 and PRNU1288 values are then given by ... PRNU1288 = q s2 y.50 \u2212 s2 y.dark / (\u00b5y.50 \u2212 \u00b5y.dark)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(69)",
+        "latex": "SNR_{total}(\\mu_p) = \\dfrac{\\eta\\,\\mu_p}{\\sqrt{\\sigma_d^2 + \\sigma_q^2/K^2 + \\eta\\,\\mu_p + PRNU_{1288}^2(\\eta\\,\\mu_p)^2 + DSNU_{1288}^2}}",
+        "role": "metric",
+        "variables": [
+          "SNR_{total}",
+          "\\mu_p",
+          "\\eta",
+          "\\sigma_d",
+          "\\sigma_q",
+          "K",
+          "PRNU_{1288}",
+          "DSNU_{1288}"
+        ],
+        "dimensions": "ratio",
+        "assumptions": [
+          "includes spatial nonuniformities (DSNU and PRNU) into SNR model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Section 8.5 Total SNR Eq. (69)",
+            "quote": "SNRtotal(\u00b5p) = \u03b7\u00b5p / sqrt{d + \u03c32q/K2 + \u03b7\u00b5p + PRNU2 1288 (\u03b7\u00b5p)2}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq.(12)",
+        "latex": "\\alpha = \\arctan\\left(\\dfrac{S_2}{S_1}\\right)",
+        "role": "transform",
+        "variables": [
+          "\\alpha",
+          "S_1",
+          "S_2"
+        ],
+        "dimensions": "angle",
+        "assumptions": [
+          "polarization angle from Stokes components"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.2 parameters from Stokes components",
+            "quote": "Polarization angle gives the orientation of partially linear polarized light: \u03b1 = arctan(S2/S1).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_mean_variance_two_images",
+        "name": "Compute mean and temporal variance from two images",
+        "purpose": "Estimate mean gray value and temporal variance using two images at same exposure",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute mean gray value \u00b5y from two images",
+            "inputs": [
+              "Two images y[0] and y[1] of size M \u00d7 N at same exposure"
+            ],
+            "outputs": [
+              "Mean \u00b5y"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Images captured at identical exposure settings"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.5, mean gray value",
+                "quote": "\u00b5y[k] = 1  NM  M\u22121  N\u22121  X  y[k][m][n], (k = 0, 1)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute temporal variance \u03c32y from difference of the two images and correct for mean difference",
+            "inputs": [
+              "Two images y[0] and y[1]",
+              "Computed means \u00b5[0] and \u00b5[1]"
+            ],
+            "outputs": [
+              "Temporal variance \u03c32y"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Images captured at identical exposure settings"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.5, temporal variance",
+                "quote": "\u03c32y = 1 2NM  M\u22121  N\u22121  X  (y[0][m][n] \u2212 y[1][m][n])2 \u22121 2 (\u00b5[0] \u2212\u00b5[1])2",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 2.5",
+            "quote": "Mean gray value. The mean of the gray values \u00b5y over all M \u00d7 N pixels in the active area at each exposure level is computed from the two captured M \u00d7 N images y[0] and y[1]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_highpass_nonuniformity",
+        "name": "Highpass filtering for nonuniformity measurements",
+        "purpose": "Suppress low-frequency illumination variations before nonuniformity analysis",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Smooth the images sequentially with specified filters",
+            "inputs": [
+              "Mean image \u27e8y\u27e9 averaged over many images"
+            ],
+            "outputs": [
+              "Smoothed image"
+            ],
+            "parameters": [
+              "7 \u00d7 7 box filter",
+              "11 \u00d7 11 box filter",
+              "3 \u00d7 3 binomial filter"
+            ],
+            "preconditions": [
+              "Mean image computed from L images"
+            ],
+            "evidence": [
+              {
+                "page_printed": "29",
+                "page_pdf": 29,
+                "locator": "Section 8.1, highpass filtering",
+                "quote": "First the images are smoothed by the following filters, one applied after the other: A 7 \u00d7 7 box filter, an 11 \u00d7 11 box filter, and a 3 \u00d7 3 binomial filter.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Subtract the smoothed image from the original to obtain high-frequency part",
+            "inputs": [
+              "Original image",
+              "Smoothed image"
+            ],
+            "outputs": [
+              "Highpass filtered image y'"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Step 1 completed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "29",
+                "page_pdf": 29,
+                "locator": "Section 8.1, highpass filtering",
+                "quote": "In a second step this smoothed image is subtracted from the original image, leaving only the high-frequency part of the nonuniformities in the resulting image.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Discard border rows and columns affected by filtering",
+            "inputs": [
+              "Highpass filtered image"
+            ],
+            "outputs": [
+              "Cropped highpass image for further processing"
+            ],
+            "parameters": [
+              "Discard two border lines top and bottom and two border columns left and right"
+            ],
+            "preconditions": [
+              "Highpass filtering applied"
+            ],
+            "evidence": [
+              {
+                "page_printed": "46",
+                "page_pdf": 46,
+                "locator": "Appendix C.5",
+                "quote": "For all further processing leave out two border lines at the top and bottom and two border columns on the left and right of the filtered image",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 29,
+            "locator": "Section 8.1",
+            "quote": "In order to show the properties of the camera rather than the properties of an imperfect illumination system, a highpass filter is applied before performing all nonuniformity related computations.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_spectral_qe_evaluation",
+        "name": "Evaluate spectral quantum efficiency \u03b7(\u03bb)",
+        "purpose": "Compute wavelength-dependent quantum efficiency from calibrated irradiance and measured signals",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute mean spectral gray value for each wavelength",
+            "inputs": [
+              "Spectral images at chosen wavelength"
+            ],
+            "outputs": [
+              "Mean spectral gray value \u00b5y(\u03bb)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Calibration performed and dark image captured"
+            ],
+            "evidence": [
+              {
+                "page_printed": "38",
+                "page_pdf": 38,
+                "locator": "Section 9.4, evaluation step 1",
+                "quote": "Compute the mean spectral gray value.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Subtract mean dark value and divide by gain and photon number to obtain \u03b7(\u03bb)",
+            "inputs": [
+              "Mean spectral gray value \u00b5y(\u03bb)",
+              "Mean dark value \u00b5y.dark",
+              "Overall system gain K",
+              "Mean number of photons \u00b5p(\u03bb)"
+            ],
+            "outputs": [
+              "Quantum efficiency \u03b7(\u03bb)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Gain K determined from photon transfer measurements at same operation point"
+            ],
+            "evidence": [
+              {
+                "page_printed": "38",
+                "page_pdf": 38,
+                "locator": "Section 9.4, evaluation step 4",
+                "quote": "\u03b7(\u03bb) = \u00b5y(\u03bb) \u2212\u00b5y.dark  K \u00b5p(\u03bb)",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "38",
+            "page_pdf": 38,
+            "locator": "Section 9.4",
+            "quote": "The measured wavelength dependent quantum efficiency is averaged over all pixels of the sensor or the selected sensor area.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "f-number for homogeneous illumination",
+        "value": 8,
+        "unit": "",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6.1 Geometry of Homogeneous Light Source",
+            "quote": "Measurements performed according to the standard require an f-number of 8.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "illumination spatial nonuniformity \u2206E",
+        "value": 3,
+        "unit": "%",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "It is recommended that \u2206E is not larger than 3%.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6.1 Geometry of Homogeneous Light Source",
+            "quote": "It is recommended that \u2206E is not larger than 3%.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "light source FWHM for monochrome measurements",
+        "value": 50,
+        "unit": "nm",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "The full width half maximum (FWHM) of the light source should be less than 50 nm.",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 19,
+            "locator": "Section 6.2 Spectral and Polarization Properties of Light Source",
+            "quote": "The full width half maximum (FWHM) of the light source should be less than 50 nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "number of radiant exposure steps",
+        "value": 50,
+        "unit": "steps",
+        "range": ">=50 (production measurements may use 9)",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Use at least 50 about equally spaced radiant exposures",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.5 Measurement Conditions for Linearity and Sensitivity",
+            "quote": "Use at least 50 about equally spaced radiant exposures resulting in digital gray value from the dark gray value and the maximum digital gray value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "number of images to average for nonuniformity",
+        "value": "100-500",
+        "unit": "images",
+        "range": "100\u2013500",
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "Typically averaging over L =100\u2013500 images is required.",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 29,
+            "locator": "Section 8 Methods for Spatial Nonuniformity and Defect Pixels",
+            "quote": "Typically averaging over L =100\u2013500 images is required.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "images per exposure for mean/variance estimation",
+        "value": 2,
+        "unit": "images",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Capture two images at each exposure level.",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.5 Measurement Conditions for Linearity and Sensitivity",
+            "quote": "Capture two images at each exposure level.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "regression upper saturation fraction for responsivity and gain",
+        "value": 0.7,
+        "unit": "fraction",
+        "range": "0\u20130.70",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Use the range between the minimum value and 70% saturation",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "Section 6.6 Evaluation of the Measurements",
+            "quote": "Select the same range of data points as for the estimation of the responsivity (see above, and Fig. 7). Compute a least-squares linear regression of \u03c32y.dark versus \u00b5y over a saturation range from 0 to 70% with unknown offset and slope.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "minimal detectable temporal variance (digital units)",
+        "value": "0.24",
+        "unit": "DN^2",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "the temporal variance of the difference image must be larger than 0.24 DN2",
+        "evidence": [
+          {
+            "page_printed": "46",
+            "page_pdf": 46,
+            "locator": "Appendix C.4 Limit for Minimal Temporal Standard Deviation",
+            "quote": "Therefore the temporal standard deviation of the difference image must be larger than 0.40 DN . . . In conclusion, the variance \u03c32y.dark must be larger than 0.24 DN2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "calibration curve precision requirement",
+        "value": 0.1,
+        "unit": "%",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The precision of the calibration of the different irradiance levels must be much higher than the absolute accuracy in order to apply the photon transfer method",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.4 Calibration of Irradiation",
+            "quote": "Therefore, the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "req_datasheet_mandatory",
+        "modality": "shall",
+        "text_quote": "An EMVA 1288 compliant datasheet must contain all mandatory measurements and graphs (Table 1)",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Preface, Rights, Trademarks, and Licenses",
+            "quote": "An EMVA 1288 compliant datasheet must contain all mandatory measurements and graphs (Table 1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_fnumber",
+        "modality": "shall",
+        "text_quote": "Measurements performed according to the standard require an f-number of 8.",
+        "applies_when": [],
+        "test_method": "Specify f-number of setup",
+        "acceptance_criterion": "f# = 8",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6.1 Geometry of Homogeneous Light Source",
+            "quote": "Measurements performed according to the standard require an f-number of 8.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_calibration_precision",
+        "modality": "shall",
+        "text_quote": "the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+        "applies_when": [],
+        "test_method": "Compute standard deviation of calibration residuals",
+        "acceptance_criterion": "< 0.1% of maximum value",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.4 Calibration of Irradiation",
+            "quote": "Therefore, the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_capture_two_images",
+        "modality": "shall",
+        "text_quote": "Capture two images at each exposure level.",
+        "applies_when": [],
+        "test_method": "Verify two images acquired per exposure",
+        "acceptance_criterion": "2 images per exposure",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.5 Measurement Conditions for Linearity and Sensitivity",
+            "quote": "Capture two images at each exposure level.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_irradiance_uniformity_recommendation",
+        "modality": "should",
+        "text_quote": "It is recommended that \u2206E is not larger than 3%.",
+        "applies_when": [],
+        "test_method": "Measure Emax, Emin and compute \u2206E",
+        "acceptance_criterion": "<= 3%",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6.1 Geometry of Homogeneous Light Source",
+            "quote": "It is recommended that \u2206E is not larger than 3%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "calibration_curve_stddev",
+        "comparator": "<",
+        "threshold": 0.1,
+        "unit": "%",
+        "condition": "standard deviation of calibration curve from linear regression",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.4",
+            "quote": "Therefore, the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "regression_upper_saturation_fraction",
+        "comparator": "<=",
+        "threshold": 0.7,
+        "unit": "fraction",
+        "condition": "use for linear regression range up to this fraction of saturation",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "Section 6.6 Evaluation of the Measurements",
+            "quote": "Compute a least-squares linear regression of \u03c32y.dark versus \u00b5y over a saturation range from 0 to 70% with unknown offset and slope.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "temporal_variance_difference_image",
+        "comparator": ">",
+        "threshold": 0.24,
+        "unit": "DN^2",
+        "condition": "temporal variance of the difference image must exceed this minimum to avoid quantization dominance",
+        "evidence": [
+          {
+            "page_printed": "46",
+            "page_pdf": 46,
+            "locator": "Appendix C.4",
+            "quote": "Therefore the temporal standard deviation of the difference image must be larger than 0.40 DN . . . In conclusion, the variance \u03c32y.dark must be larger than 0.24 DN2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "number_of_radiant_exposures",
+        "comparator": ">=",
+        "threshold": 50,
+        "unit": "steps",
+        "condition": "for sensitivity, linearity, and noise measurements (production may use 9)",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Section 6.5",
+            "quote": "Use at least 50 about equally spaced radiant exposures resulting in digital gray value from the dark gray value and the maximum digital gray value.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Quantum efficiency \u03b7",
+        "value": "79.4",
+        "unit": "%",
+        "condition": "Summary Sheet for Operation Point 1 at a Wavelength of 530 nm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Quantum e\ufb03ciency\n\u03b7\n79.4%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Overall system gain K",
+        "value": "0.098",
+        "unit": "DN/e\u2212",
+        "condition": "Summary Sheet for Operation Point 1 at a Wavelength of 530 nm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": "\u00b10.2%",
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Overall system gain\nK\n0.098 DN/e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Gain 1/K",
+        "value": "10.22",
+        "unit": "e\u2212/DN",
+        "condition": "Summary Sheet for Operation Point 1 at a Wavelength of 530 nm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "1/K\n10.22 e\u2212/DN",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Temporal dark noise \u03c3d",
+        "value": "30.8",
+        "unit": "e\u2212",
+        "condition": "Summary Sheet for Operation Point 1 at a Wavelength of 530 nm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Temporal dark noise\n\u03c3d\n30.8 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Temporal dark noise \u03c3y.dark",
+        "value": "3.03",
+        "unit": "DN",
+        "condition": "Summary Sheet for Operation Point 1 at a Wavelength of 530 nm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "\u03c3y.dark\n3.03 DN",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Signal-to-noise ratio SNRmax",
+        "value": "202",
+        "unit": "ratio",
+        "condition": "maximum achievable SNR at saturation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "SNRmax\n202",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Signal-to-noise ratio SNRmax (dB)",
+        "value": "46.1",
+        "unit": "dB",
+        "condition": "maximum achievable SNR at saturation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "46.1 dB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Absolute sensitivity threshold \u00b5e.min",
+        "value": "31.4",
+        "unit": "e\u2212",
+        "condition": "SNR = 1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Absolute sensitivity threshold\n\u00b5e.min\n31.4 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Absolute sensitivity threshold \u00b5e.min.area",
+        "value": "0.92",
+        "unit": "e\u2212/\u00b5m2",
+        "condition": "SNR = 1, per area",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "\u00b5e.min.area\n0.92 e\u2212/\u00b5m2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Saturation capacity \u00b5e.sat",
+        "value": "40951",
+        "unit": "e\u2212",
+        "condition": "at saturation exposure \u00b5p.sat",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Saturation capacity\n\u00b5e.sat\n40951 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Saturation capacity \u00b5e.sat.area",
+        "value": "1193",
+        "unit": "e\u2212/\u00b5m2",
+        "condition": "at saturation exposure \u00b5p.sat, per area",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "\u00b5e.sat.area\n1193 e\u2212/\u00b5m2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dynamic range DR",
+        "value": "1303",
+        "unit": "ratio",
+        "condition": "ratio of saturation capacity to absolute sensitivity threshold",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Dynamic range\nDR\n1303",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dynamic range DR (dB)",
+        "value": "62.3",
+        "unit": "dB",
+        "condition": "20 log10 DR",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "62.3 dB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU1288",
+        "value": "21.7",
+        "unit": "e\u2212",
+        "condition": "spatial dark signal nonuniformity (DSNU) from highpass-filtered images",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "DSNU1288\n21.7 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU1288.col",
+        "value": "11.2",
+        "unit": "e\u2212",
+        "condition": "column spatial dark signal nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "DSNU1288.col\n11.2 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU1288.row",
+        "value": "2.3",
+        "unit": "e\u2212",
+        "condition": "row spatial dark signal nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "DSNU1288.row\n2.3 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU1288.pix",
+        "value": "18.4",
+        "unit": "e\u2212",
+        "condition": "pixel spatial dark signal nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "DSNU1288.pix\n18.4 e\u2212",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PRNU1288",
+        "value": "0.87",
+        "unit": "%",
+        "condition": "photoresponse nonuniformity (PRNU) at 50% saturation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "PRNU1288\n0.87%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PRNU1288.col",
+        "value": "0.40",
+        "unit": "%",
+        "condition": "column photoresponse nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "PRNU1288.col\n0.40%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PRNU1288.row",
+        "value": "0.21",
+        "unit": "%",
+        "condition": "row photoresponse nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "PRNU1288.row\n0.21%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PRNU1288.pix",
+        "value": "0.74",
+        "unit": "%",
+        "condition": "pixel photoresponse nonuniformity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "PRNU1288.pix\n0.74%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Linearity error LE",
+        "value": "0.36",
+        "unit": "%",
+        "condition": "linearity measured over 5\u201395% saturation range",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Linearity error\nLE\n0.36%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dark current \u00b5c.mean",
+        "value": "5.1 \u00b1 0.2",
+        "unit": "e\u2212/s",
+        "condition": "dark current from mean (reported with one-sigma error)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": "\u00b1 0.2 e\u2212/s",
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "Dark current\n\u00b5c.mean\n5.1 \u00b1 0.2 e\u2212/s",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dark current \u00b5c.var",
+        "value": "5.2 \u00b1 0.4",
+        "unit": "e\u2212/s",
+        "condition": "dark current from variance (reported with one-sigma error)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": "\u00b1 0.4 e\u2212/s",
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "summary sheet",
+            "quote": "\u00b5c.var\n5.2 \u00b1 0.4 e\u2212/s",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The amount of photons collected by a pixel depends on the irradiance E(t) (units W/m2) at the image plane integrated over the exposure time texp (units s),",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2 (paragraph before Eq. (1))",
+            "quote": "The amount of photons collected by a pixel depends on the irradiance E(t) (units W/m2) at the image plane integrated over the exposure time texp (units s),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sensor is linear, i.e., the digital signal y increases linearly with the number of photons received.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 2)",
+            "quote": "The sensor is linear, i.e., the digital signal y increases linearly with the number of photons received.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The temporal noise at one pixel is statistically independent from the noise at all other pixels and from the noise in the next image; noise parameters are invariant with respect to time and space (the noise power spectrum is flat in time and space, i.e., \"white noise\").",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 3)",
+            "quote": "The temporal noise at one pixel is statistically independent from the noise at all other pixels.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 3)",
+            "quote": "All this implies that the power spectrum of the noise is \ufb02at both in time and space (\"white noise\").",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Temporal noise includes only dark noise and photon shot noise (no intensifier or electron-multiplying noise).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 4)",
+            "quote": "Temporal noise includes only dark noise and photon shot noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Only the total quantum efficiency is wavelength dependent and the effects caused by light of different wavelengths can be linearly superimposed.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Section 1.2, general assumptions (item 5)",
+            "quote": "Only the total quantum e\ufb03ciency is wavelength dependent. The e\ufb00ects caused by light of di\ufb00erent wavelengths can be linearly superimposed.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "One photon generates at most one charge unit (electron); therefore Release 4 Linear cannot be used in deep ultraviolet where more than one electron per absorbed photon is generated.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Section 1.2, general assumptions (item 6)",
+            "quote": "One photon generates at most one charge unit. Therefore cameras cannot be measured using Release 4 Linear in the deep ultraviolet, where more than one electron per absorbed photon is generated [15].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Only the dark current is temperature dependent.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Section 1.2, general assumptions (item 7)",
+            "quote": "7. Only the dark current is temperature dependent.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Noise stationarity and whiteness",
+        "behavior": "Noise parameters are invariant with respect to time and space; the noise power spectrum is flat in time and space (\"white noise\").",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 3)",
+            "quote": "All this implies that the power spectrum of the noise is \ufb02at both in time and space (\"white noise\").",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Linear superposition across wavelengths",
+        "behavior": "Effects caused by light of different wavelengths can be linearly superimposed; only the total quantum efficiency is wavelength dependent.",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Section 1.2, general assumptions (item 5)",
+            "quote": "Only the total quantum e\ufb03ciency is wavelength dependent. The e\ufb00ects caused by light of di\ufb00erent wavelengths can be linearly superimposed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Any preprocessing that breaks noise stationarity or linearity (examples: debayering, denoising, edge sharpening).",
+        "effect": "Release 4 Linear cannot be used.",
+        "detection_signal": "Presence or description of preprocessing operations that alter stationarity or linearity.",
+        "mitigation": "Use Release 4 General or ensure no preprocessing that violates assumptions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 3)",
+            "quote": "If any preprocessing takes place, which breaks this condition, Release 4 Linear cannot be used. Typical examples include debayering, denoising, and edge sharpeing.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera is intensifier or electron-multiplying type (EM CCD).",
+        "effect": "Release 4 Linear cannot be applied because temporal noise model excludes multiplication noise.",
+        "detection_signal": "Camera type specified as intensifier or electron-multiplying.",
+        "mitigation": "Do not apply Release 4 Linear; use other appropriate characterization.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2, general assumptions (item 4)",
+            "quote": "Temporal noise includes only dark noise and photon shot noise. Therefore Release 4 Linear cannot be applied to intensi\ufb01ed and electron multiplying cameras (EM CCD, [4, 5]).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Sensor operation in deep ultraviolet where one absorbed photon generates more than one electron.",
+        "effect": "Release 4 Linear cannot be used.",
+        "detection_signal": "Measurement or specification that multiple-electron generation per photon occurs in UV range.",
+        "mitigation": "Use Release 4 General or other appropriate model.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Section 1.2, general assumptions (item 6)",
+            "quote": "Therefore cameras cannot be measured using Release 4 Linear in the deep ultraviolet, where more than one electron per absorbed photon is generated [15].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera cannot be described by the linear model (significant deviation).",
+        "effect": "Computed parameters may be meaningless; Release 4 Linear cannot be applied.",
+        "detection_signal": "Verification tests showing nonlinearity or model mismatch.",
+        "mitigation": "Use Release 4 General.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Section 1.2 (final paragraph)",
+            "quote": "If these conditions are not ful\ufb01lled, the computed parameters are meaningless with respect to the camera under test and thus the standard cannot be applied.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Measured temporal variance of dark signal \u03c32_y.dark < 0.24 DN2 (i.e., \u03c3_y.dark < 0.49 DN).",
+        "effect": "Temporal noise is dominated by quantization; a reliable estimate of \u03c3d in electrons is not possible; only an upper limit can be reported.",
+        "detection_signal": "Measured \u03c32_y.dark below threshold value.",
+        "mitigation": "Report upper limit \u03c3d < 0.40/K and note quantization dominance; increase bit depth or gain if feasible.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.46",
+            "page_pdf": 46,
+            "locator": "Appendix C.4 conclusion",
+            "quote": "In conclusion, the variance \u03c32_y.dark must be larger than 0.24 DN2.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-11025",
+        "claim_type": "mathematical_property",
+        "statement": "Photon shot noise is Poisson distributed and its variance equals the mean number of accumulated electrons: \u03c3_e^2 = \u00b5_e.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.9",
+            "page_pdf": 9,
+            "locator": "Section 2.4 (Eq. (13))",
+            "quote": "\u03c32_e = \u00b5e.",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure mean accumulated electrons \u00b5_e under photon-limited illumination and verify measured variance equals \u00b5_e."
+      },
+      {
+        "claim_key": "C-11026",
+        "claim_type": "mathematical_property",
+        "statement": "Total temporal variance of the digital signal equals K^2 \u03c3_d^2 + \u03c3_q^2 + K(\u00b5_y \u2212 \u00b5_y.dark).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": "DN2",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.10",
+            "page_pdf": 10,
+            "locator": "Section 2.4 (Eq. (15))",
+            "quote": "\u03c32_y = K2\u03c32_d + \u03c32_q + K(\u00b5y \u2212\u00b5y.dark).",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure \u00b5_y, \u00b5_y.dark, K, \u03c3_q, \u03c3_d and verify \u03c3_y^2 equals RHS."
+      },
+      {
+        "claim_key": "C-11027",
+        "claim_type": "mathematical_property",
+        "statement": "Responsivity relates mean digital signal to photon exposure: \u00b5_y = \u00b5_y.dark + K \u03b7 \u00b5_p.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": "DN",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.8",
+            "page_pdf": 8,
+            "locator": "Section 2.1 (Eq. (6))",
+            "quote": "\u00b5y = \u00b5y.dark + K\u03b7 \u00b5p",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Given calibrated \u00b5_p, K and \u03b7, compute \u00b5_y and compare to measured \u00b5_y."
+      },
+      {
+        "claim_key": "C-11028",
+        "claim_type": "mathematical_property",
+        "statement": "Signal-to-noise ratio is SNR = (\u00b5_y \u2212 \u00b5_y.dark)/\u03c3_y and under the linear model SNR(\u00b5_p) = \u03b7 \u00b5_p / sqrt(\u03c3_d^2 + \u03c3_q^2/K^2 + \u03b7 \u00b5_p).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 (definition of SNR, Eq. (20))",
+            "quote": "SNR = \u00b5y \u2212\u00b5y.dark\n\u03c3y",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "p.11",
+            "page_pdf": 11,
+            "locator": "Section 2.6 (Eq. (21))",
+            "quote": "SNR(\u00b5p) = \u03b7\u00b5p\nq\nd + \u03c32q/K2 + \u03b7\u00b5p",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute SNR from measured \u00b5_y, \u00b5_y.dark, \u03c3_y and compare to model using \u03b7, \u03c3_d, \u03c3_q, K."
+      },
+      {
+        "claim_key": "C-11029",
+        "claim_type": "definition",
+        "statement": "EMVA 1288 defines DSNU1288 = s_y.dark / K (units e\u2212) and PRNU1288 = sqrt(s_y.50^2 \u2212 s_y.dark^2) / (\u00b5_y.50 \u2212 \u00b5_y.dark) (relative standard deviation, %), computed from highpass-filtered averaged images.",
+        "conditions": [
+          {
+            "variable": "spatial variances",
+            "operator": "computed_from",
+            "value": "highpass-filtered averaged images",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.30",
+            "page_pdf": 30,
+            "locator": "Section 8.3 (Eq. (66))",
+            "quote": "DSNU1288 = sy.dark/K",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "p.30",
+            "page_pdf": 30,
+            "locator": "Section 8.3 (Eq. (67))",
+            "quote": "PRNU1288 = q s2 y.50 \u2212 s2 y.dark\n\u00b5y.50 \u2212\u00b5y.dark",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute s_y.dark and s_y.50 from highpass-filtered averaged images and apply formulas."
+      },
+      {
+        "claim_key": "C-11030",
+        "claim_type": "empirical_result",
+        "statement": "Measurements performed according to the standard require an f-number of 8 for homogeneous illumination without a lens.",
+        "conditions": [],
+        "payload": {
+          "value": 8,
+          "unit": "f-number",
+          "comparator": "equals"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.18",
+            "page_pdf": 18,
+            "locator": "Section 6.1 (Geometry of Homogeneous Light Source)",
+            "quote": "Measurements performed according to the standard require an f-number of 8.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Set geometry such that f-number = 8 and perform measurements."
+      },
+      {
+        "claim_key": "C-11031",
+        "claim_type": "recommendation",
+        "statement": "It is recommended that the illumination spatial nonuniformity \u0394E is not larger than 3%.",
+        "conditions": [],
+        "payload": {
+          "value": 3,
+          "unit": "%",
+          "comparator": "<="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.18",
+            "page_pdf": 18,
+            "locator": "Section 6.1",
+            "quote": "It is recommended that \u2206E is not larger than 3%.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure Emax and Emin over sensor area, compute \u0394E and verify \u2264 3%."
+      },
+      {
+        "claim_key": "C-11032",
+        "claim_type": "procedure_hint",
+        "statement": "For spatial nonuniformity analyses (histograms, spectrograms, profiles), temporal noise must be suppressed by averaging over many images; typically L = 100\u2013500 images are required.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": "count",
+          "comparator": "\u2248"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.29",
+            "page_pdf": 29,
+            "locator": "Section 8 (Methods for Spatial Nonuniformity and Defect Pixels)",
+            "quote": "Typically averaging over L =100\u2013500 images is required.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Average stacks of L images with L in [100,500] prior to spatial analyses."
+      },
+      {
+        "claim_key": "C-11033",
+        "claim_type": "threshold",
+        "statement": "For photon transfer and responsivity/gain regression, use data points in the range between the minimum value and 70% saturation for linear least-squares regression.",
+        "conditions": [],
+        "payload": {
+          "value": "0-70",
+          "unit": "%",
+          "comparator": "range"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.22",
+            "page_pdf": 22,
+            "locator": "Section 6.6 (Evaluation of Measurements, responsivity/gain regression)",
+            "quote": "For this regression all data points must be used in the range between the minimum value and 70% saturation",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Select measurement points with \u00b5_y up to 0.7\u00b7(\u00b5y.sat \u2212 \u00b5y.dark) for regression."
+      },
+      {
+        "claim_key": "C-11034",
+        "claim_type": "threshold",
+        "statement": "Linearity error LE must be specified for the interval of 5\u201395% of the saturation points.",
+        "conditions": [],
+        "payload": {
+          "value": "5-95",
+          "unit": "%",
+          "comparator": "range"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.46",
+            "page_pdf": 46,
+            "locator": "Appendix D.1 (Change 8)",
+            "quote": "The linearity LE must be specified for the interval of 5\u201395% of the saturation points.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute LE as mean absolute relative deviation over \u00b5_y in 5\u201395% range."
+      },
+      {
+        "claim_key": "C-11035",
+        "claim_type": "procedure_hint",
+        "statement": "For photon transfer gain validity check, compute local slopes Ki from a cubic B-spline regression and require the mean relative deviation sum |Ki \u2212 K|/K < 0.03 (3%).",
+        "conditions": [],
+        "payload": {
+          "value": 0.03,
+          "unit": "ratio",
+          "comparator": "<"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.24",
+            "page_pdf": 24,
+            "locator": "Section 6.6 (Eq. (51))",
+            "quote": "must be smaller than 3%, i. e.,\nn X |Ki \u2212K| / K < 0.03.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute Ki and check average relative deviation < 3% to accept linear gain model."
+      },
+      {
+        "claim_key": "C-11036",
+        "claim_type": "mathematical_property",
+        "statement": "Saturation capacity in electrons equals \u03b7 times saturation photon exposure: \u00b5_e.sat = \u03b7 \u00b5_p.sat.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": "e-",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.11",
+            "page_pdf": 11,
+            "locator": "Section 2.7 (Eq. (24))",
+            "quote": "\u00b5e.sat = \u03b7\u00b5p.sat.",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure \u00b5p.sat and \u03b7 to compute \u00b5e.sat and compare to measured saturating electron count."
+      },
+      {
+        "claim_key": "C-11037",
+        "claim_type": "procedure_hint",
+        "statement": "For spectral quantum efficiency measurements, the operation point must be the same as for other measurements and \u03b7(\u03bb) = (\u00b5y(\u03bb) \u2212 \u00b5y.dark) / (K \u00b5p(\u03bb)).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.38",
+            "page_pdf": 38,
+            "locator": "Section 9.4 (Eq. (82))",
+            "quote": "\u03b7(\u03bb) = \u00b5y(\u03bb) \u2212\u00b5y.dark\nK \u00b5p(\u03bb).",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "p.37",
+            "page_pdf": 37,
+            "locator": "Section 9.2 (Measuring Conditions)",
+            "quote": "The operation point must be the same as for all other measurements.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Perform spectral scans, compute \u00b5p(\u03bb), use measured K and dark subtraction to get \u03b7(\u03bb)."
+      },
+      {
+        "claim_key": "C-11038",
+        "claim_type": "threshold",
+        "statement": "Irradiance calibration precision: the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+        "conditions": [],
+        "payload": {
+          "value": 0.1,
+          "unit": "%",
+          "comparator": "<="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.20",
+            "page_pdf": 20,
+            "locator": "Section 6.4 (Calibration of Irradiation)",
+            "quote": "Therefore, the standard deviation of the calibration curve from a linear regression must be lower than 0.1% of the maximum value.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute calibration irradiance linear regression and its std dev; verify \u2264 0.1% of max."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-11025",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "Shot-noise variance relation concerns electron statistics, which is only loosely related to the model-level \u0394E00 metric, so this is weak context rather than support.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-11026",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The temporal variance decomposition is a Stage 07-style model equation, so it relates to model fitting diagnostics but does not directly define the Gram condition number.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-11029",
+        "target_id": "VAR-000045",
+        "relation": "diagnostic_reference",
+        "rationale": "DSNU/PRNU are nonuniformity metrics; the closed list has no matching DSNU/PRNU id, so only a loose reference to the uniformity-related variable is possible.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-11030",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The f-number 8 requirement is an acquisition geometry setting with no matching id in the closed vocabulary.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-11031",
+        "target_id": "VAR-000054",
+        "relation": "diagnostic_reference",
+        "rationale": "The 3% illumination nonuniformity \u0394E is a different quantity from the lightness-based uniformity variable, so only a loose diagnostic link is proposed.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-11033",
+        "target_id": "VAR-000026",
+        "relation": "defines_threshold_for",
+        "rationale": "The 0-70% saturation regression range is a threshold concerning saturation fraction, which is only loosely related to the clipped pixel ratio variable.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-11034",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The linearity error interval of 5-95% has no matching linearity variable in the closed vocabulary.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-11036",
+        "target_id": "VAR-000044",
+        "relation": "diagnostic_reference",
+        "rationale": "Saturation capacity is not in the vocabulary; the training \u0394E00 variable is unrelated, so this link is a weak placeholder only.",
+        "confidence": 0.05
+      },
+      {
+        "claim_key": "C-11038",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The irradiance calibration precision threshold has no matching calibration-precision id in the closed vocabulary.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-11033"
+        ],
+        "rule_sketch": "If a photon transfer or responsivity/gain regression is performed, then select measurement points with mean digital signal up to 70% of saturation (between minimum value and 70% saturation) for the linear least-squares fit.",
+        "scope": "Photon transfer and responsivity/gain regression in the EMVA 1288 Linear release as stated in the record.",
+        "notes": "Threshold is explicit with a stated condition (regression range); the exact saturation reference is taken from the record's wording and was not independently verified."
+      },
+      {
+        "claim_keys": [
+          "C-11038"
+        ],
+        "rule_sketch": "If irradiance calibration is performed by linear regression of the calibration curve, then the standard deviation of the residuals must be below 0.1% of the maximum value; otherwise the photon transfer method is not applicable.",
+        "scope": "Irradiance calibration step of the photon transfer procedure as stated in the record.",
+        "notes": "Explicit threshold with a stated condition; the comparator is recorded as less-than in one place and less-or-equal in the claim payload, so the strict form is used here."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "irradiance_calibration_stddev",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source defines a threshold on the standard deviation of the irradiance calibration curve, which has no matching variable in the closed list."
+      },
+      {
+        "name": "dsnu_1288",
+        "kind": "metric",
+        "unit": "e-",
+        "rationale": "The source defines DSNU1288 as a metric, and the closed list only has generic nonuniformity-related variables."
+      },
+      {
+        "name": "prnu_1288",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source defines PRNU1288 as a metric, which is absent from the closed list."
+      },
+      {
+        "name": "linearity_error_le",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source reports linearity error over a 5-95% saturation range, which is not represented in the closed list."
+      },
+      {
+        "name": "dark_signal_offset_mu_y_dark",
+        "kind": "variable",
+        "unit": "DN",
+        "rationale": "The source uses the mean dark gray value as a central quantity in several equations, which the closed list does not capture."
+      }
+    ],
+    "operational_summary": "SRC-000082 is the EMVA 1288 Release 4.0 Linear standard for measuring and presenting specification parameters of linear-response machine-vision cameras and image sensors. The extraction records scope limits (no EM CCD, no deep UV, no nonlinear devices), a photon-transfer model with SNR and dynamic-range equations, and several normative requirements: an f-number of 8 for homogeneous illumination, a 3% recommended illumination nonuniformity, 100-500 averaged images for nonuniformity analysis, at least 50 radiant exposures, and a 0.1% calibration-curve precision. A 0.24 DN^2 minimum temporal variance is stated as a limit below which quantization dominates. The module D results come from a summary sheet at 530 nm, with conditions and protocols recorded as not stated. Most claims do not map to the closed vocabulary, so links are mostly null or benchmark-only."
+  }
+}

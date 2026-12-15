@@ -1,0 +1,162 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-144",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The approximated effective sample size is d_ESS = 1 / \\sum_{n=1}^N \\overline w_n^2.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "normalized importance weights",
+          "operator": "are",
+          "value": "available",
+          "free_text": "weights \\overline w_n normalized so that \\sum_n \\overline w_n = 1"
+        }
+      ],
+      "payload": {
+        "value": "1 / \\sum_{n=1}^N \\overline w_n^2",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "compute normalized weights \\overline w_n and return reciprocal of their sum of squares."
+    },
+    "locator": "p. 4, Equation (7)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-150",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "The approximated metric d_ESS is bounded: 1 \u2264 d_ESS \u2264 N.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "verify computed d_ESS lies between 1 and N."
+    },
+    "locator": "p. 8, Section 3.3 opening",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-151",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "d_ESS does not depend on the integrand h.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "d_ESS computed solely from weights; does not include h."
+    },
+    "locator": "p. 8, Section 3.3 bullet 2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-152",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "d_ESS can be misleading after resampling: d_ESS equals N even if all particles are identical.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "after resampling, check particle duplication despite d_ESS == N."
+    },
+    "locator": "p. 8, Section 3.3 paragraph",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-153",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Under delta-method approximations and assuming E_q[W]=1 and i.i.d. samples from q, ESS \u2248 N / (1 + Var_q[W]).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "E_q[W]",
+          "operator": "=",
+          "value": "1",
+          "free_text": "normalized target assumption Z=1"
+        },
+        {
+          "variable": "sampling",
+          "operator": "is",
+          "value": "i.i.d. from single proposal q",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "N / (1 + Var_q[W])",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "estimate Var_q[W] (or sample analog) and compute approximation."
+    },
+    "locator": "p. 6, Equation (15)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-160",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The chi-squared divergence between target and proposal relates to the second moment of importance weights: \u03c7^2(e\u03c0,q) = E_q[W^2] \u2212 1.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "E_q[W^2] - 1",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "compute E_q[W^2] to assess chi-squared divergence."
+    },
+    "locator": "p. 16, Eqs. (29)-(30)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-165",
+    "chunk_id": "CHK-SRC-000019-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "In MIS examples, d_ESS can be blind to sampling schemes that reduce variance (e.g., deterministic mixture N3 vs random R3), producing identical maximal d_ESS while true ESS differs.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "MIS scheme",
+          "operator": "is",
+          "value": "N3 or R3",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "d_ESS identical while true ESS differs substantially",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "compare d_ESS and true ESS across MIS sampling schemes."
+    },
+    "locator": "p. 19, Section 4.3.1 paragraph",
+    "verification_level": "pending_visual_check"
+  }
+]

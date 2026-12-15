@@ -1,0 +1,180 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-001",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Rendering virtual spectra (when spectra missing) often yields relighting results within 1 CIEDE2000 unit of correct answer, while using a CAT often yields 2\u20134 CIEDE2000 units error.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "reference data availability",
+          "operator": "==",
+          "value": "spectra missing",
+          "free_text": "applies when reference file lacks reflectance spectra and virtual spectra are generated"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "If target lacks spectra and DCamProf generates virtual spectra then expected relighting error \u2248\u22641 DE; CAT error \u22482\u20134 DE."
+    },
+    "locator": "p. 24, \"Relighting\" transform / Performance of relighting vs CAT",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-002",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "A CAT02 conversion from StdA to D65 has about 3\u20134 CIEDE2000 average error compared to correlated color experiments.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute mean CIEDE2000 between CAT02-mapped colors and experimental correlated set for StdA\u2192D65; expect ~3\u20134 DE."
+    },
+    "locator": "p. 24, Performance of CATs",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-003",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "DCamProf treats D50 as the pro\ufb01le connection space where the forward matrix and LUT operate.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "D50",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "Always convert calibration illuminant reference values to D50 for forward matrix/LUT optimization."
+    },
+    "locator": "p. 24, When are CATs and relighting used?",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-004",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Under DCamProf's 2.5D assumption, LUT is indexed by chromaticity (hue and saturation) and not by lightness.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "LUT input dims = (hue,saturation); lightness adjustments applied as per-output scaling."
+    },
+    "locator": "p. 10, How DCamProf models cameras / 2.5D vs 3D LUT",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-005",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Example camera matrix coefficients given: CIE X = 0.766R + 0.221G -0.023B; CIE Y = 0.267R +1.016G -0.283B; CIE Z = 0.015R +0.140G +0.951B.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Apply provided matrix coefficients to camera raw RGB to predict CIE XYZ."
+    },
+    "locator": "p. 27, Handling extreme colors / example matrix",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-006",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Default forward-matrix Y-row minimum limit is -0.2 (parameter -y defaults to -0.2) to avoid unstable matrices on problematic cameras.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "-0.2",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "Set constraint min(Y_row) \u2265 -0.2 during forward matrix optimization."
+    },
+    "locator": "p. 35, make-profile flags / -y default",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-007",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "A camera is likely problematic in the deep-blue range if the forward-matrix middle-row third-column (blue multiplier for CIE Y) is less than -0.15.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "-0.15",
+        "unit": null,
+        "comparator": "<"
+      },
+      "predicate_sketch": "If matrix[2,3] < -0.15, flag camera as deep-blue problematic."
+    },
+    "locator": "p. 37, Deep blue handling diagnostic",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-008",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "DCamProf DNG profiles with the neutral tone operator become large (about 1.5 megabytes) with default high-density HSM LUT.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "about 1.5 megabytes",
+        "unit": "megabytes",
+        "comparator": "\u2248"
+      },
+      "predicate_sketch": "Generate DNG with default HSM divisions (90,30,30) and neutral operator; file size \u22481.5MB."
+    },
+    "locator": "p. 4, DNG LUT density / file size comment",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-009",
+    "chunk_id": "CHK-SRC-000039-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Default HueSatMap (HSM) divisions chosen for DNG are 90,30,30 (hue,saturation,value).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "90,30,30",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "Use HSM divisions = (90,30,30) unless -h provided."
+    },
+    "locator": "p. 43, make-dcp flags / -h default",
+    "verification_level": "pending_visual_check"
+  }
+]

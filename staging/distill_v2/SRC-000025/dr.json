@@ -1,0 +1,1803 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000025",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Determine, from a standard color image, the amount of interface (\"specular\") and body (\"diffuse\") reflection at each pixel.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "This article presents a method for analyzing a standard color image to determine the amount of interface (\u201cspecular\u201d) and body (\u201cdiffuse\u201d) rejection at each pixel.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The Dichromatic Reflection Model: reflected radiance is the sum of two components (interface and body), each decomposable into a wavelength-dependent relative spectral distribution and a geometry-dependent scale factor.",
+      "evidence": [
+        {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "The Dichromatic Reflection Model",
+          "quote": "The Dichromatic Reflection Model states:",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Equations (1)-(2)",
+          "quote": "L(\u03bb,i,e,g) = L_i(\u03bb,i,e,g) + L_b(\u03bb,i,e,g)",
+          "quote_kind": "equation"
+        },
+        {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Equations (1)-(2)",
+          "quote": "= m_i(i,e,g) c_i(\u03bb) + m_b(i,e,g) c_b(\u03bb)",
+          "quote_kind": "equation"
+        }
+      ]
+    },
+    "scope_in": [
+      "opaque, inhomogeneous surfaces with one significant interface",
+      "uniformly colored surfaces (colorant uniformly distributed)",
+      "surfaces where polarization, fluorescence, and thin-film effects are absent",
+      "single light source illumination with constant SPD across the scene (relaxed later for diffuse component)"
+    ],
+    "scope_out": [
+      "homogeneous materials (e.g., metals, many crystals)",
+      "transmissive (non-opaque) surfaces",
+      "situations with significant fluorescence or thin-film effects",
+      "inter-reflection among surfaces (not accounted for)",
+      "cases where the SPD of illumination varies across the scene (except later diffuse term)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "color camera (color TV camera)",
+          "details": "Camera with color filters and linear response assumed; color space defined by responses of a color TV camera.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Tristimulus Integration",
+              "quote": "In a color camera, color filters are interposed between the incoming illumination and the camera.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Tristimulus Integration",
+              "quote": "Throughout this article, the \"color space\" referred to is defined by the responses of a color TV camera rather than the human visual system.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [
+        {
+          "name": "single (point or extended) light source",
+          "details": "Initial model assumes a single light source with SPD constant across the scene.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "The Dichromatic Reflection Model",
+              "quote": "The model assumes a single light source, i.e., no diffuse (\u201cambient\u201d) illumination, and the relative spectral power distribution S(\u03bb) of the illumination must be constant across the scene.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "diffuse (ambient) illumination",
+          "details": "Model extension includes an additive diffuse illumination term L_a(\u03bb) representing ambient light from all directions equally.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Extending the Model for Diffuse Illumination",
+              "quote": "It is more realistic to model the illumination as consisting of a light source plus \u201cambient\u201d or \u201cdiffuse\u201d light, of lower intensity, coming from all directions in equal amounts",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Equation (10)",
+              "quote": "L(\u03bb,i,e,g) = m_i(i,e,g) c_i(\u03bb) + m_b(i,e,g) c_b(\u03bb) + L_a(\u03bb)",
+              "quote_kind": "equation"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "tristimulus integration (camera spectral responsivity and filters)",
+          "details": "Pixel values obtained by integrating SPD weighted by camera/filter responsivity; linearity of this process is assumed.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Tristimulus Integration",
+              "quote": "p = \u222b X(\u03bb) s(\u03bb) d\u03bb",
+              "quote_kind": "equation"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Tristimulus Integration",
+              "quote": "Tristimulus integration is a linear transformation, as shown in ref. 36",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "The Dichromatic Model in Color Space",
+              "quote": "C = m_i C_i + m_b C_b",
+              "quote_kind": "equation"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "interface reflection",
+        "definition_quote": "some of the light is reflected at the interface producing inte$ace rejection as shown in Fig. 1.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "212",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Rejection / Fig. 1 caption",
+            "quote": "some of the light is reflected at the interface producing inte$ace rejection as shown in Fig. 1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "body reflection",
+        "definition_quote": "producing body rejection as shown in Fig. 1.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "212",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Rejection / Fig. 1 caption",
+            "quote": "producing body rejection as shown in Fig. 1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Dichromatic Reflection Model",
+        "definition_quote": "The Dichromatic Reflection Model states:",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Rejection Model (heading and opening)",
+            "quote": "The Dichromatic Reflection Model states:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "tristimulus integration",
+        "definition_quote": "Tristimulus integration is a linear transformation, as shown in ref. 36;",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Tristimulus Integration paragraph",
+            "quote": "Tristimulus integration is a linear transformation, as shown in ref. 36;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "parallelogram in color space",
+        "definition_quote": "the pixel values C, for a set of points on a single surface must lie within a parallelogram in color space, bounded by the colors Ci and cb of the interface and body reflection",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space (paragraph)",
+            "quote": "the pixel values C, for a set of points on a single surface must lie within a parallelogram in color space, bounded by the colors Ci and cb of the interface and body reflection",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "diffuse illumination (ambient)",
+        "definition_quote": "It is more realistic to model the illumination as consisting of a light source plus \u201cambient\u201d or \u201cdiffuse\u201d light, of lower intensity, coming from all directions in equal amounts",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "217",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination (opening paragraph)",
+            "quote": "It is more realistic to model the illumination as consisting of a light source plus \u201cambient\u201d or \u201cdiffuse\u201d light, of lower intensity, coming from all directions in equal amounts",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "L(\u03bb,i,e,g)",
+        "meaning": "total radiance of the reflected light",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (1)",
+            "quote": "L(h,i,e,g) = Li(h,i,e,g) + L&,i,e,g)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "L_i(\u03bb,i,e,g)",
+        "meaning": "radiance of the light reflected at the interface",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (1) and text",
+            "quote": "the radiance Li of the light reflected at the interface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_b(\u03bb,i,e,g)",
+        "meaning": "radiance of the light reflected from the surface body",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (1) and text",
+            "quote": "the radiance L b of the light reflected from the surface body",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m_i(i,e,g)",
+        "meaning": "geometric scale factor (magnitude) for interface reflection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (2) and explanatory text",
+            "quote": "magnitude, a geometric scale factor m, or mb which depends only on geometry",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m_b(i,e,g)",
+        "meaning": "geometric scale factor (magnitude) for body reflection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (2) and explanatory text",
+            "quote": "magnitude, a geometric scale factor m, or mb which depends only on geometry",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_i(\u03bb)",
+        "meaning": "relative spectral power distribution (composition) of interface reflection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (2) and explanatory text",
+            "quote": "each of these components of the light can be decomposed into two parts: composition, a relative spectral power distribution ci or cb",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_b(\u03bb)",
+        "meaning": "relative spectral power distribution (composition) of body reflection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (2) and explanatory text",
+            "quote": "each of these components of the light can be decomposed into two parts: composition, a relative spectral power distribution ci or cb",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb (A)",
+        "meaning": "wavelength of light",
+        "dimension": null,
+        "unit": null,
+        "convention": "symbol A used in text to refer to wavelength",
+        "evidence": [
+          {
+            "page_printed": "213",
+            "page_pdf": 3,
+            "locator": "Photometric angles paragraph",
+            "quote": "We also use the standard symbol A to refer to the wave- length of light.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "i, e, g (angles)",
+        "meaning": "angle of incidence (i), angle of exitance (e), and phase angle (g)",
+        "dimension": "angles",
+        "unit": "degrees (when used numerically in text)",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "213",
+            "page_pdf": 3,
+            "locator": "Terminology / Photometric angles description",
+            "quote": "the angle of incidence, i , between the illumination direction Z and the surface normal N , the angle of exitance, e. between N and the viewing direction V , the phase angle, g , between I and V ,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C = [r,g,b]",
+        "meaning": "vector of three color values (red, green, blue) from camera",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "row vector as presented [r,g,b]",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Tristimulus Integration / color camera paragraph",
+            "quote": "resulting in a vector of three color values, C = [r,g,b].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S(\u03bb)",
+        "meaning": "spectral power distribution (SPD) of the illumination",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model assumptions",
+            "quote": "the relative spectral power distribution S(A) of the illumination must be constant across the scene.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T_r(\u03bb), T_g(\u03bb), T_b(\u03bb)",
+        "meaning": "transmittance functions of the red, green, and blue filters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 5,
+            "locator": "Tristimulus Integration / color filters paragraph",
+            "quote": "Typically, three filters (red, green, and blue) are used with transmittances T,, T,, and T,,, resulting in a vector of three color values, C = [r,g,b].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s(\u03bb) (camera responsivity)",
+        "meaning": "responsivity of the camera combined with a filter (spectral sensitivity)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 5,
+            "locator": "Tristimulus Integration paragraph",
+            "quote": "If we let ?(A) be the responsivity of the camera combined with the red filter, ?(A) = ~,.(h).~(h), (etc. for S and b),",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq1",
+        "latex": "L(\\lambda,i,e,g) = L_i(\\lambda,i,e,g) + L_b(\\lambda,i,e,g)",
+        "role": "model",
+        "variables": [
+          "L(\\lambda,i,e,g)",
+          "L_i(\\lambda,i,e,g)",
+          "L_b(\\lambda,i,e,g)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "opaque inhomogeneous surface",
+          "single light source (no ambient) in base model",
+          "relative SPD S(\\lambda) constant across scene"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (1)",
+            "quote": "L(h,i,e,g) = Li(h,i,e,g) + L&,i,e,g)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq2",
+        "latex": "L(\\lambda,i,e,g) = m_i(i,e,g)\\,c_i(\\lambda) + m_b(i,e,g)\\,c_b(\\lambda)",
+        "role": "model",
+        "variables": [
+          "m_i(i,e,g)",
+          "c_i(\\lambda)",
+          "m_b(i,e,g)",
+          "c_b(\\lambda)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "composition c_i and c_b depend only on wavelength",
+          "magnitudes m_i and m_b depend only on geometry"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Equation (2) and explanatory text",
+            "quote": "= rn;(i,e,g) CLA) + rndi,e,g) C b ( h )",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_phong",
+        "latex": "L(i,e,g) = t\\,\\frac{n+1}{2}\\cos^{n}s + (1-t)\\cos i",
+        "role": "model",
+        "variables": [
+          "t",
+          "n",
+          "s",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "monochrome model applied per color channel in practice"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "214",
+            "page_pdf": 5,
+            "locator": "Previously Used Reflection Models / Phong's model (equation 3)",
+            "quote": "n + l\n2 \nL ( i , e,g) = t __ cos\"s + (1 - t ) cos i",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_phong_instantiation",
+        "latex": "m_i = t\\,\\frac{n+1}{2}\\cos^{n}s\\\\ m_b = (1-t)\\cos i\\\\ c_i = 1\\\\ c_b = \\text{surface parameter}",
+        "role": "transform",
+        "variables": [
+          "m_i",
+          "m_b",
+          "c_i",
+          "c_b",
+          "t",
+          "n",
+          "s",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Phong's parameters t and n characterize material"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "214",
+            "page_pdf": 5,
+            "locator": "Previously Used Reflection Models / Phong instantiation (equation 4)",
+            "quote": "n + l \n m, = t --cos\"s \n mh = (1 - t)cos i \n2 \n c, = 1 \n ch = surface parameter",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_shibata",
+        "latex": "L(i,e,g) = t_1\\cos^{n_1}s + t_2\\cos^{n_2}g + (1 - t_1 - t_2)\\cos i",
+        "role": "model",
+        "variables": [
+          "t_1",
+          "t_2",
+          "n_1",
+          "n_2",
+          "s",
+          "g",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "model used for aerial images",
+          "constants t1,t2,n1,n2 are material parameters"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "214",
+            "page_pdf": 5,
+            "locator": "Previously Used Reflection Models / Shibata and Frei model (equation 5)",
+            "quote": "L ( i , e , g ) = t, cos\" s + t2 cos\" g\n+ ( I - t I - t2) cos i",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_mono_pixel",
+        "latex": "p = \\int X(\\lambda)\\,s(\\lambda)\\,d\\lambda",
+        "role": "transform",
+        "variables": [
+          "p",
+          "X(\\lambda)",
+          "s(\\lambda)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "interval of summation determined by s(\\lambda)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 5,
+            "locator": "Tristimulus Integration / monochrome camera equation (6)",
+            "quote": "p = I X ( X ) s ( X ) d h",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_tristimulus_color",
+        "latex": "C = \\int X(\\lambda)\\,\\mathbf{s}(\\lambda)\\,d\\lambda \\quad\\text{(per-channel responsivities combined with filters)}",
+        "role": "transform",
+        "variables": [
+          "C",
+          "X(\\lambda)",
+          "s(\\lambda)"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "camera filters transmittances linearly independent",
+          "camera output linear with irradiance"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 5,
+            "locator": "Tristimulus Integration / color camera description",
+            "quote": "resulting in a vector of three color values, C = [r,g,b].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_surface_color_linear",
+        "latex": "C_p = m_i\\,C_i + m_b\\,C_b",
+        "role": "model",
+        "variables": [
+          "C_p",
+          "m_i",
+          "C_i",
+          "m_b",
+          "C_b"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "Ci and Cb are constant across a single uniformly colored surface",
+          "mi and mb vary with geometry"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "215",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space, Equation (9)",
+            "quote": "C, = miC, + mbCb",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_diffuse_extension",
+        "latex": "L(\\lambda,i,e,g) = m_i(i,e,g)\\,c_i(\\lambda) + m_b(i,e,g)\\,c_b(\\lambda) + L_d(\\lambda)",
+        "role": "model",
+        "variables": [
+          "m_i(i,e,g)",
+          "c_i(\\lambda)",
+          "m_b(i,e,g)",
+          "c_b(\\lambda)",
+          "L_d(\\lambda)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "diffuse illumination incident from and reflected into all directions equally"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "217",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination, Equation (10)",
+            "quote": "Uh,i ,e ,g) = m, (it \ne , g ) c, (A)\n+ m,(i,e,g)dA) + LAX)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_diffuse_color_space",
+        "latex": "C_p = m_i\\,C_i + m_b\\,C_b + C_d",
+        "role": "model",
+        "variables": [
+          "C_p",
+          "m_i",
+          "C_i",
+          "m_b",
+          "C_b",
+          "C_d"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "C_d is color of light reflected from diffuse illumination and does not vary with geometry"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "217",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination, Equation (11)",
+            "quote": "c, = m,Ci + mbCb + c,",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_dichromatic_analysis_1985",
+        "name": "Dichromatic Analysis Algorithm",
+        "purpose": "Compute intrinsic images of interface and body reflection magnitudes (mi and mb) for pixels on a single surface from a color image.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Create a histogram of the pixel values in color space.",
+            "inputs": [
+              "set of pixel color values for a segmented surface"
+            ],
+            "outputs": [
+              "histogram of pixel values in color space"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "image segmented into pixels believed to lie on a single surface",
+              "camera output linear with respect to irradiance"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (1)",
+                "quote": "Create a histogram of the pixel values in color space.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Fit a plane in color space to these points, constrained to pass through the origin.",
+            "inputs": [
+              "histogram of pixel values in color space"
+            ],
+            "outputs": [
+              "fitted plane in color space (through origin)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "pixel values occupy a near-planar subset in color space"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (2)",
+                "quote": "Fit a plane in color space to these points, with the restriction that the plane must pass through the origin.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Fit a parallelogram on the fitted plane to the points, with one vertex at the origin; the sides are Ci and Cb.",
+            "inputs": [
+              "fitted plane",
+              "pixel points projected onto plane"
+            ],
+            "outputs": [
+              "parallelogram defined by Ci and Cb"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Ci and Cb are linearly independent"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (3)",
+                "quote": "Fit a parallelogram on this plane to the points, with the restriction that one vertex must lie at the origin.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (3)",
+                "quote": "The sides of this parallelogram are Ci and cb.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "At each pixel, express its color as a linear combination of Ci and Cb (a simple linear transformation / 2x3 matrix multiplication).",
+            "inputs": [
+              "pixel color [r,g,b]",
+              "Ci and Cb"
+            ],
+            "outputs": [
+              "coefficients corresponding to mi and mb per pixel"
+            ],
+            "parameters": [
+              "2 x 3 linear transformation matrix"
+            ],
+            "preconditions": [
+              "camera color channels linearly related to irradiance",
+              "direction orthogonal to plane treated as error term"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (4)",
+                "quote": "At each pixel, express its color as a linear combination of Ci and cb.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (4)",
+                "quote": "This can be performed with a simple linear transformation, i.e., a matrix multiplication of the [r,g, b] color values by a 2 X 3 matrix",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Interpret the resulting coefficients as the magnitudes mi and mb.",
+            "inputs": [
+              "coefficients from linear transformation"
+            ],
+            "outputs": [
+              "intrinsic images of mi and mb"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Analyzing Color Pixel Values, step (5)",
+                "quote": "The resulting values are the magnitudes mi and mb.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Analyzing Color Pixel Values, steps (1)-(5)",
+            "quote": "We can now present a simple algorithm for computing the intrinsic images of mi and mb",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "mi, mb",
+        "value": "0 < m,, mb 6 1",
+        "unit": null,
+        "range": "0 < m,, mb 6 1",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model assumptions / scaling remark",
+            "quote": "At least, it is reasonable to require that 0 < m,, mb 6 1 for all i, e, and g .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "acrylic index of refraction",
+        "value": "1.485 at 400 nm; 1.505 at 700 nm",
+        "unit": "nm (wavelength for context)",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "material",
+            "operator": "==",
+            "value": "acrylic plastic",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Reflection (Fresnel example)",
+            "quote": "acrylic plastic, for example, has an index of refraction of 1.485 at 400 nm (the blue end of the visible spectrum) and 1.505 at 700 nm (the red end)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Fresnel reflection coefficients (acrylic example)",
+        "value": "3.8 and 4.1%",
+        "unit": "%",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "material",
+            "operator": "==",
+            "value": "acrylic plastic",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Reflection (Fresnel example)",
+            "quote": "producing Fresnel reflection coefficients of 3.8 and 4.1% at the ends of the spectrum.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "nr_model_validity_should",
+        "modality": "should",
+        "text_quote": "In summary, the Dichromatic Reflection Model is expressed in a simple equation that should be approximately true over a very wide range of circumstances.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "End of Dichromatic Reflection Model section",
+            "quote": "In summary, the Dichromatic Reflection Model is expressed in a simple equation that should be approximately true over a very wide range of circumstances.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_plane_origin_should",
+        "modality": "should",
+        "text_quote": "the plane containing the points should pass through the color space origin",
+        "applies_when": [
+          {
+            "variable": "relative SPD of diffuse illumination",
+            "operator": "==",
+            "value": "same as that of the small source",
+            "free_text": null
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination",
+            "quote": "the plane containing the points should pass through the color space origin",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_Ci_Cb_linear_independence_must",
+        "modality": "shall",
+        "text_quote": "Ci and Cb must be linearly independent, i . e . , the interface and body reflection must have different colors.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Analyzing Color Pixel Values, requirements for algorithm",
+            "quote": "Ci and Cb must be linearly independent, i . e . , the interface and body reflection must have different colors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_model_small_effect_estimate_should",
+        "modality": "should",
+        "text_quote": "the author's estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed.",
+        "applies_when": [
+          {
+            "variable": "angle of incidence i",
+            "operator": ">=",
+            "value": "60\u0000",
+            "free_text": "and viewing direction nearly the perfect specular direction"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model, Fresnel-related error estimate",
+            "quote": "the author's estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "pixel-value errors",
+        "comparator": "<=",
+        "threshold": "2",
+        "unit": "%",
+        "condition": "if the Dichromatic Model is assumed (angle of incidence i approximately >= 60 deg and viewing near perfect specular direction)",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Dichromatic Reflection Model error estimate",
+            "quote": "the author's estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "index of refraction (acrylic plastic)",
+        "value": "1.485 at 400 nm; 1.505 at 700 nm",
+        "unit": null,
+        "condition": "acrylic plastic",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "212",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Rejection paragraph",
+            "quote": "index of refraction of 1.485 at 400 nm (the blue end of the visible spectrum) and 1.505 at 700 nm",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Fresnel reflection coefficients (acrylic plastic)",
+        "value": "3.8 and 4.1%",
+        "unit": "%",
+        "condition": "at the ends of the spectrum (for acrylic plastic)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "212",
+            "page_pdf": 3,
+            "locator": "Physical Properties of Rejection paragraph",
+            "quote": "producing Fresnel reflection coefficients of 3.8 and 4.1% at the ends of the spectrum",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "estimated effect of wavelength-geometry interdependence on pixel values",
+        "value": "no greater than 2%",
+        "unit": "%",
+        "condition": "if the Dichromatic Model is assumed; author\u2019s estimate",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model discussion",
+            "quote": "the author\u2019s estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "allowed range for magnitude functions m_i and m_b",
+        "value": "0 < m_i, m_b \u0006 1",
+        "unit": null,
+        "condition": "for all i, e, and g",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model paragraph",
+            "quote": "0 < m,, mb 6 1 for all i, e, and g .",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Phong model",
+        "method_b": "Dichromatic Reflection Model",
+        "metric": "model relation",
+        "outcome": "Phong is an instantiation of the Dichromatic Reflection Model",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Previously Used Rejection Models paragraph",
+            "quote": "Phong's model is easily seen to be an instantiation of the Dichromatic Reflection Model",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Blinn; Cook and Torrance models",
+        "method_b": "Dichromatic Reflection Model",
+        "metric": "model relation",
+        "outcome": "These models are examples of the Dichromatic Reflection Model (with Fresnel equations governing interface color)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Previously Used Rejection Models paragraph",
+            "quote": "and similarly applied Fresnel's equations for the color of the interface reflection",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The surface is an opaque, inhomogeneous medium with one significant interface.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "the surface is an opaque, inhomogeneous medium with one significant interface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The surface is not optically active (no fluorescence or thin-film properties).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "the surface is not optically active (i.e., has no fluorescence or thin-film properties)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The colorant is uniformly distributed (uniformly colored surface).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "and that it is uniformly colored (the colorant is uniformly distributed)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Reflection from the surface is assumed isotropic with respect to rotation about the surface normal.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "Reflection from the surface is assumed to be isotropic with respect to rotation about the surface normal",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Base model assumes a single light source and no ambient (diffuse) illumination; illumination SPD S(\u03bb) is constant across the scene.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "The model assumes a single light source, i.e., no diffuse (\u201cambient\u201d) illumination, and the relative spectral power distribution S(\u03bb) of the illumination must be constant across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "No account is taken of inter-reflection among surfaces.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "There is no account taken of inter-reflection among surfaces",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Tristimulus integration is linear and camera color responses are assumed linear with respect to irradiance.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Tristimulus Integration",
+            "quote": "Tristimulus integration is a linear transformation, as shown in ref. 36",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space",
+            "quote": "pixel values returned by the camera are linearly related to the irradiance on the sensor plane",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Each reflection component factorizes into a geometry-dependent scalar and a wavelength-dependent spectral distribution: L(\u03bb,i,e,g)=m_i(i,e,g)c_i(\u03bb)+m_b(i,e,g)c_b(\u03bb).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; equation (2)",
+            "quote": "= m_i(i,e,g) c_i(\u03bb) + m_b(i,e,g) c_b(\u03bb)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Analysis presumes a prior segmentation grouping pixels believed to lie on a single surface.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space",
+            "quote": "It assumes that there has been a prior segmentation of the image into groups of pixels known (or believed) to lie on a single surface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Practical scaling constraint: 0 < m_i, m_b \u2264 1 for all i, e, and g.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model; scaling note",
+            "quote": "it is reasonable to require that 0 < m_i, m_b \u2264 1 for all i, e, and g .",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "composition functions c_i(\u03bb) and c_b(\u03bb)",
+        "behavior": "depend only on wavelength and are independent of geometry",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; equation (2)",
+            "quote": "composition, a relative spectral power distribution ci or cb that depends only on wavelength",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "magnitude functions m_i(i,e,g) and m_b(i,e,g)",
+        "behavior": "depend only on geometry and are independent of wavelength",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; explanatory text",
+            "quote": "magnitude, a geometric scale factor m_i, or m_b which depends only on geometry and is independent of wavelength",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "tristimulus linearity",
+        "behavior": "mixtures of SPDs map to linear combinations of pixel values",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Tristimulus Integration",
+            "quote": "Tristimulus integration is a linear transformation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "illumination SPD S(\u03bb) in base model",
+        "behavior": "assumed constant across the scene",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "the relative spectral power distribution S(\u03bb) of the illumination must be constant across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Inter-reflection among surfaces is present",
+        "effect": "Model does not account for inter-reflection; analysis may be invalid when inter-reflection is significant",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "There is no account taken of inter-reflection among surfaces",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Ambient (diffuse) illumination present but not modeled in base form",
+        "effect": "Parallelogram anchored at origin assumption fails; pixel colors may be translated",
+        "detection_signal": "plane fitted to pixel points does not pass through origin",
+        "mitigation": "Add diffuse term L_d(\u03bb) producing color-space offset C_d",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; assumptions",
+            "quote": "The model assumes a single light source, i.e., no diffuse (\u201cambient\u201d) illumination",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination; equation (11)",
+            "quote": "c_p = m_i C_i + m_b C_b + C_d",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "condition": "Wavelength-geometry interdependence (Fresnel and body color variation)",
+        "effect": "Violates composition-independence assumption; introduces pixel-value errors",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model; Fresnel note",
+            "quote": "the author's estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Magnitude/composition scaling ambiguity",
+        "effect": "Intrinsic images may be only relative rather than absolute magnitudes",
+        "detection_signal": null,
+        "mitigation": "Impose practical constraint 0 < m_i, m_b \u2264 1",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model; scaling note",
+            "quote": "there is no obvious way to decide how to scale the magnitude functions m_i and m_b against the composition functions c_i and c_b",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model; scaling note",
+            "quote": "it is reasonable to require that 0 < m_i, m_b \u2264 1 for all i, e, and g .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera sensor clipping for very bright highlights",
+        "effect": "Measured pixel values may be truncated at sensor maximum, corrupting parallelogram distribution",
+        "detection_signal": "many pixel values near sensor maximum (clipped)",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Analyzing Color Pixel Values; clipping note",
+            "quote": "highlights may be very bright and thus cause truncation of the measured pixel value at the maximum response of the camera",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1886",
+        "claim_type": "mathematical_property",
+        "statement": "Total reflected radiance equals the sum of interface and body radiance: L(\u03bb,i,e,g) = L_i(\u03bb,i,e,g) + L_b(\u03bb,i,e,g).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; equation (1)",
+            "quote": "L(\u03bb,i,e,g) = L_i(\u03bb,i,e,g) + L_b(\u03bb,i,e,g)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure reflected SPD and verify additive decomposition across geometries."
+      },
+      {
+        "claim_key": "C-1887",
+        "claim_type": "mathematical_property",
+        "statement": "Each reflected component factorizes: L(\u03bb,i,e,g)=m_i(i,e,g)c_i(\u03bb)+m_b(i,e,g)c_b(\u03bb).",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Composition functions depend only on wavelength; magnitude functions depend only on geometry."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "The Dichromatic Reflection Model; equation (2)",
+            "quote": "= m_i(i,e,g) c_i(\u03bb) + m_b(i,e,g) c_b(\u03bb)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Fit c_i,c_b and m_i,m_b to measured SPDs across viewing geometries."
+      },
+      {
+        "claim_key": "C-1888",
+        "claim_type": "mathematical_property",
+        "statement": "Under tristimulus integration, pixel color equals linear combination: C_p = m_i C_i + m_b C_b.",
+        "conditions": [
+          {
+            "variable": "surface",
+            "operator": "is",
+            "value": "uniformly colored",
+            "free_text": null
+          },
+          {
+            "variable": "camera",
+            "operator": "output_is",
+            "value": "linear",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space; equation (9)",
+            "quote": "C_p = m_i C_i + m_b C_b",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Estimate C_i,C_b and verify linear relation for pixels on surface."
+      },
+      {
+        "claim_key": "C-1889",
+        "claim_type": "empirical_result",
+        "statement": "Pixel values from a single uniformly colored surface lie within a parallelogram in RGB color space bounded by C_i and C_b.",
+        "conditions": [
+          {
+            "variable": "surface",
+            "operator": "is",
+            "value": "uniformly colored",
+            "free_text": null
+          },
+          {
+            "variable": "illumination_SPD",
+            "operator": "is",
+            "value": "constant across scene",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "The Dichromatic Model in Color Space",
+            "quote": "the pixel values C_p for a set of points on a single surface must lie within a parallelogram in color space",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Extract pixel cloud and fit parallelogram; quantify residuals."
+      },
+      {
+        "claim_key": "C-1890",
+        "claim_type": "mathematical_property",
+        "statement": "With diffuse ambient illumination, the color-space parallelogram is translated by C_d: C_p = m_i C_i + m_b C_b + C_d.",
+        "conditions": [
+          {
+            "variable": "diffuse_illumination",
+            "operator": "is_present",
+            "value": true,
+            "free_text": "Diffuse assumed incident from all directions equally."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.7",
+            "page_pdf": 7,
+            "locator": "Extending the Model for Diffuse Illumination; equation (11)",
+            "quote": "c_p = m_i C_i + m_b C_b + C_d",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Fit plane/parallelogram allowing offset; verify offset equals C_d."
+      },
+      {
+        "claim_key": "C-1891",
+        "claim_type": "procedure_hint",
+        "statement": "Algorithm to compute m_i and m_b: histogram colors, fit plane through origin, fit parallelogram with one vertex at origin, express each pixel as linear combination of C_i and C_b yielding m_i and m_b.",
+        "conditions": [
+          {
+            "variable": "pixels",
+            "operator": "correspond_to",
+            "value": "a single surface region (segmented)",
+            "free_text": null
+          },
+          {
+            "variable": "C_i_and_C_b",
+            "operator": "are",
+            "value": "linearly independent",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Analyzing Color Pixel Values; algorithm steps (1)-(5)",
+            "quote": "We can now present a simple algorithm for computing the intrinsic images of m_i and m_b",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.6",
+            "page_pdf": 6,
+            "locator": "Analyzing Color Pixel Values; step (4)",
+            "quote": "a matrix multiplication of the [r,g, b] color values by a 2 X 3 matrix",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Implement five-step algorithm and output m_i,m_b maps."
+      },
+      {
+        "claim_key": "C-1892",
+        "claim_type": "empirical_result",
+        "statement": "Neglecting Fresnel wavelength-geometry interdependence introduces pixel-value errors up to about 2% (author's estimate).",
+        "conditions": [
+          {
+            "variable": "incidence_angle",
+            "operator": "is",
+            "value": "\u224860\u00b0 or larger and viewing near specular",
+            "free_text": "worst-case conditions noted"
+          }
+        ],
+        "payload": {
+          "value": "2",
+          "unit": "%",
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "The Dichromatic Reflection Model; Fresnel error estimate",
+            "quote": "the author's estimate is an effect no greater than 2% in pixel-value errors if the Dichromatic Model is assumed",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare measured pixels including Fresnel effects versus model predictions and compute percent error."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1886",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The additive interface and body decomposition is a model-structure claim with no matching closed-vocabulary variable.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1887",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The geometry-times-wavelength factorization has no corresponding variable in the closed vocabulary.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1888",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The linear pixel model relates to regression fitting, but the record does not link it to the Gram condition number variable.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-1889",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The parallelogram color-space bound is not represented by any closed-vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1890",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The diffuse-illumination offset term has no matching closed-vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1891",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The five-step color-space algorithm has no matching closed-vocabulary variable or metric.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1892",
+        "target_id": "VAR-000052",
+        "relation": "benchmark_only",
+        "rationale": "The 2% pixel-value error estimate is a percentage error, not a \u0394E76 value, so it should not be mapped to that metric.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-1892"
+        ],
+        "rule_sketch": "If the Dichromatic Model is assumed and incidence angle i is at least 60 degrees with viewing direction near the specular direction, then the author estimates pixel-value error from neglected Fresnel wavelength-geometry interdependence is no greater than 2 percent.",
+        "scope": "Only the author's stated estimate under the stated geometric conditions; not a validated acceptance threshold.",
+        "notes": "The 60 degree bound is recorded with a corrupted character in the source; the record gives it as approximately 60 degrees, so the rule keeps approximate wording. The estimate has no measured basis in the record."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "pixel_value_error_percent",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source reports a pixel-value error estimate in percent that no closed-vocabulary metric covers."
+      },
+      {
+        "name": "incidence_angle_deg",
+        "kind": "variable",
+        "unit": "degrees",
+        "rationale": "The source conditions claims on angle of incidence i, which is absent from the closed vocabulary."
+      },
+      {
+        "name": "fresnel_reflection_coefficient_percent",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source reports Fresnel reflection coefficients for acrylic plastic, which no closed vocabulary entry represents."
+      },
+      {
+        "name": "interface_reflection_magnitude_m_i",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "The source defines the geometric magnitude scale factor for interface reflection, absent from the closed vocabulary."
+      },
+      {
+        "name": "body_reflection_magnitude_m_b",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "The source defines the geometric magnitude scale factor for body reflection, absent from the closed vocabulary."
+      }
+    ],
+    "operational_summary": "The source (SRC-000025) presents a Dichromatic Reflection Model that decomposes pixel radiance into interface and body components, each with a geometric magnitude and a wavelength-dependent composition. It proposes a five-step color-space algorithm to estimate interface and body magnitudes from a segmented, uniformly colored surface under linear camera response and single-source illumination. Stated limitations include inter-reflection, ambient illumination, wavelength-geometry interdependence, scaling ambiguity, and sensor clipping. The only quantitative threshold is the author's estimate of up to 2 percent pixel-value error when the model is assumed and incidence angle is about 60 degrees or more near specular viewing. The record contains no experimental validation, dataset, or measured results supporting these estimates. None of the closed-vocabulary variables map directly onto the source's content, so most links are diagnostic references only."
+  }
+}

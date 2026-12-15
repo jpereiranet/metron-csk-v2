@@ -1,0 +1,1286 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000023",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "The choice of color space for selecting optimal training patches for color camera calibration significantly affects the final calibration accuracy, and standard color targets may not be optimal for specific applications.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "This work establishes the relationship between the color space where the patches are selected and the accuracy of the final calibration result.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Therefore, using such standard color targets does not guarantee a good basis of training samples for camera calibration, because these samples might not be optimal for a given specific application",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The color space used for selecting calibration patches influences the final calibration result, and custom-designed targets can outperform standard targets.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Color space transformations",
+          "quote": "Then there is reason to suspect that the resulting calibration designs obtained using the CIELAB color model are not necessarily optimal.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Comparison to the custom color target",
+          "quote": "This test is critical for our experiment since we claim that it is better to make a custom color target for a dataset than to use a standard one.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Color camera calibration",
+      "Sample selection algorithms (Kennard-Stone)",
+      "Color spaces: sRGB, CIEXYZ, CIELAB, CIELUV",
+      "Regression techniques: linear and polynomial",
+      "Distance metrics: Euclidean, CityBlock, CIEDE2000"
+    ],
+    "scope_out": [
+      "Noisy camera models (ideal model used)",
+      "Hardware-specific implementation details"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Industrial camera model",
+          "details": "Ideal model without noise, with specific sensitivity functions.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Camera Simulation",
+              "quote": "The model of camera selected corresponds to sensitivity functions of the industrial camera which is a subject of an interest for this work. No noise were introduced",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Munsell Book of Color",
+          "details": "1269 samples",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The first dataset is the 1269 samples of the Munsell Book of Color available from the University of Eastern Finland [14].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Textile color samples",
+          "details": "4826 samples",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The second dataset is a set of Textile color samples consisting of 4826 samples of different fabrics",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Printed color samples",
+          "details": "3818 measured reflectances",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The third dataset consists of 3818 measured reflectances of printed color samples measured at Gj\u00f8vik University College [15].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth ColorChecker",
+          "details": "24 colors",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Comparison to the custom color target",
+              "quote": "In this trial, we designed our targets of 24 colors to allow a comparison with the standard color target which contains 24 colors.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Not specified",
+          "details": "The source does not explicitly define the illuminant used for the spectral data or camera simulation.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Color space transformations",
+              "quote": "Color information in the datasets is presented in the form of spectral data in range 380-730 nm, at 10 nm intervals.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "\u0394E*ab",
+          "details": "Standard distance metric for evaluating calibration error.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Experimental setup",
+              "quote": "The errors of performed color camera calibration are evaluated using the standard distance metric \u0394E*ab.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Munsell Dataset",
+          "details": "1269 samples",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The first dataset is the 1269 samples of the Munsell Book of Color",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Textile Dataset",
+          "details": "4826 samples",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The second dataset is a set of Textile color samples consisting of 4826 samples",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "HIG Dataset",
+          "details": "3818 samples",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Datasets",
+              "quote": "The third dataset consists of 3818 measured reflectances of printed color samples",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Not specified",
+          "details": "No specific software libraries are mentioned.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Color space transformations",
+              "quote": "All the transformations between color spaces are done using standard color science formulas [13].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Color camera calibration",
+        "definition_quote": "Color camera calibration here refers to defining and applying a correction function for the transformation from the device-dependent camera response color space to a device-independent standard color space.",
+        "scope": "Color camera calibration",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Color camera calibration here refers to defining and applying a correction function for the transformation from the device-dependent camera response color space to a device-independent standard color space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Kennard-Stone algorithm",
+        "definition_quote": "The Kennard-Stone (KS) [5] design aims at selecting samples normally distributed within the given set.",
+        "scope": "Background",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Background",
+            "quote": "The Kennard-Stone (KS) [5] design aims at selecting samples normally distributed within the given set.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Polynomial regression",
+        "definition_quote": "Polynomial regression is another approach to estimate the color correction transform which usually gives a better fitting with a lower mean error value [10].",
+        "scope": "Color camera calibration",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "Polynomial regression is another approach to estimate the color correction transform which usually gives a better fitting with a lower mean error value [10].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Linear regression",
+        "definition_quote": "The easiest way to perform a camera calibration is the one uses Moore-Penrose pseudo-inverse matrix [9].",
+        "scope": "Color camera calibration",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "The easiest way to perform a camera calibration is the one uses Moore-Penrose pseudo-inverse matrix [9].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "XYZ",
+        "meaning": "CIEXYZ space values",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "mapping of a patch camera color value RGB into the CIEXYZ space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "RGB",
+        "meaning": "Camera output values",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "mapping of a patch camera color value RGB into the CIEXYZ space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "Color correction linear transform matrix",
+        "dimension": "3 x 3",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "The color correction linear transform is then just a 3 x 3 matrix A",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "RGB+",
+        "meaning": "Moore-Penrose pseudo-inverse of RGB",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "where RGB+ denotes the Moore-Penrose pseudo-inverse.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "Red color channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = [1 R G B R2 G2 B2 RG GB RB RGB]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "Green color channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = [1 R G B R2 G2 B2 RG GB RB RGB]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Blue color channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = [1 R G B R2 G2 B2 RG GB RB RGB]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "dist",
+        "meaning": "Distance metric",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "dist the distance metric used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "xv",
+        "meaning": "Set of selected points",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "where xv is the set of selected points",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "xm",
+        "meaning": "Candidate points",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "xm are the candidate points",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "Distance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "D=dist(xv,xm)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "XYZ = RGB x A",
+        "role": "transform",
+        "variables": [
+          "XYZ",
+          "RGB",
+          "A"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "XYZ = RGB x A,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "A = RGB+(3x10) x XYZ(3x10)",
+        "role": "estimator",
+        "variables": [
+          "A",
+          "RGB+",
+          "XYZ"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = RGB+(3x10) x XYZ(3x10),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "A = [1 R G B R2 G2 B2 RG GB RB RGB]",
+        "role": "model",
+        "variables": [
+          "A",
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = [1 R G B R2 G2 B2 RG GB RB RGB],",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "A = [1 R G B R2 RG G2 GB B2 R3 R2G R2B RG2 RB RB2 G3 G2B GB2 B3]",
+        "role": "model",
+        "variables": [
+          "A",
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "A = [1 R G B R2 RG G2 GB B2 R3 R2G R2B RG2 RB RB2 G3 G2B GB2 B3]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "D=dist(xv,xm)",
+        "role": "metric",
+        "variables": [
+          "D",
+          "dist",
+          "xv",
+          "xm"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "D=dist(xv,xm),",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "kennard_stone_patch_selection",
+        "name": "Kennard-Stone algorithm",
+        "purpose": "To select a fixed number of patches for the calibration target from a larger dataset.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Select the first two points in the design as the two farthest away points in the dataset point cloud.",
+            "inputs": [
+              "dataset point cloud"
+            ],
+            "outputs": [
+              "initial subset of two points"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Experimental setup",
+                "quote": "First two points in the design are two farthest away points in the dataset point cloud.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate the maximum distance between candidate points and the nearest points in the dataset.",
+            "inputs": [
+              "candidate points",
+              "existing design points"
+            ],
+            "outputs": [
+              "maximum distance"
+            ],
+            "parameters": [
+              "distance metric"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Experimental setup",
+                "quote": "Then the maximum distance between candidate points and the nearest points in the dataset is calculated and the new point is added to the subset.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Add the point farthest from an existing design point to the subset.",
+            "inputs": [
+              "candidate points"
+            ],
+            "outputs": [
+              "updated subset"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Experimental setup",
+                "quote": "Thus, the algorithm chooses the point among those remaining that is farthest from an existing design point.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "The target design which consists of a given number of distinct points is chosen among the candidates points of 3 datasets with the method proposed by Kennard and Stone",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Minimum number of colors in target",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "calibration method",
+            "operator": "==",
+            "value": "linear regression",
+            "free_text": "In the case of linear regression"
+          }
+        ],
+        "rationale_quote": "We choose the minimum number of colors in our target to be 10.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "We choose the minimum number of colors in our target to be 10.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Degrees of freedom (linear regression)",
+        "value": 8,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "calibration method",
+            "operator": "==",
+            "value": "linear regression",
+            "free_text": "In the case of linear regression"
+          }
+        ],
+        "rationale_quote": "In the case of linear regression, even a small number of patches is enough to perform the camera calibration, because A has eight degrees of freedom.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "In the case of linear regression, even a small number of patches is enough to perform the camera calibration, because A has eight degrees of freedom.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral data range",
+        "value": "380-730",
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "all",
+            "free_text": "Color information in the datasets"
+          }
+        ],
+        "rationale_quote": "Color information in the datasets is presented in the form of spectral data in range 380-730 nm, at 10 nm intervals.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color space transformations",
+            "quote": "Color information in the datasets is presented in the form of spectral data in range 380-730 nm, at 10 nm intervals.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral data interval",
+        "value": 10,
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "all",
+            "free_text": "Color information in the datasets"
+          }
+        ],
+        "rationale_quote": "Color information in the datasets is presented in the form of spectral data in range 380-730 nm, at 10 nm intervals.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color space transformations",
+            "quote": "Color information in the datasets is presented in the form of spectral data in range 380-730 nm, at 10 nm intervals.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 3.69,
+        "unit": "\u0394E*ab",
+        "condition": "Textile Dataset, Macbeth ColorChecker, linear RGB-XYZ regression",
+        "dataset_ref": "Textile Dataset",
+        "baseline": "Macbeth ColorChecker",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "linear RGB-XYZ 3.69 4.84 30.96",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 6.66,
+        "unit": "\u0394E*ab",
+        "condition": "Textile Dataset, Macbeth ColorChecker, linear RGB-LAB regression",
+        "dataset_ref": "Textile Dataset",
+        "baseline": "Macbeth ColorChecker",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "linear RGB-LAB 6.66 7.11 27.90",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 2.85,
+        "unit": "\u0394E*ab",
+        "condition": "Textile Dataset, Macbeth ColorChecker, polynomial RGB-XYZ regression",
+        "dataset_ref": "Textile Dataset",
+        "baseline": "Macbeth ColorChecker",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "polynomial RGB-XYZ 2.85 7.63 109.69",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 2.07,
+        "unit": "\u0394E*ab",
+        "condition": "Textile Dataset, Macbeth ColorChecker, polynomial RGB-LAB regression",
+        "dataset_ref": "Textile Dataset",
+        "baseline": "Macbeth ColorChecker",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "polynomial RGB-LAB 2.07 4.47 15.41",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 2.87,
+        "unit": "\u0394E*ab",
+        "condition": "HIG Dataset, custom designed 25 color target, RGB color space",
+        "dataset_ref": "HIG Dataset",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 25,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "RGB 2.87 2.87 14.84",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 2.76,
+        "unit": "\u0394E*ab",
+        "condition": "HIG Dataset, custom designed 25 color target, XYZ color space",
+        "dataset_ref": "HIG Dataset",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 25,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "XYZ 0.95 2.76 19.63",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E*ab error",
+        "value": 1.97,
+        "unit": "\u0394E*ab",
+        "condition": "HIG Dataset, custom designed 25 color target, CIELAB color space",
+        "dataset_ref": "HIG Dataset",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 25,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "CIELAB 1.13 1.97 19.55",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "custom color target",
+        "method_b": "Macbeth ColorChecker",
+        "metric": "mean \u0394E*ab error",
+        "outcome": "custom target creation method gives better results for two out of three datasets",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Comparison to the custom color target",
+            "quote": "The outcome of the test proves that custom target creation method gives better results in terms of mean \u0394E*ab error for two out of three the datasets tested.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "polynomial regression from sRGB to CIELAB",
+        "method_b": "other calibration techniques",
+        "metric": "calibration accuracy",
+        "outcome": "polynomial regression from sRGB to CIELAB color space outperforms other calibration techniques",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Camera calibration method",
+            "quote": "Results obtained show that polynomial regression from sRGB to CIELAB color space outperforms other calibration techniques.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The text states that for the HIG dataset, better results in terms of mean \u0394E*ab error are obtained with polynomial regression from sRGB to CIEXYZ, while the previous sentence states polynomial regression from sRGB to CIELAB outperforms other techniques.",
+        "evidence_a": {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Camera calibration method",
+          "quote": "Results obtained show that polynomial regression from sRGB to CIELAB color space outperforms other calibration techniques.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Camera calibration method",
+          "quote": "The exception in our experiment is only the HIG dataset where better results in terms of mean \u0394E*ab error are obtained with the polynomial regression from sRGB to CIEXYZ color space.",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera model used for simulations is an ideal model without noise.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Camera Simulation",
+            "quote": "For the sake of simplicity, an ideal model without noise is used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The minimum number of colors in the calibration target is 10.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "We choose the minimum number of colors in our target to be 10.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The linear regression calibration matrix A has eight degrees of freedom.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Color camera calibration",
+            "quote": "In the case oflinear regression, even a small number of patches is enough to perform the camera calibration, because A has eight degrees of freedom.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Kennard-Stone algorithm aims to have points in the subset uniformly spaced according to the distance metric used.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Experimental setup",
+            "quote": "At each following iteration of the algorithm, the aim is to have the points in the subset \u201cuniformly\u201d spaced over the color space, according to the distance metric used:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Camera model",
+        "behavior": "The camera model is consistent across experiments to isolate the influence of the color space used for sample selection.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Camera Simulation",
+            "quote": "No noise were introduced to the camera model since the main goal is to check the influence of the color space, where samples are selected, so as long the model is consistent",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Using standard color targets for specific applications",
+        "effect": "Does not guarantee a good basis of training samples for camera calibration.",
+        "detection_signal": null,
+        "mitigation": "Use custom color targets.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Therefore, using such standard color targets does not guarantee a good basis of training samples for camera calibration, because these samples might not be optimal for a given specific application",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Using 10 patches for polynomial regression",
+        "effect": "Impossible to use.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Small color target composition",
+            "quote": "It is impossible to use just 10 patches for the polynomial regression based calibration methods.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Small number of patches in the final target design",
+        "effect": "Results in quite big mean and max \u0394E*ab error values.",
+        "detection_signal": "big mean and max \u0394E*ab error values",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Camera calibration method",
+            "quote": "Overall, even with the 3-rd order polynomial regression we have quite big mean and max \u0394E*ab error values, but this is due to the small number of patches",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Custom target creation method gives better results in terms of mean \u0394E*ab error for two out of three datasets tested compared to the Macbeth ColorChecker.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "Textile and HIG",
+            "free_text": "two out of three datasets tested"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "better"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Comparison to the custom color target",
+            "quote": "The outcome of the test proves that custom target creation method gives better results in terms of mean \u0394E*ab error for two out of three the datasets tested.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "custom_target_mean_deltaE < standard_target_mean_deltaE"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The Euclidean distance metric is the best for patch selection using the Kennard-Stone method.",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "Kennard-Stone",
+            "free_text": "Kennard-Stone Method"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "best"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Distance metrics",
+            "quote": "With the results obtained for all 3 datasets, the Euclidean distance proved to be the best one for patches selection using the Kennard-Stone Method",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Euclidean_distance_performance > other_distance_metrics"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "Polynomial regression from sRGB to CIELAB color space outperforms other calibration techniques.",
+        "conditions": [
+          {
+            "variable": "calibration_method",
+            "operator": "==",
+            "value": "polynomial regression",
+            "free_text": "polynomial regression from sRGB to CIELAB color space"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "outperforms"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Camera calibration method",
+            "quote": "Results obtained show that polynomial regression from sRGB to CIELAB color space outperforms other calibration techniques.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "poly_sRGB_CIELAB_error < other_methods_error"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "For linear mapping, the optimal minimum set in terms of mean \u0394E*ab error was obtained in sRGB space.",
+        "conditions": [
+          {
+            "variable": "calibration_method",
+            "operator": "==",
+            "value": "linear mapping",
+            "free_text": "linear mapping"
+          }
+        ],
+        "payload": {
+          "value": "sRGB",
+          "unit": null,
+          "comparator": "optimal"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Optimal space for the calibration patches selection",
+            "quote": "For example, for the linear mapping which is widely used for camera calibration, the optimal minimum set in terms of mean \u0394E*ab error was obtained in sRGB space",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "optimal_space_linear == sRGB"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim compares custom versus standard target mean \u0394E*ab error, which is a benchmark outcome without a matching closed-vocabulary variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim ranks distance metrics for Kennard-Stone selection, and the closed vocabulary has no distance-metric variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns calibration accuracy, which the record reports as mean \u0394E*ab rather than \u0394E00, so VAR-000043 is only a loose diagnostic reference.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim names sRGB as optimal patch-selection space for linear mapping, with no closed-vocabulary variable for selection color space.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000052",
+        "relation": "diagnostic_reference",
+        "rationale": "Mean \u0394E*ab is a different color-difference metric from the \u0394E76 variable, so this is only a loose reference to color-error metrics.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "color_selection_space",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source varies the color space in which calibration patches are selected (sRGB, CIEXYZ, CIELAB, CIELUV), which no closed-vocabulary variable captures."
+      },
+      {
+        "name": "mean_delta_e_ab",
+        "kind": "metric",
+        "unit": "\u0394E*ab",
+        "rationale": "The source reports mean \u0394E*ab error as its main accuracy metric, and the closed list only has \u0394E00, \u0394E76 and \u0394L* variants."
+      },
+      {
+        "name": "distance_metric",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source compares Euclidean, CityBlock and CIEDE2000 distance metrics for Kennard-Stone selection, with no closed-vocabulary equivalent."
+      },
+      {
+        "name": "calibration_regression_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source compares linear and polynomial regression calibration methods, which the closed list does not represent."
+      },
+      {
+        "name": "target_patch_count",
+        "kind": "variable",
+        "unit": "count",
+        "rationale": "The source sets a minimum of 10 patches and uses targets of 24 and 25 colors, while the closed list has only detected_count and capture_count."
+      }
+    ],
+    "operational_summary": "SRC-000023 is a conference paper combining method and benchmark contributions on how the color space used to select calibration patches (sRGB, CIEXYZ, CIELAB, CIELUV) affects camera calibration accuracy. It uses Kennard-Stone selection on Munsell (1269), Textile (4826) and printed HIG (3818) spectral datasets, with an ideal noise-free camera model over 380-730 nm at 10 nm intervals. Reported results include a custom target outperforming a Macbeth ColorChecker on two of three datasets, Euclidean distance as best for Kennard-Stone, and polynomial sRGB-to-CIELAB regression as outperforming other techniques. The record itself flags an internal inconsistency on the HIG dataset, where CIEXYZ regression is said to be better. Evaluation protocol is not stated for any result, and illuminant and software are not specified."
+  }
+}

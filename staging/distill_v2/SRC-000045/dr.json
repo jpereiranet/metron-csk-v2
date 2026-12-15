@@ -1,0 +1,904 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000045",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The lack of smoothness in 3D LUT-based color transformations leads to visual artifacts in reproduced images, and there is a need for a quantitative evaluation method.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "When lacking smoothness, the color transformation will evoke several artifacts on the results of image reproduction.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The smoothness of 3D LUT-based color transformations can be quantitatively evaluated by analyzing the second derivative of the differences between adjacent points in vertical and horizontal ramps of each LUT entry.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "We propose an algorithm to evaluate the smoothness of 3D LUT based color transformations quantitatively, which is based on the analysis of 3D LUTs transformation from RGB to CIELAB",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "3D LUT-based color transformations",
+      "ICC profiles",
+      "RGB to CIELAB color space transformation",
+      "Smoothness evaluation"
+    ],
+    "scope_out": [
+      "Non-colorimetric profiles",
+      "Natural images (as testing samples for the proposed algorithm)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "GretagMacbeth/X-Rite i1 Pro spectrophotometer",
+          "details": "Used in spectral reflectance scanning measurement mode to build the ICC profile.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "A GretagMacbeth/X-Rite i1 Pro spectrophotometer was used in spectral reflectance scanning measurement mode to build the ICC profile using LUT structure.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Xerox Phaser 7760 printer",
+          "details": "Used in RGB mode to generate printer profiles.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "To generate printer profiles, we used a Xerox Phaser 7760 printer in RGB mode.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Dell 21-inch LCD display",
+          "details": "Used for psychophysical experiments.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3",
+              "quote": "Perceptual experiments were conducted in a dark room using a Dell 21-inch LCD display.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "TC9.18 RGB test chart",
+          "details": "Includes twenty-seven 9-step colour ramps and seven 17-step narrow gamut and grayscale ramps.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "TC9.18 RGB test chart was created using GretagMacbeth ProfileMaker5 based on the reference text associated with i1 Pro",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Diffuse illumination",
+          "details": "Employed by the i1 Pro spectrophotometer.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "The i1 Pro employs diffuse illumination and normal viewing.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Spectral reflectance scanning",
+          "details": "Measurement mode for building ICC profiles.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "A GretagMacbeth/X-Rite i1 Pro spectrophotometer was used in spectral reflectance scanning measurement mode",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "45 ICC profiles",
+          "details": "20 profiles from successive profiling, 5 profiles over 5 hours, 20 profiles from different papers of the same batch.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "Totally, 45 profiles were prepared for evaluating the smoothness of LUTs transformation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "GretagMacbeth ProfileMaker5",
+          "details": "Used for creating the TC9.18 RGB test chart and for measurement and profile generation.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 1",
+              "quote": "The software ProfileMaker5 was used through the measurement and profiles generation.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Adobe Photoshop",
+          "details": "Used to process test samples with printer profiles.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 2",
+              "quote": "These samples were processed with 45 printer profiles using Adobe Photoshop.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Smoothness",
+        "definition_quote": "Smoothness, in mathematics, is a property of functions which have derivatives of all orders.",
+        "scope": "mathematics",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "Smoothness, in mathematics, is a property of functions which have derivatives of all orders.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ICC profile",
+        "definition_quote": "The International Color Consortium (ICC) specifies a standard file format, an ICC profile, to describe the device characterization",
+        "scope": "color management",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "The International Color Consortium (ICC) specifies a standard file format, an ICC profile, to describe the device characterization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Device characterization",
+        "definition_quote": "A process known as device characterization serves for this purpose, which provides a reliable way for color communications between media.",
+        "scope": "color reproduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "A process known as device characterization serves for this purpose, which provides a reliable way for color communications between media.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u2206Eab",
+        "meaning": "predictive error",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The display was calibrated and characterized according to ISO3664 [10], which gave a predictive error with a median \u2206Eab of 0.43 for the forward characterization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u0394L*, \u0394a*, \u0394b*",
+        "meaning": "vectors of differences of adjacent entries",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2",
+            "quote": "The differences of adjacent entries are calculated in terms of L*, a* and b* in horizontal and vertical directions as shown in Fig. 5, which result in vectors of \u0394L*, \u0394a* and \u0394b*.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Algorithm to evaluate the smoothness of 3D LUT color transformations",
+        "purpose": "To evaluate the smoothness of 3D LUT based color transformations quantitatively.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Separate each color space into 33 segments.",
+            "inputs": [
+              "3D LUT (33x33x33)"
+            ],
+            "outputs": [
+              "33 segments"
+            ],
+            "parameters": [
+              "LUT size: 33x33x33"
+            ],
+            "preconditions": [
+              "LUT size is 33x33x33"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2, paragraph 2",
+                "quote": "Considering the size of the LUTs, 33\u00d733\u00d733, we could separate each color space into 33 segments.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate differences of adjacent entries in terms of L*, a* and b* in horizontal and vertical directions.",
+            "inputs": [
+              "33 segments"
+            ],
+            "outputs": [
+              "vectors of \u0394L*, \u0394a* and \u0394b*"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2, paragraph 3",
+                "quote": "The differences of adjacent entries are calculated in terms of L*, a* and b* in horizontal and vertical directions as shown in Fig. 5, which result in vectors of \u0394L*, \u0394a* and \u0394b*.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute 2nd derivatives for the vectors of \u0394L*, \u0394a* and \u0394b*.",
+            "inputs": [
+              "vectors of \u0394L*, \u0394a* and \u0394b*"
+            ],
+            "outputs": [
+              "2nd derivatives"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2, paragraph 3",
+                "quote": "The values of 2nd derivatives are computed for these three vectors to represent the variations.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Calculate the maximum of 95 percentile of the three vectors of 2nd derivatives.",
+            "inputs": [
+              "2nd derivatives"
+            ],
+            "outputs": [
+              "smoothness metric"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2, paragraph 3",
+                "quote": "The maximum of 95 percentile of these three vectors of 2nd derivatives is used to quantify the smoothness of the certain LUT transformation.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "We propose an algorithm to evaluate the smoothness of 3D LUT based color transformations quantitatively",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "LUT size",
+        "value": "33x33x33",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "profile generation",
+            "operator": "==",
+            "value": "study",
+            "free_text": "In this study, profiles were generated in LUTs size of 33\u00d733\u00d733"
+          }
+        ],
+        "rationale_quote": "In this study, profiles were generated in LUTs size of 33\u00d733\u00d733 which is interpolated from the measurement data of the TC 9.18 RGB chart.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1, paragraph 6",
+            "quote": "In this study, profiles were generated in LUTs size of 33\u00d733\u00d733 which is interpolated from the measurement data of the TC 9.18 RGB chart.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "UV-cutoff filter wavelength",
+        "value": 400,
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "measurement",
+            "operator": "==",
+            "value": "spectral reflectance scanning",
+            "free_text": "An UV- cutoff filter at 400 nm was built in to provide high precision in printer profiling"
+          }
+        ],
+        "rationale_quote": "An UV- cutoff filter at 400 nm was built in to provide high precision in printer profiling, which removes the UV part of spectrum of light reflected from papers",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1, paragraph 6",
+            "quote": "An UV- cutoff filter at 400 nm was built in to provide high precision in printer profiling",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Printer resolution",
+        "value": "600x1200",
+        "unit": "dpi",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "printing",
+            "operator": "==",
+            "value": "TC9.18 RGB test chart",
+            "free_text": "The printer resolution was set to 600\u00d71200dpi."
+          }
+        ],
+        "rationale_quote": "The printer resolution was set to 600\u00d71200dpi.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1, paragraph 6",
+            "quote": "The printer resolution was set to 600\u00d71200dpi.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Pearson's correlation",
+        "comparator": "==",
+        "threshold": 0.62,
+        "unit": null,
+        "condition": "Proposed algorithm (PM) performance",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, paragraph 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "predictive error (forward characterization)",
+        "value": 0.43,
+        "unit": "dE",
+        "condition": "ISO3664 calibrated display",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The display was calibrated and characterized according to ISO3664 [10], which gave a predictive error with a median \u2206Eab of 0.43 for the forward characterization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "predictive error (inverse characterization)",
+        "value": 0.97,
+        "unit": "dE",
+        "condition": "ISO3664 calibrated display",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "a median \u2206Eab of 0.97 for the inverse characterization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Pearson's correlation (PM)",
+        "value": 0.62,
+        "unit": null,
+        "condition": "45 profiles",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Pearson's correlation (PG)",
+        "value": 0.51,
+        "unit": null,
+        "condition": "45 profiles",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Pearson's correlation (KM)",
+        "value": 0.47,
+        "unit": null,
+        "condition": "45 profiles",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "PM",
+        "method_b": "PG",
+        "metric": "Pearson's correlation",
+        "outcome": "PM (0.62) > PG (0.51)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "PM",
+        "method_b": "KM",
+        "metric": "Pearson's correlation",
+        "outcome": "PM (0.62) > KM (0.47)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62 comparing with the Pearson\u2019s correlation of the other two algorithms, 0.51 of PG and 0.47 of KM.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "SSIM based methods",
+        "method_b": "SC function",
+        "metric": "performance difference",
+        "outcome": "not significant",
+        "significance": "Mdifference=0.11, t(4)=1.15, tcritical=3.18, two-tail",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 4",
+            "quote": "The differences between performances of SSIM based methods and SC function are not significant (Mdifference=0.11, t(4)=1.15, tcritical=3.18, two-tail).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "color difference based methods (CIELAB, ABF and sCIELAB)",
+        "method_b": "EdgeSim",
+        "metric": "performance difference",
+        "outcome": "not significant",
+        "significance": "Mdifference=0.10, t(4)=1.69, tcritical=3.18, two-tail",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 4",
+            "quote": "Also, the differences between performances of color difference based methods (CIELAB, ABF and sCIELAB) and EdgeSim are not significant (Mdifference=0.10, t(4)=1.69, tcritical=3.18, two-tail).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Smoothness is a property of functions which have derivatives of all orders.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "Smoothness, in mathematics, is a property of functions which have derivatives of all orders.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Variations or gradients in LUT transformations are derived from both Lightness and chromatic channel changes.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2",
+            "quote": "The maximum is calculated here as we assume that the variations (or gradients) are not only from the abrupt changes of Lightness but also from that of chromatic channels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Visual judgment of each image pair relates to the profile embedded.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "As the image is only processed by profiling, we considered the visual judgment of each image pair relates to the profile embedded.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Inaccuracies of color measurement",
+        "effect": "lead to artifacts in the transformation",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "Inaccuracies of color measurement can lead to artifacts in the transformation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Psychophysical experiments",
+        "effect": "time-consuming work",
+        "detection_signal": null,
+        "mitigation": "investigate the use of a suitable quality metric to simulate the judgments",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 4",
+            "quote": "To collect the visual judgments from a series of psychophysical experiments is a time-consuming work, this gives a strong motivation to investigate the use of a suitable quality metric",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Current testing samples",
+        "effect": "Experiment on large testing samples, including natural images, is necessary to have a concrete result.",
+        "detection_signal": null,
+        "mitigation": "Experiment on large testing samples",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 4",
+            "quote": "Experiment on large testing samples, including natural images, is necessary to have a concrete result.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm (PM) achieves a Pearson's correlation of 0.62.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "45 profiles",
+            "free_text": "based on the 45 profiles"
+          }
+        ],
+        "payload": {
+          "value": 0.62,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "The proposed algorithm (PM) results in a higher Pearson\u2019s correlation of 0.62",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PM_correlation == 0.62"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The algorithm of [2] (PG) achieves a Pearson's correlation of 0.51.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "45 profiles",
+            "free_text": "based on the 45 profiles"
+          }
+        ],
+        "payload": {
+          "value": 0.51,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "0.51 of PG",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PG_correlation == 0.51"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The method of [6] (KM) achieves a Pearson's correlation of 0.47.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "45 profiles",
+            "free_text": "based on the 45 profiles"
+          }
+        ],
+        "payload": {
+          "value": 0.47,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3",
+            "quote": "0.47 of KM",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "KM_correlation == 0.47"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The claim reports a Pearson correlation for the proposed PM algorithm, which is not a \u0394E00 metric, so no vocabulary id directly captures it.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The Pearson correlation of the PG algorithm has no matching variable in the closed vocabulary.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The Pearson correlation of the KM method has no matching variable in the closed vocabulary.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The smoothness metric is a 95th-percentile second-derivative value, which is related to but distinct from the Gram condition number.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The record's smoothness metric uses a 95th percentile, which shares only the percentile concept with the \u0394E00 p95 variable and is not the same quantity.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "smoothness_metric_max_p95_second_derivative",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source defines smoothness as the maximum of the 95th percentile of second derivatives of \u0394L*, \u0394a*, \u0394b* across LUT ramps; no closed-vocabulary id covers this."
+      },
+      {
+        "name": "pearson_correlation",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source reports Pearson correlation as its key acceptance and benchmark metric (PM 0.62, PG 0.51, KM 0.47) and no closed-vocabulary id covers it."
+      },
+      {
+        "name": "lut_size",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source sets LUT size to 33x33x33 for profiles, and no closed-vocabulary id covers LUT grid size."
+      },
+      {
+        "name": "printer_resolution",
+        "kind": "variable",
+        "unit": "dpi",
+        "rationale": "The source reports a printer resolution of 600x1200 dpi for the TC9.18 chart and no closed-vocabulary id covers it."
+      },
+      {
+        "name": "uv_cutoff_wavelength",
+        "kind": "variable",
+        "unit": "nm",
+        "rationale": "The source uses a 400 nm UV-cutoff filter in spectral measurement, which has no closed-vocabulary id."
+      },
+      {
+        "name": "profile_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source evaluates 45 ICC profiles; the closed vocabulary has no count of evaluated profiles."
+      }
+    ],
+    "operational_summary": "SRC-000045 is a conference paper proposing a quantitative smoothness metric for 3D LUT-based color transformations (ICC profiles, RGB to CIELAB). The algorithm uses 33x33x33 LUTs, differences of adjacent entries, second derivatives, and the maximum of the 95th percentile across three vectors. Its evaluation uses 45 profiles built with an i1 Pro spectrophotometer and TC9.18 chart on a Xerox Phaser 7760 printer. Reported Pearson correlations are 0.62 for the proposed method (PM), 0.51 for PG, and 0.47 for KM, all on 45 profiles with independent-test protocol. Reported display predictive errors are median \u0394Eab of 0.43 (forward) and 0.97 (inverse). The source states limitations including measurement inaccuracy, time-consuming psychophysical experiments, and small test samples. None of the reported correlation values map to closed-vocabulary ids, so links are mostly null."
+  }
+}

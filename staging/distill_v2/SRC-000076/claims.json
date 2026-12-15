@@ -1,0 +1,199 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-01039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Total noise variance equals the sum of fixed-pattern noise variance and temporal noise variance: \u03c3_total^2 = \u03c3_fp^2 + \u03c3_temp^2.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute \u03c3_total from pixel values; compute \u03c3_fp and \u03c3_temp from image averages and differences; verify squared-sum equality."
+    },
+    "locator": "p. 14, Annex A Formula (A.1)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-02039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "For colour cameras when RGB luminance weighting values are unknown, use ITU-R BT.709 weights: Y = 0,2125 R + 0,7154 G + 0,0721 B.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Given R,G,B, compute Y per formula."
+    },
+    "locator": "p. 11, 4.2.7 Formula (1)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-03039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Photosite integration time should not be longer than 1/30 s.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "1/30",
+        "unit": "s",
+        "comparator": "<="
+      },
+      "predicate_sketch": "Measure integration time; ensure \u2264 1/30 s."
+    },
+    "locator": "p. 11, 4.6",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-04039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Reference luminance for 8-bit sRGB OECF is the log luminance corresponding to pixel value 245 on the camera OECF curve.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera encoding",
+          "operator": "==",
+          "value": "8-bit sRGB",
+          "free_text": "applies when camera generates 8-bit sRGB signals"
+        }
+      ],
+      "payload": {
+        "value": "245",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "Find OECF; locate luminance where pixel == 245; take log luminance."
+    },
+    "locator": "p. 17, 6.2.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-05039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Signal-to-noise ratios (total, fixed pattern and temporal) are measured at luminance equal to 13 % of the reference luminance.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "13",
+        "unit": "%",
+        "comparator": "=="
+      },
+      "predicate_sketch": "Compute Lref; set LSNR = 0.13\u00b7Lref; evaluate SNR at LSNR."
+    },
+    "locator": "p. 17, 6.2.2 Formula (4) / text",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-06039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "A minimum of eight images shall be captured for each exposure or test density when measuring noise (methods 5.2, 5.3) and for the test-chart case.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 8,
+        "unit": null,
+        "comparator": ">="
+      },
+      "predicate_sketch": "Capture n images where n \u2265 8."
+    },
+    "locator": "p. 16, 6.1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-07039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Mean pixel value and rms noise shall be determined from an area of not less than 64 pixels \u00d7 64 pixels in the centre of images or chart patches.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "64 \u00d7 64",
+        "unit": "pixels",
+        "comparator": ">="
+      },
+      "predicate_sketch": "Select central ROI of at least 64\u00d764 pixels and compute mean and rms."
+    },
+    "locator": "p. 16, 6.1 bullets",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-08039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "If the density of the darkest patch is less than 2,0, a test density of 2,0 (1 % transmittance) shall be used to provide a black reference for dynamic-range measurements.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "2,0",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "If darkest patch density < 2,0, include density 2,0 measurements and use for Lmin estimation."
+    },
+    "locator": "p. 12, 5.1.2 Test densities",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-09039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Colour-camera noise \u03c3(D) is computed as \u03c3(D) = [\u03c3(Y)^2 + 0,279 \u03c3(R-Y)^2 + 0,088 \u03c3(B-Y)^2]^{1/2}.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute \u03c3(Y), \u03c3(R-Y), \u03c3(B-Y); apply formula."
+    },
+    "locator": "p. 12, 4.2.7 Formula (2)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-10039",
+    "chunk_id": "CHK-SRC-000076-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "If DSC includes any form of lossy compression, the compression shall be disabled if possible; otherwise report the compression level with the noise measurement result.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Disable compression; if not possible, record compression settings and bits/pixel."
+    },
+    "locator": "p. 12, 4.8 Compression (first sentence)",
+    "verification_level": "pending_visual_check"
+  }
+]

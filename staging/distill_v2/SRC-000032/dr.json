@@ -1,0 +1,2636 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000032",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Construct a single, high-resolution, clean and well-lit image of a painting from many low-resolution noisy photographs, removing noise, reflections/highlights, and limited resolution defects.",
+      "evidence": [
+        {
+          "page_printed": "159",
+          "page_pdf": 1,
+          "locator": "Abstract / first paragraph",
+          "quote": "we explain a method to produce a single, high-resolution, clean and well-lit image, out of many low-resolution noisy images taken in bad lighting conditions.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "161",
+          "page_pdf": 3,
+          "locator": "Introduction / first paragraph",
+          "quote": "When taking a single photograph of a painting, three problems may occur.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "161",
+          "page_pdf": 3,
+          "locator": "Introduction / paragraph describing solutions",
+          "quote": "The problem of noise is solved by burst denoising, whereby several photographs from the same viewpoint are averaged in order to reduce noise.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "161",
+          "page_pdf": 3,
+          "locator": "Introduction / paragraph describing solutions",
+          "quote": "The problem of re\ufb02ections is solved by highlight removal, whereby several photographs taken from di\ufb00erent viewpoints are combined using a robust average",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "All the images are photographs of the same painting.",
+      "Each subset of images taken from the same point of view (burst) is consecutive.",
+      "The first photograph is a frontal view of the whole painting, which may have been manually cropped.",
+      "SIFT is used to find homographies between images (pinhole camera model assumption)."
+    ],
+    "scope_out": [
+      "Detail pasting is not described in this article.",
+      "The article focuses on burst denoising and highlight removal (detail pasting left to forthcoming article)."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "commodity camera",
+          "details": "Photographs taken with a commodity camera in museums; subdued lighting necessitates high sensitivity causing noise.",
+          "evidence": [
+            {
+              "page_printed": "159",
+              "page_pdf": 1,
+              "locator": "Opening example",
+              "quote": "You walk through a museum taking photographs of some paintings with your commodity camera.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "161",
+              "page_pdf": 3,
+              "locator": "Introduction / first paragraph",
+              "quote": "since museums typically use subdued lighting, the photographs have to be taken at high sensitivity and they are noisy",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "painting",
+          "details": "Planar artworks photographed; assumed same painting across images and first image is frontal whole painting.",
+          "evidence": [
+            {
+              "page_printed": "161",
+              "page_pdf": 3,
+              "locator": "Introduction / problem statement",
+              "quote": "When taking a single photograph of a painting, three problems may occur.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "161",
+              "page_pdf": 3,
+              "locator": "Overview / assumptions",
+              "quote": "we assume that all the images are photographs of the same painting",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "museum lighting / non-diffuse light sources",
+          "details": "Non-diffuse light sources in museums cause highlights and reflections on glazed or varnished paintings.",
+          "evidence": [
+            {
+              "page_printed": "161",
+              "page_pdf": 3,
+              "locator": "Introduction / second paragraph",
+              "quote": "since there are non-di\ufb00use light sources, and the surface of the canvas is too bright, glossy, varnished or even covered by glass, highlights and re\ufb02ections may appear",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [],
+      "datasets": [],
+      "software": [
+        {
+          "name": "source code (ANSI C) and online demo",
+          "details": "Source code in ANSI C, documentation and online demo available at the IPOL web page of the article.",
+          "evidence": [
+            {
+              "page_printed": "159",
+              "page_pdf": 1,
+              "locator": "Abstract / Source Code note",
+              "quote": "The source code (ANSI C), its documentation, and the online demo are accessible at the IPOL web page of this article1.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SIFT (with RANSAC)",
+          "details": "Used as method for finding a homography that matches two images and to register images in bursts.",
+          "evidence": [
+            {
+              "page_printed": "162",
+              "page_pdf": 4,
+              "locator": "Section 3.1 SIFT Homographies",
+              "quote": "We use SIFT [7] as a method for \ufb01nding a homography that matches two images.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "ASIFT",
+          "details": "Built upon SIFT to find homographies with a much larger tilt; used by HighlightRemoval.",
+          "evidence": [
+            {
+              "page_printed": "164",
+              "page_pdf": 6,
+              "locator": "Section 3.2 ASIFT Homographies",
+              "quote": "The ASIFT Algorithm [8] is built upon SIFT and is able to \ufb01nd homographies with a much larger tilt.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "164",
+              "page_pdf": 6,
+              "locator": "Section 3.2 / implementation note",
+              "quote": "An online implementation of the ASIFT algorithm is separately available on IPOL [10].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "MegaWave2 / spline irregular sampling",
+          "details": "Irregular sampling using splines; MegaWave2 documentation referenced for implementation details.",
+          "evidence": [
+            {
+              "page_printed": "165",
+              "page_pdf": 7,
+              "locator": "Section 3.3 footnote",
+              "quote": "2MegaWave software. http://megawave.cmla.ens-cachan.fr/",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "MidwayHistogram algorithm",
+          "details": "Algorithm used to compute a target cumulative histogram from a collection of images.",
+          "evidence": [
+            {
+              "page_printed": "166",
+              "page_pdf": 8,
+              "locator": "Section 3.4 Midway Histogram Equalization / Algorithm 4",
+              "quote": "A nice way to de\ufb01ne a target histogram h computed from a collection of images is given by the midway histogram algorithm [1] (Algorithm 4).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "PoissonEquation (Poisson editing)",
+          "details": "Used to recover an image from gradient and average value; used at end of HighlightRemoval.",
+          "evidence": [
+            {
+              "page_printed": "167",
+              "page_pdf": 9,
+              "locator": "Section 3.5 Poisson Editing / Algorithm 5",
+              "quote": "Poisson\u2019s equation \u2206u = f",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "167",
+              "page_pdf": 9,
+              "locator": "Section 3.5 / usage note",
+              "quote": "Algorithm PoissonEquation (Algorithm 5) is used at the end of Algorithm HighlightRemoval",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sharpening (inverse heat equation)",
+          "details": "Simple sharpening by inverse heat equation used as last step of BurstDenoising and HighlightRemoval.",
+          "evidence": [
+            {
+              "page_printed": "168",
+              "page_pdf": 10,
+              "locator": "Section 3.6 Inverse Heat Equation",
+              "quote": "The Sharpening algorithm (Algorithm 6) is used as the last step of algorithms BurstDenoising (Section 4) and HighlightRemoval (Section 5).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "burst",
+        "definition_quote": "subset of images taken from the same point of view (henceforth called burst)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "left column, paragraph 6",
+            "quote": "subset of images taken from the same point of view (henceforth called burst)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "burst denoising",
+        "definition_quote": "burst denoising, whereby several photographs from the same viewpoint are averaged in order to reduce noise.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "left column, paragraph 3",
+            "quote": "burst denoising, whereby several photographs from the same viewpoint are averaged in order to reduce noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "highlight removal",
+        "definition_quote": "highlight removal, whereby several photographs taken from different viewpoints are combined using a robust average, in order to remove the highlights",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "left column, paragraph 3",
+            "quote": "highlight removal, whereby several photographs taken from different viewpoints are combined using a robust average, in order to remove the highlights",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "detail pasting",
+        "definition_quote": "detail pasting, by means of which photographs of parts of the picture are seamlessly pasted into a reference image of the whole picture",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "left column, paragraph 3",
+            "quote": "detail pasting, by means of which photographs of parts of the picture are seamlessly pasted into a reference image of the whole picture",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "SIFT",
+        "definition_quote": "SIFT as a method for finding a homography that matches two images.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "section 3.1 first paragraph",
+            "quote": "SIFT as a method for finding a homography that matches two images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ASIFT",
+        "definition_quote": "The ASIFT Algorithm [8] is built upon SIFT and is able to find homographies with a much larger tilt.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 first paragraph",
+            "quote": "The ASIFT Algorithm [8] is built upon SIFT and is able to find homographies with a much larger tilt.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "irregular sampling using splines",
+        "definition_quote": "Deforming the image domain by a homography, or by another smooth transformation, is a particular case of irregular sampling",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "165",
+            "page_pdf": 7,
+            "locator": "section 3.3 first paragraph",
+            "quote": "Deforming the image domain by a homography, or by another smooth transformation, is a particular case of irregular sampling",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "midway histogram",
+        "definition_quote": "A nice way to define a target histogram h computed from a collection of images is given by the midway histogram algorithm",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "166",
+            "page_pdf": 8,
+            "locator": "section 3.4 first paragraph",
+            "quote": "A nice way to define a target histogram h computed from a collection of images is given by the midway histogram algorithm",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Poisson equation / Poisson Editing",
+        "definition_quote": "Poisson's equation \u2206u = f can be used to recover an image I knowing its gradient F.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 first sentence",
+            "quote": "Poisson's equation \u2206u = f can be used to recover an image I knowing its gradient F.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "inverse heat equation (sharpening)",
+        "definition_quote": "the inverse heat equation \u2202/\u2202t I = \u2212\u2206I.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "section 3.6 first paragraph",
+            "quote": "the inverse heat equation \u2202/\u2202t I = \u2212\u2206I.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Burst segmentation",
+        "definition_quote": "Burst segmentation is the algorithm that takes a list of consecutive photographs and partitions it into a collection of sub-lists, called bursts.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "section 6 first sentence",
+            "quote": "Burst segmentation is the algorithm that takes a list of consecutive photographs and partitions it into a collection of sub-lists, called bursts.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Ii",
+        "meaning": "input images, i=1,...,n",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 Input line",
+            "quote": "A list of images I1, \u00b7 \u00b7 \u00b7 , In, where Ii : \u2126\u2286Z2 \u2192R3, i = 1, . . . , n",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2126",
+        "meaning": "image domain (rectangular image domain)",
+        "dimension": null,
+        "unit": null,
+        "convention": "subset of Z2",
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 Input line",
+            "quote": "Ii : \u2126\u2286Z2 \u2192R3",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "H",
+        "meaning": "homography that registers two images; represented by a 3\u00d73 matrix",
+        "dimension": null,
+        "unit": null,
+        "convention": "3\u00d73 matrix",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "Algorithm 2 Output lines",
+            "quote": "Output: A homography H : R2 \u2192R2, represented by a 3 \u00d7 3 matrix",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "section 3.1 properties list",
+            "quote": "|H(ai) \u2212bi| < \u01eb",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2207",
+        "meaning": "gradient operator (image gradient)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "figure 9 caption / surrounding text",
+            "quote": "The Poisson editing method allows to recover an image (up to an additive constant), from its gradient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2206",
+        "meaning": "Laplacian operator",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "166",
+            "page_pdf": 8,
+            "locator": "section 3.5 heading and equation",
+            "quote": "Poisson\u2019s equation \u2206u = f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "u, f",
+        "meaning": "u denotes image I in Poisson equation; f = div(F)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 first paragraph",
+            "quote": "Poisson\u2019s equation \u2206u = f. Thus, the solution of the Poisson equation above can be computed",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 first paragraph",
+            "quote": "we use Poisson equation as a procedure for recovering an image from its gradient and its average value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "time (iteration parameter) in inverse heat equation / sharpening",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "section 3.6 first paragraph",
+            "quote": "the inverse heat equation \u2202/\u2202t I = \u2212\u2206I.",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Poisson",
+        "latex": "\\Delta u = f",
+        "role": "model",
+        "variables": [
+          "u",
+          "f"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "u = I and f = div(F) when recovering image from gradient"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 first sentence",
+            "quote": "Poisson\u2019s equation \u2206u = f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Fourier_Laplacian_relation",
+        "latex": "\\widehat{\\Delta u} = -(\\xi^2 + \\eta^2)\\widehat{u}",
+        "role": "derivation_step",
+        "variables": [
+          "\\widehat{\\Delta u}",
+          "\\xi",
+          "\\eta",
+          "\\widehat{u}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "2D Fourier transform convention as stated"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 paragraph on Fourier transform",
+            "quote": "\\widehat{\\Delta u} = -(\\xi2 + \\eta2)\\widehat{u}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Poisson_solution_fourier",
+        "latex": "\\widehat{u} = -\\frac{1}{\\xi^{2}+\\eta^{2}}\\widehat{f}",
+        "role": "derivation_step",
+        "variables": [
+          "\\widehat{u}",
+          "\\widehat{f}",
+          "\\xi",
+          "\\eta"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "convention 1/0 = 0 at (\\xi,\\eta)=(0,0)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "section 3.5 paragraph on solution",
+            "quote": "the solution of the Poisson equation above can be computed as the inverse Fourier transform of the following function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Inverse_heat",
+        "latex": "\\frac{\\partial}{\\partial t}I = -\\Delta I",
+        "role": "model",
+        "variables": [
+          "I",
+          "t"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "use blurry image I as initial condition; iterate until artifacts appear"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "section 3.6 first paragraph",
+            "quote": "the inverse heat equation \u2202/\u2202t I = \u2212\u2206I.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "LocalWeight",
+        "latex": "LocalWeight(I,x) := \\int_{R(x)} |\\nabla\\overline{I}(x+y)|\\,dy",
+        "role": "transform",
+        "variables": [
+          "I",
+          "x",
+          "R(x)",
+          "\\overline{I}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "R(x) denotes a square neighborhood of side 100 pixels centered around x"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "section 4 paragraph before Algorithm 7",
+            "quote": "The local weights are defined by the following formula (see [5]) LocalWeight(I, x) := Z |\u2207\u00afI(x + y)|dy, R(x)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "algo_1_pipeline",
+        "name": "Whole reconstruction pipeline (Algorithm 1)",
+        "purpose": "Construct a single image I* from a list of input images by partitioning into bursts, denoising bursts, removing highlights per detail, and pasting details.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Apply BurstSegmentation to the list of images, partitioning it into bursts.",
+            "inputs": [
+              "A list of images I1, \u00b7 \u00b7 \u00b7 , In"
+            ],
+            "outputs": [
+              "Burst segmentation indices / bursts"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "161",
+                "page_pdf": 3,
+                "locator": "Algorithm 1",
+                "quote": "Apply BurstSegmentation to the list of images, partitioning it into bursts.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Apply BurstDenoising to each burst, obtaining one denoised image per burst.",
+            "inputs": [
+              "Burst images"
+            ],
+            "outputs": [
+              "One denoised image per burst"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "161",
+                "page_pdf": 3,
+                "locator": "Algorithm 1",
+                "quote": "Apply BurstDenoising to each burst, obtaining one denoised image per burst",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Apply HighlightRemoval to the set of views of each detail, obtaining an image of each detail without reflections.",
+            "inputs": [
+              "Denoised images grouped by detail"
+            ],
+            "outputs": [
+              "One image per detail without reflections"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "161",
+                "page_pdf": 3,
+                "locator": "Algorithm 1",
+                "quote": "Apply HighlightRemoval to the set of views of each detail, obtaining an image of each detail without re\ufb02ections",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply DetailPasting to these images, obtaining I* (detail pasting not described in this article).",
+            "inputs": [
+              "Images of details without reflections"
+            ],
+            "outputs": [
+              "Final combined image I*"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "161",
+                "page_pdf": 3,
+                "locator": "Algorithm 1",
+                "quote": "Apply DetailPasting to these images, obtaining I\u2217(not described in this article)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "Algorithm 1",
+            "quote": "Algorithm 1: scheme of the whole pipeline (see Figure 4)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_2_sift",
+        "name": "SIFT (find a homography by SIFT+RANSAC) (Algorithm 2)",
+        "purpose": "Find homography registering two images by computing SIFT matches and robustly estimating a homography with RANSAC.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute the SIFT matches between A and B.",
+            "inputs": [
+              "Image A",
+              "Image B"
+            ],
+            "outputs": [
+              "List of SIFT matches"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "162",
+                "page_pdf": 4,
+                "locator": "Algorithm 2",
+                "quote": "Compute the SIFT matches between A and B (see [7])",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Run RANSAC to find the best homography among these matches.",
+            "inputs": [
+              "SIFT matches"
+            ],
+            "outputs": [
+              "Homography H and inlier matching point pairs"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "162",
+                "page_pdf": 4,
+                "locator": "Algorithm 2",
+                "quote": "Run RANSAC to \ufb01nd the best homography among these matches (see [3])",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "Algorithm 2",
+            "quote": "Algorithm 2: SIFT (\ufb01nd a homography by SIFT+RANSAC)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_3_irregular_spline",
+        "name": "Irregular sampling using splines (Algorithm 3)",
+        "purpose": "Deform an image by a smooth transformation F by resampling using spline interpolation of chosen order n.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute the sampling locations (x, y) = F(i, j) for all integer grid points.",
+            "inputs": [
+              "Image I",
+              "Smooth function F"
+            ],
+            "outputs": [
+              "Sampling locations"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "165",
+                "page_pdf": 6,
+                "locator": "Algorithm 3",
+                "quote": "Compute the sampling locations (x, y) = F(i, j) \u2200(i, j) \u2208Z2",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Evaluate I(x, y) using a spline of order n.",
+            "inputs": [
+              "Sampling locations",
+              "Spline order n"
+            ],
+            "outputs": [
+              "Resampled image J approximating I \u25e6 F"
+            ],
+            "parameters": [
+              "n \u2208 {1, 2, 3, \u22123, 5, 7, 11}"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "165",
+                "page_pdf": 6,
+                "locator": "Algorithm 3",
+                "quote": "Evaluate I(x, y) using a spline of order n",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "165",
+            "page_pdf": 6,
+            "locator": "Algorithm 3",
+            "quote": "Algorithm 3: irregular sampling using splines",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_4_midway_histogram",
+        "name": "MidwayHistogram (Algorithm 4)",
+        "purpose": "Compute a target cumulative histogram h from a collection of images using the midway histogram algorithm.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute hi as the cumulative histogram of each image Ii.",
+            "inputs": [
+              "Images I1, . . . , In"
+            ],
+            "outputs": [
+              "Cumulative histograms hi"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "166",
+                "page_pdf": 7,
+                "locator": "Algorithm 4",
+                "quote": "hi \u2190cumulative histogram of image Ii",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute f(t) as the average of the inverses h\u22121_i(t) and set h = f \u22121.",
+            "inputs": [
+              "hi for i = 1..n"
+            ],
+            "outputs": [
+              "Target cumulative histogram h"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "166",
+                "page_pdf": 7,
+                "locator": "Algorithm 4",
+                "quote": "f(t) \u21901 n \u03a3 h\u22121 i (t)  and  h \u2190f \u22121",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "166",
+            "page_pdf": 7,
+            "locator": "Algorithm 4",
+            "quote": "Algorithm 4: MidwayHistogram",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_5_poisson_equation",
+        "name": "PoissonEquation (Algorithm 5)",
+        "purpose": "Recover an image I from a desired gradient field G and a specified mean value by solving Poisson's equation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute g = div(G) using backward differences.",
+            "inputs": [
+              "Vector field G"
+            ],
+            "outputs": [
+              "Scalar divergence g"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "167",
+                "page_pdf": 9,
+                "locator": "Algorithm 5",
+                "quote": "g \u2190div(G) using backward di\ufb00erences",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute f = FFT(g), divide by \u2212(k^2+l^2) in frequency domain, I0 = IFFT(f), then add desired mean m.",
+            "inputs": [
+              "g",
+              "mean value m"
+            ],
+            "outputs": [
+              "Reconstructed image I"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "167",
+                "page_pdf": 9,
+                "locator": "Algorithm 5",
+                "quote": "I0 \u2190IFFT(f)  and  I \u2190I0 + m",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "Algorithm 5",
+            "quote": "Algorithm 5: PoissonEquation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_6_sharpening",
+        "name": "Sharpening / Inverse Heat Equation (Algorithm 6)",
+        "purpose": "Iteratively sharpen an image using a discrete inverse heat equation finite difference scheme until artifacts appear.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Set t = 0.1 and I0 = I.",
+            "inputs": [
+              "Input image I",
+              "parameter t"
+            ],
+            "outputs": [
+              "Initialization for iterations"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "168",
+                "page_pdf": 10,
+                "locator": "Algorithm 6",
+                "quote": "t \u21900.1  I0 \u2190I",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For n = 0,1,2,... until artifacts appear compute In+1 = In \u2212 t L where L is discrete Laplacian.",
+            "inputs": [
+              "Current iterate In"
+            ],
+            "outputs": [
+              "Next iterate In+1"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "168",
+                "page_pdf": 10,
+                "locator": "Algorithm 6",
+                "quote": "In+1 \u2190In \u2212tL",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "Algorithm 6",
+            "quote": "Algorithm 6: Sharpening",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_7_burst_denoising",
+        "name": "BurstDenoising (Algorithm 7)",
+        "purpose": "Combine images from the same viewpoint into a single denoised image by registering with SIFT, weighting by local quality, combining, and sharpening.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "For each image Ii compute homography Hi = SIFT(I1, Ii).",
+            "inputs": [
+              "Images I1, . . . , In"
+            ],
+            "outputs": [
+              "Homographies Hi"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Images are photographs of same painting and bursts are consecutive"
+            ],
+            "evidence": [
+              {
+                "page_printed": "169",
+                "page_pdf": 11,
+                "locator": "Algorithm 7",
+                "quote": "Hi \u2190SIFT(I1, Ii)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Register all images to the first one using Ii \u25e6 H\u22121 i.",
+            "inputs": [
+              "Hi",
+              "Ii"
+            ],
+            "outputs": [
+              "Registered images I'i"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "169",
+                "page_pdf": 11,
+                "locator": "Algorithm 7",
+                "quote": "I\u2032 i \u2190Ii \u25e6H\u22121 i",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute local weight images Di(x) := LocalWeight(I'i, x).",
+            "inputs": [
+              "Registered images I'i"
+            ],
+            "outputs": [
+              "Weight images Di"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "169",
+                "page_pdf": 11,
+                "locator": "Algorithm 7",
+                "quote": "Di(x) \u2190LocalWeight(I\u2032 i, x)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Compute weighted linear combination I0 \u2190 (\u03a3 Di I'i)/(\u03a3 Di).",
+            "inputs": [
+              "Registered images I'i",
+              "Weight images Di"
+            ],
+            "outputs": [
+              "Combined image I0"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "169",
+                "page_pdf": 11,
+                "locator": "Algorithm 7",
+                "quote": "I0 \u2190(\u03a3i Di I\u2032 i) / (\u03a3i Di)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Sharpen the result: I* \u2190 Sharpening(I0).",
+            "inputs": [
+              "I0"
+            ],
+            "outputs": [
+              "Final denoised image I*"
+            ],
+            "parameters": [
+              "sharpening strength t"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "169",
+                "page_pdf": 11,
+                "locator": "Algorithm 7",
+                "quote": "I\u2217\u2190Sharpening(I0)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Algorithm 7",
+            "quote": "Algorithm 7: BurstDenoising",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_8_highlight_removal",
+        "name": "HighlightRemoval (Algorithm 8)",
+        "purpose": "Remove highlights by registering images with ASIFT (refining with SIFT), histogram normalizing to a midway histogram, computing vector median of gradients, and reconstructing by Poisson equation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "For each image compute homographies by ASIFT: Hi \u2190 ASIFT(I1, Ii).",
+            "inputs": [
+              "Images I1, . . . , In"
+            ],
+            "outputs": [
+              "Initial homographies Hi"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "171",
+                "page_pdf": 13,
+                "locator": "Algorithm 8",
+                "quote": "Hi \u2190ASIFT(I1, Ii)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Register images to the first one: I'i \u2190 Ii \u25e6 H\u22121 i and refine homographies by SIFT: Fi \u2190 SIFT(I1, I'i).",
+            "inputs": [
+              "Hi",
+              "Ii"
+            ],
+            "outputs": [
+              "Refined registrations"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "171",
+                "page_pdf": 13,
+                "locator": "Algorithm 8",
+                "quote": "Fi \u2190SIFT(I1, I\u2032 i)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Resample using the combined transformation to obtain I''i, compute target midway histogram h, and impose it to all images Ji = h\u22121 \u25e6 hi \u25e6 I''i.",
+            "inputs": [
+              "Registered images"
+            ],
+            "outputs": [
+              "Histogram-normalized images Ji"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "171",
+                "page_pdf": 13,
+                "locator": "Algorithm 8",
+                "quote": "Ji \u2190h\u22121 \u25e6hi \u25e6I\u2032\u2032 i",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Compute gradients \u2207Ji (color) and \u2207\u00afJi (luminance), compute vector median of gradients per pixel, set M(x) to the selected gradient, then I0 \u2190 PoissonEquation(M, mean(I1)).",
+            "inputs": [
+              "Ji images"
+            ],
+            "outputs": [
+              "Reconstructed image I0"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "171",
+                "page_pdf": 13,
+                "locator": "Algorithm 8",
+                "quote": "I0 \u2190PoissonEquation(M, mean(I1))",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Sharpen the result: I* \u2190 Sharpening(I0).",
+            "inputs": [
+              "I0"
+            ],
+            "outputs": [
+              "Final highlight-removed image I*"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "171",
+                "page_pdf": 13,
+                "locator": "Algorithm 8",
+                "quote": "I\u2217\u2190Sharpening(I0)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "171",
+            "page_pdf": 13,
+            "locator": "Algorithm 8",
+            "quote": "Algorithm 8: HighlightRemoval",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "algo_9_burst_segmentation",
+        "name": "BurstSegmentation (Algorithm 9)",
+        "purpose": "Partition a sequence of consecutive photographs into bursts where each burst groups images taken from the same viewpoint by testing SIFT matches and homography deformation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Initialize k = 1 and b1 = 1.",
+            "inputs": [
+              "Image list I1..In"
+            ],
+            "outputs": [
+              "Initial burst index list"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "173",
+                "page_pdf": 15,
+                "locator": "Algorithm 9",
+                "quote": "k \u21901  bk \u21901",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For i = 2..n compute H = SIFT(Ibk, Ii); if H = \u2205 or IsLargeDeformation(H) then start a new burst with bk = i.",
+            "inputs": [
+              "Current image index i",
+              "previous burst start Ibk"
+            ],
+            "outputs": [
+              "Burst start indices"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "173",
+                "page_pdf": 15,
+                "locator": "Algorithm 9",
+                "quote": "H = SIFT(Ibk, Ii)",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "173",
+                "page_pdf": 15,
+                "locator": "Algorithm 9",
+                "quote": "if H = \u2205or IsLargeDeformation(H) then",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Algorithm 9",
+            "quote": "Algorithm 9: BurstSegmentation",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "SIFT parameter \u01eb",
+        "value": "1",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "SIFT Homographies",
+            "quote": "Reasonable values of these parameters are \u01eb = 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "SIFT parameter m",
+        "value": "\u221e",
+        "unit": null,
+        "range": "also suggested: one tenth of the diameter of the image",
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "SIFT Homographies",
+            "quote": "Another meaningful value is m = \u221e",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "SIFT Homographies",
+            "quote": "m equal to one tenth of the diameter of the image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ASIFT maximum recovered tilt",
+        "value": "40",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "ASIFT Homographies",
+            "quote": "up to 40, according to [8]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spline orders supported (n)",
+        "value": "n \u2208 {1, 2, 3, \u22123, 5, 7, 11}",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "165",
+            "page_pdf": 6,
+            "locator": "Algorithm 3",
+            "quote": "Parameter n \u2208{1, 2, 3, \u22123, 5, 7, 11} order of the spline",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LocalWeight neighborhood side",
+        "value": "100",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Burst Denoising",
+            "quote": "square neighborhood of side 100 pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Sharpening time-step t",
+        "value": "0.1",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "Algorithm 6",
+            "quote": "t \u21900.1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Sharpening default iterations",
+        "value": "3",
+        "unit": "iterations",
+        "range": null,
+        "kind": "default",
+        "applies_when": [],
+        "rationale_quote": "Authors state this is a safe value for sharpening iterations.",
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "Inverse Heat Equation / Sharpening",
+            "quote": "by default we perform 3 iterations",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "BurstSegmentation corner displacement threshold",
+        "value": "10%",
+        "unit": "of the total size",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "Each of the four corners of the image must be displaced by H a distance less than 10% of the total size.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "BurstSegmentation tilt factor threshold",
+        "value": "1.03",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "The tilt factor of H must be less than 1.03.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "BurstSegmentation homography bottom-row thresholds",
+        "value": "H(3, 1) < 10\u22124 and H(3, 2) < 10\u22124",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "H(3, 1) < 10\u22124",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "H(3, 2) < 10\u22124",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "SIFT keypoint registration error",
+        "comparator": "<",
+        "threshold": "\u01eb",
+        "unit": "pixels",
+        "condition": "|H(ai) \u2212 bi| < \u01eb as requirement for match-found",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "SIFT Homographies",
+            "quote": "|H(ai) \u2212bi| < \u01eb",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "SIFT keypoint displacement constraint",
+        "comparator": "<",
+        "threshold": "m",
+        "unit": "pixels",
+        "condition": "|ai \u2212 bi| < m as measure of closeness to identity",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "SIFT Homographies",
+            "quote": "|ai \u2212bi| < m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation corner displacement",
+        "comparator": "<",
+        "threshold": "10%",
+        "unit": "of the total size",
+        "condition": "Each corner displacement must be less than threshold to be considered not a large deformation",
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "Each of the four corners of the image must be displaced by H a distance less than 10% of the total size.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation tilt factor",
+        "comparator": "<",
+        "threshold": "1.03",
+        "unit": null,
+        "condition": "Tilt factor must be less than threshold to be considered not a large deformation",
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "The tilt factor of H must be less than 1.03.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation homography bottom-row elements",
+        "comparator": "<",
+        "threshold": "10\u22124",
+        "unit": null,
+        "condition": "H(3,1) and H(3,2) must be less than threshold",
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "H(3, 1) < 10\u22124",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Burst Segmentation",
+            "quote": "H(3, 2) < 10\u22124",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "SIFT parameter \u01eb",
+        "value": "\u01eb = 1",
+        "unit": null,
+        "condition": "maximum allowed error in SIFT homography in pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "section 3.1 (paragraph on parameters)",
+            "quote": "Reasonable values of these parameters are \u01eb = 1, meaning that we allow an error of one pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "SIFT parameter m (suggested)",
+        "value": "m equal to one tenth of the diameter of the image",
+        "unit": null,
+        "condition": "maximum allowed distance between matched keypoints",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "section 3.1 (paragraph on parameters)",
+            "quote": "m equal to one tenth of the diameter of the image, meaning that H is a small deformation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ASIFT running time relative to SIFT",
+        "value": "about 10 times slower",
+        "unit": null,
+        "condition": "ASIFT vs SIFT for finding homographies",
+        "dataset_ref": null,
+        "baseline": "SIFT",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "The only difference is in the running time (which is about 10 times slower),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ASIFT recoverable tilt factor",
+        "value": "up to 40",
+        "unit": null,
+        "condition": "tilt factors ASIFT is able to recover (according to [8])",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "the larger tilt factors which is able to recover (up to 40, according to [8])",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "SIFT example keypoints and matches (Figure)",
+        "value": "Image A keypoints (2291); Image B keypoints (2324); SIFT matches (1357); RANSAC inliers (1203)",
+        "unit": null,
+        "condition": "example registration shown in Figure 5",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 (captions/labels)",
+            "quote": "Image A keypoints (2291)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 (captions/labels)",
+            "quote": "Image B keypoints (2324)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 (captions/labels)",
+            "quote": "SIFT matches (1357)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 (captions/labels)",
+            "quote": "RANSAC inliers (1203)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "LocalWeight neighborhood side",
+        "value": "side 100 pixels",
+        "unit": "pixels",
+        "condition": "definition of R(x) in local weight for burst denoising",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 11,
+            "locator": "section 4 (definition of R(x))",
+            "quote": "R(x) denotes a square neighborhood of side 100 pixels centered around x",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Default sharpening iterations",
+        "value": "3",
+        "unit": "iterations",
+        "condition": "number of iterations performed by default in sharpening algorithm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "section 3.6 (last paragraph)",
+            "quote": "In our program, by default we perform 3 iterations which is a safe value",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation corner displacement threshold",
+        "value": "displaced by H a distance less than 10% of the total size",
+        "unit": "percent",
+        "condition": "test for IsLargeDeformation(H) in BurstSegmentation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "section 6 (BurstSegmentation conditions)",
+            "quote": "Each of the four corners of the image must be displaced by H a distance less than 10% of the total size",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation tilt factor threshold",
+        "value": "tilt factor of H must be less than 1.03",
+        "unit": null,
+        "condition": "test for IsLargeDeformation(H) in BurstSegmentation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "section 6 (BurstSegmentation conditions)",
+            "quote": "The tilt factor of H must be less than 1.03.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "BurstSegmentation homography smallness tests (matrix elements)",
+        "value": "H(3, 1) < 10\u22124; H(3, 2) < 10\u22124",
+        "unit": null,
+        "condition": "tests for IsLargeDeformation(H) in BurstSegmentation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "section 6 (BurstSegmentation conditions)",
+            "quote": "H(3, 1) < 10\u22124",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "section 6 (BurstSegmentation conditions)",
+            "quote": "H(3, 2) < 10\u22124",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "ASIFT",
+        "method_b": "SIFT",
+        "metric": "running time",
+        "outcome": "ASIFT is about 10 times slower than SIFT",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "The only difference is in the running time (which is about 10 times slower),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ASIFT",
+        "method_b": "SIFT",
+        "metric": "recoverable tilt",
+        "outcome": "ASIFT recovers much larger tilts (up to 40) while SIFT fails for large tilts",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "the larger tilt factors which is able to recover (up to 40, according to [8])",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "section 3.1 (last paragraph)",
+            "quote": "The SIFT+RANSAC method works well when the desired transformation is locally isotropic. However, it breaks down when there is a large tilt",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ASIFT",
+        "method_b": "SIFT (post-refined)",
+        "metric": "number of matching keypoints and precision",
+        "outcome": "ASIFT finds many more matching keypoints but computed homographies precision is slightly worse; common to refine ASIFT by SIFT",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "in the cases where SIFT was able to find the correct homography, ASIFT finds many more matching keypoints",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "section 3.2 (paragraph 1)",
+            "quote": "the precision of the computed homographies is sligthly worse",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "All the images are photographs of the same painting and each subset of images taken from the same point of view (henceforth called burst) is consecutive.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "Section 2 / para 2",
+            "quote": "we assume that all the images are photographs of the same painting and that each subset of images taken from the same point of view (henceforth called burst) is consecutive",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The first photograph is a frontal view of the whole painting, which may have been manually cropped.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "161",
+            "page_pdf": 3,
+            "locator": "Section 2 / para 2",
+            "quote": "We also assume that the first photograph is a frontal view of the whole painting, which may have been manually cropped.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When taking a burst of images from a fixed position, camera rotation is a valid approximation so images differ by a homography under the pinhole camera model.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "Section 3.1 SIFT Homographies",
+            "quote": "under the pinhole camera model, these images di\ufb00er exactly by a homography",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "Section 3.1 SIFT Homographies",
+            "quote": "when taking a burst of images from a \ufb01xed position, the camera rotation is a valid approximation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "BurstDenoising assumes the images in the burst can be registered by SIFT to the first image and that there are no large illumination changes so registered images can be averaged.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Burst Denoising / opening sentences",
+            "quote": "This algorithm assumes that all the images on the list can be registered by SIFT to the \ufb01rst one.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Burst Denoising / description",
+            "quote": "Since we don\u2019t expect large illumination changes, the registered images can be averaged directly.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "HighlightRemoval expects larger deformations and global and local illumination changes and thus uses ASIFT for registration (with histogram normalization before combining).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "171",
+            "page_pdf": 13,
+            "locator": "HighlightRemoval opening paragraph",
+            "quote": "we expect larger deformations and global and local illumination changes. Thus the registration is performed by ASIFT instead of SIFT, and the histograms are normalized before combining the images.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "SIFT descriptor behavior",
+        "behavior": "Scale-invariant but not invariant under arbitrary affine transformations",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Section 3.2 ASIFT Homographies / paragraph 2",
+            "quote": "SIFT descriptors are scale-invariant but not invariant under arbitrary a\ufb03ne transformations (e.g., having a di\ufb00erent zoom factor in di\ufb00erent directions).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Homography model for planar objects",
+        "behavior": "Under the pinhole camera model, images of a planar object differ exactly by a homography",
+        "evidence": [
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "Section 3.1 SIFT Homographies",
+            "quote": "for registering di\ufb00erent photographs of the same planar object because, under the pinhole camera model, these images di\ufb00er exactly by a homography",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Homography validity for camera rotations in 3D scenes",
+        "behavior": "If camera motion is a rotation around the center, homographies remain a correct model for non-planar objects",
+        "evidence": [
+          {
+            "page_printed": "162",
+            "page_pdf": 4,
+            "locator": "Section 3.1 SIFT Homographies",
+            "quote": "Notice that for non-planar objects, homographies are still a correct model if the camera motion is a rotation around the center.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Large tilt or arbitrary affine transformation between images (beyond SIFT invariance)",
+        "effect": "SIFT+RANSAC breaks down / fails to find matches",
+        "detection_signal": "SIFT finds no match (H = \u2205)",
+        "mitigation": "Use ASIFT which samples affine deformations; optionally refine ASIFT result with SIFT",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 6 caption",
+            "quote": "SIFT does not \ufb01nd any match.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "Section 3.1 SIFT Homographies / last paragraph",
+            "quote": "The SIFT+RANSAC method works well when the desired transformation is locally isotropic. However, it breaks down when there is a large tilt",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ASIFT uses affine sampling and larger deformations",
+        "effect": "Precision of computed homographies is slightly worse",
+        "detection_signal": "increased inaccuracy in location of keypoints compounded with larger deformation",
+        "mitigation": "Refine ASIFT registration by post-processing with regular SIFT",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Section 3.2 ASIFT Homographies",
+            "quote": "the precision of the computed homographies is sligthly worse, because the inherent inaccuracy in the location of the keypoints is compound with a larger deformation.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Section 3.2 ASIFT Homographies",
+            "quote": "Thus, it is common to re\ufb01ne a registration produced by ASIFT by post-processing the results using regular SIFT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Solving Poisson equation in Fourier domain at zero frequency",
+        "effect": "Mean value of the solution is lost (\u02c6u undefined at (\u03be, \u03b7) = 0)",
+        "detection_signal": "undefined frequency component at (\u03be, \u03b7) = 0",
+        "mitigation": "Impose mean value or use appropriate boundary conditions when periodizing",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "Section 3.5 Poisson Editing",
+            "quote": "Notice that \u02c6u is unde\ufb01ned at (\u03be, \u03b7) = 0, so that the mean value of the function is lost.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "Section 3.5 closing sentence",
+            "quote": "In the present article we use Poisson equation as a procedure for recovering an image from its gradient and its average value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Sharpening/deconvolution applied to blurry images with noise",
+        "effect": "Problem is ill-posed and solutions are unstable; artifacts may appear after iterations",
+        "detection_signal": "artifacts appear visually after iterations",
+        "mitigation": "Limit number of iterations (authors use default 3); detect artifacts visually",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "167",
+            "page_pdf": 9,
+            "locator": "Section 3.6 Inverse Heat Equation",
+            "quote": "In general, this is an ill-posed problem and its solutions are unstable. The worst case happens when the blurry images are also a\ufb00ected by noise.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "Section 3.6 Inverse Heat Equation / last sentence",
+            "quote": "In our program, by default we perform 3 iterations which is a safe value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Detection of large deformation in BurstSegmentation (IsLargeDeformation(H) tests fail)",
+        "effect": "Algorithm starts a new burst (splits sequence)",
+        "detection_signal": "H = \u2205 or corner displacements \u2265 10% or tilt factor \u2265 1.03 or H(3,1) or H(3,2) \u2265 10\u22124",
+        "mitigation": "Start new burst at current image index",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "173",
+            "page_pdf": 15,
+            "locator": "Algorithm 9 / code",
+            "quote": "H = SIFT(Ibk, Ii)\nif H = \u2205or IsLargeDeformation(H) then",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "Section 6 Burst Segmentation / test 1",
+            "quote": "Each of the four corners of the image must be displaced by H a distance less than 10% of the total size.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "Section 6 Burst Segmentation / test 2",
+            "quote": "The tilt factor of H must be less than 1.03.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "174",
+            "page_pdf": 16,
+            "locator": "Section 6 Burst Segmentation / test 3-4",
+            "quote": "H(3, 1) < 10\u22124\nH(3, 2) < 10\u22124",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ASIFT registration computed over subsampled (small) versions of images",
+        "effect": "Loss of precision due to subsampling",
+        "detection_signal": "coarser registration requiring refinement",
+        "mitigation": "Refine registration later; acceptable trade-off to reduce computation",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "172",
+            "page_pdf": 14,
+            "locator": "HighlightRemoval implementation detail",
+            "quote": "As an implementation detail, notice that the ASIFT registrations may be computed over small versions of the images.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "172",
+            "page_pdf": 14,
+            "locator": "HighlightRemoval implementation detail",
+            "quote": "Since this registration will be re\ufb01ned later, the loss of precision due to the subsampling is not a problem.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-011",
+        "claim_type": "precondition",
+        "statement": "Reasonable value for SIFT maximum allowed error parameter \u01eb is 1 (allowing an error of one pixel).",
+        "conditions": [],
+        "payload": {
+          "value": 1,
+          "unit": "pixel",
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "Section 3.1 SIFT Homographies / parameters paragraph",
+            "quote": "Reasonable values of these parameters are \u01eb = 1, meaning that we allow an error of one pixel in the position of the keypoints",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Set \u01eb = 1 in SIFT+RANSAC; expect keypoint residuals <1 pixel"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "precondition",
+        "statement": "Reasonable value for SIFT maximum allowed distance parameter m is one tenth of the diameter of the image; another meaningful value is m = \u221e to allow arbitrarily large deformations.",
+        "conditions": [],
+        "payload": {
+          "value": "one tenth of the diameter of the image (or \u221e)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "163",
+            "page_pdf": 5,
+            "locator": "Section 3.1 SIFT Homographies / parameters paragraph",
+            "quote": "m equal to one tenth of the diameter of the image, meaning that H is a small deformation. Another meaningful value is m = \u221e, which allows for arbitrarily large deformations.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Set m = image_diameter/10 (or \u221e) when filtering SIFT matches"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "empirical_result",
+        "statement": "ASIFT running time is about 10 times slower than SIFT.",
+        "conditions": [],
+        "payload": {
+          "value": "about 10 times slower",
+          "unit": null,
+          "comparator": "relative_to_SIFT"
+        },
+        "evidence_strength": "cited_work",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Section 3.2 ASIFT Homographies / paragraph 1",
+            "quote": "The only di\ufb00erence is in the running time (which is about 10 times slower), and the larger tilt factors which is able to recover (up to 40, according to [8]).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure ASIFT runtime and compare to SIFT; expect \u224810\u00d7 slower"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "empirical_result",
+        "statement": "ASIFT is able to recover homographies with larger tilt factors (authors cite 'up to 40' according to [8]); example shown with tilt 15 where SIFT fails.",
+        "conditions": [],
+        "payload": {
+          "value": 40,
+          "unit": null,
+          "comparator": "up_to"
+        },
+        "evidence_strength": "cited_work",
+        "origin": "cited_from_other_work",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Section 3.2 ASIFT Homographies / paragraph 1",
+            "quote": "the larger tilt factors which is able to recover (up to 40, according to [8])",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 6 caption",
+            "quote": "Deforming the image domain by a homography, or by another smooth transformation, is a particular case of irregular sampling",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Test ASIFT on increasing tilt; expect recoverability up to 40 (per [8])"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "convention",
+        "statement": "Preferred spline interpolation choices are n = \u22123 (bicubic interpolation) for speed and n = 7 for a compromise between accuracy and ringing artifacts.",
+        "conditions": [],
+        "payload": {
+          "value": "n = \u22123 or n = 7",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "165",
+            "page_pdf": 7,
+            "locator": "Section 3.3 Irregular Sampling using Splines / paragraph",
+            "quote": "Our preferred choices are n = \u22123 (bicubic interpolation) for speed and n = 7 for a good compromise between accuracy and ringing artifacts.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Use spline order \u22123 for speed or 7 for accuracy when resampling by homography"
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "convention",
+        "statement": "LocalWeight uses a square neighborhood R(x) of side 100 pixels to compute local weights for denoising.",
+        "conditions": [],
+        "payload": {
+          "value": 100,
+          "unit": "pixels",
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Burst Denoising / LocalWeight definition",
+            "quote": "where R(x) denotes a square neighborhood of side 100 pixels centered around x,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "169",
+            "page_pdf": 11,
+            "locator": "Burst Denoising / LocalWeight formula",
+            "quote": "LocalWeight(I, x) := \\int_{R(x)} |\\nabla\\overline{I}(x + y)| dy",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute LocalWeight over 100\u00d7100 pixel square window"
+      },
+      {
+        "claim_key": "C-017",
+        "claim_type": "convention",
+        "statement": "Default sharpening iterations in the implementation is 3.",
+        "conditions": [],
+        "payload": {
+          "value": 3,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "168",
+            "page_pdf": 10,
+            "locator": "Section 3.6 Inverse Heat Equation / last sentence",
+            "quote": "In our program, by default we perform 3 iterations which is a safe value.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run 3 iterations of inverse-heat sharpening by default"
+      },
+      {
+        "claim_key": "C-018",
+        "claim_type": "empirical_result",
+        "statement": "In the Figure 5 registration example the counts shown were: Image A keypoints (2291); Image B keypoints (2324); SIFT matches (1357); RANSAC inliers (1203).",
+        "conditions": [
+          {
+            "variable": "example_figure",
+            "operator": "equals",
+            "value": "Figure 5 registration example",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 overlay/caption",
+            "quote": "Image A keypoints (2291)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 overlay/caption",
+            "quote": "Image B keypoints (2324)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 overlay/caption",
+            "quote": "SIFT matches (1357)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "164",
+            "page_pdf": 6,
+            "locator": "Figure 5 overlay/caption",
+            "quote": "RANSAC inliers (1203)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Reproduce registration example and count keypoints/matches/inliers"
+      },
+      {
+        "claim_key": "C-019",
+        "claim_type": "empirical_result",
+        "statement": "Example output of BurstSegmentation for a 32-image real-life sequence produced burst start indices {1, 11, 18, 24}.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "equals",
+            "value": "Figure 17 example with 32 images",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "175",
+            "page_pdf": 17,
+            "locator": "Figure 17 caption/overlay",
+            "quote": "The output of the algorithm is the set of indices {1, 11, 18, 24}",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run BurstSegmentation on same 32-image sequence and expect indices {1,11,18,24}"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-011",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The SIFT epsilon value of 1 pixel is a parameter, but no closed-vocabulary id represents SIFT keypoint residual error.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The SIFT m parameter (image diameter/10 or infinity) has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "ASIFT runtime relative to SIFT is a runtime comparison with no matching vocabulary variable.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Recoverable tilt up to 40 is a cited capability with no matching vocabulary metric.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-015",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Spline order choices are implementation conventions with no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-016",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "LocalWeight neighborhood side of 100 pixels has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-017",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "Default sharpening iteration count of 3 has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-018",
+        "target_id": "VAR-000018",
+        "relation": "diagnostic_reference",
+        "rationale": "The Figure 5 RANSAC inlier and keypoint counts are detection-count style outputs, loosely related to detected count, but the source's counts are not patch counts.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-019",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Burst start indices for a 32-image sequence have no matching vocabulary id.",
+        "confidence": 0.3
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-011"
+        ],
+        "rule_sketch": "If SIFT+RANSAC is run with epsilon set to 1, then keypoint residuals should be below 1 pixel for accepted matches.",
+        "scope": "SIFT homography estimation as described in the source",
+        "notes": "Numeric threshold with explicit condition (epsilon=1) stated by authors; the source describes it as reasonable, not as a validated accuracy requirement."
+      },
+      {
+        "claim_keys": [
+          "C-017"
+        ],
+        "rule_sketch": "If sharpening is run with default settings, then perform 3 iterations.",
+        "scope": "Inverse heat sharpening in the source implementation",
+        "notes": "Default value only; no threshold condition on image quality given."
+      },
+      {
+        "claim_keys": [
+          "C-016"
+        ],
+        "rule_sketch": "If LocalWeight is computed for burst denoising, then use a square neighborhood of side 100 pixels centered at each pixel.",
+        "scope": "BurstDenoising local weight computation",
+        "notes": "Parameter value stated as definition, not a threshold."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "sift_keypoint_residual_px",
+        "kind": "metric",
+        "unit": "pixel",
+        "rationale": "Source defines SIFT epsilon as a per-keypoint position error tolerance in pixels, not represented in the closed list."
+      },
+      {
+        "name": "burst_segmentation_corner_displacement_ratio",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "BurstSegmentation tests corner displacement relative to total image size with a 10% threshold."
+      },
+      {
+        "name": "homography_tilt_factor",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "BurstSegmentation and ASIFT use tilt factor with threshold 1.03 and recoverable up to 40."
+      },
+      {
+        "name": "burst_start_indices",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Burst segmentation outputs a list of burst start indices, not covered by the closed list."
+      },
+      {
+        "name": "asift_runtime_ratio_vs_sift",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Source reports ASIFT about 10 times slower than SIFT."
+      },
+      {
+        "name": "spline_order",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Irregular sampling depends on a spline order n from a discrete set."
+      },
+      {
+        "name": "local_weight_neighborhood_side_px",
+        "kind": "variable",
+        "unit": "pixel",
+        "rationale": "BurstDenoising uses a square neighborhood side of 100 pixels."
+      },
+      {
+        "name": "sharpening_iterations",
+        "kind": "variable",
+        "unit": "iterations",
+        "rationale": "Default sharpening iteration count of 3 is a source-specific parameter."
+      }
+    ],
+    "operational_summary": "The source (SRC-000032, journal article, method and tool) presents an IPOL-hosted ANSI C pipeline that builds one clean, high-resolution image of a painting from many noisy photographs. Its components are burst segmentation, burst denoising with SIFT registration and local weighting, highlight removal with ASIFT, midway histogram normalization, Poisson reconstruction and sharpening. Assumptions include same-painting images, consecutive bursts, and a pinhole model where images of a planar object differ by a homography. Reported thresholds include SIFT epsilon=1 pixel, BurstSegmentation corner displacement under 10%, tilt factor under 1.03, and bottom-row homography elements under 1e-4. Empirical claims are limited: ASIFT is about 10 times slower than SIFT, tilt recoverable up to 40 (cited), and single-example keypoint and burst counts. No vocabulary id matches most parameters, so most links are null. Several source quantities lack closed-vocabulary ids and are proposed as new vocabulary. No results with uncertainty or baselines are reported."
+  }
+}

@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000068",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "dataset",
+      "tool",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Existing worked examples for CIEDE2000 are insufficient to uncover implementation errors; software implementations must be extensively tested and validated.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction, abstract",
+          "quote": "it is important to verify that software implementations for computing color differences based on the new formula are extensively tested prior to their deployment.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction, abstract",
+          "quote": "these worked examples are a small set and do not adequately test the implementation of the CIEDE2000 formula.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "computational aspects of the CIEDE2000 equations",
+      "mathematical aspects of the CIEDE2000 equations",
+      "software implementation testing and validation"
+    ],
+    "scope_out": [
+      "psychophysical evaluation of the formula",
+      "improving perceptual uniformity",
+      "defining domain of applicability"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [
+        {
+          "name": "Supplemental CIEDE2000 test data (Table 1)",
+          "details": "A comprehensive set of CIELAB pairs provided to exercise components of the CIEDE2000 equations not covered by original worked examples.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Table 1 (paragraph introducing)",
+              "quote": "Table 1 provides a set of supplemental test data against which implementations of the CIEDE2000 color-difference formula may be tested.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Microsoft Excel implementation",
+          "details": "Microsoft Excel implementation of the CIEDE2000 color-difference formula provided by the authors for validation purposes.",
+          "evidence": [
+            {
+              "page_printed": "22",
+              "page_pdf": 2,
+              "locator": "Contributions (paragraph 2)",
+              "quote": "we provide implementations of the CIEDE2000 color-difference formula in Microsoft Excel and MATLAB.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "MATLAB implementation",
+          "details": "MATLAB implementation of the CIEDE2000 color-difference formula provided by the authors for validation purposes; test data and scripts available online.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Supplemental data availability",
+              "quote": "The data are also available electronically at the first author\u0019s website5 along with Microsoft Excel and MATLAB implementations.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [],
+    "symbols": [],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_validate_ciede2000",
+        "name": "Validate CIEDE2000 implementation",
+        "purpose": "Test and confirm correctness of a software implementation of the CIEDE2000 color-difference formula",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Obtain the supplemental test data and reference implementations provided by the authors",
+            "inputs": [
+              "Supplemental test data",
+              "Microsoft Excel and MATLAB implementations (authors')"
+            ],
+            "outputs": [
+              "Local copies of test data and reference scripts"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Access to the first author\u2019s website or the supplemental data accompanying the article"
+            ],
+            "evidence": [
+              {
+                "page_printed": "22",
+                "page_pdf": 2,
+                "locator": "THE CIEDE2000 COLOR-DIFFERENCE FORMULA / contributions",
+                "quote": "First, we provide a comprehensive set of data for testing software implementations of the CIEDE2000 color-difference equation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Run the implementation on the original worked examples from the CIE Technical Report and on the supplemental data",
+            "inputs": [
+              "Original worked examples (CIE Technical Report)",
+              "Supplemental test data"
+            ],
+            "outputs": [
+              "Computed \u0394E00 results for both sets"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Implementation ready to compute \u0394E00 for given CIELAB pairs"
+            ],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "Abstract / intent",
+                "quote": "The test data, Microsoft Excel spreadsheets, and MATLAB scripts for evaluating the CIEDE2000 color difference are made available at the first author\u2019s website.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Verify symmetry by interchanging the two input color samples and confirming \u0394E00 is unchanged",
+            "inputs": [
+              "Pair of CIELAB samples"
+            ],
+            "outputs": [
+              "Symmetry verification result (\u0394E00 unchanged)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Computed \u0394E00 for both orderings of each pair"
+            ],
+            "evidence": [
+              {
+                "page_printed": "25",
+                "page_pdf": 5,
+                "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+                "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Check implementation behavior on cases designed to exercise hue and chroma sign, arctangent quadrant, and mean-hue boundary cases using the labeled CIELAB pairs in Table 1",
+            "inputs": [
+              "Labeled CIELAB pairs 1\u201334 from Table 1"
+            ],
+            "outputs": [
+              "Pass/fail per labeled test identifying issues in hue/chroma sign, arctangent, mean-hue handling"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Table 1 data loaded and accessible"
+            ],
+            "evidence": [
+              {
+                "page_printed": "22",
+                "page_pdf": 2,
+                "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / items 1\u20133",
+                "quote": "The CIELAB pairs labeled 1\u20133 test that the true chroma difference  in Eq. (9) and the hue difference  in Eq. (11) should be computed as signed differences.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compare numerical results to authors' reference values to at least four decimal places and investigate any discrepancies",
+            "inputs": [
+              "Computed \u0394E00",
+              "Reference \u0394E00 from authors' data (Table 1 or electronic files)"
+            ],
+            "outputs": [
+              "Report of any discrepancies and potential implementation errors"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Implementation numeric precision sufficient to compare four decimal places"
+            ],
+            "evidence": [
+              {
+                "page_printed": "25",
+                "page_pdf": 5,
+                "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 7",
+                "quote": "The values given in Table 1 are listed up to four decimal places.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 2,
+            "locator": "THE CIEDE2000 COLOR-DIFFERENCE FORMULA / contributions",
+            "quote": "Second, we provide implementations of the CIEDE2000 color-difference formula in Microsoft Excel and MATLAB.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "kL, kC, kH (parametric weighting factors)",
+        "value": 1,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [],
+        "rationale_quote": "For these and all other numerical/graphical \u0394E00 values reported in this article, we set the parametric weighting factors to unity (i.e., kL = kC = kH = 1).",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 6,
+            "locator": "DISCONTINUITIES IN THE CIEDE2000 COLOR-DIFFERENCE FORMULA / empirical values",
+            "quote": "For these and all other numerical/graphical  \u0394E00 values reported in this article, we set the parametric weighting factors to unity (i.e., kL = kC = kH = 1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Precision of reference test values",
+        "value": "four decimal places",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "The values given in Table 1 are listed up to four decimal places.",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 7",
+            "quote": "The values given in Table 1 are listed up to four decimal places.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Test set should include large color differences",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "it is preferable that data for testing software implementations should include at least a few large color differences",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 5",
+            "quote": "it is preferable that data for testing software implementations should include at least a few large color differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Symmetry test (interchange samples)",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+            "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "nr_test_symmetry",
+        "modality": "should",
+        "text_quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+        "applies_when": [],
+        "test_method": "Compute \u0394E00 for pair (1,2) and for pair (2,1) and compare equality",
+        "acceptance_criterion": "\u0394E00(1,2) == \u0394E00(2,1)",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+            "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_include_large_differences",
+        "modality": "should",
+        "text_quote": "it is preferable that data for testing software implementations should include at least a few large color differences",
+        "applies_when": [],
+        "test_method": "Include test pairs with large \u0394E*ab values and verify implementation behavior",
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 5",
+            "quote": "it is preferable that data for testing software implementations should include at least a few large color differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_precision_check",
+        "modality": "should",
+        "text_quote": "The values given in Table 1 are listed up to four decimal places.",
+        "applies_when": [],
+        "test_method": "Compare implementation outputs to reference values to four decimal places",
+        "acceptance_criterion": "No unexplained discrepancies in the fourth decimal place",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 7",
+            "quote": "The values given in Table 1 are listed up to four decimal places.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Symmetry of \u0394E00",
+        "comparator": "==",
+        "threshold": "equal",
+        "unit": null,
+        "condition": "For each test pair, \u0394E00(L1,a1,b1; L2,a2,b2) equals \u0394E00(L2,a2,b2; L1,a1,b1).",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+            "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Reference numeric agreement",
+        "comparator": "==",
+        "threshold": "match to four decimal places",
+        "unit": null,
+        "condition": "Implementation \u0394E00 values should match the reference table values to four decimal places",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 7",
+            "quote": "The values given in Table 1 are listed up to four decimal places.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Maximum discontinuity for pairs within 5 \u0394E*ab",
+        "comparator": "<",
+        "threshold": "0.2734",
+        "unit": null,
+        "condition": "For colors within 5 CIELAB \u0394E*ab units, the discontinuity in \u0394E00 should be below the stated bound",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "Discontinuities / empirical bound",
+            "quote": "Thus the plot corresponding to R = 2.5 in Fig. 6 also represents the maximal discontinuity as a function of hue. Globally, for colors that are within 5 CIELAB \u0394E*ab units from each other, the discontinuity in CIEDE2000 color-difference \u0394E00 is under 0.2734.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "maximum discontinuity magnitude in \u0394E00 for chroma R values (0.5,1.0,1.5,2.0,2.5)",
+        "value": "0.0119, 0.0465, 0.1025, 0.1786, 0.2734",
+        "unit": null,
+        "condition": "mean hue at 143\u00b0; parametric weighting factors kL=kC=kH=1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 7,
+            "locator": "PDF p.7 paragraph beginning \"From the plots in Figs. 3 and 4\"",
+            "quote": "For the chosen chroma (R) values of 0.5, 1.0, 1.5, 2.0, and 2.5 the maximum values of the discontinuity magnitude (i.e., its value at 143\u00b0) are 0.0119, 0.0465, 0.1025, 0.1786, and 0.2734, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "upper bound on \u0394E00 discontinuity for colors within 5 CIELAB \u0394E*ab units",
+        "value": "under 0.2734",
+        "unit": null,
+        "condition": "colors within 5 CIELAB \u0394E*ab units from each other; kL=kC=kH=1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "PDF p.9 paragraph beginning \"For general applications\"",
+            "quote": "for colors that are within 5 CIELAB  \u0304E*ab units from each other, the discontinuity in CIEDE2000 color-difference  \u0304E00 is under 0.2734.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "maximum discontinuity magnitude in rotation term (RT) for configuration of Fig.7",
+        "value": "0.0309",
+        "unit": null,
+        "condition": "configuration of Fig.7; chroma R = 3.3; kL=kC=kH=1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "PDF p.8 paragraph beginning \"Figure 8 shows plots\"",
+            "quote": "For R  = 3.3 the maximum value of the discontinuity magnitude in the rotation term  \u0304 for this configuration is 0.0309.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "example \u0394E00 value from supplemental test data (Table I, pair 1)",
+        "value": "2.0425",
+        "unit": null,
+        "condition": "CIELAB pair labeled 1 in Table I (reference/sample unspecified beyond table row)",
+        "dataset_ref": "Table I (supplemental test data)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table I, first data row, column \"\u0394E00\"",
+            "quote": "2.0425",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": [
+      {
+        "description": "CIE Technical Report and Luo et al. descriptions disagree for boundary case when absolute difference between modified hue angles is exactly 180\u00b0.",
+        "evidence_a": {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "PDF p.3 notes point 5",
+          "quote": "The de\ufb01ned \u201cboundary cases\u201d for the computation of the mean hue in Eq. (14) are classi\ufb01ed differently in the CIE Technical Report1 and in the article by Luo, Cui, and Rigg.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "PDF p.3 notes point 5 continuation",
+          "quote": "Their descriptions do not agree for the (rather rare) case when the absolute difference between the modi\ufb01ed hue angles is exactly 180\u00b0.",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The CIEDE2000 formula is based on the CIELAB color space.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 2,
+            "locator": "THE CIEDE2000 COLOR-DIFFERENCE FORMULA / first paragraph",
+            "quote": "The CIEDE2000 color-difference formula is based on the CIELAB color space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The definition of the modified hue h'_i uses a four-quadrant arctangent; when b*_i = a'_i = 0 the modified hue is defined as zero.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 1",
+            "quote": "The definition of the modified hue h_i in Eq. (7) uses a four-quadrant arctangent.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 1",
+            "quote": "For the case where b*_i = a'_i = 0, the modified hue is indeterminate and we have defined it as zero,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The chroma difference \u0394C' and the hue difference \u0394H' should be computed as signed differences (not absolute values).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 2",
+            "quote": "The chroma difference \u0394C' in Eq. (9) and the hue difference \u0394H' in Eq. (11) should be computed as signed differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "In signed-difference expressions the subscript 1 represents the reference color from which signed differences are computed to sample 2.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 6",
+            "quote": "Our notation assumes that the subscript 1 represents the reference color from which these signed differences are computed to the sample 2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For numerical/graphical evaluations in the article the parametric weighting factors were set to unity (kL = kC = kH = 1).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 6,
+            "locator": "DISCONTINUITIES IN THE CIEDE2000 COLOR-DIFFERENCE FORMULA / paragraph",
+            "quote": "For these and all other numerical/graphical  \u0394E00 values reported in this article, we set the parametric weighting factors to unity (i.e., kL = kC = kH = 1).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Symmetry under swapping the two input CIELAB colors",
+        "behavior": "\u0394E00(L*1,a*1,b*1; L*2,a*2,b*2) equals \u0394E00(L*2,a*2,b*2; L*1,a*1,b*1)",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+            "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "22",
+            "page_pdf": 2,
+            "locator": "Equation (1) and surrounding text",
+            "quote": "we denote the CIEDE2000 color difference between them as follows",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Rotation term RT is zero when \u0394C' = 0",
+        "behavior": "RT term evaluates to zero if \u0394C' equals zero",
+        "evidence": [
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "Section 'Discontinuity in Hue-Difference Computation' paragraph",
+            "quote": "It is clear that this term is zero when  \u0394C'  = 0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Applicability domain",
+        "effect": "The CIEDE2000 color-difference equations are intended for small color differences only.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 5",
+            "quote": "Though the CIEDE2000 color-difference equations are only applicable for small color differences,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Computation of mean hue (h' bar) from h'_1 and h'_2",
+        "effect": "Mean hue is a discontinuous function; small perturbations near 180\u00b0 difference can change mean hue by approximately 180\u00b0.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 6,
+            "locator": "Section 'Discontinuity Due to Mean Hue Computation' opening",
+            "quote": "A discontinuity arises in the \u0394E00 difference due to the process used in Eq. (14) for the computation of mean hue h' from the modified hue angles",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "26",
+            "page_pdf": 6,
+            "locator": "Eq. (25) derivation end",
+            "quote": "Thus a small perturbation \u03b5 in one of the hue angles produces a change of approximately 180\u00b0 in the mean hue.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Computation of hue difference \u0394h' when modified hues are near 180\u00b0 apart",
+        "effect": "\u0394h' has a discontinuity of 360\u00b0 which implies a sign reversal in \u0394H' via sin(\u0394h'/2).",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "Section 'Discontinuity in Hue-Difference Computation' opening",
+            "quote": "a discontinuity also arises in the computation of hue difference in Eq. (10).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "Section 'Discontinuity in Hue-Difference Computation' later paragraph",
+            "quote": "illustrating the discontinuity of 360\u00b0. This in turn implies a discontinuity of 180\u00b0 in \u0394h'/2, which corresponds to a sign reversal in sin(\u0394h'/2)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Mean hue near 0\u00b0/360\u00b0",
+        "effect": "There is an extremely small discontinuity in the \u0394 term at 0/360\u00b0 (described as negligible).",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "Section 'Discontinuity Due to Hue Rollover at 360\u00b0' opening",
+            "quote": "From a mathematical perspective, there is also another discontinuity in  \u0394 term in Eq. (16) at a mean hue of 0/360 degrees because this term is not invariant to shifts of 360\u00b0",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "28",
+            "page_pdf": 8,
+            "locator": "Section 'Discontinuity Due to Hue Rollover at 360\u00b0' following sentence",
+            "quote": "The break at this discontinuity is, however, extremely small,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use in analysis requiring derivatives (Taylor series or gradient-based optimization)",
+        "effect": "The discontinuities in \u0394E00 preclude use of the formula where continuity of the function and its first derivative is required.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "IMPLICATIONS OF DISCONTINUITIES IN \u0394E00 paragraph",
+            "quote": "the discontinuities do preclude the use of the formula in analysis based on Taylor series approximations and in design techniques using gradient based optimization,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Colors within 5 CIELAB \u0394E*ab units from each other",
+        "effect": "Maximum empirical discontinuity in \u0394E00 is under 0.2734.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "Paragraph bounding maximum discontinuity",
+            "quote": "for colors that are within 5 CIELAB \u0394E*ab units from each other, the discontinuity in CIEDE2000 color-difference \u0394E00 is under 0.2734.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "recommendation",
+        "statement": "Implementations should explicitly test symmetry by interchanging the two input color sets and verifying \u0394E00 is unchanged.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 5,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / item 4",
+            "quote": "It is recommended that implementations of the formula should explicitly test this by interchanging the two sets of data between which color differences are computed and verifying that color differences are unchanged in this process.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Swap input order and assert \u0394E00(inputA,inputB)==\u0394E00(inputB,inputA)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "procedure_hint",
+        "statement": "For the case b*_i = a'_i = 0, define the modified hue h'_i as zero.",
+        "conditions": [
+          {
+            "variable": "a'_i, b*_i",
+            "operator": "==",
+            "value": 0,
+            "free_text": "when both are zero"
+          }
+        ],
+        "payload": {
+          "value": 0,
+          "unit": "degrees",
+          "comparator": "=="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 1",
+            "quote": "For the case where b*_i = a'_i = 0, the modified hue is indeterminate and we have defined it as zero,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "If a'_i==0 and b*_i==0 then set h'_i=0\u00b0"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "precondition",
+        "statement": "The chroma difference \u0394C' and the hue difference \u0394H' must be computed as signed differences, not absolute values.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 3,
+            "locator": "Notes item 2",
+            "quote": "The chroma difference \u0394C' in Eq. (9) and the hue difference \u0394H' in Eq. (11) should be computed as signed differences",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute \u0394C'=C'_2-C'_1 and \u0394H' per Eq.(11) preserving sign"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "For the configuration used, the maximal \u0394E00 discontinuity increases with chroma and for chroma R = 2.5 the maximum discontinuity is 0.2734.",
+        "conditions": [
+          {
+            "variable": "chroma R",
+            "operator": "==",
+            "value": "2.5",
+            "free_text": "as tested in Fig. 6"
+          }
+        ],
+        "payload": {
+          "value": 0.2734,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 7,
+            "locator": "Discussion of Fig. 6 maxima",
+            "quote": "For the chosen chroma (R) values of 0.5, 1.0, 1.5, 2.0, and 2.5 the maximum values of the discontinuity magnitude (i.e., its value at 143\u00b0) are 0.0119, 0.0465, 0.1025, 0.1786, and 0.2734, respectively.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute d\u0394E(h) for R=2.5 and verify max(d\u0394E)=0.2734"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "For colors within 5 CIELAB \u0394E*ab units of each other the discontinuity in \u0394E00 is under 0.2734.",
+        "conditions": [
+          {
+            "variable": "CIELAB \u0394E*ab between samples",
+            "operator": "<=",
+            "value": 5,
+            "free_text": "distance between samples"
+          }
+        ],
+        "payload": {
+          "value": 0.2734,
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "Paragraph bounding maximum discontinuity",
+            "quote": "for colors that are within 5 CIELAB \u0394E*ab units from each other, the discontinuity in CIEDE2000 color-difference \u0394E00 is under 0.2734.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "For all sample pairs with \u0394E*ab \u22645 evaluate \u0394E00 discontinuity <0.2734"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "If the samples are 1 CIELAB \u0394E*ab unit apart, the discontinuity magnitude is smaller than 0.0119.",
+        "conditions": [
+          {
+            "variable": "CIELAB \u0394E*ab between samples",
+            "operator": "==",
+            "value": 1,
+            "free_text": "distance between samples"
+          }
+        ],
+        "payload": {
+          "value": 0.0119,
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "29",
+            "page_pdf": 9,
+            "locator": "Paragraph on practical magnitude",
+            "quote": "If the samples are 1 \u0394E*ab unit apart, the discontinuity magnitude is smaller than 0.0119,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "For sample pairs with \u0394E*ab =1 evaluate \u0394E00 discontinuity <0.0119"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "recommendation",
+        "statement": "Supplemental test data (Table 1) and provided Excel/MATLAB implementations enable more comprehensive testing beyond original worked examples.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 2,
+            "locator": "Abstract / last sentences",
+            "quote": "The test data, Microsoft Excel spreadsheets, and MATLAB scripts for evaluating the CIEDE2000 color difference are made available at the \ufb01rst author\u2019s website.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "22",
+            "page_pdf": 2,
+            "locator": "SUPPLEMENTAL TEST DATA FOR CIEDE2000 EQUATIONS / first sentence",
+            "quote": "Table 1 provides a set of supplemental test data against which implementations of the CIEDE2000 color-difference formula may be tested.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Use Table 1 and provided code to validate implementations beyond original worked examples"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Symmetry test of \u0394E00 is an implementation check with no matching vocabulary variable.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Modified hue zero-definition concerns internal formula computation not represented in the closed vocabulary.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Signed-difference requirement for \u0394C' and \u0394H' has no matching vocabulary entry.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": "VAR-000051",
+        "relation": "refines",
+        "rationale": "The 0.2734 discontinuity bound relates to \u0394E00 magnitude, which is only loosely related to the delta_e00_p95 metric, so the link is partial.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The record reports \u0394E00 discontinuity, not a cross-validated mean \u0394E00, so the variable is only a loose analogue.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Discontinuity at a 1 \u0394E*ab separation has no matching vocabulary entry.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "Provision of supplemental test data and implementations motivates validation beyond worked examples, with no matching vocabulary variable.",
+        "confidence": 0.4
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-005"
+        ],
+        "rule_sketch": "For each sample pair with CIELAB \u0394E*ab <= 5, assert the \u0394E00 discontinuity is < 0.2734.",
+        "scope": "Applies only to colors within 5 CIELAB \u0394E*ab units of each other, as stated in the source.",
+        "notes": "Threshold and condition are explicit in the record; the vocabulary has no discontinuity metric, so this rule cannot be bound to an existing id."
+      },
+      {
+        "claim_keys": [
+          "C-006"
+        ],
+        "rule_sketch": "For sample pairs with \u0394E*ab = 1, assert the \u0394E00 discontinuity magnitude is < 0.0119.",
+        "scope": "Applies only to pairs exactly 1 CIELAB \u0394E*ab unit apart as stated in the source.",
+        "notes": "Source wording says 'if the samples are 1 unit apart'; the strict equality condition is taken as written."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "deltae00_discontinuity",
+        "kind": "metric",
+        "unit": "delta_e00",
+        "rationale": "Source reports maximum discontinuity magnitude in \u0394E00 for given chroma and \u0394E*ab separation, which no closed-vocabulary id covers."
+      },
+      {
+        "name": "deltae_ab_separation",
+        "kind": "variable",
+        "unit": "delta_eab",
+        "rationale": "Source conditions discontinuity bounds on CIELAB \u0394E*ab distance between samples, which is absent from the closed list."
+      },
+      {
+        "name": "chroma_R",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source reports discontinuity values for chroma R values 0.5 to 2.5 and 3.3, with no vocabulary id."
+      },
+      {
+        "name": "mean_hue_angle",
+        "kind": "variable",
+        "unit": "degrees",
+        "rationale": "Source discusses mean hue computation and discontinuities at 143 degrees and 0/360 degrees, which lacks a vocabulary id."
+      }
+    ],
+    "operational_summary": "Source SRC-000068 is a journal article providing supplemental CIEDE2000 test data (Table 1, pairs 1 to 34), Microsoft Excel and MATLAB reference implementations, and recommended validation procedures including symmetry tests, signed-difference checks, and four-decimal precision comparison. It states that \u0394E00 has discontinuities: maximum magnitudes for chroma R 0.5 to 2.5 are 0.0119 to 0.2734, a discontinuity under 0.2734 holds for colors within 5 \u0394E*ab, and under 0.0119 for 1 \u0394E*ab. The authors state the formula is intended for small color differences only, and that discontinuities preclude use in Taylor-series or gradient-based optimization. Parametric weights were set to kL=kC=kH=1. The source also notes an unresolved boundary-case disagreement between the CIE Technical Report and Luo et al. at exactly 180 degrees. None of the discontinuity metrics map to the closed vocabulary, so most links are diagnostic only."
+  }
+}

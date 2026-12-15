@@ -255,12 +255,17 @@ def call_openrouter_structured(
         "X-Title": "Metron CSK v2 Distiller",
     }
     last_err = ""
-    for attempt in range(4):
+    for attempt in range(6):
         with httpx.Client(timeout=timeout) as client:
             resp = client.post(OPENROUTER_CHAT_URL, json=dict(payload), headers=headers)
         if resp.status_code in (429, 502, 503, 504):
             last_err = f"HTTP {resp.status_code}: {resp.text[:300]}"
-            time.sleep(2.0 * (attempt + 1))
+            retry_after = resp.headers.get("Retry-After")
+            if retry_after and retry_after.isdigit():
+                delay = min(60.0, float(retry_after))
+            else:
+                delay = min(60.0, 3.0 * (2**attempt))
+            time.sleep(delay)
             continue
         if resp.status_code >= 400:
             raise RuntimeError(f"OpenRouter HTTP {resp.status_code}: {resp.text[:400]}")
@@ -292,21 +297,39 @@ def _invoke_with_cache(
     ).hexdigest()
 
     cache_file = (cache_dir / f"{cache_key}.json") if cache_dir is not None else None
+    def _parse_choice_json(resp: Mapping[str, Any]) -> dict[str, Any]:
+        choices = resp.get("choices")
+        if not choices:
+            raise ValueError(f"Missing choices in response: {str(resp)[:200]}")
+        c = choices[0]
+        cnt = (c.get("message") or {}).get("content")
+        if cnt is None:
+            raise ValueError(f"Empty content (finish_reason={c.get('finish_reason')!r})")
+        parsed = json.loads(cnt) if isinstance(cnt, str) else cnt
+        if not isinstance(parsed, Mapping):
+            raise ValueError(f"Expected JSON object, got {type(parsed).__name__}")
+        return dict(parsed)
+
     t0 = time.monotonic()
     cache_hit = False
     if cache_file is not None and cache_file.is_file():
         raw_resp = dict(json.loads(cache_file.read_text(encoding="utf-8")))
         cache_hit = True
+        parsed_json = _parse_choice_json(raw_resp)
     else:
         raw_resp = transport(payload)
-        if cache_file is not None:
-            cache_file.parent.mkdir(parents=True, exist_ok=True)
-            cache_file.write_text(json.dumps(raw_resp, ensure_ascii=False), encoding="utf-8")
+        try:
+            parsed_json = _parse_choice_json(raw_resp)
+        except (ValueError, json.JSONDecodeError):
+            bumped_payload = dict(payload)
+            bumped_payload["max_tokens"] = min(int(payload.get("max_tokens", 16384)) * 2, 65536)
+            raw_resp = transport(bumped_payload)
+            parsed_json = _parse_choice_json(raw_resp)
     latency_ms = (time.monotonic() - t0) * 1000.0
 
-    choice = raw_resp["choices"][0]
-    content = choice["message"]["content"]
-    parsed_json = json.loads(content) if isinstance(content, str) else dict(content)
+    if not cache_hit and cache_file is not None:
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(raw_resp, ensure_ascii=False), encoding="utf-8")
 
     usage = raw_resp.get("usage", {}) or {}
     comp_details = usage.get("completion_tokens_details", {}) or {}
@@ -385,6 +408,11 @@ def distill_document(
     def _supports_temp(mid: str) -> bool:
         return caps[mid].supports_temperature if mid in caps else False
 
+    def _reasoning_for(mid: str, effort: str | None) -> str | None:
+        if mid in caps and not caps[mid].supports_reasoning:
+            return None
+        return effort
+
     # Pass 1: Modules A..D, then E (receiving A..D)
     modules_data: dict[str, Any] = {}
     for mod in ("A", "B", "C", "D", "E"):
@@ -404,7 +432,7 @@ def distill_document(
             max_tokens=config.max_tokens,
             restricted_license=config.restricted_license,
             supports_temperature=_supports_temp(config.extractor_model),
-            reasoning_effort=config.p1_reasoning_effort,
+            reasoning_effort=_reasoning_for(config.extractor_model, config.p1_reasoning_effort),
         )
         parsed, rec = _invoke_with_cache(
             source_id=prepared.source_id,
@@ -513,7 +541,7 @@ def distill_document(
             max_tokens=config.max_tokens,
             restricted_license=config.restricted_license,
             supports_temperature=_supports_temp(config.arbitrator_model),
-            reasoning_effort=config.p2_reasoning_effort,
+            reasoning_effort=_reasoning_for(config.arbitrator_model, config.p2_reasoning_effort),
         )
         arb_verdict, p2b_rec = _invoke_with_cache(
             source_id=prepared.source_id,
@@ -540,7 +568,7 @@ def distill_document(
         max_tokens=config.max_tokens,
         restricted_license=config.restricted_license,
         supports_temperature=_supports_temp(synth_model),
-        reasoning_effort=config.p1_reasoning_effort,
+        reasoning_effort=_reasoning_for(synth_model, config.p1_reasoning_effort),
     )
     mod_f, p3_rec = _invoke_with_cache(
         source_id=prepared.source_id,

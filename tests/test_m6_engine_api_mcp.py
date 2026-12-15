@@ -100,7 +100,8 @@ def test_http_api_requires_auth_and_runs_reference_workflow() -> None:
         json={"session_id": sid, "plan_id": plan_id},
     )
     assert r_val.status_code == 200
-    assert r_val.json()["verdict"] == "valid"
+    # No facts observed yet: safety rules are unknown, so the plan is inconclusive (fail-closed).
+    assert r_val.json()["verdict"] == "inconclusive"
 
     # 4. Observe, check step, next actions
     client.post(
@@ -120,9 +121,20 @@ def test_http_api_requires_auth_and_runs_reference_workflow() -> None:
                 "delta_e00_p95": 1.4,
                 "uniformity_delta_l_max": 2.1,
                 "exposure_homogeneity_max_rel_err": 1e-8,
+                "saturated": False,
+                "kish_effective_sample_size": 20.0,
+                "jacobian_min_det": 1.0,
+                "dolp_max": 0.5,
             },
         },
     )
+    r_val2 = client.post(
+        "/v1/tools/csk_validate_plan",
+        headers=headers,
+        json={"session_id": sid, "plan_id": plan_id},
+    )
+    assert r_val2.json()["verdict"] == "valid"
+
     r_next = client.post(
         "/v1/tools/csk_next_actions",
         headers=headers,
@@ -266,3 +278,48 @@ def test_mcp_server_registers_all_16_csk_tools() -> None:
     }
     assert expected <= names
     assert len(names) == 16
+
+
+def test_check_step_and_validate_plan_fail_closed_on_unknown_safety_rule() -> None:
+    """Regression (audit C3): unevaluable safety rules must never yield allowed/valid."""
+    from metron_csk.logic import RuleScope
+
+    engine, auth, backend = _build_stack()
+    app = create_http_app(engine, auth)
+    client = TestClient(app)
+    token = client.post(
+        "/v1/auth/login",
+        json={"username": "lab_agent", "password": "secret", "client_id": "cam_cal_desktop"},
+    ).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    sid = client.post(
+        "/v1/tools/csk_open_session",
+        headers=headers,
+        json={"app_id": "camera_calibration", "app_version": "0.1.0"},
+    ).json()["session_id"]
+    plan_id = client.post(
+        "/v1/tools/csk_plan", headers=headers, json={"session_id": sid, "target_id": "GOL-000001"}
+    ).json()["plan_id"]
+
+    # No facts observed: every safety rule is unknown (on_unknown=block/ask).
+    rules = [
+        e
+        for e in backend.list_entities(
+            backend._sessions[sid].exposure_ctx, kind="rule", include_unredacted_internal=True
+        )
+        if e["body"]["scope"] in (RuleScope.SAFETY.value, "precondition")
+    ]
+    assert rules, "reference bundle must contain safety rules"
+
+    chk = client.post(
+        "/v1/tools/csk_check_step",
+        headers=headers,
+        json={"session_id": sid, "step_id": "s01_load", "plan_id": plan_id},
+    ).json()
+    assert chk["allowed"] is False
+    assert chk["blocking_rules"]
+
+    val = client.post(
+        "/v1/tools/csk_validate_plan", headers=headers, json={"session_id": sid, "plan_id": plan_id}
+    ).json()
+    assert val["verdict"] != "valid"

@@ -1,0 +1,223 @@
+{
+  "item_verdicts": [
+    {
+      "item_ref": "module_a.problem.evidence[0]",
+      "verdict": "supported",
+      "reason": "Abstract quote matches the three-fold objective verbatim (ligature-free rendering aside).",
+      "checked_page": 1
+    },
+    {
+      "item_ref": "module_a.problem.evidence[1]",
+      "verdict": "supported",
+      "reason": "Equation text \u02c6f(X)=BW appears on p.2 under Empirical Risk as quoted.",
+      "checked_page": 2
+    },
+    {
+      "item_ref": "module_a.setup.targets[0]",
+      "verdict": "supported",
+      "reason": "918 values, 789 regularly sampled RGB and 189 neutral samples stated verbatim.",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_a.setup.illumination[1]",
+      "verdict": "wrong_locator",
+      "reason": "Sollux-lamp D50 statement is on p.4 under Perceptual Experimental Details; record quote is accurate but the 'approx D50' name is a paraphrase, not a source label.",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_a.setup.datasets[2]",
+      "verdict": "wrong_origin",
+      "reason": "Cross-validation set of 12 points is described on p.5 as a proposed/used selection set, but the record treats it as a test dataset with n=12; source evaluates selection on it, not an independent test.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_b.equations eq:laplacian_quadratic",
+      "verdict": "wrong_value",
+      "reason": "Source p.2 writes the Laplacian quadratic form with a normalizing factor 1/sum_{i,j} E_ij before the double sum; the record drops this normalization.",
+      "checked_page": 2
+    },
+    {
+      "item_ref": "module_b.equations eq:empirical_risk_matrix",
+      "verdict": "quote_not_verbatim",
+      "reason": "Record quote is the prose sentence 'Thus, the lattice outputs that minimize...' not the equation text on p.2; the LaTeX itself matches the source tr((BW-Y)(BW-Y)^T) form.",
+      "checked_page": 2
+    },
+    {
+      "item_ref": "module_b.equations eq:closed_form_solution",
+      "verdict": "supported",
+      "reason": "B* = (1/n YW^T + gamma/md Btilde)(1/n WW^T + alpha L + gamma/md I)^-1 matches p.3 Equation (5) layout; row-vector orientation p x md consistent.",
+      "checked_page": 3
+    },
+    {
+      "item_ref": "module_c.parameters[0] gamma values",
+      "verdict": "supported",
+      "reason": "gamma in {.1,1,10,20,50} stated for five 3D LUTs on p.4.",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_c.parameters[3] 17x17x17 grid",
+      "verdict": "supported",
+      "reason": "Stated on p.4 as a 17 x 17 x 17 3D LUT covering L* in [0,100], a*,b* in [-100,100].",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_d.results Samsung Lattice gamma=.1 row",
+      "verdict": "supported",
+      "reason": "Table 1 row 'Lattice gamma=.1 2.33 5.87 9.79' on p.5 matches median, 95%-ile, max.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_d.results HP Lattice gamma=.1 row",
+      "verdict": "supported",
+      "reason": "Table 2 row 'Lattice gamma=.1 1.03 2.56 6.19' on p.5 matches.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_d.results Cross-validated median/95 rows (Table 3)",
+      "verdict": "wrong_origin",
+      "reason": "Table 3 values are identical to Table 1/2 full-test values; source does not state these were computed on a 12-point cross-validation set, so n=12 and protocol labels are unsupported.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_d.comparisons HP lattice vs Tikhonov",
+      "verdict": "wrong_value",
+      "reason": "Source text on p.5 says the HP small bias term is gamma = .01, while the record and Table 2 use gamma=.1; the comparison attributes the .01 result to .1.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_e.claims C-0106",
+      "verdict": "supported",
+      "reason": "23%, 15%, 27% lower values verified against Table 1 and best Tikhonov (lambda=10, 3.04/6.93/13.49) on p.5 text.",
+      "checked_page": 5
+    },
+    {
+      "item_ref": "module_e.claims C-0105",
+      "verdict": "supported",
+      "reason": "173 LUTs under .5 s vs upwards of 60 s for Tikhonov on Intel 1.83GHz Core 2 Duo, stated on p.4.",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_e.assumptions[0]",
+      "verdict": "supported",
+      "reason": "'we assume all the data have been properly standard normalized' appears on p.1.",
+      "checked_page": 1
+    }
+  ],
+  "omissions": [
+    {
+      "module": "C",
+      "description": "Tikhonov lambda=1 is used to build the 1D gray-balanced calibration LUTs that accompany the 3D lattice LUTs; the record omits this calibration dependency.",
+      "page_pdf": 4,
+      "quote": "the Tikhonov method with \u03bb = 1 (the baseline parameter) was used for constructing the 1D LUTs used with the 3D lattice regression LUTs",
+      "severity": "major"
+    },
+    {
+      "module": "C",
+      "description": "Lattice regression is not designed for 1D LUTs; a scope limit affecting the workflow is absent from the record's procedure.",
+      "page_pdf": 4,
+      "quote": "since lattice regression was not designed to estimate 1D LUTs",
+      "severity": "major"
+    },
+    {
+      "module": "C",
+      "description": "Gamut boundary determination via alpha-shape with alpha=2000 is an operational parameter missing from the record.",
+      "page_pdf": 4,
+      "quote": "The gamut of each device was determined by the alpha-shape [13] with \u03b1 = 2000",
+      "severity": "minor"
+    },
+    {
+      "module": "D",
+      "description": "Stated measurement variability of the spectrophotometer stability test is recorded as a parameter but the HP small-bias gamma value conflict (.01 vs .1) is not flagged.",
+      "page_pdf": 5,
+      "quote": "lattice regression with a small bias term (\u03b3 = .01) produced at least 18% and 12% lower median and 95th percentile error",
+      "severity": "major"
+    },
+    {
+      "module": "B",
+      "description": "Trilinear interpolation weight equation depends on lambda(x_k) defined as fractional part; the record's equation text omits the definition of N2(j) for the cell corner.",
+      "page_pdf": 3,
+      "quote": "\u03bb(xk) = xk \u2212\u230axk\u230b",
+      "severity": "minor"
+    }
+  ],
+  "equation_audit": [
+    {
+      "equation_id": "eq:local_tikhonov_obj",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Source text is garbled with a leading k and an unclear sum bound; record transcribes a clean sum from j=1 to k that is not verbatim."
+    },
+    {
+      "equation_id": "eq:local_tikhonov_closed",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Matches p.2 closed form (X^TX+lambda I)^-1(X^TY+lambda beta_global)."
+    },
+    {
+      "equation_id": "eq:empirical_risk_matrix",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "tr((BW-Y)(BW-Y)^T) matches source Equation (1); evidence quote is prose, not the equation."
+    },
+    {
+      "equation_id": "eq:trilinear_weight",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Product form matches p.3; N2(j)_k exponent convention as in source."
+    },
+    {
+      "equation_id": "eq:laplacian_quadratic",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Source includes the normalizing 1/sum E_ij factor (p.2); record omits it."
+    },
+    {
+      "equation_id": "eq:objective_with_laplacian",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Equation (3) matches p.3 with alpha weighting; B is p x md so BLB^T is p x p."
+    },
+    {
+      "equation_id": "eq:global_bias_term",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Equation (4) matches p.3 with 1/md normalization."
+    },
+    {
+      "equation_id": "eq:full_objective",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Combined objective matches p.3."
+    },
+    {
+      "equation_id": "eq:closed_form_solution",
+      "latex_faithful": true,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Equation (5) with B* p x md; W is md x n so YW^T is p x md, consistent."
+    }
+  ],
+  "global_flags": [
+    "HP small-bias gamma conflict: source text says .01 on p.5 while record and Table 2 use .1",
+    "Table 3 cross-validated values duplicate Table 1/2 full-test values; protocol labels and n=12 need verification",
+    "Laplacian quadratic normalization factor dropped in record equation",
+    "Empirical risk evidence quote is prose not equation"
+  ]
+}

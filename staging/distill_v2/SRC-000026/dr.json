@@ -1,0 +1,2515 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000026",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Flash images suffer from saturation of nearby objects, poor illumination of distant objects, reflections of objects strongly lit by the flash and strong highlights due to direct flash reflection; the authors use flash and no-flash image pairs to produce improved flash images.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Flash images are known to suffer from several problems: saturation of nearby objects, poor illumination of distant objects, re\ufb02ections of objects strongly lit by the \ufb02ash and strong highlights",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction (contributions)",
+          "quote": "Our goal is to use a \ufb02ash and ambient image pair to produce a high quality \ufb02ash image.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Gradient orientation coherence holds between flash and ambient images for pixels where gradients are due to reflectance and geometry (not illumination), and this coherence can be exploited via gradient projection to remove flash artifacts.",
+      "evidence": [
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 3.2 Gradient Orientation Coherence",
+          "quote": "We propose a coherence model based on the orientation of the image gradient vector.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 3.2 (equation relation)",
+          "quote": "\u2207\u03a6 = k\u2207\u03b1.",
+          "quote_kind": "equation"
+        }
+      ]
+    },
+    "scope_in": [
+      "Static scenes (requires a minimum of two images).",
+      "Scenes where for every pixel either the flash or the ambient image is free of artifacts (no co-located artifacts).",
+      "Applications aiming for visually pleasing enhanced images rather than accurate radiometric measurements."
+    ],
+    "scope_out": [
+      "Dynamic scenes (moving subjects) \u2014 method requires static scene capture.",
+      "Co-located artifacts that appear at the same location in both flash and ambient images.",
+      "Guarantees of accurate radiometric measurement (method may produce non-monotonic intensity mappings)."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon G3 camera",
+          "details": "Camera used for capturing images; supports 3 levels of flash intensities; ISO varied between 50 and 200.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "A Canon G3 camera, which supports 3 levels of \ufb02ash intensities, was used for capturing the images.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "The images were captured with ISO setting varying between 50 and 200.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Macbeth chart",
+          "details": "Used for computing relative flash intensities by weighted averaging of observed intensities.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "The relative \ufb02ash intensities were computed by weighted averaging of intensities observed using a Macbeth chart.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Flash radiance map (\u03a6)",
+          "details": "Defined as the image strictly due to a unit flash intensity; flash-only image F is \u03a6 scaled by flash intensity P.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 3.1 Flash Imaging Model",
+              "quote": "Let \u03a6 be the \ufb02ash radiance map, or the image strictly due to a unit \ufb02ash intensity.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Equation (1)",
+              "quote": "I = F + A = \u03a6P + \u03b1E.",
+              "quote_kind": "equation"
+            }
+          ]
+        },
+        {
+          "name": "Ambient radiance map (\u03b1)",
+          "details": "Defined as the ambient image captured for unit exposure time; ambient image A is \u03b1 scaled by exposure time E.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 3.1 Flash Imaging Model",
+              "quote": "Let \u03b1 be the ambient radiance map, or the ambient image captured for unit exposure time.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Exposure settings",
+          "details": "Ambient image exposures were 1/30 or 1/10 second; flash image exposure times varied between 2-4 milliseconds.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "The exposure values for the ambient images shown in Section 4 were either 1/30 or 1/10 second.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "For the \ufb02ash images, the exposure time varied between 2-4 milliseconds.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SNR weighting (\u0393)",
+          "details": "Weighted least square estimation uses \u0393(I) as the SNR for intensity at the current ISO setting.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.1 Flash-Exposure HDR Image",
+              "quote": "weighted least square estimate can be obtained by weighting each equation by \u0393(I(x,y)i,j), where \u0393 is the SNR for the intensity I(x,y)i,j at the current ISO setting",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "Matlab (unoptimized implementation)",
+          "details": "Authors' implementation in Matlab; run-time for a 1 Mega-pixel image about 6 seconds.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "Run-time for a 1 Mega-pixel image is about 6 seconds using our unoptimized Matlab implementation.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Poisson solver (sine transform based method)",
+          "details": "Poisson equation solved using a sine transform based method (Press et al. 1992); images zero-padded and Dirichlet boundary conditions used.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "For solving the Poisson equation, a sine transform based method [Press et al. 1992] was used.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "The images were zero-padded on both sides, and Dirichlet boundary conditions instead of Neumann boundary conditions were used",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Edge-preserving smoothing & gradient filter",
+          "details": "Basic edge-preserving smoothing applied; a series designed filter of radius 5 used for computing image gradients.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "Basic edge-preserving smoothing was performed on the input images to reduce image acquisition noise.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 6 Implementation",
+              "quote": "A series designed \ufb01lter of radius 5 was used for computing the image gradients [Jahne 1993].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "flash radiance map (\u03a6)",
+        "definition_quote": "Let \u03a6 be the \ufb02ash radiance map, or the image strictly due to a unit \ufb02ash intensity.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "Let \u03a6 be the \ufb02ash radiance map, or the image strictly due to a unit \ufb02ash intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "flash-only image (F)",
+        "definition_quote": "The \ufb02ash-only image F is \u03a6 scaled by the \ufb02ash intensity P.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The \ufb02ash-only image F is \u03a6 scaled by the \ufb02ash intensity P.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ambient radiance map (\u03b1)",
+        "definition_quote": "Let \u03b1 be the ambient radiance map, or the ambient image captured for unit exposure time.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "Let \u03b1 be the ambient radiance map, or the ambient image captured for unit exposure time.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "flash intensity (P)",
+        "definition_quote": "The scale factors P and E are constant for all pixels.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The scale factors P and E are constant for all pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "exposure time (E)",
+        "definition_quote": "Let \u03b1 be the ambient radiance map, or the ambient image captured for unit exposure time. The ambient image A is \u03b1 scaled by the exposure time E.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The ambient image A is \u03b1 scaled by the exposure time E.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "image irradiance (I)",
+        "definition_quote": "The irradiance map of a linear response camera is given by I = F + A = \u03a6P + \u03b1E.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (1)",
+            "quote": "I = F + A = \u03a6P + \u03b1E.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "bidirectional reflectance distribution function (\u03a8)",
+        "definition_quote": "The image irradiance, L, at a point with bidirectional re\ufb02ectance distribution function, \u03a8, in the direction \u03c9r, is given by",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 2",
+            "quote": "The image irradiance, L, at a point with bidirectional re\ufb02ectance distribution function, \u03a8, in the direction \u03c9r, is given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "aggregated ambience (B)",
+        "definition_quote": "B = \\int_\u03a9 La(\u03c9)cos\u03b8 d\u03c9 is the aggregated ambience.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 3",
+            "quote": "B = \\int_\u03a9 La(\u03c9)cos\u03b8 d\u03c9 is the aggregated ambience.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "gradient orientation coherency map (M)",
+        "definition_quote": "Let M denote the gradient orientation coherency map between \u03a6 and \u03b1: M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (5)",
+            "quote": "Let M denote the gradient orientation coherency map between \u03a6 and \u03b1:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (5)",
+            "quote": "M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "coherence scalar (k)",
+        "definition_quote": "These gradients are related by an unknown scalar k: \u2207\u03a6 = k\u2207\u03b1.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (6)",
+            "quote": "These gradients are related by an unknown scalar k:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (6)",
+            "quote": "\u2207\u03a6 = k\u2207\u03b1.",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\Phi",
+        "meaning": "flash radiance map; image due to unit flash intensity",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "Let \u03a6 be the \ufb02ash radiance map, or the image strictly due to a unit \ufb02ash intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "F",
+        "meaning": "flash-only image (\u03a6 scaled by flash intensity P)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The \ufb02ash-only image F is \u03a6 scaled by the \ufb02ash intensity P.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "ambient radiance map; ambient image captured for unit exposure time",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "Let \u03b1 be the ambient radiance map, or the ambient image captured for unit exposure time.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "flash intensity (scalar scale factor for \u03a6)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The scale factors P and E are constant for all pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E",
+        "meaning": "exposure time (scalar scale factor for \u03b1)",
+        "dimension": null,
+        "unit": "time",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 1",
+            "quote": "The ambient image A is \u03b1 scaled by the exposure time E.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "image irradiance map captured by camera",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (1)",
+            "quote": "The irradiance map of a linear response camera is given by I = F + A = \u03a6P + \u03b1E.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8",
+        "meaning": "bidirectional reflectance distribution function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 2",
+            "quote": "The image irradiance, L, at a point with bidirectional re\ufb02ectance distribution function, \u03a8, in the direction \u03c9r, is given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L(\u03c9r)",
+        "meaning": "image irradiance in direction \u03c9r",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 2",
+            "quote": "The image irradiance, L, at a point with bidirectional re\ufb02ectance distribution function, \u03a8, in the direction \u03c9r, is given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "aggregated ambience (integral of ambient incident irradiance over hemisphere)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 3",
+            "quote": "B = \\int_\u03a9 La(\u03c9)cos\u03b8 d\u03c9 is the aggregated ambience.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\nabla\u03a6, \\nabla\u03b1",
+        "meaning": "spatial image gradient vectors of \u03a6 and \u03b1 respectively",
+        "dimension": "vector",
+        "unit": null,
+        "convention": "per-pixel gradient vectors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (5)",
+            "quote": "M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "gradient orientation coherency map between \u03a6 and \u03b1",
+        "dimension": "scalar per pixel",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (5)",
+            "quote": "M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "I = F + A = \\Phi P + \\alpha E.",
+        "role": "model",
+        "variables": [
+          "I",
+          "F",
+          "A",
+          "\\Phi",
+          "P",
+          "\\alpha",
+          "E"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "linear response camera",
+          "scale factors P and E are constant for all pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (1)",
+            "quote": "I = F + A = \u03a6P + \u03b1E.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "L(\\omega_r) = \\int_{\\Omega} \\Psi(\\omega_i,\\omega_r) L(\\omega_i) \\cos\\theta_i \\, d\\omega_i",
+        "role": "model",
+        "variables": [
+          "L(\\omega_r)",
+          "\\Psi",
+          "\\omega_i",
+          "\\omega_r",
+          "L(\\omega_i)",
+          "\\theta_i",
+          "\\Omega"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 2",
+            "quote": "The image irradiance, L, at a point with bidirectional re\ufb02ectance distribution function, \u03a8, in the direction \u03c9r, is given by",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation following that sentence",
+            "quote": "Z \u2126\u03a8(\u03c9i,\u03c9r)L(\u03c9i)cos\u03b8id\u03c9i,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\alpha = \\rho B / \\pi",
+        "role": "model",
+        "variables": [
+          "\\alpha",
+          "\\rho",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "diffuse object with reflectance \u03c1"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 3",
+            "quote": "For a diffuse object with re\ufb02ectance \u03c1, the component due to the ambient illumination is",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (3) line",
+            "quote": "\u03b1 = \u03c1B",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "\\Phi = \\rho \\cos\\theta_F / (\\pi d^2)",
+        "role": "model",
+        "variables": [
+          "\\Phi",
+          "\\rho",
+          "\\theta_F",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 3",
+            "quote": "\\Phi = \u03c1 cos\u03b8F",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1, paragraph 3",
+            "quote": "which depends on \u03c1, distance from the \ufb02ash, d, and the angle between the \ufb02ash direction and the surface orientation, \u03b8F.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "M = \\dfrac{|\\nabla\\Phi \\cdot \\nabla\\alpha|}{\\|\\nabla\\Phi\\|\\,\\|\\nabla\\alpha\\|}",
+        "role": "estimator",
+        "variables": [
+          "M",
+          "\\nabla\\Phi",
+          "\\nabla\\alpha"
+        ],
+        "dimensions": "scalar per pixel",
+        "assumptions": [
+          "exclude pixels with gradient magnitude below 0.005 in image values [0,1]"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (5)",
+            "quote": "M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\nabla\\Phi = k\\nabla\\alpha",
+        "role": "model",
+        "variables": [
+          "\\nabla\\Phi",
+          "k",
+          "\\nabla\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "k is different for each pixel and relatively smooth over a smooth surface"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (6)",
+            "quote": "\u2207\u03a6 = k\u2207\u03b1.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "\\nabla\\alpha' = \\nabla\\alpha + \\nabla\\eta_A, \\qquad \\nabla\\Phi' = \\nabla\\Phi + \\nabla\\eta_F = k\\nabla\\alpha + \\nabla\\eta_F",
+        "role": "model",
+        "variables": [
+          "\\nabla\\alpha'",
+          "\\nabla\\alpha",
+          "\\nabla\\eta_A",
+          "\\nabla\\Phi'",
+          "\\nabla\\Phi",
+          "\\nabla\\eta_F",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.2 lines",
+            "quote": "\u2207\u03b1\u2032 = \u2207\u03b1 + \u2207\u03b7A,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.2 lines",
+            "quote": "\u2207\u03a6\u2032 = \u2207\u03a6 + \u2207\u03b7F = k\u2207\u03b1 + \u2207\u03b7F.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "G' = R(\\phi) G, \\quad \\text{where } R(\\phi)=\\begin{pmatrix}\\cos\\phi & -\\sin\\phi\\\\ \\sin\\phi & \\cos\\phi\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "G",
+          "G'",
+          "\\phi",
+          "R(\\phi)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3 paragraph 1",
+            "quote": "At each pixel, the gradients are rotated by \u03d5 to generate a new gradient \ufb01eld G\u2032",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation describing rotation",
+            "quote": "cos(\u03d5)  -sin(\u03d5) ; sin(\u03d5)  cos(\u03d5)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "\\widetilde{\\nabla\\Phi} = (\\nabla\\Phi' \\rightarrow \\nabla\\alpha) = \\nabla\\alpha \\left(\\nabla\\Phi' \\cdot \\nabla\\alpha / \\|\\nabla\\alpha\\|^2\\right)",
+        "role": "transform",
+        "variables": [
+          "\\widetilde{\\nabla\\Phi}",
+          "\\nabla\\Phi'",
+          "\\nabla\\alpha"
+        ],
+        "dimensions": "vector field",
+        "assumptions": [
+          "projection operator \u2192 denotes vector projection of \u2207\u03a6' onto \u2207\u03b1"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (9)",
+            "quote": "\u2207\u02dc\u03a6 = (\u2207\u03a6\u2032 \u2192\u2207\u03b1) = \u2207\u03b1  (\u2207\u03a6\u2032 \u2022\u2207\u03b1 /\u2225\u2207\u03b1\u22252).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "w_s(x,y) = \\tanh(\\sigma *(I(x,y)-\\tau_s))",
+        "role": "transform",
+        "variables": [
+          "w_s",
+          "\\sigma",
+          "I(x,y)",
+          "\\tau_s"
+        ],
+        "dimensions": "scalar per pixel",
+        "assumptions": [
+          "image intensities normalized to lie between [0,1]",
+          "\\sigma = 40 and \\tau_s = 0.9 (as used)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (11)",
+            "quote": "ws(x,y) = tanh(\u03c3 \u2217(I(x,y)\u2212\u03c4s)),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "\\nabla\\Phi^* = w_s\\nabla\\alpha + (1-w_s)(M\\nabla\\Phi' + (1-M)\\nabla\\alpha)",
+        "role": "transform",
+        "variables": [
+          "\\nabla\\Phi^*",
+          "w_s",
+          "\\nabla\\alpha",
+          "M",
+          "\\nabla\\Phi'"
+        ],
+        "dimensions": "vector field",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (12)",
+            "quote": "\u2207\u03a6\u2217= ws\u2207\u03b1 + (1\u2212ws)(M\u2207\u03a6\u2032 + (1\u2212M)\u2207\u03b1).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "w_{ue}(x,y) = 1 - \\tanh(\\sigma *(I(x,y)-\\tau_{ue}))",
+        "role": "transform",
+        "variables": [
+          "w_{ue}",
+          "\\sigma",
+          "I(x,y)",
+          "\\tau_{ue}"
+        ],
+        "dimensions": "scalar per pixel",
+        "assumptions": [
+          "\\sigma = 40 and \\tau_{ue} = 0.1 (as used)",
+          "I normalized to [0,1]"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (13)",
+            "quote": "wue(x,y) = 1\u2212tanh(\u03c3 \u2217(I(x,y)\u2212\u03c4ue)),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "\\nabla\\Phi^* = w_{ue}\\nabla H + (1-w_{ue})(\\nabla H \\rightarrow \\nabla\\alpha)",
+        "role": "transform",
+        "variables": [
+          "\\nabla\\Phi^*",
+          "w_{ue}",
+          "\\nabla H",
+          "\\nabla\\alpha"
+        ],
+        "dimensions": "vector field",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (14)",
+            "quote": "\u2207\u03a6\u2217= wue\u2207H + (1\u2212wue)(\u2207H \u2192\u2207\u03b1).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "\\nabla\\alpha^* = w_s\\nabla\\alpha' + (1-w_s)(\\nabla\\alpha' \\rightarrow \\nabla\\Phi')",
+        "role": "transform",
+        "variables": [
+          "\\nabla\\alpha^*",
+          "w_s",
+          "\\nabla\\alpha'",
+          "\\nabla\\Phi'"
+        ],
+        "dimensions": "vector field",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (15)",
+            "quote": "\u2207\u03b1\u2217= ws\u2207\u03b1\u2032 + (1\u2212ws)(\u2207\u03b1\u2032 \u2192\u2207\u03a6\u2032).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(16)",
+        "latex": "\\widetilde{\\nabla\\eta_A} = (1-w_s)\\left(\\nabla\\alpha' - (\\nabla\\alpha' \\rightarrow \\nabla\\Phi')\\right)",
+        "role": "transform",
+        "variables": [
+          "\\widetilde{\\nabla\\eta_A}",
+          "w_s",
+          "\\nabla\\alpha'",
+          "\\nabla\\Phi'"
+        ],
+        "dimensions": "vector field",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (16)",
+            "quote": "\u2207\u02dc\u03b7A = (1\u2212ws)(\u2207\u03b1\u2032 \u2212(\u2207\u03b1\u2032 \u2192\u2207\u03a6\u2032)).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "I_{i,j}(x,y) = \\Phi(x,y) P_i + \\alpha(x,y) E_j",
+        "role": "model",
+        "variables": [
+          "I_{i,j}",
+          "\\Phi",
+          "P_i",
+          "\\alpha",
+          "E_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "i = 1...N_F and j = 1...N_A",
+          "linearized camera response"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (17)",
+            "quote": "I(x,y)i,j = \u03a6(x,y)Pi + \u03b1(x,y)E j,",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_gradient_projection",
+        "name": "Gradient projection for artifact removal",
+        "purpose": "Remove gradient components introduced by flash artifacts (reflections, hot spots) by projecting flash-image gradients onto ambient-image gradients and integrating.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute image gradient fields for flash and ambient images.",
+            "inputs": [
+              "flash image \u03a6' (possibly corrupted)",
+              "ambient image \u03b1"
+            ],
+            "outputs": [
+              "gradient fields \u2207\u03a6' and \u2207\u03b1"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Images are aligned (no mis-registration)."
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "section 3.3",
+                "quote": "Let G denote the gradient \ufb01eld of an image I.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Project flash gradients onto ambient gradients using the projection operator.",
+            "inputs": [
+              "\u2207\u03a6'",
+              "\u2207\u03b1"
+            ],
+            "outputs": [
+              "projected gradient \u2207\u02dc\u03a6"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "equation (9) and surrounding text",
+                "quote": "The gradient \ufb01eld obtained by the projection of the \ufb02ash image gradients onto the ambient image gradients is given by",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Detect pixels where gradient direction reversal is required (angle \u03bb > \u03c0/2 and high gradient magnitudes) and reverse projected gradient direction there.",
+            "inputs": [
+              "\u2207\u03a6', \u2207\u03b1",
+              "projected gradient \u2207\u02dc\u03a6"
+            ],
+            "outputs": [
+              "corrected projected gradient field with direction reversal at depth edges"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 3.3",
+                "quote": "We define a binary mask M\u2032 which is 0 at all pixels where both ambient and \ufb02ash image gradients have high magnitude and \u03bb > \u03c0/2.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Integrate the corrected projected gradient field by solving a Poisson equation to obtain the artifact-reduced image.",
+            "inputs": [
+              "corrected projected gradient field"
+            ],
+            "outputs": [
+              "reconstructed artifact-reduced image \u02dc\u03a6"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Boundary conditions: zero-padding and Dirichlet boundary conditions as used in implementation."
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 3.3 and Figure 3",
+                "quote": "The image reconstructed from G\u2032 is obtained by solving a Poisson equation \u22072I\u2032 = div(G\u2032)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3",
+            "quote": "The gradient \ufb01eld obtained by the projection of the \ufb02ash image gradients onto the ambient image gradients is given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_reflection_removal_examples",
+        "name": "Apply gradient projection variants for reflection/hot-spot removal scenarios",
+        "purpose": "Use variants of the gradient projection and weighting to remove flash-induced reflections, hot spots, and to remove self-reflections from ambient images.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "For showroom-window scenario: project flash gradients onto ambient gradients to obtain \u2207\u03a6* and integrate to obtain refection-free flash image.",
+            "inputs": [
+              "flash image \u03a6' with reflections",
+              "ambient image \u03b1"
+            ],
+            "outputs": [
+              "reconstructed flash image without reflections"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Ambient image has no (or negligible) reflection noise (\u03b7A = 0)."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "equation (10) and surrounding text",
+                "quote": "To achieve this, we obtain a new gradient \ufb01eld \u2207\u03a6\u2217by projecting the \ufb02ash image gradients onto the ambient image gradients.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For hot-spot (museum) scenario: compute a saturation weight map ws, then combine gradients using ws and coherency map M to form \u2207\u03a6* and integrate.",
+            "inputs": [
+              "flash image \u03a6', ambient image \u03b1"
+            ],
+            "outputs": [
+              "reconstructed flash image with hot spot reduced"
+            ],
+            "parameters": [
+              "saturation map parameters \u03c3 = 40, \u03c4s = 0.9"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "equation (11) and (12)",
+                "quote": "where \u03c3 = 40 and \u03c4s = 0.9.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "For observation-deck scenario: compute underexposed map wue using \u03c3 = 40 and \u03c4ue = 0.1, then combine H and projection (\u2207H \u2192 \u2207\u03b1) using wue to obtain \u2207\u03a6* and integrate.",
+            "inputs": [
+              "combined image H = F + A, ambient gradients \u2207\u03b1"
+            ],
+            "outputs": [
+              "reconstructed flash image with reflections removed"
+            ],
+            "parameters": [
+              "underexposed map parameters \u03c3 = 40, \u03c4ue = 0.1"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "equation (13) and (14) and surrounding text",
+                "quote": "we use \u03c3 = 40 as before and \u03c4ue = 0.1.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "To remove ambient self-reflections: project ambient gradients onto flash gradients while avoiding hot-spot pixels using ws; integrate the resulting gradient field to obtain ambient image with reflections removed; the removed reflection layer is orthogonal component.",
+            "inputs": [
+              "ambient image gradients \u2207\u03b1', flash gradients \u2207\u03a6'"
+            ],
+            "outputs": [
+              "reconstructed ambient image \u03b1* and reflection gradient field \u2207\u02dc\u03b7A"
+            ],
+            "parameters": [
+              "saturation map weight ws"
+            ],
+            "preconditions": [
+              "Hot-spot pixels in flash are detected and handled via ws."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "equations (15) and (16)",
+                "quote": "To remove ambient re\ufb02ections, we take the projection of the ambient image gradients onto the \ufb02ash image gradients.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (10)",
+            "quote": "\u2207\u03a6\u2217= (\u2207\u03a6\u2032 \u2192\u2207\u03b1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_depth_compensation",
+        "name": "Depth compensation via \u03b2-based gradient scaling",
+        "purpose": "Compensate flash brightness falloff with distance by scaling flash-image gradients by 1/\u03b2 where \u03b2 = \u03a6/\u03b1.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute \u03b2 = \u03a6/\u03b1 per pixel (depth-orientation map).",
+            "inputs": [
+              "estimated flash radiance map \u03a6 and ambient radiance map \u03b1"
+            ],
+            "outputs": [
+              "\u03b2 map"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Ambient illumination B assumed uniform or low-frequency for validity of using \u03b2."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "start of section 4.2",
+                "quote": "Let \u03b2 denote the ratio of the \ufb02ash and the ambient radiance map.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Scale flash-image gradients by 1/\u03b2 where gradients are coherent with ambient gradients (using coherence map M), otherwise keep original gradients; integrate to obtain compensated image.",
+            "inputs": [
+              "flash gradients \u2207\u03a6, ambient gradients \u2207\u03b1, coherence map M, \u03b2 map"
+            ],
+            "outputs": [
+              "depth-compensated flash image"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "equation in section 4.2",
+                "quote": "To achieve depth compensation, we propose to scale the \ufb02ash image gradients by 1/\u03b2",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 4.2",
+            "quote": "\u03b2 = \u03a6/\u03b1 = cos\u03b8F/(d2B).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_flash_exposure_walk",
+        "name": "Adaptive flash-exposure sampling (Flash-Exposure Walk)",
+        "purpose": "Select next best flash intensity and exposure settings to maximize per-pixel SNR across scene while minimizing number of captures.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture two initial images: a no-flash ambient image and a low-exposure flash image using camera-suggested settings; estimate initial \u03a6 and \u03b1 per pixel.",
+            "inputs": [
+              "initial images (no-flash, low-exposure flash)"
+            ],
+            "outputs": [
+              "initial estimates of \u03a6 and \u03b1"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "start of Flash-Exposure Walk",
+                "quote": "We start with two pictures, a no-\ufb02ash image and a low-exposure \ufb02ash image, both captured using the exposure and \ufb02ash intensity parameters suggested by the camera\u2019s on-board sensor.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For candidate (P,E) settings, predict per-pixel intensities using current \u03a6 and \u03b1 estimates; compute per-pixel SNR as min(\u0393(\u03a6P), \u0393(\u03b1E), \u0393(I)).",
+            "inputs": [
+              "current \u03a6 and \u03b1 estimates, candidate P and E"
+            ],
+            "outputs": [
+              "predicted intensities and per-pixel SNR map"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "middle of Flash-Exposure Walk",
+                "quote": "Then, we compute the SNR for each pixel. Since our goal is to sense both the \ufb02ash and the ambient components at high SNR, the SNR for a pixel is the minimum of the SNR of the component intensities, i.e., min(\u0393(\u03a6P),\u0393(\u03b1E),\u0393(I)).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Select (P,E) that maximize the SNR over all pixels, excluding pixels already sampled with good SNR; capture image at selected (P,E); update \u03a6 and \u03b1 estimates; repeat until budget reached or all pixels have good SNR.",
+            "inputs": [
+              "SNR maps for candidate (P,E) samples",
+              "list of already well-sampled pixels"
+            ],
+            "outputs": [
+              "selected (P,E) for next capture; updated \u03a6 and \u03b1 estimates"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "near end of Flash-Exposure Walk",
+                "quote": "We select the (P,E) values that maximize the SNR over all the pixels.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Flash-Exposure Walk overview",
+            "quote": "Our goal is to design a scene-adaptive technique.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "gradient magnitude exclusion threshold",
+        "value": 0.005,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.2",
+            "quote": "We exclude pixels with gradient magnitude below 0.005 in the image with values [0,1],",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "saturation map sigma",
+        "value": 40,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "saturation map computation",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (11) and surrounding text",
+            "quote": "where \u03c3 = 40 and \u03c4s = 0.9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "saturation map tau (\u03c4s)",
+        "value": 0.9,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "saturation map computation",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (11) and surrounding text",
+            "quote": "where \u03c3 = 40 and \u03c4s = 0.9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "underexposed map sigma",
+        "value": 40,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "underexposed map computation",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (13) and surrounding text",
+            "quote": "we use \u03c3 = 40 as before and \u03c4ue = 0.1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "underexposed map tau (\u03c4ue)",
+        "value": 0.1,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "underexposed map computation",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (13) and surrounding text",
+            "quote": "we use \u03c3 = 40 as before and \u03c4ue = 0.1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "flash duration (typical)",
+        "value": "1 millisecond",
+        "unit": "millisecond",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "flash duration compared to exposure time",
+            "operator": "==",
+            "value": true,
+            "free_text": "Assumed significantly smaller than exposure time E"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "flash duration, usually 1 millisecond,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "exposure time E (typical)",
+        "value": "10-100 milliseconds",
+        "unit": "milliseconds",
+        "range": "10-100 milliseconds",
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "exposure time E",
+            "operator": "in_range",
+            "value": "10-100 milliseconds",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "exposure time E (usually 10-100 milliseconds).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera model and flash intensity levels",
+        "value": "Canon G3; 3 levels of flash intensities",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Implementation section",
+            "quote": "A Canon G3 camera, which supports 3 levels of \ufb02ash intensities, was used for capturing the images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ISO setting used in implementation",
+        "value": "50-200",
+        "unit": null,
+        "range": "50-200",
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Implementation section",
+            "quote": "The images were captured with ISO setting varying between 50 and 200.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ambient image exposure values (examples)",
+        "value": "1/30 or 1/10 second",
+        "unit": "second",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "ambient images shown in Section 4",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Implementation section",
+            "quote": "The exposure values for the ambient images shown in Section 4 were either 1/30 or 1/10 second.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "flash image exposure time (examples)",
+        "value": "2-4 milliseconds",
+        "unit": "milliseconds",
+        "range": "2-4 milliseconds",
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "flash image capture",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Implementation section",
+            "quote": "For the \ufb02ash images, the exposure time varied between 2-4 milliseconds.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "run-time for 1 Megapixel image (implementation)",
+        "value": "about 6 seconds",
+        "unit": "seconds",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "unoptimized Matlab implementation",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Implementation section",
+            "quote": "Run-time for a 1 Mega-pixel image is about 6 seconds using our unoptimized Matlab implementation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "gradient magnitude",
+        "comparator": "<",
+        "threshold": 0.005,
+        "unit": null,
+        "condition": "in the image with values [0,1]",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.2",
+            "quote": "We exclude pixels with gradient magnitude below 0.005 in the image with values [0,1],",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "gradient magnitude threshold for excluding pixels",
+        "value": 0.005,
+        "unit": null,
+        "condition": "image values in [0,1]",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.2 Gradient Orientation Coherence",
+            "quote": "We exclude pixels with gradient magnitude below 0.005 in the image with values [0,1],",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "saturation weight parameters",
+        "value": "\u03c3 = 40, \u03c4s = 0.9",
+        "unit": null,
+        "condition": "used in saturation weight ws (equation 11)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 11 and surrounding text",
+            "quote": "ws(x,y) = tanh(\u03c3 \u2217(I(x,y)\u2212\u03c4s)), where \u03c3 = 40 and \u03c4s = 0.9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "underexposed weight parameters",
+        "value": "\u03c3 = 40, \u03c4ue = 0.1",
+        "unit": null,
+        "condition": "used in underexposed weight wue (equation 13)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation 13 and surrounding text",
+            "quote": "wue(x,y) = 1\u2212tanh(\u03c3 \u2217(I(x,y)\u2212\u03c4ue)), where I is the normalized intensity.\nThe underexposed map is normalized to lie between [0,1]. We use \u03c3 = 40 as before and\n\u03c4ue = 0.1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "beta (\u03b2) definition",
+        "value": "\u03b2 = \u03a6/\u03b1 = cos\u03b8F/(d2B)",
+        "unit": null,
+        "condition": "derived from equations (3) and (4)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 4.2 Depth Compensation",
+            "quote": "Let \u03b2 denote the ratio of the \ufb02ash and the ambient radiance map. Using (3) and (4), one\nobtains \u03b2 = \u03a6/\u03b1 = cos\u03b8F/(d2B).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "flash and ambient imaging linear model",
+        "value": "I = \u03a6P + \u03b1E",
+        "unit": null,
+        "condition": "linear response camera; P flash intensity, E exposure time (equation 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation 1 Flash Imaging Model",
+            "quote": "I = F + A = \u03a6P + \u03b1E.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "rotation angle where divergence becomes zero",
+        "value": "\u03d5 = \u03c0/2",
+        "unit": "radians",
+        "condition": "rotating image gradients (section 3.3 and equation 8)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3 Gradient Projection and equation 8",
+            "quote": "Hence, at \u03d5 = \u03c0/2, the divergence is zero for any image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Canon G3 camera flash intensity levels supported",
+        "value": 3,
+        "unit": "levels",
+        "condition": "used for capturing images (implementation section)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "A Canon G3 camera, which supports 3 levels of \ufb02ash intensities, was used for capturing the images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ISO settings used",
+        "value": "50 and 200",
+        "unit": null,
+        "condition": "ISO setting varying between 50 and 200 (implementation)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "The images were captured with ISO setting varying between 50 and 200.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ambient image exposures",
+        "value": "1/30 or 1/10 second",
+        "unit": "second",
+        "condition": "exposure values for ambient images shown in Section 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "The exposure values for the ambient images shown in Section 4 were either 1/30 or 1/10 second.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "flash image exposure times",
+        "value": "2-4 milliseconds",
+        "unit": "milliseconds",
+        "condition": "for the flash images (implementation)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "For the \ufb02ash images, the exposure time varied between 2-4 milliseconds.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "smoothing filter radius used for gradient computation",
+        "value": 5,
+        "unit": "radius",
+        "condition": "series designed filter of radius 5 used for computing image gradients",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "A series designed \ufb01lter of radius 5 was used for computing the image gradients [Jahne 1993].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "run-time for 1 Mega-pixel image",
+        "value": 6,
+        "unit": "seconds",
+        "condition": "unoptimized Matlab implementation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 6 Implementation",
+            "quote": "Run-time for a 1 Mega-pixel image is about 6 seconds using our unoptimized Matlab implementation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "gradient domain techniques (this work)",
+        "method_b": "joint bilateral filter variants (previous work)",
+        "metric": "effectiveness for detecting and reducing large artifacts such as reflections",
+        "outcome": "authors state gradient domain techniques are more effective",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2 Related Work (Flash/no-flash Pairs)",
+            "quote": "To enhance the ambient image, previous methods have used variants of the joint bilateral \ufb01lter. Instead, we use gradient domain techniques which are more effective for detecting and reducing large artifacts such as re\ufb02ections.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "flash-exposure HDR fusion using combined \u03a6 and \u03b1 (this work)",
+        "method_b": "exposure-only HDR or flash-only HDR methods (prior work)",
+        "metric": "information captured in combined flash-exposure HDR map",
+        "outcome": "authors claim combined map has more information than individual \u03a6 and \u03b1 maps",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "caption of Figure 9 and surrounding text",
+            "quote": "A combined \ufb02ash-exposure HDR map can be obtained by fusing the \u03a6 and \u03b1 radiance maps... The combined \ufb02ash-exposure HDR map obtained by fusing the \u03b1 and \u03a6 maps has more information than the individual \u03a6 and \u03b1 maps.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "gradient projection with direction reversal (this work)",
+        "method_b": "projection without direction reversal",
+        "metric": "preservation of depth edges in reconstructed image",
+        "outcome": "direction reversal preserves sharp depth edges; not reversing smears edges",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3 Gradient Projection and Figure 4 caption",
+            "quote": "At depth edges, the direction of the projected gradient is reversed to obtain the correct \u2207\u02dc\u03a6... If the direction is not reversed, depth edges are smeared in the reconstructed image.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera has a linear response and the captured irradiance map obeys I = F + A = \u03a6P + \u03b1E with scale factors P and E constant for all pixels.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1 / Equation (1)",
+            "quote": "The irradiance map of a linear response camera is given by I = F + A = \u03a6P + \u03b1E.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "The flash duration is significantly smaller than the exposure time (flash duration usually 1 millisecond; exposure time E usually 10-100 milliseconds).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "We assume that the flash duration, usually 1 millisecond, is significantly smaller than the exposure time E (usually 10-100 milliseconds).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Pixels with very low gradient magnitude are unstable and are excluded: gradient magnitude below 0.005 is excluded for images normalized to [0,1].",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "We exclude pixels with gradient magnitude below 0.005 in the image with values [0,1],",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For a diffuse object the ambient and flash radiance components follow \u03b1 = \u03c1B/\u03c0 and \u03a6 = \u03c1 cos\u03b8F/\u03c0d2 (dependence on reflectance \u03c1, angle \u03b8F and distance d).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1 / Equation (3)",
+            "quote": "\u03b1 = \u03c1 B / \u03c0 ,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1 / Equation (4)",
+            "quote": "\u03a6 = \u03c1 cos\u03b8F / \u03c0d2 ,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Flash intensity P and exposure time E are spatially constant scale factors (constant for all pixels).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "The scale factors P and E are constant for all pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "orientation of image gradient vectors between flash and ambient images",
+        "behavior": "remains stable (coherent) under variable illumination for gradients due to reflectance and geometry, except at artifact regions",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "the orientation of image gradients remains stable under variable illumination",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2 / Equation (5)",
+            "quote": "M = |\u2207\u03a6\u2022\u2207\u03b1|/(|\u2207\u03a6||\u2207\u03b1|).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "property": "per-pixel ratio \u03b2 = \u03a6/\u03b1",
+        "behavior": "is independent of surface reflectance \u03c1 and represents combined effects of depth and surface orientation",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.2",
+            "quote": "one obtains \u03b2 = \u03a6/\u03b1 = cos\u03b8F/(d2B).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "per-pixel scalar k relating gradients",
+        "behavior": "exists such that \u2207\u03a6 = k\u2207\u03b1 where k is independent of reflectance and varies smoothly over smooth surfaces (k positive at reflectance gradients, may be negative at depth edges)",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2 / Equation (6)",
+            "quote": "\u2207\u03a6 = k\u2207\u03b1.",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "The scalar k is different for each pixel and is independent of the reflectance.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "minimum two images requirement",
+        "effect": "method requires at least two images and thus is restricted to static scenes",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction / Limitations list",
+            "quote": "Our approach requires a minimum of two images of the scene to be captured. This restricts its applicability to static scenes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "co-located artifacts at same pixel in flash and ambient images",
+        "effect": "cannot handle co-located artifacts such as a hot spot in the flash image and reflections in the ambient image at the same location",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction / Limitations list",
+            "quote": "We cannot handle co-located artifacts in the ambient and the flash image, such as a hot spot in the flash image and reflections in the ambient image that appear at the same location.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "use of gradient-domain manipulations",
+        "effect": "enhanced images may include non-monotonic intensity mappings and are not guaranteed to be accurate radiometric measurements",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction / Limitations list",
+            "quote": "Since our methods are based on the manipulation of image gradients, the enhanced images may include non-monotonic intensity mappings.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ambient image underexposed at a pixel",
+        "effect": "projection onto ambient gradients is unreliable at underexposed pixels and artifacts at those pixels may not be removed",
+        "detection_signal": "underexposed weight map wue",
+        "mitigation": "use underexposed map wue to blend original and projected gradients",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.1 Observation Deck",
+            "quote": "However, the projection will be unreliable at the pixels where the ambient image is underexposed.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (13)",
+            "quote": "wue(x,y) = 1\u2212tanh(\u03c3 \u2217(I(x,y)\u2212\u03c4ue)),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "condition": "noise component of flash gradients along the signal gradient direction",
+        "effect": "cannot eliminate the component of noise that lies along the signal gradient",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3 Gradient Projection",
+            "quote": "However, we cannot eliminate the component of \u2207\u03b7F that is along \u2207\u03a6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "lack of reliable ambient gradients on homogeneous regions",
+        "effect": "reflections may persist on homogeneous regions due to insufficient ambient gradients",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.1 Showroom Window",
+            "quote": "Note that the reflections are still visible in the final result on the homogeneous white board due to the lack of reliable ambient image gradients there.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-10001",
+        "claim_type": "mathematical_property",
+        "statement": "Projecting the flash-image gradient onto the ambient-image gradient removes the component orthogonal to the ambient gradient, which reduces visible flash-induced reflection artifacts.",
+        "conditions": [
+          {
+            "variable": "\u2207\u03a6\u2032",
+            "operator": null,
+            "value": null,
+            "free_text": "noisy flash gradient available"
+          },
+          {
+            "variable": "\u2207\u03b1",
+            "operator": null,
+            "value": null,
+            "free_text": "ambient gradient available and reliable (not underexposed, not too low magnitude)"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3 / Equation (9)",
+            "quote": "\u2207\u02dc\u03a6 = (\u2207\u03a6\u2032 \u2192\u2207\u03b1) = \u2207\u03b1 (\u2207\u03a6\u2032 \u2022\u2207\u03b1 /\u2225\u2207\u03b1\u22252).",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3",
+            "quote": "By removing the component of the noisy gradient vector perpendicular to the signal gradient vector, the visual effect of noise can be significantly reduced.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute projected gradient per Eq.(9), integrate to form image, and compare artifact visibility before and after projection."
+      },
+      {
+        "claim_key": "C-10002",
+        "claim_type": "mathematical_property",
+        "statement": "The per-pixel ratio \u03b2 = \u03a6/\u03b1 equals cos\u03b8F/(d2B) and is independent of surface reflectance \u03c1, thus encoding depth-orientation information usable for depth compensation.",
+        "conditions": [
+          {
+            "variable": "\u03a6 and \u03b1",
+            "operator": "defined",
+            "value": "per Equations (3) and (4)",
+            "free_text": "diffuse-object assumptions used in derivation"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.2",
+            "quote": "one obtains \u03b2 = \u03a6/\u03b1 = cos\u03b8F/(d2B).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Estimate \u03a6 and \u03b1 per-pixel, compute \u03b2 = \u03a6/\u03b1, and use 1/\u03b2 to scale gradients for depth compensation."
+      },
+      {
+        "claim_key": "C-10003",
+        "claim_type": "procedure_hint",
+        "statement": "Adaptive sampling in the 2-D flash-exposure (P-E) space by selecting the next (P,E) that maximizes predicted per-pixel SNR reduces the number of images needed to capture high-SNR measurements across the scene.",
+        "conditions": [
+          {
+            "variable": "initial samples",
+            "operator": ">=",
+            "value": 2,
+            "free_text": "start with no-flash and low-exposure flash images"
+          },
+          {
+            "variable": "scene",
+            "operator": "==",
+            "value": true,
+            "free_text": "static scene required"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.2",
+            "quote": "We select the (P,E) values that maximize the SNR over all the pixels.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.2",
+            "quote": "With each new measurement, we update the estimates of \u03a6 and \u03b1.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "From current \u03a6,\u03b1 estimates predict intensities for candidate (P,E); compute per-pixel SNR = min(\u0393(\u03a6P),\u0393(\u03b1E),\u0393(I)); choose (P,E) maximizing SNR over unsampled pixels."
+      },
+      {
+        "claim_key": "C-10004",
+        "claim_type": "empirical_result",
+        "statement": "The projection orthogonal component between ambient and flash gradients yields a recoverable reflection gradient field, enabling reconstruction of a visible reflection layer.",
+        "conditions": [
+          {
+            "variable": "ambient noisy gradients \u2207\u03b1\u2032",
+            "operator": "available",
+            "value": true,
+            "free_text": "flash image not saturated at those pixels"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.1 / Equation (16)",
+            "quote": "\u2207\u02dc\u03b7A = (1\u2212ws)(\u2207\u03b1\u2032 \u2212(\u2207\u03b1\u2032 \u2192\u2207\u03a6\u2032)).",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.1 Self Reflection",
+            "quote": "Thus the gradient \ufb01eld of the re\ufb02ection layer is obtained as",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute orthogonal component per Eq.(16), integrate to form reflection image, and verify visible reflection content."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-10001",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim's gradient projection is applied within the gradient-domain regression context, but the record does not link the projection to condition number, so this is only a loose diagnostic reference.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-10001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary id captures flash-induced reflection artifact visibility, so no id fits.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-10002",
+        "target_id": "VAR-000008",
+        "relation": "diagnostic_reference",
+        "rationale": "The beta ratio depends on a loaded capture, but the record does not state that raw_loaded gates the derivation.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-10003",
+        "target_id": "VAR-000023",
+        "relation": "diagnostic_reference",
+        "rationale": "The adaptive sampling claim concerns the number of captures, which loosely corresponds to the multicapture queue count.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-10003",
+        "target_id": "VAR-000024",
+        "relation": "diagnostic_reference",
+        "rationale": "The sampling procedure accumulates captures, which corresponds to the multicapture queue items.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-10004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No vocabulary id represents a reflection gradient field or reflection layer, so no id fits.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-10004",
+        "target_id": "VAR-000041",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim's condition that flash is not saturated at the relevant pixels relates to the capture saturation flag.",
+        "confidence": 0.35
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-10001"
+        ],
+        "rule_sketch": "Not drafted: claim has no numeric threshold with explicit conditions.",
+        "scope": "none",
+        "notes": "Claim C-10001 is a derivation without a numeric threshold."
+      },
+      {
+        "claim_keys": [
+          "C-10002"
+        ],
+        "rule_sketch": "Not drafted: claim has no numeric threshold with explicit conditions.",
+        "scope": "none",
+        "notes": "Claim C-10002 is a derivation without a numeric threshold."
+      },
+      {
+        "claim_keys": [
+          "C-10003"
+        ],
+        "rule_sketch": "Not drafted: claim has no numeric threshold with explicit conditions.",
+        "scope": "none",
+        "notes": "Claim C-10003 has an initial-sample count but no threshold on the outcome."
+      },
+      {
+        "claim_keys": [
+          "C-10004"
+        ],
+        "rule_sketch": "Not drafted: claim has no numeric threshold with explicit conditions.",
+        "scope": "none",
+        "notes": "Claim C-10004 is an empirical result without a numeric threshold."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "gradient_magnitude_exclusion_threshold",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source excludes pixels with gradient magnitude below 0.005 for [0,1] images; no closed-list id covers this."
+      },
+      {
+        "name": "saturation_map_sigma",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source sets sigma=40 for the saturation weight; no closed-list id covers it."
+      },
+      {
+        "name": "saturation_map_tau_s",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source sets tau_s=0.9 for the saturation weight; no closed-list id covers it."
+      },
+      {
+        "name": "underexposed_map_tau_ue",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source sets tau_ue=0.1 for the underexposed weight; no closed-list id covers it."
+      },
+      {
+        "name": "flash_intensity_levels",
+        "kind": "variable",
+        "unit": "levels",
+        "rationale": "Source reports the camera supports 3 flash intensity levels; no closed-list id covers it."
+      },
+      {
+        "name": "flash_exposure_time_ms",
+        "kind": "variable",
+        "unit": "millisecond",
+        "rationale": "Source reports flash exposure times of 2-4 ms in implementation; no closed-list id covers it."
+      },
+      {
+        "name": "ambient_exposure_time_s",
+        "kind": "variable",
+        "unit": "second",
+        "rationale": "Source reports ambient exposures of 1/30 or 1/10 s; no closed-list id covers it."
+      },
+      {
+        "name": "runtime_1mp_seconds",
+        "kind": "metric",
+        "unit": "seconds",
+        "rationale": "Source reports about 6 s runtime for a 1 Mpx image; no closed-list id covers it."
+      },
+      {
+        "name": "gradient_orientation_coherency_M",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Source defines a per-pixel coherency map M used in the method; no closed-list id covers it."
+      },
+      {
+        "name": "beta_flash_ambient_ratio",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source defines beta = Phi/alpha for depth compensation; no closed-list id covers it."
+      }
+    ],
+    "operational_summary": "SRC-000026 is a conference paper proposing a gradient-domain flash/no-flash method to reduce flash artifacts (saturation, reflections, hot spots) using gradient projection and Poisson integration. It states scope limits: static scenes, at least two images, no co-located artifacts, and no guarantee of radiometric accuracy. Implementation details include a Canon G3 camera with 3 flash levels, ISO 50-200, ambient exposures of 1/30 or 1/10 s, flash exposures of 2-4 ms, and about 6 s runtime per 1 Mpx in unoptimized Matlab. Four claims are recorded: projection-based artifact reduction, the beta ratio derivation, adaptive P-E sampling, and reflection-layer recovery. Most source parameters lack closed-list ids. No threshold claim has explicit conditions, so no rule sketches were drafted."
+  }
+}

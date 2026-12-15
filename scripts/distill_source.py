@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+import pymupdf
 import yaml
 from dotenv import load_dotenv
 
@@ -29,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS_CFG = REPO_ROOT / "config" / "distill_models.yaml"
 DEFAULT_VOCAB_PATH = REPO_ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
 DEFAULT_STAGING_DIR = REPO_ROOT / "staging" / "distill"
+DEFAULT_MAX_PAGES = 60
 
 
 def _load_closed_vocabulary(path: Path) -> list[dict[str, Any]]:
@@ -55,8 +57,33 @@ def run_single_source(
     config_path: Path = DEFAULT_MODELS_CFG,
     vocab_path: Path = DEFAULT_VOCAB_PATH,
     out_root: Path = DEFAULT_STAGING_DIR,
+    max_pages: int | None = DEFAULT_MAX_PAGES,
 ) -> dict[str, Any]:
     """Prepare, distill, audit, and render a single PDF into ``staging/distill/<source_id>``."""
+    with pymupdf.open(pdf_path) as doc:  # type: ignore[no-untyped-call]
+        raw_page_count = len(doc)
+
+    if max_pages and raw_page_count > max_pages:
+        out_dir = out_root / source_id
+        out_dir.mkdir(parents=True, exist_ok=True)
+        skipped_summary: dict[str, Any] = {
+            "source_id": source_id,
+            "status": "skipped_oversize",
+            "raw_page_count": raw_page_count,
+            "max_pages": max_pages,
+            "claims_count": 0,
+            "glossary_count": 0,
+            "cost_usd": 0.0,
+            "gate1_passed": False,
+            "gate2_passed": False,
+            "gate1_issues": [],
+            "out_dir": str(out_dir),
+        }
+        (out_dir / "summary.json").write_text(
+            json.dumps(skipped_summary, indent=2), encoding="utf-8"
+        )
+        return skipped_summary
+
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not api_key:
         raise SystemExit("OPENROUTER_API_KEY is required (set in .env or environment).")
@@ -155,6 +182,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--lang", default="en")
     parser.add_argument("--config", type=Path, default=DEFAULT_MODELS_CFG)
     parser.add_argument("--out-root", type=Path, default=DEFAULT_STAGING_DIR)
+    parser.add_argument(
+        "--max-pages",
+        type=int,
+        default=DEFAULT_MAX_PAGES,
+        help="Skip PDFs exceeding this page count (0 to disable; default: 60).",
+    )
     args = parser.parse_args(argv)
 
     summary = run_single_source(
@@ -167,6 +200,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         original_language=args.lang,
         config_path=args.config,
         out_root=args.out_root,
+        max_pages=args.max_pages if args.max_pages > 0 else None,
     )
     print(json.dumps(summary, indent=2))
     return 0

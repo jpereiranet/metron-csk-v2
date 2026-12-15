@@ -1,0 +1,290 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-001",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The colorimetric characterization task establishes a mapping from device-dependent RGB space to device-independent XYZ space.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "map(RGB) -> XYZ"
+    },
+    "locator": "p. 3, Section 2.1, Colorimetric Characterization of Color Imaging System Based on KPLS",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-002",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The kernel matrix is defined as K = PP^T to avoid explicitly using the nonlinear mapping function when its dimension may be arbitrarily large or infinite.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dimension of \u2205",
+          "operator": "is",
+          "value": "arbitrarily large or even infinite",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "K = PP^T",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "K = P P^T"
+    },
+    "locator": "p. 4, Section 2.2, Kernel Expansion of the RGB Color Value",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-003",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The input vector of the KPLS model is the kernel-function expansion of RGB.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "kernel function expansion of RGB",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "input = kernel_expand(RGB)"
+    },
+    "locator": "p. 7, Section 3.2, Correlation Analysis of Input and Output Vectors",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-004",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "The inner cross-validation grid search selects hyperparameters by minimizing the average CIEDE2000 color difference on the validation set.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "cross-validation loop",
+          "operator": "==",
+          "value": "inner",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "minimum average CIEDE2000 color difference",
+        "unit": null,
+        "comparator": "minimize"
+      },
+      "predicate_sketch": "argmin_hyperparameters(mean_CIEDE2000(validation))"
+    },
+    "locator": "p. 10, Section 3.3, Hyperparameter Selection",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-005",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "An absolute Pearson correlation coefficient greater than 0.6 is treated as high correlation between two vectors.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "absolute Pearson correlation coefficient",
+          "operator": ">",
+          "value": 0.6,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": 0.6,
+        "unit": null,
+        "comparator": ">"
+      },
+      "predicate_sketch": "abs(PearsonCorrelation) > 0.6 -> high_correlation"
+    },
+    "locator": "p. 8, Section 3.2, Correlation Analysis of Input and Output Vectors",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-006",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "When the VIF is more than 100 times larger than that of non-collinearity, the confidence interval is too wide and the significance test is not credible.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "VIF relative to non-collinearity",
+          "operator": ">",
+          "value": 100,
+          "free_text": "times"
+        }
+      ],
+      "payload": {
+        "value": 100,
+        "unit": null,
+        "comparator": ">"
+      },
+      "predicate_sketch": "VIF_relative_to_noncollinearity > 100 -> unreliable_inference"
+    },
+    "locator": "p. 7, Section 3.2, Correlation Analysis of Input and Output Vectors",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-007",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "On the ten-fold nested cross-validation test data from 96 non-neutral ColorChecker SG patches, the KPLS root-polynomial-kernel model has average CIELAB, CIELUV, and CIEDE2000 differences of 1.3836, 1.2643, and 0.7598, respectively.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "==",
+          "value": "96 non-neutral ColorChecker SG patches",
+          "free_text": null
+        },
+        {
+          "variable": "evaluation",
+          "operator": "==",
+          "value": "ten-fold nested cross-validation test data",
+          "free_text": null
+        },
+        {
+          "variable": "kernel",
+          "operator": "==",
+          "value": "root polynomial",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "CIELAB 1.3836; CIELUV 1.2643; CIEDE2000 0.7598",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "mean_color_difference(KPLS_RP_kernel, test_set)"
+    },
+    "locator": "p. 15, Table 3, KPLS RP-kernel row",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-008",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Under the reported ten-fold nested cross-validation conditions, the KPLS root-polynomial-kernel model has lower average CIELAB, CIELUV, and CIEDE2000 differences than RP-OLS.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "==",
+          "value": "96 non-neutral ColorChecker SG patches",
+          "free_text": null
+        },
+        {
+          "variable": "evaluation",
+          "operator": "==",
+          "value": "ten-fold nested cross-validation test data",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "KPLS RP-kernel: 1.3836, 1.2643, 0.7598; RP-OLS: 1.4221, 1.2933, 0.7775",
+        "unit": null,
+        "comparator": "lower"
+      },
+      "predicate_sketch": "mean_error(KPLS_RP) < mean_error(RP_OLS)"
+    },
+    "locator": "p. 15, Table 3, KPLS RP-kernel row",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-009",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Under the reported ten-fold nested cross-validation conditions, the KPLS root-polynomial-kernel model has lower average CIELAB, CIELUV, and CIEDE2000 differences than the MLP model.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "==",
+          "value": "96 non-neutral ColorChecker SG patches",
+          "free_text": null
+        },
+        {
+          "variable": "MLP hidden layer",
+          "operator": "==",
+          "value": 10,
+          "free_text": null
+        },
+        {
+          "variable": "MLP learning rate",
+          "operator": "==",
+          "value": 0.1,
+          "free_text": null
+        },
+        {
+          "variable": "MLP learning target",
+          "operator": "==",
+          "value": "0.00001",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "KPLS RP-kernel: 1.3836, 1.2643, 0.7598; MLP: 4.052, 4.4166, 2.8895",
+        "unit": null,
+        "comparator": "lower"
+      },
+      "predicate_sketch": "mean_error(KPLS_RP) < mean_error(MLP)"
+    },
+    "locator": "p. 15, Table 3, KPLS RP-kernel row",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-010",
+    "chunk_id": "CHK-SRC-000009-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The authors report that the KPLS root-polynomial-function expansion model has better color-difference results than the weighted nonlinear regression, neural-network, and root-polynomial regression models.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "experimental evaluation",
+          "operator": "==",
+          "value": "Canon EOS 1000D imaging of the SG color card",
+          "free_text": null
+        },
+        {
+          "variable": "metrics",
+          "operator": "==",
+          "value": "CIELAB, CIELUV, and CIEDE2000 color differences",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "better color-difference results",
+        "unit": null,
+        "comparator": "better than"
+      },
+      "predicate_sketch": "error(KPLS_RP) < error(comparison_models)"
+    },
+    "locator": "p. 16, Section 5, Conclusions",
+    "verification_level": "pending_visual_check"
+  }
+]

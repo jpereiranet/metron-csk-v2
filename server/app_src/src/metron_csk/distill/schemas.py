@@ -10,23 +10,35 @@ from typing import Any
 DEFAULT_SCHEMAS_DIR = Path(__file__).resolve().parents[3] / "schemas"
 
 
-def _deref_schema(node: Any, defs: dict[str, Any]) -> Any:
-    """Inline $defs references so OpenRouter strict structured outputs avoid $ref edge cases."""
+_GRAMMAR_BLOATING_KEYS: frozenset[str] = frozenset(
+    {"minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "pattern"}
+)
+
+
+def _strip_grammar_bounds(node: Any) -> Any:
+    """Remove length/range/pattern bounds that bloat strict LLM CFG grammars."""
     if isinstance(node, list):
-        return [_deref_schema(item, defs) for item in node]
+        return [_strip_grammar_bounds(item) for item in node]
     if not isinstance(node, dict):
         return node
-    if "$ref" in node:
-        ref = str(node["$ref"])
-        if ref.startswith("#/$defs/"):
-            key = ref.split("#/$defs/", 1)[1]
-            return _deref_schema(deepcopy(defs[key]), defs)
-    out: dict[str, Any] = {}
-    for k, v in node.items():
-        if k == "$defs":
-            continue
-        out[k] = _deref_schema(v, defs)
-    return out
+    return {
+        k: _strip_grammar_bounds(v)
+        for k, v in node.items()
+        if k not in _GRAMMAR_BLOATING_KEYS
+    }
+
+
+def _collect_refs(node: Any, out: set[str]) -> None:
+    if isinstance(node, list):
+        for item in node:
+            _collect_refs(item, out)
+    elif isinstance(node, dict):
+        if "$ref" in node:
+            ref = str(node["$ref"])
+            if ref.startswith("#/$defs/"):
+                out.add(ref.split("#/$defs/", 1)[1])
+        for v in node.values():
+            _collect_refs(v, out)
 
 
 def load_dr_schema() -> dict[str, Any]:
@@ -114,7 +126,18 @@ def get_module_json_schema(module: str) -> dict[str, Any]:
     full = load_dr_schema()
     defs: dict[str, Any] = full["$defs"]
     mod_def = deepcopy(defs[f"module{mod}"])
-    return dict(_deref_schema(mod_def, defs))
+    needed: set[str] = set()
+    pending: set[str] = set()
+    _collect_refs(mod_def, pending)
+    while pending:
+        ref_name = pending.pop()
+        if ref_name in needed or ref_name not in defs:
+            continue
+        needed.add(ref_name)
+        _collect_refs(defs[ref_name], pending)
+    if needed:
+        mod_def["$defs"] = {k: deepcopy(defs[k]) for k in sorted(needed)}
+    return dict(_strip_grammar_bounds(mod_def))
 
 
 def get_arbitrator_json_schema() -> dict[str, Any]:

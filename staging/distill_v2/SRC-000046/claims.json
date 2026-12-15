@@ -1,0 +1,216 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-01100",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Compute CIEDE2000 between consecutive L*a*b* triplets along ramps; approximate second derivative by absolute difference of consecutive CIEDE2000 values to obtain per-ramp smoothness \u03b1i.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "Ramps built from evenly spread RGB triplets converted to L*a*b*"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "For each ramp: compute CIEDE2000(Li, Li+1) for i=1..n-1; \u03b1i_k = |CIEDE2000_i+1 - CIEDE2000_i|; aggregate \u03b1 values."
+    },
+    "locator": "p. 44, Description of the proposed metric / Figure 5",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-02200",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Global smoothness can be summarized by basic statistics (arithmetic mean, root mean square, median, standard deviation, minimum, maximum) over combined ramp smoothness tables.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "\u03b1i",
+          "operator": "exists",
+          "value": null,
+          "free_text": "combined tables from three RGB directions"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute listed statistics over union of \u03b1i from all ramps."
+    },
+    "locator": "p. 44, Description of the proposed metric",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-03300",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Root mean square is a good candidate statistic for representing global smoothness because it combines sensitivity to punctual discontinuities and overall differences.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "use sufficiently high granularity"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute RMS over \u03b1i; compare RMS value between transforms or against baseline."
+    },
+    "locator": "p. 44, Description of the proposed metric",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-04400",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Algorithmic computational complexity is \u0398(g3) for the described implementation.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "implementation",
+          "operator": "as described",
+          "value": null,
+          "free_text": "no parallelization"
+        }
+      ],
+      "payload": {
+        "value": "\u0398(g3)",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "Time \u221d g^3 for given steps of sampling, conversion, ramp computation, statistics."
+    },
+    "locator": "p. 46, Computation time",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-05500",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For granularity g = 52, AdobeRGB produces higher smoothness statistics than sRGB across listed statistics (minimum, maximum, median, arithmetic mean, RMS, standard deviation).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "granularity",
+          "operator": "==",
+          "value": "52",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compare listed statistics for AdobeRGB vs sRGB at g=52; AdobeRGB > sRGB per table."
+    },
+    "locator": "p. 4, Table 1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-06600",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Introducing a punctual artifact (hue modification in an 8 *8 *8 cube centered on (123;82;65)RGB256 in a 256*256*256 RGB cube) induces a rise in smoothness (RMS) detectable by the method; a granularity g = 64 produces a detection peak.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "artifact",
+          "operator": "described",
+          "value": "8 *8 *8 cube hue modification centered on (123;82;65)RGB256",
+          "free_text": "in 256*256*256 RGB cube"
+        },
+        {
+          "variable": "statistic",
+          "operator": "==",
+          "value": "root mean square",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "g = 64 (detection peak)",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Introduce described artifact; compute RMS smoothness for varying g; observe increased RMS and peak at g=64."
+    },
+    "locator": "p. 46, Detection of artifacts",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-07700",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "When keeping a single statistic, use root mean square with sufficiently high granularity because it balances sensitivity to punctual discontinuities and overall differences.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "single statistic selection"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Select RMS as global metric and set granularity above recommended threshold (e.g., >50)."
+    },
+    "locator": "p. 46, Detection of artifacts / Recommendation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-08800",
+    "chunk_id": "CHK-SRC-000046-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Selected sampling approach: choose a sample of evenly spread RGB triplets and build color gradients from this sample so number of ramps and colors per ramp are defined by sample granularity.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": null,
+          "operator": null,
+          "value": null,
+          "free_text": "sampling approach selection"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Sample RGB grid uniformly with resolution determined by g; construct axis-aligned ramps from sample points."
+    },
+    "locator": "p. 44, Description of the proposed metric",
+    "verification_level": "pending_visual_check"
+  }
+]

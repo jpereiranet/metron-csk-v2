@@ -1,0 +1,118 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-10001",
+    "chunk_id": "CHK-SRC-000026-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Projecting the flash-image gradient onto the ambient-image gradient removes the component orthogonal to the ambient gradient, which reduces visible flash-induced reflection artifacts.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "\u2207\u03a6\u2032",
+          "operator": null,
+          "value": null,
+          "free_text": "noisy flash gradient available"
+        },
+        {
+          "variable": "\u2207\u03b1",
+          "operator": null,
+          "value": null,
+          "free_text": "ambient gradient available and reliable (not underexposed, not too low magnitude)"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute projected gradient per Eq.(9), integrate to form image, and compare artifact visibility before and after projection."
+    },
+    "locator": "p. 4, Section 3.3 / Equation (9)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-10002",
+    "chunk_id": "CHK-SRC-000026-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The per-pixel ratio \u03b2 = \u03a6/\u03b1 equals cos\u03b8F/(d2B) and is independent of surface reflectance \u03c1, thus encoding depth-orientation information usable for depth compensation.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "\u03a6 and \u03b1",
+          "operator": "defined",
+          "value": "per Equations (3) and (4)",
+          "free_text": "diffuse-object assumptions used in derivation"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Estimate \u03a6 and \u03b1 per-pixel, compute \u03b2 = \u03a6/\u03b1, and use 1/\u03b2 to scale gradients for depth compensation."
+    },
+    "locator": "p. 6, Section 4.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-10003",
+    "chunk_id": "CHK-SRC-000026-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Adaptive sampling in the 2-D flash-exposure (P-E) space by selecting the next (P,E) that maximizes predicted per-pixel SNR reduces the number of images needed to capture high-SNR measurements across the scene.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "initial samples",
+          "operator": ">=",
+          "value": 2,
+          "free_text": "start with no-flash and low-exposure flash images"
+        },
+        {
+          "variable": "scene",
+          "operator": "==",
+          "value": true,
+          "free_text": "static scene required"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "From current \u03a6,\u03b1 estimates predict intensities for candidate (P,E); compute per-pixel SNR = min(\u0393(\u03a6P),\u0393(\u03b1E),\u0393(I)); choose (P,E) maximizing SNR over unsampled pixels."
+    },
+    "locator": "p. 7, Section 5.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-10004",
+    "chunk_id": "CHK-SRC-000026-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The projection orthogonal component between ambient and flash gradients yields a recoverable reflection gradient field, enabling reconstruction of a visible reflection layer.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "ambient noisy gradients \u2207\u03b1\u2032",
+          "operator": "available",
+          "value": true,
+          "free_text": "flash image not saturated at those pixels"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute orthogonal component per Eq.(16), integrate to form reflection image, and verify visible reflection content."
+    },
+    "locator": "p. 6, Section 4.1 / Equation (16)",
+    "verification_level": "pending_visual_check"
+  }
+]

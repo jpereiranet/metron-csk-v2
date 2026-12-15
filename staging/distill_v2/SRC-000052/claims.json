@@ -1,0 +1,142 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-20170001",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Only 20 Jacobian determinant samples are necessary to compute the 27 B\u00e9zier coefficients of the triquadratic Jacobian determinant for a linear hexahedron.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 20,
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "Compute the 20 specified Jacobian samples c20 and apply precomputed linear map Q to obtain all 27 B\u00e9zier coefficients b = Q c20; verify equality with full sampling."
+    },
+    "locator": "p. 1, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-20170002",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The 20 required Jacobian determinant samples can be obtained from volumes of 20 tetrahedra formed from the hexahedron nodes (sample values equal determinants expressible as 6\u00d7 tetrahedral volumes in specific cases).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 20,
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "Form the 20 tetrahedra as specified in Section 5, compute their volumes, and use these values as the sampled Jacobian (with factors such as 6 as indicated)."
+    },
+    "locator": "p. 9, Section 5 (Expression of the 20 Lagrange coe\ufb03cients)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-20170003",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "If any of the 20 sampled tetrahedral volumes is negative, the hexahedron is invalid and the algorithm can return False immediately.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute vector v of 20 volumes; if any entry < 0 then output invalid."
+    },
+    "locator": "p. 10, Section 6 (The algorithm step 2)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-20170004",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "A positive lower bound on the Jacobian determinant obtained from B\u00e9zier control values implies positivity of the Jacobian determinant over the domain and thus validity of the element.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute B\u00e9zier coefficients b; if min(b) > 0 then Jacobian > 0 everywhere and element valid."
+    },
+    "locator": "p. 6, Section 3.1 (B\u00e9zier expansion)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-20170005",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The new implementation checks validity at rates reported as about 6 million hexahedra per second on one core; experiments report throughput between 6 million and 12 million hexahedra per second on a single core.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "hardware",
+          "operator": "is",
+          "value": "one core of a personal computer",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "6 million to 12 million",
+        "unit": null,
+        "comparator": "between"
+      },
+      "predicate_sketch": "Measure number of hexahedra processed per second on a single CPU core when validating large datasets; expect values in the claimed range."
+    },
+    "locator": "p. 1, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-20170006",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Compute 27 B\u00e9zier coefficients from the 20 sampled Lagrange/Jacobian values via a precomputed linear transformation matrix Q, and accept immediately if B\u00e9zier coefficients b9\u219227 are all positive.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Apply matrix Q to vector v of 20 volumes to get b; check entries 9..27 > 0 to accept."
+    },
+    "locator": "p. 8, end of Section 4",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-20170007",
+    "chunk_id": "CHK-SRC-000052-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The specialized implementation is about 15 to 30 times faster than the previous algorithm designed for curvilinear elements.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "15 to 30",
+        "unit": null,
+        "comparator": "range"
+      },
+      "predicate_sketch": "Compare execution times of new implementation and Johnen et al. [1] on the same dataset; expect speedup within the claimed range."
+    },
+    "locator": "p. 12, Section 7 (Results paragraph)",
+    "verification_level": "pending_visual_check"
+  }
+]

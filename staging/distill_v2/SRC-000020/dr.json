@@ -1,0 +1,1080 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000020",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "dataset",
+      "tool"
+    ],
+    "problem": {
+      "statement": "The paper addresses the problem of estimating the radiometric response function of an imaging system without using calibration charts, which are typically required but only suited for controlled environments.",
+      "evidence": [
+        {
+          "page_printed": "374",
+          "page_pdf": 1,
+          "locator": "Section 1",
+          "quote": "It is our objective to avoid such a calibration procedure which is only suited to controlled environment.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Virtually any radiometric response function can be modeled using a high-order polynomial, and this model allows for the recovery of the response function without precise exposure inputs.",
+      "evidence": [
+        {
+          "page_printed": "375",
+          "page_pdf": 2,
+          "locator": "Section 3",
+          "quote": "Hence, we claim that virtually any response function can be modeled using a high-order polynomial:",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "375",
+          "page_pdf": 2,
+          "locator": "Section 2",
+          "quote": "On the other hand, the finite parameters of the model allow us to recover the response function without precise exposure inputs.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Photographic cameras",
+      "Video cameras",
+      "High dynamic range radiance image fusion"
+    ],
+    "scope_out": [
+      "Calibration using charts in controlled environments"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon Optura video camera",
+          "details": "Used for gray scale video image acquisition.",
+          "evidence": [
+            {
+              "page_printed": "379",
+              "page_pdf": 6,
+              "locator": "Figure 6 caption",
+              "quote": "Self-calibration results for gray scale video images taken using a Canon Optura camera.",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Nikon 2020 film camera",
+          "details": "Used for color slide image acquisition.",
+          "evidence": [
+            {
+              "page_printed": "380",
+              "page_pdf": 7,
+              "locator": "Figure 7 caption",
+              "quote": "Self-calibration results for color slides taken using a Nikon 2020 photographic camera.",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Nikon LS-3510AF scanner",
+          "details": "Used to scan developed slides into digital format.",
+          "evidence": [
+            {
+              "page_printed": "378",
+              "page_pdf": 5,
+              "locator": "Section 7",
+              "quote": "The developed slides were scanned using a Nikon LS-3510AF scanner that produces a 24 bit image (8 bits per color channel).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Macbeth calibration chart",
+          "details": "Used for verification of computed response functions.",
+          "evidence": [
+            {
+              "page_printed": "379",
+              "page_pdf": 6,
+              "locator": "Figure 6 caption",
+              "quote": "The self-calibration results are verified using a uniformly lit Macbeth color chart with patches of known reflectances.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Temporal averaging",
+          "details": "Used to reduce noise from electrical readout and quantization, with t=100.",
+          "evidence": [
+            {
+              "page_printed": "377",
+              "page_pdf": 4,
+              "locator": "Section 6.1",
+              "quote": "The random component of the former two noise sources can be reduced by temporal averaging of t images (typically t = 100).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Spatial averaging",
+          "details": "Used to reduce noise by selecting pixels of spatially flat areas, with s=5x5.",
+          "evidence": [
+            {
+              "page_printed": "377",
+              "page_pdf": 4,
+              "locator": "Section 6.1",
+              "quote": "The third source can be omitted by selecting pixels of spatially flat area. ... (typically s = 5 x 5).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Noisy synthetic images",
+          "details": "100 randomly selected response curves generated using a fifth-order polynomial.",
+          "evidence": [
+            {
+              "page_printed": "376",
+              "page_pdf": 3,
+              "locator": "Section 5",
+              "quote": "For this, 100 monotonic response functions were generated using random numbers for the coefficients cn of a fifth-order polynomial.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Detail Brush",
+          "details": "Interactive visualization tool for high dynamic range images.",
+          "evidence": [
+            {
+              "page_printed": "379",
+              "page_pdf": 6,
+              "locator": "Section 7",
+              "quote": "For the exploration of high dynamic range images, we have developed a simple interactive visualization tool, referred to as the \u201cDetail Brush.\u201d",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "radiometric response function",
+        "definition_quote": "We will refer to this mapping as the radiometric response function of the imaging system.",
+        "scope": "imaging system",
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "We will refer to this mapping as the radiometric response function of the imaging system.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "exposure",
+        "definition_quote": "We will refer to e as the exposure of the image, which could be altered by varying either the aperture size d or the duration of exposure t.",
+        "scope": "imaging system",
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "We will refer to e as the exposure of the image, which could be altered by varying either the aperture size d or the duration of exposure t.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "radiometric calibration",
+        "definition_quote": "Recovery of f is therefore the radiometric calibration problem.",
+        "scope": "imaging system",
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "Recovery of f is therefore the radiometric calibration problem.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "E",
+        "meaning": "image irradiance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "image irradiance E is related to scene radiance L",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "scene radiance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "image irradiance E is related to scene radiance L",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "focal length of the imaging lens",
+        "dimension": "length",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "h is the focal length of the imaging lens",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "diameter of aperture",
+        "dimension": "length",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "d is the diameter of its aperture",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "angle subtended by the principal ray from the optical axis",
+        "dimension": "angle",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "q5 is the angle subtended by the principal ray from the optical axis.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "time the image detector is exposed to the scene",
+        "dimension": "time",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "t is the time the image detector is exposed to the scene.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "scaled scene radiance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "brightness measurement M produced by an imaging system is related to the (scaled) scene radiance I",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "constant",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "where, k = cos4 41 h2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "e",
+        "meaning": "exposure",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "e = (n d2 / 4) t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "brightness measurement",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "final brightness measurement M produced by an imaging system",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "inverse function of g",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "we need to find the inverse function f = g-l",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_n",
+        "meaning": "coefficients of the polynomial",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "376",
+            "page_pdf": 3,
+            "locator": "Section 5",
+            "quote": "random numbers for the coefficients cn of a fifth-order polynomial.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "order of the polynomial",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 3",
+            "quote": "calibration could be viewed as determining the order N in addition to the coefficients cn.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "2",
+        "latex": "I = L k e",
+        "role": "model",
+        "variables": [
+          "I",
+          "L",
+          "k",
+          "e"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "ideal imaging system"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Section 1",
+            "quote": "I = L k e",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "I = f(M) = \\sum_{n=0}^{N} c_n M^n",
+        "role": "model",
+        "variables": [
+          "I",
+          "f",
+          "M",
+          "c_n",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "monotonic response function"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 3",
+            "quote": "I = f ( M ) = C h M n . n=o N",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "radiometric_self_calibration",
+        "name": "Radiometric Self-Calibration",
+        "purpose": "To compute the radiometric response function of an imaging system from images of an arbitrary scene taken using different exposures.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Temporal averaging of images",
+            "inputs": [
+              "images"
+            ],
+            "outputs": [
+              "temporally averaged images"
+            ],
+            "parameters": [
+              "t=100"
+            ],
+            "preconditions": [
+              "temporal averaging is applied"
+            ],
+            "evidence": [
+              {
+                "page_printed": "377",
+                "page_pdf": 4,
+                "locator": "Section 6.1",
+                "quote": "The random component of the former two noise sources can be reduced by temporal averaging of images (typically t = 100).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Spatial averaging",
+            "inputs": [
+              "images"
+            ],
+            "outputs": [
+              "spatially averaged images"
+            ],
+            "parameters": [
+              "s=5x5"
+            ],
+            "preconditions": [
+              "spatial averaging is applied"
+            ],
+            "evidence": [
+              {
+                "page_printed": "377",
+                "page_pdf": 4,
+                "locator": "Section 6.1",
+                "quote": "where S is the spatial variance of s pixel values (typically s = 5 x 5).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Vignetting detection",
+            "inputs": [
+              "consecutive images q and q+1"
+            ],
+            "outputs": [
+              "vignetting-free area"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "377",
+                "page_pdf": 4,
+                "locator": "Section 6.2",
+                "quote": "The vignetting-free area for each image pair is determined by finding the smallest image circle within which the Mp,q-Mp,q+l plot is a compact curve with negligible scatter.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Radiance image fusion",
+            "inputs": [
+              "Q images",
+              "computed response function f"
+            ],
+            "outputs": [
+              "high dynamic range radiance image"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "378",
+                "page_pdf": 5,
+                "locator": "Section 6.3",
+                "quote": "Once the response function of the imaging system has been computed, the Q images can be fused into a single high dynamic range radiance image",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "374",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "A simple algorithm is described that computes the radiometric response function of an imaging system, from images of an arbitrary scene taken using different exposures.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "noise_standard_deviation",
+        "value": 0.005,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "synthetic_data_generation",
+            "operator": "==",
+            "value": true,
+            "free_text": "normally distributed noise added to each pixel value"
+          }
+        ],
+        "rationale_quote": "Next, normally distributed noise with 0 = 0.005 was added to each pixel value.",
+        "evidence": [
+          {
+            "page_printed": "376",
+            "page_pdf": 3,
+            "locator": "Section 5",
+            "quote": "Next, normally distributed noise with 0 = 0.005 was added to each pixel value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "temporal_averaging_count",
+        "value": 100,
+        "unit": "images",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "temporal_averaging",
+            "operator": "==",
+            "value": true,
+            "free_text": "temporal averaging of images"
+          }
+        ],
+        "rationale_quote": "The random component of the former two noise sources can be reduced by temporal averaging of images (typically t = 100).",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 6.1",
+            "quote": "The random component of the former two noise sources can be reduced by temporal averaging of images (typically t = 100).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "spatial_averaging_window",
+        "value": "5x5",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "spatial_averaging",
+            "operator": "==",
+            "value": true,
+            "free_text": "spatial variance of s pixel values"
+          }
+        ],
+        "rationale_quote": "where S is the spatial variance of s pixel values (typically s = 5 x 5).",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 6.1",
+            "quote": "where S is the spatial variance of s pixel values (typically s = 5 x 5).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "rejection_ratio",
+        "value": 0.05,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "pixel_selection",
+            "operator": "==",
+            "value": true,
+            "free_text": "pixels are selected that pass the following test"
+          }
+        ],
+        "rationale_quote": "where, $J is the rejection ratio which is set to 0.05.",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 6.1",
+            "quote": "where, $J is the rejection ratio which is set to 0.05.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "percentage_average_error",
+        "comparator": "<",
+        "threshold": 2.7,
+        "unit": "%",
+        "condition": "noisy synthetic data",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 5",
+            "quote": "Despite the presence of noise, the worst-case error was found to be less than 2.7%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Maximum error of response function estimation",
+        "value": 2.7,
+        "unit": "%",
+        "condition": "100 synthetic trials with normally distributed noise (sigma=0.005)",
+        "dataset_ref": "100 synthetic response functions",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Figure 3 caption",
+            "quote": "The maximum error was found to be 2.7%.",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "metric": "Convergence iterations",
+        "value": 10,
+        "unit": "iterations",
+        "condition": "all experiments",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 6.2",
+            "quote": "In all our experiments, the algorithm converged to the correct solution in less than 10 iterations.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed algorithm",
+        "method_b": "Mann and Picard [11]",
+        "metric": "Model flexibility",
+        "outcome": "Proposed algorithm uses a flexible parametric model, whereas Mann and Picard use a highly restrictive model.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Since the model used by Mann and Picard is highly restrictive, the best one can hope for in the case of a general imaging system is a qualitative calibration result.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed algorithm",
+        "method_b": "Debevec and Malik [5]",
+        "metric": "Requirement for precise exposure",
+        "outcome": "Proposed algorithm does not require precise exposure inputs, whereas Debevec and Malik's algorithm requires precise exposure times.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "On the other hand, the finite parameters of the model allow us to recover the response function without precise exposure inputs.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "The algorithm of Debevec and Malik is well-suited when the images themselves are not noisy and precise exposure times are available.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed algorithm",
+        "method_b": "Calibration charts (Macbeth chart)",
+        "metric": "Response function estimation accuracy",
+        "outcome": "Strong agreement between computed response function and chart calibration results.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "378",
+            "page_pdf": 5,
+            "locator": "Section 7",
+            "quote": "The chart calibration results are shown as dots which are in strong agreement with the computed response function.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The radiometric response function of an imaging system is monotonic or at least semi-monotonic.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 3",
+            "quote": "The primary reason is that the detector output (be it film or solid state) is monotonic or at least semi-monotonic.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Measured brightness either increases or stays constant with increase in scene radiance (or exposure).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 3",
+            "quote": "measured brightness either increases or stays constant with increase in scene radiance (or exposure).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The imaging system's radiometric response function can be modeled using a high-order polynomial.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "I = f ( M ) = C h M n .",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Noise in the measurement is independent of the measurement pixel value M.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "378",
+            "page_pdf": 5,
+            "locator": "Section 6.3",
+            "quote": "Using the assumption that the noise ON in (13) is independent of the measurement pixel value M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The three color channel response functions preserve the chromaticity of scene points.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "378",
+            "page_pdf": 5,
+            "locator": "Section 6.4",
+            "quote": "We resolve this problem by assuming that the three response functions preserve the chromaticity of scene points.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Scene radiance",
+        "behavior": "Remains constant while measured brightness values change with exposure.",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "While the measured brightness values change with exposure, scene radiance values L remain constant.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "When more than two images are used for the search for exposure ratio Rq,q+1",
+        "effect": "The dimensionality of the search becomes Q - 1, which can be time consuming.",
+        "detection_signal": null,
+        "mitigation": "Use an efficient iterative scheme where current ratio estimates are used to compute the next set of coefficients.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "376",
+            "page_pdf": 3,
+            "locator": "Section 4",
+            "quote": "However, when more than two images are used the dimensionality of the search for R,,,+] is Q - 1. When Q is large, the search can be time consuming.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "General imaging system",
+        "effect": "The model used by Mann and Picard is highly restrictive, yielding only qualitative calibration results.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "375",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Since the model used by Mann and Picard is highly restrictive, the best one can hope for in the case of a general imaging system is a qualitative calibration result.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The radiometric self-calibration algorithm achieves a worst-case error of less than 2.7% on noisy synthetic data.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "==",
+            "value": 0.005,
+            "free_text": "normally distributed noise with sigma = 0.005"
+          }
+        ],
+        "payload": {
+          "value": 2.7,
+          "unit": "%",
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "377",
+            "page_pdf": 4,
+            "locator": "Section 5",
+            "quote": "Despite the presence of noise, the worst-case error was found to be less than 2.7%.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "error < 2.7%"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The radiometric response function f and exposure ratio R can only be recovered up to an unknown exponent u.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "general case"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "376",
+            "page_pdf": 3,
+            "locator": "Section 4",
+            "quote": "This implies that, in general, f and R can only be recovered up to an unknown exponent U.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a worst-case error on synthetic data, which is a different error metric from the 95th percentile dE00 variable; the link is only a loose reference to error magnitude.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns a percentage average error, which is related to but not the same as the cross-validated mean dE00 variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The 2.7% worst-case error is an empirical result on synthetic data and does not map to any listed variable.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim is a mathematical property about recoverability of f and R and does not fit any closed vocabulary entry.",
+        "confidence": 0.5
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-001"
+        ],
+        "rule_sketch": "Pass if worst-case error < 2.7 % on noisy synthetic data with normally distributed noise sigma = 0.005; otherwise fail-closed.",
+        "scope": "Noisy synthetic data with normally distributed noise sigma = 0.005 only; not applicable to real captures or to the Macbeth verification.",
+        "notes": "Drafted only because the claim has a numeric threshold with explicit conditions; the record gives no variable mapping for the error metric, so no vocabulary id is referenced."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "radiometric_response_function",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Central object of the source, defined in the terms module, and not covered by any closed-list variable."
+      },
+      {
+        "name": "exposure_ratio",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "The source uses exposure ratio R between captures in its method, which has no closed-list entry."
+      },
+      {
+        "name": "worst_case_error_percent",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source's headline metric is worst-case percentage error on synthetic data; the closed list has no matching metric."
+      },
+      {
+        "name": "temporal_averaging_count",
+        "kind": "variable",
+        "unit": "images",
+        "rationale": "The source specifies t=100 temporal averaging images as a parameter, with no closed-list counterpart."
+      },
+      {
+        "name": "spatial_averaging_window",
+        "kind": "variable",
+        "unit": "pixels",
+        "rationale": "The source specifies a 5x5 spatial averaging window, with no closed-list counterpart."
+      },
+      {
+        "name": "convergence_iterations",
+        "kind": "metric",
+        "unit": "iterations",
+        "rationale": "The source reports convergence in under 10 iterations, which is not in the closed list."
+      }
+    ],
+    "operational_summary": "SRC-000020 is a conference paper proposing a self-calibration method that estimates the radiometric response function of an imaging system from differently exposed images of an arbitrary scene, without calibration charts. The hypothesis is that a high-order polynomial can model virtually any response function. Setup includes a Canon Optura video camera, a Nikon 2020 film camera, a Nikon LS-3510AF scanner, and a Macbeth chart used for verification. Parameters include temporal averaging of t=100 images and 5x5 spatial averaging. The headline result is a worst-case error below 2.7% on 100 synthetic response functions with sigma=0.005 noise (n=100, evaluation protocol not stated). The source reports convergence in under 10 iterations and a strong agreement with chart results, but no uncertainty measures. The method assumes monotonic response and chromaticity preservation, and it notes that f and R are recoverable only up to an unknown exponent. The vocabulary list covers none of the core method concepts, so most claims are unlinked."
+  }
+}

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
+import weakref
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass, field
@@ -11,7 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-import psycopg
+from psycopg_pool import ConnectionPool
 
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.engine.retrieval import RetrievalHit, hybrid_search_entities
@@ -217,8 +219,9 @@ class InMemoryBundleBackend:
             return False
         if str(ent["visibility"]) not in ctx.allowed_visibilities:
             return False
+        # Mirrors csk_gov.entity_version_accessible: no declared module means unrestricted.
         ent_modules = set(ent.get("product_modules", []))
-        return not (ctx.allowed_modules and not ent_modules.intersection(ctx.allowed_modules))
+        return not ent_modules or bool(ent_modules.intersection(ctx.allowed_modules))
 
     def create_session(
         self,
@@ -378,12 +381,22 @@ class PostgresBackend:
     def __init__(self, database_url: str, vocab_path: Path, channel: str = "production") -> None:
         self._dsn = database_url
         self._channel = channel
+        # Pooled connections: one TCP/TLS handshake per request is prohibitive on a remote DB.
+        self._pool = ConnectionPool(
+            database_url,
+            min_size=1,
+            max_size=int(os.environ.get("METRON_CSK_DB_POOL_MAX", "10")),
+            check=ConnectionPool.check_connection,
+            open=True,
+        )
+        weakref.finalize(self, self._pool.close)
+        self._tr_search_cache: dict[str, dict[str, dict[str, str]]] = {}
         self._vocab, _ = load_vocabulary_yaml(vocab_path)
         self._sessions: dict[str, SessionRecord] = {}
         self._release_id, self._capability_digest = self._load_channel_meta()
 
     def _load_channel_meta(self) -> tuple[str, str]:
-        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.cursor() as cur:
             row = cur.execute(
                 """
                 SELECT r.release_id, COALESCE(r.capability_digest, '')
@@ -396,6 +409,10 @@ class PostgresBackend:
             if row is None:
                 raise RuntimeError(f"No release published on channel {self._channel!r}")
             return str(row[0]), str(row[1])
+
+    def close(self) -> None:
+        """Close the connection pool."""
+        self._pool.close()
 
     @property
     def release_id(self) -> str:
@@ -425,7 +442,7 @@ class PostgresBackend:
         agent_id: str | None = None,
     ) -> SessionRecord:
         sid = str(uuid.uuid4())
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, exposure_ctx)
             try:
                 cur.execute(
@@ -483,7 +500,7 @@ class PostgresBackend:
         evidence_ref: str | None = None,
     ) -> None:
         rec = self.get_session(session_id)
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, rec.exposure_ctx)
             try:
                 for var_name, value in facts.items():
@@ -501,7 +518,7 @@ class PostgresBackend:
 
     def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, rec.exposure_ctx)
             try:
                 cur.execute(
@@ -529,7 +546,7 @@ class PostgresBackend:
 
     def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, rec.exposure_ctx)
             try:
                 cur.execute(
@@ -563,7 +580,7 @@ class PostgresBackend:
         exposure_applied: str,
         duration_ms: int = 0,
     ) -> None:
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             cur.execute("SET LOCAL ROLE csk_service")
             try:
                 cur.execute(
@@ -610,7 +627,7 @@ class PostgresBackend:
             WHERE {" AND ".join(clauses)}
             ORDER BY entity_id
         """
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, ctx)
             try:
                 rows = cur.execute(sql, params).fetchall()
@@ -638,7 +655,7 @@ class PostgresBackend:
             FROM csk_core.v_live
             WHERE channel = %s AND entity_id = %s
         """
-        with psycopg.connect(self._dsn) as conn, conn.transaction(), conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             apply_db_security_context(cur, ctx)
             try:
                 row = cur.execute(sql, (ctx.channel, entity_id)).fetchone()
@@ -653,7 +670,7 @@ class PostgresBackend:
     def get_translation(
         self, entity_id: str, version: str, field_name: str, lang: str
     ) -> str | None:
-        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.cursor() as cur:
             row = cur.execute(
                 """
                 SELECT text
@@ -665,7 +682,7 @@ class PostgresBackend:
             return str(row[0]) if row is not None else None
 
     def get_claim(self, claim_id: str) -> dict[str, Any] | None:
-        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.cursor() as cur:
             row = cur.execute(
                 """
                 SELECT claim_id, chunk_id, claim_kind, canonical_lang, statement,
@@ -680,6 +697,30 @@ class PostgresBackend:
             cols = [d.name for d in cur.description or ()]
             return dict(zip(cols, row, strict=True))
 
+    def _translations_for_search(self, lang: str) -> dict[str, dict[str, str]] | None:
+        """Translated fields of live entities for ``lang`` (cached: releases are immutable)."""
+        if lang == "en":
+            return None
+        cached = self._tr_search_cache.get(lang)
+        if cached is not None:
+            return cached
+        with self._pool.connection() as conn, conn.cursor() as cur:
+            rows = cur.execute(
+                """
+                SELECT t.entity_id, t.field, t.text
+                FROM csk_core.translations t
+                JOIN csk_core.v_live v
+                  ON v.entity_id = t.entity_id AND v.version = t.version
+                WHERE v.channel = %s AND t.lang = %s
+                """,
+                (self._channel, lang),
+            ).fetchall()
+        out: dict[str, dict[str, str]] = {}
+        for eid, fld, txt in rows:
+            out.setdefault(str(eid), {})[str(fld)] = str(txt)
+        self._tr_search_cache[lang] = out
+        return out
+
     def search_entities(
         self,
         ctx: ExposureContext,
@@ -690,7 +731,7 @@ class PostgresBackend:
         limit: int = 10,
     ) -> list[tuple[dict[str, Any], RetrievalHit]]:
         visible = self.list_entities(ctx, kind=kind)
-        with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
+        with self._pool.connection() as conn, conn.cursor() as cur:
             rels = cur.execute(
                 "SELECT src_id, rel_type, dst_id FROM csk_core.relations"
             ).fetchall()
@@ -699,6 +740,7 @@ class PostgresBackend:
             query,
             visible,
             relations,
+            translations_by_entity=self._translations_for_search(lang),
             kind=kind,
             limit=limit,
         )

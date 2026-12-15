@@ -465,9 +465,15 @@ class MetronEngine:
 
         sim = simulate_method_entity(method_ent, rec.facts, self.backend.vocabulary)
         safety_blocks = self._evaluate_scope_rules(rec, ("safety", "applicability"), rec.facts)
-        blocking_rules = [r for r in safety_blocks if r["blocking"] and not r["missing_vars"]]
-        pending_checks = [r for r in safety_blocks if r["blocking"] and r["missing_vars"]]
-        verdict = "valid" if (sim.completed and not blocking_rules) else "invalid"
+        # Fail-closed (ADR-0003): an unevaluable blocking rule never yields "valid".
+        blocking_rules = [r for r in safety_blocks if r["blocking"] and r["truth"] != "unknown"]
+        pending_checks = [r for r in safety_blocks if r["blocking"] and r["truth"] == "unknown"]
+        if not sim.completed or blocking_rules:
+            verdict = "invalid"
+        elif pending_checks:
+            verdict = "inconclusive"
+        else:
+            verdict = "valid"
 
         self.backend.log_access(
             user_id=rec.user_id,
@@ -521,7 +527,8 @@ class MetronEngine:
                         break
 
         safety_results = self._evaluate_scope_rules(rec, ("safety", "precondition"), rec.facts)
-        blocking = [r for r in safety_results if r["blocking"] and not r["missing_vars"]]
+        # Fail-closed: unknown safety/precondition rules (on_unknown block/ask) also block.
+        blocking = [r for r in safety_results if r["blocking"]]
         allowed = guard_ok and not blocking
         self.backend.log_access(
             user_id=rec.user_id,
@@ -557,6 +564,12 @@ class MetronEngine:
             severity=Severity(str(b["severity"])),
             std_entity=str(b["std_entity"]) if b.get("std_entity") else None,
         )
+
+    @staticmethod
+    def _rule_applies_to_app(ent: Mapping[str, Any], app_id: str) -> bool:
+        """Rules only apply to the applications they declare (empty means all)."""
+        app_ids = ent.get("app_ids") or []
+        return not app_ids or app_id in app_ids
 
     def _format_rule_result(
         self,
@@ -611,6 +624,8 @@ class MetronEngine:
             b = ent["body"]
             if b["scope"] not in scopes:
                 continue
+            if not self._rule_applies_to_app(ent, rec.app_id):
+                continue
             if standard_id is not None and b.get("std_entity") != standard_id:
                 continue
             spec = self._rule_spec_from_entity(ent)
@@ -649,6 +664,7 @@ class MetronEngine:
             e
             for e in all_rules
             if (rule_ids is None or e["entity_id"] in rule_ids)
+            and self._rule_applies_to_app(e, rec.app_id)
             and (standard_id is None or e["body"].get("std_entity") == standard_id)
             and (rule_ids is not None or standard_id is not None or e["body"]["scope"] == "compliance")
         ]

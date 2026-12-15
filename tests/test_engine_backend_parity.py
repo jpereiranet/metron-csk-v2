@@ -1,0 +1,233 @@
+"""Engine parity tests: the same agent scenario must behave identically on both backends.
+
+Audit C2: ``PostgresBackend`` (the production path) previously had no tests. These run the M6/M8
+reference scenario against ``InMemoryBundleBackend`` and ``PostgresBackend`` (ephemeral PG 17 DB).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import dotenv
+import psycopg
+import pytest
+from psycopg import sql
+
+from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
+from metron_csk.engine import InMemoryBundleBackend, MetronEngine, PostgresBackend
+from metron_csk.engine.store_backend import KnowledgeBackend
+from metron_csk.store import apply_migrations, publish_release
+from metron_csk.store.exposure import ExposureContext
+
+ROOT = Path(__file__).resolve().parents[1]
+BUNDLE_PATH = ROOT / "knowledge" / "releases" / "m5_reference_case.json"
+VOCAB_PATH = ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
+EPHEMERAL_DB = "metron_csk_v2_pytest_engine"
+USER_ID = "00000000-0000-0000-0000-000000000001"
+CLIENT_ID = "ci_client"
+
+CTX = ExposureContext(
+    channel="production",
+    allowed_visibilities=("public", "licensed"),
+    allowed_modules=("core_science", "pro_calibration", "heritage_compliance_kaas"),
+)
+
+
+def _with_db(dsn: str, dbname: str) -> str:
+    info = psycopg.conninfo.conninfo_to_dict(dsn)
+    info["dbname"] = dbname
+    return psycopg.conninfo.make_conninfo(**info)
+
+
+@pytest.fixture(scope="module")
+def pg_dsn() -> Iterator[str]:
+    dotenv.load_dotenv(".env")
+    base = os.environ.get("DATABASE_URL")
+    if not base:
+        pytest.skip("DATABASE_URL is not configured")
+    admin = _with_db(base, "postgres")
+    try:
+        with psycopg.connect(admin, autocommit=True, connect_timeout=5) as conn:
+            conn.execute(
+                sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(EPHEMERAL_DB))
+            )
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(EPHEMERAL_DB)))
+    except psycopg.Error as exc:
+        pytest.skip(f"PostgreSQL unavailable: {exc}")
+    dsn = _with_db(base, EPHEMERAL_DB)
+    try:
+        with psycopg.connect(dsn, autocommit=True) as conn:
+            apply_migrations(conn)
+            bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+            publish_release(conn, bundle)
+            conn.execute(
+                "INSERT INTO csk_gov.users (user_id, subject, display_name, role) "
+                "VALUES (%s, 'ci_agent', 'CI agent', 'agent')",
+                (USER_ID,),
+            )
+            conn.execute(
+                "INSERT INTO csk_gov.clients (client_id, description) VALUES (%s, 'CI client')",
+                (CLIENT_ID,),
+            )
+        yield dsn
+    finally:
+        with psycopg.connect(admin, autocommit=True) as conn:
+            conn.execute(
+                sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(EPHEMERAL_DB))
+            )
+
+
+@pytest.fixture(params=["memory", "postgres"])
+def engine(request: pytest.FixtureRequest) -> MetronEngine:
+    backend: KnowledgeBackend
+    if request.param == "memory":
+        backend = InMemoryBundleBackend.from_json_files(BUNDLE_PATH, VOCAB_PATH)
+    else:
+        dsn = request.getfixturevalue("pg_dsn")
+        backend = PostgresBackend(dsn, VOCAB_PATH, channel="production")
+    return MetronEngine(backend)
+
+
+def _open(engine: MetronEngine, lang: str = "en") -> str:
+    res = engine.open_session(
+        user_subject="ci_agent",
+        user_id=USER_ID,
+        client_id=CLIENT_ID,
+        role="agent",
+        app_id="camera_calibration",
+        app_version="0.1.0",
+        capability_digest=engine.backend.capability_digest,
+        exposure_ctx=CTX,
+        lang=lang,
+    )
+    return str(res["session_id"])
+
+
+def test_release_metadata_matches_bundle(engine: MetronEngine) -> None:
+    bundle: dict[str, Any] = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+    assert engine.backend.release_id == bundle["release_id"]
+    assert engine.backend.capability_digest == bundle["capability_digest"]
+
+
+@pytest.mark.parametrize(
+    ("query", "lang", "goal"),
+    [
+        ("single capture RAW DCP", "en", "GOL-000001"),
+        ("perfil RAW a DCP en monocaptura", "es", "GOL-000001"),
+        ("manual ROI recovery", "en", "GOL-000002"),
+        ("recuperar geometria ROI manual", "es", "GOL-000002"),
+        ("esquinas", "es", "GOL-000002"),  # token exists only in the Spanish translation
+        # Spanish-only vocabulary: must be found through derived translations, not English tokens.
+        ("confirmación manual de esquinas cuando falla la detección", "es", "GOL-000002"),
+    ],
+)
+def test_find_procedure_bilingual_parity(
+    engine: MetronEngine, query: str, lang: str, goal: str
+) -> None:
+    sid = _open(engine, lang)
+    res = engine.find_procedure(sid, query, lang=lang)
+    assert res["matches"], "no match"
+    assert res["matches"][0]["goal_id"] == goal
+
+
+def test_reference_workflow_fail_closed(engine: MetronEngine) -> None:
+    sid = _open(engine)
+    plan = engine.plan(sid, "GOL-000001")
+    assert plan["simulation_completed"] is True
+    plan_id = plan["plan_id"]
+    # Capability ids must resolve to the application tool names the agent will call.
+    assert all(not t.startswith("CAP-") for st in plan["steps"] for t in st["tool_names"])
+
+    # No facts: safety rules unknown -> never "valid" / never allowed.
+    assert engine.validate_plan(sid, plan_id=plan_id)["verdict"] == "inconclusive"
+    assert engine.check_step(sid, "s01_load", plan_id=plan_id)["allowed"] is False
+
+    engine.observe(
+        sid,
+        {
+            "raw_loaded": True,
+            "workflow_mode": "RAW_TO_DCP",
+            "saturated": False,
+            "kish_effective_sample_size": 20.0,
+            "jacobian_min_det": 1.0,
+            "dolp_max": 0.5,
+        },
+    )
+    assert engine.validate_plan(sid, plan_id=plan_id)["verdict"] == "valid"
+    assert engine.check_step(sid, "s02_detect", plan_id=plan_id)["allowed"] is True
+    nxt = engine.next_actions(sid, plan_id=plan_id)
+    assert nxt["next_actions"][0]["step_id"] == "s02_detect"
+
+
+def test_compliance_evaluation_and_explain(engine: MetronEngine) -> None:
+    sid = _open(engine, "es")
+    missing = engine.evaluate(sid, standard_id="STD-000001", metrics={})
+    assert missing["verdict"] == "INCONCLUSIVE"
+    expl = engine.explain(sid, rule_id="RUL-000001")
+    assert any(c["claim_id"] == "CLM-000001" for c in expl["grounding_claims"])
+    engine.close_session(sid)
+
+
+def test_postgres_runtime_rows_are_written(pg_dsn: str) -> None:
+    backend = PostgresBackend(pg_dsn, VOCAB_PATH, channel="production")
+    eng = MetronEngine(backend)
+    sid = _open(eng)
+    plan = eng.plan(sid, "GOL-000001")
+    eng.observe(sid, {"raw_loaded": True})
+    eng.check_step(sid, "s02_detect", plan_id=plan["plan_id"])
+    with psycopg.connect(pg_dsn) as conn:
+        assert conn.execute(
+            "SELECT count(*) FROM csk_runtime.sessions WHERE session_id = %s", (sid,)
+        ).fetchone() == (1,)
+        assert conn.execute(
+            "SELECT count(*) FROM csk_runtime.plans WHERE session_id = %s", (sid,)
+        ).fetchone() == (1,)
+        n_facts = conn.execute(
+            "SELECT count(*) FROM csk_runtime.facts WHERE session_id = %s", (sid,)
+        ).fetchone()
+        assert n_facts == (1,)
+        n_log = conn.execute(
+            "SELECT count(*) FROM csk_gov.access_log WHERE session_id = %s", (sid,)
+        ).fetchone()
+        assert n_log is not None and n_log[0] >= 4
+
+
+def test_vocab_loader_returns_vocabulary() -> None:
+    vocab, _ = load_vocabulary_yaml(VOCAB_PATH)
+    assert "saturated" in vocab
+
+
+def test_distilled_k4_bundle_publishes_to_staging_and_stays_out_of_production(pg_dsn: str) -> None:
+    """Audit C4: distilled docs/chunks/claims publish on the staging channel only."""
+    from metron_csk.distill.ingest import ClaimIdRegistry, build_k4_bundle
+
+    staging_root = ROOT / "staging" / "distill_v2"
+    if not (staging_root / "SRC-000003").exists():
+        pytest.skip("distilled staging output not available")
+    base = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+    bundle, rep = build_k4_bundle(
+        base,
+        staging_root,
+        ClaimIdRegistry.load(ROOT / "knowledge" / "registries" / "claim_ids.json"),
+        release_id="2026.12.15-k4-test",
+        source_ids=["SRC-000003", "SRC-000006"],
+    )
+    assert rep.documents == 2 and rep.claims > 0
+    with psycopg.connect(pg_dsn, autocommit=True) as conn:
+        publish_release(conn, bundle)
+        n_claims = conn.execute(
+            "SELECT count(*) FROM csk_core.claims WHERE claim_id >= 'CLM-010001'"
+        ).fetchone()
+        assert n_claims == (rep.claims,)
+        assert conn.execute("SELECT count(*) FROM csk_core.chunks").fetchone() == (rep.chunks,)
+        hit = conn.execute(
+            "SELECT count(*) FROM csk_core.chunks WHERE fts @@ plainto_tsquery('english', 'colour')"
+        ).fetchone()
+        assert hit is not None and hit[0] >= 1
+        chans = dict(conn.execute("SELECT channel, release_id FROM csk_core.channel_pointers").fetchall())
+        assert chans["production"] == "2026.12.13-m5-reference"
+        assert chans["staging"] == "2026.12.15-k4-test"

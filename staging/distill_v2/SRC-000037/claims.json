@@ -1,0 +1,416 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-001",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The PCS is the reference colour space used to connect source and destination profiles.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "PCS(source_profile_output) = PCS(destination_profile_input)"
+    },
+    "locator": "p. 4, 3.1.19 PCS",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-002",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "PCSXYZ values are nCIEXYZ values linearly scaled so that media white has X = 0,964 2, Y = 1,0, and Z = 0,824 9.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "PCS encoding",
+          "operator": "==",
+          "value": "PCSXYZ",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "X = 0,964 2; Y = 1,0; Z = 0,824 9",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "PCSXYZ_white == (0,964 2, 1,0, 0,824 9)"
+    },
+    "locator": "p. 4, 3.1.24 PCSXYZ",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-003",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "PCSXYZ data are encoded using 16 bits per component.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "PCS data",
+          "operator": "==",
+          "value": "PCSXYZ",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "16",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "bit_depth(PCSXYZ_component) == 16"
+    },
+    "locator": "p. 15, 6.3.4.1 General PCS encoding",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-004",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "PCSLAB data are encoded using either 8 bits per component or 16 bits per component.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "PCS data",
+          "operator": "==",
+          "value": "PCSLAB",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "8 or 16",
+        "unit": null,
+        "comparator": "=="
+      },
+      "predicate_sketch": "bit_depth(PCSLAB_component) in {8,16}"
+    },
+    "locator": "p. 15, 6.3.4.1 General PCS encoding",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-005",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Media-relative PCSXYZ values are obtained from ICC-absolute values by component-wise scaling with PCS-white values divided by media-white values.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "rendering intent",
+          "operator": "==",
+          "value": "media-relative colorimetric",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "X_r=(X_i/X_mw)X_a; Y_r=(Y_i/Y_mw)Y_a; Z_r=(Z_i/Z_mw)Z_a",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "PCSXYZ_relative = (PCS_white / media_white) componentwise * nCIEXYZ_absolute"
+    },
+    "locator": "p. 91, Equation (D.6)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-006",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "ICC-absolute values are obtained from media-relative PCSXYZ values by component-wise scaling with media-white values divided by PCS-white values.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "rendering intent",
+          "operator": "==",
+          "value": "ICC-absolute colorimetric",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "X_a=(X_mw/X_i)X_r; Y_a=(Y_mw/Y_i)Y_r; Z_a=(Z_mw/Z_i)Z_r",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "nCIEXYZ_absolute = (media_white / PCS_white) componentwise * PCSXYZ_relative"
+    },
+    "locator": "p. 91, Equation (D.7)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-007",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Chromatic adaptation is required when the actual adopted-white chromaticity differs from the PCS adopted-white chromaticity.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "actual adopted-white chromaticity",
+          "operator": "!=",
+          "value": "PCS adopted-white chromaticity",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": "required"
+      },
+      "predicate_sketch": "if chromaticity(actual_white) != chromaticity(PCS_white) then apply(MC)"
+    },
+    "locator": "p. 90, D.6.1, Equation (D.5)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-008",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "The linear Bradford chromatic adaptation transform is recommended when there is no reason to use another CAT.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "chromatic adaptation",
+          "operator": "is required",
+          "value": true,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "linear Bradford",
+        "unit": null,
+        "comparator": "recommended"
+      },
+      "predicate_sketch": "CAT == linear_Bradford unless documented reason_for_other_CAT"
+    },
+    "locator": "p. 98, E.2 Calculating the chromatic adaptation matrix",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-009",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "Perceptual and saturation rendering intents are vendor specific.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "rendering intent",
+          "operator": "in",
+          "value": "perceptual or saturation",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "vendor specific",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "rendering_algorithm(intent) is implementation_defined"
+    },
+    "locator": "p. 8, 0.4 Rendering intents",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-010",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "The mapping of out-of-gamut colours is not specified for colorimetric rendering intents.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "rendering intent",
+          "operator": "in",
+          "value": "colorimetric intents",
+          "free_text": null
+        },
+        {
+          "variable": "colour",
+          "operator": "is",
+          "value": "out of gamut",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "not specified",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "out_of_gamut_mapping(colorimetric_intent) == unspecified"
+    },
+    "locator": "p. 9, 6.1 General considerations",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000011",
+    "local_claim_key": "C-011",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "A constant or non-invertible one-dimensional tone reproduction curve cannot provide a defined inverse transform.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "tone reproduction curve",
+          "operator": "is",
+          "value": "constant or non-invertible",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "undefined inverse behavior",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "if not_invertible(TRC) then inverse(TRC) == undefined"
+    },
+    "locator": "p. 101, F.1 Inversion of one dimensional curves",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000012",
+    "local_claim_key": "C-012",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Tagged profile data are padded by no more than three bytes to reach a 4-byte boundary.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "profile data",
+          "operator": "is",
+          "value": "tagged element data",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "3",
+        "unit": "bytes",
+        "comparator": "<="
+      },
+      "predicate_sketch": "padding_bytes(tagged_element) <= 3"
+    },
+    "locator": "p. 19, 7.2.1 General requirements",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000013",
+    "local_claim_key": "C-013",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The profile header is 128 bytes long.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "128",
+        "unit": "bytes",
+        "comparator": "=="
+      },
+      "predicate_sketch": "profile_header_length == 128 bytes"
+    },
+    "locator": "p. 19, 7.2 Profile header",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000014",
+    "local_claim_key": "C-014",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Only PCSXYZ encoding can be used with matrix/TRC models.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "profile model",
+          "operator": "==",
+          "value": "matrix/TRC",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "PCSXYZ",
+        "unit": null,
+        "comparator": "required"
+      },
+      "predicate_sketch": "if model == matrix_TRC then PCS_encoding == PCSXYZ"
+    },
+    "locator": "p. 26, 8.3.3 Three-component matrix-based Input profiles",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000015",
+    "local_claim_key": "C-015",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The linear matrix-based RGB model first linearizes red, green, and blue device values with their respective TRCs and then applies a 3 \u00d7 3 matrix.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "profile model",
+          "operator": "==",
+          "value": "three-component matrix-based",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "TRC linearization followed by 3 \u00d7 3 matrix",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "PCSXYZ = matrix * [redTRC(R), greenTRC(G), blueTRC(B)]"
+    },
+    "locator": "p. 102, F.3 Three-component matrix-based profiles",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000016",
+    "local_claim_key": "C-016",
+    "chunk_id": "CHK-SRC-000037-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "Simple monitor profile models often fail to model monitor behaviour accurately in the shadows.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "device",
+          "operator": "==",
+          "value": "monitor",
+          "free_text": null
+        },
+        {
+          "variable": "profile model",
+          "operator": "is",
+          "value": "simple matrix plus power law",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "shadow-model failure",
+        "unit": null,
+        "comparator": "often"
+      },
+      "predicate_sketch": "simple_monitor_model -> possible_shadow_inaccuracy"
+    },
+    "locator": "p. 97, D.7.7 Monitor display",
+    "verification_level": "pending_visual_check"
+  }
+]

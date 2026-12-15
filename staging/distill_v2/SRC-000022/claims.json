@@ -1,0 +1,195 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-116",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The HDR workflow (pylinearhdr) achieves a mean absolute percentage error (MAPE) of 6.2% against KMa reference illuminance across 210 images.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "count",
+          "operator": "==",
+          "value": 210,
+          "free_text": "All images included where within-sensor before/after stability criterion met"
+        }
+      ],
+      "payload": {
+        "value": 6.2,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 6.2% for N=210"
+    },
+    "locator": "p. printed p.2, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-117",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For images without the sun in the field of view (N=97) the HDR workflow achieves MAPE 4.4% against KMa reference illuminance.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "sun_in_view",
+          "operator": "==",
+          "value": false,
+          "free_text": "No direct sun in image"
+        },
+        {
+          "variable": "count",
+          "operator": "==",
+          "value": 97,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": 4.4,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 4.4% for N=97 when sun not visible"
+    },
+    "locator": "p. printed p.16, Table 1, HDRi:KMa Illuminance (No Sun)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-111",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For images with the sun visible in image (N=113) the HDR workflow yields MAPE 7.7% against KMa reference illuminance.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "sun_in_view",
+          "operator": "==",
+          "value": true,
+          "free_text": null
+        },
+        {
+          "variable": "count",
+          "operator": "==",
+          "value": 113,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": 7.7,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 7.7% for N=113 when sun visible"
+    },
+    "locator": "p. printed p.16, Table 1, HDRi:KMa Illuminance (Sun Visible)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-112",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "HDR-derived solar luminance compared to pyranometer-derived solar luminance yields MAPE 8.4% (N=98).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "measurement",
+          "operator": "==",
+          "value": "solar_luminance",
+          "free_text": null
+        },
+        {
+          "variable": "count",
+          "operator": "==",
+          "value": 98,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": 8.4,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "MAPE(HDRi_solar_luminance, Pyra_solar_luminance) <= 8.4% for N=98"
+    },
+    "locator": "p. printed p.16, Table 1, HDRi:Pyra Solar Luminance",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-113",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Optimizing color transform on merged raw CFA inputs in pylinearhdr produces lower mean CIELAB patch errors than hdrgen, raw2hdr, and pfstools, achieving nearly all color checker patches within one JND.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "calibration_data",
+          "operator": "==",
+          "value": "X-rite color checker under direct sun",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "nearly all patches < 1 JND",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Mean_CIELAB_Error(pylinearhdr_color_calibration) < Mean_CIELAB_Error(other_workflows); most patches <= 1 JND"
+    },
+    "locator": "p. printed p.12, Color Transform / Fig. 5B",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-114",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Merging on raw CFA before demosaicing and applying the color transform reduces banding and color artifacts and preserves details.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "input",
+          "operator": "==",
+          "value": "raw CFA images",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "If merge_before_demosaic then artifact_metrics < artifact_metrics(demosaic_before_merge)"
+    },
+    "locator": "p. printed p.11, Demosaicing / Fig. 4",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-115",
+    "chunk_id": "CHK-SRC-000022-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The collected environment map dataset: 270 fisheye HDR sequences captured (July 26\u2013Aug 23, 2023), 145 used shadowband, 250 produced HDR images suitable for comparison.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "dataset_counts = {captured:270, shadowband:145, suitable_HDRs:250}"
+    },
+    "locator": "p. printed p.16, Environment Map Data Set / capture counts",
+    "verification_level": "pending_visual_check"
+  }
+]

@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000051",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Noise in color measurements and device output leads to non-smooth color transitions in LUTs, and traditional smoothing methods often result in a significant loss of colorimetric accuracy.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Noise in color measurements and device output gives LUTs that result in lack of smoothness in color transitions. Smoothing of color LUTs is therefore typically performed, often with a significant loss of accuracy.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Smoothing LUTs along 1D paths where lightness change is greatest (e.g., constant a*b* lines or paths parallel to the black-white line) preserves greater colorimetric accuracy than conventional 3D smoothing methods.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "This paper proposes a method to both smooth LUTs and preserve a significantly greater degree of colorimetric accuracy than conventional methods. The key to such a result is to smooth along 1D paths where lightness change is greatest.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Smoothing color transformation LUTs",
+      "ICC profiles (BToA1 tags)",
+      "RGB device color spaces"
+    ],
+    "scope_out": [
+      "Smoothing images processed using LUTs"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "HP Designjet Z3100 printer",
+          "details": "Used for printing test targets for evaluation.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Evaluating L-path smoothing",
+              "quote": "Prints for the test were made using a calibrated HP Designjet Z3100 printer on Hahnem\u00fchle Smooth Fine Art paper.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Composite test image",
+          "details": "Used for psychovisual evaluation of smoothness.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Psychovisual evaluation",
+              "quote": "A composite test image (Fig. 4) was printed using the three smoothing approaches and shown to 11 observers with normal color vision.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Psychovisual category-judgment experiment",
+          "details": "Used to quantify smoothness of the printed test images.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Psychovisual evaluation",
+              "quote": "a psychovisual category\u2013judgment experiment4 was conducted to quantify it.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Set of three ICC profiles",
+          "details": "Used to evaluate the performance of L-path smoothing.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Evaluating L-path smoothing",
+              "quote": "To quantify the performance of L-path smoothing, both colorimetric and psychovisual tests were performed on a set of three ICC profiles",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Color transformation look-up tables (LUTs)",
+        "definition_quote": "Color transformation look-up tables (LUTs) are the most widespread way of taking digital color data from one domain and transforming it into another.",
+        "scope": "color management",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Color transformation look-up tables (LUTs) are the most widespread way of taking digital color data from one domain and transforming it into another.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Lightness-path (L-path) smoothing",
+        "definition_quote": "The lightness\u2013path (L\u2013path) smoothing algorithm therefore replaces each LUT entry by a weighted sum of itself and the 2*n LUT nodes that are its neighbors along a lightness path.",
+        "scope": "smoothing of color transformation LUTs",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "1D lightness-path smoothing",
+            "quote": "The lightness\u2013path (L\u2013path) smoothing algorithm therefore replaces each LUT entry by a weighted sum of itself and the 2*n LUT nodes that are its neighbors along a lightness path.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "3D_direct_device_data_smoothing",
+        "name": "3D direct device data smoothing",
+        "purpose": "To compensate for noise in the data that a LUT is derived from and give rise to smooth transitions.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Replace each LUT entry content with the weighted sum of that entry's (2*n+1)^3 neighborhood.",
+            "inputs": [
+              "LUT entry"
+            ],
+            "outputs": [
+              "Smoothed LUT entry"
+            ],
+            "parameters": [
+              "n"
+            ],
+            "preconditions": [
+              "LUT entry neighborhood exists"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section: 3D direct device data smoothing",
+                "quote": "take each LUT entry and replace its content with the weighted sum of that entry\u2019s (2*n+1)3 neighborhood, centered on the entry being smoothed.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "The most typical approach used today is to take each LUT entry and replace its content with the weighted sum of that entry\u2019s (2*n+1)3 neighborhood",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "lightness_path_smoothing",
+        "name": "1D lightness-path (L-path) smoothing",
+        "purpose": "To smooth LUTs while preserving a greater degree of colorimetric accuracy than conventional methods.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Replace each LUT entry by a weighted sum of itself and the 2*n LUT nodes that are its neighbors along a lightness path.",
+            "inputs": [
+              "LUT entry",
+              "2*n LUT nodes"
+            ],
+            "outputs": [
+              "Smoothed LUT entry"
+            ],
+            "parameters": [
+              "n"
+            ],
+            "preconditions": [
+              "LUT indexed in colorimetric space or device color space"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "section: 1D lightness-path smoothing",
+                "quote": "The lightness\u2013path (L\u2013path) smoothing algorithm therefore replaces each LUT entry by a weighted sum of itself and the 2*n LUT nodes that are its neighbors",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section: 1D lightness-path smoothing",
+            "quote": "The lightness\u2013path (L\u2013path) smoothing algorithm therefore replaces each LUT entry by a weighted sum of itself and the 2*n LUT nodes that are its neighbors along a lightness path.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "value": 1,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "smoothing_method",
+            "operator": "==",
+            "value": "3D direct smoothing",
+            "free_text": "smallest neighborhood"
+          }
+        ],
+        "rationale_quote": "the smallest neighborhood (n=1)",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "even with the smallest neighborhood (n=1).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "maximum error of an ICC profile (no smoothing)",
+        "comparator": "==",
+        "threshold": 4.6,
+        "unit": "\u0394E2000",
+        "condition": "no smoothing used",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "the maximum error of an ICC profile jumps from 4.6 \u0394E2000 when no smoothing is used",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "maximum error of an ICC profile (3D direct smoothing)",
+        "comparator": "==",
+        "threshold": 6.4,
+        "unit": "\u0394E2000",
+        "condition": "3D direct smoothing used with n=1",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "to 6.4 \u0394E2000 when this approach is used even with the smallest neighborhood (n=1).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "maximum error of an ICC profile",
+        "value": 4.6,
+        "unit": "\u0394E2000",
+        "condition": "no smoothing",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "the maximum error of an ICC profile jumps from 4.6 \u0394E2000 when no smoothing is used to 6.4 \u0394E2000 when this approach is used",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "maximum error of an ICC profile",
+        "value": 6.4,
+        "unit": "\u0394E2000",
+        "condition": "3D direct smoothing (n=1)",
+        "dataset_ref": null,
+        "baseline": "no smoothing",
+        "uncertainty": null,
+        "n": 1,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "the maximum error of an ICC profile jumps from 4.6 \u0394E2000 when no smoothing is used to 6.4 \u0394E2000 when this approach is used even with the smallest neighborhood (n=1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Median)",
+        "value": 0,
+        "unit": null,
+        "condition": "None",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "None \n0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Median)",
+        "value": 0.47,
+        "unit": null,
+        "condition": "3D",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "3D \n0.47",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Median)",
+        "value": 0,
+        "unit": null,
+        "condition": "L\u2013path",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "L\u2013path \n0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Median)",
+        "value": 0,
+        "unit": null,
+        "condition": "Bhachech extrapolation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Bhachech ex- \ntrapolation \n0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (95th percentile)",
+        "value": 0.14,
+        "unit": null,
+        "condition": "None",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "95th percentile \n0.14",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (95th percentile)",
+        "value": 6.07,
+        "unit": null,
+        "condition": "3D",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "6.07",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (95th percentile)",
+        "value": 2.18,
+        "unit": null,
+        "condition": "L\u2013path",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "2.18",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (95th percentile)",
+        "value": 0,
+        "unit": null,
+        "condition": "Bhachech extrapolation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Maximum)",
+        "value": 6.99,
+        "unit": null,
+        "condition": "None",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Maximum \n6.99",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Maximum)",
+        "value": 19.06,
+        "unit": null,
+        "condition": "3D",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "19.06",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Maximum)",
+        "value": 10.58,
+        "unit": null,
+        "condition": "L\u2013path",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "10.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "8-bit RGB Euclidean distance from cube surface (Maximum)",
+        "value": 2.34,
+        "unit": null,
+        "condition": "Bhachech extrapolation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "2.34",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "3D direct smoothing",
+        "method_b": "no smoothing",
+        "metric": "maximum error of an ICC profile",
+        "outcome": "3D direct smoothing increases error",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: 3D direct device data smoothing",
+            "quote": "the maximum error of an ICC profile jumps from 4.6 \u0394E2000 when no smoothing is used to 6.4 \u0394E2000 when this approach is used",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Smoothness is predominantly judged by the lightness changes in a transition (as opposed to chroma or hue changes).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Modeled device data smoothing",
+            "quote": "the knowledge that smoothness is predominantly judged by the lightness changes in a transition (as opposed to chroma or hue changes) leads to considering lines of constant a*b*.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A smooth transition is one where the slopes of the piecewise linear function defined by the LUT vary monotonically.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Modeled device data smoothing",
+            "quote": "Initially the hypothesis was formed that a smooth transition is one where the slopes of the piecewise linear function defined by the LUT vary monotonically",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Lightness changes are predominantly responsible for the perception of contours or other non-smoothness artifacts.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "1D lightness-path smoothing",
+            "quote": "Since it is lightness changes that are predominantly responsible for the perception of contours (i.e., edges where there should be none)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Smoothing path in colorimetric space",
+        "behavior": "Constant a*b* lines are used for smoothing.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "1D lightness-path smoothing",
+            "quote": "In the case of LUTs indexed in a colorimetric space this is straightforward and it will be neighbors along lines of constant a*b* that will be used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Smoothing path in device color space",
+        "behavior": "Paths parallel to the line connecting the black and white points are used for smoothing.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "1D lightness-path smoothing",
+            "quote": "When indexing is done in a device color space (e.g., dRGB), the equivalent is to consider neighborhoods that involve the greatest lightness change. These in fact are such paths",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "3D direct device data smoothing",
+        "effect": "Dramatically reduces the accuracy of the resulting transformation (e.g., introducing hue shifts).",
+        "detection_signal": "Maximum error of an ICC profile jumps from 4.6 \u0394E2000 to 6.4 \u0394E2000.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "3D direct device data smoothing",
+            "quote": "it can dramatically reduce the accuracy of the resulting transformation (e.g., introducing hue shifts). E.g., in the case of the test setup described later, the maximum error",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "1D lightness-path smoothing",
+        "effect": "Inability to directly attempt a minimization of color change.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "1D lightness-path smoothing",
+            "quote": "Such a move, however, brings with it an inability to directly attempt a minimization of color change",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "L-path smoothing outperforms 3D smoothing in smoothness and colorimetric cost.",
+        "conditions": [
+          {
+            "variable": "smoothing method",
+            "operator": "==",
+            "value": "L-path",
+            "free_text": "Compared to 3D smoothing"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "better"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Conclusions",
+            "quote": "The L\u2013path smoothing technique presented here has been shown to outperform typical 3D smoothing of color LUTs both in terms of the smoothness that it delivers",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "L-path_performance > 3D_performance"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Smoothing LUTs does not result in blurred images.",
+        "conditions": [
+          {
+            "variable": "process",
+            "operator": "==",
+            "value": "Smoothing LUTs",
+            "free_text": "Smoothing LUTs rather than images"
+          }
+        ],
+        "payload": {
+          "value": "no blur",
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Smoothing LUTs does not result in blurred images, but only in the degree with which smooth transitions are rendered as a result of their use.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "smoothing_LUTs_effect != blurred_images"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim compares L-path and 3D smoothing smoothness and colorimetric cost, which no vocabulary id captures directly.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim about blur from LUT smoothing has no matching variable in the closed vocabulary.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000053",
+        "relation": "diagnostic_reference",
+        "rationale": "Reported maximum \u0394E-type error metrics relate to the colorimetric cost side of the comparison, though the source uses \u0394E2000 not \u0394L*.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The source reports 95th-percentile and maximum error values per smoothing method, which the 95th percentile \u0394E00 variable partially covers in concept.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The source reports maximum ICC profile error in \u0394E2000 for no smoothing and 3D smoothing, related to the mean \u0394E00 variable only loosely.",
+        "confidence": 0.15
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-001"
+        ],
+        "rule_sketch": "Not operationalized: the source gives two maximum ICC error thresholds (4.6 \u0394E2000 with no smoothing; 6.4 \u0394E2000 with 3D smoothing at n=1), but the claim itself has no numeric threshold with explicit conditions.",
+        "scope": "Source SRC-000051 acceptance_criteria only",
+        "notes": "Thresholds are reported observations rather than pass/fail criteria; no rule drafted to avoid inventing conditions. Evaluation protocol is recorded as not_stated."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "smoothing_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses smoothing method (3D direct, L-path, none) as the key condition for all results, and no closed-list id covers it."
+      },
+      {
+        "name": "max_icc_profile_error_de2000",
+        "kind": "metric",
+        "unit": "delta_e2000",
+        "rationale": "Source reports maximum ICC profile error in \u0394E2000 across smoothing conditions; the closed list has no \u0394E2000 maximum-profile metric."
+      },
+      {
+        "name": "rgb_cube_surface_distance_8bit",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source Table 2 reports median, 95th percentile and maximum 8-bit RGB Euclidean distance from cube surface, which the closed list does not cover."
+      },
+      {
+        "name": "lut_smoothing_path_type",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source distinguishes constant a*b* lines and black-white parallel paths as smoothing paths, a variable absent from the list."
+      },
+      {
+        "name": "smoothing_neighborhood_n",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source parameter n defines the neighborhood size for both smoothing procedures and is absent from the closed list."
+      },
+      {
+        "name": "psychovisual_smoothness_score",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source uses a psychovisual category-judgment experiment to quantify smoothness, with no matching vocabulary metric."
+      }
+    ],
+    "operational_summary": "Source SRC-000051 (journal article, method and benchmark) proposes lightness-path (L-path) smoothing of color transformation LUTs as an alternative to conventional 3D direct smoothing, with the aim of preserving colorimetric accuracy. Reported results: maximum ICC profile error rises from 4.6 \u0394E2000 with no smoothing to 6.4 \u0394E2000 with 3D smoothing at n=1, and Table 2 gives 8-bit RGB distance-from-cube-surface medians, 95th percentiles and maxima for none, 3D, L-path and Bhachech extrapolation conditions. Evaluation protocol is recorded as not_stated for all results. Two claims are recorded: L-path outperforms 3D smoothing (not operationalizable, no numeric payload) and smoothing LUTs does not blur images (expert statement). None of the closed-vocabulary ids directly match the source's variables or metrics, so links are largely null or weak, and several vocabulary gaps are proposed."
+  }
+}

@@ -1,0 +1,1733 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000018",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Parameter estimates from least squares can be unsatisfactory when predictors are nonorthogonal.",
+      "evidence": [
+        {
+          "page_printed": "55",
+          "page_pdf": 1,
+          "locator": "Abstract / first paragraph",
+          "quote": "parameter estimates based on minimum residual sum of squares have a high probability of being unsatisfactory, if not incorrect, if the prediction vectors are not orthogonal.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Augmenting X'X by adding kI (k>0) can produce biased estimates with smaller mean square error than ordinary least squares.",
+      "evidence": [
+        {
+          "page_printed": "12",
+          "page_pdf": 12,
+          "locator": "Conclusions",
+          "quote": "it can be used to improve the mean square error of estimation",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "multiple linear regression model Y = X + \u007f"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "ridge regression",
+        "definition_quote": "\"estimation based on the matrix [X'X + kI], k > 0\"",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2, opening",
+            "quote": "estimation based on the matrix [X'X + kI], k > 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ridge trace",
+        "definition_quote": "\"the ridge trace, a method for showing in two dimensions the effects of nonorthogonality.\"",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "55",
+            "page_pdf": 1,
+            "locator": "abstract",
+            "quote": "the ridge trace, a method for showing in two dimensions the effects of nonorthogonality.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "total variance (y1(k))",
+        "definition_quote": "\"The first element, y1(k), can be shown to be the sum of the variances (total variance) of the parameter estimates.\"",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "section 4a",
+            "quote": "The first element, y1(k), can be shown to be the sum of the variances (total variance) of the parameter estimates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "squared bias (y2(k))",
+        "definition_quote": "\"The second element, y2(k), is the squared distance from Z g to [. It will be zero when k = 0\"",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "section 4a",
+            "quote": "The second element, y2(k), is the squared distance from Z g to [. It will be zero when k = 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "ridge estimator (constraint formulation)",
+        "definition_quote": "\"Minimize B'B subject to (B - \\u03b2)'X'X(B - \\u03b2) = \\u03b30.\"",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 5,
+            "locator": "section 3b, equation (3.2)",
+            "quote": "Minimize B'B subject to (B - \\u03b2)'X'X(B - \\u03b2) = \\u03b30.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\hat{\\beta}",
+        "meaning": "ordinary least squares estimate of beta",
+        "dimension": "p x 1 (vector)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.1)",
+            "quote": "= (X'X)^{-1} X'Y",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "= (X'X)^{-1}X'Y",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "response vector",
+        "dimension": "n x 1 (vector)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "55",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Consider the standard model for multiple linear regression, Y = X \\u03b2 + \\u03b5,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "design matrix (predictors)",
+        "dimension": "n x p (matrix)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "55",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Consider the standard model for multiple linear regression, Y = X \\u03b2 + \\u03b5,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "X = Eigenvalue of X'X; X_i >: X_2 >_ ... > X_p > 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "ridge parameter; small positive constant added to diagonal",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (2.1)",
+            "quote": "- [X'X + kI]^{-1}X'Y; k \\u2265 0",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "K = (\\u03b5i k_i); k_i \\u2265 0 . A diagonal matrix of non-negative constants.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W = W(k)",
+        "meaning": "matrix [X'X + kI]^{-1}",
+        "dimension": "p x p (matrix)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.2)",
+            "quote": "= W X'Y.",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "W = W(k) = [X'X + kI]^{-1}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z = Z(k)",
+        "meaning": "matrix [I + k (X'X)^{-1}]^{-1} = I - kW",
+        "dimension": "p x p (matrix)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.4) and (2.7)",
+            "quote": "= Z\\u03b2.  Z = I - kW",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "Z = Z(k) = [I + k (X'X)^{-1}]^{-1} = I - kW",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X_i",
+        "meaning": "i-th eigenvalue of X'X",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.7)",
+            "quote": "where the eigenvalues of X'X are denoted by X_1 > X_2 > .. > X_p > 0,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.5)",
+            "quote": "(i) \\u03bb_i(W) = 1/(X_i + k)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "diagonal matrix of eigenvalues of X'X",
+        "dimension": "p x p (matrix)",
+        "unit": null,
+        "convention": "A = (\\u03b5_{ij} X_j)",
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "section 5, equation (5.3)",
+            "quote": "a'a = \\u03b2'\\u03b2.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "A = (\\u03b5ij X_j) = the matrix of eigenvalues",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "orthogonal matrix diagonalizing X'X",
+        "dimension": "p x p (matrix)",
+        "unit": null,
+        "convention": "P'AP = X'X",
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "section 5, equation (5.1)",
+            "quote": "There exists an orthogonal transformation P such that X'X = P'AP",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "P = An orthogonal matrix such that P'AP = X'X",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "general diagonal matrix of ridge constants",
+        "dimension": "p x p (matrix)",
+        "unit": null,
+        "convention": "K = diag(k_i)",
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "equation (5.4)",
+            "quote": "a* = [(X*)'(X*) + K]^{-1}(X*)'Y",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "NOMENCLATURE",
+            "quote": "K = (\\u03b5i k_i); k_i \\u2265 0 .",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1.1)",
+        "latex": "\\hat{\\beta} = (X'X)^{-1} X'Y",
+        "role": "estimator",
+        "variables": [
+          "\\hat{\\beta}",
+          "X",
+          "Y"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "X is (n X p) and of rank p",
+          "E[\\u03b5]=0",
+          "E[\\u03b5\\u03b5'] = \\u03c3^2 I_n"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.1)",
+            "quote": "= (X'X)^{-1} X'Y",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(1.3)",
+        "latex": "\\mathrm{VAR}(\\hat{\\beta}) = \\u03c3^2 (X'X)^{-1}",
+        "role": "metric",
+        "variables": [
+          "\\hat{\\beta}",
+          "\\sigma^2",
+          "X"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.3)",
+            "quote": "VAR (\\u03b2^) = 2(X'X)^{-1}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(1.4)",
+        "latex": "L = (\\hat{\\beta} - \\beta)'(\\hat{\\beta} - \\beta)",
+        "role": "metric",
+        "variables": [
+          "L",
+          "\\hat{\\beta}",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.4)",
+            "quote": "L= (\\u03b2^ - \\u03b2)'(\\u03b2^ - \\u03b2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(1.5)",
+        "latex": "E[L^2] = \\u03c3^2 \\mathrm{Trace}(X'X)^{-1}",
+        "role": "metric",
+        "variables": [
+          "L",
+          "\\sigma^2",
+          "X"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.5)",
+            "quote": "E[L2] = 2 Trace (X'X)-1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(1.6)",
+        "latex": "\\mathrm{VAR}[L^2] = 2\\u03c3^4 \\mathrm{Trace}(X'X)^{-2}",
+        "role": "metric",
+        "variables": [
+          "L",
+          "\\sigma^2",
+          "X"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "error \\u03b5 is normally distributed"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "equation (1.6)",
+            "quote": "VAR [L2] = 2a4 Trace (X'X)-2 .",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.1)",
+        "latex": "\\hat{\\beta}^*(k) = [X'X + kI]^{-1} X'Y, \\quad k \\ge 0",
+        "role": "estimator",
+        "variables": [
+          "\\hat{\\beta}^*(k)",
+          "X",
+          "Y",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.1)",
+            "quote": "- [X'X + kI]-'X'Y; k 2 0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.2)",
+        "latex": "\\hat{\\beta}^* = W X'Y, \\quad W = [X'X + kI]^{-1}",
+        "role": "transform",
+        "variables": [
+          "\\hat{\\beta}^*",
+          "W",
+          "X",
+          "Y",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.2)",
+            "quote": "= WX'Y.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.3)",
+        "latex": "\\hat{\\beta}^* = [I + k (X'X)^{-1}]^{-1} \\hat{\\beta}",
+        "role": "transform",
+        "variables": [
+          "\\hat{\\beta}^*",
+          "k",
+          "X",
+          "\\hat{\\beta}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.3)",
+            "quote": "= Z9.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.5)",
+        "latex": "\\lambda_i(W) = 1/(X_i + k)",
+        "role": "transform",
+        "variables": [
+          "\\lambda_i(W)",
+          "X_i",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.5)",
+            "quote": "(i) Let i (W) and j (Z) be the eigenvalues of W and Z, respectively. Then (2.5)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2.6)",
+        "latex": "\\lambda_i(Z) = X_i/(X_i + k)",
+        "role": "transform",
+        "variables": [
+          "\\lambda_i(Z)",
+          "X_i",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.6)",
+            "quote": "\\u03bb_i(Z) = X_i/(X_i + k)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.7)",
+        "latex": "Z = I - k(X'X + kI)^{-1} = I - kW",
+        "role": "transform",
+        "variables": [
+          "Z",
+          "I",
+          "k",
+          "W"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.7)",
+            "quote": "Z = I - kW",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.8)",
+        "latex": "(\\hat{\\beta}^*)'(\\hat{\\beta}^*) < \\hat{\\beta}'\\hat{\\beta}",
+        "role": "metric",
+        "variables": [
+          "\\hat{\\beta}^*",
+          "\\hat{\\beta}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "for k > 0"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.8)",
+            "quote": "(iiz) * for k F 0 is shorter than P, i.e. (?*)'(P*) < ?'?.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2.11)",
+        "latex": "S^*(k) = Y'Y - (\\hat{\\beta}^*)'X'Y - k (\\hat{\\beta}^*)'(\\hat{\\beta}^*)",
+        "role": "loss",
+        "variables": [
+          "S^*(k)",
+          "Y",
+          "\\hat{\\beta}^*",
+          "X",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "equation (2.11)",
+            "quote": "(*(k) = Y'Y - (,*)' X'Y - k(*)' (8*).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3.1)",
+        "latex": "S(B) = (Y - XB)'(Y - XB) = S_{min} + (B - \\hat{\\beta})' X'X (B - \\hat{\\beta})",
+        "role": "loss",
+        "variables": [
+          "S(B)",
+          "Y",
+          "X",
+          "B",
+          "\\hat{\\beta}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "58",
+            "page_pdf": 4,
+            "locator": "equation (3.1)",
+            "quote": "= (Y - X)'(Y - X) + (B - ()'X'X(B - )",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3.2)",
+        "latex": "\\min_B B'B \\quad\\text{subject to } (B - \\hat{\\beta})'X'X(B - \\hat{\\beta}) = S_0",
+        "role": "constraint",
+        "variables": [
+          "B",
+          "\\hat{\\beta}",
+          "X",
+          "S_0"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 5,
+            "locator": "equation (3.2)",
+            "quote": "MIinimize B'B subject to (B - \\u03b2)'X'X(B - \\u03b2) = \\u03b30 .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3.5)",
+        "latex": "B = \\hat{\\beta}^* = [X'X + kI]^{-1} X'Y",
+        "role": "estimator",
+        "variables": [
+          "B",
+          "\\hat{\\beta}^*",
+          "X",
+          "Y",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 5,
+            "locator": "equation (3.5)",
+            "quote": "B = ~* = [X'X + kI]- X'Y",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4.3)",
+        "latex": "E[L^2(k)] = \\u03c3^2 \\mathrm{Trace}(X'X + kI)^{-1} - k \\u03c3^2 \\mathrm{Trace}(X'X + kI)^{-2} + \\beta'(Z - I)'(Z - I)\\beta",
+        "role": "metric",
+        "variables": [
+          "L",
+          "\\sigma^2",
+          "X",
+          "k",
+          "\\beta",
+          "Z"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "equation (4.3)",
+            "quote": "= a2 Trace (X'X + kI)-1 - k Trace (X'X + kI)-2] + k2g'(X'X + kI)-2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4.5)",
+        "latex": "E[L^2(k)] = \\u03c3^2 \\sum_i X_i/(X_i + k)^2 + k^2 \\beta'(X'X + kI)^{-2}\\beta",
+        "role": "metric",
+        "variables": [
+          "L",
+          "\\sigma^2",
+          "X_i",
+          "k",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "equation (4.5)",
+            "quote": "p = 2 XE i/(X, + k)2 + k2g'(X'X + kI)-2",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_select_k_ridge_trace",
+        "name": "Select k using ridge trace with common ki",
+        "purpose": "Choose a single regularization parameter k and compute a ridge estimate g* using equal ki = k for all canonical variates",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Use ki = k for all i",
+            "inputs": [],
+            "outputs": [
+              "choice of k"
+            ],
+            "parameters": [
+              "ki = k"
+            ],
+            "preconditions": [
+              "Data matrix X and response Y available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "paragraph beginning 'Based on experience'",
+                "quote": "Based on experience, the best method for achieving a better estimate '* is to use ki = k for all i and use the Ridge Trace to select a single value of k",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute ridge estimates g*(k) over a range of k values and produce the ridge trace",
+            "inputs": [
+              "range of k values"
+            ],
+            "outputs": [
+              "ridge trace plot and candidate g*(k)"
+            ],
+            "parameters": [
+              "k values (0 < k < 1 suggested elsewhere)"
+            ],
+            "preconditions": [
+              "ki = k chosen for all i"
+            ],
+            "evidence": [
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "paragraph beginning 'Based on experience'",
+                "quote": "and use the Ridge Trace to select a single value of k and a unique ~*.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Select k where system stabilizes and coefficients behave reasonably",
+            "inputs": [
+              "ridge trace"
+            ],
+            "outputs": [
+              "selected k and corresponding g*"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "ridge trace computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "bulleted list on page",
+                "quote": "At a certain value of k the system will stabilize and have the general characteristics of an orthogonal system.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "bulleted list on page",
+                "quote": "Coefficients will not have unreasonable absolute values with respect to the factors for which they represent rates of change.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 11,
+            "locator": "paragraph beginning 'Based on experience'",
+            "quote": "Based on experience, the best method for achieving a better estimate '* is to use ki = k for all i and use the Ridge Trace to select a single value of k",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_canonical_iterative_ki",
+        "name": "Canonical reduction and iterative estimation of ki",
+        "purpose": "Compute individual optimal ki by reducing to canonical form and iteratively estimating ki = sigma^2 / a_i^2",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Reduce the system to canonical form using orthogonal transformation P",
+            "inputs": [
+              "X"
+            ],
+            "outputs": [
+              "X* and a = P\u03b2"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "X'X diagonalizable"
+            ],
+            "evidence": [
+              {
+                "page_printed": "63",
+                "page_pdf": 9,
+                "locator": "equations (5.1)-(5.3)",
+                "quote": "Reduce the system to canonical by the transformations X = X*P and a = P5.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Determine estimates of the optimum ki's using ki,0 = sigma^2 / a_i^2 and obtain g*",
+            "inputs": [
+              "X*, Y"
+            ],
+            "outputs": [
+              "initial g*"
+            ],
+            "parameters": [
+              "ki,0 = sigma^2 / a_i^2"
+            ],
+            "preconditions": [
+              "canonical form obtained"
+            ],
+            "evidence": [
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "paragraph 'Another approach is to use estimates...'",
+                "quote": "Determine estimates of the optimum ki's using k,o = a/2 . Use the kiO to obtain ~*.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Re-estimate ki using the obtained g* (d*) as ki = sigma^2 / (d*_i)^2 and iterate until stability",
+            "inputs": [
+              "initial g*"
+            ],
+            "outputs": [
+              "stable ki and g*"
+            ],
+            "parameters": [
+              "re-estimation loop using ki = sigma^2 / (d*)^2"
+            ],
+            "preconditions": [
+              "initial ki estimates and g* computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "65",
+                "page_pdf": 11,
+                "locator": "paragraph 'Another approach is to use estimates...'",
+                "quote": "kio can be re-estimated using the d* . This re-estimation can be continued until there is a stability achieved in (&*)'(a*) and i,o = o2/(d*)2.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "equations (5.1)-(5.4)",
+            "quote": "a* = [(X*)'(X*) + K]-(X*)'Y",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "value": null,
+        "unit": null,
+        "range": "k > 0",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "definition (2.1)",
+            "quote": "- [X'X + kI]-'X'Y; k 2 0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "K (diagonal matrix)",
+        "value": null,
+        "unit": null,
+        "range": "K = (k_i); k_i >= 0",
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Nomenclature",
+            "quote": "K = (5iiki); ki 2> 0 A diagonal matrix of non-negative constants.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "optimal ki (canonical)",
+        "value": "sigma^2 / a_i^2",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "canonical variate i",
+            "operator": "==",
+            "value": "applied",
+            "free_text": "when reduced to canonical form X*"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "section 5, paragraph 'By defining...'",
+            "quote": "it can be shown that the optimal values for the ki will be ki = o2/a2 .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "suggested range for k when using ridge trace",
+        "value": null,
+        "unit": null,
+        "range": "0 < k < 1 (implied)",
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 11,
+            "locator": "end of section 7",
+            "quote": "When K = kI and all solutions in the interval 0 < k < 1 are obtained, it is possible to obtain a two-dimensional characteriza-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "existence bound for k",
+        "value": "k < o2/amnax",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "end of Section 5 / equation (4.16)",
+            "quote": "k < o2/amnax",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "VAR(\\u03b2^) = variance-covariance matrix of ordinary least squares estimator",
+        "value": "2(X'X)^{-1}",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "Equation (1.3)",
+            "quote": "VAR (v) = 2(X'X)-1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "E[L^2] = expected squared distance from estimator to parameter (OLS)",
+        "value": "a2 Trace (X'X)^{-1}",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "Equation (1.5)",
+            "quote": "E[L2] = 2 Trace (X'X)-1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "VAR[L^2] for normal errors (OLS)",
+        "value": "2a4 Trace (X'X)^{-2}",
+        "unit": null,
+        "condition": "error normal",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "Equation (1.6)",
+            "quote": "VAR [L2] = 2a4 Trace (X'X)-2 .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Ordinary ridge estimator (general k)",
+        "value": "\\u03b2* = [X'X + kI]^{-1} X'Y",
+        "unit": null,
+        "condition": "k \\u2265 0",
+        "dataset_ref": null,
+        "baseline": "ordinary least squares \\u03b2 = (X'X)^{-1}X'Y",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2.1)",
+            "quote": "- [X'X + kI]-'X'Y; k 2 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Eigenvalues of W and Z in ridge formulation",
+        "value": "i(W) = 1/(X_i + k); j(Z) = X_i/(X_i + k)",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equations (2.5) and (2.6)",
+            "quote": "(,(W) = 1/(X, + k)  (2.5)  ~.(Z) = Xi/(X, + k)  (2.6)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Decomposition of mean square error for ridge estimator",
+        "value": "E[L^2(k)] = a^2 Trace (X'X + kI)^{-1} - k Trace (X'X + kI)^{-2} + k^2 g'(X'X + kI)^{-2} g",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equations (4.3) and (4.5)",
+            "quote": "E[L 2(k)] = a2 Trace (X'X + kI)-1 - k Trace (X'X + kI)-2] + k2g'(X'X + kI)-2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Alternative decomposition into variance and squared bias",
+        "value": "E[L^2(k)] = y1(k) + y2(k) with y1(k) = a^2 \\u2260 sum and y2(k)=k^2 g'(X'X + kI)^{-2} g",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equations (4.5) and (4.6)",
+            "quote": "= (k) + 72(k)  g*= Z- = Z(X'X)-1 X'Y.  (4.5)  (4.6)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Existence theorem: there exists k>0 with improved MSE",
+        "value": "There always exists a k > 0 such that E[L^2(k)] < E[L^2(0)]",
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": "ordinary least squares (k=0)",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Theorem 4.3 (Existence Theorem)",
+            "quote": "There always exists a k > 0 such that E[L2(k)] < E[L2(0)]",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Inequality (4.16)",
+            "quote": "k < o2/amnax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Recommended canonical optimal ki (per canonical variate)",
+        "value": "k_i = o2 / a_i^2",
+        "unit": null,
+        "condition": "canonical form where A = diag(a_i^2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 9,
+            "locator": "Section 5, paragraph",
+            "quote": "the optimal values for the ki will be ki = o2/a2 .",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "ridge estimator (\\u03b2* with k>0)",
+        "method_b": "ordinary least squares (\\u03b2, k=0)",
+        "metric": "mean square error E[L^2]",
+        "outcome": "ridge can have smaller mean square error for some k>0",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 1 and accompanying text",
+            "quote": "there are values of k (admissible values) for which the mean square error is less for g* than it is for the usual solution g.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Theorem 4.3",
+            "quote": "There always exists a k > 0 such that E[L2(k)] < E[L2(0)]",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Model: Y = X\u03b2 + \u03b5 with X (n X p) of rank p, \u03b2 (p X 1) unknown, E[\u03b5] = 0, and E[\u03b5\u03b5'] = \u03c3^2 I_n.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "55",
+            "page_pdf": 1,
+            "locator": "Introduction (first paragraph)",
+            "quote": "Consider the standard model for multiple linear regression, Y = X + ~, where it is assumed that X is (n X p) and of rank p, g is (p X 1) and unknown, E[.] = 0, and E[rt'] = O2In .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Ordinary least squares estimator is \\hat{\u03b2} = (X'X)^{-1} X'Y with residual sum of squares S = (Y - X\\hat{\u03b2})'(Y - X\\hat{\u03b2}).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "Equation (1.1)",
+            "quote": "= (X'X)-1 X'Y",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "i-1",
+            "page_pdf": 2,
+            "locator": "Equation (1.2)",
+            "quote": "0(=) = (Y - X)'(Y- X).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "When likelihood-based statements are made, the error vector \u03b5 is assumed normal and the likelihood kernel is exp{-(1/2\u03c3^2)(Y - X\u03b2)'(Y - X\u03b2)}.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 5,
+            "locator": "Equation (3.8)",
+            "quote": "(27r2)-n/2 exp { - (1/22)(Y - X0)'(Y - X0)}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Ridge estimator is defined by augmenting X'X with a positive diagonal: \u03b2*(k) = [X'X + kI]^{-1} X'Y, k \u2265 0.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "Equation (2.1)",
+            "quote": "- [X'X + kI]-'X'Y; k 2 0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "There exists an orthogonal P with X'X = P' A P; canonical reduction: X = X* P, Y = X* a + e, a = P\u03b2.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "Equations (5.1)-(5.3)",
+            "quote": "X = X*P",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "Equations (5.1)-(5.3)",
+            "quote": "Y = X*a + e",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "Equations (5.1)-(5.3)",
+            "quote": "a = P5, (X*)'(X*) = A, and a'a = \\' .",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Use of the biased estimator \u03b2*",
+        "effect": "The estimator is biased and its use implies an implicit prior bound on the regression vector \u03b2.",
+        "detection_signal": "Statement that an estimate based on \u03b2* is biased and implies a prior bound on \u03b2.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "64",
+            "page_pdf": 10,
+            "locator": "Section 6, near end of paragraph",
+            "quote": "An estimate based on (* is biased and the use of a biased estimator implies some prior bound on the regression vector 5.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Selection of k",
+        "effect": "No clear-cut automatic procedure to produce a single k; selection is problem-dependent and requires judgment.",
+        "detection_signal": null,
+        "mitigation": "Authors recommend using the Ridge Trace or canonical iterative estimates of k_i.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "64",
+            "page_pdf": 10,
+            "locator": "Section 6, paragraph near end",
+            "quote": "The inherent boundedness assumptions in using (* make it clear that it will not be possible to construct a clear-cut, automatic estimation procedure to produce a point estimate",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "65",
+            "page_pdf": 11,
+            "locator": "Section 7, opening paragraph",
+            "quote": "Based on experience, the best method for achieving a better estimate '* is to use ki = k for all i and use the Ridge Trace to select a single value of k and a unique ~*.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "X'X is ill-conditioned (has very small eigenvalues)",
+        "effect": "Ordinary least squares estimates have large variance and can be far from the true \u03b2; coefficients may be large or have wrong signs.",
+        "detection_signal": "Presence of small eigenvalues of X'X and large Trace((X'X)^{-1})",
+        "mitigation": "Augment X'X by adding kI (use ridge regression) to stabilize estimates.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "56",
+            "page_pdf": 4,
+            "locator": "Paragraph in section 2",
+            "quote": "When X'X deviates considerably from a unit matrix, that is, when it has small eigenvalues, (1.5) and (1.6) show that the probability can be small that 0 will be close to 5.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "55",
+            "page_pdf": 1,
+            "locator": "Introduction / abstract statement",
+            "quote": "parameter estimates based on minimum residual sum of squares have a high probability of being unsatisfactory, if not incorrect, if the prediction vectors are not orthogonal.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-011",
+        "claim_type": "definition",
+        "statement": "Ridge regression estimator is defined as \u03b2*(k) = [X'X + kI]^{-1} X'Y for k \u2265 0.",
+        "conditions": [
+          {
+            "variable": "k",
+            "operator": ">=",
+            "value": 0,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "Equation (2.1)",
+            "quote": "- [X'X + kI]-'X'Y; k 2 0",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "\\u03b2*(k) computed for given X, Y, k"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "mathematical_property",
+        "statement": "For k > 0 the ridge estimate has shorter Euclidean length than the ordinary least squares estimate: (\u03b2*)'(\u03b2*) < \u03b2'\u03b2.",
+        "conditions": [
+          {
+            "variable": "k",
+            "operator": ">",
+            "value": 0,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "57",
+            "page_pdf": 3,
+            "locator": "Equation (2.8)",
+            "quote": "(iiz) * for k F 0 is shorter than P, i.e. (?*)'(P*) < ?'?.",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare Euclidean norms of estimates"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "empirical_result",
+        "statement": "Mean square error of the ridge estimator decomposes as E[L^2(k)] = a^2 Trace((X'X + kI)^{-1}Z'Z) + \u03b2'(Z - I)'(Z - I)\u03b2, i.e. as total variance plus squared bias.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "Equations (4.2)-(4.3)",
+            "quote": "E[L 2(k)] = E[(-* - )'(* - )] = E[(- - [)'Z'Z(~ - -)] + (Z; - ;)'(Z[ - g)",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "60",
+            "page_pdf": 6,
+            "locator": "Equation (4.3)",
+            "quote": "= a2 Trace (X'X)-'Z'Z + g'(Z - I)'(Z - I)g",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute specified traces and quadratic form"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "mathematical_property",
+        "statement": "The total variance y1(k) is continuous and monotonically decreasing in k; the squared bias y2(k) is continuous and monotonically increasing in k.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "61",
+            "page_pdf": 7,
+            "locator": "Theorem 4.1",
+            "quote": "The total variance yi(k) is a continuous, monotonically de- creasing function of k.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "62",
+            "page_pdf": 7,
+            "locator": "Theorem 4.2",
+            "quote": "The squared bias 72(k) is a conltinuous, monotonically in- creasing function of k.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Differentiate expressions for y1(k), y2(k)"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "mathematical_property",
+        "statement": "There always exists a k > 0 such that E[L^2(k)] < E[L^2(0)], i.e. some positive k can reduce mean square error relative to ordinary least squares.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "62",
+            "page_pdf": 9,
+            "locator": "Theorem 4.3 (Existence Theorem)",
+            "quote": "There always exists a k > 0 such that E[L2(k)] < E[L2(0)]",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Search k>0 giving smaller E[L^2]"
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "recommendation",
+        "statement": "Authors recommend using k_i = k for all i and selecting k via the Ridge Trace to obtain a single k and unique \u03b2*; this practical choice often gives a better estimate.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 11,
+            "locator": "Section 7, opening paragraph",
+            "quote": "Based on experience, the best method for achieving a better estimate '* is to use ki = k for all i and use the Ridge Trace to select a single value of k and a unique ~*.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute ridge trace for scalar k"
+      },
+      {
+        "claim_key": "C-017",
+        "claim_type": "procedure_hint",
+        "statement": "In the canonical reduced form the optimal per-canonical variate choice is k_i = \u03c3^2 / a_i^2.",
+        "conditions": [
+          {
+            "variable": "canonical reduction performed",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "63",
+            "page_pdf": 9,
+            "locator": "Section 5, canonical paragraph",
+            "quote": "it can be shown that the optimal values for the ki will be ki = o2/a2 .",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute a_i from canonical reduction and set k_i = \u03c3^2 / a_i^2"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-011",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The ridge estimator definition involves a k parameter and X'X, but no closed-vocabulary variable or metric matches this statistical regression quantity.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns Euclidean norm of coefficient vectors, which has no matching vocabulary entry.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "Mean square error decomposition relates to ill-conditioning of X'X but VAR-000042 is a Gram condition number, not an MSE quantity.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Monotonicity of variance and squared bias terms has no matching vocabulary entry.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-015",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Existence of k with reduced mean square error has no matching vocabulary entry.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-016",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Recommendation on selecting k via ridge trace has no matching vocabulary entry.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-017",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Per-variate optimal k_i has no matching vocabulary entry; the source's canonical ridge constants are outside the colorimetric closed list.",
+        "confidence": 0.5
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "ridge_parameter_k",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source defines a ridge constant k>=0 as central parameter; not represented in the closed list."
+      },
+      {
+        "name": "mean_square_error_estimator",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source centers on E[L^2] of coefficient estimates; no matching metric exists in the list."
+      },
+      {
+        "name": "ridge_trace_selected_k",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source uses ridge trace to select a single k; procedural variable absent from the list."
+      }
+    ],
+    "operational_summary": "SRC-000018 is a method/tool article on ridge regression for multiple linear regression Y = X\u03b2 + \u03b5 under nonorthogonal predictors. It defines the ridge estimator \u03b2*(k)=[X'X+kI]^{-1}X'Y for k\u22650 and claims the ridge estimate can have shorter norm and smaller mean square error than OLS for some k>0 (Theorem 4.3). Mean square error is decomposed into total variance and squared bias, with monotonicity claims for each. The authors recommend selecting a single k via ridge trace, and give canonical per-variate choice k_i=\u03c3\u00b2/a_i\u00b2 under canonical reduction. The record states the estimator is biased and requires a prior bound on \u03b2, and that no automatic k selection exists. None of the claims map onto the closed colorimetric vocabulary, so links are diagnostic only and no rules are drafted because no claim has an explicit numeric threshold with conditions."
+  }
+}

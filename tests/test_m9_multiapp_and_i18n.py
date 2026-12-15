@@ -123,3 +123,40 @@ def test_v1_l2_l3_migration_if_v1_present() -> None:
     assert res["canonical_lang_policy"] == "en_only_retired_es"
     assert res["migrated_entity_count"] == 8
     assert all(e["canonical_lang"] == "en" for e in res["migrated_entities"])
+
+
+def test_rules_of_other_apps_do_not_block_a_session() -> None:
+    """Regression: imageqa/scientific_raw safety rules must not evaluate in camera sessions."""
+    bundle, vocab = build_m9_multiapp_bundle()
+    engine = MetronEngine(InMemoryBundleBackend(bundle, vocab=vocab))
+    ctx = ExposureContext(
+        channel="production",
+        allowed_visibilities=("public", "licensed"),
+        allowed_modules=("core_science", "pro_calibration", "heritage_compliance_kaas"),
+    )
+    opened = engine.open_session(
+        user_subject="cam_agent",
+        user_id="00000000-0000-0000-0000-000000000012",
+        client_id="cam_client",
+        role="agent",
+        app_id="camera_calibration",
+        app_version="0.1.0",
+        capability_digest="",
+        exposure_ctx=ctx,
+    )
+    sid = opened["session_id"]
+    plan = engine.plan(sid, "GOL-000001")
+    engine.observe(
+        sid,
+        {
+            "raw_loaded": True,
+            "workflow_mode": "RAW_TO_DCP",
+            "saturated": False,
+            "kish_effective_sample_size": 20.0,
+            "jacobian_min_det": 1.0,
+            "dolp_max": 0.5,
+        },
+    )
+    res = engine.validate_plan(sid, plan_id=plan["plan_id"])
+    assert res["blocking_rules"] == []
+    assert res["verdict"] == "valid"

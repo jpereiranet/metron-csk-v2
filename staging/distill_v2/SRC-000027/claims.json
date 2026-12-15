@@ -1,0 +1,241 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-11030",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Simultaneous use of color and polarization enables separation of specular and diffuse components for scenes with textured surfaces, smoothly varying diffuse reflectance, and varying material properties.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "scene_materials",
+          "operator": "in",
+          "value": "dielectric objects",
+          "free_text": null
+        },
+        {
+          "variable": "data",
+          "operator": "provided",
+          "value": "color images at multiple polarizer angles",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Per-pixel polarization fits produce a specular line L; neighboring diffuse colors intersect L to yield Id."
+    },
+    "locator": "p. 3, end of Introduction (advantages)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-21031",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Per-pixel intensity across polarizer angles obeys Ii = Ic + Isv cos 2(\u03b8i \u2212 \u03b1), enabling linear fitting via fi and v.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "incident_light",
+          "operator": "assumed",
+          "value": "unpolarized",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Fit linear system Ii = fi\u00b7v for v using M\u22653 polarizer angles per pixel."
+    },
+    "locator": "p. 6, Section 3 (eq. 4)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-31032",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "At least M = 3 polarizer orientations are sufficient to solve the per-pixel linear system for polarization parameters; M > 3 gives an over-determined fit for noise robustness.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 3,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Acquire images at M polarizer angles, M\u22653, and perform linear least-squares for v."
+    },
+    "locator": "p. 6, Section 3 (paragraph on M)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-41033",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Compute per-pixel Imin and Imax from polarization fit and degree of polarization \u03c1 = (Imax \u2212 Imin)/(Imax + Imin); classify pixels with \u03c1 < T1 as purely diffuse, with T1 varying with Imin (\u22485% to \u224810%).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "Imin",
+          "operator": "value_dependent",
+          "value": "threshold T1 varies: \u22485% for Imin > 200, \u224810% for Imin \u2248 20",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "From fitted Ic and Isv compute Imin/Imax, compute \u03c1, compare to T1 dependent on Imin to label diffuse pixels."
+    },
+    "locator": "p. 7, Section 3 (eqs. 9\u201310)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-51034",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The iterative neighborhood intersection procedure recovers diffuse color Id for many pixels even in large highlights by propagating newly computed diffuse estimates; the algorithm typically converges in about 30 iterations.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "neighborhood",
+          "operator": "has",
+          "value": "some neighboring diffuse pixels (or computed in earlier iterations)",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "about 30",
+        "unit": "iterations",
+        "comparator": null
+      },
+      "predicate_sketch": "Iterate neighbor-based estimation until no new Id computed; expect convergence ~30 iterations on tested scenes."
+    },
+    "locator": "p. 11, Section 5 (iterative description)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-61035",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Typical polarization fitting errors (RMSE) are less than 0.3 gray levels for most pixels; pixels with RMSE > 6 gray levels are treated as outliers and excluded from separation.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "polarization_fit_RMSE",
+          "operator": "comparison",
+          "value": "most pixels < 0.3; outlier threshold > 6",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": "gray levels",
+        "comparator": null
+      },
+      "predicate_sketch": "Compute RMSE per-pixel fit; exclude pixels with RMSE>6; expect RMSE<0.3 for most valid pixels."
+    },
+    "locator": "p. 16, Section 6.2 (polarization fitting errors)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-71036",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The specular color vectors extracted from highlights can be averaged to estimate illumination color for color compensation (color constancy).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "highlight_pixels",
+          "operator": "detected",
+          "value": "areas with strong specular highlights in specular image",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Detect specular regions, average their Is vectors to estimate illuminant color, normalize Id by estimate."
+    },
+    "locator": "p. 17, Section 7.1 (color constancy experiment)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-81037",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Estimate source direction from per-pixel Fresnel ratio q using assumed \u03b7 = 1.7 to map q to incidence angle \u03c8 and use polarization phase \u03b1 as azimuth; practical for \u03c8 between 20\u00b0 and 60\u00b0.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "specular_highlight",
+          "operator": "primary_highlight",
+          "value": "must be a primary highlight (not interre\ufb02ection)",
+          "free_text": null
+        },
+        {
+          "variable": "assumed_refractive_index",
+          "operator": "set",
+          "value": "\u03b7 = 1.7",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute q from Isc/Isv, assume \u03b7=1.7, map q\u2192\u03c8, set \u03b8s=2\u03c8, set \u03c6s=\u03b1."
+    },
+    "locator": "p. 21, Section 7.2 (method)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-91038",
+    "chunk_id": "CHK-SRC-000027-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Photometric stereo with unknown sources is feasible by (a) estimating source directions from highlights and (b) applying photometric stereo to the computed diffuse images to recover normals.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "object",
+          "operator": "has",
+          "value": "at least one specular highlight per source direction",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "For each illumination, estimate source direction from highlight q and \u03b1, compute Id, then apply photometric stereo with estimated directions."
+    },
+    "locator": "p. 21, Section 7.3 (photometric stereo description)",
+    "verification_level": "pending_visual_check"
+  }
+]

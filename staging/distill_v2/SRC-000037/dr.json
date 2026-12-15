@@ -1,0 +1,5535 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000037",
+  "module_a": {
+    "document_kind": "standard",
+    "contribution_type": [
+      "normative_requirement",
+      "method"
+    ],
+    "problem": {
+      "statement": "The document addresses the need for a cross-platform colour profile format and a defined architecture for unambiguous exchange, interpretation, and transformation of colour data between encodings and devices.",
+      "evidence": [
+        {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Scope and Introduction",
+          "quote": "The intent of this format is to provide a cross-platform profile format for the creation and interpretation of colour data.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "15",
+          "page_pdf": 15,
+          "locator": "Clause 1, Scope",
+          "quote": "ICC.1 specifies a colour profile format and describes the architecture within which it can operate.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Profile format and colour management architecture based on a fixed D50 profile connection space (PCS).",
+      "Translation between colour encodings, including device encodings, through PCS transformations.",
+      "Input, display, output, DeviceLink, ColorSpace, Abstract, and NamedColor profiles.",
+      "Colourimetric, perceptual, saturation, and ICC-absolute rendering intents.",
+      "Profile headers, tag tables, tagged elements, required tags, tag types, encoding formats, and computational models.",
+      "Colourimetry based on the CIE 1931 Standard Colorimetric Observer, CIE illuminant D50, and specified measurement geometries."
+    ],
+    "scope_out": [
+      "A variable-PCS profile architecture based on colourimetry other than D50 or the CIE 1931 observer, spectral or bi-spectral profiles, and multiplex profiles; these are described as extensions in ICC.2.",
+      "A complete specification of perceptual rendering algorithms; the document states that perceptual rendering is vendor specific.",
+      "A general-purpose image-storage colour encoding; the document states that the PCS is not necessarily intended for storage of images."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Input devices",
+          "details": "Scanners and digital cameras are identified as examples of input devices.",
+          "evidence": [
+            {
+              "page_printed": "26",
+              "page_pdf": 40,
+              "locator": "8.3.1 General",
+              "quote": "Input profiles are generally used with devices such as scanners and digital cameras.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Display devices",
+          "details": "Monitors are identified as display devices.",
+          "evidence": [
+            {
+              "page_printed": "27",
+              "page_pdf": 41,
+              "locator": "8.4.1 General",
+              "quote": "This class of profiles represents display devices such as monitors.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Output devices",
+          "details": "Printers and film recorders are identified as examples of output devices.",
+          "evidence": [
+            {
+              "page_printed": "28",
+              "page_pdf": 42,
+              "locator": "8.5.1 General",
+              "quote": "Output profiles are used to support devices such as printers and film recorders.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Named device technologies",
+          "details": "The specification includes signatures for film scanners, digital cameras, reflective scanners, ink jet printers, thermal wax printers, electrophotographic printers, electrostatic printers, dye sublimation printers, photographic paper printers, film writers, video monitors, video cameras, projection televisions, CRT displays, passive matrix displays, active matrix displays, liquid crystal displays, organic LED displays, photographic image setters, gravure, offset lithography, silkscreen, flexography, motion picture film scanners, motion picture film recorders, digital motion picture cameras, and digital cinema projectors.",
+          "evidence": [
+            {
+              "page_printed": "57",
+              "page_pdf": 57,
+              "locator": "Table 29, Technology signatures",
+              "quote": "Film scanner \u2018fscn\u2019 Digital camera \u2018dcam\u2019 Reflective scanner \u2018rscn\u2019 Ink jet printer \u2018ijet\u2019",
+              "quote_kind": "table_cell"
+            },
+            {
+              "page_printed": "58",
+              "page_pdf": 58,
+              "locator": "Table 29, Technology signatures",
+              "quote": "Video monitor \u2018vidm\u2019 Video camera \u2018vidc\u2019 Projection television \u2018pjtv\u2019",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "Measurement instruments",
+          "details": "The specification refers to high-quality instruments used for colour-management measurements and to reflection densitometers using ISO 5-3 response standards.",
+          "evidence": [
+            {
+              "page_printed": "102",
+              "page_pdf": 102,
+              "locator": "D.3 Colour measurements",
+              "quote": "The measurement conditions have been chosen so as to not require any corrections to high quality measurements",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "89",
+              "page_pdf": 89,
+              "locator": "Table 75, Curve measurement encodings",
+              "quote": "ISO 5-3 wide band colour reflection densitometer response",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Characterization target",
+          "details": "A profile may contain the name or measurement data for a characterization target; the document gives IT8.7/3 as an example of a target used for profile building.",
+          "evidence": [
+            {
+              "page_printed": "49",
+              "page_pdf": 49,
+              "locator": "9.2.14 charTargetTag",
+              "quote": "This tag contains the name of the registered characterization data set, or it contains the measurement data for a characterization target.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "106",
+              "page_pdf": 106,
+              "locator": "D.6.3 Example",
+              "quote": "The white (no colorant, Patch 26 of IT8.7/3) and black (100 % of all colorants, Patch 24 of IT8.7/3) patches",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "IT8.7/3 patches",
+          "details": "Patch 26 is used as the white patch and Patch 24 as the black patch in the worked example.",
+          "evidence": [
+            {
+              "page_printed": "106",
+              "page_pdf": 106,
+              "locator": "D.6.3 Example",
+              "quote": "Patch 26 of IT8.7/3) and black (100 % of all colorants, Patch 24 of IT8.7/3)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "IT8/7.2 characterization target",
+          "details": "The profile description may identify characterization data based on CGATS TR 001; the public tag list identifies IT8/7.2 as a characterization target.",
+          "evidence": [
+            {
+              "page_printed": "56",
+              "page_pdf": 56,
+              "locator": "9.2.43 profileDescriptionTag",
+              "quote": "based on CGATS TR 001",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "121",
+              "page_pdf": 121,
+              "locator": "Table G.13, Public tags",
+              "quote": "Characterization target such as IT8/7.2",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "PCS illuminant",
+          "details": "The PCS uses CIE illuminant D50 with nCIEXYZ values X = 0,964 2, Y = 1,0, and Z = 0,824 9.",
+          "evidence": [
+            {
+              "page_printed": "18",
+              "page_pdf": 18,
+              "locator": "3.1.21 PCS illuminant",
+              "quote": "illuminant with the spectral radiance distribution of CIE illuminant D50",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Reference viewing illumination",
+          "details": "The perceptual reference viewing condition is ISO 3664 P2 with D50 illumination at 500 lx.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "0.4 Rendering intents",
+              "quote": "The reference viewing condition is the P2 condition specified in ISO 3664, i.e. D50 at 500 lx",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Standard illuminants supported by measurementType",
+          "details": "The measurementType encoding includes D50, D65, D93, F2, D55, A, Equi-Power (E), and F8, in addition to unknown.",
+          "evidence": [
+            {
+              "page_printed": "77",
+              "page_pdf": 77,
+              "locator": "Table 53, Standard illuminant encodings",
+              "quote": "D50 00000001h D65 00000002h D93 00000003h F2 00000004h",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Standard observer",
+          "details": "The PCS is based on the CIE 1931 Standard Colorimetric Observer.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+              "quote": "the PCS is based on CIEXYZ (or CIELAB) determined for a specific observer (CIE Standard 1931 Colorimetric Observer",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Reflecting-media geometry",
+          "details": "The specified reflecting-media measurement geometries are 0\u00b0:45\u00b0 or 45\u00b0:0\u00b0.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+              "quote": "measured with a specified measurement geometry (0\u00b0:45\u00b0 or 45\u00b0:0\u00b0), for reflecting media.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "ISO 13655 measurement basis",
+          "details": "Measurement parameters for the PCS and other colour spaces are based on ISO 13655.",
+          "evidence": [
+            {
+              "page_printed": "25",
+              "page_pdf": 25,
+              "locator": "6.3.2.1 General",
+              "quote": "The measurement parameters for the PCS, and all other colour spaces defined in this ICC specification, shall be based on ISO 13655.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Measurement backing",
+          "details": "ISO 13655 permits black or white backing for reflecting-media measurements; the document notes that many colour-management users prefer white backing.",
+          "evidence": [
+            {
+              "page_printed": "94",
+              "page_pdf": 94,
+              "locator": "A.2 Colour measurement parameters",
+              "quote": "Many users of colour management systems prefer to use a white backing for this purpose.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "Colour management module (CMM)",
+          "details": "The profile data provide the information required by the default CMM to transform colour information between colour encodings.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "0.5 Colour profiles",
+              "quote": "This required data provides the information for the colour management framework default colour management module (CMM)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Profile-generating software and hardware",
+          "details": "Conforming profile-generating software and hardware shall create profiles defined by the specification.",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "5 Conformance",
+              "quote": "Any profile-generating software and/or hardware that claims conformance with this ICC specification shall have the ability to create profiles",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Applications and operating systems",
+          "details": "The format is intended to permit profiles and images with embedded profiles to move between applications, operating systems, and systems.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Introduction, 0.1 General",
+              "quote": "The acceptance of this format by application and operating system vendors allows end users to transparently move profiles",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "profile connection space (PCS)",
+        "definition_quote": "colour space used to connect the source and destination profiles",
+        "scope": "ICC.1:2022, 3.1.19",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.19",
+            "quote": "colour space used to connect the source and destination profiles",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "PCSXYZ",
+        "definition_quote": "nCIEXYZ values that have been linearly scaled so that PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+        "scope": "ICC.1:2022, 3.1.24",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.24",
+            "quote": "PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "PCSLAB",
+        "definition_quote": "CIELAB values calculated from PCSXYZ",
+        "scope": "ICC.1:2022, 3.1.22",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.22",
+            "quote": "CIELAB values calculated from PCSXYZ",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "media white point",
+        "definition_quote": "reference colour that is used as the basis for scaling of media relative transforms",
+        "scope": "ICC.1:2022, 3.1.17",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.17",
+            "quote": "reference colour that is used as the basis for scaling of media relative transforms",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "rendering intent",
+        "definition_quote": "style of mapping colour values from one image description to another",
+        "scope": "ICC.1:2022, 3.1.27",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 19,
+            "locator": "3.1.27",
+            "quote": "style of mapping colour values from one image description to another",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "adopted white",
+        "definition_quote": "spectral radiance distribution as seen by an image capture or measurement device and converted to colour signals that are considered to be perfectly achromatic",
+        "scope": "ICC.1:2022, 3.1.1",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 16,
+            "locator": "3.1.1",
+            "quote": "spectral radiance distribution as seen by an image capture or measurement device and converted to colour signals",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "chromatic adaptation",
+        "definition_quote": "conversion of source nCIEXYZ values to cone response values",
+        "scope": "ICC.1:2022, Annex E",
+        "evidence": [
+          {
+            "page_printed": "98",
+            "page_pdf": 112,
+            "locator": "E.2",
+            "quote": "conversion of source nCIEXYZ values to cone response values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "grayTRC",
+        "definition_quote": "The mathematical model represented by the data in a grayTRCTag is:",
+        "scope": "ICC.1:2022, F.2",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.2",
+            "quote": "The mathematical model represented by the data in a grayTRCTag is:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Xr",
+        "meaning": "X component of media-relative colorimetric data, i.e. PCSXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xr, Yr, Zr are the media-relative colorimetric data (i.e. PCSXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Yr",
+        "meaning": "Y component of media-relative colorimetric data, i.e. PCSXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xr, Yr, Zr are the media-relative colorimetric data (i.e. PCSXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zr",
+        "meaning": "Z component of media-relative colorimetric data, i.e. PCSXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xr, Yr, Zr are the media-relative colorimetric data (i.e. PCSXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xi",
+        "meaning": "X component of the PCS white point defined in 6.3.4.3",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xi, Yi, Zi are the PCSXYZ values of the PCS white point defined in 6.3.4.3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Yi",
+        "meaning": "Y component of the PCS white point defined in 6.3.4.3",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xi, Yi, Zi are the PCSXYZ values of the PCS white point defined in 6.3.4.3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zi",
+        "meaning": "Z component of the PCS white point defined in 6.3.4.3",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xi, Yi, Zi are the PCSXYZ values of the PCS white point defined in 6.3.4.3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xmw",
+        "meaning": "X component of the media white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xmw, Ymw, Zmw are the nCIEXYZ values of the media white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ymw",
+        "meaning": "Y component of the media white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xmw, Ymw, Zmw are the nCIEXYZ values of the media white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zmw",
+        "meaning": "Z component of the media white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xmw, Ymw, Zmw are the nCIEXYZ values of the media white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xa",
+        "meaning": "X component of ICC-absolute colorimetric data, i.e. nCIEXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xa, Ya, Za are the ICC-absolute colorimetric data (i.e. nCIEXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ya",
+        "meaning": "Y component of ICC-absolute colorimetric data, i.e. nCIEXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xa, Ya, Za are the ICC-absolute colorimetric data (i.e. nCIEXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Za",
+        "meaning": "Z component of ICC-absolute colorimetric data, i.e. nCIEXYZ",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2",
+            "quote": "Xa, Ya, Za are the ICC-absolute colorimetric data (i.e. nCIEXYZ);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "CIE tristimulus X value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "X, Y, Z are the CIE tristimulus values;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "CIE tristimulus Y value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "X, Y, Z are the CIE tristimulus values;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "CIE tristimulus Z value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "X, Y, Z are the CIE tristimulus values;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xn",
+        "meaning": "CIE X value of the illuminant white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "Xn, Yn, Zn are the CIE values of the illuminant white point.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Yn",
+        "meaning": "CIE Y value of the illuminant white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "Xn, Yn, Zn are the CIE values of the illuminant white point.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zn",
+        "meaning": "CIE Z value of the illuminant white point",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.3",
+            "quote": "Xn, Yn, Zn are the CIE values of the illuminant white point.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a0",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a1",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a2",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a3",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a4",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a5",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a6",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a7",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a8",
+        "meaning": "Element of the chromatic adaptation matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "XPCS",
+        "meaning": "X component of the chromatically adapted nCIEXYZ value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "YPCS",
+        "meaning": "Y component of the chromatically adapted nCIEXYZ value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "ZPCS",
+        "meaning": "Z component of the chromatically adapted nCIEXYZ value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "XSRC",
+        "meaning": "X component of the measured nCIEXYZ value in the actual device viewing condition",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "YSRC",
+        "meaning": "Y component of the measured nCIEXYZ value in the actual device viewing condition",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ZSRC",
+        "meaning": "Z component of the measured nCIEXYZ value in the actual device viewing condition",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e1",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e2",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e3",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e4",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e5",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e6",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e7",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e8",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e9",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e10",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e11",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e12",
+        "meaning": "Matrix element",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is organized as a 3 \uf0b4 4 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xprime",
+        "meaning": "Matrix input or output component X",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10",
+            "quote": "The matrix is organized as a 3 \uf0b4 3 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Yprime",
+        "meaning": "Matrix input or output component Y",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10",
+            "quote": "The matrix is organized as a 3 \uf0b4 3 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zprime",
+        "meaning": "Matrix input or output component Z",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10",
+            "quote": "The matrix is organized as a 3 \uf0b4 3 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "eij",
+        "meaning": "Matrix element with row i and column j",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Matrix rows vary least rapidly and columns vary most rapidly.",
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10",
+            "quote": "The dimension corresponding to the matrix rows varies least rapidly and the dimension corresponding to the matrix columns varies most rapidly",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "eq",
+        "meaning": "Matrix element for output channel q",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "67",
+            "page_pdf": 81,
+            "locator": "10.16.2.3, Equation (20)",
+            "quote": "The matrix is organized as an array of p \uf0b4 q elements",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X1",
+        "meaning": "First matrix input component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The range of input values X1, X2 and X3 is 0,0 to 1,0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X2",
+        "meaning": "Second matrix input component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The range of input values X1, X2 and X3 is 0,0 to 1,0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X3",
+        "meaning": "Third matrix input component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The range of input values X1, X2 and X3 is 0,0 to 1,0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y1",
+        "meaning": "First matrix output component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The resultant values Y1, Y2 and Y3 shall be clipped to the range 0,0 to 1,0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y2",
+        "meaning": "Second matrix output component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The resultant values Y1, Y2 and Y3 shall be clipped to the range 0,0 to 1,0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y3",
+        "meaning": "Third matrix output component",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5",
+            "quote": "The resultant values Y1, Y2 and Y3 shall be clipped to the range 0,0 to 1,0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xp",
+        "meaning": "Adjusted PCS XYZ X value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 31,
+            "locator": "6.4",
+            "quote": "Xp, Yp, Zp = the adjusted PCS XYZ value",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Yq",
+        "meaning": "Matrix output component Y",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "61",
+            "page_pdf": 75,
+            "locator": "10.13.3",
+            "quote": "The matrix is used to convert data to a different colour space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "nGrid1",
+        "meaning": "Number of grid points in the first CLUT dimension",
+        "dimension": "scalar",
+        "unit": "grid points",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "68",
+            "page_pdf": 82,
+            "locator": "10.16.2.4, Equation (22)",
+            "quote": "nGrid1 \uf0b4 nGrid2 \uf0b4... \uf0b4 nGridp \uf0b4 number of output channels (q) \uf0b4 4",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "nGrid2",
+        "meaning": "Number of grid points in the second CLUT dimension",
+        "dimension": "scalar",
+        "unit": "grid points",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "68",
+            "page_pdf": 82,
+            "locator": "10.16.2.4, Equation (22)",
+            "quote": "nGrid1 \uf0b4 nGrid2 \uf0b4... \uf0b4 nGridp \uf0b4 number of output channels (q) \uf0b4 4",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "nGridp",
+        "meaning": "Number of grid points in the p-th CLUT dimension",
+        "dimension": "scalar",
+        "unit": "grid points",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "68",
+            "page_pdf": 82,
+            "locator": "10.16.2.4, Equation (22)",
+            "quote": "nGrid1 \uf0b4 nGrid2 \uf0b4... \uf0b4 nGridp \uf0b4 number of output channels (q) \uf0b4 4",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "XAWR",
+        "meaning": "X tristimulus value relative to the actual adopted white",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.1)",
+            "quote": "in which XYZAWR are nCIEXYZ values of colours on the actual medium relative to the actual adopted white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "YAWR",
+        "meaning": "Y tristimulus value relative to the actual adopted white",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.1)",
+            "quote": "in which XYZAWR are nCIEXYZ values of colours on the actual medium relative to the actual adopted white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ZAWR",
+        "meaning": "Z tristimulus value relative to the actual adopted white",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.1)",
+            "quote": "in which XYZAWR are nCIEXYZ values of colours on the actual medium relative to the actual adopted white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZa",
+        "meaning": "ICC-absolute colorimetric nCIEXYZ values",
+        "dimension": "3 \u00d7 1 vector",
+        "unit": null,
+        "convention": "XYZ identifies a 3 rows by 1 column vector.",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "XYZ together identifies tristimulus values in the form of a 3 rows by 1 column vector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZAWR",
+        "meaning": "nCIEXYZ values of colours on the actual medium relative to the actual adopted white",
+        "dimension": "3 \u00d7 1 vector",
+        "unit": null,
+        "convention": "3 rows by 1 column vector.",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.1)",
+            "quote": "in which XYZAWR are nCIEXYZ values of colours on the actual medium relative to the actual adopted white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XNAW",
+        "meaning": "Normalized actual adopted white X value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.4)",
+            "quote": "the actual adopted white (XYZAW) is required to be normalized",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "YNAW",
+        "meaning": "Normalized actual adopted white Y value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "nCIEXYZ values for the actual adopted white. Y \uf03d 1,0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ZNAW",
+        "meaning": "Normalized actual adopted white Z value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.4)",
+            "quote": "the actual adopted white (XYZAW) is required to be normalized",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XAW",
+        "meaning": "Actual adopted white X value",
+        "dimension": "scalar",
+        "unit": "cd/m2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "CIEXYZ values for the actual adopted white, in cd/m2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ZAW",
+        "meaning": "Actual adopted white Z value",
+        "dimension": "scalar",
+        "unit": "cd/m2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "CIEXYZ values for the actual adopted white, in cd/m2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZNAW",
+        "meaning": "nCIEXYZ values of the actual adopted white",
+        "dimension": "3 \u00d7 1 vector",
+        "unit": null,
+        "convention": "3 rows by 1 column vector.",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "nCIEXYZ values for the actual adopted white. Y \uf03d 1,0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZW",
+        "meaning": "nCIEXYZ values of the PCS adopted white",
+        "dimension": "3 \u00d7 1 vector",
+        "unit": null,
+        "convention": "3 rows by 1 column vector.",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "nCIEXYZ values of the PCS adopted white. X \uf03d 0,964 2, Y \uf03d 1,0, Z \uf03d 0,824 9",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "connection",
+        "meaning": "Achromatic channel of the PCS",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.2, Equation (F.1)",
+            "quote": "The connection values in this equation represent the achromatic channel of the PCS",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "grayTRC",
+        "meaning": "Grey tone reproduction curve",
+        "dimension": "one-dimensional function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "40",
+            "page_pdf": 54,
+            "locator": "9.2.30",
+            "quote": "This tag contains the grey tone reproduction curve.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "device",
+        "meaning": "Device value in the grayTRC model",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.2, Equation (F.2)",
+            "quote": "device \uf03d grayTRC\uf02d1 [connection]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "rlinear",
+        "meaning": "Linearized red channel value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.3)",
+            "quote": "The mathematical model represented by the data is:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "glinear",
+        "meaning": "Linearized green channel value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.4)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "blinear",
+        "meaning": "Linearized blue channel value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.5)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "redTRC",
+        "meaning": "Red channel tone reproduction curve",
+        "dimension": "one-dimensional function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "43",
+            "page_pdf": 57,
+            "locator": "9.2.47",
+            "quote": "This tag contains the red channel tone reproduction curve.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "greenTRC",
+        "meaning": "Green channel tone reproduction curve",
+        "dimension": "one-dimensional function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "40",
+            "page_pdf": 54,
+            "locator": "9.2.32",
+            "quote": "This tag contains the green channel tone reproduction curve.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "blueTRC",
+        "meaning": "Blue channel tone reproduction curve",
+        "dimension": "one-dimensional function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "33",
+            "page_pdf": 47,
+            "locator": "9.2.5",
+            "quote": "This tag contains the blue channel tone reproduction curve.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "rdevice",
+        "meaning": "Red device value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3",
+            "quote": "The inverse model is given by the following equations:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gdevice",
+        "meaning": "Green device value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3",
+            "quote": "The inverse model is given by the following equations:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "bdevice",
+        "meaning": "Blue device value",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3",
+            "quote": "The inverse model is given by the following equations:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "cX",
+        "meaning": "X component of the connection vector",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.6)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "cY",
+        "meaning": "Y component of the connection vector",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.6)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "cZ",
+        "meaning": "Z component of the connection vector",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.6)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "rX",
+        "meaning": "X component of the red matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The first column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gX",
+        "meaning": "X component of the green matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The second column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "bX",
+        "meaning": "X component of the blue matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The third column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "rY",
+        "meaning": "Y component of the red matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The first column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gY",
+        "meaning": "Y component of the green matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The second column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "bY",
+        "meaning": "Y component of the blue matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The third column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "rZ",
+        "meaning": "Z component of the red matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The first column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gZ",
+        "meaning": "Z component of the green matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The second column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "bZ",
+        "meaning": "Z component of the blue matrix column",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 117,
+            "locator": "Table G.2",
+            "quote": "The third column in the matrix used in matrix/TRC transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "X_r=\\frac{X_i}{X_{mw}}X_a",
+        "role": "transform",
+        "variables": [
+          "Xr",
+          "Xi",
+          "Xmw",
+          "Xa"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.2.2, Equation (1)",
+            "quote": "The translation from ICC-absolute colorimetric data to media-relative colorimetry data is given by Equations (1) to (3).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "Y_r=\\frac{Y_i}{Y_{mw}}Y_a",
+        "role": "transform",
+        "variables": [
+          "Yr",
+          "Yi",
+          "Ymw",
+          "Ya"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2, Equation (2)",
+            "quote": "The translation from media-relative colorimetry data to ICC-absolute colorimetric data is given by Equations (4) to (6):",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "Z_r=\\frac{Z_i}{Z_{mw}}Z_a",
+        "role": "transform",
+        "variables": [
+          "Zr",
+          "Zi",
+          "Zmw",
+          "Za"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2, Equation (3)",
+            "quote": "The translation from media-relative colorimetry data to ICC-absolute colorimetric data is given by Equations (4) to (6):",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "X_a=\\frac{X_{mw}}{X_i}X_r",
+        "role": "transform",
+        "variables": [
+          "Xa",
+          "Xmw",
+          "Xi",
+          "Xr"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2, Equation (4)",
+            "quote": "The translation from media-relative colorimetry data to ICC-absolute colorimetric data is given by Equations (4) to (6):",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "Y_a=\\frac{Y_{mw}}{Y_i}Y_r",
+        "role": "transform",
+        "variables": [
+          "Ya",
+          "Ymw",
+          "Yi",
+          "Yr"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2, Equation (5)",
+            "quote": "The translation from media-relative colorimetry data to ICC-absolute colorimetric data is given by Equations (4) to (6):",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "Z_a=\\frac{Z_{mw}}{Z_i}Z_r",
+        "role": "transform",
+        "variables": [
+          "Za",
+          "Zmw",
+          "Zi",
+          "Zr"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 26,
+            "locator": "6.3.2.2, Equation (6)",
+            "quote": "The translation from media-relative colorimetry data to ICC-absolute colorimetric data is given by Equations (4) to (6):",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "L^*=116f\\left(\\frac{Y}{Y_n}\\right)-16",
+        "role": "transform",
+        "variables": [
+          "L*",
+          "Y",
+          "Yn"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 95,
+            "locator": "A.3, Equation (A.5)",
+            "quote": "The equations are as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "a^*=500\\left[f\\left(\\frac{X}{X_n}\\right)-f\\left(\\frac{Y}{Y_n}\\right)\\right]",
+        "role": "transform",
+        "variables": [
+          "a*",
+          "X",
+          "Xn",
+          "Y",
+          "Yn"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 95,
+            "locator": "A.3, Equation (A.6)",
+            "quote": "The equations are as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "b^*=200\\left[f\\left(\\frac{Y}{Y_n}\\right)-f\\left(\\frac{Z}{Z_n}\\right)\\right]",
+        "role": "transform",
+        "variables": [
+          "b*",
+          "Y",
+          "Yn",
+          "Z",
+          "Zn"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 95,
+            "locator": "A.3, Equation (A.6)",
+            "quote": "The equations are as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "\\mathrm{array}=[a_0,a_1,a_2,a_3,a_4,a_5,a_6,a_7,a_8]",
+        "role": "model",
+        "variables": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        "dimensions": "9-element array",
+        "assumptions": [],
+        "convention": "Matrix rows vary least rapidly and columns vary most rapidly.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (10)",
+            "quote": "Such a 3 \uf0b4 3 chromatic adaptation matrix is organized as a 9-element array",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "\\begin{bmatrix}X_{PCS}\\\\Y_{PCS}\\\\Z_{PCS}\\end{bmatrix}=\\begin{bmatrix}a_0&a_1&a_2\\\\a_3&a_4&a_5\\\\a_6&a_7&a_8\\end{bmatrix}\\begin{bmatrix}X_{SRC}\\\\Y_{SRC}\\\\Z_{SRC}\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "XPCS",
+          "YPCS",
+          "ZPCS",
+          "XSRC",
+          "YSRC",
+          "ZSRC",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [],
+        "convention": "3 \u00d7 3 matrix multiplying a 3 \u00d7 1 column vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15, Equation (11)",
+            "quote": "where (XYZ)SRC represents the measured nCIEXYZ value in the actual device viewing condition",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "\\mathrm{array}=[e_1,e_2,e_3,e_4,e_5,e_6,e_7,e_8,e_9]",
+        "role": "model",
+        "variables": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "dimensions": "3 \u00d7 3 array",
+        "assumptions": [],
+        "convention": "Matrix rows vary least rapidly and columns vary most rapidly.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10",
+            "quote": "The matrix is organized as a 3 \uf0b4 3 array.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "\\begin{bmatrix}X'\\\\Y'\\\\Z'\\end{bmatrix}=\\begin{bmatrix}e_1&e_2&e_3\\\\e_4&e_5&e_6\\\\e_7&e_8&e_9\\end{bmatrix}\\begin{bmatrix}X\\\\Y\\\\Z\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "Xprime",
+          "Yprime",
+          "Zprime",
+          "X",
+          "Y",
+          "Z",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [],
+        "convention": "3 \u00d7 3 matrix multiplying a 3 \u00d7 1 column vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "53",
+            "page_pdf": 67,
+            "locator": "10.10, Equation (13)",
+            "quote": "When using the matrix of an Output profile, and the input data is PCSXYZ, it gives:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "Y=(aX+b)^\\gamma+c",
+        "role": "model",
+        "variables": [
+          "X",
+          "Y",
+          "a",
+          "b",
+          "gamma",
+          "c"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "67",
+            "page_pdf": 81,
+            "locator": "10.16.2.2, Table 60",
+            "quote": "The functional inputs and outputs are defined over the values that can be represented as float32Number.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "Y_1=e_1X_1+e_2X_2+e_3X_3+e_{10}",
+        "role": "model",
+        "variables": [
+          "X1",
+          "X2",
+          "X3",
+          "Y1",
+          "e1",
+          "e2",
+          "e3",
+          "e10"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 73,
+            "locator": "10.12.5, Equation (17)",
+            "quote": "The matrix is used to convert data to a different colour space, according to the following equation:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(16)",
+        "latex": "nGrid_1\\times nGrid_2\\times\\ldots\\times nGrid_p\\times q\\times4",
+        "role": "normalization",
+        "variables": [
+          "nGrid1",
+          "nGrid2",
+          "nGridp"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "68",
+            "page_pdf": 82,
+            "locator": "10.16.2.4, Equation (22)",
+            "quote": "Equation (22) gives the computation for the byte size of the CLUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "X_{AWR}=X/Y_{AW},\\quad Y_{AWR}=Y/Y_{AW},\\quad Z_{AWR}=Z/Y_{AW}",
+        "role": "transform",
+        "variables": [
+          "XAWR",
+          "YAWR",
+          "ZAWR",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "dimensions": "scalar components",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.1)",
+            "quote": "The first scaling is shown in Equation (D.1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(18)",
+        "latex": "XYZ_a=XYZ_{AWR}",
+        "role": "transform",
+        "variables": [
+          "XYZa",
+          "XYZAWR"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [
+          "Actual adopted white chromaticity equals PCS adopted white chromaticity."
+        ],
+        "convention": "3 rows by 1 column vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.2)",
+            "quote": "When the actual adopted white (XYZAW) chromaticity is equal to the PCS adopted white (XYZW) chromaticity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(19)",
+        "latex": "X_{NAW}=X_{AW}/Y_{AW},\\quad Y_{NAW}=Y_{AW}/Y_{AW},\\quad Z_{NAW}=Z_{AW}/Y_{AW}",
+        "role": "normalization",
+        "variables": [
+          "XNAW",
+          "YNAW",
+          "ZNAW",
+          "XAW",
+          "YAW",
+          "ZAW"
+        ],
+        "dimensions": "scalar components",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.4)",
+            "quote": "Prior to the chromatic adaptation, the actual adopted white (XYZAW) is required to be normalized",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(20)",
+        "latex": "XYZ_a=M_C(XYZ_{NAW},XYZ_W)XYZ_{AWR}",
+        "role": "transform",
+        "variables": [
+          "XYZa",
+          "XYZNAW",
+          "XYZW",
+          "XYZAWR"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [],
+        "convention": "MC is a 3 \u00d7 3 chromatic adaptation matrix.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.5)",
+            "quote": "then chromatic adaptation as described in D.4 is required",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(21)",
+        "latex": "X_r=(X_i/X_{mw})X_a,\\quad Y_r=(Y_i/Y_{mw})Y_a,\\quad Z_r=(Z_i/Z_{mw})Z_a",
+        "role": "transform",
+        "variables": [
+          "Xr",
+          "Yr",
+          "Zr",
+          "Xi",
+          "Yi",
+          "Zi",
+          "Xmw",
+          "Ymw",
+          "Zmw",
+          "Xa",
+          "Ya",
+          "Za"
+        ],
+        "dimensions": "scalar components",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "D.6.1, Equation (D.6)",
+            "quote": "The media-relative PCSXYZ values (XYZr) are then obtained as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(22)",
+        "latex": "X_a=(X_{mw}/X_i)X_r,\\quad Y_a=(Y_{mw}/Y_i)Y_r,\\quad Z_a=(Z_{mw}/Z_i)Z_r",
+        "role": "transform",
+        "variables": [
+          "Xa",
+          "Ya",
+          "Za",
+          "Xmw",
+          "Ymw",
+          "Zmw",
+          "Xi",
+          "Yi",
+          "Zi",
+          "Xr",
+          "Yr",
+          "Zr"
+        ],
+        "dimensions": "scalar components",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "D.6.1, Equation (D.7)",
+            "quote": "the XYZa tristimulus values for the ICC-absolute colorimetric intent are calculated",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(23)",
+        "latex": "\\mathrm{connection}=\\mathrm{grayTRC}[\\mathrm{device}]",
+        "role": "model",
+        "variables": [
+          "connection",
+          "grayTRC",
+          "device"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The achromatic channel of the PCS is represented in the range 0 to 1,0."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.2, Equation (F.1)",
+            "quote": "This represents a simple tone reproduction curve adequate for most monochrome input devices.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(24)",
+        "latex": "\\mathrm{device}=\\mathrm{grayTRC}^{-1}[\\mathrm{connection}]",
+        "role": "transform",
+        "variables": [
+          "device",
+          "grayTRC",
+          "connection"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "grayTRC is invertible."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.2, Equation (F.2)",
+            "quote": "If the inverse of this is desired, then Equation (F.2) is used:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(25)",
+        "latex": "r_{linear}=\\mathrm{redTRC}[r_{device}]",
+        "role": "model",
+        "variables": [
+          "rlinear",
+          "redTRC",
+          "rdevice"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.3)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(26)",
+        "latex": "g_{linear}=\\mathrm{greenTRC}[g_{device}]",
+        "role": "model",
+        "variables": [
+          "glinear",
+          "greenTRC",
+          "gdevice"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.4)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(27)",
+        "latex": "b_{linear}=\\mathrm{blueTRC}[b_{device}]",
+        "role": "model",
+        "variables": [
+          "blinear",
+          "blueTRC",
+          "bdevice"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.5)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(28)",
+        "latex": "\\begin{bmatrix}c_X\\\\c_Y\\\\c_Z\\end{bmatrix}=\\begin{bmatrix}r_X&g_X&b_X\\\\r_Y&g_Y&b_Y\\\\r_Z&g_Z&b_Z\\end{bmatrix}\\begin{bmatrix}r_{linear}\\\\g_{linear}\\\\b_{linear}\\end{bmatrix}",
+        "role": "model",
+        "variables": [
+          "cX",
+          "cY",
+          "cZ",
+          "rX",
+          "gX",
+          "bX",
+          "rY",
+          "gY",
+          "bY",
+          "rZ",
+          "gZ",
+          "bZ",
+          "rlinear",
+          "glinear",
+          "blinear"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [],
+        "convention": "3 \u00d7 3 matrix multiplying a 3 \u00d7 1 column vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.6)",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(29)",
+        "latex": "\\begin{bmatrix}r_{linear}\\\\g_{linear}\\\\b_{linear}\\end{bmatrix}=\\begin{bmatrix}r_X&g_X&b_X\\\\r_Y&g_Y&b_Y\\\\r_Z&g_Z&b_Z\\end{bmatrix}^{-1}\\begin{bmatrix}c_X\\\\c_Y\\\\c_Z\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "rlinear",
+          "glinear",
+          "blinear",
+          "cX",
+          "cY",
+          "cZ",
+          "rX",
+          "gX",
+          "bX",
+          "rY",
+          "gY",
+          "bY",
+          "rZ",
+          "gZ",
+          "bZ"
+        ],
+        "dimensions": "3 \u00d7 1 vector",
+        "assumptions": [
+          "The matrix is invertible."
+        ],
+        "convention": "3 \u00d7 3 matrix inverse applied to a 3 \u00d7 1 column vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.7)",
+            "quote": "The inverse model is given by the following equations:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "C-PROC-001",
+        "name": "Calculate PCS coordinates for media-relative colorimetric rendering",
+        "purpose": "Calculate PCS coordinates for profile transforms in the data-to-PCS direction for the media-relative colorimetric rendering intent.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Obtain CIE 1931 XYZ tristimulus values for a set of colour patches on the medium to be profiled.",
+            "inputs": [
+              "Colour patches on the medium to be profiled"
+            ],
+            "outputs": [
+              "CIE 1931 XYZ tristimulus values"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step a",
+                "quote": "Obtain CIE 1931 XYZ tristimulus values for a set of colour patches on the medium to be profiled.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Remove measuring instrument flare or excess veiling glare flare as needed to match PCS measurement conditions.",
+            "inputs": [
+              "Measured XYZ values",
+              "PCS measurement conditions"
+            ],
+            "outputs": [
+              "Flare-corrected XYZ values"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step b",
+                "quote": "Remove any measuring instrument flare or excess veiling glare flare from the measured XYZ values as needed to match the PCS measurement conditions.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Scale measurement values relative to the actual adopted white by dividing all values by YAW.",
+            "inputs": [
+              "Measurement values",
+              "YAW value"
+            ],
+            "outputs": [
+              "Actual-adopted-white-relative values"
+            ],
+            "parameters": [
+              "YAW"
+            ],
+            "preconditions": [
+              "Scaling is necessary."
+            ],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step c",
+                "quote": "scale the measurement values so they are relative to the actual adopted white by dividing all values by the YAW value.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply chromatic adaptation from the actual adopted white chromaticity to the PCS adopted white chromaticity when necessary.",
+            "inputs": [
+              "XYZAWR values",
+              "Chromatic adaptation transform"
+            ],
+            "outputs": [
+              "PCS-adapted values"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "The adopted-white chromaticity differs from D50."
+            ],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step d",
+                "quote": "If the chromaticity of the adopted white is different from that of D50, convert the XYZAWR values",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Record converted media-white tristimulus values in the mediaWhitePointTag.",
+            "inputs": [
+              "Converted media-white tristimulus values"
+            ],
+            "outputs": [
+              "mediaWhitePointTag contents"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step e",
+                "quote": "Record the converted media white point tristimulus values (XYZmw) in the mediaWhitePointTag.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Scale D50-relative colorimetry by the ratio of PCS adopted white to media white point.",
+            "inputs": [
+              "D50-relative colorimetry",
+              "PCS adopted white",
+              "Media white point"
+            ],
+            "outputs": [
+              "Media-white-relative PCSXYZ values"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step f",
+                "quote": "Convert colorimetry from D50-relative to media-white-relative tristimulus values",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Optionally convert PCSXYZ coordinates to PCSLAB.",
+            "inputs": [
+              "PCSXYZ coordinates"
+            ],
+            "outputs": [
+              "PCSLAB coordinates"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "PCSLAB output is selected."
+            ],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step g",
+                "quote": "Optionally, convert the PCSXYZ coordinates to PCSLAB as described in Annex A.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Encode PCSXYZ or PCSLAB coordinates digitally using the specified integer representation.",
+            "inputs": [
+              "PCSXYZ or PCSLAB coordinates"
+            ],
+            "outputs": [
+              "Encoded PCS coordinates"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 106,
+                "locator": "D.6.2, step h",
+                "quote": "Encode the PCSXYZ coordinates or the PCSLAB coordinates digitally in 8-bit or 16-bit representations",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 106,
+            "locator": "D.6.2",
+            "quote": "The various colorimetric adjustments discussed above can be organized into a computational procedure for calculating PCS coordinates for profile transforms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-PROC-002",
+        "name": "Create an ICC profile structure",
+        "purpose": "Construct the profile file structure required by the specification.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Create a 128-byte profile header.",
+            "inputs": [],
+            "outputs": [
+              "Profile header"
+            ],
+            "parameters": [
+              "128 bytes"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "18",
+                "page_pdf": 32,
+                "locator": "7.1.1",
+                "quote": "a) a 128-byte profile header as defined in 7.2;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Create the profile tag table.",
+            "inputs": [],
+            "outputs": [
+              "Profile tag table"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "18",
+                "page_pdf": 32,
+                "locator": "7.1.1",
+                "quote": "b) a profile tag table as defined in 7.3;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Append profile tagged-element data.",
+            "inputs": [
+              "Profile tag table"
+            ],
+            "outputs": [
+              "Tagged-element data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "18",
+                "page_pdf": 32,
+                "locator": "7.1.1",
+                "quote": "c) a profile tagged element data as defined in 7.4.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Encode profile data as big-endian and align tagged elements to four-byte boundaries with NULL padding.",
+            "inputs": [
+              "Profile header",
+              "Tag table",
+              "Tagged-element data"
+            ],
+            "outputs": [
+              "ICC profile file"
+            ],
+            "parameters": [
+              "4-byte boundary"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "18",
+                "page_pdf": 32,
+                "locator": "7.1.2",
+                "quote": "all profile data shall be encoded as big-endian;",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "19",
+                "page_pdf": 33,
+                "locator": "7.1.2",
+                "quote": "all tagged element data, including the last, shall be padded by no more than three following pad bytes",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 32,
+            "locator": "7.1.1",
+            "quote": "An ICC profile shall include the following elements, in the order shown, as a single file:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "PCS illuminant X",
+        "value": "0,964 2",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The PCS illuminant field shall contain the nCIEXYZ values of the illuminant of the PCS.",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "The value, when rounded to four decimals, shall be X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCS illuminant Y",
+        "value": "1,0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The PCS illuminant field shall contain the nCIEXYZ values of the illuminant of the PCS.",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "The value, when rounded to four decimals, shall be X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCS illuminant Z",
+        "value": "0,824 9",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The PCS illuminant field shall contain the nCIEXYZ values of the illuminant of the PCS.",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "The value, when rounded to four decimals, shall be X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference-medium white reflectance",
+        "value": "89 %",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The reference medium is defined as a hypothetical print on a substrate specified to have a neutral reflectance of 89 %.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "The reference medium is defined as a hypothetical print on a substrate specified to have a neutral reflectance of 89 %.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference-medium black reflectance",
+        "value": "0,309 11 %",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The darkest printable colour on this medium is assumed to have a neutral reflectance of 0,309 11 %.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "The darkest printable colour on this medium is assumed to have a neutral reflectance of 0,309 11 %,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference-medium black point relative reflectance",
+        "value": "0,347 31 %",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The darkest printable colour on this medium is assumed to have a neutral reflectance of 0,309 11 %, which is 0,347 31 % of the substrate reflectance.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "which is 0,347 31 % of the substrate reflectance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference-medium density range",
+        "value": "2,459 3",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The reference medium therefore has a linear dynamic range of 287,9 : 1 and a density range of 2,459 3.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "a density range of 2,459 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference viewing illuminance",
+        "value": "500 lx",
+        "unit": "lx",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The reference viewing condition is the P2 condition specified in ISO 3664, i.e. D50 at 500 lx for viewing reflecting media.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "The reference viewing condition is the P2 condition specified in ISO 3664, i.e. D50 at 500 lx",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Perceptual reference surround reflectance",
+        "value": "20 %",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rendering_intent",
+            "operator": "==",
+            "value": "perceptual",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "A neutral surround of 20 % reflectance is assumed.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "A neutral surround of 20 % reflectance is assumed.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCSXYZ white X",
+        "value": "0,964 2",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "PCSXYZ values that have been linearly scaled so that PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.24",
+            "quote": "PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCSXYZ white Y",
+        "value": "1,0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "PCSXYZ values that have been linearly scaled so that PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.24",
+            "quote": "PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCSXYZ white Z",
+        "value": "0,824 9",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "PCSXYZ values that have been linearly scaled so that PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.24",
+            "quote": "PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCSXYZ integer encoding precision",
+        "value": "16",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "encoding",
+            "operator": "==",
+            "value": "PCSXYZ integer",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "When specified as PCSXYZ data they shall be encoded using 16 bits per component",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1",
+            "quote": "When specified as PCSXYZ data they shall be encoded using 16 bits per component",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PCSLAB integer encoding precision",
+        "value": "8 or 16",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "encoding",
+            "operator": "==",
+            "value": "PCSLAB integer",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "when specified as PCSLAB data they shall be encoded as either 8 bits per component or 16 bits per component.",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1",
+            "quote": "when specified as PCSLAB data they shall be encoded as either 8 bits per component or 16 bits per component.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Profile header length",
+        "value": "128",
+        "unit": "bytes",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The profile header is 128 bytes in length",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 33,
+            "locator": "7.2",
+            "quote": "The profile header is 128 bytes in length and contains 18 fields.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tag data alignment",
+        "value": "4",
+        "unit": "bytes",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "All tag data elements shall start on a 4-byte boundary",
+        "evidence": [
+          {
+            "page_printed": "39",
+            "page_pdf": 39,
+            "locator": "7.3.4",
+            "quote": "All tag data elements shall start on a 4-byte boundary",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Profile version",
+        "value": "4.4.0.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The profile version number consistent with this ICC specification is \u201c4.4.0.0\u201d",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 34,
+            "locator": "7.2.4",
+            "quote": "The profile version number consistent with this ICC specification is \u201c4.4.0.0\u201d",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "C-REQ-001",
+        "modality": "shall",
+        "text_quote": "All the dateTimeNumber values in a profile shall be in Coordinated Universal Time (UTC, also known as GMT or ZULU Time).",
+        "applies_when": [],
+        "test_method": "Inspect dateTimeNumber fields.",
+        "acceptance_criterion": "All profile dateTimeNumber values use UTC.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 20,
+            "locator": "4.2 dateTimeNumber",
+            "quote": "All the dateTimeNumber values in a profile shall be in Coordinated Universal Time (UTC, also known as GMT or ZULU Time).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-002",
+        "modality": "shall",
+        "text_quote": "Any profile-generating software and/or hardware that claims conformance to this ICC specification shall have the ability to create profiles",
+        "applies_when": [
+          {
+            "variable": "conformance_claim",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "test_method": "Attempt profile creation using the claimed conforming generator.",
+        "acceptance_criterion": "The generator creates profiles as defined by the specification.",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 23,
+            "locator": "5 Conformance",
+            "quote": "Any profile-generating software and/or hardware that claims conformance to this ICC specification shall have the ability to create profiles",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-003",
+        "modality": "shall",
+        "text_quote": "The PCS adopted white chromaticity shall be the chromaticity of the D50 illuminant defined in ISO 3664.",
+        "applies_when": [],
+        "test_method": "Inspect PCS adopted-white chromaticity.",
+        "acceptance_criterion": "PCS adopted-white chromaticity is D50 as defined in ISO 3664.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.1",
+            "quote": "The PCS adopted white chromaticity shall be the chromaticity of the D50 illuminant defined in ISO 3664.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-004",
+        "modality": "shall",
+        "text_quote": "The measurement parameters for the PCS, and all other colour spaces defined in this ICC specification, shall be based on ISO 13655.",
+        "applies_when": [],
+        "test_method": "Inspect measurement parameter definitions.",
+        "acceptance_criterion": "Measurement parameters are based on ISO 13655.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.2.1",
+            "quote": "The measurement parameters for the PCS, and all other colour spaces defined in this ICC specification, shall be based on ISO 13655.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-005",
+        "modality": "shall",
+        "text_quote": "The colorimetry shall be assumed not to contain any flare or other defect caused by inadequacies in the optical system",
+        "applies_when": [],
+        "test_method": "Review measurement data and instrument conditions.",
+        "acceptance_criterion": "Colorimetry does not contain flare or optical-system defects of the stated kind.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.2.1",
+            "quote": "The colorimetry shall be assumed not to contain any flare or other defect caused by inadequacies in the optical system",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-006",
+        "modality": "shall",
+        "text_quote": "When converting to integer-based encodings, any colours in the PCSXYZ encoding range that are outside of the PCSLAB encoding range shall be clipped",
+        "applies_when": [
+          {
+            "variable": "conversion",
+            "operator": "==",
+            "value": "PCSXYZ to PCSLAB integer",
+            "free_text": null
+          }
+        ],
+        "test_method": "Convert PCSXYZ to PCSLAB and inspect component values.",
+        "acceptance_criterion": "Out-of-range components are clipped to PCSLAB limits.",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 31,
+            "locator": "6.4",
+            "quote": "shall be clipped on a per-component basis to the outside limits of the range of PCSLAB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-007",
+        "modality": "shall",
+        "text_quote": "When converting to float32Number-based encodings, conversion between PCSXYZ and PCSLAB is performed",
+        "applies_when": [
+          {
+            "variable": "encoding",
+            "operator": "==",
+            "value": "float32Number",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect float32Number conversion implementation.",
+        "acceptance_criterion": "PCSXYZ-to-PCSLAB conversion is performed without integer encoding conversion.",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 31,
+            "locator": "6.4",
+            "quote": "When converting to float32Number-based encodings, conversion between PCSXYZ and PCSLAB is performed",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-008",
+        "modality": "shall",
+        "text_quote": "An ICC profile shall include the following elements, in the order shown, as a single file:",
+        "applies_when": [],
+        "test_method": "Parse the profile file structure.",
+        "acceptance_criterion": "Header, tag table, and tagged-element data occur in the specified order.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 32,
+            "locator": "7.1.1",
+            "quote": "An ICC profile shall include the following elements, in the order shown, as a single file:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-009",
+        "modality": "shall",
+        "text_quote": "all profile data shall be encoded as big-endian;",
+        "applies_when": [],
+        "test_method": "Inspect byte ordering of profile fields.",
+        "acceptance_criterion": "All profile data uses big-endian encoding.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 32,
+            "locator": "7.1.2",
+            "quote": "all profile data shall be encoded as big-endian;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-010",
+        "modality": "shall",
+        "text_quote": "The tag table shall define a contiguous sequence of unique tag elements, with no gaps",
+        "applies_when": [],
+        "test_method": "Inspect tag offsets, sizes, and signatures.",
+        "acceptance_criterion": "Tag elements are contiguous, unique, and have no gaps.",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 38,
+            "locator": "7.3.1",
+            "quote": "The tag table shall define a contiguous sequence of unique tag elements, with no gaps",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-011",
+        "modality": "shall",
+        "text_quote": "Duplicate tag signatures shall not be included in the tag table.",
+        "applies_when": [],
+        "test_method": "Inspect tag signatures in the tag table.",
+        "acceptance_criterion": "No duplicate tag signatures are present.",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 38,
+            "locator": "7.3.1",
+            "quote": "Duplicate tag signatures shall not be included in the tag table.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-012",
+        "modality": "shall",
+        "text_quote": "With the exception of DeviceLink profiles, all profiles shall contain the following tags:",
+        "applies_when": [
+          {
+            "variable": "profile_class",
+            "operator": "!=",
+            "value": "DeviceLink",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect required tags.",
+        "acceptance_criterion": "profileDescriptionTag, copyrightTag, and mediaWhitePointTag are present.",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 39,
+            "locator": "8.2 Common requirements",
+            "quote": "With the exception of DeviceLink profiles, all profiles shall contain the following tags:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-013",
+        "modality": "shall",
+        "text_quote": "The AToB0Tag (see 9.2.1).",
+        "applies_when": [
+          {
+            "variable": "profile_type",
+            "operator": "==",
+            "value": "N-component LUT-based Input",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect required tags for the profile type.",
+        "acceptance_criterion": "AToB0Tag is present.",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 40,
+            "locator": "8.3.2",
+            "quote": "\uf0be AToB0Tag (see 9.2.1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-014",
+        "modality": "shall",
+        "text_quote": "Only the PCSXYZ encoding can be used with matrix/TRC models.",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "==",
+            "value": "matrix/TRC",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect profile PCS encoding and model.",
+        "acceptance_criterion": "The PCS encoding is PCSXYZ.",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 40,
+            "locator": "8.3.3",
+            "quote": "Only the PCSXYZ encoding can be used with matrix/TRC models.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-015",
+        "modality": "shall",
+        "text_quote": "The DToB3 and BToD3 tags contain separate transforms for the ICC-absolute colorimetric intent.",
+        "applies_when": [
+          {
+            "variable": "tag",
+            "operator": "in",
+            "value": "DToB3,BToD3",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect DToB3 and BToD3 transforms.",
+        "acceptance_criterion": "Separate ICC-absolute colorimetric transforms are provided when these tags are used.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 24,
+            "locator": "6.2.3",
+            "quote": "The DToB3 and BToD3 tags contain separate transforms for the ICC-absolute colorimetric intent.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-016",
+        "modality": "should",
+        "text_quote": "Chromatic adaptation should be calculated using the linear Bradford model.",
+        "applies_when": [
+          {
+            "variable": "chromatic_adaptation",
+            "operator": "==",
+            "value": "used",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect the chromatic adaptation calculation.",
+        "acceptance_criterion": "The linear Bradford model is used unless another choice is stated.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 24,
+            "locator": "6.2.1",
+            "quote": "Chromatic adaptation should be calculated using the linear Bradford model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-017",
+        "modality": "shall",
+        "text_quote": "The actual adopted white (XYZAW) chromaticity is different from the PCS adopted white (XYZW) chromaticity",
+        "applies_when": [
+          {
+            "variable": "adopted_white_chromaticity",
+            "operator": "!=",
+            "value": "PCS adopted white chromaticity",
+            "free_text": null
+          }
+        ],
+        "test_method": "Compare actual and PCS adopted-white chromaticities.",
+        "acceptance_criterion": "Chromatic adaptation is applied and specified in chromaticAdaptationTag.",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.5)",
+            "quote": "then chromatic adaptation as described in D.4 is required",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-018",
+        "modality": "shall",
+        "text_quote": "MC is required to be stored in the chromaticAdaptationTag, 'chad' (63686164h)",
+        "applies_when": [
+          {
+            "variable": "actual_adopted_white_chromaticity",
+            "operator": "!=",
+            "value": "PCS adopted white chromaticity",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect the chromaticAdaptationTag.",
+        "acceptance_criterion": "The chromatic adaptation matrix is stored in the chad tag.",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "D.6.1",
+            "quote": "MC is required to be stored in the chromaticAdaptationTag, 'chad' (63686164h)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-019",
+        "modality": "shall",
+        "text_quote": "The first and last curve segments shall be specified in terms of a formula",
+        "applies_when": [
+          {
+            "variable": "curve",
+            "operator": "==",
+            "value": "multi-segment curve",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect curve segment encoding.",
+        "acceptance_criterion": "The first and last segments use formula representations.",
+        "evidence": [
+          {
+            "page_printed": "66",
+            "page_pdf": 80,
+            "locator": "10.16.2.2",
+            "quote": "The first and last curve segments shall be specified in terms of a formula",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-020",
+        "modality": "shall_not",
+        "text_quote": "Clipping of the results of a processing element shall not be performed.",
+        "applies_when": [
+          {
+            "variable": "tag_type",
+            "operator": "==",
+            "value": "multiProcessElementsType",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect processing-element implementation.",
+        "acceptance_criterion": "Processing-element results are not clipped.",
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 79,
+            "locator": "10.16.2.1",
+            "quote": "Clipping of the results of a processing element shall not be performed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Profile header size",
+        "comparator": "==",
+        "threshold": 128,
+        "unit": "bytes",
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 33,
+            "locator": "7.2",
+            "quote": "The profile header is 128 bytes in length",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCSXYZ integer encoding precision",
+        "comparator": "==",
+        "threshold": "16",
+        "unit": null,
+        "condition": "PCSXYZ integer encoding",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1",
+            "quote": "When specified as PCSXYZ data they shall be encoded using 16 bits per component",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCSLAB integer encoding precision",
+        "comparator": "between",
+        "threshold": "8 and 16",
+        "unit": null,
+        "condition": "PCSLAB integer encoding",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1",
+            "quote": "when specified as PCSLAB data they shall be encoded as either 8 bits per component or 16 bits per component.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Tag data alignment",
+        "comparator": "==",
+        "threshold": 4,
+        "unit": "bytes",
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "39",
+            "page_pdf": 39,
+            "locator": "7.3.4",
+            "quote": "All tag data elements shall start on a 4-byte boundary",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium white reflectance",
+        "comparator": "==",
+        "threshold": "89 %",
+        "unit": null,
+        "condition": "Perceptual rendering intent",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "neutral reflectance of 89 %.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium black reflectance",
+        "comparator": "==",
+        "threshold": "0,309 11 %",
+        "unit": null,
+        "condition": "Perceptual rendering intent",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2",
+            "quote": "neutral reflectance of 0,309 11 %,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference viewing illuminance",
+        "comparator": "==",
+        "threshold": "500 lx",
+        "unit": "lx",
+        "condition": "Perceptual rendering intent",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "D50 at 500 lx for viewing reflecting media.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference surround reflectance",
+        "comparator": "==",
+        "threshold": "20 %",
+        "unit": null,
+        "condition": "Perceptual rendering intent",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "A neutral surround of 20 % reflectance is assumed.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCS adopted-white X",
+        "comparator": "==",
+        "threshold": "0,964 2",
+        "unit": null,
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCS adopted-white Y",
+        "comparator": "==",
+        "threshold": "1,0",
+        "unit": null,
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCS adopted-white Z",
+        "comparator": "==",
+        "threshold": "0,824 9",
+        "unit": null,
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 37,
+            "locator": "7.2.16",
+            "quote": "X \uf03d 0,964 2, Y \uf03d 1,0 and Z \uf03d 0,824 9",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "PCS standard observer",
+        "value": "CIE Standard 1931 Colorimetric Observer, 2 degree",
+        "unit": null,
+        "condition": "PCS colour specification",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "So, in summary, the PCS is based on CIEXYZ (or CIELAB) determined for a specific observer (CIE Standard 1931 Colorimetric Observer, often known colloquially as the 2 degree observer)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCS illuminant",
+        "value": "CIE D50",
+        "unit": null,
+        "condition": "PCS adopted white chromaticity",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "relative to a specific illuminant chromaticity (that of CIE D50)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PCS measurement geometry",
+        "value": "0\u00b0:45\u00b0 or 45\u00b0:0\u00b0",
+        "unit": null,
+        "condition": "reflecting media",
+        "dataset_ref": "ISO 13655",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "and measured with a specified measurement geometry (0\u00b0:45\u00b0 or 45\u00b0:0\u00b0), for reflecting media.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium neutral reflectance",
+        "value": "89 %",
+        "unit": "%",
+        "condition": "hypothetical reflection print substrate",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "The reference medium is defined as a hypothetical reflection print on a substrate with a white having a neutral reflectance of 89 %",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium density range",
+        "value": "2,459 3",
+        "unit": null,
+        "condition": "hypothetical reflection print reference medium",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "and a density range of 2,459 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference viewing illuminance",
+        "value": "500 lx",
+        "unit": "lx",
+        "condition": "ISO 3664 P2; viewing reflecting media",
+        "dataset_ref": "ISO 3664",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "The reference viewing condition is the P2 condition specified in ISO 3664, i.e. D50 at 500 lx for viewing reflecting media.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference viewing surround reflectance",
+        "value": "20 %",
+        "unit": "%",
+        "condition": "neutral surround",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "A neutral surround of 20 % reflectance is assumed.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium white reflectance",
+        "value": "89 %",
+        "unit": "%",
+        "condition": "hypothetical print substrate",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "The reference medium is defined as a hypothetical print on a substrate specified to have a neutral reflectance of 89 %.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium black reflectance",
+        "value": "0,309 11 %",
+        "unit": "%",
+        "condition": "darkest printable colour; neutral reflectance",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "The darkest printable colour on this medium is assumed to have a neutral reflectance of 0,309 11 %",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium black point relative substrate reflectance",
+        "value": "0,347 31 %",
+        "unit": "%",
+        "condition": "darkest printable colour relative to substrate reflectance",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "which is 0,347 31 % of the substrate reflectance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium linear dynamic range",
+        "value": "287,9 : 1",
+        "unit": null,
+        "condition": "reference medium white and black points",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "The reference medium therefore has a linear dynamic range of 287,9 : 1 and a density range of 2,459 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Reference viewing flare",
+        "value": "0,007 5 (3/4 %)",
+        "unit": "%",
+        "condition": "of the luminance of the reference medium",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "230",
+            "page_pdf": 28,
+            "locator": "6.3.3.4 Perceptual intent reference medium viewing conditions",
+            "quote": "a level of viewing flare of 0,007 5 (3/4 %) of the luminance of the reference medium",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Reference-medium viewing flare luminance",
+        "value": "1,06 cd/m2",
+        "unit": "cd/m2",
+        "condition": "reference viewing environment",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "230",
+            "page_pdf": 28,
+            "locator": "6.3.3.4 Perceptual intent reference medium viewing conditions",
+            "quote": "of the luminance of the reference medium in the reference viewing environment (1,06 cd/m2).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PRMG approximate colour coordinate L*",
+        "value": "41 95 60 50 21 42",
+        "unit": null,
+        "condition": "Red, Yellow, Green, Cyan, Blue, Magenta respectively; illuminant D50; CIE 1931, 2\u00b0 standard observer",
+        "dataset_ref": "ISO 12640-3",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 6,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "230",
+            "page_pdf": 28,
+            "locator": "Table 10 \u2014 PRMG \u201cprimary and secondary\u201d colours, L* row",
+            "quote": "41 95 60 50 21 42",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PRMG approximate colour coordinate C*",
+        "value": "98 123 100 76 95 102",
+        "unit": null,
+        "condition": "Red, Yellow, Green, Cyan, Blue, Magenta respectively; illuminant D50; CIE 1931, 2\u00b0 standard observer",
+        "dataset_ref": "ISO 12640-3",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 6,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "230",
+            "page_pdf": 28,
+            "locator": "Table 10 \u2014 PRMG \u201cprimary and secondary\u201d colours, C* row",
+            "quote": "98 123 100 76 95 102",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PRMG approximate colour coordinate hab",
+        "value": "29 90 140 220 300 340",
+        "unit": "\u00b0",
+        "condition": "Red, Yellow, Green, Cyan, Blue, Magenta respectively; illuminant D50; CIE 1931, 2\u00b0 standard observer",
+        "dataset_ref": "ISO 12640-3",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 6,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "230",
+            "page_pdf": 28,
+            "locator": "Table 10 \u2014 PRMG \u201cprimary and secondary\u201d colours, hab row",
+            "quote": "29 90 140 220 300 340",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PCS white point PCSXYZ X",
+        "value": "0,964 2",
+        "unit": null,
+        "condition": "PCS adopted white; media-relative colorimetric, perceptual, and saturation intents",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Table 14 \u2014 Encodings of PCS white point",
+            "quote": "PCSXYZ X \n0,964 2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PCS white point PCSXYZ Y",
+        "value": "1,000 0",
+        "unit": null,
+        "condition": "PCS adopted white; media-relative colorimetric, perceptual, and saturation intents",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Table 14 \u2014 Encodings of PCS white point",
+            "quote": "PCSXYZ Y \n1,000 0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PCS white point PCSXYZ Z",
+        "value": "0,824 9",
+        "unit": null,
+        "condition": "PCS adopted white; media-relative colorimetric, perceptual, and saturation intents",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Table 14 \u2014 Encodings of PCS white point",
+            "quote": "PCSXYZ Z \n0,824 9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium black point PCSLAB L*",
+        "value": "3,137 3",
+        "unit": null,
+        "condition": "perceptual reference medium",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Table 16 \u2014 Encodings of the perceptual reference medium black point",
+            "quote": "PCSLAB L* \n3,137 3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual reference-medium black point PCSXYZ",
+        "value": "X = 0,003357, Y = 0,003479, Z = 0,002869",
+        "unit": null,
+        "condition": "perceptual reference medium black point",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "31",
+            "page_pdf": 31,
+            "locator": "6.3.4.3 PCS encodings for white and black",
+            "quote": "Xb, Yb, Zb = XYZ values for the PCS perceptual black point (X = 0,003357, Y = 0,003479, Z = 0,002869)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Linear Bradford chromatic adaptation model",
+        "method_b": "Other chromatic adaptation models",
+        "metric": "Chromatic adaptation calculation",
+        "outcome": "The linear Bradford model is recommended for ICC profiles.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "6.2.1 General",
+            "quote": "Chromatic adaptation should be calculated using the linear Bradford model.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "PCS colorimetry is based on the CIE 1931 Standard Colorimetric Observer and, for reflecting media, the specified 0\u00b0:45\u00b0 or 45\u00b0:0\u00b0 geometry.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "the PCS is based on CIEXYZ (or CIELAB) determined for a specific observer (CIE Standard 1931 Colorimetric Observer, often known colloquially as the 2 degree observer)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "measured with a specified measurement geometry (0\u00b0:45\u00b0 or 45\u00b0:0\u00b0), for reflecting media.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "PCS colorimetry and other colour spaces defined by the specification are based on ISO 13655 measurement parameters.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.2.1 General",
+            "quote": "The measurement parameters for the PCS, and all other colour spaces defined in this ICC specification, shall be based on ISO 13655.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Measurement colorimetry is assumed not to contain flare or other defects caused by inadequacies in the instrument optical system and illumination.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 25,
+            "locator": "6.3.2.1 General",
+            "quote": "The colorimetry shall be assumed not to contain any flare or other defect caused by inadequacies in the optical system of the instrument and illumination used to make the measurements",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The PCS adopted white is based on CIE Illuminant D50 with nCIEXYZ values X = 0,964 2, Y = 1,0, and Z = 0,824 9.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.21 PCS illuminant",
+            "quote": "illuminant with the spectral radiance distribution of CIE illuminant D50 and nCIEXYZ X \uf03d 0,964 2, nCIEXYZ Y \uf03d 1,0, nCIEXYZ Z \uf03d 0,824 9",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Actual adopted-white-relative nCIEXYZ values are normalized so that the adopted-white Y value is 1,0 before chromatic adaptation.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.4)",
+            "quote": "Prior to the chromatic adaptation, the actual adopted white (XYZAW) is required to be normalized as is the PCS adopted white (XYZW).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "nCIEXYZ values for the actual adopted white. Y \uf03d 1,0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "statement": "For perceptual rendering, the reference medium is a hypothetical print with neutral substrate reflectance of 89 % and darkest printable neutral reflectance of 0,309 11 %.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "The reference medium is defined as a hypothetical print on a substrate specified to have a neutral reflectance of 89 %.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.2 Perceptual intent reference medium characteristics",
+            "quote": "The darkest printable colour on this medium is assumed to have a neutral reflectance of 0,309 11 %",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The perceptual reference viewing environment assumes ISO 3664 P2, D50 illumination at 500 lx, a 20 % matt-grey surround, and viewing flare of 0,007 5.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "The reference viewing condition is the P2 condition specified in ISO 3664, i.e. D50 at 500 lx for viewing reflecting media.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 28,
+            "locator": "6.3.3.4 Perceptual intent reference medium viewing conditions",
+            "quote": "The surfaces immediately surrounding the image shall be assumed to be a uniform matt grey with a reflectance of 20 %.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 28,
+            "locator": "6.3.3.4 Perceptual intent reference medium viewing conditions",
+            "quote": "a level of viewing flare of 0,007 5 (3/4 %)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The mathematical matrix models use the declared channel and vector orientations, including XYZ as a 3 rows by 1 column vector and matrix rows varying least rapidly.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Table D.1",
+            "quote": "XYZ together identifies tristimulus values in the form of a 3 rows by 1 column vector.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "35",
+            "page_pdf": 49,
+            "locator": "9.2.15 chromaticAdaptationTag",
+            "quote": "the dimension corresponding to the matrix rows varies least rapidly while the one corresponding to the matrix columns varies most rapidly.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Media-relative white-point normalization",
+        "behavior": "For media-relative colorimetric transforms, the medium white is mapped to the PCS white point; in PCSLAB, the media white has values 100, 0, 0.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "Thus the media white will have the values of 100, 0, 0 in PCSLAB.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 24,
+            "locator": "6.2.2 Media-relative colorimetric intents",
+            "quote": "the white point of the actual medium is mapped to the PCS white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "ICC-absolute in-gamut colorimetry",
+        "behavior": "Chromatically adapted nCIEXYZ tristimulus values of in-gamut colours remain unchanged under the ICC-absolute colorimetric intent.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 24,
+            "locator": "6.2.3 ICC-absolute colorimetric intent",
+            "quote": "shall leave the chromatically adapted nCIEXYZ tristimulus values of the in-gamut colours unchanged.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Integer encoding precision conversion",
+        "behavior": "Changing integer precision uses a scale factor intended not to alter the represented colour, although reduced precision can introduce a small error.",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 96,
+            "locator": "A.4 External and internal conversions",
+            "quote": "the colours represented by the scaled numbers (be they device coordinates or values in some other colour space) are not intentionally altered by the change in precision.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "82",
+            "page_pdf": 96,
+            "locator": "A.4 External and internal conversions",
+            "quote": "a reduction in precision might force a small error.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "PCS white-point encoding",
+        "behavior": "For media-relative, perceptual, and saturation intents, PCS white is encoded as PCSXYZ X = 0,964 2, Y = 1,000 0, Z = 0,824 9 and PCSLAB L* = 100, a* = 0, b* = 0.",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 30,
+            "locator": "Table 14 \u2014 Encodings of PCS white point",
+            "quote": "PCSLAB L* 100",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 30,
+            "locator": "Table 14 \u2014 Encodings of PCS white point",
+            "quote": "PCSXYZ X 0,964 2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "property": "Profile data byte order and alignment",
+        "behavior": "Profile data use big-endian encoding, and tag data elements begin on 4-byte boundaries.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 32,
+            "locator": "7.1 General",
+            "quote": "all profile data shall be encoded as big-endian;",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "39",
+            "page_pdf": 39,
+            "locator": "7.3.4 Offset to beginning of tag data element",
+            "quote": "All tag data elements shall start on a 4-byte boundary",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "PCS values are used without specifying the surrounding stimuli or illumination.",
+        "effect": "PCS values do not by themselves specify colour appearance.",
+        "detection_signal": "The surrounding stimuli or illumination differ from the assumed viewing conditions.",
+        "mitigation": "Viewing conditions can be specified to allow colour appearance to be determined for colorimetric rendering intents.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Introduction, 0.3 Colour management architecture and profile connection space",
+            "quote": "Both of these affect appearance so the PCS values do not by themselves specify appearance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Perceptual rendering is evaluated across different viewing conditions or reference-media gamuts.",
+        "effect": "The exact perceptual rendering is not fixed by the specification and need not exactly match the perceptual reference medium gamut.",
+        "detection_signal": "Different profiles or vendors produce different perceptual rendering results.",
+        "mitigation": "No exact perceptual rendering algorithm or exact PRM gamut match is required.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.1 General",
+            "quote": "Perceptual rendering remains a proprietary art",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 27,
+            "locator": "6.3.3.1 General",
+            "quote": "It is not practical or desirable to specify standard perceptual rendering algorithms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "A colour lies outside the device gamut under a colorimetric rendering intent.",
+        "effect": "The mapping of out-of-gamut colours is not specified.",
+        "detection_signal": "The colour is outside the destination device gamut.",
+        "mitigation": "The mapping should be consistent with the intended use of the transform.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 23,
+            "locator": "6.1 General considerations",
+            "quote": "The mapping of out-of-gamut colours is not specified but should be consistent with the intended use of the transform.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Chromatic adaptation models are selected from different linear CATs.",
+        "effect": "Different CATs produce different results, and the corresponding colour data do not converge to a single answer.",
+        "detection_signal": "Chromatic adaptation matrices or transformed colour values differ between CAT choices.",
+        "mitigation": "The linear Bradford model is recommended when no reason exists to choose another CAT.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "89",
+            "page_pdf": 103,
+            "locator": "D.4 Chromatic adaptation",
+            "quote": "The corresponding colour data used to determine chromatic adaptation transforms do not converge to a single answer",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "98",
+            "page_pdf": 112,
+            "locator": "E.2 Calculating the chromatic adaptation matrix",
+            "quote": "However, the use of different CATs will produce different results, which could be undesirable.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Generalized image colour-appearance modelling is applied beyond limited single-stimulus applications.",
+        "effect": "The supporting science is less well developed because visual-system adaptation is not fully understood.",
+        "detection_signal": "The application requires generalized image appearance modelling.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 108,
+            "locator": "D.7.1 Colorimetry and appearance",
+            "quote": "the science in support of generalized image appearance modelling is less well developed as we do not fully understand how human visual system adaptation works.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "A grayTRC or red, green, or blue TRC is not invertible.",
+        "effect": "The behaviour of the corresponding inverse function is undefined; a constant curve cannot be inverted.",
+        "detection_signal": "The curve is not monotonic or is constant.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.1 Inversion of one dimensional curves",
+            "quote": "If the grayTRC function is not invertible",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3 Three-component matrix-based profiles",
+            "quote": "If a one-dimensional curve is constant, the curve cannot be inverted.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PCSXYZ values are converted to integer-based PCSLAB encodings outside the PCSLAB encoding range.",
+        "effect": "Values are clipped on a per-component basis to the PCSLAB range.",
+        "detection_signal": "A PCSXYZ component maps outside the PCSLAB encoding range.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 31,
+            "locator": "6.4 Converting between PCSXYZ and PCSLAB encodings",
+            "quote": "shall be clipped on a per-component basis to the outside limits of the range of PCSLAB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "A monitor profile uses a simple matrix and power-law model in the shadows.",
+        "effect": "The model often fails to represent monitor behaviour accurately because it ignores veiling glare and display or electronics biases.",
+        "detection_signal": "Shadow behaviour differs from the simple model, or varies with unit and user-selectable settings.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "97",
+            "page_pdf": 111,
+            "locator": "D.7.7 Monitor display",
+            "quote": "Such transforms often fail to model the behaviour of the monitor accurately in the shadows",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "97",
+            "page_pdf": 111,
+            "locator": "D.7.7 Monitor display",
+            "quote": "these biases are variable from unit to unit and are also dependent on the user-selectable settings of contrast and brightness.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "The PCS is the reference colour space used to connect source and destination profiles.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.19 PCS",
+            "quote": "colour space used to connect the source and destination profiles",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PCS(source_profile_output) = PCS(destination_profile_input)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "definition",
+        "statement": "PCSXYZ values are nCIEXYZ values linearly scaled so that media white has X = 0,964 2, Y = 1,0, and Z = 0,824 9.",
+        "conditions": [
+          {
+            "variable": "PCS encoding",
+            "operator": "==",
+            "value": "PCSXYZ",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "X = 0,964 2; Y = 1,0; Z = 0,824 9",
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 18,
+            "locator": "3.1.24 PCSXYZ",
+            "quote": "PCSXYZ X \uf03d 0,964 2, PCSXYZ Y \uf03d 1,0, PCSXYZ Z \uf03d 0,824 9 for media white",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PCSXYZ_white == (0,964 2, 1,0, 0,824 9)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "threshold",
+        "statement": "PCSXYZ data are encoded using 16 bits per component.",
+        "conditions": [
+          {
+            "variable": "PCS data",
+            "operator": "==",
+            "value": "PCSXYZ",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "16",
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "required_by_standard",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1 General PCS encoding",
+            "quote": "When specified as PCSXYZ data they shall be encoded using 16 bits per component",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "bit_depth(PCSXYZ_component) == 16"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "threshold",
+        "statement": "PCSLAB data are encoded using either 8 bits per component or 16 bits per component.",
+        "conditions": [
+          {
+            "variable": "PCS data",
+            "operator": "==",
+            "value": "PCSLAB",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "8 or 16",
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "required_by_standard",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 29,
+            "locator": "6.3.4.1 General PCS encoding",
+            "quote": "when specified as PCSLAB data they shall be encoded as either 8 bits per component or 16 bits per component.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "bit_depth(PCSLAB_component) in {8,16}"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "mathematical_property",
+        "statement": "Media-relative PCSXYZ values are obtained from ICC-absolute values by component-wise scaling with PCS-white values divided by media-white values.",
+        "conditions": [
+          {
+            "variable": "rendering intent",
+            "operator": "==",
+            "value": "media-relative colorimetric",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "X_r=(X_i/X_mw)X_a; Y_r=(Y_i/Y_mw)Y_a; Z_r=(Z_i/Z_mw)Z_a",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Equation (D.6)",
+            "quote": "The media-relative PCSXYZ values (XYZr) are then obtained as follows:",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PCSXYZ_relative = (PCS_white / media_white) componentwise * nCIEXYZ_absolute"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "mathematical_property",
+        "statement": "ICC-absolute values are obtained from media-relative PCSXYZ values by component-wise scaling with media-white values divided by PCS-white values.",
+        "conditions": [
+          {
+            "variable": "rendering intent",
+            "operator": "==",
+            "value": "ICC-absolute colorimetric",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "X_a=(X_mw/X_i)X_r; Y_a=(Y_mw/Y_i)Y_r; Z_a=(Z_mw/Z_i)Z_r",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 105,
+            "locator": "Equation (D.7)",
+            "quote": "the XYZa tristimulus values for the ICC-absolute colorimetric intent are calculated, if needed, from the media-relative colorimetric values through a simple scaling operation",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "nCIEXYZ_absolute = (media_white / PCS_white) componentwise * PCSXYZ_relative"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "precondition",
+        "statement": "Chromatic adaptation is required when the actual adopted-white chromaticity differs from the PCS adopted-white chromaticity.",
+        "conditions": [
+          {
+            "variable": "actual adopted-white chromaticity",
+            "operator": "!=",
+            "value": "PCS adopted-white chromaticity",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "required"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "90",
+            "page_pdf": 104,
+            "locator": "D.6.1, Equation (D.5)",
+            "quote": "then chromatic adaptation as described in D.4 is required for transforming nCIEXYZ XYZAWR values",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if chromaticity(actual_white) != chromaticity(PCS_white) then apply(MC)"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "recommendation",
+        "statement": "The linear Bradford chromatic adaptation transform is recommended when there is no reason to use another CAT.",
+        "conditions": [
+          {
+            "variable": "chromatic adaptation",
+            "operator": "is required",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "linear Bradford",
+          "unit": null,
+          "comparator": "recommended"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "98",
+            "page_pdf": 112,
+            "locator": "E.2 Calculating the chromatic adaptation matrix",
+            "quote": "Therefore, it is recommended that the linear Bradford CAT be used when there is no reason to use a different CAT.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "CAT == linear_Bradford unless documented reason_for_other_CAT"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "limitation",
+        "statement": "Perceptual and saturation rendering intents are vendor specific.",
+        "conditions": [
+          {
+            "variable": "rendering intent",
+            "operator": "in",
+            "value": "perceptual or saturation",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "vendor specific",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "0.4 Rendering intents",
+            "quote": "The colour rendering of the perceptual and saturation rendering intents is vendor specific.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "rendering_algorithm(intent) is implementation_defined"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "limitation",
+        "statement": "The mapping of out-of-gamut colours is not specified for colorimetric rendering intents.",
+        "conditions": [
+          {
+            "variable": "rendering intent",
+            "operator": "in",
+            "value": "colorimetric intents",
+            "free_text": null
+          },
+          {
+            "variable": "colour",
+            "operator": "is",
+            "value": "out of gamut",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "not specified",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 23,
+            "locator": "6.1 General considerations",
+            "quote": "The mapping of out-of-gamut colours is not specified",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "out_of_gamut_mapping(colorimetric_intent) == unspecified"
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "limitation",
+        "statement": "A constant or non-invertible one-dimensional tone reproduction curve cannot provide a defined inverse transform.",
+        "conditions": [
+          {
+            "variable": "tone reproduction curve",
+            "operator": "is",
+            "value": "constant or non-invertible",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "undefined inverse behavior",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 115,
+            "locator": "F.1 Inversion of one dimensional curves",
+            "quote": "If the grayTRC function is not invertible",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3 Three-component matrix-based profiles",
+            "quote": "If a one-dimensional curve is constant, the curve cannot be inverted.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if not_invertible(TRC) then inverse(TRC) == undefined"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "threshold",
+        "statement": "Tagged profile data are padded by no more than three bytes to reach a 4-byte boundary.",
+        "conditions": [
+          {
+            "variable": "profile data",
+            "operator": "is",
+            "value": "tagged element data",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "3",
+          "unit": "bytes",
+          "comparator": "<="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "required_by_standard",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 33,
+            "locator": "7.2.1 General requirements",
+            "quote": "all tagged element data, including the last, shall be padded by no more than three following pad bytes",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "padding_bytes(tagged_element) <= 3"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "threshold",
+        "statement": "The profile header is 128 bytes long.",
+        "conditions": [],
+        "payload": {
+          "value": "128",
+          "unit": "bytes",
+          "comparator": "=="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "required_by_standard",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 33,
+            "locator": "7.2 Profile header",
+            "quote": "The profile header is 128 bytes in length and contains 18 fields.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "profile_header_length == 128 bytes"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "precondition",
+        "statement": "Only PCSXYZ encoding can be used with matrix/TRC models.",
+        "conditions": [
+          {
+            "variable": "profile model",
+            "operator": "==",
+            "value": "matrix/TRC",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "PCSXYZ",
+          "unit": null,
+          "comparator": "required"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "required_by_standard",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 40,
+            "locator": "8.3.3 Three-component matrix-based Input profiles",
+            "quote": "Only the PCSXYZ encoding can be used with matrix/TRC models.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if model == matrix_TRC then PCS_encoding == PCSXYZ"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "mathematical_property",
+        "statement": "The linear matrix-based RGB model first linearizes red, green, and blue device values with their respective TRCs and then applies a 3 \u00d7 3 matrix.",
+        "conditions": [
+          {
+            "variable": "profile model",
+            "operator": "==",
+            "value": "three-component matrix-based",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "TRC linearization followed by 3 \u00d7 3 matrix",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3 Three-component matrix-based profiles",
+            "quote": "This represents a simple linearization followed by a linear mixing model.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "102",
+            "page_pdf": 116,
+            "locator": "F.3, Equation (F.6)",
+            "quote": "The mathematical model represented by this data is:",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PCSXYZ = matrix * [redTRC(R), greenTRC(G), blueTRC(B)]"
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "limitation",
+        "statement": "Simple monitor profile models often fail to model monitor behaviour accurately in the shadows.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "monitor",
+            "free_text": null
+          },
+          {
+            "variable": "profile model",
+            "operator": "is",
+            "value": "simple matrix plus power law",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "shadow-model failure",
+          "unit": null,
+          "comparator": "often"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "97",
+            "page_pdf": 111,
+            "locator": "D.7.7 Monitor display",
+            "quote": "Such transforms often fail to model the behaviour of the monitor accurately in the shadows",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "simple_monitor_model -> possible_shadow_inaccuracy"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim defines the PCS as the connection space between profiles, and no closed-vocabulary id describes colour-space connection or PCS definition.",
+        "confidence": 0.0
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The 16-bit PCSXYZ encoding threshold has no matching id in the closed vocabulary, which contains no PCS encoding bit-depth variable.",
+        "confidence": 0.0
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The 8-or-16-bit PCSLAB encoding threshold has no matching id in the closed vocabulary.",
+        "confidence": 0.0
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The three-byte tag padding limit has no matching id in the closed vocabulary.",
+        "confidence": 0.0
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The 128-byte profile header length has no matching id in the closed vocabulary.",
+        "confidence": 0.0
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The restriction of matrix/TRC models to PCSXYZ has no matching id in the closed vocabulary.",
+        "confidence": 0.0
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-003"
+        ],
+        "rule_sketch": "IF PCS data encoding is PCSXYZ THEN bits_per_component of the PCSXYZ encoding MUST equal 16.",
+        "scope": "Applies only when the PCS data are specified as PCSXYZ, per ICC.1 section 6.3.4.1 as quoted in the record.",
+        "notes": "Drafted from the explicit condition stated in the record; no closed-vocabulary variable currently measures PCS bit depth."
+      },
+      {
+        "claim_keys": [
+          "C-004"
+        ],
+        "rule_sketch": "IF PCS data encoding is PCSLAB THEN bits_per_component of the PCSLAB encoding MUST be 8 or 16.",
+        "scope": "Applies only when the PCS data are specified as PCSLAB, per ICC.1 section 6.3.4.1 as quoted in the record.",
+        "notes": "Drafted from the explicit condition stated in the record; the threshold is a set of two allowed values rather than a range."
+      },
+      {
+        "claim_keys": [
+          "C-012"
+        ],
+        "rule_sketch": "IF data element is tagged element data THEN padding_bytes after the element MUST be less than or equal to 3.",
+        "scope": "Applies to tagged element data in an ICC profile file, per ICC.1 section 7.2.1 as quoted in the record.",
+        "notes": "Drafted from the explicit condition stated in the record; the record does not define further exceptions."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "rendering_intent",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source conditions several claims on rendering intent (perceptual, saturation, colorimetric, ICC-absolute), but no closed-vocabulary id captures it."
+      },
+      {
+        "name": "pcs_encoding",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source distinguishes PCSXYZ and PCSLAB encodings, which drive the bit-depth and matrix/TRC constraints, and no id covers this."
+      },
+      {
+        "name": "pcs_bits_per_component",
+        "kind": "variable",
+        "unit": "bits",
+        "rationale": "The source states 16-bit PCSXYZ and 8-or-16-bit PCSLAB encoding thresholds, which need a measurable bit-depth variable."
+      },
+      {
+        "name": "profile_header_length_bytes",
+        "kind": "metric",
+        "unit": "bytes",
+        "rationale": "The source fixes the profile header at 128 bytes, which is a measurable structural property absent from the list."
+      },
+      {
+        "name": "tag_padding_bytes",
+        "kind": "metric",
+        "unit": "bytes",
+        "rationale": "The source limits tagged element padding to three bytes, which is a measurable property absent from the list."
+      },
+      {
+        "name": "chromatic_adaptation_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source recommends linear Bradford adaptation and conditions adaptation on adopted-white chromaticity, which no closed-vocabulary id covers."
+      },
+      {
+        "name": "pcs_illuminant",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source fixes the PCS illuminant as D50, which is distinct from the reference illuminant declaration flag in the list."
+      }
+    ],
+    "operational_summary": "The record is a verified extraction from ICC.1 (SRC-000037), a standard defining a cross-platform colour profile format and PCS-based architecture. It states that the PCS is the connection space between profiles, based on CIE D50 with PCSXYZ white values 0,964 2, 1,0 and 0,824 9, and on the CIE 1931 2-degree observer. It gives explicit numeric thresholds: 16-bit PCSXYZ encoding, 8-or-16-bit PCSLAB encoding, a 128-byte profile header, and tagged-element padding of at most three bytes. It recommends linear Bradford chromatic adaptation and states that perceptual and saturation intents, and out-of-gamut mapping for colorimetric intents, are unspecified or vendor-defined. The closed vocabulary covers a camera and colorimetric calibration pipeline (capture, target detection, fitting, compliance verdicts) and contains no id that directly measures these ICC structural or encoding properties, so most links are null. Rules were drafted only for the three thresholds with explicit conditions."
+  }
+}

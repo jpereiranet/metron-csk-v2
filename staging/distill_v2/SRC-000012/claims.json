@@ -1,0 +1,254 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-1007",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The pipeline sequentially applying FFC, GC, WB, and CM reduces perceptual color differences (CIEDE2000) progressively at each step.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "pipeline_steps",
+          "operator": "sequence",
+          "value": "FFC -> GC -> WB -> CM",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Apply FFC, then GC, then WB, then CM and measure CIEDE2000 after each step to observe decreasing values."
+    },
+    "locator": "p. 11, Section 3.2.1 Pipeline steps; Figure 3 caption",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-1008",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "A neural network (NN) color-mapping model with a second-degree polynomial expansion consistently outperformed conventional, linear, and PLS CM methods on test images (Io).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "polynomial_degree",
+          "operator": "=",
+          "value": 2,
+          "free_text": null
+        },
+        {
+          "variable": "dataset",
+          "operator": "=",
+          "value": "Io (test images)",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Train NN with polynomial degree=2 on calibration chart, apply to Io, compute mean CIEDE2000 and compare to other CM methods."
+    },
+    "locator": "p. 1, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-1009",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Using the full preprocessing pipeline (FFC + GC + WB) before conventional CM lowers CIEDE2000 compared to skipping these steps.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "method",
+          "operator": "=",
+          "value": "Conventional CM (Conv.)",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Run Conv. CM with and without prior FFC+GC+WB and compare mean CIEDE2000 on Io."
+    },
+    "locator": "p. 11, Section 3.2.1 and Table 3",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-1010",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "After correction with NN CM and a second-degree polynomial, mean CIEDE2000 dropped to below 2.7 for all four tested illuminants.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "CM_method",
+          "operator": "=",
+          "value": "NN with degree 2 polynomial",
+          "free_text": null
+        },
+        {
+          "variable": "illuminants",
+          "operator": "includes",
+          "value": "Illuminants 1\u20134",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": 2.7,
+        "unit": null,
+        "comparator": "<="
+      },
+      "predicate_sketch": "Apply NN degree-2 CM to Io images under each illuminant and verify mean CIEDE2000 < 2.7."
+    },
+    "locator": "p. 9, Figure 2 caption / Section 3.1 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-1011",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Top-mounted area illumination combined with flat-field correction (FFC) produced the lowest corrected CIEDE2000 and MSE compared to angled setups.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "illumination_position",
+          "operator": "=",
+          "value": "top-mounted",
+          "free_text": null
+        },
+        {
+          "variable": "FFC",
+          "operator": "=",
+          "value": "applied",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compare corrected Io CIEDE2000 and MSE for top, 37\u00b0, and 45\u00b0 positions with FFC applied; top-mounted yields minimum."
+    },
+    "locator": "p. 13, Section 3.3.1 Illuminant position; Table 5",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-1012",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Illuminants 2 and 3 had higher measured CRI and chromaticity closer to standards and were more reliable for color reproduction than Illuminants 1 and 4.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "illuminant",
+          "operator": "in",
+          "value": "Illuminants 2 and 3",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure illuminant CCT and CRI and compare color reproduction performance; expect better metrics and lower CIEDE2000 for illuminants 2 and 3."
+    },
+    "locator": "p. 11, Section 3.1 Illuminant evaluation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-1013",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Illuminants 1 and 4 exhibited poor color rendering (low CRI and low TCS R9 scores) and produced larger pre-correction CIEDE2000s.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "illuminant",
+          "operator": "in",
+          "value": "Illuminants 1 and 4",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure illuminant CRI and TCS; expect low CRI and TCS for illuminants 1 and 4 and higher pre-correction CIEDE2000."
+    },
+    "locator": "p. 11, Section 3.1 Illuminant evaluation",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-1014",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Flat-field correction (FFC) reduced intra-image chart-to-chart CIEDE2000 differences and improved spatial uniformity.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "FFC",
+          "operator": "=",
+          "value": "applied",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Acquire Icc with two charts in different positions, compute chart-pair CIEDE2000 with and without FFC, observe reduction when FFC applied."
+    },
+    "locator": "p. 12, Section 3.2.3 Impact of FFC; Figure S14/Table S6",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-1015",
+    "chunk_id": "CHK-SRC-000012-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Applying the pipeline to fruit sample images reduced illuminant-driven color variation, producing more consistent fruit colors across illuminants.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "samples",
+          "operator": "in",
+          "value": "fruit samples imaged with Passport 2 chart present",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure mean fruit colors across illuminants before and after pipeline; expect reduced inter-illuminant variance after correction."
+    },
+    "locator": "p. 16, Section 3.4 Impact on fruit sample colors; Figure 6",
+    "verification_level": "pending_visual_check"
+  }
+]

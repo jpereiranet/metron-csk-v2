@@ -1,0 +1,2421 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000030",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Veiling glare inside camera lenses and bodies reduces recorded contrast and can limit the effective dynamic range of HDR imaging; methods are needed to quantify and remove veiling glare to increase recorded dynamic range.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The ability of a camera to record a high dynamic range image,...is limited by the presence of veiling glare",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Related Work, measuring glare",
+          "quote": "McCann and Rizzi[2007] recently measured glare in multiexposure HDR imaging, and found that the dynamic range of the resulting HDR capture was often limited by veiling glare",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Veiling glare is a global illumination effect occurring inside the camera; by measuring and separating the direct and indirect (glare) components of intra-camera light transport, one can increase the maximum dynamic range a camera can record.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Veiling glare is a global illumination effect that arises from multiple scattering of light inside the camera\u2019s body and lens optics.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 2 (end of first paragraph)",
+          "quote": "Based on this observation, we explore two methods for reducing this unwanted global light transport: deconvolution, and a novel method using a structured occlusion mask.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Digital cameras and lenses (measured examples: Canon EOS 20D, Canon PowerShot A640, Stanford Multi-Camera Array tile)",
+      "High dynamic range (HDR) imaging capture and reconstruction",
+      "Static scenes captured with multiple exposures and multiple mask positions"
+    ],
+    "scope_out": [
+      "Dynamic scenes or video capture (method requires many photographs over time)",
+      "Optical design improvements (lens coating manufacturing) as the primary solution",
+      "Full-field shift-variant GSF inversion without mask capture (pure post-processing is insufficient when quantization limits apply)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon EOS 20D (DSLR)",
+          "details": "High-quality 8-megapixel DSLR; 12 bits per pixel precision in RAW mode; used with Canon 28-135 mm IS USM lens at f/8 and 28 mm focal length for measurements",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 2",
+              "quote": "The first was the Canon EOS 20D, a high-quality 8-megapixel digital single-lens-reflex (DSLR) camera.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 2",
+              "quote": "The sensor on the 20D allows for 12 bits per pixel of precision in RAW mode.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Figure 3 caption / paragraph",
+              "quote": "The 20D was equipped with a Canon 28-135 mm IS USM lens, set to an aperture of f/8 and a focal length of 28 mm",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Canon PowerShot A640 (point-and-shoot)",
+          "details": "10-megapixel point-and-shoot camera; outputs JPEG files providing 8 bits per pixel precision; used at aperture f/8 and moderate zoom for measurements",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 2",
+              "quote": "The second test camera was the Canon PowerShot A640, a 10-megapixel point-and-shoot camera.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 2",
+              "quote": "The A640 only outputs JPEG files, so the camera provides 8bpp of precision.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Figure 3 caption / paragraph",
+              "quote": "The A640 was set to an aperture of f/8 and moderate zoom.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Camera tile from the Stanford Multi-Camera Array",
+          "details": "Single camera tile, roughly webcam quality: 640x480 resolution, 8bpp precision, fixed lens with no aperture or zoom; limited dynamic range compared to other cameras",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 2",
+              "quote": "Finally, we used a single camera tile from the Stanford Multi-Camera Array... a resolution of 640x480 pixels and 8bpp of precision",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Figure 4 caption",
+              "quote": "The noise floor of the camera array tile (c) is high enough to obscure most of its glare, and makes it unsuitable for HDR captures of more than 10 f-stops.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "White LED point light source",
+          "details": "White LED aimed at camera rotation center; used as a point source to measure glare spread functions during a rotating-camera sweep",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 1",
+              "quote": "We constructed a testbed, consisting of a rotating camera and a white LED aimed at the center of rotation.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Structured occlusion mask (black cardboard with square holes)",
+          "details": "Binary mask: matte black cardboard sheet with a regular grid of square holes (example mask: 30x30 grid, 4 mm holes, 1 cm period, occlusion factor \u03b1 = 0.16)",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Implementation, paragraph 1",
+              "quote": "We instead employ a binary mask: a black cardboard sheet with holes cut out of it with a laser cutter.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Experimental Demonstration, paragraph 1",
+              "quote": "For our experiments, we constructed a mask with a 30x30 grid of square holes 4 mm in width and a period of 1 cm. This creates an occlusion factor \u03b1 of 0.16.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Motorized Lego tripod mount and laptop control",
+          "details": "Gantry translating the mask in two dimensions under laptop control to position mask for multiple captures",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Experimental Demonstration, paragraph 1",
+              "quote": "The capture system consisted of a motorized Lego tripod mount capable of translating the mask in two dimensions and a laptop controlling the mount and the cameras used in the experiment.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Figure 12 caption",
+              "quote": "The mask is as close to the scene as possible to minimize defocus effects, and is mounted on a gantry which translates the mask between each HDR capture.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Point-source LED used for GSF measurement",
+          "details": "White LED acting as a point light source positioned at center of rotation while camera rotates to sample GSF over angles",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 1",
+              "quote": "We constructed a testbed, consisting of a rotating camera and a white LED aimed at the center of rotation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Scene background illumination (example measurement)",
+          "details": "Measured background brightness in a scene example: 720 cd/m2; foreground objects below light meter lower limit",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Experimental Demonstration, paragraph 2",
+              "quote": "The background brightness was measured to be 720 cd/m2, while the foreground objects were below the 1 cd/m2 lower limit of the light meter used",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "HDR capture via multiexposure method",
+          "details": "Standard multiexposure HDR capture varying exposure time only (Debevec and Malik 1997) to capture full dynamic range in GSF",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 1",
+              "quote": "HDR images were captured of the point light source as the camera was rotated over a wide angle. We used a standard multiexposure method [Debevec and Malik 1997] to capture a sequence of photographs",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Characterizing Glare, paragraph 1",
+              "quote": "Only the exposure time of the camera was varied, because the lens flare changes with the camera aperture setting (f/stop).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Light meter",
+          "details": "Used to measure scene brightness; lower limit reported as 1 cd/m2 in an experiment",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Experimental Demonstration, paragraph 2",
+              "quote": "the foreground objects were below the 1 cd/m2 lower limit of the light meter used",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "Gradient domain tone mapping (Fattal et al. 2002)",
+          "details": "Used to tonemap HDR results for presentation",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Experimental Demonstration, paragraph 1",
+              "quote": "To tonemap our results, we used the gradient domain method of Fattal et al.[2002].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "glare spread function (GSF)",
+        "definition_quote": "The 2D function describing the intensities is known as the glare spread function (GSF) of the lens.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The 2D function describing the intensities is known as the glare spread function (GSF) of the lens.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "veiling glare",
+        "definition_quote": "The remainder is referred to as veiling glare and lens \ufb02are.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The remainder is referred to as veiling glare and lens \ufb02are.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "lens flare",
+        "definition_quote": "Effects that create sharp image artifacts are categorized as lens \ufb02are, and include ghost images of the lens aperture and streaks created by diffraction",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Effects that create sharp image artifacts are categorized as lens \ufb02are, and include ghost images of the lens aperture and streaks created by diffraction",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "glare transfer function (GTF)",
+        "definition_quote": "We will refer to this 2D function as the glare transfer function (GTF) for pixel (x,y).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "We will refer to this 2D function as the glare transfer function (GTF) for pixel (x,y).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "veiling glare index (VGI)",
+        "definition_quote": "ISO standard 9358[1994] de\ufb01nes the ratio of luminance in the center of the target to the luminance of the illuminant as the veiling glare index (VGI).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Related Work - Measuring glare",
+            "quote": "ISO standard 9358[1994] de\ufb01nes the ratio of luminance in the center of the target to the luminance of the illuminant as the veiling glare index (VGI).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "direct component (in camera)",
+        "definition_quote": "The center of the GSF is the desired direct illumination path through the lens.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The center of the GSF is the desired direct illumination path through the lens.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "indirect component / global light transport (in camera)",
+        "definition_quote": "Veiling glare is a global illumination effect that arises from multiple scattering of light inside the camera\u2019s body and lens optics.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Veiling glare is a global illumination effect that arises from multiple scattering of light inside the camera\u2019s body and lens optics.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "occlusion/occluding mask (structured occlusion mask)",
+        "definition_quote": "Our second method places a \ufb02at occluder between the camera and scene, perforated with holes.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 4.3",
+            "quote": "Our second method places a \ufb02at occluder between the camera and scene, perforated with holes.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "s",
+        "meaning": "glare-free image (ideal image produced by an ideal glare-free camera)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "we wish to reconstruct an (n \u00d7 m) glare-free image S(u,v), based on a recorded (n \u00d7 m) image R(x,y) that contains glare.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "recorded image that contains glare",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "we wish to reconstruct an (n \u00d7 m) glare-free image S(u,v), based on a recorded (n \u00d7 m) image R(x,y) that contains glare.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "linear transform (4D tensor) describing glare formation from s to r",
+        "dimension": null,
+        "unit": null,
+        "convention": "described as a (nm \u00d7 nm) matrix when images are vectorized",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "we convert the images to (nm\u00d71) vectors s(u) and r(x), and the transform to a (nm \u00d7 nm) matrix L(x,u).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gsf_u(x)",
+        "meaning": "glare spread function for pixel u in s (column of L)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "Each column Lu of L describes the glare spread function gsfu(x) for pixel u in s.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "gtf_x(u)",
+        "meaning": "glare transfer function for pixel x in r (row of L)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "Each row Lx of L describes the glare transfer function gtfx(u) for pixel x in r",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "nm",
+        "meaning": "number of pixels (image dimension product n\u00d7m) when vectorized",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "we convert the images to (nm\u00d71) vectors s(u) and r(x), and the transform to a (nm \u00d7 nm) matrix L(x,u).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_{gsf}",
+        "meaning": "representative (shift-invariant) glare spread function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "if the glare spread functions ... are all shifted versions of each other ... we only need one representative glare spread function, c gsf",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\delta_x",
+        "meaning": "desired direct component, a delta function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "We can model our GSF as the desired direct component \u03b4x, a delta function, plus some low-valued low frequency component, b",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "b",
+        "meaning": "low-valued low-frequency component representing undesired glare",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "plus some low-valued low frequency component, b, representing the undesired glare.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "average occlusion factor of the mask (fraction unoccluded)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "If we use a mask with an average occlusion factor of \u03b1, and we assume glare consists of only low spatial frequencies,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m^{-}_{\\phi}, m^{+}_{\\phi}",
+        "meaning": "post-processing masks per occluding mask position \u03c6: m^{-}_{\u03c6} selects occluded regions, m^{+}_{\u03c6} selects central unblocked regions",
+        "dimension": null,
+        "unit": null,
+        "convention": "elementwise (Hadamard) multiplication used",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "we use it to construct two post-processing masks, m+ \u03c6 and m\u2212 \u03c6 for each occluding mask position \u03c6.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "For capture r\u03c6, consider the digitally masked image \u02c6g\u03c6 = m\u2212 \u03c6 \u00d7r\u03c6, where \u00d7 indicates elementwise (Hadamard) multiplication.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "Gaussian blur kernel used for interpolation (weighted Gaussian blur)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "We then interpolate \u02c6g\u03c6 across the unoccluded regions using a weighted Gaussian blur with standard deviation of one third of the mask pattern period.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g_{\\phi}",
+        "meaning": "low-frequency glare estimate for capture at mask position \u03c6",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation 8 / Section 5.2",
+            "quote": "This gives us a low-frequency glare estimate g\u03c6 for the entire capture.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s_{\\phi}",
+        "meaning": "glare-free estimate image for capture at mask position \u03c6",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation 9 / Section 5.2",
+            "quote": "Next, we subtract the estimated glare from the original captured image, and discard the regions outside the mask holes to create a glare-free estimate for this capture, s\u03c6:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "r = Ls",
+        "role": "model",
+        "variables": [
+          "r",
+          "L",
+          "s"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "images vectorized to (nm\u00d71) and L is (nm\u00d7nm)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (1) Section 4.1",
+            "quote": "r = Ls",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "\\mathrm{gsf}_u(x) = \\mathrm{gsf}_v(x+(u- v))\\quad\\forall u,v\\in 1...nm",
+        "role": "constraint",
+        "variables": [
+          "gsf_u(x)",
+          "gsf_v(x)",
+          "u",
+          "v",
+          "nm"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "shift-invariance of GSF"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (2) Section 4.2",
+            "quote": "gsfu(x) = gsfv(x+(u\u2212v))\n\u2200u,v \u22081...nm",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "r = s * c_{gsf}",
+        "role": "transform",
+        "variables": [
+          "r",
+          "s",
+          "c_{gsf}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "shift-invariant GSF; 2D convolution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3) Section 4.2",
+            "quote": "r = s\u2217c\ngsf",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "(\\delta_x - b) * r = (\\delta_x - b) * c_{gsf} * s",
+        "role": "derivation_step",
+        "variables": [
+          "\\delta_x",
+          "b",
+          "r",
+          "c_{gsf}",
+          "s"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "GSF modeled as \u03b4_x + b"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equations (4)-(5) Section 4.2",
+            "quote": "(\u03b4x \u2212b)\u2217r\n=\n(\u03b4x \u2212b)\u2217c\ngsf\u2217s",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "g_{\\phi} = \\dfrac{f * (m^{-}_{\\phi} \\times r_{\\phi})}{f * m^{-}_{\\phi}}",
+        "role": "estimator",
+        "variables": [
+          "g_{\\phi}",
+          "f",
+          "m^{-}_{\\phi}",
+          "r_{\\phi}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "weighted Gaussian blur used for interpolation; division elementwise"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (8) Section 5.2",
+            "quote": "f\u2217(m\u2212\n\u03c6 \u00d7r\u03c6)\ng\u03c6 =\n(8)\nf\u2217m\u2212\n\u03c6",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "s_{\\phi} = m^{+}_{\\phi} \\times (r_{\\phi} - g_{\\phi})",
+        "role": "transform",
+        "variables": [
+          "s_{\\phi}",
+          "m^{+}_{\\phi}",
+          "r_{\\phi}",
+          "g_{\\phi}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "subtraction and elementwise masking to produce glare-free estimate"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (9) Section 5.2",
+            "quote": "s\u03c6 = m+\n\u03c6 \u00d7(r\u03c6 \u2212g\u03c6)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_occlusion_mask_reconstruction",
+        "name": "Glare removal by structured occlusion mask (capture and reconstruction)",
+        "purpose": "Acquire multiple masked HDR images and reconstruct a glare-free HDR image by interpolating glare from occluded regions and compositing glare-subtracted captures.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Acquire multiple HDR images with an occlusion mask translated through a grid of positions.",
+            "inputs": [
+              "occlusion mask",
+              "camera",
+              "scene"
+            ],
+            "outputs": [
+              "set of HDR captures r\u03c6 for different mask positions \u03c6"
+            ],
+            "parameters": [
+              "mask occlusion factor \u03b1",
+              "number of mask positions"
+            ],
+            "preconditions": [
+              "static scene",
+              "mask translated between captures to ensure full coverage"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.1 Acquisition",
+                "quote": "The minimum number of captures needed to image every scene point through a hole is 1/\u03b1.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.1 Acquisition",
+                "quote": "36 mask positions in a 6x6 grid were sufficient to capture every pixel",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For each captured HDR image r\u03c6, extract occluded-region glare-only pixels and interpolate to form a low-frequency glare estimate g\u03c6.",
+            "inputs": [
+              "captured HDR image r\u03c6",
+              "post-processing occlusion masks m\u2212\u03c6"
+            ],
+            "outputs": [
+              "glare estimate g\u03c6"
+            ],
+            "parameters": [
+              "interpolation kernel f (Gaussian with \u03c3 = one third of mask period)"
+            ],
+            "preconditions": [
+              "pose of occlusion mask \u03c6 estimated and masks m\u2212\u03c6 and m+\u03c6 constructed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.2 Reconstruction, Equation 8",
+                "quote": "f\u2217(m\u2212_\u03c6 \u00d7r\u03c6) / f\u2217m\u2212_\u03c6",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.2 Reconstruction",
+                "quote": "we fit a perspective-warped planar grid (8 unknowns) using an iterative grid growth technique",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Subtract the interpolated glare estimate g\u03c6 from the original capture r\u03c6 and keep only pixels imaged through holes to form a glare-free estimate s\u03c6.",
+            "inputs": [
+              "r\u03c6",
+              "g\u03c6",
+              "post-processing mask m+\u03c6"
+            ],
+            "outputs": [
+              "glare-free partial image s\u03c6"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "g\u03c6 computed for capture r\u03c6"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.2 Reconstruction, Equation 9",
+                "quote": "s\u03c6 = m+_\u03c6 \u00d7(r\u03c6 \u2212g\u03c6)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Composite all glare-free partial images s\u03c6 together with Gaussian weights to form the final glare-free HDR image s.",
+            "inputs": [
+              "set of s\u03c6"
+            ],
+            "outputs": [
+              "final glare-free HDR image s"
+            ],
+            "parameters": [
+              "per-hole Gaussian blending weights (zero outside central hole regions)"
+            ],
+            "preconditions": [
+              "s\u03c6 available for all captures"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 5.2 Reconstruction",
+                "quote": "Composite all s\u03c6 together to form glare-free reconstruction s.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2 Reconstruction",
+            "quote": "The reconstruction algorithm is then:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "mask hole width",
+        "value": "4",
+        "unit": "mm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "square holes 4 mm in width",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask period",
+        "value": "1",
+        "unit": "cm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "and a period of 1 cm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask occlusion factor \u03b1",
+        "value": "0.16",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "This creates an occlusion factor \u03b1 of 0.16.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "minimum number of captures",
+        "value": "1/\u03b1",
+        "unit": "captures",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.1 Acquisition",
+            "quote": "The minimum number of captures needed to image every scene point through a hole is 1/\u03b1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask positions used (experiment)",
+        "value": "36",
+        "unit": "positions",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "36 mask positions in a 6x6 grid were sufficient to capture every pixel,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask grid size (experiment)",
+        "value": "30x30",
+        "unit": "grid",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "we constructed a mask with a 30x30 grid of square holes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask material thickness",
+        "value": "0.2",
+        "unit": "mm",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "The grid was made from matte black cardboard, which is thin (0.2 mm thick)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera exposure time range used (20D)",
+        "value": "30 seconds to 1/8000th of a second",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera model",
+            "operator": "==",
+            "value": "Canon EOS 20D",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3 Characterizing Glare",
+            "quote": "from 30 seconds to 1/8000th of a second for the Canon 20D,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera sensor precision (Canon 20D RAW mode)",
+        "value": "12",
+        "unit": "bits per pixel",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera model",
+            "operator": "==",
+            "value": "Canon EOS 20D",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3 Characterizing Glare",
+            "quote": "The sensor on the 20D allows for 12 bits per pixel of precision in RAW mode.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera output precision (Canon A640 JPEG)",
+        "value": "8",
+        "unit": "bpp",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera model",
+            "operator": "==",
+            "value": "Canon PowerShot A640",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3 Characterizing Glare",
+            "quote": "The A640 only outputs JPEG files, so the camera provides 8bpp of precision.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera array tile resolution",
+        "value": "640x480",
+        "unit": "pixels",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera type",
+            "operator": "==",
+            "value": "camera tile from Stanford Multi-Camera Array",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3 Characterizing Glare",
+            "quote": "a resolution of 640x480 pixels and 8bpp of precision,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "typical complete capture time (36 positions)",
+        "value": "30 to 60",
+        "unit": "minutes",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "a complete capture took between 30 and 60 minutes,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "mask translation total range in experiments",
+        "value": "1",
+        "unit": "cm",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Figure 12 caption",
+            "quote": "the mask is translated by a total of 1 cm in X and Y.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "background brightness in Figure 1 scene",
+        "value": "720",
+        "unit": "cd/m2",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "scene",
+            "operator": "==",
+            "value": "Figure 1 scene (foreground objects in front of bright background)",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "The background brightness was measured to be 720 cd/m2,",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "uniform glare relative level",
+        "value": "20 binary orders of magnitude (20 f-stops) dimmer than the point source",
+        "unit": null,
+        "condition": "Canon 20D, measured GSF",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare / Figure 4 description",
+            "quote": "For the Canon 20D, the uniform glare is 20 binary orders of magnitude (or 20 f-stops) dimmer than the point source.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "camera exposure time range used for HDR captures",
+        "value": "30 seconds to 1/8000th of a second",
+        "unit": null,
+        "condition": "Canon 20D full exposure time range",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare",
+            "quote": "from 30 seconds to 1/8000th of a second for the Canon 20D",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "sensor precision (Canon 20D)",
+        "value": "12 bits per pixel",
+        "unit": null,
+        "condition": "RAW mode",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare",
+            "quote": "The sensor on the 20D allows for 12 bits per pixel of precision in RAW mode.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "sensor precision (point-and-shoot A640)",
+        "value": "8bpp",
+        "unit": null,
+        "condition": "JPEG output",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare",
+            "quote": "The A640 only outputs JPEG files, so the camera provides 8bpp of precision.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "effective dynamic range with half field covered by extended source",
+        "value": "9 stops (Canon 20D)",
+        "unit": "stops",
+        "condition": "half of the field of view covered by an extended source",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare",
+            "quote": "If half of the \ufb01eld of view is covered by an extended source, then only 9 stops of dynamic range can be recorded by the 20D;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "effective dynamic range with half field covered by extended source",
+        "value": "7 stops (Canon A640)",
+        "unit": "stops",
+        "condition": "half of the field of view covered by an extended source",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "\u00a73 Characterizing Glare",
+            "quote": "the A640 would only record 7 stops.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "occlusion mask occlusion factor (\u03b1) used in experiments",
+        "value": "0.16",
+        "unit": null,
+        "condition": "mask with 30x30 grid, square holes 4 mm, period 1 cm",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "We constructed a mask with a 30x30 grid of square holes 4 mm in width and a period of 1 cm. This creates an occlusion factor \u03b1 of 0.16.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "number of mask positions captured",
+        "value": "36 mask positions in a 6x6 grid",
+        "unit": "captures",
+        "condition": "mask with \u03b1=0.16, experimental capture protocol",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "36 mask positions in a 6x6 grid were suf\ufb01cient to capture every pixel,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "complete capture time",
+        "value": "30 to 60 minutes",
+        "unit": "minutes",
+        "condition": "36 mask positions, depends on camera and number of exposures",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "a complete capture took between 30 and 60 minutes, depending on the camera and the number of exposures needed.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "theoretical SNR improvement factor from occlusion mask",
+        "value": "1/\u03b1 \u22486",
+        "unit": null,
+        "condition": "\u03b1 = 0.16 (example), approximate improvement",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "\u00a74.3 Structured occlusion mask method",
+            "quote": "due to the SNR improvement of a factor of 1/\u03b1 \u22486 inherent in our method,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mask hole edge halo effect requiring increased captures",
+        "value": "mask that would require a 3x3 set of HDR captures instead needs a 6x6 grid of captures",
+        "unit": "captures grid",
+        "condition": "due to defocus blur and mask edge halos",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "\u00a75.1 Acquisition",
+            "quote": "Based on our experiments, a mask that would require a 3x3 set of HDR captures instead needs a 6x6 grid of captures to ensure good coverage.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: lens diagram vs blue egg (before glare removal)",
+        "value": "560:1",
+        "unit": "ratio",
+        "condition": "measured mean brightness, Canon 20D scene in Figure 1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "a dynamic range of 560:1 was measured before glare removal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: lens diagram vs blue egg (after glare removal)",
+        "value": "22400:1",
+        "unit": "ratio",
+        "condition": "measured mean brightness, same regions as above",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "After glare removal, the dynamic range improved to 22400:1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: lens diagram vs apple (before glare removal)",
+        "value": "505:1",
+        "unit": "ratio",
+        "condition": "measured mean brightness, Canon 20D scene",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "Similarly comparing the lens diagram to the front of the apple, the dynamic range went from 505:1 before glare removal",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: lens diagram vs apple (after glare removal)",
+        "value": "8850:1",
+        "unit": "ratio",
+        "condition": "measured mean brightness, Canon 20D scene",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "to 8850:1 after.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: sky patch vs book title (before glare removal)",
+        "value": "206:1",
+        "unit": "ratio",
+        "condition": "Canon A640 book scene (Figure 13)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "we find a dynamic range of 206:1 before, and 375:1 after glare removal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: sky patch vs book title (after glare removal)",
+        "value": "375:1",
+        "unit": "ratio",
+        "condition": "Canon A640 book scene (Figure 13)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "we find a dynamic range of 206:1 before, and 375:1 after glare removal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: moon center vs snowboarder chest (before glare removal)",
+        "value": "435:1",
+        "unit": "ratio",
+        "condition": "mock snowboarder scene, Canon 20D (Figure 14)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "we find a dynamic range of 435:1 before, and 2850:1 after glare removal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic range: moon center vs snowboarder chest (after glare removal)",
+        "value": "2850:1",
+        "unit": "ratio",
+        "condition": "mock snowboarder scene, Canon 20D (Figure 14)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "\u00a76 Experimental Demonstration",
+            "quote": "we find a dynamic range of 435:1 before, and 2850:1 after glare removal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "relative overall glare between Canon 20D and Canon A640",
+        "value": "20D has about 4 stops less overall glare than A640",
+        "unit": "stops",
+        "condition": "comparison of GSF plots (Figure 4)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Figure 4 caption",
+            "quote": "The Canon 20D (a) has the least overall glare, about 4 stops less than the Canon A640 (b).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "deconvolution (post-processing)",
+        "method_b": "structured occlusion mask method (capture-time reduction)",
+        "metric": "noise in glare-obscured regions and SNR of reconstruction",
+        "outcome": "structured occlusion mask yields far less noise and improved SNR compared to deconvolution",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "\u00a74.2 Deconvolution method / Figure 6 discussion",
+            "quote": "there are two main problems with this method. First, we can see that the values in glare-dominated regions have become noisy due to the quantization limit.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "\u00a76 Experimental Demonstration / Figure 6 comparison mention",
+            "quote": "Compared to the deconvolution approach shown in Figure 6, our method shows far less noise in glare-obscured regions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "If the glare spread functions gsfu are all shifted versions of each other (shift-invariant GSF), then recorded image formation is a 2D convolution r = s * c_gsf.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "if the glare spread functions gsfu that make up L are all shifted versions of each other:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3) Section 4.2",
+            "quote": "r = s\u2217c_{gsf}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "The GSF can be modeled as a delta function plus a low-valued low-frequency component b (gsf = \u03b4_x + b), and b\u2217b is negligible allowing a single-step gradient descent deconvolution approximation.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "We can model our GSF as the desired direct component \u03b4x, a delta function, plus some low-valued low frequency component, b",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equations (4)-(7) Section 4.2",
+            "quote": "(\u03b4x \u2212b)\u2217r = ... \u2248 s",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Veiling glare is predominantly a low spatial-frequency phenomenon (most glare is low-frequency), enabling focus on removing low-frequency component.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3",
+            "quote": "Since most of the glare is low-frequency, we will focus our efforts on removing this component of veiling glare.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A binary occlusion mask with average occlusion factor \u03b1 reduces the recorded glare magnitude approximately by factor \u03b1.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "If we use a mask with an average occlusion factor of \u03b1, and we assume glare consists of only low spatial frequencies, we then would expect the glare recorded at all pixels to be reduced by a factor of \u03b1 as well.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The theoretical minimum number of mask translations required to image every scene point through a hole is 1/\u03b1.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.1",
+            "quote": "The minimum number of captures needed to image every scene point through a hole is 1/\u03b1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Glare interpolation for each capture uses a weighted Gaussian blur with standard deviation one third of the mask pattern period.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "We then interpolate \u02c6g\u03c6 across the unoccluded regions using a weighted Gaussian blur with standard deviation of one third of the mask pattern period.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When measuring GSFs, only exposure time is varied because lens flare changes with aperture; aperture held constant.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3",
+            "quote": "Only the exposure time of the camera was varied, because the lens \ufb02are changes with the camera aperture setting (f/stop).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Reconstruction assumes a static scene across the multiple mask-translated captures (method applicable only to static scenes).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 7 Conclusion and Future Work",
+            "quote": "it requires a large number of photographs to record a scene, so we can only apply it to static scenes.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Shift-invariance of the glare spread function (GSF)",
+        "behavior": "If GSF shift-invariance holds, the formation operator L reduces to convolution with single representative GSF c_gsf and r = s * c_gsf.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "if the glare spread functions gsfu that make up L are all shifted versions of each other:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3) Section 4.2",
+            "quote": "r = s\u2217c_{gsf}",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Scene is dynamic (non-static) during multiple-mask capture",
+        "effect": "Method cannot be applied because it requires many photographs and is limited to static scenes.",
+        "detection_signal": null,
+        "mitigation": "Not provided in the source.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 7 Conclusion and Future Work",
+            "quote": "it requires a large number of photographs to record a scene, so we can only apply it to static scenes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Mask is not nearly in focus (large mask defocus)",
+        "effect": "Increased mixture of masked and unmasked regions, halo edge artifacts, and need for many more captures.",
+        "detection_signal": "bright blurry halo surrounds the true scene content",
+        "mitigation": "Place mask near the scene or use very small aperture; increase number of captures.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 7 Conclusion and Future Work",
+            "quote": "The other major limitation is that the mask must be nearly in focus to limit the mixture pixel region.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5.1",
+            "quote": "For the longest exposure captures, the hole edges clearly exhibit both problems - a bright blurry halo surrounds the true scene content.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Strong luminance edges in scene",
+        "effect": "Method fails to recover high-frequency glare components and scene content near strong edges, producing dark or ringing artifacts.",
+        "detection_signal": "regions near strong edges become black or show ringing after glare removal",
+        "mitigation": "Not provided; authors note thinner masks or different sampling might reduce them.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "At strong luminance edges where high-frequency glare is most apparent, we fail to recover scene content.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "Because of these artifacts, presenting whole-scene dynamic range figures would be inappropriate.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Post-processing deconvolution on standard HDR capture with strong glare",
+        "effect": "Produces amplified quantization noise and poor reconstruction in glare-dominated regions.",
+        "detection_signal": "noisy values and residual colored glare after deconvolution",
+        "mitigation": "Physically reduce glare before capture (occlusion mask) rather than post-processing only.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "values in glare-dominated regions have become noisy due to the quantization limit.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "any glare removal method that merely post-processes a standard HDR capture will fail because of camera precision limits.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Mask edge grazing reflections and defocus",
+        "effect": "Creates halos around holes that must be discarded, increasing required captures.",
+        "detection_signal": "visible halos at hole edges in raw captures",
+        "mitigation": "Discard border region for each hole and increase the number of captures.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5.1",
+            "quote": "These halos are due to grazing angle re\ufb02ection from the mask edges, and are present even for very diffuse mask materials.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5.1",
+            "quote": "Since this reduces the number of useful pixels per capture, the number of captures must be increased.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-11049",
+        "claim_type": "mathematical_property",
+        "statement": "Glare formation is a linear transform r = L s between the glare-free image s and recorded image r.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "r = Ls",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Vectorize images s and r, estimate or measure L mapping s to r."
+      },
+      {
+        "claim_key": "C-11050",
+        "claim_type": "precondition",
+        "statement": "If GSFs are shift-invariant (gsf_u(x)=gsf_v(x+(u\u2212v))), then recorded image r is convolution r = s * c_gsf.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "gsfu(x) = gsfv(x+(u\u2212v))\n\u2200u,v \u22081...nm",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3) Section 4.2",
+            "quote": "r = s\u2217c_{gsf}",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Test measured GSFs for shift-invariance; if valid use convolution model."
+      },
+      {
+        "claim_key": "C-11051",
+        "claim_type": "mathematical_property",
+        "statement": "Modeling GSF as \u03b4_x + b with small b allows single-step gradient-descent deconvolution approximately recovering s via convolution with (\u03b4_x \u2212 b).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "We can model our GSF as the desired direct component \u03b4x, a delta function, plus some low-valued low frequency component, b",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equations (4)-(7) Section 4.2",
+            "quote": "(\u03b4x \u2212b)\u2217r = ... \u2248 s",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Construct kernel (\u03b4\u2212b) and convolve with r to estimate s."
+      },
+      {
+        "claim_key": "C-11052",
+        "claim_type": "precondition",
+        "statement": "Deconvolution performs poorly in strong veiling glare due to limited camera precision; glare-dominated regions become noisy from quantization.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "values in glare-dominated regions have become noisy due to the quantization limit.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "any glare removal method that merely post-processes a standard HDR capture will fail because of camera precision limits.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare SNR and quantization levels before/after deconvolution in glare-dominated pixels."
+      },
+      {
+        "claim_key": "C-11053",
+        "claim_type": "precondition",
+        "statement": "Using an occlusion mask with occlusion factor \u03b1 reduces glare by factor \u03b1 and improves reconstruction SNR approximately by 1/\u03b1.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "we then would expect the glare recorded at all pixels to be reduced by a factor of \u03b1 as well.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "Due to the SNR improvement of a factor of 1/\u03b1 \u22486 inherent in our method,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure glare amplitude with and without mask to test scaling by \u03b1; compute SNR gain \u22481/\u03b1."
+      },
+      {
+        "claim_key": "C-11054",
+        "claim_type": "procedure_hint",
+        "statement": "Per-capture glare estimate g_phi is computed by interpolating occluded-region values via g_phi = (f * (m^-_phi \u00d7 r_phi)) / (f * m^-_phi) using Gaussian f.",
+        "conditions": [
+          {
+            "variable": "f",
+            "operator": "required",
+            "value": "Gaussian blur kernel with stddev one third of mask period",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2 Equation (8)",
+            "quote": "f\u2217(m\u2212_\u03c6 \u00d7r\u03c6)\ng\u03c6 =\n(8)\nf\u2217m\u2212_\u03c6",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "using a weighted Gaussian blur with standard deviation of one third of the mask pattern period.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute numerator and denominator convolutions, perform elementwise division to get g_phi."
+      },
+      {
+        "claim_key": "C-11055",
+        "claim_type": "procedure_hint",
+        "statement": "Per-capture glare-free estimate s_phi is s_phi = m^+_phi \u00d7 (r_phi \u2212 g_phi), and final image s is composited by weighted averaging of all s_phi.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2 Equation (9)",
+            "quote": "s\u03c6 = m+\u03c6 \u00d7(r\u03c6 \u2212g\u03c6)",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5.2",
+            "quote": "Composite all s\u03c6 together to form glare-free reconstruction s.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Subtract g_phi from r_phi, mask, then blend s_phi with Gaussian per-hole weights."
+      },
+      {
+        "claim_key": "C-11056",
+        "claim_type": "empirical_result",
+        "statement": "An experimental mask of 30x30 square holes 4 mm wide with period 1 cm yields occlusion factor \u03b1 = 0.16 and required 36 mask positions (6x6) to capture every pixel.",
+        "conditions": [],
+        "payload": {
+          "value": "\u03b1 = 0.16; 36 positions",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "we constructed a mask with a 30x30 grid of square holes 4 mm in width and a period of 1 cm.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "This creates an occlusion factor \u03b1 of 0.16.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "36 mask positions in a 6x6 grid were sufficient to capture every pixel,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Construct mask as specified and verify coverage after 36 translations."
+      },
+      {
+        "claim_key": "C-11057",
+        "claim_type": "empirical_result",
+        "statement": "Measured dynamic range improvements in examples: lens-diagram vs blue egg improved from 560:1 to 22400:1 (Canon 20D); lens-diagram vs apple 505:1 to 8850:1.",
+        "conditions": [
+          {
+            "variable": "camera",
+            "operator": "equals",
+            "value": "Canon 20D",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "560:1\u219222400:1; 505:1\u21928850:1",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "a dynamic range of 560:1 was measured before glare removal. After glare removal, the dynamic range improved to 22400:1.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "the dynamic range went from 505:1 before glare removal to 8850:1 after.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure mean luminance in specified regions before and after processing to compute ratios."
+      },
+      {
+        "claim_key": "C-11058",
+        "claim_type": "empirical_result",
+        "statement": "Example dynamic-range improvements for other scenes: book scene (A640) from 206:1 to 375:1; moon/snowboarder (20D) from 435:1 to 2850:1.",
+        "conditions": [],
+        "payload": {
+          "value": "206:1\u2192375:1; 435:1\u21922850:1",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "we find a dynamic range of 206:1 before, and 375:1 after glare removal.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "we find a dynamic range of 435:1 before, and 2850:1 after glare removal.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure mean luminance in specified regions before and after processing to compute ratios."
+      },
+      {
+        "claim_key": "C-11059",
+        "claim_type": "empirical_result",
+        "statement": "For the Canon 20D, the uniform glare level is 20 binary orders of magnitude (20 f-stops) dimmer than the point source in measured GSFs.",
+        "conditions": [
+          {
+            "variable": "camera",
+            "operator": "equals",
+            "value": "Canon 20D",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "20 binary orders of magnitude (20 f-stops) dimmer",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3 Figure 4 discussion",
+            "quote": "For the Canon 20D, the uniform glare is 20 binary orders of magnitude (or 20 f-stops) dimmer than the point source.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure relative luminance floor in GSF plots vs point source."
+      },
+      {
+        "claim_key": "C-11060",
+        "claim_type": "recommendation",
+        "statement": "Post-processing deconvolution is insufficient for strong glare; physically removing glare before capture (occlusion mask) is necessary for high-quality reconstructions.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.3",
+            "quote": "any glare removal method that merely post-processes a standard HDR capture will fail because of camera precision limits.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 6 Experimental Demonstration",
+            "quote": "Compared to the deconvolution approach shown in Figure 6, our method shows far less noise in glare-obscured regions.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-11049",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The linear glare formation model r = L s has no matching vocabulary variable in the closed list.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11050",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Shift-invariance of the glare spread function has no matching vocabulary variable in the closed list.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11051",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The delta-plus-b GSF approximation has no matching vocabulary variable in the closed list.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11052",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Quantization-limited noise in glare-dominated regions is not represented by any closed vocabulary entry.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11053",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Occlusion factor scaling of glare and SNR gain are not represented by any closed vocabulary entry.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11054",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The Gaussian-interpolated glare estimate procedure has no matching vocabulary variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11055",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The glare-free composition step has no matching vocabulary variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-11056",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The occlusion factor alpha and mask position count are not in the closed list.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-11057",
+        "target_id": "VAR-000008",
+        "relation": "benchmark_only",
+        "rationale": "The dynamic range measurements are for a Canon 20D capture, which is only loosely related to the loaded capture state variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-11058",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Dynamic range ratios for book and snowboarder scenes have no matching closed vocabulary entry.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-11059",
+        "target_id": "VAR-000014",
+        "relation": "diagnostic_reference",
+        "rationale": "The 20 f-stop glare floor is a Canon 20D measurement and does not correspond to the ISO variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-11060",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "The recommendation to physically reduce glare before capture is not represented by any closed vocabulary entry.",
+        "confidence": 0.4
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "occlusion_factor_alpha",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source defines the average mask occlusion factor alpha, used in the reconstruction and capture-count claims, and no closed vocabulary entry covers it."
+      },
+      {
+        "name": "mask_position_count",
+        "kind": "variable",
+        "unit": "positions",
+        "rationale": "The source reports 36 mask positions in a 6x6 grid, a capture-protocol quantity absent from the closed list."
+      },
+      {
+        "name": "glare_spread_function_shift_invariant",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source states a shift-invariance condition on the GSF that gates the convolution model, but the closed list has no such flag."
+      },
+      {
+        "name": "dynamic_range_ratio",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "The source reports before and after dynamic range ratios for several scenes, and no closed vocabulary metric covers this."
+      },
+      {
+        "name": "veiling_glare_index",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source defines the ISO 9358 veiling glare index, which has no matching closed vocabulary entry."
+      },
+      {
+        "name": "dolp_or_snr_gain_ratio",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "The source claims an SNR improvement factor of about 1/alpha, a metric not represented in the closed list."
+      }
+    ],
+    "operational_summary": "SRC-000030 proposes a structured occlusion-mask method to remove veiling glare in HDR capture, with alpha=0.16 from a 30x30 mask (4 mm holes, 1 cm period) and 36 positions in a 6x6 grid. The glare model is linear, r = L s, reduced to convolution under shift-invariance, and the reconstruction uses Gaussian-interpolated glare estimates. Reported dynamic-range gains on a Canon 20D (560:1 to 22400:1; 505:1 to 8850:1) and a Canon A640 (206:1 to 375:1) are single-dataset results. The authors state that the method applies only to static scenes, that mask defocus causes halo artifacts, and that strong luminance edges cause failures. Post-processing deconvolution is said to be insufficient for strong glare. The closed vocabulary covers few of these quantities, so most claims carry null targets."
+  }
+}

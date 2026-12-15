@@ -29,9 +29,9 @@ _GLOSSARY_VERSION = "1.0.0"
 _RULE_TYPED_DEFS: dict[str, dict[str, Any]] = {
     "RUL-000001": {
         "scope": "safety",
-        "predicate": {"op": "eq", "var": "saturated", "value": True},
-        "on_true": "exclude_white_preserving_ccm_and_warn",
-        "on_false": "allow_white_preserving_ccm",
+        "predicate": {"op": "eq", "var": "saturated", "value": False},
+        "on_true": "allow_white_preserving_ccm",
+        "on_false": "exclude_white_preserving_ccm_and_warn",
         "on_unknown": "block",
         "severity": "warn",
         "message_key": "rule.white_patch_saturation_guard",

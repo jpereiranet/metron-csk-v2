@@ -1,0 +1,2335 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000015",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Derive fundamental properties of conditional value-at-risk (CVaR) as a risk measure for loss distributions that can involve discreteness, and provide computationally practical formulas and optimization techniques for such distributions.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract first sentence",
+          "quote": "Fundamental properties of conditional value-at-risk, as a measure of risk with significant advantages over value-at-risk, are derived for loss distributions in finance that can involve discreetness.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "paragraph 2 (end)",
+          "quote": "Only continuous loss distributions were treated, and in fact, for the sake of an elementary initial justification of the minimization formula so as to get started with using it, distributions were assumed to have smooth density.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "loss distributions possibly having discreteness (scenario models or finite sampling)",
+      "portfolio optimization and portfolio replication problems",
+      "use of CVaR at specified confidence levels \u03b1 (e.g., 0.95, 0.99) and optimization with CVaR constraints",
+      "linear programming reductions for CVaR minimization when loss is linear in decision variables"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "in-sample dataset",
+          "details": "Closing prices for 600 days used as in-sample historical data (dates given).",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "Stage 1 (in-sample calculations)",
+              "quote": "For the in-sample calculations, we used the closing prices for 600 days (from 10.21.1996 to 03.08.1999).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "out-of-sample dataset",
+          "details": "Closing prices for 100 days used as out-of-sample historical data (dates given).",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "Stage 2 (out-of-sample calculations)",
+              "quote": "For the out-of-sample calculations we considered 100 days (from 03.09.1999 to 07.28.1999).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "replication instruments (stock set)",
+          "details": "30 stocks from the S&P100 index used as candidate replicating instruments (tickers listed in text).",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "numerical experiments description",
+              "quote": "In our numerical experiments, we aimed at replicating the S&P100 index using 30 of the stocks that belong to that index",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CVaR confidence level",
+          "details": "Confidence level \u03b1 used in CVaR constraint for replication example.",
+          "evidence": [
+            {
+              "page_printed": "24",
+              "page_pdf": 24,
+              "locator": "paragraph describing CVaR choice",
+              "quote": "The con\ufb01dence level in CVaR constraint (56) was taken to be \u03b1 = 0.9,",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "risk-tolerance sweep",
+          "details": "Risk-tolerance parameter \u03c9 in CVaR constraint varied over a range for experiments.",
+          "evidence": [
+            {
+              "page_printed": "24",
+              "page_pdf": 24,
+              "locator": "paragraph describing experiments",
+              "quote": "We solved the replication problem (53)\u2013(56) for several values of the risk-tolerance level \u03c9 in the CVaR constraint (\u03c9 was varied from 0.02 to 0.001).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "S&P100 in-sample prices (600 days)",
+          "details": "Closing prices from 10.21.1996 to 03.08.1999 used as in-sample data (T=600).",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "Stage 1 (in-sample calculations)",
+              "quote": "For the in-sample calculations, we used the closing prices for 600 days (from 10.21.1996 to 03.08.1999).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "S&P100 out-of-sample prices (100 days)",
+          "details": "Closing prices from 03.09.1999 to 07.28.1999 used as out-of-sample data (100 days).",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "Stage 2 (out-of-sample calculations)",
+              "quote": "For the out-of-sample calculations we considered 100 days (from 03.09.1999 to 07.28.1999).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "CPLEX LP solver",
+          "details": "LP solver of CPLEX package used for numerical calculations.",
+          "evidence": [
+            {
+              "page_printed": "24",
+              "page_pdf": 24,
+              "locator": "computational details paragraph",
+              "quote": "Calculations for this example were conducted using LP solver of CPLEX package.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Value-at-risk (VaR)",
+        "definition_quote": "The \u03b1-VaR of the loss associated with a decision x is the value",
+        "scope": "Definition 1 (VaR)",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Definition 1 (VaR) / equation (4)",
+            "quote": "\u03b6\u03b1(x) = min{\u03b6 | \u03a8(x, \u03b6) \u2265\u03b1}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Upper \u03b1-VaR (VaR+)",
+        "definition_quote": "The \u03b1-VaR+ (\u201cupper\u201d \u03b1-VaR) of the loss associated with a decision x is",
+        "scope": "Definition 2 (VaR+)",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Definition 2 (VaR+) / equation (6)",
+            "quote": "\u03b6+\u03b1(x) = inf{\u03b6 | \u03a8(x, \u03b6) > \u03b1}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Conditional value-at-risk (CVaR)",
+        "definition_quote": "The \u03b1-CVaR of the loss associated with a decision x is the value",
+        "scope": "Definition 3 (CVaR)",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Definition 3 (CVaR) / equation (7)",
+            "quote": "\u03c6\u03b1(x) = mean of the \u03b1-tail distribution of z = f(x, y),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Upper and lower CVaR (CVaR+ and CVaR\u2212)",
+        "definition_quote": "The \u03b1-CVaR+ (\u201cupper\u201d \u03b1-CVaR) of the loss associated with a decision x is the value",
+        "scope": "Definition 4 (CVaR+ and CVaR\u2212)",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Definition 4 (CVaR+) / equation (10)",
+            "quote": "\u03c6+\u03b1(x) = E{f(x, y) | f(x, y) > \u03b6\u03b1(x)},",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Definition 4 (CVaR\u2212) / equation (11)",
+            "quote": "\u03c6\u2212\u03b1(x) = E{f(x, y) | f(x, y) \u2265\u03b6\u03b1(x)}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "\u03b1-tail distribution (rescaled tail distribution)",
+        "definition_quote": "the distribution in question is the one with distribution function \u03a8\u03b1(x, \u00b7) defined by",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (8) / definition of \u03a8\u03b1",
+            "quote": "\u03a8\u03b1(x, \u03b6) = [\u03a8(x, \u03b6) \u2212\u03b1]/[1 \u2212\u03b1] for \u03b6 \u2265\u03b6\u03b1(x).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Scenario model (finite-support loss distribution)",
+        "definition_quote": "Suppose the probability measure P is concentrated in finitely many points yk of Y, so that for each x \u2208X the distribution of the loss z = f(x, y) is likewise concentrated in finitely many points",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 (CVaR for scenario models)",
+            "quote": "\u03b6\u03b1(x) = zk\u03b1,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 (CVaR for scenario models)",
+            "quote": "\u03c6\u03b1(x) = (1/(1 \u2212\u03b1)) \u03a3_{k=k\u03b1}^N (pk zk) + ...",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "f(x,y)",
+        "meaning": "loss as a function of decision x and random vector y",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "page 2, first paragraph",
+            "quote": "loss can be envisioned as a function z = f(x, y) of a decision vector x \u2208X \u2282IRn",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8(x, \u03b6)",
+        "meaning": "distribution function for the loss z = f(x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (1)",
+            "quote": "\u03a8(x, \u03b6) = P{y | f(x, y) \u2264\u03b6},",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8(x, \u03b6\u2212)",
+        "meaning": "left limit of the distribution function \u03a8(x, \u00b7) at \u03b6",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (2)",
+            "quote": "\u03a8(x, \u03b6\u2212) = P{y | f(x, y) < \u03b6}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "probability measure on Y (a Borel measure) governing random vector y",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "page 5, paragraph beginning 'In everything that follows'",
+            "quote": "probability measure P on Y (a Borel measure)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b6\u03b1(x)",
+        "meaning": "\u03b1-VaR: minimal \u03b6 with \u03a8(x,\u03b6) \u2265 \u03b1",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Definition 1 (VaR) / equation (4)",
+            "quote": "\u03b6\u03b1(x) = min{\u03b6 | \u03a8(x, \u03b6) \u2265\u03b1}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b6+\u03b1(x)",
+        "meaning": "upper \u03b1-VaR: infimum \u03b6 with \u03a8(x,\u03b6) > \u03b1",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (6)",
+            "quote": "\u03b6+\u03b1(x) = inf{\u03b6 | \u03a8(x, \u03b6) > \u03b1}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6\u03b1(x)",
+        "meaning": "\u03b1-CVaR: mean of the \u03b1-tail distribution of loss z = f(x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Definition 3 (CVaR) / equation (7)",
+            "quote": "\u03c6\u03b1(x) = mean of the \u03b1-tail distribution of z = f(x, y),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6+\u03b1(x)",
+        "meaning": "\u03b1-CVaR+: mean conditional on f(x,y) > \u03b6\u03b1(x) (upper CVaR)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Definition 4 / equation (10)",
+            "quote": "\u03c6+\u03b1(x) = E{f(x, y) | f(x, y) > \u03b6\u03b1(x)},",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6\u2212\u03b1(x)",
+        "meaning": "\u03b1-CVaR\u2212: mean conditional on f(x,y) \u2265 \u03b6\u03b1(x) (lower CVaR)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Definition 4 / equation (11)",
+            "quote": "\u03c6\u2212\u03b1(x) = E{f(x, y) | f(x, y) \u2265\u03b6\u03b1(x)}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8\u03b1(x, \u03b6)",
+        "meaning": "distribution function of the \u03b1-tail (rescaled tail) distribution",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (8)",
+            "quote": "\u03a8\u03b1(x, \u03b6) = [\u03a8(x, \u03b6) \u2212\u03b1]/[1 \u2212\u03b1] for \u03b6 \u2265\u03b6\u03b1(x).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb\u03b1(x)",
+        "meaning": "probability weight assigned to loss value \u03b6\u03b1(x) in CVaR averaging",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Proposition 6 / equation (20)",
+            "quote": "\u03bb\u03b1(x) = [\u03a8(x, \u03b6\u03b1(x)) \u2212\u03b1]/[1 \u2212\u03b1] \u2208[0, 1].",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "F\u03b1(x, \u03b6)",
+        "meaning": "auxiliary convex function used in minimization formula for CVaR",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "equation (27)",
+            "quote": "F\u03b1(x, \u03b6) = \u03b6 + 1/(1 \u2212\u03b1)E [f(x, y) \u2212\u03b6]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "[t]+",
+        "meaning": "positive part operator, max{0,t}",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "page 14 note below equation (27)",
+            "quote": "where [t]+ = max{0, t}.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "zk, pk, k\u03b1",
+        "meaning": "in scenario models: zk are ordered loss points, pk their probabilities, k\u03b1 index with cumulative probability \u2265 \u03b1",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 (CVaR for scenario models)",
+            "quote": "\u03b6\u03b1(x) = zk\u03b1,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 (CVaR for scenario models)",
+            "quote": "\u03a8(x, \u03b6\u03b1(x)) \u2212\u03a8(x, \u03b6\u03b1(x)\u2212) = pk\u03b1.",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq1",
+        "latex": "\\Psi(x,\\zeta)=P\\{y\\;|\\;f(x,y)\\le\\zeta\\},",
+        "role": "model",
+        "variables": [
+          "\\Psi(x,\\zeta)",
+          "P",
+          "f(x,y)",
+          "y"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "defined as distribution function for loss z=f(x,y)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (1)",
+            "quote": "\u03a8(x, \u03b6) = P{y | f(x, y) \u2264\u03b6},",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq2",
+        "latex": "\\Psi(x,\\zeta^-)=P\\{y\\;|\\;f(x,y)<\\zeta\\},",
+        "role": "model",
+        "variables": [
+          "\\Psi(x,\\zeta^-)",
+          "f(x,y)",
+          "P"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (2)",
+            "quote": "\u03a8(x, \u03b6\u2212) = P{y | f(x, y) < \u03b6}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq3",
+        "latex": "\\Psi(x,\\zeta)-\\Psi(x,\\zeta^-)=P\\{y\\;|\\;f(x,y)=\\zeta\\},",
+        "role": "model",
+        "variables": [
+          "\\Psi(x,\\zeta)",
+          "\\Psi(x,\\zeta^-)",
+          "P",
+          "f(x,y)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (3)",
+            "quote": "\u03a8(x, \u03b6) \u2212\u03a8(x, \u03b6\u2212) = P{y | f(x, y) = \u03b6}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq4",
+        "latex": "\\zeta_\\alpha(x)=\\min\\{\\zeta\\;|\\;\\Psi(x,\\zeta)\\ge\\alpha\\},",
+        "role": "metric",
+        "variables": [
+          "\\zeta_\\alpha(x)",
+          "\\Psi(x,\\zeta)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "\u03b1 \u2208 (0,1)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Definition 1 (VaR) / equation (4)",
+            "quote": "\u03b6\u03b1(x) = min{\u03b6 | \u03a8(x, \u03b6) \u2265\u03b1}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq5",
+        "latex": "\\zeta^+_\\alpha(x)=\\inf\\{\\zeta\\;|\\;\\Psi(x,\\zeta)>\\alpha\\},",
+        "role": "metric",
+        "variables": [
+          "\\zeta^+_\\alpha(x)",
+          "\\Psi(x,\\zeta)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (6)",
+            "quote": "\u03b6+\u03b1(x) = inf{\u03b6 | \u03a8(x, \u03b6) > \u03b1}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq6",
+        "latex": "\\Psi_\\alpha(x,\\zeta)=\\begin{cases}0&\\text{for }\\zeta<\\zeta_\\alpha(x),\\\\[\\Psi(x,\\zeta)-\\alpha]/[1-\\alpha]&\\text{for }\\zeta\\ge\\zeta_\\alpha(x).\\end{cases}",
+        "role": "transform",
+        "variables": [
+          "\\Psi_\\alpha(x,\\zeta)",
+          "\\Psi(x,\\zeta)",
+          "\\zeta_\\alpha(x)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (8)",
+            "quote": "\u03a8\u03b1(x, \u03b6) = [\u03a8(x, \u03b6) \u2212\u03b1]/[1 \u2212\u03b1] for \u03b6 \u2265\u03b6\u03b1(x).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq7",
+        "latex": "\\phi^+_\\alpha(x)=E\\{f(x,y)\\;|\\;f(x,y)>\\zeta_\\alpha(x)\\},",
+        "role": "metric",
+        "variables": [
+          "\\phi^+_\\alpha(x)",
+          "f(x,y)",
+          "\\zeta_\\alpha(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "equation (10)",
+            "quote": "\u03c6+\u03b1(x) = E{f(x, y) | f(x, y) > \u03b6\u03b1(x)},",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq8",
+        "latex": "\\phi^-_\\alpha(x)=E\\{f(x,y)\\;|\\;f(x,y)\\ge\\zeta_\\alpha(x)\\},",
+        "role": "metric",
+        "variables": [
+          "\\phi^-_\\alpha(x)",
+          "f(x,y)",
+          "\\zeta_\\alpha(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "equation (11)",
+            "quote": "\u03c6\u2212\u03b1(x) = E{f(x, y) | f(x, y) \u2265\u03b6\u03b1(x)}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq9",
+        "latex": "\\lambda_\\alpha(x)=\\frac{\\Psi(x,\\zeta_\\alpha(x))-\\alpha}{1-\\alpha},",
+        "role": "transform",
+        "variables": [
+          "\\lambda_\\alpha(x)",
+          "\\Psi(x,\\zeta_\\alpha(x))",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Proposition 6 / equation (20)",
+            "quote": "\u03bb\u03b1(x) = [\u03a8(x, \u03b6\u03b1(x)) \u2212\u03b1]/[1 \u2212\u03b1] \u2208[0, 1].",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq10",
+        "latex": "\\phi_\\alpha(x)=\\lambda_\\alpha(x)\\zeta_\\alpha(x)+[1-\\lambda_\\alpha(x)]\\phi^+_\\alpha(x),",
+        "role": "metric",
+        "variables": [
+          "\\phi_\\alpha(x)",
+          "\\lambda_\\alpha(x)",
+          "\\zeta_\\alpha(x)",
+          "\\phi^+_\\alpha(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Proposition 6 / equation (21)",
+            "quote": "\u03c6\u03b1(x) = \u03bb\u03b1(x)\u03b6\u03b1(x) + [1 \u2212\u03bb\u03b1(x)] \u03c6+\u03b1(x).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq11",
+        "latex": "\\zeta_\\alpha(x)=z_{k_\\alpha},",
+        "role": "model",
+        "variables": [
+          "\\zeta_\\alpha(x)",
+          "z_{k_\\alpha}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "scenario model: finite support z1<...<zN"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 / equation (24)",
+            "quote": "\u03b6\u03b1(x) = zk\u03b1,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq12",
+        "latex": "\\phi_\\alpha(x)=\\frac{1}{1-\\alpha}\\sum_{k=k_\\alpha}^N p_k z_k,",
+        "role": "model",
+        "variables": [
+          "\\phi_\\alpha(x)",
+          "p_k",
+          "z_k",
+          "k_\\alpha",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "scenario model: finite support z1<...<zN"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 / displayed formula",
+            "quote": "\u03c6\u03b1(x) = (1/(1 \u2212\u03b1)) \u03a3_{k=k\u03b1}^N (pk zk) + ...",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq13",
+        "latex": "F_\\alpha(x,\\zeta)=\\zeta+\\frac{1}{1-\\alpha}E\\bigl[ f(x,y)-\\zeta \\bigr]_+,",
+        "role": "loss",
+        "variables": [
+          "F_\\alpha(x,\\zeta)",
+          "\\zeta",
+          "f(x,y)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "equation (27)",
+            "quote": "F\u03b1(x, \u03b6) = \u03b6 + 1/(1 \u2212\u03b1)E [f(x, y) \u2212\u03b6]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq14",
+        "latex": "\\phi_\\alpha(x)=\\min_{\\zeta} F_\\alpha(x,\\zeta),",
+        "role": "estimator",
+        "variables": [
+          "\\phi_\\alpha(x)",
+          "F_\\alpha(x,\\zeta)",
+          "\\zeta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "equation (28)",
+            "quote": "\u03c6\u03b1(x) = min\u03b6 F\u03b1(x, \u03b6)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq15",
+        "latex": "\\zeta_\\alpha(x)=\\text{lower endpoint of }\\arg\\min_{\\zeta} F_\\alpha(x,\\zeta),\\\\\\phi_\\alpha(x)=F_\\alpha(x,\\zeta_\\alpha(x)),",
+        "role": "derivation_step",
+        "variables": [
+          "\\zeta_\\alpha(x)",
+          "\\phi_\\alpha(x)",
+          "F_\\alpha(x,\\zeta)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Theorem 10 / equations (29)-(30)",
+            "quote": "\u03b6\u03b1(x) = lower endpoint of argmin\u03b6 F\u03b1(x, \u03b6),",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Theorem 10 / equations (29)-(30)",
+            "quote": "\u03c6\u03b1(x) = F\u03b1(x, \u03b6\u03b1(x)).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_replicate_portfolio_with_CVaR",
+        "name": "Portfolio replication with CVaR constraint (in-sample and out-of-sample evaluation)",
+        "purpose": "Construct a replicating portfolio x to track an index I while controlling large relative deviations via a CVaR constraint and evaluate in-sample and out-of-sample performance.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Select instruments Sj to use for replication and collect historical price series It and ptj for t = 1,\u2026,T (in-sample) and out-of-sample period.",
+            "inputs": [
+              "instrument prices It for index I",
+              "instrument prices ptj for candidate instruments Sj",
+              "selection of instruments Sj"
+            ],
+            "outputs": [
+              "in-sample price series",
+              "out-of-sample price series"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "historical prices available for chosen in-sample and out-of-sample intervals"
+            ],
+            "evidence": [
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "section 5 (Example)",
+                "quote": "Suppose we want to replicate an instrument I (e.g. the S&P100 index) using certain other instruments Sj, j = 1, . . . , n.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Define loss function as relative shortfall f(x,p) = (\u03b8It \u2212 \u03a3_j ptj xj)/\u03b8It and set objective g(x) as average absolute relative deviation (1/T) \u03a3_t |f(x,pt)| to be minimized.",
+            "inputs": [
+              "decision vector x (holdings)",
+              "price vectors pt"
+            ],
+            "outputs": [
+              "objective g(x) value"
+            ],
+            "parameters": [
+              "\u03b8 = \u03bd / IT (number of units of index at T)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "equations (52) and (53)",
+                "quote": "f(x, p) = (\u03b8It \u2212 \u03a3_j ptj xj)/\u03b8It",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "equation (53)",
+                "quote": "minimize g(x) = 1/T \u03a3_{t=1}^T |f(x, p_t)|",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Impose CVaR constraint \u03c6\u03b1(x) \u2264 \u03c9 (at confidence level \u03b1) on the loss f(x,p) to limit large deviations.",
+            "inputs": [
+              "confidence level \u03b1",
+              "tolerance \u03c9"
+            ],
+            "outputs": [
+              "feasible set for x"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 21,
+                "locator": "equation (46)",
+                "quote": "minimize g(x) over x \u2208X satisfying \u03c6\u03b1i(x) \u2264\u03c9i for i = 1, . . . , l",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Convert CVaR constraint into equivalent form using F\u03b1(x,\u03b6) and auxiliary variables \u03b7 (linearization) to obtain a convex (linear when f linear) optimization problem and solve jointly for x and \u03b6.",
+            "inputs": [
+              "F\u03b1(x,\u03b6) formulation",
+              "auxiliary variables \u03b7_t"
+            ],
+            "outputs": [
+              "optimal (x*, \u03b6*)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "f(x,p) linear in x to obtain LP",
+              "availability of LP solver"
+            ],
+            "evidence": [
+              {
+                "page_printed": "22",
+                "page_pdf": 22,
+                "locator": "conversion paragraph and equations (50)-(51)",
+                "quote": "The constraint F\u03b1i(x, \u03b6i) \u2264\u03c9i ... by introducing additional variables \u03b7ik",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "24",
+                "page_pdf": 24,
+                "locator": "implementation paragraph",
+                "quote": "Calculations for this example were conducted using LP solver of CPLEX package.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Perform in-sample optimization (stage 1) using historical in-sample data to obtain x* and \u03b6*.",
+            "inputs": [
+              "in-sample price series",
+              "optimization model"
+            ],
+            "outputs": [
+              "in-sample optimal portfolio x* and \u03b6*",
+              "in-sample objective value"
+            ],
+            "parameters": [
+              "in-sample period length T"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "Stage 1 (in-sample calculations)",
+                "quote": "Stage 1 (in-sample calculations): the problem (53)\u2013(56) was solved using in-sample historical",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "paragraph",
+                "quote": "For the in-sample calculations, we used the closing prices for 600 days",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Evaluate out-of-sample performance (stage 2) by applying x* to out-of-sample data and computing objective and CVaR.",
+            "inputs": [
+              "out-of-sample price series",
+              "x*"
+            ],
+            "outputs": [
+              "out-of-sample objective value",
+              "out-of-sample CVaR"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "out-of-sample price series immediately following in-sample period"
+            ],
+            "evidence": [
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "Stage 2 (out-of-sample calculations)",
+                "quote": "Stage 2 (out-of-sample calculations): replicating properties of the portfolio were verified by using the out-of-sample historical data",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "23",
+                "page_pdf": 23,
+                "locator": "paragraph",
+                "quote": "For the out-of-sample calculations we considered 100 days",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Analyze results varying \u03c9 to observe tradeoff between in-sample objective deterioration and out-of-sample CVaR improvement; report VaR, CVaR, CVaR\u2212 and CVaR+ at optimal x* when needed.",
+            "inputs": [
+              "range of \u03c9 values"
+            ],
+            "outputs": [
+              "table of in-sample and out-of-sample objective and CVaR",
+              "VaR and CVaR components at x*"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "25",
+                "page_pdf": 25,
+                "locator": "Table 1 and paragraphs",
+                "quote": "We solved the replication problem ... for several values of the risk-tolerance level \u03c9 in the CVaR constraint (\u03c9 was varied from 0.02 to 0.001).",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "25",
+                "page_pdf": 25,
+                "locator": "paragraph",
+                "quote": "To verify our optimization result at the optimal portfolio x*, we manually calculated: VaR=0.001538627671, CVaR = 0.005",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "section 5 (Example)",
+            "quote": "Suppose we want to replicate an instrument I (e.g. the S&P100 index) using certain other instruments Sj, j = 1, . . . , n.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "\u03b1 (confidence level)",
+        "value": null,
+        "unit": null,
+        "range": "(0, 1)",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "paragraph 2 (General Concept of CVaR)",
+            "quote": "We consider a confidence level \u03b1 \u2208(0, 1), which in applications would be something like \u03b1 = .95 or \u03b1 = .99.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "paragraph",
+            "quote": "The confidence level in CVaR constraint (56) was taken to be \u03b1 = 0.9,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03c9 (CVaR tolerance)",
+        "value": null,
+        "unit": null,
+        "range": "experimentally varied 0.02 to 0.001",
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph and Table 1",
+            "quote": "\u03c9 was varied from 0.02 to 0.001",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.02 0.71778 2.73131 4.88654",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "T (in-sample days)",
+        "value": 600,
+        "unit": "days",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "paragraph (Stage 1)",
+            "quote": "For the in-sample calculations, we used the closing prices for 600 days",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "out-of-sample period length",
+        "value": 100,
+        "unit": "days",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "paragraph (Stage 2)",
+            "quote": "For the out-of-sample calculations we considered 100 days",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03b6* (optimal \u03b6 at x*)",
+        "value": "0.001538627671",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "at optimal portfolio x* in experiment with \u03c9 = 0.005"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "At \u03c9 = 0.005 and the optimal portfolio point x*, we got \u03b6*= 0.001538627671",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "VaR at x*",
+        "value": "0.001538627671",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "at the optimal portfolio x* in the \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "To verify our optimization result at the optimal portfolio x*, we manually calculated: VaR=0.001538627671,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "CVaR at x*",
+        "value": "0.005",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "at the optimal portfolio x* in the \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "To verify our optimization result at the optimal portfolio x*, we manually calculated: ... CVaR = 0.005",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "CVaR\u2212 at x*",
+        "value": "0.004592779726",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "computed manually at x* in the \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "CVaR\u2212= 0.004592779726,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "CVaR+ at x*",
+        "value": "0.005384596925",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "computed manually at x* in the \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "CVaR+=0.005384596925.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Probability mass at VaR point (count)",
+        "value": "14/600",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "at optimal x* in \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "In this case the probability of the VaR point itself is 14/600,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Probability of exceeding VaR (count)",
+        "value": "54/600",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "at optimal x* in \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "the probability of exceeding the level \u03c9 VaR, i.e, the probability of the interval (\u03b6\u03b1(x*), \u221e), was 1 \u2212\u03a8(x*, \u03b6\u03b1(x*)) = 54/600",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03bb\u03b1(x*) (atom-splitting weight)",
+        "value": "0.1",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "x",
+            "operator": "==",
+            "value": "x*",
+            "free_text": "computed at optimal x* in \u03c9 = 0.005 experiment"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "paragraph",
+            "quote": "\u03bb\u03b1(x*) = [\u03a8(x*, \u03b6\u03b1(x*)) \u2212\u03b1]/[1 \u2212\u03b1] = [546/600 \u22120.9]/[1 \u22120.9] = 0.1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "CVaR",
+        "comparator": "<=",
+        "threshold": "\u03c9",
+        "unit": null,
+        "condition": "feasibility constraint in optimization",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "equation (46)",
+            "quote": "minimize g(x) over x \u2208X satisfying \u03c6\u03b1i(x) \u2264\u03c9i for i = 1, . . . , l",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "in-sample objective (average absolute relative deviation)",
+        "value": "0.71778",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.02; in-sample period 600 days",
+        "dataset_ref": "Table 1 (in-sample 600 days)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.02 0.71778 2.73131 4.88654",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample objective (average absolute relative deviation)",
+        "value": "2.73131",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.02; out-of-sample period 100 days",
+        "dataset_ref": "Table 1 (out-of-sample 100 days)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.02 0.71778 2.73131 4.88654",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample CVaR",
+        "value": "4.88654",
+        "unit": "%",
+        "condition": "CVaR constraint \u03c9=0.02; \u03b1=0.9; out-of-sample period 100 days",
+        "dataset_ref": "Table 1 (out-of-sample CVaR)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.02 0.71778 2.73131 4.88654",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "in-sample objective (average absolute relative deviation)",
+        "value": "0.82502",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.01; in-sample period 600 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.01 0.82502 1.64654 3.88691",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample objective (average absolute relative deviation)",
+        "value": "1.64654",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.01; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.01 0.82502 1.64654 3.88691",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample CVaR",
+        "value": "3.88691",
+        "unit": "%",
+        "condition": "CVaR constraint \u03c9=0.01; \u03b1=0.9; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.01 0.82502 1.64654 3.88691",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "in-sample objective (average absolute relative deviation)",
+        "value": "1.11391",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.005; in-sample period 600 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.005 1.11391 0.85858 2.62559",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample objective (average absolute relative deviation)",
+        "value": "0.85858",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.005; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.005 1.11391 0.85858 2.62559",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample CVaR",
+        "value": "2.62559",
+        "unit": "%",
+        "condition": "CVaR constraint \u03c9=0.005; \u03b1=0.9; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.005 1.11391 0.85858 2.62559",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "in-sample objective (average absolute relative deviation)",
+        "value": "1.28004",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.003; in-sample period 600 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.003 1.28004 0.78896 2.16996",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample objective (average absolute relative deviation)",
+        "value": "0.78896",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.003; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.003 1.28004 0.78896 2.16996",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample CVaR",
+        "value": "2.16996",
+        "unit": "%",
+        "condition": "CVaR constraint \u03c9=0.003; \u03b1=0.9; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.003 1.28004 0.78896 2.16996",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "in-sample objective (average absolute relative deviation)",
+        "value": "1.48124",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.001; in-sample period 600 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.001 1.48124 0.80078 1.88564",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample objective (average absolute relative deviation)",
+        "value": "0.80078",
+        "unit": null,
+        "condition": "CVaR constraint \u03c9=0.001; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.001 1.48124 0.80078 1.88564",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "out-of-sample CVaR",
+        "value": "1.88564",
+        "unit": "%",
+        "condition": "CVaR constraint \u03c9=0.001; \u03b1=0.9; out-of-sample period 100 days",
+        "dataset_ref": "Table 1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 100,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "Table 1",
+            "quote": "0.001 1.48124 0.80078 1.88564",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "VaR at optimal portfolio x*",
+        "value": "0.001538627671",
+        "unit": null,
+        "condition": "at \u03c9=0.005; in-sample optimum x*",
+        "dataset_ref": "in-sample optimization result",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph with manual calculation",
+            "quote": "VaR=0.001538627671,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR at optimal portfolio x*",
+        "value": "0.005",
+        "unit": null,
+        "condition": "at \u03c9=0.005; in-sample optimum x*",
+        "dataset_ref": "in-sample optimization result",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph with manual calculation",
+            "quote": "CVaR = 0.005",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR\u2212 at optimal portfolio x*",
+        "value": "0.004592779726",
+        "unit": null,
+        "condition": "at \u03c9=0.005; in-sample optimum x*",
+        "dataset_ref": "manual calculation in text",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph with manual calculation",
+            "quote": "CVaR\u2212= 0.004592779726,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR+ at optimal portfolio x*",
+        "value": "0.005384596925",
+        "unit": null,
+        "condition": "at \u03c9=0.005; in-sample optimum x*",
+        "dataset_ref": "manual calculation in text",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph with manual calculation",
+            "quote": "CVaR+=0.005384596925.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "probability mass at VaR point",
+        "value": "14/600",
+        "unit": null,
+        "condition": "at optimal portfolio x*; in-sample data",
+        "dataset_ref": "manual calculation in text",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "paragraph discussing VaR probability",
+            "quote": "the probability of the VaR point itself is 14/600,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "probability of exceeding VaR (1\u2212\u03a8)",
+        "value": "54/600",
+        "unit": null,
+        "condition": "at optimal portfolio x*; in-sample data; \u03b1=0.9",
+        "dataset_ref": "manual calculation in text",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "manual calculation",
+            "quote": "1 - \u03a8(x*, \u03b6\u03b1(x*)) = 54/600 < 1 - \u03b1,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "\u03bb\u03b1(x*) computed value",
+        "value": "0.1",
+        "unit": null,
+        "condition": "\u03bb\u03b1(x*) = [\u03a8(x*, \u03b6\u03b1(x*)) \u2212 \u03b1]/[1 \u2212 \u03b1] with \u03a8(x*, \u03b6\u03b1(x*)) = 546/600 and \u03b1=0.9",
+        "dataset_ref": "manual calculation in text",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 600,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "manual calculation",
+            "quote": "\u03bb\u03b1(x*) = [546/600 \u22120.9]/[1 \u22120.9] = 0.1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "CVaR-constrained replication (smaller \u03c9)",
+        "method_b": "less constrained / no CVaR constraint (larger \u03c9)",
+        "metric": "out-of-sample CVaR",
+        "outcome": "decrease in out-of-sample CVaR as \u03c9 decreases",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph starting \"Out-of-sample calculations\"",
+            "quote": "the CVaR calculated in the out-of-sample region decreases when value of \u03c9 decreases",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "in-sample objective",
+        "method_b": "out-of-sample objective",
+        "metric": "average absolute relative deviation",
+        "outcome": "in-sample objective increases while out-of-sample objective can decrease when imposing CVaR constraint",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "p.25",
+            "page_pdf": 25,
+            "locator": "paragraph beginning \"In-sample calculations\"",
+            "quote": "decreasing the value of \u03c9 causes an increase in the value of objective function in in-sample region",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "p.26",
+            "page_pdf": 26,
+            "locator": "paragraph beginning \"Out-of-sample calculations\"",
+            "quote": "we improved both in-sample and the out-of-sample \"large deviations\" by imposing the constraint (56).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The random vector y is governed by a probability measure P on Y (a Borel measure) that is independent of x.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2 opening",
+            "quote": "we suppose the random vector y is governed by a probability measure P on Y (a Borel measure) that is independent of x.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "making the technical assumptions that f(x, y) is continuous in x and measurable in y, and that E{|f(x, y)|} < \u221e for each x \u2208X.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2 distribution assumptions",
+            "quote": "making the technical assumptions that f(x, y) is continuous in x and measurable in y, and that E{|f(x, y)|} < \u221e for each x \u2208X.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The confidence level \u03b1 is chosen in the open interval (0,1).",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2 (confidence level)",
+            "quote": "We consider a confidence level \u03b1 \u2208(0, 1), which in applications would be something like \u03b1 = .95 or \u03b1 = .99.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Presence of probability atoms (discreteness) at the VaR value \u03b6\u03b1(x).",
+        "effect": "CVaR+ and CVaR\u2212 are not coherent when such probability atoms exist, while CVaR (as defined) remains coherent.",
+        "detection_signal": "A jump/atom at \u03b6\u03b1(x): \u03a8(x,\u03b6\u03b1(x)) > \u03a8(x,\u03b6\u03b1(x)\u2212).",
+        "mitigation": "Use CVaR defined via the rescaled tail or minimization formula instead of CVaR+ or CVaR\u2212.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph on coherence",
+            "quote": "CVaR is seen to be a coherent measure of risk in the sense of [6], whereas CVaR+ and CVaR\u2212 are not.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "discussion after Definition 3",
+            "quote": "The subtlety of De\ufb01nition 3 resides in the case where the loss with distribution function \u03a8(x, \u00b7) has a probability atom at \u03b6\u03b1(x),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Value-at-risk (VaR) for general loss distributions with step/atom structure (discreteness).",
+        "effect": "VaR can be discontinuous and unstable with respect to \u03b1 or x, making it numerically unfavorable for optimization.",
+        "detection_signal": "\u03a8(x,\u00b7) is a step function or has vertical gaps/constant segments producing no or many solutions to \u03a8(x,\u03b6)=\u03b1.",
+        "mitigation": "Use CVaR and its minimization formula F\u03b1(x,\u03b6) to preserve convexity and stability.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "paragraph on Figures 1\u20132",
+            "quote": "Observe, for instance, that the situation in Figure 2 entails a discontinuity in the behavior of VaR: a jump is sure to occur if a slightly higher confidence level is demanded.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction paragraph",
+            "quote": "It suffers, however, from being unstable and difficult to work with numerically when losses are not \u201cnormally\u201d distributed",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-10845",
+        "claim_type": "mathematical_property",
+        "statement": "Fundamental minimization formula: \u03c6\u03b1(x) = min_{\u03b6\u2208IR} F\u03b1(x,\u03b6) with F\u03b1(x,\u03b6)= \u03b6 + (1/(1\u2212\u03b1)) E[ (f(x,y)\u2212\u03b6)+ ].",
+        "conditions": [
+          {
+            "variable": "\u03b1",
+            "operator": "in",
+            "value": "(0,1)",
+            "free_text": null
+          },
+          {
+            "variable": "E{|f(x,y)|}",
+            "operator": "<",
+            "value": "\u221e",
+            "free_text": "for each x"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Equation (27)",
+            "quote": "F\u03b1(x, \u03b6) = \u03b6 + 1/(1 \u2212\u03b1)E [f(x, y) \u2212\u03b6]+.",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Equation (28)",
+            "quote": "\u03c6\u03b1(x) = min\u03b6 F\u03b1(x, \u03b6)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute F\u03b1(x,\u03b6)=\u03b6 + (1/(1\u2212\u03b1))E[(f(x,y)\u2212\u03b6)+] and minimize over \u03b6 to obtain \u03c6\u03b1(x)."
+      },
+      {
+        "claim_key": "C-20173",
+        "claim_type": "mathematical_property",
+        "statement": "\u03b6\u03b1(x) belongs to argmin_\u03b6 F\u03b1(x,\u03b6); the argmin is a nonempty closed bounded interval whose lower and upper endpoints are \u03b6\u03b1(x) and \u03b6^+_\u03b1(x).",
+        "conditions": [
+          {
+            "variable": "\u03b1",
+            "operator": "in",
+            "value": "(0,1)",
+            "free_text": null
+          },
+          {
+            "variable": "E{|f(x,y)|}",
+            "operator": "<",
+            "value": "\u221e",
+            "free_text": "for each x"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Theorem 10 statements",
+            "quote": "\u03b6\u03b1(x) = lower endpoint of argmin\u03b6 F\u03b1(x, \u03b6), \u03b6+_\u03b1(x) = upper endpoint of argmin\u03b6 F\u03b1(x, \u03b6),",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Equation (30)",
+            "quote": "\u03b6\u03b1(x) \u2208argmin\u03b6 F\u03b1(x, \u03b6), \u03c6\u03b1(x) = F\u03b1(x, \u03b6\u03b1(x)).",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Minimize F\u03b1 in \u03b6; the minimizing interval yields \u03b6\u03b1(x) and \u03b6^+_\u03b1(x)."
+      },
+      {
+        "claim_key": "C-35621",
+        "claim_type": "mathematical_property",
+        "statement": "CVaR is a weighted average: \u03c6\u03b1(x) = \u03bb\u03b1(x) \u03b6\u03b1(x) + (1\u2212\u03bb\u03b1(x)) \u03c6^+_\u03b1(x) with \u03bb\u03b1(x) = [\u03a8(x,\u03b6\u03b1(x)) \u2212 \u03b1]/[1\u2212\u03b1] \u2208 [0,1].",
+        "conditions": [
+          {
+            "variable": "\u03b1",
+            "operator": "in",
+            "value": "(0,1)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Proposition 6 equation (20)",
+            "quote": "\u03bb\u03b1(x) = [\u03a8(x, \u03b6\u03b1(x)) \u2212\u03b1]/[1 \u2212\u03b1] \u2208[0, 1].",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Proposition 6 formula",
+            "quote": "\u03c6\u03b1(x) = \u03bb\u03b1(x)\u03b6\u03b1(x) + [1 \u2212\u03bb\u03b1(x)] \u03c6+\u03b1(x).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute \u03bb\u03b1 from \u03a8 at \u03b6\u03b1(x) then combine VaR and \u03c6^+ accordingly."
+      },
+      {
+        "claim_key": "C-48902",
+        "claim_type": "mathematical_property",
+        "statement": "For finite-support (scenario) loss distributions with ordered losses z1<...<zN and probabilities pk, \u03b6\u03b1(x)=z_{k\u03b1} where cumulative probability to k\u03b1 reaches \u2265\u03b1; \u03c6\u03b1(x)= (1/(1\u2212\u03b1)) \u03a3_{k=k\u03b1}^N p_k z_k.",
+        "conditions": [
+          {
+            "variable": "scenario model",
+            "operator": "is",
+            "value": "finite support with pk>0",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 equation (24)",
+            "quote": "\u03b6\u03b1(x) = zk\u03b1,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Proposition 8 displayed formula",
+            "quote": "\u03c6\u03b1(x) = 1/(1 \u2212\u03b1) \u03a3_{k=k\u03b1}^N pk zk",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Order losses, find smallest k with cumulative pk \u2265 \u03b1, compute tail weighted sum normalized by 1\u2212\u03b1."
+      },
+      {
+        "claim_key": "C-51764",
+        "claim_type": "mathematical_property",
+        "statement": "If f(x,y) is convex in x then \u03c6\u03b1(x) is convex in x; if f is sublinear in x then \u03c6\u03b1 is sublinear.",
+        "conditions": [
+          {
+            "variable": "f(x,y)",
+            "operator": "is",
+            "value": "convex in x OR sublinear in x",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Corollary 11",
+            "quote": "If f(x, y) is convex with respect to x, then \u03c6\u03b1(x) is convex with respect to x as well.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Corollary 11 second sentence",
+            "quote": "Likewise, if f(x, y) is sublinear with respect to x, then \u03c6\u03b1(x) is sublinear with respect to x.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Verify convexity or sublinearity of f in x to infer same property for \u03c6\u03b1."
+      },
+      {
+        "claim_key": "C-60920",
+        "claim_type": "mathematical_property",
+        "statement": "\u03b1-CVaR (as defined) is a coherent risk measure for linear losses f(x,y)=\u03a3_j x_j f_j(y): it satisfies subadditivity, positive homogeneity, translation for constants, and monotonicity.",
+        "conditions": [
+          {
+            "variable": "f(x,y)",
+            "operator": "is",
+            "value": "linear in x: f(x,y)=x1 f1(y)+...+xn fn(y)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Corollary 12 opening",
+            "quote": "On the basis of De\ufb01nition 3, \u03b1-CVaR is a coherent risk measure:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Corollary 12 property example",
+            "quote": "\u03c6\u03b1(x) = c when f(x, y) \u2261c",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "For linear f, verify CVaR satisfies coherence axioms (subadditivity etc.)."
+      },
+      {
+        "claim_key": "C-71447",
+        "claim_type": "procedure_hint",
+        "statement": "Minimizing \u03c6\u03b1(x) over x\u2208X is equivalent to minimizing F\u03b1(x,\u03b6) over (x,\u03b6)\u2208X\u00d7IR; a minimizer (x*,\u03b6*) of F\u03b1 yields x* minimizing \u03c6\u03b1 and \u03c6\u03b1(x*)=F\u03b1(x*,\u03b6*).",
+        "conditions": [
+          {
+            "variable": "X",
+            "operator": "any",
+            "value": "decision set X",
+            "free_text": null
+          },
+          {
+            "variable": "f(x,y)",
+            "operator": "is",
+            "value": "convex in x for convex-programming guarantees",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Theorem 14 statement",
+            "quote": "Minimizing \u03c6\u03b1(x) with respect to x \u2208X is equivalent to minimizing F\u03b1(x, \u03b6) over (x, \u03b6) \u2208X \u00d7 IR",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Corollary 15 statement",
+            "quote": "If (x\u2217, \u03b6\u2217) minimizes F\u03b1 over X\u00d7IR, then x\u2217 minimizes \u03c6\u03b1 over X",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Formulate joint minimization of F\u03b1 in (x,\u03b6) and solve (convex program or LP in discrete case) to obtain x*."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-10845",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The minimization formula for CVaR is a mathematical property not directly measured by the vocabulary; the cross-validated \u0394E00 variable is unrelated, so this link is weak.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-48902",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "The scenario-model CVaR formula concerns finite-support loss distributions, and no vocabulary id covers discrete-scenario CVaR computation.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-60920",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "Coherence of CVaR for linear losses has no matching vocabulary id in the closed list.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-71447",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "The equivalence of CVaR minimization with joint minimization over (x,zeta) has no matching vocabulary id.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-51764",
+        "target_id": null,
+        "relation": "refines",
+        "rationale": "Convexity and sublinearity preservation has no matching vocabulary id in the closed list.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-71447"
+        ],
+        "rule_sketch": "Only if f(x,y) is convex in x, minimize F_alpha(x,zeta) jointly over (x,zeta) in X x IR; then x* minimizes phi_alpha over X.",
+        "scope": "Convex-in-x loss with decision set X; the source's convexity condition is stated, though the source does not state a numeric threshold.",
+        "notes": "No numeric threshold is present, so this is a condition-based sketch only. The source gives alpha=0.9 and omega values from 0.02 to 0.001 as experimental settings, not as rule thresholds."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "cvar_confidence_alpha",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "The source defines alpha in (0,1) as the CVaR confidence level, and no vocabulary id covers this."
+      },
+      {
+        "name": "cvar_tolerance_omega",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source varies the CVaR constraint tolerance omega, which has no vocabulary id."
+      },
+      {
+        "name": "in_sample_objective_mean_abs_rel_deviation",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source reports average absolute relative deviation in-sample and out-of-sample, with no matching id."
+      },
+      {
+        "name": "out_of_sample_cvar_percent",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source reports out-of-sample CVaR in percent, but the closed list only covers CVaR for model-calibration contexts."
+      }
+    ],
+    "operational_summary": "SRC-000015 is a journal article that derives fundamental properties of CVaR for loss distributions with discreteness and gives computational formulas and LP-based optimization. Claims cover a minimization formula for CVaR, the VaR-tail weighting relation, scenario-model CVaR formulas, convexity preservation, and coherence for linear losses. The procedure replicates the S&P100 index with 30 stocks using 600 in-sample and 100 out-of-sample days, with CVaR confidence alpha=0.9 and tolerance omega varied from 0.02 to 0.001. Reported results include out-of-sample objective and CVaR per omega in a table, and manually computed VaR, CVaR, CVaR-, and CVaR+ at one optimum. The closed vocabulary covers calibration-pipeline variables and does not match this portfolio-optimization context, so most links are null or weak."
+  }
+}

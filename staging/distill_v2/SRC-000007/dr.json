@@ -1,0 +1,4675 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000007",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Standard linear color correction can fail when illumination intensity varies across a color chart, because the captured RGBs contain a shading profile that does not match the reference XYZ measurements.",
+      "evidence": [
+        {
+          "page_printed": "232",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "this approach fails at times when the intensity of the light varies across the chart.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The color correction matrix and illumination variation can be jointly estimated from a single color-chart image using an alternating least-squares procedure.",
+      "evidence": [
+        {
+          "page_printed": "232",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "we present an alternative color correction algorithm that simultaneously estimates the intensity variation and the 3 3 3 transformation matrix from a single image of a color chart.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "232",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "We show that the color correction problem, that is, \ufb01nding the 33 3 correction matrix, can be solved using a simple alternating least-squares procedure.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Linear mapping from camera or scanner RGB responses to XYZ tristimulus values.",
+      "Color-chart images affected by nonuniform illumination.",
+      "Synthetic experiments using Xrite SG and Macbeth DC chart reflectances.",
+      "Real-image experiments using a Nikon D5100 camera and Macbeth color checker images."
+    ],
+    "scope_out": [
+      "The reported experiments involve linear color correction only.",
+      "The method does not require access to XYZ measurements made under the particular scene illumination; the reference XYZ values are measured under standard illumination."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Sony DXC-930 camera sensor sensitivities",
+          "details": "Sensor sensitivities were used in the synthetic experiments to integrate spectral data.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "we used the Sony DXC-930 camera sensor sensitivities23 to integrate the spectral data from two surface reflectance datasets.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Nikon D5100 camera",
+          "details": "Used to capture two Macbeth color checker images in a VeriVide cabinet.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "We used Nikon D5100 camera to capture two images of the Macbeth color checker placed in the VeriVide cabinet and lit by the D65 metamer illuminant.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Gretag Macbeth SpectroEye spectrophotometer",
+          "details": "Used to measure the XYZ tristimulus values of each color patch.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "The XYZ tristimulus values of each color patch were measured using a Gretag Macbeth SpectroEye spectrophotometer.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Xrite SG color checker",
+          "details": "The synthetic SG dataset comprised 96 reflectances, excluding border patches.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "The first dataset comprised 96 reflectances of the Xrite SG color checker (border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth DC color checker",
+          "details": "The synthetic DC dataset contained 180 patches, excluding border patches.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "the second dataset contained 180 patches of the Macbeth DC color checker (again border patches were excluded).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth color checker",
+          "details": "Used for the two real-camera test images.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "two images of the Macbeth color checker placed in the VeriVide cabinet",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Gray chart",
+          "details": "An additional gray-chart image was captured at the same location as the color checker to represent the real intensity variation.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "an additional image of the gray chart (positioned at the same location as the color checker) was also taken to represent the real intensity variation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D65 illuminant",
+          "details": "Used for integrating camera sensor sensitivities and color matching functions in the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "we integrated the Sony sensor sensitivities and the color matching functions under D65 illuminant24",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "D65 metamer illuminant",
+          "details": "Used to illuminate the real Macbeth color checker images in the VeriVide cabinet.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "lit by the D65 metamer illuminant.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthetic nonuniform shading fields",
+          "details": "Twenty shading fields were generated for each reflectance dataset by randomly varying the center and spread of a normal distribution; the shading-field ratio ranged between 1.7 and 13.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "Those shading fields were generated by randomly varying a center and spread of the normal distribution.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "237",
+              "page_pdf": 6,
+              "locator": "Experiments and Results",
+              "quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Spectral integration",
+          "details": "Synthetic camera RGB responses and corresponding XYZs were produced from sensor sensitivities, color matching functions, and reflectance data using 31 spectral channels from 400\u2013700 nm sampled every 10 nm.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Color-patch XYZ measurement",
+          "details": "XYZ tristimulus values were measured for each color patch with the Gretag Macbeth SpectroEye spectrophotometer.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "The XYZ tristimulus values of each color patch were measured using a Gretag Macbeth SpectroEye spectrophotometer.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Gray-chart shading correction",
+          "details": "Real color-chart RGBs were divided by corresponding gray-chart intensity values to produce the ground-truth image.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "Dividing the color chart RGBs by the corresponding intensity values from the gray chart produces the ground truth image",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Synthetic Xrite SG reflectance dataset",
+          "details": "Contained 96 reflectances of the Xrite SG color checker, with border patches excluded.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "The first dataset comprised 96 reflectances of the Xrite SG color checker (border patches excluded)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthetic Macbeth DC reflectance dataset",
+          "details": "Contained 180 Macbeth DC color checker patches, with border patches excluded.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "the second dataset contained 180 patches of the Macbeth DC color checker (again border patches were excluded).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthetic shaded-image datasets",
+          "details": "Each of the two reflectance datasets was used to generate 20 color-checker images with nonuniform illumination.",
+          "evidence": [
+            {
+              "page_printed": "236",
+              "page_pdf": 5,
+              "locator": "Experiments and Results",
+              "quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "237",
+              "page_pdf": 6,
+              "locator": "Experiments and Results",
+              "quote": "obtaining 2 3 20 images of the color checker with nonuniform lighting.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Real-camera test-image dataset",
+          "details": "Contained two Macbeth color checker images: test image 1 with shading ratio 14 and test image 2 with shading ratio 2.5.",
+          "evidence": [
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "We call the two images: test image 1 (with a strong shading gradient-shading ratio of 14",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "238",
+              "page_pdf": 7,
+              "locator": "Experiments and Results",
+              "quote": "test image 2 (with a smoother shading, shading ratio of 2.5).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Uniform-lighting ground-truth images",
+          "details": "The two color-checker images before application of synthetic shading fields were used as ground truth in the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "237",
+              "page_pdf": 6,
+              "locator": "Experiments and Results",
+              "quote": "These two images were also used as the ground truth in our experiments",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Matlab fminsearch",
+          "details": "Mentioned as an example of a standard search algorithm used for the Funt and Bastani angular-error minimization method.",
+          "evidence": [
+            {
+              "page_printed": "234",
+              "page_pdf": 3,
+              "locator": "Background",
+              "quote": "standard search algorithms (e.g., Matlab\u2019s fminsearch20).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "color correction",
+        "definition_quote": "Color correction is the process by which device RGBs are mapped to a device independent space",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Color correction is the process by which device RGBs are mapped to a device independent space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "linear color correction",
+        "definition_quote": "A linear mapping from RGB to XYZ is achieved through a 3 3 3 linear transformation matrix M.",
+        "scope": "RGB-to-XYZ mapping",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "A linear mapping from RGB to XYZ is achieved through a 3 3 3 linear transformation matrix M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "shading correction",
+        "definition_quote": "Each element of the diagonal matrix models a shading correction for one of the patches of the color chart",
+        "scope": "Diagonal matrix D",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (3) discussion",
+            "quote": "Each element of the diagonal matrix models a shading correction for one of the patches of the color chart",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "alternating least squares",
+        "definition_quote": "Here, we solve for M by keeping D fixed and then solve for D given M.",
+        "scope": "Joint estimation of color-correction and shading matrices",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "Here, we solve for M by keeping D fixed and then solve for D given M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "2D Discrete Cosine Transform basis functions",
+        "definition_quote": "We show that shading can be modelled by the 2D Discrete Cosine Transform (DCT) basis functions.",
+        "scope": "Shading-field model",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "We show that shading can be modelled by the 2D Discrete Cosine Transform (DCT) basis functions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "shading matrix",
+        "definition_quote": "J is the E 3 F shading matrix (reciprocal of the shading field) representing the E 3 F image of intensity variation across the scene",
+        "scope": "Algorithm 2",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "J is the E 3 F shading matrix (reciprocal of the shading field) representing the E 3 F image of intensity variation across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "DCT basis weight",
+        "definition_quote": "wk is a scalar representing its corresponding weight.",
+        "scope": "Weight of the kth DCT basis",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "wk is a scalar representing its corresponding weight.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "shading ratio",
+        "definition_quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7 and 13",
+        "scope": "Synthetic shading fields",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic-data experiments",
+            "quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7 and 13.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CIELAB DE error",
+        "definition_quote": "For each color correction matrix M, we calculated the mean, median and max DE in the CIELab color space",
+        "scope": "Color-correction evaluation",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic-data experiments",
+            "quote": "For each color correction matrix M, we calculated the mean, median and max DE in the CIELab color space",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "P",
+        "meaning": "Set of raw linear camera or scanner RGB responses for N color patches",
+        "dimension": "N \u00d7 3",
+        "unit": null,
+        "convention": "Rows represent color patches; stated as a matrix",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Equation (1) definitions",
+            "quote": "P is a N 3 3 set of raw linear camera (or scanner) RGB responses for N color patches",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q",
+        "meaning": "Matrix of corresponding XYZ triplets",
+        "dimension": "N \u00d7 3",
+        "unit": null,
+        "convention": "Rows correspond to color patches; stated as a matrix",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Equation (1) definitions",
+            "quote": "Q is the corresponding N 3 3 matrix of corresponding XYZ triplets",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "Linear transformation or color-correction matrix mapping RGB to XYZ",
+        "dimension": "3 \u00d7 3",
+        "unit": null,
+        "convention": "Matrix",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "A linear mapping from RGB to XYZ is achieved through a 3 3 3 linear transformation matrix M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Number of color patches",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Equation (1) definitions",
+            "quote": "P is a N 3 3 set of raw linear camera (or scanner) RGB responses for N color patches",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "Diagonal matrix modelling a shading correction for each color-chart patch",
+        "dimension": "N \u00d7 N",
+        "unit": null,
+        "convention": "Diagonal matrix; premultiplication scales rows of P",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (3) discussion",
+            "quote": "Here, D denotes an N 3 N diagonal matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d_{jj}",
+        "meaning": "jth diagonal element of D",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Diagonal element",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1, Equation (8)",
+            "quote": "djj 5",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "p_j",
+        "meaning": "jth row of P^{k-1}",
+        "dimension": "1 \u00d7 3 row vector",
+        "unit": null,
+        "convention": "Row vector",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1",
+            "quote": "pj and qj represent the jth row of Pk21 and Q",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_j",
+        "meaning": "jth row of Q",
+        "dimension": "1 \u00d7 3 row vector",
+        "unit": null,
+        "convention": "Row vector",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1",
+            "quote": "pj and qj represent the jth row of Pk21 and Q",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "j",
+        "meaning": "Patch-row index",
+        "dimension": "scalar; j = 1, ..., N",
+        "unit": null,
+        "convention": "Row index",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1, Equation (8)",
+            "quote": "j 51; . . . ; N;",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "Iteration index",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Superscript denotes iteration number",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 introduction",
+            "quote": "Pk denotes matrix P after iteration k and P0 is the initial matrix P.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P^+",
+        "meaning": "Moore\u2013Penrose pseudo-inverse of P",
+        "dimension": "3 \u00d7 N for P \u2208 R^{N\u00d73}",
+        "unit": null,
+        "convention": "Pseudo-inverse",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (4) discussion",
+            "quote": "where P1 denotes the Moore-Penrose pseudo-inverse15",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P^t",
+        "meaning": "Transpose of matrix P",
+        "dimension": "3 \u00d7 N for P \u2208 R^{N\u00d73}",
+        "unit": null,
+        "convention": "Matrix transpose",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (4) discussion",
+            "quote": "and t the matrix transpose.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P^k",
+        "meaning": "Matrix P after iteration k",
+        "dimension": "N \u00d7 3",
+        "unit": null,
+        "convention": "Iteration superscript",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 introduction",
+            "quote": "Pk denotes matrix P after iteration k and P0 is the initial matrix P.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P^0",
+        "meaning": "Initial matrix P",
+        "dimension": "N \u00d7 3",
+        "unit": null,
+        "convention": "Iteration superscript",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 introduction",
+            "quote": "Pk denotes matrix P after iteration k and P0 is the initial matrix P.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J",
+        "meaning": "Shading matrix, reciprocal of the shading field, representing the image of intensity variation",
+        "dimension": "E \u00d7 F",
+        "unit": null,
+        "convention": "Matrix/image",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "J is the E 3 F shading matrix (reciprocal of the shading field) representing the E 3 F image of intensity variation across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E",
+        "meaning": "First dimension of the shading image",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Image dimension",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "representing the E 3 F image of intensity variation across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "F",
+        "meaning": "Second dimension of the shading image",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Image dimension",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "representing the E 3 F image of intensity variation across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "Number of 2-D DCT basis functions",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "K is the number of 2-D DCT basis functions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G_k",
+        "meaning": " kth E \u00d7 F DCT basis",
+        "dimension": "E \u00d7 F",
+        "unit": null,
+        "convention": "Image/matrix",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "Gk represents the kth, E 3 F DCT basis",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w_k",
+        "meaning": "Scalar weight corresponding to G_k",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11) discussion",
+            "quote": "wk is a scalar representing its corresponding weight.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "Color-chart image",
+        "dimension": "E \u00d7 F image with three color channels",
+        "unit": null,
+        "convention": "Pixel-indexed image",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 definitions",
+            "quote": "P is a N 3 3 matrix containing RGB values averaged over the center area of each patch in the color chart image R.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_i",
+        "meaning": "Three-dimensional row vector of RGBs at pixel i",
+        "dimension": "1 \u00d7 3",
+        "unit": null,
+        "convention": "Row vector",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 definitions",
+            "quote": "Let Ri denote a three dimensional row vector of RGBs at ith pixel of the color chart image R",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J_i",
+        "meaning": "Intensity value at the corresponding pixel in J",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Pixel value",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 definitions",
+            "quote": "Ji is the intensity value of the corresponding pixel in matrix J",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_i^k",
+        "meaning": "RGB row vector at pixel i after iteration k",
+        "dimension": "1 \u00d7 3",
+        "unit": null,
+        "convention": "Row vector; iteration superscript",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2, step 3, Equation (13)",
+            "quote": "Rk i 5R0 i M;",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R_i^0",
+        "meaning": "Initial RGB row vector at pixel i",
+        "dimension": "1 \u00d7 3",
+        "unit": null,
+        "convention": "Row vector; initial iteration",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2, step 3, Equation (13)",
+            "quote": "Rk i 5R0 i M;",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "H_j",
+        "meaning": "N \u00d7 K matrix of average ratio-image pixel values for color channel j",
+        "dimension": "N \u00d7 K",
+        "unit": null,
+        "convention": "Matrix",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "We place these average pixel values into the N 3 K matrix Hj.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "H",
+        "meaning": "Matrix formed by stacking H_red, H_green, and H_blue",
+        "dimension": "3N \u00d7 K",
+        "unit": null,
+        "convention": "Block-stacked matrix",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "We form the 3N 3 K matrix H by stacking matrices Hj for all three color channels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u",
+        "meaning": "Column vector formed from X, Y, and Z tristimulus-value columns",
+        "dimension": "3N elements",
+        "unit": null,
+        "convention": "Column vector",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "Similarly, we form the column vector u with 3N elements",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "DCT basis-weight vector calculated by least-squares regression",
+        "dimension": "K-vector",
+        "unit": null,
+        "convention": "Column vector",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix, Equation (A2)",
+            "quote": "The K-vector w can be calculated using least squares regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "Column vector of X tristimulus values",
+        "dimension": "N \u00d7 1",
+        "unit": null,
+        "convention": "Column vector",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "where X; Y, and Z denote the column vectors of the tristimulus value matrix Q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "Column vector of Y tristimulus values",
+        "dimension": "N \u00d7 1",
+        "unit": null,
+        "convention": "Column vector",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "where X; Y, and Z denote the column vectors of the tristimulus value matrix Q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "Column vector of Z tristimulus values",
+        "dimension": "N \u00d7 1",
+        "unit": null,
+        "convention": "Column vector",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "where X; Y, and Z denote the column vectors of the tristimulus value matrix Q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_j",
+        "meaning": "jth color channel of the reference chart image",
+        "dimension": "E \u00d7 F image",
+        "unit": null,
+        "convention": "Image channel",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "Let Rj denote the jth color channel of the reference chart image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R^{k-1}",
+        "meaning": "Color-chart image from the preceding iteration",
+        "dimension": "E \u00d7 F image with three color channels",
+        "unit": null,
+        "convention": "Iteration superscript",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2, step 1",
+            "quote": "Update J (from Rk21 and DCT basis G) by determining",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "PM=Q",
+        "role": "model",
+        "variables": [
+          "P",
+          "M",
+          "Q"
+        ],
+        "dimensions": "(N\u00d73)(3\u00d73)=N\u00d73",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Equation (1)",
+            "quote": "PM 5 Q",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "\\min_M \\lVert PM-Q\\rVert",
+        "role": "loss",
+        "variables": [
+          "P",
+          "M",
+          "Q"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "RGBs are measured in the same lighting and viewing geometry as the reference XYZs."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Equation (2)",
+            "quote": "Min MkPM 2Qk",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\min_{D,M}\\lVert DPM-Q\\rVert",
+        "role": "loss",
+        "variables": [
+          "D",
+          "P",
+          "M",
+          "Q"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (3)",
+            "quote": "Min D;M kDPM 2Qk:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "M=P^{+}Q,\\qquad P^{+}=(P^{t}P)^{-1}P^{t}",
+        "role": "estimator",
+        "variables": [
+          "M",
+          "P^{+}",
+          "Q",
+          "P^{t}",
+          "P"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The system is over-determined."
+        ],
+        "convention": "P^{+} denotes the Moore-Penrose pseudo-inverse and t denotes matrix transpose.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Equation (4)",
+            "quote": "M5P1Q; P15\u00bdPtP\ufffd21Pt",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\lVert PM\\rVert=\\lVert Q\\rVert",
+        "role": "constraint",
+        "variables": [
+          "P",
+          "M",
+          "Q"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Exposure changes, such as an RGB becoming darker, are considered."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "kPM 2 kQ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\min_M\\sum_i \\operatorname{angle}([PM]_i,Q_i)",
+        "role": "loss",
+        "variables": [
+          "M",
+          "P",
+          "Q",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": "The angle is between mapped RGBs and known XYZ values.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Equation (6)",
+            "quote": "X angle \u00f0 PM",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "D=\\begin{bmatrix}d_{11}&\\cdots&0\\\\\\vdots&\\ddots&\\vdots\\\\0&\\cdots&d_{NN}\\end{bmatrix}",
+        "role": "model",
+        "variables": [
+          "D",
+          "d_{jj}"
+        ],
+        "dimensions": "N\u00d7N",
+        "assumptions": [
+          "D is diagonal."
+        ],
+        "convention": "Diagonal matrix",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1, Equation (7)",
+            "quote": "d11 \ufffd\ufffd\ufffd 0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "d_{jj}=\\frac{p_jq_j^T}{\\lVert p_j\\rVert^2},\\qquad j=1,\\ldots,N",
+        "role": "estimator",
+        "variables": [
+          "d_{jj}",
+          "p_j",
+          "q_j",
+          "j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "D is the optimal diagonal transform in a least-squares sense between P^{k-1} and Q."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 1, Equation (8)",
+            "quote": "pj:qTj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "M=(DP^{0})^{+}Q",
+        "role": "estimator",
+        "variables": [
+          "M",
+          "D",
+          "P^{0}",
+          "Q"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 2, Equation (9)",
+            "quote": "M5\u00f0DP 0\u00de1Q",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "P^{k}=P^{0}M",
+        "role": "transform",
+        "variables": [
+          "P^{k}",
+          "P^{0}",
+          "M"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1, step 3, Equation (10)",
+            "quote": "Pk5P0M",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "J=\\sum_{k=1}^{K}w_kG_k",
+        "role": "model",
+        "variables": [
+          "J",
+          "K",
+          "w_k",
+          "G_k",
+          "k"
+        ],
+        "dimensions": "E\u00d7F",
+        "assumptions": [
+          "The shading field is modelled as a linear combination of 2-D DCT basis functions."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11)",
+            "quote": "J5 wkGk;",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "M=(P^{k})^{+}Q",
+        "role": "estimator",
+        "variables": [
+          "M",
+          "P^{k}",
+          "Q"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2, step 2c, Equation (12)",
+            "quote": "M5\u00f0Pk\u00de1Q:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "R_i^{k}=R_i^{0}M,\\qquad i=1,\\ldots,E\\times F",
+        "role": "transform",
+        "variables": [
+          "R_i^{k}",
+          "R_i^{0}",
+          "M",
+          "i",
+          "E",
+          "F"
+        ],
+        "dimensions": "1\u00d73",
+        "assumptions": [],
+        "convention": "R_i is a three-dimensional row vector.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2, step 3, Equation (13)",
+            "quote": "Rk i 5R0 i M;",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(A1)",
+        "latex": "H=\\begin{bmatrix}H_{red}\\\\H_{green}\\\\H_{blue}\\end{bmatrix},\\qquad u=\\begin{bmatrix}X\\\\Y\\\\Z\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "H",
+          "H_{red}",
+          "H_{green}",
+          "H_{blue}",
+          "u",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "dimensions": "H: 3N\u00d7K; u: 3N\u00d71",
+        "assumptions": [],
+        "convention": "Column stacking",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix, Equation (A1)",
+            "quote": "H5 Hred Hgreen Hblue",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(A2)",
+        "latex": "w=H^{+}u",
+        "role": "estimator",
+        "variables": [
+          "w",
+          "H^{+}",
+          "u"
+        ],
+        "dimensions": "w: K-vector",
+        "assumptions": [
+          "The K-vector is calculated using least-squares regression."
+        ],
+        "convention": "H^{+} denotes the pseudo-inverse as used in Equation (4).",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix, Equation (A2)",
+            "quote": "w5H1u:",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-ALS-DIAGONAL",
+        "name": "Alternating least-squares color correction with a diagonal shading matrix",
+        "purpose": "Jointly estimate a diagonal intensity-correction matrix and a color-correction matrix from a color-chart image.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Initialize P0 as the initial RGB matrix and update the diagonal matrix D. For each patch j, calculate djj from the corresponding rows of Pk\u22121 and Q.",
+            "inputs": [
+              "Pk\u22121",
+              "Q"
+            ],
+            "outputs": [
+              "D"
+            ],
+            "parameters": [
+              "djj = pj\u00b7qjT / ||pj||2",
+              "j = 1, \u2026, N"
+            ],
+            "preconditions": [
+              "P0 is the initial matrix P."
+            ],
+            "evidence": [
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Algorithm 1, steps 1 and Equation (8)",
+                "quote": "where pj and qj represent the jth row of Pk21 and Q",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Equation (8)",
+                "quote": "djj 5 pj:qTj / kpjk2 ; j 51; . . . ; N;",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Update the color-correction matrix M using the pseudoinverse of DP0 multiplied by Q.",
+            "inputs": [
+              "D",
+              "P0",
+              "Q"
+            ],
+            "outputs": [
+              "M"
+            ],
+            "parameters": [
+              "M = (DP0)1Q"
+            ],
+            "preconditions": [
+              "D has been updated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Algorithm 1, step 2, Equation (9)",
+                "quote": "M5\u00f0DP 0\u00de1Q :",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Update the RGB matrix Pk by multiplying the initial matrix P0 by M.",
+            "inputs": [
+              "P0",
+              "M"
+            ],
+            "outputs": [
+              "Pk"
+            ],
+            "parameters": [
+              "Pk = P0M"
+            ],
+            "preconditions": [
+              "M has been updated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Algorithm 1, step 3, Equation (10)",
+                "quote": "Pk5P0M:",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Repeat the update steps until convergence.",
+            "inputs": [
+              "D",
+              "M",
+              "Pk"
+            ],
+            "outputs": [
+              "Converged D and M"
+            ],
+            "parameters": [
+              "About 15 iterations usually suffice"
+            ],
+            "preconditions": [
+              "Steps 1\u20133 have been completed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Algorithm 1, step 4",
+                "quote": "Repeat steps 2\u20134 until convergence.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "234",
+                "page_pdf": 3,
+                "locator": "Algorithm 1 discussion",
+                "quote": "Usually, about 15 iterations of the algorithm suffice to produce a stable solution for matrices D and M.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "Here, we solve for M by keeping D fixed and then solve for D given M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-ALS-DCT",
+        "name": "Alternating least-squares color correction with a 2-D DCT shading model",
+        "purpose": "Estimate a smooth shading field and a color-correction matrix using a linear combination of 2-D DCT basis images.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Represent the shading matrix J as a weighted sum of K two-dimensional DCT basis matrices.",
+            "inputs": [
+              "DCT basis matrices Gk",
+              "Weights wk"
+            ],
+            "outputs": [
+              "J"
+            ],
+            "parameters": [
+              "J = \u03a3k=1K wkGk",
+              "J is E \u00d7 F",
+              "K is the number of 2-D DCT basis functions"
+            ],
+            "preconditions": [
+              "The DCT basis images are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Equation (11)",
+                "quote": "J5 X K k51 wkGk;",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Equation (11) discussion",
+                "quote": "J is the E 3 F shading matrix",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Update J from the current image Rk\u22121 and the selected DCT basis functions.",
+            "inputs": [
+              "Rk\u22121",
+              "DCT basis G"
+            ],
+            "outputs": [
+              "J"
+            ],
+            "parameters": [
+              "The number of DCT basis functions is selected before the update."
+            ],
+            "preconditions": [
+              "Rk\u22121 and the DCT basis are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2, step 1",
+                "quote": "Update J (from Rk21 and DCT basis G)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Correct the current image by pixel-by-pixel multiplication of J and Rk\u22121, then calculate Pk as the average RGB for each color patch.",
+            "inputs": [
+              "J",
+              "Rk\u22121"
+            ],
+            "outputs": [
+              "Rk",
+              "Pk"
+            ],
+            "parameters": [
+              "Rk = J*Rk\u22121",
+              "Pk is the average RGB for each color patch"
+            ],
+            "preconditions": [
+              "J has been updated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2, step 2a\u2013b",
+                "quote": "Update R, Rk J*R k21 where * denotes pixel by pixel multiplication.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2, step 2b",
+                "quote": "Update P; P k average RGB for each color patch in Rk.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Update M using the pseudoinverse of the current patch-average RGB matrix Pk and Q.",
+            "inputs": [
+              "Pk",
+              "Q"
+            ],
+            "outputs": [
+              "M"
+            ],
+            "parameters": [
+              "M = (Pk)1Q"
+            ],
+            "preconditions": [
+              "Pk has been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2, step 2c, Equation (12)",
+                "quote": "M5\u00f0Pk\u00de1Q:",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Update every pixel row Ri of the image using the initial image R0 and M.",
+            "inputs": [
+              "R0",
+              "M"
+            ],
+            "outputs": [
+              "Rk"
+            ],
+            "parameters": [
+              "Rki = R0iM",
+              "i = 1, \u2026, E \u00d7 F"
+            ],
+            "preconditions": [
+              "M has been updated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2, step 3, Equation (13)",
+                "quote": "Rk i 5R0 i M; i 51; . . . ; E 3 F:",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Repeat the update steps until convergence, using the stated least-squares error-difference criterion.",
+            "inputs": [
+              "Rk",
+              "J",
+              "M"
+            ],
+            "outputs": [
+              "Converged J and M"
+            ],
+            "parameters": [
+              "About 15 iterations for 21 DCT basis",
+              "Convergence is indicated when the mean least-squares error difference is less than 0.5 DE values"
+            ],
+            "preconditions": [
+              "Steps 1\u20135 have been completed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2 discussion",
+                "quote": "Empirically, we found that this algorithm converges in about 15 iterations (for 21 DCT basis)",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "235",
+                "page_pdf": 4,
+                "locator": "Algorithm 2 discussion",
+                "quote": "less than a very small amount (0.5 DE values) then we indicate convergence.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Shading-field model",
+            "quote": "The shading field is smooth and therefore we can suspect that it can be modelled using relatively few DCT basis.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-DCT-WEIGHTS",
+        "name": "Calculation of DCT basis weights",
+        "purpose": "Calculate the DCT basis-weight vector w by least-squares regression.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "For each of the three color channels, form ratio images by dividing the reference-channel image Rj by each basis image Gk.",
+            "inputs": [
+              "Rj",
+              "G1, \u2026, GK"
+            ],
+            "outputs": [
+              "Ratio images Rj/G1, \u2026, Rj/GK"
+            ],
+            "parameters": [
+              "j = 1, 2, 3",
+              "k = 1, \u2026, K"
+            ],
+            "preconditions": [
+              "The reference chart image and K basis images are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Appendix",
+                "quote": "for each of the three color channels, we calculate K images as the following ratios: i.e., Rj=G1, Rj=G2, . . . , Rj=GK.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Average the ratio-image pixel values at the N color-chart patch locations and place the averages into Hj.",
+            "inputs": [
+              "Ratio images",
+              "N patch locations"
+            ],
+            "outputs": [
+              "Hj"
+            ],
+            "parameters": [
+              "Hj is N \u00d7 K"
+            ],
+            "preconditions": [
+              "The ratio images have been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Appendix",
+                "quote": "we calculate the average pixel values at the N locations of the color chart patches.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Appendix",
+                "quote": "We place these average pixel values into the N 3 K matrix Hj.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Stack the three channel matrices Hj to form H and stack the X, Y, and Z tristimulus column vectors to form u.",
+            "inputs": [
+              "Hred, Hgreen, Hblue",
+              "X, Y, Z"
+            ],
+            "outputs": [
+              "H",
+              "u"
+            ],
+            "parameters": [
+              "H is 3N \u00d7 K",
+              "u has 3N elements"
+            ],
+            "preconditions": [
+              "Hj has been formed for all three channels."
+            ],
+            "evidence": [
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Appendix",
+                "quote": "We form the 3N 3 K matrix H by stacking matrices Hj for all three color channels.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Appendix",
+                "quote": "Similarly, we form the column vector u with 3N elements",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Calculate the K-vector w by least-squares regression.",
+            "inputs": [
+              "H",
+              "u"
+            ],
+            "outputs": [
+              "w"
+            ],
+            "parameters": [
+              "w = H1u"
+            ],
+            "preconditions": [
+              "H and u have been formed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "242",
+                "page_pdf": 11,
+                "locator": "Equation (A2)",
+                "quote": "w5H1u:",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "242",
+            "page_pdf": 11,
+            "locator": "Appendix",
+            "quote": "The K-vector w can be calculated using least squares regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-EXPERIMENTS",
+        "name": "Synthetic and real-image evaluation procedure",
+        "purpose": "Compare alternating least-squares color correction with standard linear correction and angle minimization under synthetic and camera-captured nonuniform illumination.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "For synthetic data, integrate Sony DXC-930 sensor sensitivities and color-matching functions under D65 illuminant to produce RGB and XYZ datasets.",
+            "inputs": [
+              "Sony DXC-930 sensor sensitivities",
+              "Two surface-reflectance datasets",
+              "D65 illuminant"
+            ],
+            "outputs": [
+              "RGB and XYZ datasets"
+            ],
+            "parameters": [
+              "96 reflectances in the Xrite SG dataset",
+              "180 patches in the Macbeth DC dataset",
+              "31 spectral channels",
+              "400\u2013700 nm sampled every 10 nm"
+            ],
+            "preconditions": [
+              "Border patches are excluded."
+            ],
+            "evidence": [
+              {
+                "page_printed": "236",
+                "page_pdf": 5,
+                "locator": "Experiments and Results",
+                "quote": "For each of the two datasets, we integrated the Sony sensor sensitivities and the color matching functions under D65 illuminant",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "236",
+                "page_pdf": 5,
+                "locator": "Experiments and Results",
+                "quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Generate synthetic shading fields by randomly varying the center and spread of a normal distribution, and apply each shading field to the color-checker images.",
+            "inputs": [
+              "SG and DC color-checker images",
+              "Randomly generated shading fields"
+            ],
+            "outputs": [
+              "Nonuniformly illuminated color-checker images"
+            ],
+            "parameters": [
+              "20 synthetic shading fields for each dataset",
+              "Shading-ratio range from 1.7 to 13"
+            ],
+            "preconditions": [
+              "The RGB and XYZ datasets have been generated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "236",
+                "page_pdf": 5,
+                "locator": "Experiments and Results",
+                "quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "236",
+                "page_pdf": 5,
+                "locator": "Experiments and Results",
+                "quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7 and 13.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate color-correction matrices using standard linear color correction, the Funt and Bastani method, ALS with a diagonal matrix, and ALS-DCT, then test the matrices on uniform-lighting ground-truth images.",
+            "inputs": [
+              "Nonuniformly illuminated color-checker images",
+              "Uniform-lighting images"
+            ],
+            "outputs": [
+              "Color-correction matrices",
+              "CIELAB color errors"
+            ],
+            "parameters": [
+              "ALS-DCT basis counts: 1, 3, 6, 10, 15, 21",
+              "Mean, median, and maximum DE in CIELAB"
+            ],
+            "preconditions": [
+              "The uniform-lighting images are available as ground truth."
+            ],
+            "evidence": [
+              {
+                "page_printed": "237",
+                "page_pdf": 6,
+                "locator": "Synthetic experiment",
+                "quote": "Then, for each of these 2 3 20 color checker images, we calculated the color correction matrices using standard linear color correction, Funt and Bastani method and our two alternating least squares methods.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "237",
+                "page_pdf": 6,
+                "locator": "Synthetic experiment",
+                "quote": "For each color correction matrix M, we calculated the mean, median and max DE in the CIELab color space",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "For real-image data, capture Macbeth color-checker images with a Nikon D5100 in a VeriVide cabinet under D65 metamer illumination, capture a gray chart at the same location, and divide the color-chart RGBs by the corresponding gray-chart intensity values to obtain the ground-truth image.",
+            "inputs": [
+              "Nikon D5100",
+              "Macbeth color checker",
+              "Gray chart",
+              "D65 metamer illuminant"
+            ],
+            "outputs": [
+              "Two test images",
+              "Ground-truth images"
+            ],
+            "parameters": [
+              "Test image 1 shading ratio: 14",
+              "Test image 2 shading ratio: 2.5"
+            ],
+            "preconditions": [
+              "The gray chart is positioned at the same location as the color checker.",
+              "Light fall-off around image edges is ignored."
+            ],
+            "evidence": [
+              {
+                "page_printed": "238",
+                "page_pdf": 7,
+                "locator": "Real-image experiment",
+                "quote": "We used Nikon D5100 camera to capture two images of the Macbeth color checker placed in the VeriVide cabinet and lit by the D65 metamer illuminant.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "238",
+                "page_pdf": 7,
+                "locator": "Real-image experiment",
+                "quote": "test image 1 (with a strong shading gradient-shading ratio of 14",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "238",
+                "page_pdf": 7,
+                "locator": "Real-image experiment",
+                "quote": "test image 2 (with a smoother shading, shading ratio of 2.5).",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "238",
+                "page_pdf": 7,
+                "locator": "Real-image experiment",
+                "quote": "Dividing the color chart RGBs by the corresponding intensity values from the gray chart produces the ground truth image",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Measure the XYZ tristimulus values of each color patch with a Gretag Macbeth SpectroEye spectrophotometer and map camera responses to XYZ using the evaluated algorithms.",
+            "inputs": [
+              "Camera responses",
+              "Measured XYZ tristimulus values"
+            ],
+            "outputs": [
+              "Color-correction results"
+            ],
+            "parameters": [
+              "Measurements are under uniform illumination of D65"
+            ],
+            "preconditions": [
+              "The color-chart images and gray-chart images have been captured."
+            ],
+            "evidence": [
+              {
+                "page_printed": "238",
+                "page_pdf": 7,
+                "locator": "Real-image experiment footnote",
+                "quote": "This provides measurements under uniform illumination of D65 for each of the color patches.",
+                "quote_kind": "footnote"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "We compared the performance of our proposed algorithms with the standard linear color correction and Funt and Bastani method in both synthetic and real data experiments.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Typical ALS iteration count",
+        "value": "about 15",
+        "unit": "iterations",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Algorithm 1 produces a stable solution for matrices D and M"
+          }
+        ],
+        "rationale_quote": "Usually, about 15 iterations of the algorithm suffice to produce a stable solution for matrices D and M.",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 discussion",
+            "quote": "Usually, about 15 iterations of the algorithm suffice to produce a stable solution for matrices D and M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ALS-DCT iteration count",
+        "value": "about 15",
+        "unit": "iterations",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "DCT basis count",
+            "operator": "==",
+            "value": "21",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Empirically, we found that this algorithm converges in about 15 iterations (for 21 DCT basis)",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "Empirically, we found that this algorithm converges in about 15 iterations (for 21 DCT basis)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Convergence error difference",
+        "value": "0.5",
+        "unit": "DE values",
+        "range": "< 0.5",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Mean least-squares error difference between iterations"
+          }
+        ],
+        "rationale_quote": "less than a very small amount (0.5 DE values) then we indicate convergence.",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "less than a very small amount (0.5 DE values) then we indicate convergence.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "DCT basis count used for synthetic comparison",
+        "value": "1, 3, 6, 10, 15, 21",
+        "unit": "basis functions",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "ALS-DCT synthetic experiment"
+          }
+        ],
+        "rationale_quote": "the actual numbers of basis were chosen according to the DCT zigzag pattern of 1, 3, 6, 10, 15, and 21",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic experiment",
+            "quote": "the actual numbers of basis were chosen according to the DCT zigzag pattern of 1, 3, 6, 10, 15, and 21",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Preferred DCT basis count",
+        "value": "15",
+        "unit": "basis functions",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Modeling the shading field"
+          }
+        ],
+        "rationale_quote": "We have shown that 15 DCT basis suffice to model the shading field.",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Conclusions",
+            "quote": "We have shown that 15 DCT basis suffice to model the shading field.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Practical DCT basis count",
+        "value": "21",
+        "unit": "DCT coefficients",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Real application when no information is available on the shading profile"
+          }
+        ],
+        "rationale_quote": "For practical purposes, we believe 21 DCT coefficients suffice.",
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Discussion of DCT coefficient selection",
+            "quote": "For practical purposes, we believe 21 DCT coefficients suffice.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Alternative DCT basis count",
+        "value": "10",
+        "unit": "basis functions",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Practical color-correction performance"
+          }
+        ],
+        "rationale_quote": "We found 10 basis functions supported very good color correction performance.",
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Discussion of shading ratios",
+            "quote": "We found 10 basis functions supported very good color correction performance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic spectral channels",
+        "value": "31",
+        "unit": "spectral channels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Synthetic spectral calculations"
+          }
+        ],
+        "rationale_quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral sampling interval",
+        "value": "10",
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Synthetic spectral calculations over 400\u2013700 nm"
+          }
+        ],
+        "rationale_quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "400\u2013700 nm sampled every 10 nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic spectral range",
+        "value": "400\u2013700",
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Synthetic spectral calculations"
+          }
+        ],
+        "rationale_quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "400\u2013700 nm sampled every 10 nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic shading-field count",
+        "value": "20",
+        "unit": "shading fields per dataset",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Each of the two synthetic datasets"
+          }
+        ],
+        "rationale_quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic shading ratio",
+        "value": "1.7 to 13",
+        "unit": null,
+        "range": "1.7 to 13",
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Synthetic shading fields; ratio of maximum pixel value to minimum value"
+          }
+        ],
+        "rationale_quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7 and 13.",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7 and 13.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "SG dataset size",
+        "value": "96",
+        "unit": "reflectances",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Xrite SG color checker dataset; border patches excluded"
+          }
+        ],
+        "rationale_quote": "The first dataset comprised 96 reflectances of the Xrite SG color checker (border patches excluded)",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "The first dataset comprised 96 reflectances of the Xrite SG color checker",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "DC dataset size",
+        "value": "180",
+        "unit": "patches",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Macbeth DC color checker dataset; border patches excluded"
+          }
+        ],
+        "rationale_quote": "the second dataset contained 180 patches of the Macbeth DC color checker",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "the second dataset contained 180 patches of the Macbeth DC color checker",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real test image 1 shading ratio",
+        "value": "14",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Strong shading gradient caused by partially blocking the light in the light cabinet"
+          }
+        ],
+        "rationale_quote": "test image 1 (with a strong shading gradient-shading ratio of 14 produced by partially blocking the light",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Real-image experiment",
+            "quote": "test image 1 (with a strong shading gradient-shading ratio of 14 produced by partially blocking the light",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real test image 2 shading ratio",
+        "value": "2.5",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Smoother shading"
+          }
+        ],
+        "rationale_quote": "test image 2 (with a smoother shading, shading ratio of 2.5).",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Real-image experiment",
+            "quote": "test image 2 (with a smoother shading, shading ratio of 2.5).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real-image illuminant",
+        "value": "D65",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Camera-captured Macbeth color-checker images"
+          }
+        ],
+        "rationale_quote": "lit by the D65 metamer illuminant.",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Real-image experiment",
+            "quote": "lit by the D65 metamer illuminant.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-C-001",
+        "modality": "should",
+        "text_quote": "The latter should be the favourite as it incorporates the constraint on the intensity field smoothness",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Comparison of diagonal-matrix ALS and DCT basis decomposition"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Conclusions",
+            "quote": "The latter should be the favourite as it incorporates the constraint on the intensity field smoothness",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Mean least-squares error difference between iterations",
+        "comparator": "<",
+        "threshold": "0.5",
+        "unit": "DE values",
+        "condition": "ALS-DCT convergence is indicated",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "less than a very small amount (0.5 DE values) then we indicate convergence.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 5.4, 3.9, 38; DC chart: 4.3, 2.5, 53",
+        "unit": "DE*ab",
+        "condition": "Least squares; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, Least squares row",
+            "quote": "Least squares 5.4 3.9 38 4.3 2.5 53",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 4.2, 2.2, 25; DC chart: 3.1, 2.2, 25",
+        "unit": "DE*ab",
+        "condition": "Angle minimization; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, Angle minimization row",
+            "quote": "Angle minimization 4.2 2.2 25 3.1 2.2 25",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 3.7, 2.8, 17; DC chart: 2.9, 1.9, 23",
+        "unit": "DE*ab",
+        "condition": "ALS-Diagonal matrix; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-Diagonal matrix row",
+            "quote": "ALS-Diagonal matrix 3.7 2.8 17 2.9 1.9 23",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 5.4, 3.9, 38; DC chart: 4.3, 2.5, 53",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 1 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 1 Basis row",
+            "quote": "1 Basis 5.4 3.9 38 4.3 2.5 53",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 4.9, 3.7, 27; DC chart: 4.0, 2.2, 54",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 3 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 3 Basis row",
+            "quote": "3 Basis 4.9 3.7 27 4.0 2.2 54",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 4.1, 3.0, 22; DC chart: 3.1, 1.6, 25",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 6 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 6 Basis row",
+            "quote": "6 Basis 4.1 3.0 22 3.1 1.6 25",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 4.0, 2.9, 19; DC chart: 3.0, 1.6, 24",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 10 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 10 Basis row",
+            "quote": "10 Basis 4.0 2.9 19 3.0 1.6 24",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 3.7, 2.7, 18; DC chart: 2.9, 1.6, 23",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 15 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 15 Basis row",
+            "quote": "15 Basis 3.7 2.7 18 2.9 1.6 23",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 3.7, 2.7, 18; DC chart: 2.9, 1.6, 22",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 21 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 21 Basis row",
+            "quote": "21 Basis 3.7 2.7 18 2.9 1.6 22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 3.7, 2.7, 18; DC chart: 2.9, 1.6, 22",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 28 Basis; average over 20 different synthetic shading recoveries; synthetic SG and DC chart images; D65 illuminant",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 28 Basis row",
+            "quote": "28 Basis 3.7 2.7 18 2.9 1.6 22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "SG chart: 3.6, 2.6, 17; DC chart: 2.9, 1.6, 22",
+        "unit": "DE*ab",
+        "condition": "Uniform lighting LSQ; shading field removed; synthetic SG and DC chart images",
+        "dataset_ref": "Table I",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, Uniform lighting LSQ row",
+            "quote": "Uniform lighting LSQ 3.6 2.6 17 2.9 1.6 22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 8.6, 7.2, 25; Test image 2: 4.9, 3.9, 12",
+        "unit": "DE*ab",
+        "condition": "Least squares; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, Least squares row",
+            "quote": "Least squares 8.6 7.2 25 4.9 3.9 12",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.4, 3.9, 7.3; Test image 2: 3.8, 3.6, 8.9",
+        "unit": "DE*ab",
+        "condition": "Angle minimization; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, Angle minimization row",
+            "quote": "Angle minimization 4.4 3.9 7.3 3.8 3.6 8.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.0, 4.2, 7.9; Test image 2: 2.7, 2.9, 5.3",
+        "unit": "DE*ab",
+        "condition": "ALS-Diagonal matrix; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-Diagonal matrix row",
+            "quote": "ALS-Diagonal matrix 4.0 4.2 7.9 2.7 2.9 5.3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 8.6, 7.2, 25; Test image 2: 4.9, 3.9, 12",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 1 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 1 Basis row",
+            "quote": "1 Basis 8.6 7.2 25 4.9 3.9 12",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 5.3, 4.8, 12; Test image 2: 4.2, 4.1, 9.6",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 3 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 3 Basis row",
+            "quote": "3 Basis 5.3 4.8 12 4.2 4.1 9.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.7, 4.6, 8.1; Test image 2: 3.1, 3.1, 5.9",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 6 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 6 Basis row",
+            "quote": "6 Basis 4.7 4.6 8.1 3.1 3.1 5.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.2, 4.5, 7.1; Test image 2: 3.1, 3.1, 6.2",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 10 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 10 Basis row",
+            "quote": "10 Basis 4.2 4.5 7.1 3.1 3.1 6.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.0, 3.7, 7.0; Test image 2: 3.0, 3.1, 5.5",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 15 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 15 Basis row",
+            "quote": "15 Basis 4.0 3.7 7.0 3.0 3.1 5.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.0, 3.7, 7.1; Test image 2: 3.0, 3.3, 4.8",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 21 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 21 Basis row",
+            "quote": "21 Basis 4.0 3.7 7.1 3.0 3.3 4.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 4.0, 3.6, 7.5; Test image 2: 3.0, 3.2, 5.2",
+        "unit": "DE*ab",
+        "condition": "ALS-DCT Basis, 28 Basis; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, ALS-DCT Basis, 28 Basis row",
+            "quote": "28 Basis 4.0 3.6 7.5 3.0 3.2 5.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "value": "Test image 1: 3.1, 3.2, 6.6; Test image 2: 2.8, 3.0, 6.0",
+        "unit": "DE*ab",
+        "condition": "Uniform lighting LSQ; Nikon D5100 camera; Macbeth color checker; D65 metamer illuminant",
+        "dataset_ref": "Table II",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "239",
+            "page_pdf": 8,
+            "locator": "Table II, Uniform lighting LSQ row",
+            "quote": "Uniform lighting LSQ 3.1 3.2 6.6 2.8 3.0 6.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Convergence iterations",
+        "value": "about 15",
+        "unit": "iterations",
+        "condition": "Algorithm 1; matrices D and M; stable solution",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Algorithm 1 discussion",
+            "quote": "Usually, about 15 iterations of the algorithm suffice to produce a stable solution",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Convergence iterations",
+        "value": "about 15",
+        "unit": "iterations",
+        "condition": "Algorithm 2; 21 DCT basis; convergence criterion is a mean least-squares error difference below 0.5 DE values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "Empirically, we found that this algorithm converges in about 15 iterations (for 21 DCT basis)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Convergence threshold",
+        "value": "0.5",
+        "unit": "DE values",
+        "condition": "Mean least-squares error difference between iterations",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "less than a very small amount (0.5 DE values) then we indicate convergence",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Synthetic shading ratio range",
+        "value": "1.7 to 13",
+        "unit": null,
+        "condition": "20 synthetically generated shading fields; ratio of maximum pixel value to minimum value",
+        "dataset_ref": "Synthetic SG and DC chart datasets",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Synthetic-data experiment description",
+            "quote": "The shading fields have the ratio of the maximum pixel value to the minimum value between 1.7",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.9, 22.4; 10-basis: 2.9, 22.2; 3-basis: 3.2, 24.4",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 13; shading ratio 1.8",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 13 row",
+            "quote": "13 1.8 2.9 22.4 2.9 22.2 3.2 24.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.0, 22.4; 10-basis: 2.9, 22.3; 3-basis: 3.1, 21.7",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 8; shading ratio 2.0",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 8 row",
+            "quote": "8 2.0 2.9 22.4 2.9 22.3 3.1 21.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.1, 22.4; 10-basis: 2.9, 22.2; 3-basis: 3.2, 22.9",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 5; shading ratio 2.1",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 5 row",
+            "quote": "5 2.1 2.9 22.4 2.9 22.2 3.2 22.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.1, 22.4; 10-basis: 2.9, 22.2; 3-basis: 3.8, 48.2",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 3; shading ratio 2.1",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 3 row",
+            "quote": "3 2.1 2.9 22.4 2.9 22.0 3.8 48.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.1, 22.4; 10-basis: 3.0, 22.2; 3-basis: 4.0, 55.1",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 11; shading ratio 2.1",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 11 row",
+            "quote": "11 2.1 2.9 22.4 3.0 22.2 4.0 55.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.2, 22.4; 10-basis: 2.9, 22.2; 3-basis: 3.2, 24.4",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 20; shading ratio 2.2",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 20 row",
+            "quote": "20 2.2 2.9 22.4 2.9 22.2 3.2 24.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.6, 22.4; 10-basis: 2.9, 22.4; 3-basis: 3.2, 21.8",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 2; shading ratio 2.6",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 2 row",
+            "quote": "2 2.6 2.9 22.4 2.9 22.4 3.2 21.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.9, 22.5; 10-basis: 3.0, 23.1; 3-basis: 3.4, 22.1",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 6; shading ratio 2.9",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 6 row",
+            "quote": "6 2.9 2.9 22.5 3.0 23.1 3.4 22.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 2.9, 22.3; 10-basis: 3.1, 25.5; 3-basis: 4.9, 92.4",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 9; shading ratio 2.9",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 9 row",
+            "quote": "9 2.9 2.9 22.3 3.1 25.5 4.9 92.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.0, 22.4; 10-basis: 3.2, 27.3; 3-basis: 5.7, 122.2",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 1; shading ratio 3.0",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 1 row",
+            "quote": "1 3.0 2.9 22.4 3.2 27.3 5.7 122.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.1, 22.4; 10-basis: 3.0, 22.2; 3-basis: 3.3, 23.9",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 15; shading ratio 3.1",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 15 row",
+            "quote": "15 3.1 2.9 22.4 3.0 22.2 3.3 23.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.2, 22.5; 10-basis: 3.0, 24.1; 3-basis: 4.2, 52.3",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 16; shading ratio 3.2",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 16 row",
+            "quote": "16 3.2 2.9 22.5 3.0 24.1 4.2 52.3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.3, 22.4; 10-basis: 3.0, 22.5; 3-basis: 5.3, 110.6",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 12; shading ratio 3.3",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 12 row",
+            "quote": "12 3.3 2.9 22.4 3.0 22.5 5.3 110.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.4, 22.4; 10-basis: 3.1, 25.5; 3-basis: 4.9, 90.1",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 4; shading ratio 3.4",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 4 row",
+            "quote": "4 3.4 2.9 22.4 3.1 25.5 4.9 90.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.6, 22.4; 10-basis: 3.2, 27.5; 3-basis: 4.7, 75.2",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 18; shading ratio 3.6",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 18 row",
+            "quote": "18 3.6 2.9 22.4 3.2 27.5 4.7 75.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.6, 22.4; 10-basis: 3.0, 23.7; 3-basis: 5.4, 115.6",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 7; shading ratio 3.6",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 7 row",
+            "quote": "7 3.6 2.9 22.4 3.0 23.7 5.4 115.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 3.9, 22.5; 10-basis: 3.0, 23.0; 3-basis: 3.4, 20.9",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 10; shading ratio 3.9",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 10 row",
+            "quote": "10 3.9 2.9 22.5 3.0 23.0 3.4 20.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 4.6, 22.6; 10-basis: 3.0, 23.3; 3-basis: 3.5, 20.7",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 19; shading ratio 4.6",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 19 row",
+            "quote": "19 4.6 2.9 22.6 3.0 23.3 3.5 20.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 5.0, 22.4; 10-basis: 3.1, 24.8; 3-basis: 3.9, 42.8",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 17; shading ratio 5.0",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 17 row",
+            "quote": "17 5.0 2.9 22.4 3.1 24.8 3.9 42.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean and maximum CIELAB DE*ab",
+        "value": "21-basis: 6.7, 22.4; 10-basis: 3.1, 26.7; 3-basis: 4.6, 69.6",
+        "unit": "DE*ab",
+        "condition": "Synthetic DC chart; gradient label 14; shading ratio 6.7",
+        "dataset_ref": "Table III",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Table III, gradient label 14 row",
+            "quote": "14 6.7 2.9 22.4 3.1 26.7 4.6 69.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "ALS-DCT Basis, 21 Basis",
+        "method_b": "Least squares",
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "outcome": "ALS-DCT with 21 basis functions produced lower values for both SG and DC charts: SG 3.7, 2.7, 18 versus 5.4, 3.9, 38; DC 2.9, 1.6, 22 versus 4.3, 2.5, 53.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic-experiment comparison",
+            "quote": "As the number of DCT basis increases, the results improve",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ALS-Diagonal matrix",
+        "method_b": "Angle minimization",
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "outcome": "ALS-Diagonal matrix produced lower mean values for both charts and similar or lower median and maximum values in Table I.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic-experiment comparison",
+            "quote": "Both alternating least squares methods produce the similar results and both slightly outperform the Funt and Bastani method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ALS-DCT Basis, 21 Basis",
+        "method_b": "ALS-Diagonal matrix",
+        "metric": "Mean, median, and maximum CIELAB DE*ab",
+        "outcome": "The methods produced similar results in the synthetic and camera experiments.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Synthetic-experiment comparison",
+            "quote": "Both alternating least squares methods produce the similar results",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Camera-experiment comparison",
+            "quote": "Both alternating least squares methods provide consistently similar results",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ALS-DCT Basis, 21 Basis",
+        "method_b": "ALS-DCT Basis, 28 Basis",
+        "metric": "CIELAB DE*ab",
+        "outcome": "Increasing the number of DCTs to 28 did not change the camera-experiment results.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Camera-experiment comparison",
+            "quote": "Increasing the number of DCTs to 28 did not change the results.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ALS-DCT Basis, 21 Basis",
+        "method_b": "Uniform lighting LSQ",
+        "metric": "CIELAB DE*ab",
+        "outcome": "ALS-DCT with 21 basis functions approached the performance obtained with the color-correction matrix from the ground-truth image.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Camera-experiment comparison",
+            "quote": "Both alternating least squares methods provide consistently similar results and approach the performance obtained with the color correction matrix obtained from the ground truth.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "21 DCT basis",
+        "method_b": "10 DCT basis",
+        "metric": "CIELAB DE*ab",
+        "outcome": "The increase in performance obtained with 21 rather than 10 basis functions was described as modest for practical purposes.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Table III discussion",
+            "quote": "for practical purposes the increase afforded by 21 as oppose to 10 basis functions is modest.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "21 DCT basis",
+        "method_b": "3 DCT basis",
+        "metric": "CIELAB DE*ab",
+        "outcome": "With fewer DCT coefficients, errors increased particularly for images altered by steep shading profiles.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Table III discussion",
+            "quote": "as the number of DCT coefficients decrease, the errors increase",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Alternating least squares",
+        "method_b": "Angle minimization",
+        "metric": "Computational procedure",
+        "outcome": "The alternating least-squares algorithm was described as much faster than angle minimization.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "This is a much faster algorithm than angle minimization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Alternating least squares",
+        "method_b": "Search algorithms",
+        "metric": "Optimization guarantee",
+        "outcome": "Alternating least squares was described as guaranteed to converge but not guaranteed to find the global optimum; the same global-optimum limitation was stated for searching.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating least-squares discussion",
+            "quote": "alternating least squares is a procedure that is guaranteed to converge.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating least-squares discussion",
+            "quote": "not guaranteed to find the global optimum.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The source states both that 21 DCT coefficients were enough to model the shading profile and that 15 DCT basis functions suffice to model the shading field.",
+        "evidence_a": {
+          "page_printed": "238",
+          "page_pdf": 7,
+          "locator": "Camera-experiment discussion",
+          "quote": "21 DCT coefficients were enough to model the shading profile.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "241",
+          "page_pdf": 10,
+          "locator": "Conclusions",
+          "quote": "We have shown that 15 DCT basis suffice to model the shading field.",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The XYZ values in Equation (2) are assumed to be measured without error.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Background",
+            "quote": "From a statistical point of view, we assume that the XYZs in Equation (2) are measured without error.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The RGB responses are raw linear camera or scanner responses, and Q contains the corresponding XYZ triplets.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "P is a N 3 3 set of raw linear camera (or scanner) RGB responses for N color patches and Q is the corresponding N 3 3 matrix",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The shading varies smoothly across the image, with nearby pixels having similar shading.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "proximate pixels have similar shading.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The shading field can be represented using a relatively small number of two-dimensional DCT basis functions.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "233",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "The shading field is smooth and therefore we can suspect that it can be modelled using relatively few DCT basis.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The synthetic spectral calculations use D65 illuminant and 31 spectral channels sampled from 400\u2013700 nm every 10 nm.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "Spectra calculations were carried out for 31 spectral channels: 400\u2013700 nm sampled every 10 nm.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "we integrated the Sony sensor sensitivities and the color matching functions under D65 illuminant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The real-image reference XYZ measurements provide measurements under uniform D65 illumination.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results footnote",
+            "quote": "This provides measurements under uniform illumination of D65 for each of the color patches.",
+            "quote_kind": "footnote"
+          }
+        ]
+      },
+      {
+        "statement": "The synthetic evaluation uses 20 generated shading fields for each of the two reflectance datasets.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Experiments and Results",
+            "quote": "For each of the two datasets we created the set of 20 synthetically generated shading fields",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The real-image evaluation ignores light fall-off around the image edges.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "we ignore light fall-off around the edges of the image.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Exposure scaling under linear color correction",
+        "behavior": "The norm relation in Equation (5), ||PM|| = ||Q||, is stated to hold when exposure changes for linear color correction.",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Equation (5) and preceding text",
+            "quote": "An advantage of 3 3 3 linear mapping is that when the exposure changes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Synthetic shading-field identity for the diagonal ALS method",
+        "behavior": "Algorithm 1 is reported to produce the same error statistics for each of the 20 synthetic shading fields.",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Experiments and Results",
+            "quote": "the Algorithm 1 produces the same error statistics for any of the 20 shading fields",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Dependence on matrix size for ALS-DCT convergence",
+        "behavior": "For 21 DCT basis functions, the reported convergence iteration count is independent of the sizes of P and Q.",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 convergence description",
+            "quote": "which is independent of the size of matrices P and Q.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Illumination varies across the color chart while only a single uncorrected chart image is used with standard linear color correction.",
+        "effect": "The standard approach can fail unless the variation is removed or the reference XYZs have the same shading profile.",
+        "detection_signal": null,
+        "mitigation": "Acquire a uniform gray-chart image and divide the color-chart image by the gray-chart image, or estimate shading jointly with the correction matrix.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "232",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "this approach fails at times when the intensity of the light varies across the chart.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Alternating least squares is used for the joint estimation of D and M.",
+        "effect": "The procedure is not guaranteed to find the global optimum.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "not guaranteed to find the global optimum.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The shading profile is estimated from the color-chart data.",
+        "effect": "The recovered shading profile contains some error and cannot be recovered precisely.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "The shading profile cannot be recovered precisely",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The diagonal ALS model represents shading independently for each color-chart patch.",
+        "effect": "The diagonal elements do not provide a smooth shading field across the scene.",
+        "detection_signal": null,
+        "mitigation": "Model the shading field using a smoothness-constrained DCT representation.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "do not provide the smooth shading field across the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Only one DCT basis function is used in ALS-DCT.",
+        "effect": "The nonuniform lighting field is not corrected, and the result is identical to standard linear color correction.",
+        "detection_signal": "The ALS-DCT result equals the standard linear color-correction result.",
+        "mitigation": "Increase the number of DCT basis functions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Experiments and Results",
+            "quote": "a single DCT basis is unable to correct for the nonuniform lighting field",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The number of DCT basis functions is selected without information about the shading profile.",
+        "effect": "The number required depends on the expected shape of the shading image across the target.",
+        "detection_signal": "Changes in resulting XYZ or CIELAB values when increasing the number of DCT coefficients.",
+        "mitigation": "Check changes in resulting XYZ or CIELAB values between increasing sets of DCT coefficients.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "the number of basis functions needed depends on the expected shape of the shading image across the target.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "check the change in the resulting XYZ or CIELAB values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The reported real-image camera experiments contain edge illumination fall-off.",
+        "effect": "That edge fall-off is excluded from the evaluation.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "we ignore light fall-off around the edges of the image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The Funt and Bastani angular-error method is used for correction-matrix estimation.",
+        "effect": "There is no closed-form solution, and the search may produce a nonglobally optimal solution; the search strategy is described as complex.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Background",
+            "quote": "there is no closed form solution to (6).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Background",
+            "quote": "often nonglobally optimal\u2014solution is found by applying standard search algorithms",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "mathematical_property",
+        "statement": "Alternating least squares is described as guaranteed to converge, although it is not guaranteed to find the global optimum.",
+        "conditions": [
+          {
+            "variable": "algorithm",
+            "operator": "==",
+            "value": "alternating least squares",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "alternating least squares is a procedure that is guaranteed to converge.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Alternating Least Squares Color Correction",
+            "quote": "not guaranteed to find the global optimum.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "converges(ALS) = true; finds_global_optimum(ALS) = not guaranteed"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "For ALS-DCT with 21 DCT basis functions, convergence was empirically observed in about 15 iterations.",
+        "conditions": [
+          {
+            "variable": "DCT basis count",
+            "operator": "==",
+            "value": 21,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "about 15 iterations",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 convergence description",
+            "quote": "this algorithm converges in about 15 iterations (for 21 DCT basis)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "iterations_to_convergence(ALS-DCT, K=21) \u2248 15"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "threshold",
+        "statement": "The authors indicate convergence when the mean least-squares error difference between iterations is less than 0.5 DE values.",
+        "conditions": [
+          {
+            "variable": "mean least-squares error difference",
+            "operator": "<",
+            "value": "0.5",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "0.5 DE values",
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 convergence description",
+            "quote": "less than a very small amount (0.5 DE values) then we indicate convergence.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_error_difference < 0.5 DE"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "Linear color correction preserves the stated norm relation when exposure changes.",
+        "conditions": [
+          {
+            "variable": "correction model",
+            "operator": "==",
+            "value": "3 \u00d7 3 linear mapping",
+            "free_text": "Exposure changes are considered."
+          }
+        ],
+        "payload": {
+          "value": "||PM|| = ||Q||",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "234",
+            "page_pdf": 3,
+            "locator": "Equation (5) and preceding text",
+            "quote": "An advantage of 3 3 3 linear mapping is that when the exposure changes",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "exposure_changes => ||PM|| = ||Q||"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "In synthetic experiments, ALS-Diagonal produced SG-chart mean, median, and maximum CIELAB DE*ab values of 3.7, 2.8, and 17, respectively, and DC-chart values of 2.9, 1.9, and 23.",
+        "conditions": [
+          {
+            "variable": "evaluation",
+            "operator": "==",
+            "value": "synthetic shading evaluation",
+            "free_text": "Averages over 20 synthetic shading recoveries; matrices tested on the ground-truth image."
+          }
+        ],
+        "payload": {
+          "value": "SG chart: 3.7, 2.8, 17; DC chart: 2.9, 1.9, 23",
+          "unit": "DE*ab",
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-Diagonal matrix row",
+            "quote": "ALS-Diagonal matrix 3.7 2.8 17 2.9 1.9 23",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "DE_stats(ALS-Diagonal) = {SG:[3.7,2.8,17], DC:[2.9,1.9,23]}"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "In synthetic experiments, ALS-DCT with 21 basis functions produced SG-chart mean, median, and maximum CIELAB DE*ab values of 3.7, 2.7, and 18, respectively, and DC-chart values of 2.9, 1.6, and 22.",
+        "conditions": [
+          {
+            "variable": "DCT basis count",
+            "operator": "==",
+            "value": 21,
+            "free_text": null
+          },
+          {
+            "variable": "evaluation",
+            "operator": "==",
+            "value": "synthetic shading evaluation",
+            "free_text": "Averages over 20 synthetic shading recoveries; matrices tested on the ground-truth image."
+          }
+        ],
+        "payload": {
+          "value": "SG chart: 3.7, 2.7, 18; DC chart: 2.9, 1.6, 22",
+          "unit": "DE*ab",
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "236",
+            "page_pdf": 5,
+            "locator": "Table I, ALS-DCT Basis, 21 Basis row",
+            "quote": "21 Basis 3.7 2.7 18 2.9 1.6 22",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "DE_stats(ALS-DCT,K=21) = {SG:[3.7,2.7,18], DC:[2.9,1.6,22]}"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "empirical_result",
+        "statement": "In the synthetic experiments, both alternating least-squares methods slightly outperformed the Funt and Bastani method.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthetic",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Experiments and Results",
+            "quote": "both slightly outperform the Funt and Bastani method.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "error(ALS) < error(Funt_Bastani) in reported synthetic experiments"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "empirical_result",
+        "statement": "Increasing the number of DCT basis functions improved the synthetic results until they reached the accuracy of diagonal alternating least squares.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthetic",
+            "free_text": null
+          },
+          {
+            "variable": "DCT basis count",
+            "operator": ">",
+            "value": 1,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "237",
+            "page_pdf": 6,
+            "locator": "Experiments and Results",
+            "quote": "As the number of DCT basis increases, the results improve reaching the accuracy of the diagonal alternating least squares",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "increasing(K) => improving_reported_results_until_diagonal_ALS_accuracy"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "empirical_result",
+        "statement": "In the real-image experiments, increasing the number of DCT functions to 28 did not change the results.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "real camera images",
+            "free_text": "Nikon D5100 images under a D65 metamer illuminant."
+          }
+        ],
+        "payload": {
+          "value": "28",
+          "unit": "DCT functions",
+          "comparator": "increase to"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "Increasing the number of DCTs to 28 did not change the results.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "results(K=28) = results(prior tested K)"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "empirical_result",
+        "statement": "The two alternating least-squares methods produced consistently similar results in the real-image experiments and approached the ground-truth color-correction performance.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "real camera images",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "Both alternating least squares methods provide consistently similar results and approach the performance obtained with the color correction matrix obtained from the ground truth.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "similarity(error(ALS-Diagonal), error(ALS-DCT)) and approach_ground_truth"
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "empirical_result",
+        "statement": "The Funt and Bastani angle-minimization procedure produced less consistent results for the two difficult real-image cases.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "two difficult real-image cases",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "238",
+            "page_pdf": 7,
+            "locator": "Experiments and Results",
+            "quote": "Funt and Bastani angle minimization procedure provides less consistent results for these two difficult cases.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "consistency(Funt_Bastani) < consistency(ALS)"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "threshold",
+        "statement": "The authors report that 15 DCT basis functions suffice to model the shading field.",
+        "conditions": [
+          {
+            "variable": "application",
+            "operator": "==",
+            "value": "shading-field modelling",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "15 DCT basis functions",
+          "unit": "basis functions",
+          "comparator": "suffice"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "241",
+            "page_pdf": 10,
+            "locator": "Conclusions",
+            "quote": "We have shown that 15 DCT basis suf\ufb01ce to model the shading \ufb01eld.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "K=15 => sufficient_shading_model"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "threshold",
+        "statement": "For practical purposes, the authors believe that 21 DCT coefficients suffice.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "reported experiments including test image 1",
+            "free_text": "The stated test image includes a strong artificial gradient."
+          }
+        ],
+        "payload": {
+          "value": "21 DCT coefficients",
+          "unit": "DCT coefficients",
+          "comparator": "suffice"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Experiments and Results",
+            "quote": "For practical purposes, we believe 21 DCT coef\ufb01cients suf\ufb01ce.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "K=21 => sufficient_for_practical_purposes"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "empirical_result",
+        "statement": "The increase in performance from 10 to 21 DCT basis functions is described as modest for practical purposes.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthetic DC chart",
+            "free_text": null
+          },
+          {
+            "variable": "basis counts",
+            "operator": "==",
+            "value": "10 versus 21",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "240",
+            "page_pdf": 9,
+            "locator": "Table III discussion",
+            "quote": "the increase afforded by 21 as oppose to 10 basis functions is modest.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "performance_gain(K=21 over K=10) = modest"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "empirical_result",
+        "statement": "The alternating least-squares algorithm is described as much faster than angle minimization.",
+        "conditions": [
+          {
+            "variable": "comparison",
+            "operator": "==",
+            "value": "ALS versus angle minimization",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Algorithm 2 discussion",
+            "quote": "much faster algorithm than angle minimization.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "runtime(ALS) < runtime(angle_minimization)"
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "definition",
+        "statement": "The DCT shading matrix J is modeled as a weighted sum of K two-dimensional DCT basis images.",
+        "conditions": [
+          {
+            "variable": "shading model",
+            "operator": "==",
+            "value": "ALS-DCT",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "J=\\sum_{k=1}^{K}w_kG_k",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "235",
+            "page_pdf": 4,
+            "locator": "Equation (11)",
+            "quote": "J5 wkGk;",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "J = sum_{k=1}^K w_k G_k"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Claim concerns ALS convergence guarantees, which no closed vocabulary variable measures.",
+        "confidence": 0.8
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "Convergence iteration count relates to the ALS-DCT Stage 07 fitting process but no vocabulary id measures iteration count directly.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The 0.5 DE convergence threshold concerns mean least-squares error difference, which has no matching vocabulary id.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Norm invariance under exposure change is a mathematical property with no matching vocabulary id.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "The claim reports mean CIEDE2000-style DE statistics for a model, which relates to cv_delta_e00_mean, although the source reports CIELAB DE*ab, not \u0394E00.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The source reports 95th percentile-like DE statistics only loosely; the record's DE unit (DE*ab) differs from delta_e00, so this is a weak reference.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "Mean DE values for ALS-DCT are CIELAB DE*ab rather than \u0394E00, so the closest id is only a loose reference.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Comparison against the Funt and Bastani method has no matching vocabulary id.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "DCT basis count versus accuracy has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Basis-count saturation for real images has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Similarity of ALS methods on real images has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-011",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Consistency of the Funt and Bastani method has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The 15-basis sufficiency statement is a threshold on DCT basis count with no matching vocabulary id.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The 21-coefficient practical recommendation has no matching vocabulary id.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Performance gain between basis counts has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-015",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Runtime comparison has no matching vocabulary id.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-016",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The DCT shading model is part of Stage 07 fitting, but no vocabulary id represents the shading-basis weights.",
+        "confidence": 0.15
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-003"
+        ],
+        "rule_sketch": "If the mean least-squares error difference between successive ALS-DCT iterations is less than 0.5 DE values, then indicate convergence.",
+        "scope": "ALS-DCT iterative color correction as described in the source; DE unit and mean-difference metric as stated by the authors.",
+        "notes": "Threshold is explicit in the source; no vocabulary id matches the metric, so the rule cannot be bound to a closed id."
+      },
+      {
+        "claim_keys": [
+          "C-002"
+        ],
+        "rule_sketch": "If the ALS-DCT model uses 21 DCT basis functions, then expect convergence in about 15 iterations.",
+        "scope": "ALS-DCT with 21 basis functions on the source's experiments only.",
+        "notes": "Empirical observation rather than a threshold with conditions; included only because the condition is explicit."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "dct_basis_count",
+        "kind": "variable",
+        "unit": "basis functions",
+        "rationale": "Source varies and reports the number of 2-D DCT basis functions (1, 3, 6, 10, 15, 21, 28) as a central parameter, absent from the closed list."
+      },
+      {
+        "name": "als_iteration_count",
+        "kind": "variable",
+        "unit": "iterations",
+        "rationale": "Source reports convergence iteration counts for both ALS procedures."
+      },
+      {
+        "name": "als_error_difference_mean",
+        "kind": "metric",
+        "unit": "DE_values",
+        "rationale": "Source defines a convergence criterion on the mean least-squares error difference between iterations."
+      },
+      {
+        "name": "cielab_de_ab_mean",
+        "kind": "metric",
+        "unit": "DE*ab",
+        "rationale": "Source reports mean, median and maximum CIELAB DE*ab, which differs from the list's delta_e00 metrics."
+      },
+      {
+        "name": "cielab_de_ab_median",
+        "kind": "metric",
+        "unit": "DE*ab",
+        "rationale": "Source reports median CIELAB DE*ab as a separate evaluation metric."
+      },
+      {
+        "name": "cielab_de_ab_max",
+        "kind": "metric",
+        "unit": "DE*ab",
+        "rationale": "Source reports maximum CIELAB DE*ab as a separate evaluation metric."
+      },
+      {
+        "name": "shading_ratio",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source defines and varies shading ratio (max/min pixel value) for synthetic and real test images."
+      },
+      {
+        "name": "spectral_channel_count",
+        "kind": "variable",
+        "unit": "channels",
+        "rationale": "Source specifies 31 spectral channels for synthetic integration."
+      }
+    ],
+    "operational_summary": "SRC-000007 is a journal article proposing alternating least-squares (ALS) color correction that jointly estimates a 3x3 color-correction matrix and a shading correction from a single color-chart image, comparing a diagonal shading model and a 2-D DCT shading model against standard linear correction and Funt-Bastani angle minimization. Synthetic experiments used Xrite SG (96 reflectances) and Macbeth DC (180 patches) charts with 20 shading fields each, reporting CIELAB DE*ab statistics; real experiments used a Nikon D5100 with shading ratios 14 and 2.5. The source reports ALS-DCT with 21 basis functions converging in about 15 iterations, a 0.5 DE convergence threshold, and that 15 or 21 DCT basis functions suffice, while also reporting an internal inconsistency between these two sufficiency statements. The closed vocabulary covers few of the source's concepts; most claims have no matching id, and proposed vocabulary additions are listed."
+  }
+}

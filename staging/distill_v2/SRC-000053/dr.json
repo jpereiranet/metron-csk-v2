@@ -1,0 +1,1734 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000053",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Provide practical sufficient conditions that guarantee a simplicial mapping \u03a6 : M \u2192 Rd of a d-dimensional compact mesh M is injective and maps onto a prescribed polytope \u2126\u2282Rd.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "This paper introduces three sets of su\ufb03cient conditions, for generating bijective simplicial mappings of manifold meshes.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The main goal of this paper is to provide practical su\ufb03cient conditions that assures that a simplicial mapping \u03a6 : M \u2192Rd is an injection taking a d-dimensional compact mesh M onto a prescribed polytope \u2126\u2282Rd.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Additional simple conditions, together with the necessary condition of consistent orientation (non-degeneracy and orientation preservation), guarantee injectivity (and under variants, bijectivity onto \u2126) of simplicial maps of meshes.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "we provide additional simple conditions that, together with the above mentioned necessary conditions guarantee injectivity of the simplicial map.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Proposition 1 / Theorem 1",
+          "quote": "A non-degenerate orientation preserving simplicial map \u03a6 : M \u2192Rd of a d-dimensional compact mesh with boundary M is a bijection \u03a6 : M \u2192\u2126if the boundary map \u03a6|\u2202M : \u2202M \u2192\u2202\u2126is bijective.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "d-dimensional compact orientable connected meshes M with boundary (simplicial complexes K) embedded in R^n, n \u2265 d",
+      "simplicial maps \u03a6 : M \u2192 Rd that are affine on each face and non-degenerate",
+      "target domains \u2126 that are d-dimensional closed polytopes in Rd",
+      "orientation preserving simplicial maps (consistent orientation of d-faces)"
+    ],
+    "scope_out": [
+      "manifold meshes without boundary (the paper focuses on meshes with boundary)",
+      "cases where boundary faces are allowed to change assignment between different polytope boundary faces during optimization"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [
+        {
+          "name": "target domain \u2126 (polytope)",
+          "details": "d-dimensional closed polytope in Rd; boundary denoted \u2202\u2126 with boundary \u2113-faces \u2202\u2126\u2113",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 2, paragraph on target domain",
+              "quote": "Our target domain \u2126\u2282Rd will be a (closed) polytope.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [],
+      "software": [
+        {
+          "name": "MOSEK",
+          "details": "MOSEK interior point optimizer used as SOCP solver for convex constraints in numerical experiments",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 13,
+              "locator": "Section 5, implementation paragraph",
+              "quote": "implemented in Matlab environment using the MOSEK [2] and YALMIP [10] optimization packages.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "YALMIP",
+          "details": "YALMIP modelling toolbox used in Matlab implementation of optimization",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 13,
+              "locator": "Section 5, implementation paragraph",
+              "quote": "implemented in Matlab environment using the MOSEK [2] and YALMIP [10] optimization packages.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "simplicial map",
+        "definition_quote": "A simplicial map \u03a6 : M \u2192Rd is a continuous map that is an a\ufb03ne map when restricted to each face \u03c3 of M",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 3",
+            "quote": "A simplicial map \u03a6 : M \u2192Rd is a continuous map that is an a\ufb03ne map when restricted to each face \u03c3 of M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "compact mesh M = (K)",
+        "definition_quote": "Our object of interest is a d-dimensional compact manifold mesh M = (K), where K = {\u03c3} is a d-dimensional \ufb01nite simplicial complex",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 1",
+            "quote": "Our object of interest is a d-dimensional compact manifold mesh M = (K), where K = {\u03c3} is a d-dimensional \ufb01nite simplicial complex",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "d-face / \u2113-face",
+        "definition_quote": "We will use the term \u2113-face to denote a simplex of dimension exactly \u2113",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 1",
+            "quote": "We will use the term \u2113-face to denote a simplex of dimension exactly \u2113",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "boundary map",
+        "definition_quote": "the boundary map \u03a6|\u2202M : \u2202M \u2192\u2202\u2126",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Theorem 1 statement",
+            "quote": "the boundary map \u03a6|\u2202M : \u2202M \u2192\u2202\u2126",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "topologically feasible assignment",
+        "definition_quote": "we will need to assume that the assignment A is topologically feasible, namely that there exists an orientation preserving boundary homeomorphism \u03c8 : \u2202M \u2192\u2202\u2126 that satis\ufb01es the given assignment",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph below Eq. (3)",
+            "quote": "we will need to assume that the assignment A is topologically feasible, namely that there exists an orientation preserving boundary homeomorphism \u03c8 : \u2202M \u2192\u2202\u2126 that satis\ufb01es the given assignment",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "a\ufb00(B) (a\ufb03ne closure)",
+        "definition_quote": "a\ufb00(B) means the a\ufb03ne closure of a set B, namely the smallest a\ufb03ne set containing B",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (2) paragraph",
+            "quote": "a\ufb00(B) means the a\ufb03ne closure of a set B, namely the smallest a\ufb03ne set containing B",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "mapping degree deg(\u03a6q, \u2202M)",
+        "definition_quote": "the degree deg(\u03a6q, \u2202M) is an integer that counts how many times the simplicial map \u03a6 wraps the boundary of the mesh \u2202M around the point q",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "paragraph before Theorem 4",
+            "quote": "the degree deg(\u03a6q, \u2202M) is an integer that counts how many times the simplicial map \u03a6 wraps the boundary of the mesh \u2202M around the point q",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u03a6",
+        "meaning": "a simplicial map from mesh M to Rd",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 3",
+            "quote": "A simplicial map \u03a6 : M \u2192Rd is a continuous map that is an a\ufb03ne map when restricted to each face \u03c3 of M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "a d-dimensional compact manifold mesh",
+        "dimension": "d-dimensional",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 1",
+            "quote": "Our object of interest is a d-dimensional compact manifold mesh M = (K), where K = {\u03c3} is a d-dimensional \ufb01nite simplicial complex",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "the simplicial complex of M, K = {\u03c3}",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 1",
+            "quote": "Our object of interest is a d-dimensional compact manifold mesh M = (K), where K = {\u03c3} is a d-dimensional \ufb01nite simplicial complex",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3",
+        "meaning": "a simplex (face) in the simplicial complex K",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 1",
+            "quote": "where K = {\u03c3} is a d-dimensional \ufb01nite simplicial complex, and \u03c3 denotes a simplex",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2202M",
+        "meaning": "the boundary mesh of M",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 2",
+            "quote": "We will mark by \u2202M = (\u2202K) the boundary mesh of M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2126",
+        "meaning": "the target d-dimensional polytope in Rd",
+        "dimension": "d-dimensional",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 3",
+            "quote": "Our target domain \u2126\u2282Rd will be a (closed) polytope",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "assignment function A : \u2202Kd\u22121 \u2192\u2202\u2126d\u22121 mapping each boundary d\u22121-face to a target boundary face",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1) line",
+            "quote": "A : \u2202Kd\u22121 \u2192\u2202\u2126d\u22121.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a6|\u03c3",
+        "meaning": "the a\ufb03ne restriction of \u03a6 to face \u03c3",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 3",
+            "quote": "A simplicial map \u03a6 : M \u2192Rd is a continuous map that is an a\ufb03ne map when restricted to each face \u03c3 of M, we denote this a\ufb03ne map as \u03a6|\u03c3",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c7q",
+        "meaning": "projection onto unit sphere Sq centered at q",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, paragraph 1",
+            "quote": "let us de\ufb01ne the projection onto a sphere \u03c7q : Rd \\ {q} \u2192Sq, where Sq is the unit d \u22121-sphere centered at q",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a6q",
+        "meaning": "the composed map \u03a6q = \u03c7q \u25e6 \u03a6",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, paragraph 1",
+            "quote": "The key player in the upcoming theory is the composed map \u03a6q = \u03c7q \u25e6\u03a6",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "deg(\u03a6q, c)",
+        "meaning": "degree of \u03a6q restricted to cycle c",
+        "dimension": "integer",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (4) line",
+            "quote": "deg(\u03a6q, c) = \\int_c \u03a6_q^* \u03c9",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "a d\u22121-cycle, c = \u03a3_i a_i \u03c3_i \u2208 ker \u2202_{d\u22121}",
+        "dimension": "d\u22121-chain",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3 paragraph before Eq. (4)",
+            "quote": "We will be interested in d \u22121-cycles. Namely, c = \u03a3_i a_i \u03c3_i \u2208ker \u2202d\u22121.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c9",
+        "meaning": "the normalized volume form on Sq",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, paragraph after Eq. (4)",
+            "quote": "let \u03c9 be the normalized volume form on Sq, i.e. \u222b_{Sq} \u03c9 = 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "#\u03a6^{-1}(q)",
+        "meaning": "the number of pre-images of point q under \u03a6",
+        "dimension": "count (integer)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 4 statement",
+            "quote": "The number of pre-images #\u03a6^{-1}(q) of a point q \u2208Rd \\ \u03a6(\u2202M) satisfies",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "v_i, u_i, A_j, \u03b4_j",
+        "meaning": "local triangle vertex coordinates v_i; image vertex coordinates u_i; affine map Aj and translation \u03b4j for face f_j",
+        "dimension": null,
+        "unit": null,
+        "convention": "Aj is 2\u00d72 when mapping triangles to R2",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "start of Section 5 paragraph",
+            "quote": "Fixing a coordinate frame in triangle fj and R2, we denote by vi \u2208R2, i = 1, 2, 3 the coordinate vector representing vertex vi in the frame of triangle fj, and ui \u2208R2 the unknown vector representing \u03a6(vi)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Equation (7) line",
+            "quote": "[Aj \u03b4j] [u1 u2 u3]^T = [v1 v2 v3]^T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_j, C_j, R_j, K, \u03bc",
+        "meaning": "auxiliary matrices and scalars used in orientation and condition-number convex constraints for Aj",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "paragraph following Eq. (7)",
+            "quote": "By direct computation one can check that 2 det(Aj) = \u2225Bj\u2225^2_F \u2212 \u2225Cj\u2225^2_F",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "same paragraph",
+            "quote": "where Bj = Aj \u2212 AT_j \u2212 tr(Aj)I and Cj = Aj + AT_j \u2212 tr(Aj)I",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "same paragraph",
+            "quote": "\u00b5 = K\u22121, and K is the desired bound on the condition number of Aj",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Edir(\u03a6)",
+        "meaning": "Dirichlet energy of map \u03a6 over triangular mesh",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 5, paragraph on Dirichlet energy",
+            "quote": "the Dirichlet energy is defined over triangular meshes as Edir(\u03a6) = \u03a3_{fj} Area(fj) \u2225Aj\u2225^2",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Eq1",
+        "latex": "A : \\partial K_{d-1} \\to \\partial \\Omega_{d-1}",
+        "role": "transform",
+        "variables": [
+          "A",
+          "\\partial K_{d-1}",
+          "\\partial \\Omega_{d-1}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "assignment between boundary (d-1)-faces"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "A : \u2202Kd\u22121 \u2192\u2202\u2126d\u22121.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq2",
+        "latex": "\\Phi(\\sigma) \\subset \\operatorname{a\ufb00}(A(\\sigma))",
+        "role": "constraint",
+        "variables": [
+          "\\Phi",
+          "\\sigma",
+          "\\operatorname{a\ufb00}",
+          "A(\\sigma)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "for all boundary d-1 faces \u03c3 \u2208 \u2202K_{d-1}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (2)",
+            "quote": "\u03a6(\u03c3) \u2282a\ufb00(A(\u03c3)),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq3",
+        "latex": "\\Phi(\\tau) \\subset \\operatorname{a\ufb00}(A(\\sigma_1)) \\cap \\operatorname{a\ufb00}(A(\\sigma_2)) \\cap ... = \\operatorname{a\ufb00}(\\kappa)",
+        "role": "constraint",
+        "variables": [
+          "\\Phi",
+          "\\tau",
+          "A(\\sigma_i)",
+          "\\kappa",
+          "\\operatorname{a\ufb00}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "for \u03c4 = \u03c31 \u2229 ... \u2229 \u03c3k and \u03ba = A(\u03c31) \u2229 ... \u2229 A(\u03c3k)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (3)",
+            "quote": "\u03a6(\u03c4) \u2282a\ufb00(A(\u03c31)) \u2229a\ufb00(A(\u03c32)) \u2229... \u2229a\ufb00(A(\u03c3k)) = a\ufb00(\u03ba),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq4",
+        "latex": "\\operatorname{deg}(\\Phi_q, c) = \\int_c \\Phi_q^* \\omega",
+        "role": "transform",
+        "variables": [
+          "\\operatorname{deg}",
+          "\\Phi_q",
+          "c",
+          "\\omega"
+        ],
+        "dimensions": "integer",
+        "assumptions": [
+          "\u03c9 is normalized volume form on Sq with \u222b_{Sq} \u03c9 = 1",
+          "c is a d-1-cycle"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (4)",
+            "quote": "deg(\u03a6q, c) = \\int_c \u03a6\u2217_q \u03c9 = \\sum_i a_i \\int_{\u03c3_i} \u03a6\u2217_q \u03c9",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq5",
+        "latex": "#\\Phi^{-1}(q) \\le \\operatorname{deg}(\\Phi_q, \\partial M)",
+        "role": "metric",
+        "variables": [
+          "#\\Phi^{-1}(q)",
+          "\\operatorname{deg}",
+          "\\Phi_q",
+          "\\partial M"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "q \\in R^d \\ \\Phi(\\partial M)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 4 statement",
+            "quote": "The number of pre-images #\u03a6^{-1}(q) of a point q \u2208Rd \\\u03a6(\u2202M) satisfies #\u03a6^{-1}(q) \\le deg(\u03a6q, \u2202M).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq6",
+        "latex": "\\begin{bmatrix} A_j & \\delta_j \\end{bmatrix} \\begin{bmatrix} u_1 \\\\ u_2 \\\\ u_3 \\end{bmatrix} = \\begin{bmatrix} v_1 \\\\ v_2 \\\\ v_3 \\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "A_j",
+          "\\delta_j",
+          "u_i",
+          "v_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "coordinates in triangle f_j and global frame"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Equation (7) paragraph",
+            "quote": "[Aj \u03b4j] [u1 u2 u3]^T = [v1 v2 v3]^T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq7",
+        "latex": "2\\,\\det(A_j) = \\|B_j\\|^2_F - \\|C_j\\|^2_F",
+        "role": "derivation_step",
+        "variables": [
+          "A_j",
+          "B_j",
+          "C_j",
+          "\\det"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Bj = Aj - A_j^T - tr(Aj) I, Cj = Aj + A_j^T - tr(Aj) I"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "paragraph after Eq. (7)",
+            "quote": "By direct computation one can check that 2 det(Aj) = \u2225Bj\u2225^2_F \u2212 \u2225Cj\u2225^2_F",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq8",
+        "latex": "\\mu\\,\\operatorname{tr}(R_j^T B_j)/\\sqrt{2} > \\|C_j\\|_F",
+        "role": "constraint",
+        "variables": [
+          "R_j",
+          "B_j",
+          "C_j",
+          "K",
+          "\\mu"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "\\mu = K^{-1}, K is desired bound on condition number"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "paragraph after Eq. (7)",
+            "quote": "\u00b5tr(RT_j Bj)/\\sqrt{2} > \u2225Cj\u2225F , where \u00b5 = K\u22121, and K is the desired bound on the condition number of Aj.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_map_optimize_bijective",
+        "name": "Compute bijective simplicial map via convex orientation constraints and boundary relaxation",
+        "purpose": "Compute a bijective simplicial mapping \u03a6 : M \u2192 \u03a9 (or injective on interior and onto \u03a9) by enforcing orientation-preservation via convex constraints, applying linear boundary constraints (Theorem 2), and minimizing a regularity energy (Dirichlet); iterate with rotation updates.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Represent simplicial map by vertex images and express each triangle's affine map as linear function of vertex unknowns.",
+            "inputs": [
+              "triangular mesh M (K0,K1,K2)",
+              "unknown vertex images u_i = \u03a6(v_i)"
+            ],
+            "outputs": [
+              "affine map parameters Aj, \u03b4j for each triangle fj"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "None beyond having a triangular mesh and unknown vertex image variables"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.10",
+                "page_pdf": 12,
+                "locator": "Section 5, paragraph 1",
+                "quote": "A simplicial map of M is uniquely described by setting the image of the vertices \u03a6(vi), vi \u2208K0.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Enforce orientation-preservation and non-degeneracy by imposing convex second-order cone constraints on Aj via rotations Rj.",
+            "inputs": [
+              "affine parameters Aj, \u03b4j",
+              "rotation matrices Rj (initialized)"
+            ],
+            "outputs": [
+              "convex feasibility problem constraints (SOCP)"
+            ],
+            "parameters": [
+              "Rj (initial rotations; e.g., identity for planar meshes)"
+            ],
+            "preconditions": [
+              "Triangle affine maps expressed in terms of vertex unknowns"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.2",
+                "page_pdf": 13,
+                "locator": "Section 5, paragraph introducing convex constraints and Eq. (7)",
+                "quote": "This is a convex second-order cone constraint which can be optimized using standard SOCP solvers such as MOSEK [2].",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Solve feasibility by adding auxiliary scalar t, minimize t; if minimum t < 0 then feasible bijective mapping found; else update rotations Rj to be closest to Bj and repeat.",
+            "inputs": [
+              "SOCP constraints from previous step",
+              "auxiliary scalar t"
+            ],
+            "outputs": [
+              "feasible vertex positions u_i or updated rotations Rj for next iteration"
+            ],
+            "parameters": [
+              "t (auxiliary optimization variable)"
+            ],
+            "preconditions": [
+              "SOCP problem formulation available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.2",
+                "page_pdf": 13,
+                "locator": "Section 5, paragraph describing feasibility procedure",
+                "quote": "When reached a minimum, if t < 0 we have found a feasible solution and hence a bijective mapping according to Theorem 1 or Theorem 2.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "p.2",
+                "page_pdf": 13,
+                "locator": "Section 5, paragraph describing rotation update",
+                "quote": "If the minimal t was greater than zero we reset the rotation Rj to be the rotation closest to Bj and repeated.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Optimize regularity energy (Dirichlet energy) with convex orientation-preserving constraints using current rotations Rj; upon convergence reset rotations and repeat until convergence.",
+            "inputs": [
+              "current rotations Rj",
+              "orientation-preserving SOCP constraints",
+              "Dirichlet energy functional Edir"
+            ],
+            "outputs": [
+              "optimized vertex images u_i minimizing Edir under convex constraints"
+            ],
+            "parameters": [
+              "Edir(\u03a6) = \u03a3_fj Area(fj) ||\u2207\u03a6||^2 (as used in paper)"
+            ],
+            "preconditions": [
+              "Feasible initial map from previous feasibility phase"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.2",
+                "page_pdf": 13,
+                "locator": "Section 5, paragraph describing energy minimization",
+                "quote": "In applications one is often interested in mappings that posses some regularity. In this paper we chose to optimize a standard well-known regularity functional, namely the Dirichlet energy.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "p.2",
+                "page_pdf": 13,
+                "locator": "Section 5, paragraph describing iteration with rotation reset",
+                "quote": "Once converged we reset the rotations and repeat until convergence (usually no more than 3-5 iteration are required).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "p.10",
+            "page_pdf": 12,
+            "locator": "Section 5, opening paragraph",
+            "quote": "A simplicial map of M is uniquely described by setting the image of the vertices \u03a6(vi), vi \u2208K0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "K (condition number bound)",
+        "value": "K = 15, K = 5",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "K = 15 for the planar mappings and K = 5 for the mesh parameterization example."
+          }
+        ],
+        "rationale_quote": "K = 15 for the planar mappings and K = 5 for the mesh parameterization example.",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "Section 5, paragraph on condition number bounding",
+            "quote": "K = 15 for the planar mappings and K = 5 for the mesh parameterization example.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "t (auxiliary optimization scalar)",
+        "comparator": "<",
+        "threshold": 0,
+        "unit": null,
+        "condition": "If minimized t < 0 then feasibility implies bijective mapping (Theorem 1 or 2).",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "Section 5, feasibility procedure paragraph",
+            "quote": "When reached a minimum, if t < 0 we have found a feasible solution and hence a bijective mapping according to Theorem 1 or Theorem 2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "det(Aj)",
+        "comparator": ">",
+        "threshold": "0",
+        "unit": null,
+        "condition": "Positive determinant required for orientation preservation on each triangle fj \u2208 K2.",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "Section 5, paragraph on necessary conditions",
+            "quote": "det(Aj) > 0 for all fj \u2208K2.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "condition_number_bound_K",
+        "value": "K = 15",
+        "unit": null,
+        "condition": "planar mappings",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "section 5 Numerical Experiments",
+            "quote": "(we used K = 15 for the planar mappings and K = 5 for the mesh parameterization example.)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "condition_number_bound_K",
+        "value": "K = 5",
+        "unit": null,
+        "condition": "mesh parameterization example",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "section 5 Numerical Experiments",
+            "quote": "(we used K = 15 for the planar mappings and K = 5 for the mesh parameterization example.)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.729",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7, second column)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.729",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.692",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.692",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 1.065",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 1.065",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.927",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.927",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.840",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.840",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.797",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.797",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.801",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.801",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Dirichlet_energy_Edir",
+        "value": "Edir = 0.726",
+        "unit": null,
+        "condition": "planar mapping example (Figure 7)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.14",
+            "page_pdf": 14,
+            "locator": "Figure 7 (captioned values)",
+            "quote": "Edir = 0.726",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "algorithm_iterations_to_converge",
+        "value": "3-5 iteration",
+        "unit": "iterations",
+        "condition": "iterations required for rotation-reset convergence (Dirichlet optimization)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "p.2",
+            "page_pdf": 13,
+            "locator": "section 5 Numerical Experiments",
+            "quote": "Once converged we reset the rotations and repeat until convergence (usually no more than 3-5 iteration are required).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "M is a d-dimensional compact, orientable, connected simplicial manifold mesh with boundary \u2202M.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 (Preliminaries)",
+            "quote": "We will restrict our attention to compact, orientable, connected meshes M with boundary \u2202M.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A simplicial map \u03a6 : M \u2192 Rd is continuous and affine on each face and is determined by the images of vertices.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 (Preliminaries)",
+            "quote": "A simplicial map \u03a6 : M \u2192Rd is a continuous map that is an a\ufb03ne map when restricted to each face \u03c3 of M",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 (Preliminaries)",
+            "quote": "A simplicial map is uniquely determined by setting the image position of each point (0-face), that is u = \u03a6(v) \u2208Rd, for all v \u2208K0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Target domain \u2126 \u2282 Rd is a closed d-dimensional polytope; its boundary \u2202\u2126 has boundary \u2113-faces \u2202\u2126_\u2113.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 (Preliminaries)",
+            "quote": "Our target domain \u2126\u2282Rd will be a (closed) polytope.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Consider only non-degenerate, orientation preserving simplicial maps (all affine restrictions \u03a6|_\u03c3 on d-faces preserve orientation).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "page 3 paragraphs",
+            "quote": "we will restrict our attention to orientation preserving simplicial maps. That is, all the a\ufb03ne maps \u03a6|\u03c3, \u03c3 \u2208Kd are orientation preserving.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Assignment A : \u2202K_{d-1} \u2192 \u2202\u03a9_{d-1} must be topologically feasible: there exists an orientation-preserving boundary homeomorphism \u03a8 : \u2202M \u2192 \u2202\u03a9 that satisfies A.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "page 4 paragraph after Eq. (3)",
+            "quote": "we will need to assume that the assignment A is topologically feasible, namely that there exists an orientation preserving boundary homeomorphism \u03c8 : \u2202M \u2192\u2202\u2126 that satis\ufb01es the given assignment in some (arbitrary) way.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Linear boundary constraint used in Theorems 2\u20133: for every boundary (d\u22121)-face \u03c3 \u2208 \u2202K_{d-1} it holds \u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3)).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (2)",
+            "quote": "\u03a6(\u03c3) \u2282a\ufb00(A(\u03c3)),",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Theorem 2 conditions (non-degenerate orientation preserving \u03a6 and linear affine boundary constraints) do not imply injectivity of \u03a6 on the boundary \u2202M.",
+        "effect": "Injectivity on the boundary is not guaranteed under Theorem 2; \u03a6 may map parts of \u2202M into the interior of \u2126.",
+        "detection_signal": "boundary map \u03a6|\u2202M is not one-to-one (e.g., parts of \u2202M mapped into interior of \u2126).",
+        "mitigation": "Require bijective boundary map (Theorem 1) or add orientation-preserving-on-boundary requirement (Theorem 3).",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "page 5 paragraph after Theorem 2",
+            "quote": "it is a delicate point but the theorem above does not imply that \u03a6 is injective on the boundary of M.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Figure 4 paragraph",
+            "quote": "part of the boundary \u2202M is mapped into the interior of \u2126",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The presented sufficient conditions do not allow boundary faces of the mesh to slide from one boundary face of the target polytope to another.",
+        "effect": "Boundary mapping freedom is restricted; cannot reassign mesh boundary faces across different polytope boundary faces during optimization.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Conclusions",
+            "quote": "they still do not allow complete freedom in optimizing the boundary map. For example, they do not allow boundary faces of the mesh to slide from one boundary face of the target polytope to another boundary face of the polytope.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The paper addresses only meshes with boundary; manifold meshes without boundary are not treated.",
+        "effect": "Results do not apply to closed (boundaryless) manifold meshes.",
+        "detection_signal": null,
+        "mitigation": "Left to future work.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Conclusions",
+            "quote": "the paper focuses on the case of meshes with boundary and a natural question is how to bijectively map manifold meshes without boundary.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-0145",
+        "claim_type": "precondition",
+        "statement": "If \u03a6 : M \u2192 Rd is a non-degenerate orientation preserving simplicial map of a d-dimensional compact mesh with boundary and the boundary map \u03a6|_{\u2202M} : \u2202M \u2192 \u2202\u03a9 is bijective, then \u03a6 is a bijection \u03a6 : M \u2192 \u03a9.",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          },
+          {
+            "variable": "\u03a6|_{\u2202M}",
+            "operator": "is",
+            "value": "bijective",
+            "free_text": null
+          },
+          {
+            "variable": "M",
+            "operator": "is",
+            "value": "d-dimensional compact mesh with boundary",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Theorem 1 statement",
+            "quote": "A non-degenerate orientation preserving simplicial map \u03a6 : M \u2192Rd of a d-dimensional compact mesh with boundary M is a bijection \u03a6 : M \u2192\u2126if the boundary map \u03a6|\u2202M : \u2202M \u2192\u2202\u2126is bijective.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Verify \u03a6 non-degenerate and orientation-preserving; verify \u03a6|_{\u2202M} is bijection; then \u03a6 is bijective onto \u03a9."
+      },
+      {
+        "claim_key": "C-0272",
+        "claim_type": "precondition",
+        "statement": "If \u03a6 is non-degenerate, orientation preserving, satisfies \u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3)) for all \u03c3 \u2208 \u2202K_{d-1} with A a topologically feasible assignment, then \u03a6 is injective on Interior(M) and \u03a6(M)=\u03a9.",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          },
+          {
+            "variable": "A",
+            "operator": "is",
+            "value": "topologically feasible assignment A : \u2202K_{d-1} \u2192 \u2202\u03a9_{d-1}",
+            "free_text": null
+          },
+          {
+            "variable": "boundary_constraint",
+            "operator": "holds for all",
+            "value": "\u03c3 \u2208 \u2202K_{d-1}: \u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3))",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 2 statement",
+            "quote": "Then, any non-degenerate orientation preserving \u03a6 : M \u2192Rd that satis\ufb01es the linear equation (2) for all \u03c3 \u2208\u2202Kd\u22121 satis\ufb01es the following:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 2 following lines",
+            "quote": "(1) \u03a6 is injective over the interior of M.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 2 following lines",
+            "quote": "(2) \u03a6(M) = \u2126.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Verify A topologically feasible; enforce \u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3)) for all boundary (d\u22121)-faces; check \u03a6 non-degenerate and orientation-preserving; conclude Interior injectivity and onto."
+      },
+      {
+        "claim_key": "C-039",
+        "claim_type": "precondition",
+        "statement": "If \u03a6 is non-degenerate, orientation preserving, satisfies \u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3)) for all \u03c3 \u2208 \u2202K_{d-1}, and is orientation preserving on the boundary, then \u03a6 is a bijection between M and \u03a9.",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          },
+          {
+            "variable": "boundary_constraint",
+            "operator": "holds",
+            "value": "\u03a6(\u03c3) \u2282 a\ufb00(A(\u03c3)) for all \u03c3 \u2208 \u2202K_{d-1}",
+            "free_text": null
+          },
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "orientation preserving on the boundary (as defined)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 3 statement",
+            "quote": "Then, any non-degenerate orientation preserving \u03a6 : M \u2192Rd that satis\ufb01es the linear equation (2) for all \u03c3 \u2208\u2202Kd\u22121 and is orientation preserving on the boundary is a bijection between M and \u2126.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Enforce linear boundary affine constraints and boundary orientation-preserving condition; check \u03a6 non-degenerate and orientation-preserving; then bijectivity holds."
+      },
+      {
+        "claim_key": "C-0411",
+        "claim_type": "mathematical_property",
+        "statement": "For a non-degenerate orientation preserving simplicial map \u03a6 and point q \u2208 Rd \\ \u03a6(\u2202M), the number of pre-images satisfies #\u03a6^{-1}(q) \u2264 deg(\u03a6_q, \u2202M); equality holds if q \u2209 \u222a_{\u03c4\u2208K_{d-1}} \u03a6(\u03c4).",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          },
+          {
+            "variable": "q",
+            "operator": "in",
+            "value": "Rd \\ \u03a6(\u2202M)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 4 statement",
+            "quote": "\u03a6\u22121(q) \u2264deg(\u03a6q, \u2202M).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 4 statement continuation",
+            "quote": "If q \u2208Rd \\ \u222a\u03c4\u2208Kd\u22121\u03a6 (\u03c4) the above inequality is replaced with an equality.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute deg(\u03a6_q,\u2202M); count pre-images of q; verify inequality or equality depending on q position."
+      },
+      {
+        "claim_key": "C-0531",
+        "claim_type": "mathematical_property",
+        "statement": "For a d-face \u03c3 and non-degenerate orientation preserving \u03a6, deg(\u03a6_q, \u2202\u03c3)=1 if q \u2208 Interior(\u03a6(\u03c3)) and 0 if q \u2209 \u03a6(\u03c3) (assuming q \u2209 \u03a6(\u2202\u03c3)).",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          },
+          {
+            "variable": "q",
+            "operator": "not in",
+            "value": "\u03a6(\u2202\u03c3)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Lemma 1 statement",
+            "quote": "deg(\u03a6q, \u2202\u03c3) = 1 q \u2208\u03a6(\u03c3) 0 q /\u2208\u03a6(\u03c3) .",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "For given \u03c3 and q evaluate q relative to \u03a6(\u03c3); assign degree 1 if interior, 0 if outside."
+      },
+      {
+        "claim_key": "C-0627",
+        "claim_type": "mathematical_property",
+        "statement": "Non-degenerate orientation preserving simplicial maps \u03a6 are open maps (they map open sets in Interior(M) to open sets in Rd).",
+        "conditions": [
+          {
+            "variable": "\u03a6",
+            "operator": "is",
+            "value": "non-degenerate orientation preserving simplicial map",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Lemma 2 statement",
+            "quote": "Let \u03a6 : M \u2282Rn \u2192Rd, n \u2265d, be a non-degenerate orientation preserving simplicial map of a compact d-dimensional mesh M into Rd. Then \u03a6 is an open map.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Verify non-degeneracy and orientation preservation; then \u03a6(U) is open for every open U \u2282 Interior(M)."
+      },
+      {
+        "claim_key": "C-0723",
+        "claim_type": "definition",
+        "statement": "For a d\u22121-cycle c and point q, deg(\u03a6_q,c) is defined by deg(\u03a6_q,c)=\u222b_c \u03a6_q^*(\u03c9) where \u03c9 is the normalized volume form on S_q; degree is integer and coincides with Brouwer degree for PL manifolds.",
+        "conditions": [
+          {
+            "variable": "c",
+            "operator": "is",
+            "value": "d\u22121-cycle in ker \u2202_{d-1}",
+            "free_text": null
+          },
+          {
+            "variable": "\u03c9",
+            "operator": "is",
+            "value": "normalized volume form on S_q with \u222b_{S_q} \u03c9 = 1",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (4)",
+            "quote": "deg(\u03a6q, c) = \\int_c \u03a6\u2217_q \u03c9 = \\sum_i a_i \\int_{\u03c3_i} \u03a6\u2217_q \u03c9",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Proposition 2 property (1)",
+            "quote": "It is an integer.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Proposition 2 property (2)",
+            "quote": "In case the cycle c represents a d \u22121-piecewise-linear manifold ... this notion of degree coincides with the classical Brouwer\u2019s degree.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute pullback integral of \u03c9 over cycle c; result integer; equals Brouwer degree for PL cycles."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-0145",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns bijectivity of a simplicial map onto a polytope and has no counterpart among the closed vocabulary's calibration or colorimetric variables.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-0272",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns interior injectivity and onto-ness of a simplicial map, which no vocabulary id captures.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-039",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns bijectivity conditions for simplicial maps, which the closed vocabulary does not cover.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-0411",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns pre-image counts and degree of simplicial maps, which no vocabulary id captures.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-0531",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns degree of a map on a d-face, which no vocabulary id captures.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-0627",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns open-map property of simplicial maps, which no vocabulary id captures.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-0723",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim defines a mapping degree for cycles, which no vocabulary id captures.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "module_d.condition_number_bound_K",
+        "target_id": "VAR-000042",
+        "relation": "refines",
+        "rationale": "The paper's bound K on the condition number of the affine map Aj is a mesh-parameterization constant, which is only loosely related to the Gram-matrix condition number variable.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "module_d.Dirichlet_energy_Edir",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Dirichlet energy values for planar mappings have no matching vocabulary id.",
+        "confidence": 0.8
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-0272"
+        ],
+        "rule_sketch": "If \u03a6 is non-degenerate, orientation-preserving, A is topologically feasible, and \u03a6(\u03c3) \u2282 aff(A(\u03c3)) for all boundary (d\u22121)-faces \u03c3, then \u03a6 is injective on Interior(M) and \u03a6(M)=\u03a9.",
+        "scope": "Compact orientable connected d-dimensional meshes with boundary, affine simplicial maps, polytope target \u03a9.",
+        "notes": "Source conditions are explicit; no numeric threshold is involved, so this rule is conditional only. Theorem 2 does not imply boundary injectivity, per module_e limitations."
+      },
+      {
+        "claim_keys": [
+          "C-0145"
+        ],
+        "rule_sketch": "If \u03a6 is non-degenerate orientation-preserving and \u03a6|\u2202M : \u2202M \u2192 \u2202\u03a9 is bijective, then \u03a6 : M \u2192 \u03a9 is bijective.",
+        "scope": "d-dimensional compact meshes with boundary.",
+        "notes": "Explicit condition only; no numeric threshold."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "simplicial_map_injective",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source's central property is injectivity of a simplicial map, which the closed list does not represent."
+      },
+      {
+        "name": "simplicial_map_bijective_onto_polytope",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source's main goal is bijectivity onto a prescribed polytope, which has no matching id."
+      },
+      {
+        "name": "orientation_preserving",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Orientation preservation of the map is a required necessary condition in the source and is absent from the list."
+      },
+      {
+        "name": "non_degenerate",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Non-degeneracy is a required condition in the source and is absent from the list."
+      },
+      {
+        "name": "topologically_feasible_assignment",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The assignment feasibility condition is a central precondition in the source and has no matching id."
+      },
+      {
+        "name": "mapping_degree",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The degree deg(\u03a6_q, c) is a central defined quantity in the source and is not in the list."
+      },
+      {
+        "name": "dirichlet_energy",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The Dirichlet energy Edir is the regularity objective used and reported in the source; the list has no matching metric."
+      }
+    ],
+    "operational_summary": "SRC-000053 is a journal article contributing a method and tool. It addresses sufficient conditions for a non-degenerate, orientation-preserving simplicial map of a d-dimensional compact mesh with boundary to be injective and to map onto a closed polytope target \u03a9. Explicit claims include: bijectivity onto \u03a9 when the boundary map is bijective (C-0145); interior injectivity and onto-ness under a topologically feasible assignment with boundary affine constraints (C-0272); and bijectivity under an additional boundary orientation condition (C-039). Mathematical properties cover pre-image counts, degree on d-faces, open-map behaviour, and the integer degree definition. Stated limitations: boundary injectivity is not implied by the affine-constraint theorem, and boundary faces cannot slide between polytope faces. The numerical section reports condition-number bounds K=15 (planar) and K=5 (parameterization), and Dirichlet energies for planar examples. The closed vocabulary has no matching ids for these claims, so links are null."
+  }
+}

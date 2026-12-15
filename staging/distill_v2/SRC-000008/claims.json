@@ -1,0 +1,392 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-001",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "The proposed preprocessing computes the input scale factor as \\(\\Sigma=R_{in}+G_{in}+B_{in}\\), with \\(p=R_{in}/\\Sigma\\) and \\(q=G_{in}/\\Sigma\\).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "\\Sigma=R_{in}+G_{in}+B_{in},\\quad p=\\frac{R_{in}}{\\Sigma},\\quad q=\\frac{G_{in}}{\\Sigma}",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "compute(Sigma,p,q) from Rin,Gin,Bin"
+    },
+    "locator": "p. 252, Equation 3 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-002",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Populating the 2D-LUT nodes with output-to-input-scale ratios is stated to preserve linear scaling in the system.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "LUT_node(channel,p,q)=output(channel,p,q)/Sigma_in(p,q)"
+    },
+    "locator": "p. 252, Equation 4 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-003",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "A conventional 3x3 matrix can be represented as three planar LUT surfaces in the (p,q) domain.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "transform",
+          "operator": "=",
+          "value": "3x3 matrix",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "three planar LUT surfaces",
+        "unit": null,
+        "comparator": "="
+      },
+      "predicate_sketch": "matrix_transform => planar_surface_R AND planar_surface_G AND planar_surface_B"
+    },
+    "locator": "p. 4, Equation 6 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-004",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "definition",
+    "canonical_lang": "en",
+    "statement": "The proposed 2D-LUT transform uses the coordinates (p,q) to index the LUT and produces intermediate output values (R\u0303,G\u0303,B\u0303), followed by radiometric scaling.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "output=Sigma*LUT(p,q)"
+    },
+    "locator": "p. 252, Color Transforms Based on 2D LUTs",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-005",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Either bilinear or bicubic interpolation is stated to be sufficient for the 2D lookup stage.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "lookup_stage",
+          "operator": "=",
+          "value": "2D",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "bilinear or bicubic",
+        "unit": null,
+        "comparator": "sufficient"
+      },
+      "predicate_sketch": "interpolation_method in {bilinear,bicubic}"
+    },
+    "locator": "p. 252, Color Transforms Based on 2D LUTs",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-006",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For the tested cinematic and broadcast cameras, the 2D-LUT method consistently produced lower average color errors than the 3x3 matrix approach, particularly for saturated colors.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_type",
+          "operator": "in",
+          "value": "cinematic and broadcast",
+          "free_text": "Several cameras were tested."
+        },
+        {
+          "variable": "color_saturation",
+          "operator": "=",
+          "value": "high",
+          "free_text": "Particularly saturated colors."
+        }
+      ],
+      "payload": {
+        "value": "significantly lower average color errors",
+        "unit": null,
+        "comparator": "2D LUT < 3x3 matrix"
+      },
+      "predicate_sketch": "mean_error(2D_LUT)<mean_error(3x3_matrix)"
+    },
+    "locator": "p. 4, Experimental Results",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-007",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "In the cinematic-camera ACES example, the 3x3 matrix produced an average error of \u0394E=5, whereas the 2D-LUT mean error was below \u0394E=2.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "=",
+          "value": "190-element reflectance dataset",
+          "free_text": null
+        },
+        {
+          "variable": "camera",
+          "operator": "=",
+          "value": "cinematic",
+          "free_text": "Camera native to ACES."
+        },
+        {
+          "variable": "native_signal_illuminant",
+          "operator": "=",
+          "value": "blackbody illuminant at 3200K",
+          "free_text": null
+        },
+        {
+          "variable": "reference_illuminant",
+          "operator": "=",
+          "value": "6000K D-series illumination",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "3x3: \u0394E=5; 2D LUT: below \u0394E=2",
+        "unit": null,
+        "comparator": "2D LUT < 3x3 matrix"
+      },
+      "predicate_sketch": "mean_deltaE_3x3=5 AND mean_deltaE_2D_LUT<2"
+    },
+    "locator": "p. 254, Figure 6 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-008",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For colors beyond Rec709 in the broadcast-camera evaluation, the 3x3 matrix mean error exceeded \u0394E=8, while the 2D-LUT error was \u0394E=2.21.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "color_region",
+          "operator": "=",
+          "value": "beyond Rec709",
+          "free_text": null
+        },
+        {
+          "variable": "camera_type",
+          "operator": "=",
+          "value": "broadcast",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "3x3: in excess of \u0394E=8; 2D LUT: \u0394E=2.21",
+        "unit": null,
+        "comparator": "2D LUT < 3x3 matrix"
+      },
+      "predicate_sketch": "mean_deltaE_3x3>8 AND mean_deltaE_2D_LUT=2.21"
+    },
+    "locator": "p. 6, Figure 9 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-009",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For colors within the Rec709 primaries, the tested 2D-LUT method consistently showed a modest reduction in mean \u0394E errors relative to the 3x3 matrix.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "color_region",
+          "operator": "=",
+          "value": "within the Rec709 primaries",
+          "free_text": null
+        },
+        {
+          "variable": "camera_type",
+          "operator": "in",
+          "value": "cinematic and broadcast",
+          "free_text": "Several cameras were tested."
+        }
+      ],
+      "payload": {
+        "value": "modest reduction",
+        "unit": null,
+        "comparator": "2D LUT < 3x3 matrix"
+      },
+      "predicate_sketch": "mean_deltaE_2D_LUT < mean_deltaE_3x3"
+    },
+    "locator": "p. 6, Conclusions",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-010",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The improvement in accuracy becomes much more significant as color saturation increases, with mean deltaE errors reduced by more than a factor of three in the tested cameras.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_type",
+          "operator": "in",
+          "value": "cinematic and broadcast",
+          "free_text": "Several cameras were tested."
+        },
+        {
+          "variable": "color_saturation",
+          "operator": "=",
+          "value": "increasing",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "more than a factor of three",
+        "unit": null,
+        "comparator": ">"
+      },
+      "predicate_sketch": "reduction_factor(mean_deltaE)>3"
+    },
+    "locator": "p. 1, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000011",
+    "local_claim_key": "C-011",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The 2D-LUT method maintained low colorimetric errors throughout the tested reference-chromaticity domain, whereas the 3x3 matrix performed well near the white point but showed significant errors at larger saturation values.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "=",
+          "value": "12,000+ element natural reflectance set",
+          "free_text": null
+        },
+        {
+          "variable": "camera_type",
+          "operator": "=",
+          "value": "broadcast",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "low errors throughout the dataset domain for 2D LUT",
+        "unit": null,
+        "comparator": "2D LUT better at larger saturation"
+      },
+      "predicate_sketch": "error_2D_LUT(low throughout domain) AND error_3x3(increases with saturation)"
+    },
+    "locator": "p. 6, Figure 8 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000012",
+    "local_claim_key": "C-012",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "limitation",
+    "canonical_lang": "en",
+    "statement": "The proposed 2D-LUT method does not eliminate all large colorimetric errors in the cinematic-camera ACES example.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera",
+          "operator": "=",
+          "value": "cinematic",
+          "free_text": "Camera native to ACES."
+        },
+        {
+          "variable": "dataset",
+          "operator": "=",
+          "value": "190-element reflectance dataset",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "some samples with large errors remain",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "count(samples where deltaE is large)>0"
+    },
+    "locator": "p. 254, Figure 6 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000013",
+    "local_claim_key": "C-013",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The proposed 2D-LUT approach has a memory footprint comparable to a 3D LUT and relatively low pixel-processing complexity.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "comparable memory footprint; relatively low pixel-processing complexity",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": null
+    },
+    "locator": "p. 252, Color Transforms Based on 2D LUTs",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000014",
+    "local_claim_key": "C-014",
+    "chunk_id": "CHK-SRC-000008-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "The proof-of-concept 2D LUTs were constructed at 525x525, approximately corresponding to the memory footprint of a 653 3D LUT.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "experiment_stage",
+          "operator": "=",
+          "value": "initial proof of concept",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "525x525; 653",
+        "unit": null,
+        "comparator": "approximately corresponding memory footprint"
+      },
+      "predicate_sketch": "LUT_2D_dimensions=525x525 AND memory_footprint approximately LUT_3D_size=653"
+    },
+    "locator": "p. 4, Experimental Results",
+    "verification_level": "pending_visual_check"
+  }
+]

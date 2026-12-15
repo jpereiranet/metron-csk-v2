@@ -1,0 +1,1286 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000010",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Color correction of non-linear 8-bit sRGB JPEG images in uncontrolled outdoor environments is challenging due to irreversible in-camera processing and mixed lighting conditions.",
+      "evidence": [
+        {
+          "page_printed": "101",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "In some commercial workflows, only standard 8-bit sRGB JPEG images are available, which poses a significant challenge due to their non-linear encoding and information loss from in-camera processing.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Strategically weighting the contribution of each color patch in a regularized weighted least-squares regression improves the model's fit for noisy, real-world data.",
+      "evidence": [
+        {
+          "page_printed": "102",
+          "page_pdf": 2,
+          "locator": "Adaptive Weighted Least-Squares Formulation",
+          "quote": "It is built on the hypothesis that by strategically weighting the contribution of each color patch, we can improve the model\u2019s fit even with noisy, real-world data.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "8-bit sRGB JPEG images",
+      "Agricultural field imaging",
+      "Per-patch adaptive weighting"
+    ],
+    "scope_out": [
+      "RAW sensor data",
+      "Deep learning approaches"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Consumer imaging devices",
+          "details": "Apple iPhone 13, Samsung Galaxy S22 (SM-S901U1), Samsung Galaxy Tab S9 FE 5G, and Samsung Galaxy Tab S6 Lite (SM-P613)",
+          "evidence": [
+            {
+              "page_printed": "102",
+              "page_pdf": 2,
+              "locator": "Dataset Description and Split Rationale",
+              "quote": "They were acquired using a range of modern consumer devices, including an Apple iPhone 13, Samsung Galaxy S22 (SM-S901U1), Samsung Galaxy Tab S9 FE 5G, and Samsung Galaxy Tab S6 Lite (SM-P613)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Passport Mini ColorCheckers",
+          "details": "Two-checker configuration used for validation",
+          "evidence": [
+            {
+              "page_printed": "101",
+              "page_pdf": 1,
+              "locator": "Methodology",
+              "quote": "we requested a dataset of approximately 300 images that each contain two Passport Mini ColorCheckers.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Uncontrolled outdoor illumination",
+          "details": "Includes direct sunlight and deep shadows",
+          "evidence": [
+            {
+              "page_printed": "101",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "Outdoor agricultural images often feature extreme local variations in lighting, such as direct sunlight and deep shadows within the same frame.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Mean color error",
+          "details": "Mean \u0394E00 and mean RGB error",
+          "evidence": [
+            {
+              "page_printed": "103",
+              "page_pdf": 3,
+              "locator": "Table 2",
+              "quote": "Mean \u0394E00 and mean RGB error on train and test sets",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Development and test sets",
+          "details": "38-image development set and 13-image test set",
+          "evidence": [
+            {
+              "page_printed": "102",
+              "page_pdf": 2,
+              "locator": "Dataset Description and Split Rationale",
+              "quote": "For computational feasibility, we selected a 38-image development set for model selection and tuning. The remaining 13 images were held back as an independent test set for final evaluation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Leave-One-Out Cross-Validation (LOOCV)",
+        "definition_quote": "This is achieved via a Leave-One-Out Cross-Validation (LOOCV) framework. For each patch held out for testing, a weighted least-squares model is trained on the remaining patches.",
+        "scope": "color correction methodology",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "This is achieved via a Leave-One-Out Cross-Validation (LOOCV) framework. For each patch held out for testing, a weighted least-squares model is trained on the remaining patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Tikhonov regularization",
+        "definition_quote": "This term improves the numerical stability of the solution by adding a positive value to the diagonal of the XT WX matrix.",
+        "scope": "weighted least-squares regression",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "This term improves the numerical stability of the solution by adding a positive value to the diagonal of the XT WX matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\hat{M}",
+        "meaning": "estimated k \u00d7 3 transformation matrix",
+        "dimension": "k x 3",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "\\hat{M} is the estimated k \u00d73 transformation matrix, where k is the number of polynomial terms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "N \u00d7 k design matrix containing the input sRGB values",
+        "dimension": "N x k",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "X is the N \u00d7 k design matrix containing the input sRGB values from N color patches, expanded into a polynomial feature space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "N \u00d7 3 matrix of corresponding reference sRGB values",
+        "dimension": "N x 3",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "Y is the N \u00d73 matrix of corresponding reference sRGB values for the N patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W",
+        "meaning": "N \u00d7 N diagonal matrix containing the weights assigned to each of the N patches",
+        "dimension": "N x N",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "W is the N \u00d7N diagonal matrix containing the weights assigned to each of the N patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization parameter",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "\u03bbI is the Tikhonov regularization term, where I is the identity matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "identity matrix",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "\u03bbI is the Tikhonov regularization term, where I is the identity matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w_{inverse}",
+        "meaning": "inverse weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "winverse = 1 1+dp",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w_{exp decay}",
+        "meaning": "exponential decay weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "wexp decay = exp(\u2212p\u00b7d)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "value of the input feature",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "d is the value of the input feature (e.g., color distance)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "tunable hyperparameter controlling the scale or rate of the function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "p is a tunable hyperparameter controlling the scale or rate of the function.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "\\hat{M} = (X^T W X + \\lambda I)^{-1} X^T W Y",
+        "role": "model",
+        "variables": [
+          "\\hat{M}",
+          "X",
+          "W",
+          "Y",
+          "\\lambda",
+          "I"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "\\hat{M} = (XT WX+\u03bbI)\u22121XT WY",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "w_{inverse} = \\frac{1}{1+d^p}",
+        "role": "model",
+        "variables": [
+          "w_{inverse}",
+          "d",
+          "p"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "winverse = 1 1+dp",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "w_{exp decay} = \\exp(-p \\cdot d)",
+        "role": "model",
+        "variables": [
+          "w_{exp decay}",
+          "p",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Patch Weighting and Optimization Strategy",
+            "quote": "wexp decay = exp(\u2212p\u00b7d)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Adaptive Per-Patch Weighted Regression",
+        "purpose": "To perform color correction on non-linear sRGB JPEG images captured in uncontrolled outdoor environments by generating a unique transformation for each patch on an in-frame ColorChecker.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Extract sRGB values from images and normalize to the [0, 1] range.",
+            "inputs": [
+              "sRGB JPEG images"
+            ],
+            "outputs": [
+              "Normalized sRGB values"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Images must be in sRGB JPEG format."
+            ],
+            "evidence": [
+              {
+                "page_printed": "102",
+                "page_pdf": 2,
+                "locator": "Methodology",
+                "quote": "All processing was performed using sRGB values extracted from the images and normalized to the [0, 1] range.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Perform Leave-One-Out Cross-Validation (LOOCV) to train a weighted least-squares model for each target patch.",
+            "inputs": [
+              "ColorChecker patches"
+            ],
+            "outputs": [
+              "Transformation matrix (M_hat)"
+            ],
+            "parameters": [
+              "Polynomial degree",
+              "Regularization parameter (lambda)",
+              "Patch-weighting scheme parameters"
+            ],
+            "preconditions": [
+              "In-frame ColorChecker available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "101",
+                "page_pdf": 1,
+                "locator": "Introduction",
+                "quote": "This is achieved through a leave-one-out approach where, for each target patch, a model is trained on the remaining 23 patches.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate the transformation matrix using the weighted least-squares formula.",
+            "inputs": [
+              "Design matrix (X)",
+              "Reference sRGB values (Y)",
+              "Weighting matrix (W)",
+              "Regularization term (lambda*I)"
+            ],
+            "outputs": [
+              "Transformation matrix (M_hat)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "102",
+                "page_pdf": 2,
+                "locator": "Equation 1",
+                "quote": "M_hat = (XT WX + lambda I)^-1 XT WY",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Our core contribution is a novel, per-patch adaptive weighting scheme for least-squares color correction. Instead of deriving a single global correction, our method generates a unique transformation for each patch",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Polynomial Degree",
+        "value": 1,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "Model Configuration",
+            "operator": "==",
+            "value": "Final Optimized",
+            "free_text": "Final optimized model configuration"
+          }
+        ],
+        "rationale_quote": "The extensive grid search yielded a surprising result: the best-performing model was not a higher-order RPCC, but a degree-1 model.",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Polynomial Degree 1 (Linear)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Regularization (lambda)",
+        "value": 0.0001,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "Model Configuration",
+            "operator": "==",
+            "value": "Final Optimized",
+            "free_text": "Final optimized model configuration"
+          }
+        ],
+        "rationale_quote": "This term improves the numerical stability of the solution by adding a positive value to the diagonal of the XT WX matrix.",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "Regularization (\u03bb) 0.0001",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "RGB Weight Function Rate (p)",
+        "value": 10.0,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "Model Configuration",
+            "operator": "==",
+            "value": "Final Optimized",
+            "free_text": "Final optimized model configuration"
+          }
+        ],
+        "rationale_quote": "A grid search was performed across a range of values for p for each function.",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "RGB Weight Function Exp. Decay (rate p = 10.0)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "LAB Weight Function Scale (p)",
+        "value": 9.0,
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "Model Configuration",
+            "operator": "==",
+            "value": "Final Optimized",
+            "free_text": "Final optimized model configuration"
+          }
+        ],
+        "rationale_quote": "A grid search was performed across a range of values for p for each function.",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "LAB Weight Function Inverse (scale p = 9.0)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Mean Delta E00",
+        "comparator": "<=",
+        "threshold": 3.79,
+        "unit": null,
+        "condition": "On unseen test set (n=13)",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Quantitative Performance and Generalization",
+            "quote": "on the unseen test set, the mean \u2206E00 fell from 11.23 to 3.79",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "comparator": "<=",
+        "threshold": 0.07,
+        "unit": null,
+        "condition": "On unseen test set (n=13)",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Quantitative Performance and Generalization",
+            "quote": "the mean RGB error dropped from 0.24 to 0.07.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Mean \u0394E00",
+        "value": 13.36,
+        "unit": null,
+        "condition": "Train Set (n=38), Before correction",
+        "dataset_ref": "Train Set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Mean \u0394E Before 13.36",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean \u0394E00",
+        "value": 5.79,
+        "unit": null,
+        "condition": "Train Set (n=38), After (Unweighted)",
+        "dataset_ref": "Train Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Unweighted) 5.79",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean \u0394E00",
+        "value": 3.87,
+        "unit": null,
+        "condition": "Train Set (n=38), After (Weighted)",
+        "dataset_ref": "Train Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Weighted) 3.87",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean \u0394E00",
+        "value": 11.23,
+        "unit": null,
+        "condition": "Test Set (n=13), Before correction",
+        "dataset_ref": "Test Set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Mean \u0394E Before 11.23",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean \u0394E00",
+        "value": 5.6,
+        "unit": null,
+        "condition": "Test Set (n=13), After (Unweighted)",
+        "dataset_ref": "Test Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Unweighted) 5.60",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean \u0394E00",
+        "value": 3.79,
+        "unit": null,
+        "condition": "Test Set (n=13), After (Weighted)",
+        "dataset_ref": "Test Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Weighted) 3.79",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.27,
+        "unit": null,
+        "condition": "Train Set (n=38), Before correction",
+        "dataset_ref": "Train Set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Mean RGB Error Before 0.27",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.11,
+        "unit": null,
+        "condition": "Train Set (n=38), After (Unweighted)",
+        "dataset_ref": "Train Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Unweighted) 0.11",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.07,
+        "unit": null,
+        "condition": "Train Set (n=38), After (Weighted)",
+        "dataset_ref": "Train Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 38,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Weighted) 0.07",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.24,
+        "unit": null,
+        "condition": "Test Set (n=13), Before correction",
+        "dataset_ref": "Test Set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "Mean RGB Error Before 0.24",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.1,
+        "unit": null,
+        "condition": "Test Set (n=13), After (Unweighted)",
+        "dataset_ref": "Test Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Unweighted) 0.10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RGB Error",
+        "value": 0.07,
+        "unit": null,
+        "condition": "Test Set (n=13), After (Weighted)",
+        "dataset_ref": "Test Set",
+        "baseline": "Before correction",
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "After (Weighted) 0.07",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Weighted linear least-squares regression",
+        "method_b": "Higher-order RPCC",
+        "metric": "Model performance",
+        "outcome": "Weighted linear model outperformed higher-order RPCC",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Section: Optimal Model Configuration",
+            "quote": "the best-performing model was not a higher-order RPCC, but a degree-1 model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Weighted linear model",
+        "method_b": "Unweighted baseline",
+        "metric": "Mean \u0394E00 improvement",
+        "outcome": "Weighted model provided approximately 32% improvement over unweighted baseline",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Section: Quantitative Performance and Generalization",
+            "quote": "the contribution of the weighting scheme itself was consistent across both datasets, providing an additional improvement of approximately 32% over the unweighted baseline.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The text states a 72.3% improvement for mean RGB error on the training set, but the values in Table 2 (0.27 to 0.07) imply a 74.1% improvement.",
+        "evidence_a": {
+          "page_printed": "103",
+          "page_pdf": 3,
+          "locator": "Section: Quantitative Performance and Generalization",
+          "quote": "On the training set, the final weighted model improved the mean \u0394E00 by 71.1% and the mean RGB error by 72.3%.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "103",
+          "page_pdf": 3,
+          "locator": "Table 2",
+          "quote": "Mean RGB Error Before 0.27 After (Weighted) 0.07",
+          "quote_kind": "table_cell"
+        }
+      },
+      {
+        "description": "The text states a 69.7% improvement for mean RGB error on the test set, but the values in Table 2 (0.24 to 0.07) imply a 70.8% improvement.",
+        "evidence_a": {
+          "page_printed": "103",
+          "page_pdf": 3,
+          "locator": "Section: Quantitative Performance and Generalization",
+          "quote": "This strong performance was mirrored on the unseen test set, which saw comparable improvements of 66.2% and 69.7% for the same metrics, respectively.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "103",
+          "page_pdf": 3,
+          "locator": "Table 2",
+          "quote": "Mean RGB Error Before 0.24 After (Weighted) 0.07",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The non-linear nature of JPEG data violates the assumptions of most standard color correction models.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The non-linear nature of JPEG data violates the assumptions of most standard color correction models.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Without RAW data, the only reliable color reference is to use a ColorChecker placed within the scene.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Without RAW data, the only reliable color reference is to use a ColorChecker placed within the scene.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Tikhonov regularization improves the numerical stability of the solution by adding a positive value to the diagonal of the XT WX matrix.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Adaptive Weighted Least-Squares Formulation",
+            "quote": "This term improves the numerical stability of the solution by adding a positive value to the diagonal of the XT WX matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Mixed-light scenarios (e.g., direct sunlight and deep shadows within the same frame)",
+        "effect": "Applying a single global correction across the entire image becomes insufficient.",
+        "detection_signal": "Two-checker transfer test performance gap",
+        "mitigation": "Spatially-aware shadow handling",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "applying a single global correction across the entire image becomes insufficient for addressing these mixed-light scenarios",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Specific hues (bluish-green, yellow-green, and reddish-tone regions)",
+        "effect": "Showed a slight increase in error after weighting.",
+        "detection_signal": "Patch-wise mean \u0394E00 analysis",
+        "mitigation": "Warrant further investigation",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Analysis of Per-Patch Performance",
+            "quote": "Some patches\u2014notably in the bluish-green, yellow-green, and reddish-tone regions\u2014showed a slight increase in error after weighting.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Lack of pixel-wise ground truth and JPEG-only constraint",
+        "effect": "Makes supervised training impractical.",
+        "detection_signal": null,
+        "mitigation": "Prioritized interpretable regression-based methods",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Discussion",
+            "quote": "The lack of pixel-wise ground truth, combined with the JPEG-only constraint, makes supervised training impractical.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The weighted linear method reduces the mean \u0394E00 from 11.23 to 3.79 on the unseen test set.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "unseen test set",
+            "free_text": "unseen test set (n=13)"
+          }
+        ],
+        "payload": {
+          "value": 3.79,
+          "unit": "\u0394E00",
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Quantitative Performance and Generalization",
+            "quote": "on the unseen test set, the mean \u2206E00 fell from 11.23 to 3.79",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_delta_e_test_set <= 3.79"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The weighted linear method reduces the mean RGB error from 0.24 to 0.07 on the unseen test set.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "unseen test set",
+            "free_text": "unseen test set (n=13)"
+          }
+        ],
+        "payload": {
+          "value": 0.07,
+          "unit": "unitless",
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Quantitative Performance and Generalization",
+            "quote": "the mean RGB error dropped from 0.24 to 0.07.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_rgb_error_test_set <= 0.07"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The weighting scheme provides an additional improvement of approximately 32% over the unweighted baseline.",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "weighted vs unweighted",
+            "free_text": "across both datasets"
+          }
+        ],
+        "payload": {
+          "value": 32,
+          "unit": "%",
+          "comparator": "~"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Quantitative Performance and Generalization",
+            "quote": "providing an additional improvement of approximately 32% over the unweighted baseline.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "Correction effectiveness drops from 72.3% on the source checker to 58.3% on the second checker.",
+        "conditions": [
+          {
+            "variable": "scenario",
+            "operator": "==",
+            "value": "transfer test",
+            "free_text": "two-checker transfer test"
+          }
+        ],
+        "payload": {
+          "value": 58.3,
+          "unit": "%",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Two-Checker Transfer Test: Probing the Limits of Global Correction",
+            "quote": "In relative terms, the correction was 72.3% effective on the source checker but dropped to 58.3% on the second.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "The optimal model configuration is a degree-1 (linear) model.",
+        "conditions": [
+          {
+            "variable": "model_type",
+            "operator": "==",
+            "value": "sRGB-to-sRGB correction",
+            "free_text": "sRGB-to-sRGB correction task"
+          }
+        ],
+        "payload": {
+          "value": 1,
+          "unit": "degree",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Optimal Model Configuration",
+            "quote": "the best-performing model was not a higher-order RPCC, but a degree-1 model.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "model_degree == 1"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a test-set mean dE00 of 3.79, but no closed-vocabulary entry measures a test-set mean dE00 (VAR-000043, VAR-000044 and VAR-000051 cover other scopes).",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a test-set mean RGB error of 0.07, and the closed vocabulary has no RGB error metric.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports an approximately 32% improvement over an unweighted baseline, and no closed-vocabulary entry covers relative improvement.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports transfer-test effectiveness of 72.3% and 58.3% across two checkers, and no closed-vocabulary entry covers this.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim states the optimal polynomial degree is 1, and the closed vocabulary has no polynomial degree variable.",
+        "confidence": 0.5
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-001"
+        ],
+        "rule_sketch": "On the unseen test set (n=13), mean dE00 <= 3.79 (source comparator is '<' while predicate_sketch uses '<='; resolve before operationalizing).",
+        "scope": "Unseen test set n=13, weighted linear model in the source article; applies only to the source's Stated condition.",
+        "notes": "Threshold and condition come from the claim payload and conditions; the metric is not in the closed vocabulary."
+      },
+      {
+        "claim_keys": [
+          "C-002"
+        ],
+        "rule_sketch": "On the unseen test set (n=13), mean RGB error <= 0.07 (source comparator is '<' while predicate_sketch uses '<=').",
+        "scope": "Unseen test set n=13, weighted linear model in the source article.",
+        "notes": "Payload unit is 'unitless' but the source table gives no unit, and the metric is not in the closed vocabulary."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "mean_delta_e00_test_set",
+        "kind": "metric",
+        "unit": "delta_e00",
+        "rationale": "The source reports mean dE00 on an unseen test set, which none of the existing dE00 variables (VAR-000043, VAR-000044, VAR-000051) captures."
+      },
+      {
+        "name": "mean_rgb_error",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "The source reports mean RGB error before and after correction on train and test sets, with no matching closed-vocabulary entry; the unit is not stated in the record."
+      },
+      {
+        "name": "polynomial_degree",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source treats polynomial degree as a model parameter (degree 1 in the final configuration), which the closed vocabulary does not cover."
+      },
+      {
+        "name": "regularization_lambda",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source sets a Tikhonov regularization parameter (lambda = 0.0001), while VAR-000056 is only a boolean flag."
+      },
+      {
+        "name": "weight_function_rate_p",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source uses per-patch weight-function hyperparameters p (RGB exp-decay rate 10.0, LAB inverse scale 9.0) with no closed-vocabulary counterpart."
+      },
+      {
+        "name": "relative_improvement_pct",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source reports relative improvements (such as ~32% over the unweighted baseline and 72.3%/58.3% transfer effectiveness) that are not captured by any closed-vocabulary metric."
+      }
+    ],
+    "operational_summary": "The record describes SRC-000010, a journal article proposing a per-patch adaptive weighted least-squares color correction for non-linear 8-bit sRGB JPEG images captured outdoors with two Passport Mini ColorCheckers. The source uses a 38-image development set and a 13-image independent test set. Reported results: on the test set, mean dE00 fell from 11.23 to 3.79 and mean RGB error from 0.24 to 0.07; the weighting adds about 32% over an unweighted baseline. The best model is degree-1 with lambda 0.0001 and exponential-decay weight rate p 10.0. Transfer effectiveness dropped from 72.3% to 58.3% on a second checker. The record flags two internal inconsistencies in the stated RGB error improvement percentages versus Table 2 values, and a comparator mismatch between '<' in the payload and '<=' in the predicate sketch. None of the claims map cleanly to the closed vocabulary."
+  }
+}

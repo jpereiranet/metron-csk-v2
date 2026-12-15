@@ -1,0 +1,2733 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000014",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "A new approach to optimizing or hedging a portfolio of financial instruments to reduce risk is presented and tested on applications.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "first paragraph",
+          "quote": "A new approach to optimizing or hedging a portfolio of \ufb01nancial instruments to reduce risk is presented and tested on applications.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Conditional Value-at-Risk (CVaR) is a more consistent (coherent) measure of risk than Value-at-Risk (VaR) and portfolios with low CVaR have low VaR.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "first page, last line of first block",
+          "quote": "considered to be a more consistent measure of risk than VaR.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "end of first paragraph, page 2",
+          "quote": "CVaR, which is known also as Mean Excess Loss, Mean Shortfall, or Tail VaR.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "end of page 2",
+          "quote": "the \u03b2-CVaR is never more than the \u03b2-VaR, so portfolios with low CVaR must have low VaR as well.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "portfolio optimization and hedging of financial instruments",
+      "optimization of percentiles in contexts outside finance",
+      "cases where uncertainty is modeled by scenarios (scenario-based methods)"
+    ],
+    "scope_out": [
+      "settings requiring assumptions not present in the text (e.g., no scenario/Monte Carlo data)",
+      "applications outside optimization of percentiles not mentioned in the paper"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [
+        {
+          "name": "decision vector x representing a portfolio",
+          "details": "x = (x1,...,xn) representing portfolio positions; loss f(x,y) associated with x and random vector y",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "section 2, first paragraph",
+              "quote": "Let f(x, y) be the loss associated with the decision vector x, to be chosen from a certain subset X of IRn, and the random vector y in IRm.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "sampling of randomness (Monte Carlo / quasi-Monte Carlo) to approximate integrals",
+          "details": "approximate F\u03b2(x,\u03b1) by sampling y1,...,yq and using \u02dcF\u03b2(x,\u03b1)=\u03b1 + (1/q(1\u2212\u03b2)) \u03a3[f(x,yk)\u2212\u03b1]+",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "formula (9) and surrounding text",
+              "quote": "If the sampling generates a collection of vectors y1, y2, . . . , yq, then the corresponding approximation to F\u03b2(x, \u03b1) is \u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3[f(x, yk) \u2212\u03b1]+.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "sample sizes used in experiments",
+          "details": "sample sizes used in Monte Carlo and quasi-Monte Carlo experiments included 1000, 3000, 5000, 10000, 20000",
+          "evidence": [
+            {
+              "page_printed": "13",
+              "page_pdf": 13,
+              "locator": "Table 5 header and rows",
+              "quote": "Smpls 1000 3000 5000 10000 20000",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "multivariate normal distribution N(m, V) for returns (IR3 example)",
+          "details": "return vector y sampled according to its density p(y) in the (multi)normal distribution N(m, V) in IR3",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "middle paragraph, page 11",
+              "quote": "we sampled the return vector y according to its density p(y) in the (multi)normal distribution N(m, V) in IR3.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "NIKKEI portfolio Monte Carlo scenarios (1,000 scenarios)",
+          "details": "portfolio data reproduced from Mauser and Rosen (1999) and 1,000 Monte Carlo scenarios for one-day losses",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "first paragraph of section 4",
+              "quote": "an example where a NIKKEI portfolio is hedged.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "16",
+              "page_pdf": 16,
+              "locator": "Table 7",
+              "quote": "Table 7: NIKKEI Portfolio, reproduced from Mauser and Rosen (1999).",
+              "quote_kind": "caption"
+            },
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "figure caption",
+              "quote": "Distribution of losses for the NIKKEI portfolio with best normal approximation, (1,000 scenarios), reproduced from Mauser and Rosen (1999).",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "CPLEX linear programming solver",
+          "details": "used for linear programming conversions of approximated problems",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "paragraph describing computations",
+              "quote": "The linear programming calculations were carried out using the CPLEX linear programming solver",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sobol quasi-random sequence generator",
+          "details": "used as quasi-random sequence for sampling (Sobol sequences)",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "paragraph describing random number methods",
+              "quote": "we worked with two types of \"random\" numbers: the pseudo-random sequence of numbers (conventional Monte-Carlo approach) and the Sobol quasi-random sequence",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Variable Metric Algorithm (nonsmooth optimization) and MATHEMATICA/FORTRAN code",
+          "details": "Variable Metric Algorithm implemented in MATHEMATICA and FORTRAN used for nonsmooth optimization; code available at URL",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "paragraph describing nonsmooth optimization",
+              "quote": "We used the Variable Metric Algorithm developed for nonsmooth optimization problems in Uryasev (1991), taking \u03b2 = 0.95, which made the initial \u03b2-VaR and \u03b2-CVaR values of the portfolio be 657,816 and 2,022,060.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "paragraph describing code availability",
+              "quote": "The FORTRAN and MATHEMATICA versions of the code are available at http://www.ise.u\ufb02.edu/uryasev",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Value-at-Risk (VaR)",
+        "definition_quote": "the \u03b2-VaR of a portfolio is the lowest amount \u03b1 such that, with probability \u03b2, the loss will not exceed \u03b1",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "paragraph 1",
+            "quote": "the \u03b2-VaR of a portfolio is the lowest amount \u03b1 such that, with probability \u03b2, the loss will not exceed \u03b1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Conditional Value-at-Risk (CVaR)",
+        "definition_quote": "the \u03b2-CVaR is the conditional expectation of losses above that amount \u03b1",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "paragraph 1",
+            "quote": "the \u03b2-CVaR is the conditional expectation of losses above that amount \u03b1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Mean Excess Loss / Mean Shortfall / Tail VaR",
+        "definition_quote": "CVaR, which is known also as Mean Excess Loss, Mean Shortfall, or Tail VaR",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "paragraph 1",
+            "quote": "CVaR, which is known also as Mean Excess Loss, Mean Shortfall, or Tail VaR",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "loss (for portfolio) f(x,y)",
+        "definition_quote": "Let f(x, y) be the loss associated with the decision vector x",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2 opening",
+            "quote": "Let f(x, y) be the loss associated with the decision vector x, to be chosen from a certain subset X of IRn, and the random vector y in IRm.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "x",
+        "meaning": "decision vector representing a portfolio (positions x1,...,xn)",
+        "dimension": "IR^n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2 opening",
+            "quote": "Let f(x, y) be the loss associated with the decision vector x, to be chosen from a certain subset X of IRn",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "y",
+        "meaning": "random vector of uncertainties/returns in IR^m",
+        "dimension": "IR^m",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 1",
+            "quote": "The vector y stands for the uncertainties, e.g. in market parameters, that can affect the loss.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f(x,y)",
+        "meaning": "loss function (could be negative representing gain)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 1",
+            "quote": "Of course the loss might be negative and thus, in effect, constitute a gain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p(y)",
+        "meaning": "probability density of y",
+        "dimension": "density on IR^m",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 2",
+            "quote": "The underlying probability distribution of y in IRm will be assumed for convenience to have density, which we denote by p(y).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8(x,\u03b1)",
+        "meaning": "cumulative distribution function of loss f(x,y) at threshold \u03b1",
+        "dimension": "probability (scalar)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "formula (1) surrounding text",
+            "quote": "The probability of f(x, y) not exceeding a threshold \u03b1 is given then by \u03a8(x, \u03b1) = \u222b_{f(x,y)\u2264\u03b1} p(y) dy",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b1_{\u03b2}(x)",
+        "meaning": "\u03b2-VaR of the loss associated with x",
+        "dimension": "scalar (loss)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (2)",
+            "quote": "\u03b1\u03b2(x) = min{ \u03b1 \u2208IR : \u03a8(x, \u03b1) \u2265\u03b2 }",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6_{\u03b2}(x)",
+        "meaning": "\u03b2-CVaR (conditional expectation of losses above VaR)",
+        "dimension": "scalar (loss)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "\u03c6\u03b2(x) = (1 \u2212\u03b2)^{-1} \u222b_{f(x,y)\u2265\u03b1\u03b2(x)} f(x, y) p(y) dy.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "F_{\u03b2}(x,\u03b1)",
+        "meaning": "auxiliary function used to compute CVaR and VaR",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "definition before Theorem 1",
+            "quote": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)^{-1} \u222b_{y\u2208IRm}[f(x,y) \u2212\u03b1]+ p(y) dy,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "[t]_+",
+        "meaning": "positive part function: [t]+ = t if t>0, else 0",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "definition of F\u03b2",
+            "quote": "where [t]+ = t when t > 0 but [t]+ = 0 when t \u22640.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A_{\u03b2}(x)",
+        "meaning": "set of \u03b1 that minimize F_{\u03b2}(x,\u03b1)",
+        "dimension": "subset of IR",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "after Theorem 1",
+            "quote": "A\u03b2(x) = argmin_{\u03b1\u2208IR} F\u03b2(x, \u03b1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u02dcF_{\u03b2}(x,\u03b1)",
+        "meaning": "sample approximation of F_{\u03b2}(x,\u03b1) using q samples y_k",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9)",
+            "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [f(x, y_k) \u2212\u03b1]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "y_k",
+        "meaning": "k-th sampled realization of y",
+        "dimension": "IR^m",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9)",
+            "quote": "If the sampling generates a collection of vectors y1, y2, . . . , yq, then the corresponding approximation to F\u03b2(x, \u03b1) is \u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [f(x, y_k) \u2212\u03b1]+.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "number of sampled scenarios",
+        "dimension": "integer",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9) context",
+            "quote": "If the sampling generates a collection of vectors y1, y2, . . . , yq, then the corresponding approximation to F\u03b2(x, \u03b1) is \u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [f(x, y_k) \u2212\u03b1]+.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u_k",
+        "meaning": "auxiliary variables representing [\u00b7]_+ in LP reduction",
+        "dimension": "scalar per scenario",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "after equation (17)",
+            "quote": "In terms of auxiliary real variables uk for k = 1, . . . , r, it is equivalent to minimizing the linear expression 1/q \u03a3_{k=1}^q uk",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "mean vector of returns (of y)",
+        "dimension": "IR^n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (14)",
+            "quote": "\u00b5(x) = \u2212x^T m and \u03c3^2(x) = x^T V x.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "V",
+        "meaning": "covariance matrix of y (returns)",
+        "dimension": "n\u00d7n matrix",
+        "unit": null,
+        "convention": "matrix",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (14)",
+            "quote": "\u00b5(x) = \u2212x^T m and \u03c3^2(x) = x^T V x.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u00b5(x)",
+        "meaning": "mean of the loss associated with portfolio x",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (14)",
+            "quote": "\u00b5(x) = \u2212x^T m",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3(x)",
+        "meaning": "standard deviation of the loss associated with x (\u03c3^2(x) is variance)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (14)",
+            "quote": "\u03c3^2(x) = x^T Vx.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "required minimum expected return (constraint \u00b5(x) \u2264 \u2212R)",
+        "dimension": "scalar (return)",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (15)",
+            "quote": "\u00b5(x) \u2264\u2212R",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "feasible set of portfolios satisfying constraints (e.g., (11) and (15))",
+        "dimension": "subset of IR^n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (16)",
+            "quote": "X = { set of x satisfying (11) and (15) }.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x_j",
+        "meaning": "position in instrument j (component of x)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "equation (11)",
+            "quote": "xj \u22650 for j = 1, . . . , n, with \u03a3_{j=1}^n xj = 1.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb_k",
+        "meaning": "weights in subgradient representation for scenario k (in {0,1} or [0,1])",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "equation (26)",
+            "quote": "\u03bbk = 1 if x^T (m \u2212yk) \u2212\u03b1 > 0, \u03bbk \u2208[0, 1] if x^T (m \u2212yk) \u2212\u03b1 = 0, \u03bbk = 0 if x^T (m \u2212yk) \u2212\u03b1 < 0.",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "\\Psi(x,\\alpha)=\\int_{f(x,y)\\le\\alpha} p(y)\\,dy",
+        "role": "derivation_step",
+        "variables": [
+          "\\Psi(x,\\alpha)",
+          "f(x,y)",
+          "p(y)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "probability density p(y) exists"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (1) paragraph",
+            "quote": "The probability of f(x, y) not exceeding a threshold \u03b1 is given then by \u03a8(x, \u03b1) = \u222b_{f(x,y)\u2264\u03b1} p(y) dy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "\\alpha_{\\beta}(x)=\\min\\{\\alpha\\in\\mathbb{R}:\\Psi(x,\\alpha)\\ge\\beta\\}",
+        "role": "derivation_step",
+        "variables": [
+          "\\alpha_{\\beta}(x)",
+          "\\Psi(x,\\alpha)",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (2)",
+            "quote": "\u03b1\u03b2(x) = min{ \u03b1 \u2208IR : \u03a8(x, \u03b1) \u2265\u03b2 }",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\varphi_{\\beta}(x)=(1-\\beta)^{-1}\\int_{f(x,y)\\ge\\alpha_{\\beta}(x)} f(x,y)\\,p(y)\\,dy",
+        "role": "derivation_step",
+        "variables": [
+          "\\varphi_{\\beta}(x)",
+          "\\alpha_{\\beta}(x)",
+          "\\beta",
+          "f(x,y)",
+          "p(y)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "\u03c6\u03b2(x) = (1 \u2212\u03b2)\u22121 \u222b_{f(x,y)\u2265\u03b1\u03b2(x)} f(x, y) p(y) dy.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "F_{\\beta}(x,\\alpha)=\\alpha+(1-\\beta)^{-1}\\int_{y\\in\\mathbb{R}^m} [f(x,y)-\\alpha]_+\\,p(y)\\,dy",
+        "role": "transform",
+        "variables": [
+          "F_{\\beta}(x,\\alpha)",
+          "f(x,y)",
+          "\\alpha",
+          "\\beta",
+          "p(y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "[t]_+ as positive part"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "definition before Theorem 1",
+            "quote": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)^{-1} \u222b_{y\u2208IRm}[f(x,y) \u2212\u03b1]+ p(y) dy,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\varphi_{\\beta}(x)=\\min_{\\alpha\\in\\mathbb{R}} F_{\\beta}(x,\\alpha)",
+        "role": "model",
+        "variables": [
+          "\\varphi_{\\beta}(x)",
+          "F_{\\beta}(x,\\alpha)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (5)",
+            "quote": "\u03c6\u03b2(x) = min_{\u03b1\u2208IR} F\u03b2(x, \u03b1).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "A_{\\beta}(x)=\\operatorname{argmin}_{\\alpha\\in\\mathbb{R}} F_{\\beta}(x,\\alpha)",
+        "role": "derivation_step",
+        "variables": [
+          "A_{\\beta}(x)",
+          "F_{\\beta}(x,\\alpha)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (6)",
+            "quote": "A\u03b2(x) = argmin_{\u03b1\u2208IR} F\u03b2(x, \u03b1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "\\alpha_{\\beta}(x)=\\text{left endpoint of }A_{\\beta}(x)",
+        "role": "derivation_step",
+        "variables": [
+          "\\alpha_{\\beta}(x)",
+          "A_{\\beta}(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (7)",
+            "quote": "\u03b1\u03b2(x) = left endpoint of A\u03b2(x).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "\\varphi_{\\beta}(x)=F_{\\beta}(x,\\alpha_{\\beta}(x))",
+        "role": "derivation_step",
+        "variables": [
+          "\\varphi_{\\beta}(x)",
+          "F_{\\beta}(x,\\alpha_{\\beta}(x))",
+          "\\alpha_{\\beta}(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (8)",
+            "quote": "\u03c6\u03b2(x) = F\u03b2(x, \u03b1\u03b2(x)).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "\\tilde F_{\\beta}(x,\\alpha)=\\alpha+\\frac{1}{q(1-\\beta)}\\sum_{k=1}^q [f(x,y_k)-\\alpha]_+",
+        "role": "estimator",
+        "variables": [
+          "\\tilde F_{\\beta}(x,\\alpha)",
+          "q",
+          "y_k",
+          "f(x,y)",
+          "\\alpha",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "samples y_k drawn from p(y)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9)",
+            "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [f(x, y_k) \u2212\u03b1]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "f(x,y)=-x^T y",
+        "role": "model",
+        "variables": [
+          "f(x,y)",
+          "x",
+          "y"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "portfolio returns linear in x and y"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "equation (12)",
+            "quote": "f(x, y) = \u2212[x1y1 + \u00b7 \u00b7 \u00b7 + xnyn] = \u2212xT y.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "F_{\\beta}(x,\\alpha)=\\alpha+(1-\\beta)^{-1}\\int_{y\\in\\mathbb{R}^n}[ -x^T y-\\alpha]_+ p(y)\\,dy",
+        "role": "model",
+        "variables": [
+          "F_{\\beta}(x,\\alpha)",
+          "x",
+          "y",
+          "\\alpha",
+          "\\beta",
+          "p(y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "portfolio loss f(x,y) = -x^T y"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (13)",
+            "quote": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)\u22121 \u222b_{y\u2208IRn}[\u2212x^T y \u2212\u03b1]+ p(y) dy.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "\\mu(x)=-x^T m,\\quad \\sigma^2(x)=x^T V x",
+        "role": "model",
+        "variables": [
+          "\\mu(x)",
+          "x",
+          "m",
+          "\\sigma^2(x)",
+          "V"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "m and V are mean and covariance of y"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (14)",
+            "quote": "\u00b5(x) = \u2212xT m and \u03c3^2(x) = xT Vx.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "\\mu(x)\\le -R",
+        "role": "constraint",
+        "variables": [
+          "\\mu(x)",
+          "R"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (15)",
+            "quote": "\u00b5(x) \u2264\u2212R",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "\\tilde F_{\\beta}(x,\\alpha)=\\alpha+\\frac{1}{q(1-\\beta)}\\sum_{k=1}^q[ -x^T y_k-\\alpha]_+",
+        "role": "estimator",
+        "variables": [
+          "\\tilde F_{\\beta}(x,\\alpha)",
+          "x",
+          "y_k",
+          "q",
+          "\\alpha",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "equation (17)",
+            "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [\u2212xT yk \u2212\u03b1]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(18)",
+        "latex": "\\alpha_{\\beta}(x)=\\mu(x)+c_1(\\beta)\\sigma(x)",
+        "role": "derivation_step",
+        "variables": [
+          "\\alpha_{\\beta}(x)",
+          "\\mu(x)",
+          "c_1(\\beta)",
+          "\\sigma(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "normality of loss distribution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Proposition text",
+            "quote": "\u03b1\u03b2(x) = \u00b5(x) + c1(\u03b2)\u03c3(x)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(19)",
+        "latex": "\\varphi_{\\beta}(x)=\\mu(x)+c_2(\\beta)\\sigma(x)",
+        "role": "derivation_step",
+        "variables": [
+          "\\varphi_{\\beta}(x)",
+          "\\mu(x)",
+          "c_2(\\beta)",
+          "\\sigma(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "normality of loss distribution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Proposition text",
+            "quote": "\u03c6\u03b2(x) = \u00b5(x) + c2(\u03b2)\u03c3(x)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(23)",
+        "latex": "f(x,y)=x^T m - x^T y = x^T(m-y)",
+        "role": "model",
+        "variables": [
+          "f(x,y)",
+          "x",
+          "m",
+          "y"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hedging one-day loss definition"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "equation (23)",
+            "quote": "f(x, y) = xT m \u2212xT y = xT (m \u2212y).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(24)",
+        "latex": "F_{\\beta}(x,\\alpha)=\\alpha+(1-\\beta)^{-1}\\int_{\\mathbb{R}^{11}}[x^T(m-y)-\\alpha]_+ p(y)\\,dy",
+        "role": "model",
+        "variables": [
+          "F_{\\beta}(x,\\alpha)",
+          "x",
+          "m",
+          "y",
+          "\\alpha",
+          "\\beta",
+          "p(y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hedging context with loss x^T(m-y)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "equation (24)",
+            "quote": "The corresponding function in our CVaR minimization approach is therefore F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)\u22121 \u222b_{y\u2208IR11} [xT (m \u2212y) \u2212\u03b1]+ p(y) dy.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(25)",
+        "latex": "\\tilde F_{\\beta}(x,\\alpha)=\\alpha+\\frac{1}{q(1-\\beta)}\\sum_{k=1}^q [x^T(m-y_k)-\\alpha]_+",
+        "role": "estimator",
+        "variables": [
+          "\\tilde F_{\\beta}(x,\\alpha)",
+          "x",
+          "m",
+          "y_k",
+          "q",
+          "\\alpha",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "equation (25)",
+            "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [xT (m \u2212yk) \u2212\u03b1]+,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(26)",
+        "latex": "\\lambda_k=\\begin{cases}1&\\text{if }x^T(m-y_k)-\\alpha>0,\\\\ \\lambda_k\\in[0,1]&\\text{if }x^T(m-y_k)-\\alpha=0,\\\\ 0&\\text{if }x^T(m-y_k)-\\alpha<0,\\end{cases}",
+        "role": "derivation_step",
+        "variables": [
+          "\\lambda_k",
+          "x",
+          "m",
+          "y_k",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "equation (26)",
+            "quote": "\u03bbk = 1 if xT (m \u2212yk) \u2212\u03b1 > 0, \u03bbk \u2208[0, 1] if xT (m \u2212yk) \u2212\u03b1 = 0, \u03bbk = 0 if xT (m \u2212yk) \u2212\u03b1 < 0.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(27)",
+        "latex": "\\int_{f(x,y)=\\alpha} p(y)\\,dy = 0",
+        "role": "constraint",
+        "variables": [
+          "f(x,y)",
+          "p(y)",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "assumption that set {y: f(x,y)=\u03b1} has probability zero"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Appendix lemma (27)",
+            "quote": "With x fixed, let G(\u03b1) = \u222b_{y\u2208IRm} g(\u03b1, y)p(y)dy, where g(\u03b1, y) = [f(x, y) \u2212\u03b1]+. Then ...",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(28)",
+        "latex": "G'(\\alpha)=\\Psi(x,\\alpha)-1",
+        "role": "derivation_step",
+        "variables": [
+          "G(\\alpha)",
+          "\\Psi(x,\\alpha)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Appendix lemma (28)",
+            "quote": "G is a convex, continuously differentiable function with derivative G\u2032(\u03b1) = \u03a8(x, \u03b1) \u22121.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(30)",
+        "latex": "\\frac{\\partial}{\\partial\\alpha} F_{\\beta}(x,\\alpha)=(1-\\beta)^{-1}[\\Psi(x,\\alpha)-\\beta]",
+        "role": "derivation_step",
+        "variables": [
+          "F_{\\beta}(x,\\alpha)",
+          "\\Psi(x,\\alpha)",
+          "\\beta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Appendix proof of Theorem 1",
+            "quote": "\u2202/\u2202\u03b1 F\u03b2(x, \u03b1) = 1 + (1 \u2212\u03b2)\u22121[\u03a8(x, \u03b1) \u22121] = (1 \u2212\u03b2)\u22121[\u03a8(x, \u03b1) \u2212\u03b2].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_minimize_cvar",
+        "name": "Minimize \u03b2\u2011CVaR by joint minimization of F\u03b2(x,\u03b1) over (x,\u03b1) with sampling and LP or nonsmooth optimization",
+        "purpose": "Compute a portfolio x that minimizes the \u03b2\u2011Conditional Value\u2011at\u2011Risk (CVaR) by minimizing the function F\u03b2(x,\u03b1) over (x,\u03b1) \u2208 X\u00d7IR, using sampling to approximate the integral and converting to linear programming or applying nonsmooth optimization.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Formulate F\u03b2(x,\u03b1) = \u03b1 + (1\u2212\u03b2)^{-1} \u222b_{y\u2208IR^m} [f(x,y) \u2212 \u03b1]_+ p(y) dy and note that minimizing \u03c6\u03b2(x) over x is equivalent to minimizing F\u03b2(x,\u03b1) over (x,\u03b1).",
+            "inputs": [
+              "loss function f(x,y)",
+              "feasible set X",
+              "probability density p(y)",
+              "probability level \u03b2"
+            ],
+            "outputs": [
+              "objective function F\u03b2(x,\u03b1)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "\u03a8(x,\u03b1) continuous in \u03b1 (no jumps) and p(y) exists (density)."
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "equation (4) and surrounding text",
+                "quote": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)\u22121 Z y\u2208IRm[f(x, y) \u2212\u03b1]+ p(y) dy,",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Theorem 2 and (10)",
+                "quote": "min_{x\u2208X} \u03c6\u03b2(x) = min_{(x,\u03b1)\u2208X\u00d7IR} F\u03b2(x, \u03b1),",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Approximate the integral in F\u03b2(x,\u03b1) by sampling y to obtain \u02dcF\u03b2(x,\u03b1) = \u03b1 + (q(1\u2212\u03b2))^{-1} \u03a3_{k=1}^q [f(x,y_k) \u2212 \u03b1]_+.",
+            "inputs": [
+              "sampled scenarios y1,...,yq"
+            ],
+            "outputs": [
+              "approximate objective \u02dcF\u03b2(x,\u03b1)"
+            ],
+            "parameters": [
+              "number of scenarios q"
+            ],
+            "preconditions": [
+              "ability to draw random or quasi\u2011random samples from p(y)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "equation (9)",
+                "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1 q(1 \u2212\u03b2) \u03a3_{k=1}^q [f(x, yk) \u2212\u03b1]+.",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "text after (9)",
+                "quote": "If the sampling generates a collection of vectors y1, y2, . . . , yq, then the corresponding approximation to F\u03b2(x, \u03b1) is \u02dcF\u03b2(x, \u03b1).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Convert minimization of \u02dcF\u03b2(x,\u03b1) over X\u00d7IR to a linear program by introducing auxiliary variables u_k \u2265 0 and constraints u_k \u2265 f(x,y_k) \u2212 \u03b1.",
+            "inputs": [
+              "\u02dcF\u03b2(x,\u03b1)",
+              "auxiliary variables u_k for scenarios"
+            ],
+            "outputs": [
+              "linear programming formulation"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "finite scenario set (sampling)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "after (17)",
+                "quote": "In terms of auxiliary real variables uk for k = 1, . . . , r, it is equivalent to minimizing the linear expression 1 q \u03a3_{k=1}^r uk",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "constraints listed after (17)",
+                "quote": "uk \u22650 and xT yk + \u03b1 + uk \u22650 for k = 1, . . . , r.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Solve the resulting linear program (or use nonsmooth optimization on \u02dcF\u03b2 directly) to obtain (x*,\u03b1*); x* minimizes \u03b2\u2011CVaR and \u03b1* is in A\u03b2(x*).",
+            "inputs": [
+              "linear program or nonsmooth optimization routine",
+              "feasible set X"
+            ],
+            "outputs": [
+              "optimal portfolio x* and \u03b1*"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "convexity of f(x,y) in x yields convex F\u03b2"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Theorem 2",
+                "quote": "a pair (x*, \u03b1*) achieves the second minimum iff x* achieves the first minimum and \u03b1* \u2208 A\u03b2(x*).",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "end of Theorem 2 paragraph",
+                "quote": "F\u03b2(x, \u03b1) is convex with respect to (x, \u03b1), and \u03c6\u03b2(x) is convex with respect to x, when f(x, y) is convex with respect to x,",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "If using linear programming conversion, solve with LP solver (example used CPLEX); if using nonsmooth optimization (example used variable metric algorithm), apply subgradient or generalized gradient methods.",
+            "inputs": [
+              "LP solver or nonsmooth optimizer",
+              "converted LP or original \u02dcF\u03b2 formulation"
+            ],
+            "outputs": [
+              "computed solution and diagnostic info (iterations, CPU time)"
+            ],
+            "parameters": [
+              "solver choice (CPLEX or nonsmooth variable metric)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "paragraph on LP and solver",
+                "quote": "The linear programming calculations were carried out using the CPLEX linear programming solver on a 300 MHz Pentium-II machine.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "17",
+                "page_pdf": 17,
+                "locator": "nonsmooth algorithm used",
+                "quote": "We used the Variable Metric Algorithm developed for nonsmooth optimization problems in Uryasev (1991), taking \u03b2 = 0.95,",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2",
+            "quote": "min_{x\u2208X} \u03c6\u03b2(x) = min_{(x,\u03b1)\u2208X\u00d7IR} F\u03b2(x, \u03b1),",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "\u03b2 (probability levels commonly considered)",
+        "value": "0.90, 0.95, 0.99",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "second paragraph",
+            "quote": "Three values of \u03b2 are commonly considered: 0.90, 0.95 and 0.99.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Constraint on expected return R used in example",
+        "value": "R = 0.011",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "mean \u00b5(x)",
+            "operator": "<=",
+            "value": "-R",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "paragraph before (15)",
+            "quote": "We took R = 0.011 in the constraint (15) on expected",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Sample sizes q used in numerical experiments (Monte Carlo and quasi\u2011random)",
+        "value": "1000, 3000, 5000, 10000, 20000",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 5 header and rows",
+            "quote": "\u03b2 Smpls 1000 3000 5000 10000 20000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Objective function F\u03b2(x,\u03b1)",
+        "value": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)\u22121 \u222b_{y\u2208IR^m} [f(x,y) \u2212 \u03b1]_+ p(y) dy",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (4)",
+            "quote": "F\u03b2(x, \u03b1) = \u03b1 + (1 \u2212\u03b2)\u22121 Z y\u2208IRm[f(x, y) \u2212\u03b1]+ p(y) dy,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "Sampling approximation \u02dcF\u03b2(x,\u03b1)",
+        "value": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3_{k=1}^q [f(x, y_k) \u2212 \u03b1]_+",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "use sampling",
+            "operator": "==",
+            "value": "true",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9)",
+            "quote": "\u02dcF\u03b2(x, \u03b1) = \u03b1 + 1 q(1 \u2212\u03b2) \u03a3_{k=1}^q [f(x, yk) \u2212\u03b1]+.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "Portfolio mean returns (monthly) used in example (Table 1)",
+        "value": "S&P: 0.0101110; Gov Bond: 0.0043532; Small Cap: 0.0137058",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 1",
+            "quote": "S&P 0.0101110 Gov Bond 0.0043532 Small Cap 0.0137058",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Portfolio covariance matrix entries used in example (Table 2)",
+        "value": "V(1,1)=0.00324625; V(1,2)=0.00022983; V(1,3)=0.00420395; V(2,2)=0.00049937; V(2,3)=0.00019247; V(3,3)=0.00764097",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2",
+            "quote": "S& P 0.00324625 0.00022983 0.00420395 Gov Bond 0.00022983 0.00049937 0.00019247 Small Cap 0.00420395 0.00019247 0.00764097",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Optimal portfolio under minimum variance (Table 3)",
+        "value": "S&P: 0.452013; Gov Bond: 0.115573; Small Cap: 0.432414",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 3",
+            "quote": "S&P 0.452013 Gov Bond 0.115573 Small Cap 0.432414",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "VaR and CVaR values for minimum variance portfolio (Table 4)",
+        "value": "\u03b2=0.90 VaR=0.067847 CVaR=0.096975; \u03b2=0.95 VaR=0.090200 CVaR=0.115908; \u03b2=0.99 VaR=0.132128 CVaR=0.152977",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.90 \u03b2 = 0.95 \u03b2 = 0.99 VaR 0.067847 0.090200 0.132128 CVaR 0.096975 0.115908 0.152977",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Example NIKKEI portfolio sample scenarios used",
+        "value": "1000 scenarios",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Figure 1 caption and surrounding text",
+            "quote": "Figure 1: Distribution of losses for the NIKKEI portfolio with best normal approximation, (1,000 scenarios), reproduced from Mauser and Rosen (1999).",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "mean_return_S&P",
+        "value": 0.010111,
+        "unit": null,
+        "condition": "monthly returns; Table 1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 1",
+            "quote": "S&P 0.0101110",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean_return_Gov_Bond",
+        "value": 0.0043532,
+        "unit": null,
+        "condition": "monthly returns; Table 1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 1",
+            "quote": "Gov Bond 0.0043532",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean_return_Small_Cap",
+        "value": 0.0137058,
+        "unit": null,
+        "condition": "monthly returns; Table 1",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 1",
+            "quote": "Small Cap 0.0137058",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "covariance_row_S&P",
+        "value": "0.00324625 0.00022983 0.00420395",
+        "unit": null,
+        "condition": "Portfolio Covariance Matrix; Table 2 row for S&P",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2",
+            "quote": "S&P 0.00324625 0.00022983 0.00420395",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "optimal_portfolio_min_variance",
+        "value": "0.452013 0.115573 0.432414",
+        "unit": null,
+        "condition": "portfolio weights (S&P, Gov Bond, Small Cap); Table 3",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 3",
+            "quote": "0.452013 0.115573 0.432414",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "variance_optimal_portfolio",
+        "value": 0.00378529,
+        "unit": null,
+        "condition": "variance \u03c3(x*)^2 for the minimum-variance portfolio x*; reported in text",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (Section 3)",
+            "quote": "\u03c3(x\u2217)2 = 0.00378529",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean_optimal_portfolio",
+        "value": -0.011,
+        "unit": null,
+        "condition": "mean \u00b5(x*) for the minimum-variance portfolio x*; reported in text",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (Section 3)",
+            "quote": "the mean was \u00b5(x\u2217) = -0.011",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "VaR_beta_0.90_min_variance",
+        "value": 0.067847,
+        "unit": null,
+        "condition": "\u03b2 = 0.90; VaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.90 VaR 0.067847",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "VaR_beta_0.95_min_variance",
+        "value": 0.0902,
+        "unit": null,
+        "condition": "\u03b2 = 0.95; VaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.95 VaR 0.090200",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "VaR_beta_0.99_min_variance",
+        "value": 0.132128,
+        "unit": null,
+        "condition": "\u03b2 = 0.99; VaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.99 VaR 0.132128",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR_beta_0.90_min_variance",
+        "value": 0.096975,
+        "unit": null,
+        "condition": "\u03b2 = 0.90; CVaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.90 CVaR 0.096975",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR_beta_0.95_min_variance",
+        "value": 0.115908,
+        "unit": null,
+        "condition": "\u03b2 = 0.95; CVaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.95 CVaR 0.115908",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CVaR_beta_0.99_min_variance",
+        "value": 0.152977,
+        "unit": null,
+        "condition": "\u03b2 = 0.99; CVaR for minimum variance portfolio; Table 4",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "\u03b2 = 0.99 CVaR 0.152977",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_solution_portfolio_example_pseudo_random_\u03b20.90_1000samples",
+        "value": "0.35250 0.15382 0.49368",
+        "unit": null,
+        "condition": "Min CVaR approach; Monte Carlo pseudo-random; \u03b2=0.9; sample size 1000; Table 5 (portfolio positions S&P, Gov Bond, Small Cap)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 5",
+            "quote": "0.9 1000 0.35250 0.15382 0.49368",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_VaR_\u03b20.90_1000samples",
+        "value": 0.06795,
+        "unit": null,
+        "condition": "Min CVaR approach; Monte Carlo pseudo-random; \u03b2=0.9; sample size 1000; Table 5 (VaR)",
+        "dataset_ref": null,
+        "baseline": "VaR from Min Variance (0.067847)",
+        "uncertainty": null,
+        "n": 1000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 5",
+            "quote": "0.06795",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_CVaR_\u03b20.90_1000samples",
+        "value": 0.09962,
+        "unit": null,
+        "condition": "Min CVaR approach; Monte Carlo pseudo-random; \u03b2=0.9; sample size 1000; Table 5 (CVaR)",
+        "dataset_ref": null,
+        "baseline": "CVaR from Min Variance (0.096975)",
+        "uncertainty": null,
+        "n": 1000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 5",
+            "quote": "0.09962",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_portfolio_quasi_random_\u03b20.95_20000samples",
+        "value": "0.45489 0.11447 0.43064",
+        "unit": null,
+        "condition": "Min CVaR approach; Quasi-random Sobol; \u03b2=0.95; sample size 20000; Table 6 (portfolio positions S&P, Gov Bond, Small Cap)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 20000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Table 6",
+            "quote": "0.45489 0.11447 0.43064",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_VaR_quasi_random_\u03b20.95_20000samples",
+        "value": 0.09023,
+        "unit": null,
+        "condition": "Min CVaR approach; Quasi-random Sobol; \u03b2=0.95; sample size 20000; Table 6 (VaR)",
+        "dataset_ref": null,
+        "baseline": "VaR from Min Variance (0.090200)",
+        "uncertainty": null,
+        "n": 20000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Table 6",
+            "quote": "0.09023",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "min_CVaR_CVaR_quasi_random_\u03b20.95_20000samples",
+        "value": 0.11577,
+        "unit": null,
+        "condition": "Min CVaR approach; Quasi-random Sobol; \u03b2=0.95; sample size 20000; Table 6 (CVaR)",
+        "dataset_ref": null,
+        "baseline": "CVaR from Min Variance (0.115908)",
+        "uncertainty": null,
+        "n": 20000,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Table 6",
+            "quote": "0.11577",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NIKKEI_initial_position_Mitsubishi_EC_6mo_860",
+        "value": 11.5,
+        "unit": "103 JPY",
+        "condition": "Table 7 initial positions (value column) reproduced from Mauser and Rosen (1999)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 7",
+            "quote": "Mitsubishi EC 6mo 860 Call 184 860 11.5 563,340",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "best_hedge_Mitsubishi_EC_6mo_860_position",
+        "value": 7,
+        "unit": null,
+        "condition": "Best hedge positions reported in Table 8 (One-Instrument Hedges; \u03b2 = 0.95). Value shown as '7,337.53' in Table 8 best-hedge column",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Table 8",
+            "quote": "Mitsubishi EC 6mo 860 7,337.53",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "best_hedge_VaR_example_NIKKEI_min_CVaR",
+        "value": -205927,
+        "unit": null,
+        "condition": "VaR corresponding to best one-instrument hedges; Table 8 (\u03b2 = 0.95)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Table 8",
+            "quote": "Mitsubishi EC 6mo 860 ... -205,927",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "best_hedge_CVaR_example_NIKKEI_min_CVaR",
+        "value": 1183040,
+        "unit": null,
+        "condition": "CVaR corresponding to best one-instrument hedges; Table 8 (\u03b2 = 0.95)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Table 8",
+            "quote": "Mitsubishi EC 6mo 860 ... 1,183,040",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "simultaneous_4instrument_best_hedge_VaR",
+        "value": -1400000,
+        "unit": null,
+        "condition": "Simultaneous optimization w.r.t. four instruments; Table 9 comment (\u03b2 = 0.95)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Table 9 caption/text",
+            "quote": "VaR of best hedge equals -1,400,000",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "simultaneous_4instrument_best_hedge_CVaR",
+        "value": 37334.6,
+        "unit": null,
+        "condition": "Simultaneous optimization w.r.t. four instruments; Table 9 comment (\u03b2 = 0.95)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 20,
+            "locator": "Table 9 caption/text",
+            "quote": "whereas CVaR Equals 37334.6",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Minimum CVaR (this paper)",
+        "method_b": "Minimum Variance (Markowitz)",
+        "metric": "CVaR and VaR values",
+        "outcome": "CVaR values differ by only a few percentage points; convergence to minimum-variance values is slow with pseudo-random sampling but faster with quasi-random sampling",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (Section 3)",
+            "quote": "CVaR values di\tx{\ufb00}er by only few percentage points",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "text (Section 3/4)",
+            "quote": "quasi-random sam-pling exhibit di\tx{\ufb00}erent and better behavior",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Quasi-random (Sobol) sampling",
+        "method_b": "Pseudo-random Monte Carlo sampling",
+        "metric": "convergence to Min Variance VaR/CVaR values",
+        "outcome": "Quasi-random sampling shows relatively faster convergence to Minimum Variance values than pseudo-random sampling",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "text (Section 3)",
+            "quote": "sampling exhibit di\tx{\ufb00}erent and better behavior",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "text (Section 3)",
+            "quote": "The results for the pseudo-random sequence are shown in Table 5",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Minimization of F\u03b2(x,\u03b1) over X\u00d7R (Theorem 2)",
+        "method_b": "Direct minimization of \u03b2-CVaR \u03c6\u03b2(x)",
+        "metric": "optimization equivalence",
+        "outcome": "Minimizing F\u03b2 over (x,\u03b1) is equivalent to minimizing \u03b2-CVaR over x",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2",
+            "quote": "min_x \u03c6\u03b2(x) = min_(x,\u03b1) F\u03b2(x, \u03b1)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The underlying probability distribution of y in IR^m is assumed to have density p(y).",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 2",
+            "quote": "The underlying probability distribution of y in IRm will be assumed for convenience to have density, which we denote by p(y).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The cumulative distribution \u03a8(x,\u03b1) is assumed everywhere continuous with respect to \u03b1 (no jumps).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 3",
+            "quote": "We assume however in what follows that the probability distributions are such that no jumps occur, or in other words, that \u03a8(x, \u03b1) is everywhere continuous with respect to \u03b1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "It is enough to have an algorithm that generates random samples from p(y); an analytical expression p(y) is not required.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 2",
+            "quote": "it is enough to have an algorithm (code) which generates random samples from p(y).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For computational use, the integral in F_\u03b2 can be approximated by sampling y1,...,yq from p(y) yielding \u02dcF_\u03b2(x,\u03b1)=\u03b1 + 1/(q(1\u2212\u03b2)) \u03a3_{k=1}^q [f(x,y_k)\u2212\u03b1]_+.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (9) and surrounding text",
+            "quote": "If the sampling generates a collection of vectors y1, y2, . . . , yq, then the corresponding approximation to F\u03b2(x, \u03b1) is \u02dcF\u03b2(x, \u03b1) = \u03b1 + 1/(q(1 \u2212\u03b2)) \u03a3[f(x,yk) \u2212\u03b1]+.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When f(x,y) is convex in x, F_\u03b2(x,\u03b1) is convex in (x,\u03b1) and \u03c6_\u03b2(x) is convex in x.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2 paragraph",
+            "quote": "Furthermore, F\u03b2(x, \u03b1) is convex with respect to (x, \u03b1), and \u03c6\u03b2(x) is convex with respect to x, when f(x, y) is convex with respect to x",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Probability distributions with jumps (atoms) so that \u03a8(x,\u03b1) is discontinuous.",
+        "effect": "Would cause mathematical complications in the definition and computation of CVaR; current proofs assume continuity and avoid these complications.",
+        "detection_signal": "presence of atoms/jumps in the loss distribution (\u03a8 noncontinuous).",
+        "mitigation": "Not provided in this paper; authors defer such technical issues to a subsequent paper.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "paragraph 3",
+            "quote": "Without it there are mathematical complications, even in the de\ufb01nition of CVaR, which would need more explanation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The method formally minimizes only CVaR.",
+        "effect": "The method minimizes only CVaR (formally) though it also lowers VaR because CVaR \u2265 VaR.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 19,
+            "locator": "Concluding remarks paragraph",
+            "quote": "Although, formally, the method minimizes only CVaR, it also lowers VaR because CVaR \u2265VaR.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use of Monte Carlo pseudo-random sampling in examples.",
+        "effect": "Convergence of CVaR estimates to reference values can be slow when using pseudo-random sampling.",
+        "detection_signal": "slow convergence of CVaR estimates in Monte-Carlo sampling results.",
+        "mitigation": "Use quasi-random (Sobol) sequences which show better behavior.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "paragraph describing Table 5",
+            "quote": "the convergence of the CVaR estimates in Table 5 to the values in Table 4 (which the Proposition leads us to expect) is slow at best.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "paragraph describing Table 6",
+            "quote": "The results obtained in Table 6 from our Minimum CVaR approach with quasi-random sampling exhibit different and better behavior.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Examples presented have relatively low dimension.",
+        "effect": "Numerical examples are illustrative only; larger problem experiments are mentioned but not presented.",
+        "detection_signal": "examples limited to small portfolios and hedges in the paper.",
+        "mitigation": "Additional research and numerical experiments needed; not provided here.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 19,
+            "locator": "Concluding remarks paragraph",
+            "quote": "These examples have relatively low dimensions and are o\ufb00ered here for illustrative purposes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Assumption of joint density of instrument returns (p(y)).",
+        "effect": "Assumption is for convenience; can be relaxed in extensions but current presentation uses density.",
+        "detection_signal": "absence of joint density in an application.",
+        "mitigation": "Authors note assumption can be relaxed in future work.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 19,
+            "locator": "Concluding remarks paragraph",
+            "quote": "For instance, the assumption that there is a joint density of instrument returns can be relaxed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-111",
+        "claim_type": "mathematical_property",
+        "statement": "For fixed x, F_\u03b2(x,\u03b1) is convex and continuously differentiable in \u03b1; \u03c6_\u03b2(x)=min_{\u03b1\u2208IR} F_\u03b2(x,\u03b1), and \u03b1_\u03b2(x) is the left endpoint of argmin_\u03b1 F_\u03b2(x,\u03b1).",
+        "conditions": [
+          {
+            "variable": "\u03a8(x,\u03b1)",
+            "operator": "is",
+            "value": "everywhere continuous",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Theorem 1 opening",
+            "quote": "As a function of \u03b1, F\u03b2(x, \u03b1) is convex and continuously di\ufb00erentiable.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (5)",
+            "quote": "\u03c6\u03b2(x) = min_{\u03b1\u2208IR} F\u03b2(x, \u03b1).",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation (7)",
+            "quote": "\u03b1\u03b2(x) = left endpoint of A\u03b2(x).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Minimize F\u03b2(x,\u03b1) over \u03b1 for fixed x to obtain \u03c6\u03b2(x) and \u03b1\u03b2(x) as left endpoint of argmin."
+      },
+      {
+        "claim_key": "C-212",
+        "claim_type": "mathematical_property",
+        "statement": "Minimizing \u03b2\u2011CVaR over x\u2208X is equivalent to minimizing F_\u03b2(x,\u03b1) over (x,\u03b1)\u2208X\u00d7IR; a pair (x*,\u03b1*) minimizing F_\u03b2 yields x* that minimizes \u03c6_\u03b2 and \u03b1*\u2208A_\u03b2(x*).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2 and equation (10)",
+            "quote": "min_{x\u2208X} \u03c6\u03b2(x) = min_{(x,\u03b1)\u2208X\u00d7IR} F\u03b2(x, \u03b1),",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2 paragraph",
+            "quote": "a pair (x\u2217, \u03b1\u2217) achieves the second minimum if and only if x\u2217achieves the first minimum and \u03b1\u2217\u2208A\u03b2(x\u2217).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Solve min_{(x,\u03b1)\u2208X\u00d7IR} F\u03b2(x,\u03b1); extract x* as CVaR\u2011minimizing portfolio."
+      },
+      {
+        "claim_key": "C-313",
+        "claim_type": "mathematical_property",
+        "statement": "If f(x,y) is convex in x then F_\u03b2(x,\u03b1) is convex in (x,\u03b1) and \u03c6_\u03b2(x) is convex in x; thus joint minimization is convex programming when X is convex.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Theorem 2 paragraph",
+            "quote": "Furthermore, F\u03b2(x, \u03b1) is convex with respect to (x, \u03b1), and \u03c6\u03b2(x) is convex with respect to x, when f(x, y) is convex with respect to x",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Check convexity of f(x,y) in x; then perform convex optimization on F\u03b2."
+      },
+      {
+        "claim_key": "C-414",
+        "claim_type": "procedure_hint",
+        "statement": "When sampling yields \u02dcF_\u03b2 piecewise linear, minimization of \u02dcF_\u03b2 over X\u00d7IR can be reduced to linear programming by introducing auxiliary variables u_k \u2265 0 with constraints u_k \u2265 f(x,y_k) \u2212 \u03b1.",
+        "conditions": [
+          {
+            "variable": "sampling y1,...,yq",
+            "operator": "performed",
+            "value": "true",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "text after equation (9)",
+            "quote": "The expression \u02dcF\u03b2(x, \u03b1) is convex and piecewise linear with respect to \u03b1.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "paragraph after (17)",
+            "quote": "In terms of auxiliary real variables uk for k = 1, . . . , r, it is equivalent to minimizing the linear expression",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Form LP: minimize \u03b1 + (1/(q(1-\u03b2))) \u03a3 u_k subject to u_k \u2265 f(x,y_k)-\u03b1, u_k\u22650, and x\u2208X."
+      },
+      {
+        "claim_key": "C-515",
+        "claim_type": "empirical_result",
+        "statement": "In the three\u2011instrument normal example, the minimum\u2011variance optimal portfolio x* is (S&P, Gov Bond, Small Cap) = (0.452013, 0.115573, 0.432414) with \u00b5(x*) = -0.011 and \u03c3(x*)^2 = 0.00378529.",
+        "conditions": [
+          {
+            "variable": "returns distribution",
+            "operator": "equals",
+            "value": "multivariate normal N(m,V)",
+            "free_text": null
+          },
+          {
+            "variable": "constraint",
+            "operator": "\u00b5(x) \u2264 -R",
+            "value": "R = 0.011",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 3",
+            "quote": "0.452013",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "paragraph in Section 3",
+            "quote": "The corresponding variance was \u03c3(x\u2217)2 = 0.00378529 and the mean was \u00b5(x\u2217) = \u22120.011;",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Solve quadratic program (P3) with given m,V and R to obtain x* and report \u00b5 and \u03c3^2."
+      },
+      {
+        "claim_key": "C-616",
+        "claim_type": "mathematical_property",
+        "statement": "Under normality of losses and \u03b2 \u2265 0.5, \u03b2\u2011VaR and \u03b2\u2011CVaR can be written \u03b1_\u03b2(x)=\u00b5(x)+c1(\u03b2)\u03c3(x) and \u03c6_\u03b2(x)=\u00b5(x)+c2(\u03b2)\u03c3(x) with positive coefficients c1(\u03b2), c2(\u03b2).",
+        "conditions": [
+          {
+            "variable": "loss distribution",
+            "operator": "is",
+            "value": "normal",
+            "free_text": null
+          },
+          {
+            "variable": "\u03b2",
+            "operator": ">=",
+            "value": 0.5,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Proposition paragraph",
+            "quote": "\u03b1\u03b2(x) = \u00b5(x) + c1(\u03b2)\u03c3(x)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Proposition paragraph",
+            "quote": "\u03c6\u03b2(x) = \u00b5(x) + c2(\u03b2)\u03c3(x)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute \u00b5(x) and \u03c3(x) and apply coefficients c1(\u03b2), c2(\u03b2) given \u03b2 under normality."
+      },
+      {
+        "claim_key": "C-717",
+        "claim_type": "empirical_result",
+        "statement": "Quasi\u2011random Sobol sampling yields better/faster convergence of Min\u2011CVaR estimates toward Min\u2011Variance VaR/CVaR than pseudo\u2011random sampling; when sample size > 10000 differences are less than 1%.",
+        "conditions": [
+          {
+            "variable": "sampling method",
+            "operator": "in",
+            "value": "Sobol quasi\u2011random vs pseudo\u2011random Monte\u2011Carlo",
+            "free_text": null
+          },
+          {
+            "variable": "sample size",
+            "operator": ">",
+            "value": 10000,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "differences < 1%",
+          "unit": "percent",
+          "comparator": "less than"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "paragraph",
+            "quote": "When the sample size is above 10000, the di\ufb00erences in CVaR and VaR obtained with the Minimum CVaR and the Minimum Variance approaches are less than 1%.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "paragraph describing sampling methods",
+            "quote": "we worked with two types of \"random\" numbers: the pseudo-random sequence of numbers (conventional Monte-Carlo approach) and the Sobol quasi-random sequence",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare Min\u2011CVaR estimates from Sobol vs pseudo\u2011random at sample sizes \u226510000 and measure percent difference."
+      },
+      {
+        "claim_key": "C-818",
+        "claim_type": "empirical_result",
+        "statement": "In the NIKKEI hedging example (\u03b2=0.95) one\u2011instrument CVaR\u2011minimizing hedges are close to VaR\u2011minimizing hedges; simultaneous four\u2011instrument hedging produced final \u03b2\u2011VaR = -1,400,000 and \u03b2\u2011CVaR = 37,334.6.",
+        "conditions": [
+          {
+            "variable": "\u03b2",
+            "operator": "=",
+            "value": 0.95,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "paragraph",
+            "quote": "the optimal hedges we obtained are close to the ones that were obtained in Mauser and Rosen (1999)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "paragraph under Table 9",
+            "quote": "In this case, the \ufb01nal \u03b2-VaR equals -1,400,000 and the \ufb01nal \u03b2-CVaR equals 37,334.6",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run CVaR\u2011minimization hedging for chosen instrument sets J and compare resulting VaR and CVaR to reference."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-111",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "Claim concerns Stage 07 regression stability and no vocabulary item covers the Gram condition number used in this CVaR paper, so the link is weak.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-111",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary item represents the CVaR objective F_beta(x,alpha) or convexity in alpha.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-212",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary id represents minimization of beta-CVaR over a portfolio decision vector.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-313",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary id covers convexity of the loss function in the decision vector.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-414",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary id covers LP reformulation with auxiliary variables.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-515",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Portfolio minimum-variance results do not map to any listed imaging or calibration variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-616",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary id covers normality-based VaR/CVaR coefficients.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-717",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Sampling convergence comparison has no matching listed variable, though sample count is conceptually similar to nothing listed.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-818",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "NIKKEI hedging results have no matching listed variable.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-717"
+        ],
+        "rule_sketch": "If sample_size > 10000 and sampling_method in {Sobol quasi-random, pseudo-random Monte Carlo}, then report percent difference between Min-CVaR and Min-Variance CVaR/VaR; paper states differences < 1%.",
+        "scope": "Paper's numerical portfolio example only; threshold 10000 is stated as 'above 10000' in the record.",
+        "notes": "Threshold is from a single dataset and sampling method comparison is only qualitative in the record; no vocabulary id exists for sample size or sampling method."
+      },
+      {
+        "claim_keys": [
+          "C-616"
+        ],
+        "rule_sketch": "If loss distribution is normal and beta >= 0.5, then alpha_beta(x) = mu(x) + c1(beta)*sigma(x) and phi_beta(x) = mu(x) + c2(beta)*sigma(x) with positive c1, c2.",
+        "scope": "Normal loss distributions only; coefficients c1 and c2 are not given numerically in the record.",
+        "notes": "Condition beta >= 0.5 is stated in the claim conditions; the record does not state the coefficient formulas."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "beta_confidence_level",
+        "kind": "variable",
+        "unit": "probability",
+        "rationale": "Source uses beta (0.90, 0.95, 0.99) as the CVaR/VaR confidence level, which is absent from the closed list."
+      },
+      {
+        "name": "cvar_beta",
+        "kind": "metric",
+        "unit": "loss_units",
+        "rationale": "Source reports beta-CVaR values per beta level, not represented in the closed list."
+      },
+      {
+        "name": "var_beta",
+        "kind": "metric",
+        "unit": "loss_units",
+        "rationale": "Source reports beta-VaR values per beta level, not represented in the closed list."
+      },
+      {
+        "name": "portfolio_weights",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "Source reports optimal portfolio positions x, not represented in the closed list."
+      },
+      {
+        "name": "sampling_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source compares pseudo-random Monte Carlo and Sobol quasi-random sampling; no list item captures this."
+      },
+      {
+        "name": "sample_size_q",
+        "kind": "variable",
+        "unit": "count",
+        "rationale": "Source uses scenario counts 1000 to 20000 as an experimental variable; the closed list only has capture-related counts."
+      }
+    ],
+    "operational_summary": "Source SRC-000014 is a journal article proposing minimization of Conditional Value-at-Risk (CVaR) for portfolio optimization and hedging, via the auxiliary function F_beta(x,alpha) and sampling-based approximation. Stated claims include convexity results under convex loss, reduction to linear programming with auxiliary variables, a minimum-variance portfolio example with R=0.011, normality-based VaR/CVaR coefficients for beta>=0.5, and a statement that quasi-random sampling converges faster, with differences below 1 percent above 10000 samples. The NIKKEI hedging example reports simultaneous four-instrument results at beta=0.95. Authors note limitations: continuity assumption, low-dimensional examples, and slow pseudo-random convergence. The closed vocabulary contains no matching imaging or calibration variables, so most links are null or benchmark_only."
+  }
+}

@@ -60,7 +60,8 @@ def test_compat_v1_rest_routes_for_desktop_clients() -> None:
         headers=headers,
     )
     assert val.status_code == 200
-    assert val.json()["verdict"] == "valid"
+    # Ephemeral session has no facts: safety rules are unknown -> fail-closed (never "valid").
+    assert val.json()["verdict"] == "inconclusive"
 
     audit = client.post(
         "/v1/compliance/audit",

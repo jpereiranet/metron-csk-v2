@@ -1,0 +1,2378 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000054",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Efficient evaluation and inversion of printer gamut functions from sampled CMY\u2192XYZ measurements for high-performance per-pixel rendering, especially when sample points are non-rectilinear.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "In digital color printing, printer gamuts are often modeled as functions from CMY space into a device independent color space such as CIE XYZ tristimulus values.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction / paragraph 2",
+          "quote": "Raster images for printers today are often as large as 3500 by 3500 pixels, and performance requirements limit per-pixel computation time to microseconds.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 2, first paragraph",
+          "quote": "From printer calibration, we are given k sample points { x l... x k} in Rm (the CMY values printed), and corresponding function values { y 1 . . . y k } in Rn (the measured XYZ).",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Approximation of gamut functions f: Rm \u2192 Rn from sampled data and efficient evaluation for many input x in Rm.",
+      "Tetrahedral interpolation applicable to non-rectilinear (arbitrary) sample point topologies and extendable to higher-dimensional spaces."
+    ],
+    "scope_out": [
+      "Ad hoc searching or extrapolation of rectilinear grids around sample points are not discussed.",
+      "Out-of-gamut handling is assumed to be an external function and is not addressed."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "CMY printer",
+          "details": "Printer whose behavior is characterized as a mapping from CMY input space to CIE XYZ tristimulus space.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1.1 Example",
+              "quote": "Consider a CMY printer, whose behavior we wish to characterize in CIE tristimulus XYZ space.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Printers with additional channels (K, spot colors)",
+          "details": "Higher-dimensional printers described by adding black (K) or spot color dimensions to input space.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 2, paragraph 1",
+              "quote": "Black printers add a fourth dimension, the black ink K; a fifth spot color may be used for special applications;",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Sampled CMY input values (grid of printed colors)",
+          "details": "Set of printed CMY sample points used to characterize the printer gamut.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1.1 Example",
+              "quote": "One common approach would be to choose a set of 512 colors (all combinations of eight values each of C, M, and Y), print them, and measure them with a colorimeter.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Colorimeter measurements of printed samples",
+          "details": "Measured tristimulus XYZ values corresponding to printed CMY samples.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1.1 Example",
+              "quote": "print them, and measure them with a colorimeter.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 2, paragraph 1",
+              "quote": "corresponding function values { y 1 . . . y k } in Rn (the measured XYZ).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "512-color CMY sample set",
+          "details": "All combinations of eight values each of C, M, and Y (512 = 8^3) used as sample inputs.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1.1 Example",
+              "quote": "One common approach would be to choose a set of 512 colors (all combinations of eight values each of C, M, and Y),",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Delaunay tetrahedrization (partitioning algorithm)",
+          "details": "Use of Delaunay tetrahedrization to partition sample points and guarantee circumsphere property for tetrahedra.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 4,
+              "locator": "Section 4.1 Counting Tetrahedra",
+              "quote": "The numerical problems are reduced by choosing the Delaunay tetrahedrization of the data, which guarantees that the circumsphere of each tetrahedron encloses no other data points.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Binary space-partitioning (BSP) tree",
+          "details": "BSP tree built over tetrahedron facets to locate enclosing tetrahedron with O(log t) path length.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4.3.2 BSP Algorithm",
+              "quote": "The data structure known as a binary space-partitioning tree is usually used to determine a back-to-front drawing order for polygons relative to an observer.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4.3.2 BSP Algorithm",
+              "quote": "To find the tetrahedron T containing x , we compute the dot product with facet normals at each node, and follow the appropriate branch down to T;",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Walking algorithm over tetrahedral neighbors",
+          "details": "Local walking across tetrahedron neighbors using barycentric coordinate sign to step across facets.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4.3.1 Walking Algorithm",
+              "quote": "Start-ing from an arbitrary tetrahedron, we can compute barycentric coordinates, step over the facet with the most negative coordinate, and repeat;",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "LU-decomposition for barycentric coordinate solving",
+          "details": "Precompute LU-decomposition of vertex matrix per tetrahedron to speed barycentric coordinate solution.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4.2 Barycentric Coordinates",
+              "quote": "Note that the LU-decomposition of the matrix can be precomputed for each tetrahedron, if there is storage space, making this only as expensive as backsolving the system: O(m2) multiplications.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "gamut function",
+        "definition_quote": "we shall model devices as functions from their input space ... to a device-independent color space",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "we shall model devices as functions from their input space, such as CMY or RGB, to a device-independent color space, such as CIE XYZ.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "uniform rectilinear grid",
+        "definition_quote": "we call this a uniform rectilinear grid if the values are evenly spaced along each axis",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "we call this a uniform rectilinear grid if the values are evenly spaced along each axis so that all the volume elements are congruent.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "uniform rectilinear interpolation",
+        "definition_quote": "We will call this approach uniform rectilinear interpolation.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "We will call this approach uniform rectilinear interpolation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "non-uniform rectilinear interpolation",
+        "definition_quote": "We will call this non-uniform rectilinear interpolation.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "We will call this non-uniform rectilinear interpolation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "subtetrahedral interpolation",
+        "definition_quote": "We will call this subtetrahedral interpolation.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "We will call this subtetrahedral interpolation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "tetrahedral interpolation",
+        "definition_quote": "We will call this tetrahedral interpolation.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "We will call this tetrahedral interpolation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "partition()",
+        "definition_quote": "Partition () determines a grid topology for the sample points",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1.General interpolation algorithm",
+            "quote": "\u03c1 = partition ({ x i} );",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Partition () determines a grid topology for the sample points, and finds a set of solid polytopes \u03c1 which decompose the convex hull of the x i",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "find()",
+        "definition_quote": "Find () uses the grid topology to locate the unique polytope P containing x",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1.General interpolation algorithm",
+            "quote": "P = find (\u03c1 , x );",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Find () uses the grid topology to locate the unique polytope P containing x , or return a null value if there is none.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "interp()",
+        "definition_quote": "Interp () solves for coefficients c so that x = MP c , where MP is the matrix of vertices of the polytope P",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1.General interpolation algorithm",
+            "quote": "c = interp (P, x );",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Interp () solves for coefficients c so that x = MP c , where MP is the matrix of vertices of the polytope P, in columns.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "barycentric coordinates",
+        "definition_quote": "the volumes of these as fractions of the large tetrahedron\u2019s volume are the barycentric coordinates of x",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "4.2 Barycentric Coordinates",
+            "quote": "the volumes of these as fractions of the large tetrahedron\u2019s volume are the barycentric coordinates of x .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Delaunay tetrahedrization",
+        "definition_quote": "the circumsphere of each tetrahedron encloses no other data points",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "4.1 Counting Tetrahedra",
+            "quote": "The numerical problems are reduced by choosing the Delaunay tetrahedrization of the data, which guarantees that the circumsphere of each tetrahedron encloses no other data points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "walking algorithm",
+        "definition_quote": "Start-ing from an arbitrary tetrahedron, we can compute barycentric coordinates, step over the facet with the most negative coordinate, and repeat",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "4.3.1 Walking Algorithm",
+            "quote": "Start-ing from an arbitrary tetrahedron, we can compute barycentric coordinates, step over the facet with the most negative coordinate, and repeat;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "binary space-partitioning (BSP) algorithm",
+        "definition_quote": "We can use this structure with the facets of the tetrahedra as polygons",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "4.3.2 BSP Algorithm",
+            "quote": "We can use this structure with the facets of the tetrahedra as polygons;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "out-of-gamut()",
+        "definition_quote": "When a point x is outside the gamut ... the find () function fails to locate an enclosing polytope",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1.General interpolation algorithm",
+            "quote": "\u02c6y = out-of-gamut (\u03c1 , x );",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "When a point x is outside the gamut, that is, outside the convex hull of our sample points, the find () function fails to locate an enclosing polytope.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u0192",
+        "meaning": "gamut function mapping device input space to device-independent color space",
+        "dimension": "maps Rm to Rn",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract / Introduction",
+            "quote": "Imagine that there is a smooth gamut function \u0192 : R3 \u2192 R3 which models the printer",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "We wish to construct a piece-wise linear approximation of f, f: Rm \u2192 Rn,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x_i",
+        "meaning": "sample domain points (input values) in Rm",
+        "dimension": "vectors in Rm",
+        "unit": null,
+        "convention": "indexed set {x1...xk}",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "From printer calibration, we are given k sample points { x l... x k} in Rm (the CMY values printed)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "y_i",
+        "meaning": "sample range values (measured outputs) in Rn",
+        "dimension": "vectors in Rn",
+        "unit": null,
+        "convention": "indexed set {y1...yk}",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "and corresponding function values { y 1 . . . y k } in Rn (the measured XYZ).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "total number of sample points",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Let the total number of sample points be N = km (512 = 83).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "dimension of domain space (input space)",
+        "dimension": "integer dimension",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "we will assume the gamut function \u0192 maps Rm to Rn",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "dimension of range space (output space)",
+        "dimension": "integer dimension",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "we will assume the gamut function \u0192 maps Rm to Rn",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "number of sampled values per axis (used in example: 8 per axis)",
+        "dimension": "integer",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 Example",
+            "quote": "One common approach would be to choose a set of 512 colors (all combinations of eight values each of C, M, and Y),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c1",
+        "meaning": "partition (set of polytopes/tetrahedra) decomposing convex hull of samples",
+        "dimension": "set of polytopes",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1",
+            "quote": "\u03c1 = partition ({ x i} );",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "MP",
+        "meaning": "matrix of vertices of the polytope P (columns are vertices)",
+        "dimension": "m \u00d7 (number of vertices) matrix",
+        "unit": null,
+        "convention": "vertices in columns",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Interp () solves for coefficients c so that x = MP c , where MP is the matrix of vertices of the polytope P, in columns.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "coefficients expressing x as linear combination of polytope vertices",
+        "dimension": "vector of length equal to number of vertices",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1",
+            "quote": "c = interp (P, x );",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Interp () solves for coefficients c so that x = MP c",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat{y}",
+        "meaning": "approximated function value computed by interpolation",
+        "dimension": "vector in Rn",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1",
+            "quote": "\u02c6y = f (MP) c ;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b11",
+        "meaning": "normalized interpolation fraction along first coordinate (trilinear example)",
+        "dimension": "scalar in [0,1]",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equations (4)",
+            "quote": "\u03b11 = (x1 \u2013 c0 )/(c1 \u2013 c0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b12",
+        "meaning": "normalized interpolation fraction along second coordinate (trilinear example)",
+        "dimension": "scalar in [0,1]",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equations (5)",
+            "quote": "\u03b12 = (x2 \u2013 m0 )/(m1 \u2013 m0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b13",
+        "meaning": "normalized interpolation fraction along third coordinate (trilinear example)",
+        "dimension": "scalar in [0,1]",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equations (6)",
+            "quote": "\u03b13 = (x3 \u2013 y0 )/(y1 \u2013 y0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "V_{rst}, V000, V001, V010, V011, V100, V101, V110, V111",
+        "meaning": "vertices of a rectangular cell used in multilinear interpolation",
+        "dimension": "vectors in Rm (here m=3 example)",
+        "unit": null,
+        "convention": "indices r,s,t in {0,1}",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equations (7)-(13)",
+            "quote": "where Vrst := [cr,ms,yt], the vertices of the cell.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq1",
+        "latex": "c_0 < x_1 < c_1",
+        "role": "constraint",
+        "variables": [
+          "c0",
+          "x_1",
+          "c1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "c0 < x1 < c1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq2",
+        "latex": "m_0 < x_2 < m_1",
+        "role": "constraint",
+        "variables": [
+          "m0",
+          "x_2",
+          "m1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "m0 < x2 < m1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq3",
+        "latex": "y_0 < x_3 < y_1",
+        "role": "constraint",
+        "variables": [
+          "y0",
+          "x_3",
+          "y1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "y0 < x3 < y1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq4",
+        "latex": "\\alpha_1 = (x_1 - c_0) / (c_1 - c_0)",
+        "role": "transform",
+        "variables": [
+          "\\alpha_1",
+          "x_1",
+          "c0",
+          "c1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "\u03b11 = (x1 \u2013 c0 )/(c1 \u2013 c0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq5",
+        "latex": "\\alpha_2 = (x_2 - m_0) / (m_1 - m_0)",
+        "role": "transform",
+        "variables": [
+          "\\alpha_2",
+          "x_2",
+          "m0",
+          "m1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "\u03b12 = (x2 \u2013 m0 )/(m1 \u2013 m0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq6",
+        "latex": "\\alpha_3 = (x_3 - y_0) / (y_1 - y_0)",
+        "role": "transform",
+        "variables": [
+          "\\alpha_3",
+          "x_3",
+          "y0",
+          "y1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (6)",
+            "quote": "\u03b13 = (x3 \u2013 y0 )/(y1 \u2013 y0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq7",
+        "latex": "x = (1 - \\alpha_1) V_0 + \\alpha_1 V_1",
+        "role": "transform",
+        "variables": [
+          "x",
+          "\\alpha_1",
+          "V_0",
+          "V_1"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (7)",
+            "quote": "x = (1 \u2013 \u03b11)V0 + \u03b11V1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq8",
+        "latex": "V_0 := (1 - \\alpha_2) V_{00} + \\alpha_2 V_{01}",
+        "role": "transform",
+        "variables": [
+          "V_0",
+          "\\alpha_2",
+          "V_{00}",
+          "V_{01}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (8)",
+            "quote": "V0 : = (1 \u2013 \u03b12)V00 + \u03b12V01",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq9",
+        "latex": "V_1 := (1 - \\alpha_2) V_{10} + \\alpha_2 V_{11}",
+        "role": "transform",
+        "variables": [
+          "V_1",
+          "\\alpha_2",
+          "V_{10}",
+          "V_{11}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (9)",
+            "quote": "V1 : = (1 \u2013 \u03b12)V10 + \u03b12V11",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq10",
+        "latex": "V_{00} := (1 - \\alpha_3) V_{000} + \\alpha_3 V_{001}",
+        "role": "transform",
+        "variables": [
+          "V_{00}",
+          "\\alpha_3",
+          "V_{000}",
+          "V_{001}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (10)",
+            "quote": "V00 : = (1 \u2013 \u03b13)V000 + \u03b13V001",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq11",
+        "latex": "V_{01} := (1 - \\alpha_3) V_{010} + \\alpha_3 V_{011}",
+        "role": "transform",
+        "variables": [
+          "V_{01}",
+          "\\alpha_3",
+          "V_{010}",
+          "V_{011}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (11)",
+            "quote": "V01 : = (1 \u2013 \u03b13)V010 + \u03b13V011",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq12",
+        "latex": "V_{10} := (1 - \\alpha_3) V_{100} + \\alpha_3 V_{101}",
+        "role": "transform",
+        "variables": [
+          "V_{10}",
+          "\\alpha_3",
+          "V_{100}",
+          "V_{101}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (12)",
+            "quote": "V10 : = (1 \u2013 \u03b13)V100 + \u03b13V101",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq13",
+        "latex": "V_{11} := (1 - \\alpha_3) V_{110} + \\alpha_3 V_{111}",
+        "role": "transform",
+        "variables": [
+          "V_{11}",
+          "\\alpha_3",
+          "V_{110}",
+          "V_{111}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (13)",
+            "quote": "V11 : = (1 \u2013 \u03b13)V110 + \u03b13V111",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq14",
+        "latex": "\\hat{y} = f(M_P)\\, c",
+        "role": "estimator",
+        "variables": [
+          "\\hat{y}",
+          "f",
+          "M_P",
+          "c"
+        ],
+        "dimensions": "vector in Rn",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2 / Table 1",
+            "quote": "\u02c6y = \u0192 (MP) c ;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq15",
+        "latex": "x = M_P\\, c",
+        "role": "transform",
+        "variables": [
+          "x",
+          "M_P",
+          "c"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": "MP columns are vertices",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Interp () solves for coefficients c so that x = MP c , where MP is the matrix of vertices of the polytope P, in columns.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_general_interpolation",
+        "name": "General interpolation algorithm",
+        "purpose": "Approximate a gamut function f from sampled points and evaluate it for input points via a partition, search, interpolation, and evaluation loop.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Partition sample points into solid polytopes that decompose their convex hull.",
+            "inputs": [
+              "sample points {x_i}"
+            ],
+            "outputs": [
+              "partition \u03c1 (set of polytopes)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "sample points {x_i} are given"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Table 1 / step 1",
+                "quote": "\u03c1 = partition ({ x i} );",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For each input x, find the polytope P in \u03c1 that contains x, or determine it is out-of-gamut.",
+            "inputs": [
+              "partition \u03c1",
+              "input point x"
+            ],
+            "outputs": [
+              "enclosing polytope P or null"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "partition \u03c1 computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Table 1 / steps 2 and 5",
+                "quote": "P = find (\u03c1 , x );",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute interpolation coefficients c so x = M_P c, where M_P is the matrix of vertices of P.",
+            "inputs": [
+              "polytope P",
+              "input point x"
+            ],
+            "outputs": [
+              "coefficients c"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "P exists and has at least m+1 vertices"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Table 1 / step 3 and surrounding text",
+                "quote": "c = interp (P, x );",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Evaluate approximated output \u02c6y = f(M_P) c.",
+            "inputs": [
+              "coefficients c",
+              "matrix of function values f(M_P)"
+            ],
+            "outputs": [
+              "approximate output \u02c6y"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "c computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Table 1 / step 4",
+                "quote": "\u02c6y = f (MP) c ;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "If x is outside the convex hull, invoke out-of-gamut handling.",
+            "inputs": [
+              "partition \u03c1",
+              "input point x"
+            ],
+            "outputs": [
+              "out-of-gamut result"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "find() returns null"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Table 1 / step 5",
+                "quote": "\u02c6y = out-of-gamut (\u03c1 , x );",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1 (entire)",
+            "quote": "Table 1.General interpolation algorithm",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_subtetrahedral_interpolation",
+        "name": "Subtetrahedral interpolation (hypercube subdivision)",
+        "purpose": "Subdivide rectilinear grid cells into simplices (tetrahedra) and perform barycentric interpolation within the subtetrahedron containing x.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Partition rectilinear grid cells and note subdivision method used.",
+            "inputs": [
+              "rectilinear grid sample points"
+            ],
+            "outputs": [
+              "cells with subdivision data"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "sample points lie on rectilinear grid"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 5 start",
+                "quote": "The main difference between rectilinear interpolation and subtetrahedral interpolation is that the former uses rectangular parallelepipeds as cells, and the latter further subdivides them into tetrahedra.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Find the cell containing x using m divisions (uniform) or O(log N) comparisons (non-uniform).",
+            "inputs": [
+              "cell partition",
+              "input x"
+            ],
+            "outputs": [
+              "cell P"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "rectilinear sampling"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 5 step 2 / Table 3",
+                "quote": "As in rectilinear interpolation, finding the cell takes m divisions (uniform sampling), or O(log N) comparisons (non-uniform sampling).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute barycentric coordinates of x within the subtetrahedron and interpolate using those coordinates.",
+            "inputs": [
+              "subtetrahedron vertices",
+              "input x"
+            ],
+            "outputs": [
+              "coefficients c"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "enclosing subtetrahedron identified"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 5 step 3",
+                "quote": "We interpolate with barycentric coordinates, as described earlier, using O(m2) multiplications.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Evaluate \u02c6y = f(M_P) c using dot products for each of the n components.",
+            "inputs": [
+              "coefficients c",
+              "f(M_P)"
+            ],
+            "outputs": [
+              "approximate output \u02c6y"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "c computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 5 step 4",
+                "quote": "For each of the n components in the result \u02c6y, there is a dot product of a row of \u0192 (MP) and c",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5 title",
+            "quote": "5. Subtetrahedral Interpolation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_tetrahedral_interpolation",
+        "name": "Tetrahedral interpolation (general tetrahedrization)",
+        "purpose": "Tetrahedrize arbitrary sample points (Delaunay), locate enclosing tetrahedron, compute barycentric coordinates, and evaluate f via linear combination.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Partition the sample points using Delaunay tetrahedrization and build neighbor, LU-decomposition, and BSP data structures as needed.",
+            "inputs": [
+              "sample points {x_i}"
+            ],
+            "outputs": [
+              "tetrahedrization \u03c1 and related data structures"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "sample points are non-degenerate for chosen tetrahedrization"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 6 step 1",
+                "quote": "The partition () function uses the Delaunay tetrahedrization, and builds a data structure to determine the neighbors of a tetrahedron, plus LU-decompositions for the barycentric coordinates",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Find the tetrahedron P containing x using either the walking algorithm or BSP search.",
+            "inputs": [
+              "tetrahedrization \u03c1",
+              "input x"
+            ],
+            "outputs": [
+              "enclosing tetrahedron P or null"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "tetrahedrization and search structures exist"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 6 step 2",
+                "quote": "We walk, in O(N1/m) multiplications, or use the BSP method for O(MlogN) multiplications.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute barycentric coordinates c of x in P (can reuse computation from walking), or use LU backsolve for BSP case.",
+            "inputs": [
+              "tetrahedron vertices of P",
+              "input x"
+            ],
+            "outputs": [
+              "coefficients c"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "P identified"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 6 step 3",
+                "quote": "Interp(), as we have shown before, requires finding the barycentric coordinates of x in P.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Evaluate \u02c6y = f(M_P) c requiring O(nm) multiplications.",
+            "inputs": [
+              "coefficients c",
+              "f(M_P)"
+            ],
+            "outputs": [
+              "approximate output \u02c6y"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "c computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 6 step 4",
+                "quote": "As in subtetrahedral interpolation, we require O(nm) multiplications.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 6 title",
+            "quote": "6. Tetrahedral Interpolation",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "N (total number of sample points)",
+        "value": "N = km (512 = 83)",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Let the total number of sample points be N = km (512 = 83).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Raster image size (example)",
+        "value": "3500 by 3500 pixels",
+        "unit": "pixels",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Raster images for printers today are often as large as 3500 by 3500 pixels, and performance requirements limit per-pixel computation time to microseconds.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Per-pixel computation time (requirement example)",
+        "value": "microseconds",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "performance requirements limit per-pixel computation time to microseconds.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Simplex (polytope) vertex count lower bound",
+        "value": "at least m + 1 points",
+        "unit": "points",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 interp() discussion",
+            "quote": "the polytope must have at least m + 1 points",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Delaunay tetrahedrization circumsphere property",
+        "value": "circumsphere of each tetrahedron encloses no other data points",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.1",
+            "quote": "the circumsphere of each tetrahedron encloses no other data points.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "norm_should_not_expect_increase",
+        "modality": "should",
+        "text_quote": "we should not expect tetrahedral interpolation time to increase enormously with increases in dimension:",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 7",
+            "quote": "we should not expect tetrahedral interpolation time to increase enormously with increases in dimension:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "example_sample_count",
+        "value": "512 = 8^3",
+        "unit": "colors",
+        "condition": "example: all combinations of eight values each of C, M, and Y",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1.1 Example",
+            "quote": "choose a set of 512 colors (all combinations of eight values each of C, M, and Y)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "rectilinear_find_cost_uniform",
+        "value": "m",
+        "unit": "divisions",
+        "condition": "uniform rectilinear grid; find() cost per point",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 3,
+            "locator": "Section 3; Table 2",
+            "quote": "m divisions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "rectilinear_find_cost_nonuniform",
+        "value": "O(log N)",
+        "unit": "comparisons",
+        "condition": "non-uniform rectilinear grid; find() cost per point",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 3,
+            "locator": "Section 3",
+            "quote": "giving O(m log k) = O(log N) comparisons.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "rectilinear_interp_cost",
+        "value": "O((2m + n)2m)",
+        "unit": null,
+        "condition": "rectilinear interpolation (interp() and evaluation dominant)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "O((2m + n)2m)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "subtetrahedral_expected_cost_dominant_term",
+        "value": "O(m(m + n))",
+        "unit": null,
+        "condition": "expected (average) dominant term for subtetrahedral interpolation",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "41",
+            "page_pdf": 5,
+            "locator": "Section 5.1; Table 3",
+            "quote": "O(m(m + n))",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "subtetrahedral_find_cost_expected",
+        "value": "O(1)",
+        "unit": null,
+        "condition": "find() expected time using walking on subdivided hypercube; s = O(2^m) simplices assumption",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "41",
+            "page_pdf": 5,
+            "locator": "Section 5; paragraph after Table 4",
+            "quote": "we expect find () to take O (s1/m) = O((2m)1/m)= O(1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "tetrahedral_find_cost_expected_walking",
+        "value": "O(N1/m)",
+        "unit": "multiplications",
+        "condition": "tetrahedral interpolation using walking search; expected average",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6.1; Table 5",
+            "quote": "For tetrahedral interpolation, find () dominates with the expected O(N1/m) (walking)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "tetrahedral_find_cost_expected_bsp",
+        "value": "O(mlogN)",
+        "unit": "multiplications",
+        "condition": "tetrahedral interpolation using BSP tree; expected average",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6.1; Table 5",
+            "quote": "For tetrahedral interpolation, find () dominates with the expected ... or use the BSP method for O(MlogN) multiplications.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "tetrahedral_find_cost_worst_walk",
+        "value": "O(N^{m/2})",
+        "unit": "multiplications",
+        "condition": "worst case walking when t = O(N^{m/2}) tetrahedra",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6.1; Table 6",
+            "quote": "In the worst case, we have maximal numbers of tetrahedra, t = O(N m / 2\n\uf8ee\n\uf8f9): we may walk them all, O(N m / 2\n\uf8ee\n\uf8f9);",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "tetrahedral_find_cost_worst_bsp",
+        "value": "O(mlogN m / 2\n\uf8ee\n\uf8f9)",
+        "unit": "multiplications",
+        "condition": "worst case using BSP and maximal tetrahedra count",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6.1; Table 6",
+            "quote": "BSP gives O(mlogN m / 2\n\uf8ee\n\uf8f9).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "interp_barycentric_cost",
+        "value": "O(m^2)",
+        "unit": "multiplications",
+        "condition": "computing barycentric coordinates (interp()) in m dimensions; LU precompute reduces to backsolve O(m^2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2",
+            "quote": "the LU-decomposition of the matrix can be precomputed for each tetrahedron... O(m2) multiplications.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "eval_cost_per_output",
+        "value": "O(nm)",
+        "unit": "multiplications",
+        "condition": "evaluation \u02c6y = f(MP)c for tetrahedral or subtetrahedral interpolation (n components, m+1 vertices)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "41",
+            "page_pdf": 5,
+            "locator": "Section 5; step 4",
+            "quote": "In total, there are n(m + 1) = O(nm) multiplications.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dominant_terms_table_examples",
+        "value": "Table 7 evaluated dominant terms for typical N, m, n values",
+        "unit": null,
+        "condition": "Table 7 gives numeric examples for dominant term magnitudes (no runtimes)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table 7",
+            "quote": "Table 7 evaluates the expected dominant term for typical values of N, m and n.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "rectilinear_interpolation",
+        "method_b": "tetrahedral_interpolation",
+        "metric": "expected_find_cost",
+        "outcome": "rectilinear find() is O(m) (uniform) or O(log N) (non-uniform); tetrahedral find() expected O(N1/m) (walking) or O(mlogN) (BSP)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 3,
+            "locator": "Section 3",
+            "quote": "giving O(m log k) = O(log N) comparisons.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6.1; Table 5",
+            "quote": "For tetrahedral interpolation, find () dominates with the expected O(N1/m) (walking)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "subtetrahedral_interpolation",
+        "method_b": "rectilinear_interpolation",
+        "metric": "expected_dominant_term",
+        "outcome": "subtetrahedral O(m(m + n)) vs rectilinear O((2m + n)2m) \u2014 subtetrahedral lower computational complexity for typical m",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "41",
+            "page_pdf": 5,
+            "locator": "Table 3",
+            "quote": "O(m(m + n))",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "1",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "O((2m + n)2m)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "tetrahedral_walk",
+        "method_b": "tetrahedral_bsp",
+        "metric": "expected_find_cost",
+        "outcome": "walking expected O(N1/m) versus BSP O(mlogN); walking may be better for typical sizes, BSP gives O(log t) search",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.3.1 and 4.3.2 summary",
+            "quote": "we expect, on average, to traverse O (t 1/m) = O (N 1/m) = O (k) tetrahedra.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.3.2",
+            "quote": "To find the tetrahedron T containing x ... the total path length is O (log t), giving, on average, O(mlogN) multiplications.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The gamut function \u0192 is smooth for any device having acceptable color reproduction.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "they are typically quite smooth for any device having acceptable color reproduction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Partition() decomposes the convex hull of the sample points into solid polytopes whose vertices are only the sample points and which intersect only in facets or not at all.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2 / partition()",
+            "quote": "Partition () determines a grid topology for the sample points, and finds a set of solid polytopes \u03c1 which decompose the convex hull of the x i",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Sampled gamut functions are represented by k sample points {x1...xk} in Rm with corresponding values {y1...yk} in Rn, total N = k m (example: 512 = 8^3).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "From printer calibration, we are given k sample points { x l... x k} in Rm (the CMY values printed), and corresponding function values { y 1 . . . y k } in Rn (the measured XYZ).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Let the total number of sample points be N = km (512 = 83).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Delaunay tetrahedrization is used to reduce thin/splintery tetrahedra by guaranteeing each tetrahedron's circumsphere encloses no other data points.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 3,
+            "locator": "Section 4.1 Counting Tetrahedra",
+            "quote": "choosing the Delaunay tetrahedrization of the data, which guarantees that the circumsphere of each tetrahedron encloses no other data points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "LU-decomposition of the matrix of tetrahedron vertices can be precomputed for each tetrahedron if storage space is available, reducing runtime to backsolve cost.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.2 Barycentric Coordinates",
+            "quote": "Note that the LU-decomposition of the matrix can be precomputed for each tetrahedron, if there is storage space, making this only as expensive as backsolving the system: O(m2) multiplications.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Measured calibration data are noisy.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "Calibration data is measured, and therefore noisy.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When a point x is outside the convex hull of sample points, find() fails to locate an enclosing polytope and out-of-gamut() must handle the case.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1 / step 5",
+            "quote": "When a point x is outside the gamut, that is, outside the convex hull of our sample points, the find () function fails to locate an enclosing polytope.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Table 1 / step 5",
+            "quote": "We will assume that the function out-of-gamut () takes some appropriate action in this case, and not address here the difficulties of choosing a \"closest\" approximating color from the gamut.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "If data points are evenly distributed in m-dimensional space, a walking search is expected to traverse O(t^{1/m}) = O(N^{1/m}) tetrahedra on average.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.3.1 Walking Algorithm",
+            "quote": "we expect, on average, to traverse O (t 1/m) = O (N 1/m) = O (k) tetrahedra.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Tetrahedral interpolation requires a tetrahedrization algorithm and a neighbor data structure, and preprocessing.",
+        "effect": "High preprocessing time and additional data structures are required before runtime interpolation.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "Its disadvantages include the need for a tetrahedrization algorithm and a neighbor data structure, high prepro- cessing time, and the potential for expensive worst-case scenarios.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Data sets with degenerate or adversarial distributions may produce a very large number of tetrahedra (worst-case).",
+        "effect": "Potentially expensive worst-case runtime and excessive storage for tetrahedra.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 3,
+            "locator": "Section 4.1 Counting Tetrahedra",
+            "quote": "This yields a worst-case value for t of O (N \uf8eem/2\uf8f9), too large for storage;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Subtetrahedral interpolation uses fewer data points per simplex.",
+        "effect": "Interpolating fewer data points may sacrifice accuracy with noisy measurements.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5.1",
+            "quote": "since characterization measurements are noisy, interpolating fewer data points may sacrifice accuracy.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The out-of-gamut() function is required for inputs outside the convex hull.",
+        "effect": "The cost and design of out-of-gamut() are not addressed and can be considerable in practice.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "Note, however, that we have not addressed the expense of the out-of-gamut () function: in real applications, the cost of this function is considerable, and has a great effect on the quality of image reproduction.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-169",
+        "claim_type": "empirical_result",
+        "statement": "Tetrahedral interpolation requires no particular topology of the sample points, aside from non-degeneracy.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 6 introduction",
+            "quote": "For tetrahedral interpolation, we require no particular topology of the samples, except non-degeneracy as it applies to the chosen tetrahedrization algorithm.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Given arbitrary non-degenerate sample points in R^m, apply tetrahedral interpolation."
+      },
+      {
+        "claim_key": "C-227",
+        "claim_type": "empirical_result",
+        "statement": "Subtetrahedral interpolation retains the restriction that sample points must lie on a rectilinear grid.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5 final paragraph",
+            "quote": "The restriction of hav- ing rectilinear sample points remains.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Require input samples on a rectilinear grid to apply subtetrahedral interpolation."
+      },
+      {
+        "claim_key": "C-341",
+        "claim_type": "mathematical_property",
+        "statement": "Delaunay tetrahedrization guarantees that the circumsphere of each tetrahedron encloses no other data points.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "cited_work",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 3,
+            "locator": "Section 4.1 Counting Tetrahedra",
+            "quote": "choosing the Delaunay tetrahedrization of the data, which guarantees that the circumsphere of each tetrahedron encloses no other data points.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute Delaunay tetrahedrization and verify circumsphere emptiness property."
+      },
+      {
+        "claim_key": "C-452",
+        "claim_type": "empirical_result",
+        "statement": "Using the walking algorithm on evenly distributed data, find() traverses O(N^{1/m}) tetrahedra on average.",
+        "conditions": [
+          {
+            "variable": "data distribution",
+            "operator": "equals",
+            "value": "evenly distributed",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "O(N1/m)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.3.1 Walking Algorithm",
+            "quote": "we expect, on average, to traverse O (t 1/m) = O (N 1/m) = O (k) tetrahedra.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure average tetrahedra visited by walking search and compare to N^(1/m)."
+      },
+      {
+        "claim_key": "C-553",
+        "claim_type": "empirical_result",
+        "statement": "Using a BSP tree over facets, find() has average-case complexity O(m log N).",
+        "conditions": [],
+        "payload": {
+          "value": "O(mlogN)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4.3.2 BSP Algorithm",
+            "quote": "the total path length is O (log t), giving, on average, O(mlogN) multiplications.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Build BSP over facets and count dot-product evaluations ~ O(m log N)."
+      },
+      {
+        "claim_key": "C-668",
+        "claim_type": "empirical_result",
+        "statement": "Tetrahedral interpolation is usually more expensive than rectilinear or subtetrahedral interpolation but can be competitive for large domain dimension m.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 6 final paragraph",
+            "quote": "Our analysis indicates that this method is usually more expensive than rectilinear or subtetrahedral interpolation, but competitive for large m.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare complexity dominant terms from tables for varying m to determine crossover."
+      },
+      {
+        "claim_key": "C-781",
+        "claim_type": "mathematical_property",
+        "statement": "Rectilinear multilinear interpolation and evaluation cost grows as O((2m + n)2m) multiplications.",
+        "conditions": [],
+        "payload": {
+          "value": "O((2m + n)2m)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "O((2m + n)2m)",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Count multiplications for multilinear interpolation and evaluation as functions of m and n."
+      },
+      {
+        "claim_key": "C-895",
+        "claim_type": "empirical_result",
+        "statement": "Subtetrahedral interpolation average-case dominant computational cost is O(m(m + n)).",
+        "conditions": [],
+        "payload": {
+          "value": "O(m(m + n))",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 5.1 / Table 3",
+            "quote": "gives O(m2)+O(nm) = O(m(m + n)) multiplications on average",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Sum interp cost O(m^2) and evaluation O(nm) to obtain O(m(m+n))."
+      },
+      {
+        "claim_key": "C-910",
+        "claim_type": "mathematical_property",
+        "statement": "Delaunay tetrahedrization worst-case number of tetrahedra t is O(N^{ceil(m/2)}), which may be too large for storage.",
+        "conditions": [],
+        "payload": {
+          "value": "O(N \uf8eem/2\uf8f9)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "cited_work",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 3,
+            "locator": "Section 4.1 Counting Tetrahedra",
+            "quote": "This yields a worst-case value for t of O (N \uf8eem/2\uf8f9), too large for storage;",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute Delaunay tetrahedrization in worst-case point configurations to verify t scaling."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-169",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns sample topology requirements for tetrahedral interpolation and maps to no vocabulary variable in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-227",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The rectilinear-grid restriction is a sample-topology condition with no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-341",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The Delaunay circumsphere property is a geometric property without a matching vocabulary id.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-452",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The walking-search complexity concerns an algorithmic cost not represented in the closed vocabulary.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-553",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The BSP search complexity has no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-668",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The relative cost comparison has no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-781",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The rectilinear multiplication cost has no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-895",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The subtetrahedral cost has no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-910",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The worst-case tetrahedra count has no matching vocabulary variable.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "interpolation_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source compares rectilinear, subtetrahedral and tetrahedral interpolation; no closed-list id captures the interpolation scheme."
+      },
+      {
+        "name": "sample_dimension_m",
+        "kind": "variable",
+        "unit": "dimensionless integer",
+        "rationale": "Source uses input dimension m as a central parameter of its complexity claims; absent from the closed list."
+      },
+      {
+        "name": "output_dimension_n",
+        "kind": "variable",
+        "unit": "dimensionless integer",
+        "rationale": "Source uses output dimension n in its complexity expressions; absent from the closed list."
+      },
+      {
+        "name": "sample_point_count_N",
+        "kind": "variable",
+        "unit": "count",
+        "rationale": "Source defines total sample count N (the 512-point example); the closed list has no matching sample-count variable."
+      },
+      {
+        "name": "find_cost_multiplications",
+        "kind": "metric",
+        "unit": "multiplications",
+        "rationale": "Source reports asymptotic find() cost in multiplications; no closed-list metric covers this."
+      },
+      {
+        "name": "interp_cost_multiplications",
+        "kind": "metric",
+        "unit": "multiplications",
+        "rationale": "Source reports asymptotic interpolation and evaluation costs; no closed-list metric covers this."
+      },
+      {
+        "name": "tetrahedra_count_t",
+        "kind": "variable",
+        "unit": "count",
+        "rationale": "Source uses tetrahedron count t in worst-case and average-case analysis; absent from the closed list."
+      }
+    ],
+    "operational_summary": "The verified record is a method and tool paper (SRC-000054) on approximating printer gamut functions f from CMY to XYZ using sampled measurements. It compares rectilinear, subtetrahedral and tetrahedral interpolation with Delaunay tetrahedrization, walking and BSP search, and LU-precomputed barycentric coordinates. Reported complexity claims are asymptotic (for example O(m(m+n)) for subtetrahedral dominant cost and O(N^(1/m)) expected walking steps under evenly distributed data) and no measured runtimes or numeric experimental results are present. The source states that tetrahedral interpolation needs no particular sample topology beyond non-degeneracy, while subtetrahedral interpolation still requires rectilinear samples. Out-of-gamut handling is explicitly out of scope. None of the claims maps to the closed vocabulary, so links are diagnostic only and no threshold rules are drafted."
+  }
+}

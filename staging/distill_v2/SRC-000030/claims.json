@@ -1,0 +1,251 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-11049",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Glare formation is a linear transform r = L s between the glare-free image s and recorded image r.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Vectorize images s and r, estimate or measure L mapping s to r."
+    },
+    "locator": "p. 4, Section 4.1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-11050",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "If GSFs are shift-invariant (gsf_u(x)=gsf_v(x+(u\u2212v))), then recorded image r is convolution r = s * c_gsf.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Test measured GSFs for shift-invariance; if valid use convolution model."
+    },
+    "locator": "p. 4, Section 4.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-11051",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Modeling GSF as \u03b4_x + b with small b allows single-step gradient-descent deconvolution approximately recovering s via convolution with (\u03b4_x \u2212 b).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Construct kernel (\u03b4\u2212b) and convolve with r to estimate s."
+    },
+    "locator": "p. 4, Section 4.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-11052",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Deconvolution performs poorly in strong veiling glare due to limited camera precision; glare-dominated regions become noisy from quantization.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compare SNR and quantization levels before/after deconvolution in glare-dominated pixels."
+    },
+    "locator": "p. 4, Section 4.2",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-11053",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Using an occlusion mask with occlusion factor \u03b1 reduces glare by factor \u03b1 and improves reconstruction SNR approximately by 1/\u03b1.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure glare amplitude with and without mask to test scaling by \u03b1; compute SNR gain \u22481/\u03b1."
+    },
+    "locator": "p. 5, Section 4.3",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-11054",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Per-capture glare estimate g_phi is computed by interpolating occluded-region values via g_phi = (f * (m^-_phi \u00d7 r_phi)) / (f * m^-_phi) using Gaussian f.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "f",
+          "operator": "required",
+          "value": "Gaussian blur kernel with stddev one third of mask period",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute numerator and denominator convolutions, perform elementwise division to get g_phi."
+    },
+    "locator": "p. 6, Section 5.2 Equation (8)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-11055",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Per-capture glare-free estimate s_phi is s_phi = m^+_phi \u00d7 (r_phi \u2212 g_phi), and final image s is composited by weighted averaging of all s_phi.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Subtract g_phi from r_phi, mask, then blend s_phi with Gaussian per-hole weights."
+    },
+    "locator": "p. 6, Section 5.2 Equation (9)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-11056",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "An experimental mask of 30x30 square holes 4 mm wide with period 1 cm yields occlusion factor \u03b1 = 0.16 and required 36 mask positions (6x6) to capture every pixel.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "\u03b1 = 0.16; 36 positions",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Construct mask as specified and verify coverage after 36 translations."
+    },
+    "locator": "p. 7, Section 6 Experimental Demonstration",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-11057",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Measured dynamic range improvements in examples: lens-diagram vs blue egg improved from 560:1 to 22400:1 (Canon 20D); lens-diagram vs apple 505:1 to 8850:1.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera",
+          "operator": "equals",
+          "value": "Canon 20D",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "560:1\u219222400:1; 505:1\u21928850:1",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure mean luminance in specified regions before and after processing to compute ratios."
+    },
+    "locator": "p. 7, Section 6 Experimental Demonstration",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-11058",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Example dynamic-range improvements for other scenes: book scene (A640) from 206:1 to 375:1; moon/snowboarder (20D) from 435:1 to 2850:1.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "206:1\u2192375:1; 435:1\u21922850:1",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure mean luminance in specified regions before and after processing to compute ratios."
+    },
+    "locator": "p. 7, Section 6 Experimental Demonstration",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000011",
+    "local_claim_key": "C-11059",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For the Canon 20D, the uniform glare level is 20 binary orders of magnitude (20 f-stops) dimmer than the point source in measured GSFs.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera",
+          "operator": "equals",
+          "value": "Canon 20D",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "20 binary orders of magnitude (20 f-stops) dimmer",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure relative luminance floor in GSF plots vs point source."
+    },
+    "locator": "p. 4, Section 3 Figure 4 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000012",
+    "local_claim_key": "C-11060",
+    "chunk_id": "CHK-SRC-000030-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Post-processing deconvolution is insufficient for strong glare; physically removing glare before capture (occlusion mask) is necessary for high-quality reconstructions.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": null
+    },
+    "locator": "p. 5, Section 4.3",
+    "verification_level": "pending_visual_check"
+  }
+]

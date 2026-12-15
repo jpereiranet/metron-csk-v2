@@ -1,0 +1,187 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-011",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Reasonable value for SIFT maximum allowed error parameter \u01eb is 1 (allowing an error of one pixel).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 1,
+        "unit": "pixel",
+        "comparator": null
+      },
+      "predicate_sketch": "Set \u01eb = 1 in SIFT+RANSAC; expect keypoint residuals <1 pixel"
+    },
+    "locator": "p. 163, Section 3.1 SIFT Homographies / parameters paragraph",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-012",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "Reasonable value for SIFT maximum allowed distance parameter m is one tenth of the diameter of the image; another meaningful value is m = \u221e to allow arbitrarily large deformations.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "one tenth of the diameter of the image (or \u221e)",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Set m = image_diameter/10 (or \u221e) when filtering SIFT matches"
+    },
+    "locator": "p. 163, Section 3.1 SIFT Homographies / parameters paragraph",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-013",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "ASIFT running time is about 10 times slower than SIFT.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "about 10 times slower",
+        "unit": null,
+        "comparator": "relative_to_SIFT"
+      },
+      "predicate_sketch": "Measure ASIFT runtime and compare to SIFT; expect \u224810\u00d7 slower"
+    },
+    "locator": "p. 164, Section 3.2 ASIFT Homographies / paragraph 1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-014",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "ASIFT is able to recover homographies with larger tilt factors (authors cite 'up to 40' according to [8]); example shown with tilt 15 where SIFT fails.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 40,
+        "unit": null,
+        "comparator": "up_to"
+      },
+      "predicate_sketch": "Test ASIFT on increasing tilt; expect recoverability up to 40 (per [8])"
+    },
+    "locator": "p. 164, Section 3.2 ASIFT Homographies / paragraph 1",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-015",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Preferred spline interpolation choices are n = \u22123 (bicubic interpolation) for speed and n = 7 for a compromise between accuracy and ringing artifacts.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": "n = \u22123 or n = 7",
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Use spline order \u22123 for speed or 7 for accuracy when resampling by homography"
+    },
+    "locator": "p. 165, Section 3.3 Irregular Sampling using Splines / paragraph",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-016",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "LocalWeight uses a square neighborhood R(x) of side 100 pixels to compute local weights for denoising.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 100,
+        "unit": "pixels",
+        "comparator": null
+      },
+      "predicate_sketch": "Compute LocalWeight over 100\u00d7100 pixel square window"
+    },
+    "locator": "p. 169, Burst Denoising / LocalWeight definition",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-017",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Default sharpening iterations in the implementation is 3.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": 3,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Run 3 iterations of inverse-heat sharpening by default"
+    },
+    "locator": "p. 168, Section 3.6 Inverse Heat Equation / last sentence",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-018",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "In the Figure 5 registration example the counts shown were: Image A keypoints (2291); Image B keypoints (2324); SIFT matches (1357); RANSAC inliers (1203).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "example_figure",
+          "operator": "equals",
+          "value": "Figure 5 registration example",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Reproduce registration example and count keypoints/matches/inliers"
+    },
+    "locator": "p. 164, Figure 5 overlay/caption",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-019",
+    "chunk_id": "CHK-SRC-000032-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Example output of BurstSegmentation for a 32-image real-life sequence produced burst start indices {1, 11, 18, 24}.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "equals",
+          "value": "Figure 17 example with 32 images",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Run BurstSegmentation on same 32-image sequence and expect indices {1,11,18,24}"
+    },
+    "locator": "p. 175, Figure 17 caption/overlay",
+    "verification_level": "pending_visual_check"
+  }
+]
