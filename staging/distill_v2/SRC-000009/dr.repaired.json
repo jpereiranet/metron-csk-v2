@@ -1,0 +1,3951 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000009",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Colorimetric characterization requires an accurate transformation relationship between device-dependent RGB and device-independent XYZ, while kernel expansion can introduce multicollinearity and low-information input variables.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Introduction",
+          "quote": "The accuracy of color space conversion is constrained by the regression model, the training samples and the feature extraction.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Introduction",
+          "quote": "It can effectively solve the multicollinearity problem caused by kernel function expansion, and eliminate irrelevant input variables.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Colorimetric characterization of color imaging systems.",
+      "Mapping device-dependent RGB values to device-independent CIE1931 XYZ tristimulus values.",
+      "Kernel partial least squares modeling with polynomial, Gaussian, and root polynomial kernel expansions.",
+      "Evaluation using CIELAB, CIELUV, and CIEDE2000 color differences.",
+      "Experimental validation using 96 non-neutral patches from a ColorChecker SG chart."
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon EOS 1000D",
+          "details": "Digital camera operated manually; resolution 3888 \u00d7 2592 (22.2 mm \u00d7 14.8 mm), ISO 800, F number 10; RAW images were used to obtain RGB values.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "A Canon EOS 1000D was used in manual operation mode.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "Its resolution was 3888 \u00d7 2592 (22.2 mm \u00d7 14.8 mm), the ISO was 800 and the F number was 10.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "PR715 spectroradiometer",
+          "details": "Used to measure CIE XYZ tristimulus values.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "A PR715 spectroradiometer (Photo Research, Syracuse, NY, USA) was used to measure the tristimulus values (CIE XYZ)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "ColorChecker SG color chart",
+          "details": "Internationally common chart; 96 non-neutral color patches were used as samples.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "The color samples used in the experiment are selected from the internationally common ColorChecker SG color chart",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "of 96 non-neutral color patches in the SG color chart.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CIE XYZ tristimulus values",
+          "details": "Output target values measured for the color-chart patches.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "was used to measure the tristimulus values (CIE XYZ) of 96 non-neutral color patches",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D65 light booth",
+          "details": "Used as the light source.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "a D65 light booth (Datacolor, Lawrenceville, GA, USA) was used as the light source.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "RGB acquisition",
+          "details": "RGB values were obtained from RAW-format images captured by the Canon EOS 1000D.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "When obtaining the color block image, RAW format image was used to capture RGB values.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CIE XYZ measurement",
+          "details": "CIE XYZ tristimulus values were measured with the PR715 spectroradiometer.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "A PR715 spectroradiometer (Photo Research, Syracuse, NY, USA) was used to measure the tristimulus values (CIE XYZ)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Color-difference evaluation",
+          "details": "CIELAB, CIELUV, and CIEDE2000 color differences were used to evaluate generalization ability and prediction accuracy.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 2.4, Evaluation Metrics",
+              "quote": "We used CIELAB, CIELUV and CIEDE2000 color differences to evaluate the generalization ability and prediction accuracy of the KPLS model",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Measured RGB and XYZ dataset",
+          "details": "A total of 96 RGB\u2013XYZ data pairs were obtained from the experiment.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "A total of 96 pairs of data were obtained in the experiment",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Ten-fold cross-validation split",
+          "details": "The 96-group dataset was divided into training and testing sets using ten-fold cross-validation; nested ten-fold cross-validation was used for hyperparameter optimization and accuracy evaluation.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1, Experimental Scheme",
+              "quote": "we divided the 96-group dataset into training and testing sets in accordance with ten-fold cross-validation.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 3.3, Hyperparameter Selection",
+              "quote": "The 10-fold cross-validation procedure for model hyperparameter optimization is nested inside the 10-fold cross-validation procedure for accuracy evaluation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Colorimetric characterization",
+        "definition_quote": "Colorimetric characterization is the basis of color information management in color imaging systems.",
+        "scope": "Color imaging systems",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Colorimetric characterization is the basis of color information management in color imaging systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Color characterization",
+        "definition_quote": "it establishes the transformation relationship between the device-dependent RGB color space and the device-independent color space of the color imaging systems",
+        "scope": "Color imaging systems",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1. Introduction",
+            "quote": "it establishes the transformation relationship between the device-dependent RGB color space and the device-independent color space of the color imaging systems",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Spectral response-based characterization method",
+        "definition_quote": "The spectral response-based characterization method is to find out the relationship between the spectral response and the CIE color-matching function",
+        "scope": "Known three-channel spectral response of the color imaging system",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1. Introduction",
+            "quote": "The spectral response-based characterization method is to find out the relationship between the spectral response and the CIE color-matching function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Target color-based color-characterization method",
+        "definition_quote": "The target color-based color-characterization method establishes the mapping relationship between the input and output color spaces based on samples",
+        "scope": "Sample-based color characterization",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1. Introduction",
+            "quote": "The target color-based color-characterization method establishes the mapping relationship between the input and output color spaces based on samples",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Kernel partial least squares (KPLS)",
+        "definition_quote": "The method establishes the mapping relationship between the three-channel response kernel function of the color imaging system and the CIE1931 tristimulus values.",
+        "scope": "Colorimetric characterization of color imaging systems",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2. Theory and Method",
+            "quote": "The method establishes the mapping relationship between the three-channel response kernel function of the color imaging system and the CIE1931 tristimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "n_i",
+        "meaning": "Input RGB data vector for data group i",
+        "dimension": "1\u00d73 vector",
+        "unit": null,
+        "convention": "n_i=(R_i,G_i,B_i)",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "where ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u_i",
+        "meaning": "Output XYZ tristimulus-value vector for data group i",
+        "dimension": "1\u00d73 vector",
+        "unit": null,
+        "convention": "u_i=(X_i,Y_i,Z_i)",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "ui = (Xi, Yi, Zi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_i",
+        "meaning": "Red-channel response value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "where ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G_i",
+        "meaning": "Green-channel response value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "where ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B_i",
+        "meaning": "Blue-channel response value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "where ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X_i",
+        "meaning": "X tristimulus value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "ui = (Xi, Yi, Zi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y_i",
+        "meaning": "Y tristimulus value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "ui = (Xi, Yi, Zi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_i",
+        "meaning": "Z tristimulus value for data group i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "ui = (Xi, Yi, Zi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "Number of data groups",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "where ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "Input matrix after nonlinear mapping into the high-dimensional feature space",
+        "dimension": "m\u00d7feature dimension matrix",
+        "unit": null,
+        "convention": "Rows are mapped input vectors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "P = [\u2205(n1), \u2205(n2), \u00b7 \u00b7 \u00b7 , \u2205(nm)]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "U",
+        "meaning": "Output matrix of XYZ data",
+        "dimension": "m\u00d73 matrix",
+        "unit": null,
+        "convention": "Rows are output vectors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "the output matrix U",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2205",
+        "meaning": "Basis or nonlinear mapping function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "where \u2205() denotes the basis function.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\emptyset",
+        "meaning": "Basis or nonlinear mapping function in equation notation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "P = [\u2205(n1), \u2205(n2), \u00b7 \u00b7 \u00b7 , \u2205(nm)]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "Kernel matrix",
+        "dimension": "m\u00d7m matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (2)",
+            "quote": "K = PPT",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_{i,j}",
+        "meaning": "Element of K in row i and column j",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "ith row and jth column",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.2",
+            "quote": "where the element ki,j of the ith row and jth column of K is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_j",
+        "meaning": "Input RGB data vector for data group j",
+        "dimension": "1\u00d73 vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3)",
+            "quote": "fker (ni, nj)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f_{ker}",
+        "meaning": "Kernel function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3)",
+            "quote": "= fker (ni, nj)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f_{ker-P}",
+        "meaning": "Polynomial kernel function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "fker\u2212P",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f_{ker-RP}",
+        "meaning": "Root polynomial kernel function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (5)",
+            "quote": "fker\u2212R",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f_{ker-G}",
+        "meaning": "Gaussian kernel function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "fker\u2212G",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "Polynomial order parameter",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "d! s!(d \u2212 s)!",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "s",
+        "meaning": "Summation index and root-polynomial parameter",
+        "dimension": "scalar index",
+        "unit": null,
+        "convention": "s=0 to d in the displayed kernels",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "s=0\u2211d",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "Summation index in the kernel expansion",
+        "dimension": "scalar index",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "t=1\u2211s",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3",
+        "meaning": "Width parameter of the radial basis function",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3",
+            "quote": "\u03c3 which represents the width parameter of the radial basis function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E_0",
+        "meaning": "Standardized input matrix",
+        "dimension": "m\u00d7m matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "E0 = (nij \u2212 nj)/Snj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "F_0",
+        "meaning": "Standardized output matrix",
+        "dimension": "m\u00d73 matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "F0 = (uij \u2212 uj)/Suj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "n_{ij}",
+        "meaning": "Element of the input matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Element indexed by i and j",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "nij \u2212 nj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "u_{ij}",
+        "meaning": "Element of the output matrix",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Element indexed by i and j",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "uij \u2212 uj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "n_j",
+        "meaning": "Mean of the corresponding input variable in normalization",
+        "dimension": "scalar or row vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "nij \u2212 nj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "u_j",
+        "meaning": "Mean of the corresponding output variable in normalization",
+        "dimension": "scalar or row vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "uij \u2212 uj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "S_{nj}",
+        "meaning": "Normalization scale for input variable j",
+        "dimension": "scalar or row vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "E0 = (nij \u2212 nj)/Snj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "S_{uj}",
+        "meaning": "Normalization scale for output variable j",
+        "dimension": "scalar or row vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "F0 = (uij \u2212 uj)/Suj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w_1",
+        "meaning": "Direction vector for the first component of E_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": "Unit vector",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3",
+            "quote": "where w1 is the direction vector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_1",
+        "meaning": "Direction vector for the first component of F_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": "Unit vector",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (8)",
+            "quote": "cT1 c1 = 1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "t_1",
+        "meaning": "First component extracted from E_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": "t_1=E_0w_1",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3",
+            "quote": "Namely, t1 = E0w1, where w1 is the direction vector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u_1",
+        "meaning": "First component extracted from F_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": "u_1=F_0c_1",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3",
+            "quote": "Similarly, u1 = F0c1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h_1",
+        "meaning": "Regression coefficient vector for E_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (11)",
+            "quote": "h1 = ET0 t1/\u2225t1\u22252",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "r_1",
+        "meaning": "Regression coefficient vector for F_0",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (12)",
+            "quote": "r1 = FT0 t1/\u2225t1\u22252",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "E_1",
+        "meaning": "Residual matrix of the first regression equation",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where E1 and F1 are the residual matrices of two regression equations",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "F_1",
+        "meaning": "Residual matrix of the first regression equation",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where E1 and F1 are the residual matrices of two regression equations",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a",
+        "meaning": "Mathematical rank of P",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "if the mathematical rank of P is a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w_j",
+        "meaning": "Direction vector for component j",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (15)",
+            "quote": "I \u2212 wjhj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "c_j",
+        "meaning": "Direction vector for component j in the output space",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (8)",
+            "quote": "cT1 c1 = 1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h_j",
+        "meaning": "Regression coefficient vector for component j",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (13)",
+            "quote": "hT1 t1 + hT2 t2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "r_j",
+        "meaning": "Regression coefficient vector for component j",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (14)",
+            "quote": "rT1 t1 + rT2 t2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w_a^*",
+        "meaning": "Modified direction vector through the first a components",
+        "dimension": "vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where w\u2217a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "Unit matrix",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": "Identity matrix",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "I is the unit matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb_j^*",
+        "meaning": "Regression coefficient in the standardized inverse regression",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (16)",
+            "quote": "F\u2217 = \u2211 \u03bb\u2217j x\u2217j + F",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x_j^*",
+        "meaning": "Standardized input component in the inverse regression",
+        "dimension": "vector or scalar component",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (16)",
+            "quote": "F\u2217 = \u2211 \u03bb\u2217j x\u2217j + F",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "F^*",
+        "meaning": "Standardized predicted output matrix",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (16)",
+            "quote": "F\u2217 = \u2211 \u03bb\u2217j x\u2217j + F",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "V_j",
+        "meaning": "Variance Inflation Factor corresponding to the jth variable",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (17)",
+            "quote": "where Vj represents VIF corresponding to jth variable",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_j^2",
+        "meaning": "Complex measuring coefficient of regression between dependent variable x_j and other independent variables x_i",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2",
+            "quote": "j is the complex measuring coefficient of regression between dependent variables xj and other independent variables xi.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x_j",
+        "meaning": "Dependent variable in the VIF regression",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2",
+            "quote": "between dependent variables xj and other independent variables xi.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x_i",
+        "meaning": "Other independent variable in the VIF regression",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2",
+            "quote": "between dependent variables xj and other independent variables xi.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "width parameter of the radial basis function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3",
+            "quote": "The hyperparameters include the order of the polynomial, \u03c3 which represents the width parameter of the radial basis function and the numbers of components of the PLS model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h_2",
+        "meaning": "regression coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where h1, h2 \u00b7 \u00b7 \u00b7 ha, r1, r2 \u00b7 \u00b7 \u00b7 ra are the regression coef\ufb01cient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h_a",
+        "meaning": "regression coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where h1, h2 \u00b7 \u00b7 \u00b7 ha, r1, r2 \u00b7 \u00b7 \u00b7 ra are the regression coef\ufb01cient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_1",
+        "meaning": "input vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_2",
+        "meaning": "input vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_m",
+        "meaning": "input vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "ni = (Ri, Gi, Bi), i = 1 \u00b7 \u00b7 \u00b7 m",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r_2",
+        "meaning": "regression coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where h1, h2 \u00b7 \u00b7 \u00b7 ha, r1, r2 \u00b7 \u00b7 \u00b7 ra are the regression coef\ufb01cient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r_a",
+        "meaning": "regression coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "where h1, h2 \u00b7 \u00b7 \u00b7 ha, r1, r2 \u00b7 \u00b7 \u00b7 ra are the regression coef\ufb01cient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t_2",
+        "meaning": "component",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "t1, t2 \u00b7 \u00b7 \u00b7 ta can be expressed as a linear combination of the vectors of the standardized vector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t_a",
+        "meaning": "component",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "t1, t2 \u00b7 \u00b7 \u00b7 ta can be expressed as a linear combination of the vectors of the standardized vector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w_a",
+        "meaning": "direction vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "wa, I is the unit matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "P=[\\emptyset(n_1),\\emptyset(n_2),\\cdots,\\emptyset(n_m)]^T",
+        "role": "transform",
+        "variables": [
+          "P",
+          "\\emptyset",
+          "n_1",
+          "n_2",
+          "n_m",
+          "m"
+        ],
+        "dimensions": "m\u00d7feature dimension matrix",
+        "assumptions": [],
+        "convention": "Rows are mapped input vectors",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "P = [\u2205(n1), \u2205(n2), \u00b7 \u00b7 \u00b7 , \u2205(nm)]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "K=PP^T",
+        "role": "transform",
+        "variables": [
+          "K",
+          "P"
+        ],
+        "dimensions": "m\u00d7m matrix",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (2)",
+            "quote": "K = PPT",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\langle\\emptyset(n_i)^T,\\emptyset(n_j)\\rangle=f_{ker}(n_i,n_j)",
+        "role": "transform",
+        "variables": [
+          "\\emptyset",
+          "n_i",
+          "n_j",
+          "f_{ker}"
+        ],
+        "dimensions": "scalar kernel value",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (3)",
+            "quote": "= fker (ni, nj)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "f_{ker-P}(n_i,n_j)=\\sum_{s=0}^{d}\\frac{d!}{s!(d-s)!}\\left(n_i^Tn_j\\right)^s",
+        "role": "transform",
+        "variables": [
+          "f_{ker-P}",
+          "n_i",
+          "n_j",
+          "d",
+          "s"
+        ],
+        "dimensions": "scalar kernel value",
+        "assumptions": [],
+        "convention": "Polynomial kernel",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "fker\u2212P",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "f_{ker-RP}(n_i,n_j)=\\left[\\sum_{s=0}^{d}\\frac{d!}{s!(d-s)!}\\left(n_i^Tn_j\\right)^s\\right]^{1/s}",
+        "role": "transform",
+        "variables": [
+          "f_{ker-RP}",
+          "n_i",
+          "n_j",
+          "d",
+          "s"
+        ],
+        "dimensions": "scalar kernel value",
+        "assumptions": [],
+        "convention": "Root polynomial kernel",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (5)",
+            "quote": "fker\u2212R",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "f_{ker-G}(n_i,n_j)=\\exp\\left(-\\frac{(n_i-n_j)^2}{2\\sigma^2}\\right),\\ i,j\\in m",
+        "role": "transform",
+        "variables": [
+          "f_{ker-G}",
+          "n_i",
+          "n_j",
+          "\\sigma",
+          "i",
+          "j",
+          "m"
+        ],
+        "dimensions": "scalar kernel value",
+        "assumptions": [
+          "i,j\u2208m"
+        ],
+        "convention": "Gaussian kernel",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "= exp",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "E_0=\\frac{n_{ij}-n_j}{S_{nj}},\\quad F_0=\\frac{u_{ij}-u_j}{S_{uj}}",
+        "role": "normalization",
+        "variables": [
+          "E_0",
+          "F_0",
+          "n_{ij}",
+          "n_j",
+          "S_{nj}",
+          "u_{ij}",
+          "u_j",
+          "S_{uj}"
+        ],
+        "dimensions": "E_0: m\u00d7m; F_0: m\u00d73",
+        "assumptions": [
+          "The data are standardized"
+        ],
+        "convention": "Input and output matrices are normalized separately",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "E0 = (nij \u2212 nj)/Snj",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "\\max_{w_1,c_1}\\langle E_0w_1,F_0c_1\\rangle,\\quad w_1^Tw_1=1,\\quad c_1^Tc_1=1",
+        "role": "estimator",
+        "variables": [
+          "E_0",
+          "F_0",
+          "w_1",
+          "c_1"
+        ],
+        "dimensions": "scalar objective with vector constraints",
+        "assumptions": [
+          "w_1 and c_1 are unit vectors"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (8)",
+            "quote": "max w1,c1\u27e8E0w1, F0t1\u27e9, s.t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "E_0=t_1h_1^T+E_1",
+        "role": "derivation_step",
+        "variables": [
+          "E_0",
+          "t_1",
+          "h_1",
+          "E_1"
+        ],
+        "dimensions": "matrix equation",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (9)",
+            "quote": "E0 = t1hT1 + E1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "F_0=t_1r_1^T+F_1",
+        "role": "derivation_step",
+        "variables": [
+          "F_0",
+          "t_1",
+          "r_1",
+          "F_1"
+        ],
+        "dimensions": "matrix equation",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (10)",
+            "quote": "F0 = t1rT1 + F1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "h_1=\\frac{E_0^Tt_1}{\\|t_1\\|^2}",
+        "role": "estimator",
+        "variables": [
+          "h_1",
+          "E_0",
+          "t_1"
+        ],
+        "dimensions": "vector",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (11)",
+            "quote": "h1 = ET0 t1 / \u2225t1\u22252",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "r_1=\\frac{F_0^Tt_1}{\\|t_1\\|^2}",
+        "role": "estimator",
+        "variables": [
+          "r_1",
+          "F_0",
+          "t_1"
+        ],
+        "dimensions": "vector",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (12)",
+            "quote": "r1 = FT0 t1 / \u2225t1\u22252",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "E_0=h_1^Tt_1+h_2^Tt_2+\\cdots+h_a^Tt_a",
+        "role": "derivation_step",
+        "variables": [
+          "E_0",
+          "h_1",
+          "h_2",
+          "h_a",
+          "t_1",
+          "t_2",
+          "t_a"
+        ],
+        "dimensions": "matrix equation",
+        "assumptions": [
+          "The mathematical rank of P is a"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (13)",
+            "quote": "E0 = hT1 t1 + hT2 t2 + \u00b7 \u00b7 \u00b7 haT ta",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "F_0=r_1^Tt_1+r_2^Tt_2+\\cdots+r_a^Tt_a+F",
+        "role": "derivation_step",
+        "variables": [
+          "F_0",
+          "r_1",
+          "r_2",
+          "r_a",
+          "t_1",
+          "t_2",
+          "t_a",
+          "F"
+        ],
+        "dimensions": "matrix equation",
+        "assumptions": [
+          "The mathematical rank of P is a"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (14)",
+            "quote": "F0 = rT1 t1 + rT2 t2 + \u00b7 \u00b7 \u00b7 rT_a ta + F",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "w_a^*=w_a\\prod_{j=1}^{a}(I-w_jh_j)",
+        "role": "derivation_step",
+        "variables": [
+          "w_a^*",
+          "w_a",
+          "j",
+          "a",
+          "I",
+          "w_j",
+          "h_j"
+        ],
+        "dimensions": "vector",
+        "assumptions": [],
+        "convention": "I is the unit matrix",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (15)",
+            "quote": "where w\u2217a = wa, I is the unit matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(16)",
+        "latex": "F^*=\\sum_j\\lambda_j^*x_j^*+F",
+        "role": "model",
+        "variables": [
+          "F^*",
+          "\\lambda_j^*",
+          "x_j^*",
+          "F",
+          "j"
+        ],
+        "dimensions": "matrix equation",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (16)",
+            "quote": "F\u2217 = \u2211 \u03bb\u2217j x\u2217j + F",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "V_j=(1-R_j^2)^{-1}",
+        "role": "metric",
+        "variables": [
+          "V_j",
+          "R_j^2"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": "VIF corresponding to the jth variable",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (17)",
+            "quote": "Vj = (1 \u2212 R2j)\u22121",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-C-001",
+        "name": "KPLS colorimetric characterization",
+        "purpose": "Establish a mapping from device-dependent RGB responses to device-independent CIE1931 XYZ tristimulus values.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Measure RGB response values and XYZ tristimulus values simultaneously for color-chart samples to obtain paired calibration data.",
+            "inputs": [
+              "ColorChecker SG color samples",
+              "D65 light source",
+              "Canon EOS 1000D",
+              "PR715 spectroradiometer"
+            ],
+            "outputs": [
+              "RGB and XYZ calibration-data pairs"
+            ],
+            "parameters": [
+              "96 non-neutral color patches"
+            ],
+            "preconditions": [
+              "The samples are selected from the ColorChecker SG color chart."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3.1, Experimental Scheme",
+                "quote": "A PR715 spectroradiometer was used to measure the tristimulus values (CIE XYZ) of 96 non-neutral color patches",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Expand the RGB input vectors with a kernel function to form a high-dimensional feature-space representation.",
+            "inputs": [
+              "RGB response vectors",
+              "Selected kernel function"
+            ],
+            "outputs": [
+              "Kernel-expanded RGB input matrix"
+            ],
+            "parameters": [
+              "Polynomial kernel",
+              "Gaussian kernel",
+              "Root polynomial kernel"
+            ],
+            "preconditions": [
+              "RGB response values are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 2.2, Kernel Expansion of the RGB Color Value",
+                "quote": "we use a nonlinear mapping function \u2205to map the input matrix to the input matrix P in the high-dimensional feature space",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Divide the dataset into training and testing sets and standardize the data to obtain E0 and F0.",
+            "inputs": [
+              "Kernel-expanded RGB dataset",
+              "XYZ dataset"
+            ],
+            "outputs": [
+              "Standardized matrices E0 and F0",
+              "Training set",
+              "Testing set"
+            ],
+            "parameters": [
+              "Ten-fold cross-validation"
+            ],
+            "preconditions": [
+              "RGB and XYZ paired data are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Figure 2, Color space conversion algorithm based on KPLS",
+                "quote": "The training set and the verification set are divided, and the data are standardized to obtain the matrix E0, F0",
+                "quote_kind": "caption"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Extract successive PLS components by finding direction vectors with the highest covariance between the standardized input and output matrices.",
+            "inputs": [
+              "E0",
+              "F0"
+            ],
+            "outputs": [
+              "Direction vectors wj and cj",
+              "PLS components tj and uj",
+              "Residual matrices"
+            ],
+            "parameters": [
+              "Number of PLS components"
+            ],
+            "preconditions": [
+              "The training and verification data have been standardized."
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2.3, Color Space Conversion Based on KPLS; Equation (8)",
+                "quote": "The first component u1 is extracted from the independent variable matrix E0, and the first component t1 of the dependent variable matrix F0 is extracted.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Continue residual decomposition until the selected number of components is obtained and form the regression equation between the standardized input and output.",
+            "inputs": [
+              "Residual matrices",
+              "PLS components"
+            ],
+            "outputs": [
+              "KPLS regression equation"
+            ],
+            "parameters": [
+              "Selected number of components"
+            ],
+            "preconditions": [
+              "The PLS direction vectors and components have been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Figure 2, Color space conversion algorithm based on KPLS",
+                "quote": "The residual matrix E1, F1 is used to replace E0, F0 and then the second component t2, u2 is calculated.",
+                "quote_kind": "caption"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Use inner-loop grid search to select hyperparameters by minimizing the average CIEDE2000 color difference on the validation set.",
+            "inputs": [
+              "Training data",
+              "Validation data",
+              "Preset hyperparameter range"
+            ],
+            "outputs": [
+              "Optimal hyperparameter combination"
+            ],
+            "parameters": [
+              "Polynomial order",
+              "Gaussian-kernel width \u03c3",
+              "Number of PLS components"
+            ],
+            "preconditions": [
+              "The outer training and test sets have been separated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 3.3, Hyperparameter Selection",
+                "quote": "The inner loop cross-validation applies grid search to find the optimal hyperparameters within the preset parameter range, so as to minimize the average CIEDE2000 color difference",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Retrain the model using the selected hyperparameters after merging the training and validation sets.",
+            "inputs": [
+              "Training set",
+              "Validation set",
+              "Optimal hyperparameters"
+            ],
+            "outputs": [
+              "Retrained KPLS color-space conversion model"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "The optimal hyperparameter combination has been selected."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Figure 2, Color space conversion algorithm based on KPLS",
+                "quote": "The model is retrained under this hyperparameter by merging the training set verification set",
+                "quote_kind": "caption"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Predict XYZ values for the test set and evaluate the predictions using CIELAB, CIELUV, and CIEDE2000 color differences.",
+            "inputs": [
+              "Test-set RGB values",
+              "Retrained KPLS model",
+              "Reference XYZ values"
+            ],
+            "outputs": [
+              "Predicted XYZ values",
+              "CIELAB color differences",
+              "CIELUV color differences",
+              "CIEDE2000 color differences"
+            ],
+            "parameters": [
+              "CIELAB",
+              "CIELUV",
+              "CIEDE2000"
+            ],
+            "preconditions": [
+              "The retrained model is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 2.4, Evaluation Metrics",
+                "quote": "We used CIELAB, CIELUV and CIEDE2000 color differences to evaluate the generalization ability and prediction accuracy of the KPLS model.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1, Colorimetric Characterization of Color Imaging System Based on KPLS",
+            "quote": "The basic idea of the colorimetric characterization method for a color imaging system is to establish the mapping relationship between the device-dependent space RGB and the device-independent space XYZ",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-C-002",
+        "name": "Experimental acquisition and nested cross-validation",
+        "purpose": "Acquire the ColorChecker SG RGB\u2013XYZ dataset and evaluate KPLS and comparison models using nested cross-validation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Illuminate the ColorChecker SG chart in a D65 light booth.",
+            "inputs": [
+              "ColorChecker SG color chart",
+              "D65 light booth"
+            ],
+            "outputs": [
+              "Illuminated color samples"
+            ],
+            "parameters": [
+              "D65"
+            ],
+            "preconditions": [
+              "The ColorChecker SG chart is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3.1, Experimental Scheme",
+                "quote": "a D65 light booth (Datacolor, Lawrenceville, GA, USA) was used as the light source.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Measure XYZ tristimulus values with the PR715 spectroradiometer and capture RAW RGB values with the Canon EOS 1000D in manual mode.",
+            "inputs": [
+              "Illuminated color samples"
+            ],
+            "outputs": [
+              "RGB and XYZ measurements"
+            ],
+            "parameters": [
+              "Manual operation mode",
+              "RAW format"
+            ],
+            "preconditions": [
+              "The camera and spectroradiometer are configured."
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3.1, Experimental Scheme",
+                "quote": "A Canon EOS 1000D was used in manual operation mode.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3.1, Experimental Scheme",
+                "quote": "RAW format image was used to capture RGB values.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Divide the 96-pair dataset using ten-fold cross-validation and perform nested cross-validation for hyperparameter optimization and accuracy evaluation.",
+            "inputs": [
+              "96 RGB\u2013XYZ data pairs"
+            ],
+            "outputs": [
+              "Training, validation, and test folds"
+            ],
+            "parameters": [
+              "10-fold outer cross-validation",
+              "10-fold inner cross-validation"
+            ],
+            "preconditions": [
+              "The complete RGB\u2013XYZ dataset has been acquired."
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 3.3, Hyperparameter Selection",
+                "quote": "The 10-fold cross-validation procedure for model hyperparameter optimization is nested inside the 10-fold cross-validation procedure for accuracy evaluation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Compare KPLS with RP-OLS, MLP, and four WT-NONLIN formulations using the same nested-cross-validation dataset division.",
+            "inputs": [
+              "Same RGB\u2013XYZ dataset",
+              "KPLS model",
+              "Comparison models"
+            ],
+            "outputs": [
+              "Average color differences for each model"
+            ],
+            "parameters": [
+              "MLP hidden layer: 10",
+              "MLP learning rate: 0.1",
+              "MLP learning target: 0.00001",
+              "RP-OLS polynomial degree: 3"
+            ],
+            "preconditions": [
+              "The dataset has been divided by nested cross-validation."
+            ],
+            "evidence": [
+              {
+                "page_printed": "13",
+                "page_pdf": 13,
+                "locator": "Section 3.5, Comparison with Other Methods",
+                "quote": "In the MLP model, the hidden layer is 10, the learning rate is 0.1 and the learning target is 0.00001.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "A total of 96 pairs of data were obtained in the experiment, and we divided the 96-group dataset into training and testing sets in accordance with ten-fold cross-validation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "RGB input channels",
+        "value": "R, G, B",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The method uses device-dependent RGB space as input features.",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Section 5, Conclusions",
+            "quote": "The method uses device-dependent RGB space as input features and expands the feature vectors with kernel functions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "XYZ output channels",
+        "value": "X, Y, Z",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The mapping is established from RGB to XYZ.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1, Colorimetric Characterization of Color Imaging System Based on KPLS",
+            "quote": "the transformation model from RGB to XYZ.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Kernel functions",
+        "value": "polynomial, Gaussian, root polynomial",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Three kernel functions are evaluated for dimensional enhancement.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.2, Kernel Expansion of the RGB Color Value",
+            "quote": "we use three kernel functions, which are polynomial kernel, root polynomial kernel and Gaussian kernel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Polynomial-kernel order",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "kernel",
+            "operator": "==",
+            "value": "polynomial",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The polynomial order is included among the hyperparameters.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "The hyperparameters include the order of the polynomial, \u03c3 which represents the width parameter of the radial basis function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Gaussian-kernel width \u03c3",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "kernel",
+            "operator": "==",
+            "value": "Gaussian",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "\u03c3 is identified as the radial-basis-function width parameter.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "\u03c3 which represents the width parameter of the radial basis function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PLS component count",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The number of PLS components is optimized as a hyperparameter.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "and the numbers of components of the PLS model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Color-chart sample count",
+        "value": 96,
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "sample_type",
+            "operator": "==",
+            "value": "non-neutral ColorChecker SG patches",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The experiment uses 96 non-neutral color patches and obtains 96 data pairs.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "A PR715 spectroradiometer was used to measure the tristimulus values (CIE XYZ) of 96 non-neutral color patches",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Outer cross-validation folds",
+        "value": 10,
+        "unit": "folds",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "cross_validation_role",
+            "operator": "==",
+            "value": "accuracy evaluation",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The accuracy-evaluation cross-validation uses 10-fold cross-validation.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "the 10-fold cross-validation procedure for accuracy evaluation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Inner cross-validation folds",
+        "value": 10,
+        "unit": "folds",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "cross_validation_role",
+            "operator": "==",
+            "value": "hyperparameter optimization",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The hyperparameter-optimization cross-validation uses 10-fold cross-validation.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "The 10-fold cross-validation procedure for model hyperparameter optimization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Cross-validation nesting depth",
+        "value": "two-layer",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The authors explicitly describe the procedure as two-layer cross-validation.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "We perform two-layer cross-validation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera model",
+        "value": "Canon EOS 1000D",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The camera used for RGB acquisition is specified.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "A Canon EOS 1000D was used in manual operation mode.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera resolution",
+        "value": "3888 \u00d7 2592",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "The camera resolution is reported for the experiment.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "Its resolution was 3888 \u00d7 2592 (22.2 mm \u00d7 14.8 mm)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera sensor dimensions",
+        "value": "22.2 mm \u00d7 14.8 mm",
+        "unit": "mm",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "The camera dimensions are reported in the experimental description.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "Its resolution was 3888 \u00d7 2592 (22.2 mm \u00d7 14.8 mm)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera ISO",
+        "value": 800,
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "The ISO setting is reported for image acquisition.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "the ISO was 800 and the F number was 10.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera F number",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "The F-number setting is reported for image acquisition.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "the ISO was 800 and the F number was 10.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Illumination",
+        "value": "D65",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "A D65 light booth is used as the light source.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "a D65 light booth (Datacolor, Lawrenceville, GA, USA) was used as the light source.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "MLP hidden-layer size",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "==",
+            "value": "MLP",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The comparison MLP uses a hidden layer of 10.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 3.5, Comparison with Other Methods",
+            "quote": "In the MLP model, the hidden layer is 10, the learning rate is 0.1 and the learning target is 0.00001.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "MLP learning rate",
+        "value": 0.1,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "==",
+            "value": "MLP",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The comparison MLP learning rate is 0.1.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 3.5, Comparison with Other Methods",
+            "quote": "the learning rate is 0.1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "MLP learning target",
+        "value": 1e-05,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "==",
+            "value": "MLP",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The comparison MLP learning target is 0.00001.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 3.5, Comparison with Other Methods",
+            "quote": "the learning target is 0.00001.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "RP-OLS polynomial degree",
+        "value": 3,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "model",
+            "operator": "==",
+            "value": "RP-OLS",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The root-polynomial comparison model uses degree 3.",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 3.5, Comparison with Other Methods",
+            "quote": "We choose 3 as the degree of the polynomial.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "High-correlation threshold",
+        "value": 0.6,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "absolute Pearson correlation coefficient",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Absolute correlation values greater than 0.6 are interpreted as high correlation in the analysis.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "When the absolute values of the correlation coefficient are greater than 0.6, that means high correlation between the two vectors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "VIF concern threshold",
+        "value": 100,
+        "unit": "times",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "VIF",
+            "operator": ">",
+            "value": 100,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The authors state that a VIF exceeding 100 times the non-collinearity value makes the confidence interval too wide.",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "If it is more than 100 times larger than that of non-collinearity, the confidence interval is too wide",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "CIELAB average color difference per fold",
+        "value": "P-Kernel: 0.907, 1.583, 1.535, 1.429, 0.681, 2.550, 1.542, 1.655, 1.154, 2.411; G-Kernel: 0.855, 1.294, 1.755, 1.772, 0.834, 1.823, 1.517, 1.146, 1.099, 2.684; RP-Kernel: 0.746, 1.273, 2.130, 1.376, 0.581, 1.007, 1.749, 1.258, 1.194, 2.522",
+        "unit": null,
+        "condition": "Ten-fold cross-validation; outer-loop test sets; ColorChecker SG chart; 96 non-neutral color patches",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 1, CIELAB columns",
+            "quote": "1 0.907 0.975 0.666 0.855 0.933 0.613 0.746 0.848 0.527",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 5, CIELAB columns",
+            "quote": "5 0.681 0.798 0.541 0.834 0.835 0.631 0.581 0.714 0.442",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 10, CIELAB columns",
+            "quote": "10 2.411 1.847 1.116 2.684 1.954 1.113 2.522 1.865 1.003",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIELUV average color difference per fold",
+        "value": "P-Kernel: 0.975, 1.558, 1.351, 1.207, 0.798, 1.666, 1.452, 1.471, 1.010, 1.847; G-Kernel: 0.933, 1.401, 1.444, 1.784, 0.835, 1.372, 1.429, 1.164, 1.056, 1.954; RP-Kernel: 0.848, 1.344, 1.718, 1.221, 0.714, 0.753, 1.557, 1.391, 1.232, 1.865",
+        "unit": null,
+        "condition": "Ten-fold cross-validation; outer-loop test sets; ColorChecker SG chart; 96 non-neutral color patches",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 1, CIELUV columns",
+            "quote": "1 0.907 0.975 0.666 0.855 0.933 0.613 0.746 0.848 0.527",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 5, CIELUV columns",
+            "quote": "5 0.681 0.798 0.541 0.834 0.835 0.631 0.581 0.714 0.442",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 10, CIELUV columns",
+            "quote": "10 2.411 1.847 1.116 2.684 1.954 1.113 2.522 1.865 1.003",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 average color difference per fold",
+        "value": "P-Kernel: 0.666, 0.801, 0.640, 0.635, 0.541, 1.206, 1.188, 0.898, 0.665, 1.116; G-Kernel: 0.613, 0.676, 0.844, 1.150, 0.631, 1.053, 1.144, 0.711, 0.696, 1.113; RP-Kernel: 0.527, 0.597, 0.918, 0.665, 0.442, 0.603, 1.311, 0.799, 0.733, 1.003",
+        "unit": null,
+        "condition": "Ten-fold cross-validation; outer-loop test sets; ColorChecker SG chart; 96 non-neutral color patches",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 1, CIEDE2000 columns",
+            "quote": "1 0.907 0.975 0.666 0.855 0.933 0.613 0.746 0.848 0.527",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 5, CIEDE2000 columns",
+            "quote": "5 0.681 0.798 0.541 0.834 0.835 0.631 0.581 0.714 0.442",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 2, fold 10, CIEDE2000 columns",
+            "quote": "10 2.411 1.847 1.116 2.684 1.954 1.113 2.522 1.865 1.003",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.5447; 1.3335; 0.8356",
+        "unit": null,
+        "condition": "KPLS with polynomial kernel; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS P-kernel row, CIELAB cell",
+            "quote": "1.5447",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS P-kernel row, CIELUV cell",
+            "quote": "1.3335",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS P-kernel row, CIEDE2000 cell",
+            "quote": "0.8356",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.4779; 1.3372; 0.8631",
+        "unit": null,
+        "condition": "KPLS with Gaussian kernel; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS G-kernel row, CIELAB cell",
+            "quote": "1.4779",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS G-kernel row, CIELUV cell",
+            "quote": "1.3372",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS G-kernel row, CIEDE2000 cell",
+            "quote": "0.8631",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.3836; 1.2643; 0.7598",
+        "unit": null,
+        "condition": "KPLS with root polynomial kernel; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row, CIELAB cell",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row, CIELUV cell",
+            "quote": "1.2643",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row, CIEDE2000 cell",
+            "quote": "0.7598",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.4221; 1.2933; 0.7775",
+        "unit": null,
+        "condition": "Root polynomial regression model RP-OLS; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row, CIELAB cell",
+            "quote": "1.4221",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row, CIELUV cell",
+            "quote": "1.2933",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row, CIEDE2000 cell",
+            "quote": "0.7775",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "4.052; 4.4166; 2.8895",
+        "unit": null,
+        "condition": "MLP neural network; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row, CIELAB cell",
+            "quote": "4.052",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row, CIELUV cell",
+            "quote": "4.4166",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row, CIEDE2000 cell",
+            "quote": "2.8895",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.7977; 1.5839; 1.0207",
+        "unit": null,
+        "condition": "WT-NONLIN formula 1; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 1 row, CIELAB cell",
+            "quote": "1.7977",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 1 row, CIELUV cell",
+            "quote": "1.5839",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 1 row, CIEDE2000 cell",
+            "quote": "1.0207",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.7272; 1.5343; 0.9858",
+        "unit": null,
+        "condition": "WT-NONLIN formula 2; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 2 row, CIELAB cell",
+            "quote": "1.7272",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 2 row, CIELUV cell",
+            "quote": "1.5343",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 2 row, CIEDE2000 cell",
+            "quote": "0.9858",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.7242; 1.5429; 0.9799",
+        "unit": null,
+        "condition": "WT-NONLIN formula 3; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 3 row, CIELAB cell",
+            "quote": "1.7242",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 3 row, CIELUV cell",
+            "quote": "1.5429",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 3 row, CIEDE2000 cell",
+            "quote": "0.9799",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average color difference",
+        "value": "1.5878; 1.4017; 0.8847",
+        "unit": null,
+        "condition": "WT-NONLIN formula 4; ten-fold test data; metrics ordered as CIELAB, CIELUV, CIEDE2000",
+        "dataset_ref": "ColorChecker SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 4 row, CIELAB cell",
+            "quote": "1.5878",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 4 row, CIELUV cell",
+            "quote": "1.4017",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 4 row, CIEDE2000 cell",
+            "quote": "0.8847",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "KPLS P-kernel",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS P-kernel and KPLS RP-kernel rows",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.2643",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "0.7598",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "KPLS G-kernel",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS G-kernel row",
+            "quote": "1.4779",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "RP-OLS",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row",
+            "quote": "1.4221",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "MLP",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row",
+            "quote": "4.052",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "WT-NONLIN formula 1",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 1 row",
+            "quote": "1.7977",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "WT-NONLIN formula 4",
+        "metric": "CIELAB, CIELUV and CIEDE2000 average color difference",
+        "outcome": "KPLS RP-kernel has lower values for all three metrics.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, WT-NONLIN formula 4 row",
+            "quote": "1.5878",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "KPLS RP-kernel",
+        "method_b": "weighted nonlinear regression model, neural network model and root polynomial regression model",
+        "metric": "Color difference",
+        "outcome": "The authors state that KPLS RP-kernel is better than the three comparison models.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5, Conclusions",
+            "quote": "The results show that the color difference of the KPLS colorimetric characterization model based on root polynomial function expansion is better than that of the weighted nonlinear regression model",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The colorimetric characterization model uses paired device-dependent RGB responses and device-independent CIE XYZ tristimulus values.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1, Colorimetric Characterization of Color Imaging System Based on KPLS",
+            "quote": "A series of data pairs of (R, G, B) and (X, Y, Z) are obtained by simultaneously measuring the three-channel response values and the three-stimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The RGB input matrix and XYZ output matrix are normalized before partial least squares modeling.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3, Color Space Conversion Based on KPLS",
+            "quote": "P is normalized to E0, and U is normalized to F0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The first PLS direction vectors are constrained to be unit vectors.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (8)",
+            "quote": "wT\n1 w1 = 1\ncT\n1 c1 = 1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "The component decomposition is continued under the condition that the mathematical rank of P is a.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3, Color Space Conversion Based on KPLS",
+            "quote": "Continuing this calculation, if the mathematical rank of P is a, then Equations (13) and (14) can be eventually obtained",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The experimental validation uses 96 non-neutral ColorChecker SG patches under D65 illumination, with RGB values captured in RAW format and XYZ values measured by a PR715 spectroradiometer.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "A PR715 spectroradiometer (Photo Research, Syracuse, NY, USA) was used to measure the tristimulus values (CIE XYZ) of 96 non-neutral color patches",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "a D65 light booth (Datacolor, Lawrenceville, GA, USA) was used as the light source.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1, Experimental Scheme",
+            "quote": "RAW format image was used to capture RGB values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Hyperparameter selection and performance evaluation use nested ten-fold cross-validation.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "The 10-fold cross-validation procedure for model hyperparameter optimization is nested inside the 10-fold cross-validation procedure for accuracy evaluation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "A test sample is far away from the training-set samples and therefore constitutes an extrapolation prediction.",
+        "effect": "The KPLS model and weighted nonlinear polynomial regression model exhibit a large color difference and cannot accurately predict the sample.",
+        "detection_signal": "A test-set sample is far away from the training-set samples in the sample distribution.",
+        "mitigation": "Increase the coverage range of the color gamut of the training dataset or improve model accuracy for extrapolation points.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Section 4, Discussion",
+            "quote": "They belong to the extrapolation prediction of the model. They exhibit a large difference in comparison with the data in the training set, so we cannot accurately predict them.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "RGB kernel-function expansion is used as the input representation.",
+        "effect": "The expanded input features have severe multicollinearity and information overlap, affecting parameter-estimation accuracy and model robustness.",
+        "detection_signal": "The VIF of the input feature variables is large; the authors report severe collinearity of the R, G and B kernel-function expansion.",
+        "mitigation": "The authors use KPLS to consider input-output correlation and eliminate irrelevant input variables; no general mitigation is stated for all cases.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "Those results reflect the severe collinearity of the R, G and B kernel function expansion.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Discussion of Figures 5\u20138",
+            "quote": "It represents high multicollinearity, which affects the accuracy of parameter estimation and the robustness of the model.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Principal component analysis is used to reduce multicollinearity among the expanded input terms.",
+        "effect": "Although PCA can eliminate collinearity, it also reduces the correlation with the dependent variable.",
+        "detection_signal": null,
+        "mitigation": "The authors apply KPLS to account for correlation between input and output vectors.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Discussion of Figures 5\u20138",
+            "quote": "Although PCA can eliminate collinearity, it also reduces the correlation with the dependent variable.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "The colorimetric characterization task establishes a mapping from device-dependent RGB space to device-independent XYZ space.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1, Colorimetric Characterization of Color Imaging System Based on KPLS",
+            "quote": "The basic idea of the colorimetric characterization method for a color imaging system is to establish the mapping relationship between the device-dependent space RGB and the device-independent space XYZ",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "map(RGB) -> XYZ"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The kernel matrix is defined as K = PP^T to avoid explicitly using the nonlinear mapping function when its dimension may be arbitrarily large or infinite.",
+        "conditions": [
+          {
+            "variable": "dimension of \u2205",
+            "operator": "is",
+            "value": "arbitrarily large or even infinite",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "K = PP^T",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.2, Kernel Expansion of the RGB Color Value",
+            "quote": "we usually de\ufb01ne the following kernel matrix K to avoid explicitly using \u2205",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (2)",
+            "quote": "K = PPT",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "K = P P^T"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "definition",
+        "statement": "The input vector of the KPLS model is the kernel-function expansion of RGB.",
+        "conditions": [],
+        "payload": {
+          "value": "kernel function expansion of RGB",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "The input vector is the kernel function expansion of RGB.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "input = kernel_expand(RGB)"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "procedure_hint",
+        "statement": "The inner cross-validation grid search selects hyperparameters by minimizing the average CIEDE2000 color difference on the validation set.",
+        "conditions": [
+          {
+            "variable": "cross-validation loop",
+            "operator": "==",
+            "value": "inner",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "minimum average CIEDE2000 color difference",
+          "unit": null,
+          "comparator": "minimize"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.3, Hyperparameter Selection",
+            "quote": "The inner loop cross-validation applies grid search to find the optimal hyperparameters within the preset parameter range, so as to minimize the average CIEDE2000 color difference on the validation set",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "argmin_hyperparameters(mean_CIEDE2000(validation))"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "threshold",
+        "statement": "An absolute Pearson correlation coefficient greater than 0.6 is treated as high correlation between two vectors.",
+        "conditions": [
+          {
+            "variable": "absolute Pearson correlation coefficient",
+            "operator": ">",
+            "value": 0.6,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 0.6,
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "When the absolute values of the correlation coefficient are greater than 0.6, that means high correlation between the two vectors.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "abs(PearsonCorrelation) > 0.6 -> high_correlation"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "threshold",
+        "statement": "When the VIF is more than 100 times larger than that of non-collinearity, the confidence interval is too wide and the significance test is not credible.",
+        "conditions": [
+          {
+            "variable": "VIF relative to non-collinearity",
+            "operator": ">",
+            "value": 100,
+            "free_text": "times"
+          }
+        ],
+        "payload": {
+          "value": 100,
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2, Correlation Analysis of Input and Output Vectors",
+            "quote": "If it is more than 100 times larger than that of non-collinearity, the con\ufb01dence interval is too wide, and the signi\ufb01cance test is not credible.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "VIF_relative_to_noncollinearity > 100 -> unreliable_inference"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "empirical_result",
+        "statement": "On the ten-fold nested cross-validation test data from 96 non-neutral ColorChecker SG patches, the KPLS root-polynomial-kernel model has average CIELAB, CIELUV, and CIEDE2000 differences of 1.3836, 1.2643, and 0.7598, respectively.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "96 non-neutral ColorChecker SG patches",
+            "free_text": null
+          },
+          {
+            "variable": "evaluation",
+            "operator": "==",
+            "value": "ten-fold nested cross-validation test data",
+            "free_text": null
+          },
+          {
+            "variable": "kernel",
+            "operator": "==",
+            "value": "root polynomial",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "CIELAB 1.3836; CIELUV 1.2643; CIEDE2000 0.7598",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.2643",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "0.7598",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_color_difference(KPLS_RP_kernel, test_set)"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "empirical_result",
+        "statement": "Under the reported ten-fold nested cross-validation conditions, the KPLS root-polynomial-kernel model has lower average CIELAB, CIELUV, and CIEDE2000 differences than RP-OLS.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "96 non-neutral ColorChecker SG patches",
+            "free_text": null
+          },
+          {
+            "variable": "evaluation",
+            "operator": "==",
+            "value": "ten-fold nested cross-validation test data",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "KPLS RP-kernel: 1.3836, 1.2643, 0.7598; RP-OLS: 1.4221, 1.2933, 0.7775",
+          "unit": null,
+          "comparator": "lower"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row",
+            "quote": "1.4221",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.2643",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row",
+            "quote": "1.2933",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "0.7598",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, RP-OLS row",
+            "quote": "0.7775",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_error(KPLS_RP) < mean_error(RP_OLS)"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "empirical_result",
+        "statement": "Under the reported ten-fold nested cross-validation conditions, the KPLS root-polynomial-kernel model has lower average CIELAB, CIELUV, and CIEDE2000 differences than the MLP model.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "96 non-neutral ColorChecker SG patches",
+            "free_text": null
+          },
+          {
+            "variable": "MLP hidden layer",
+            "operator": "==",
+            "value": 10,
+            "free_text": null
+          },
+          {
+            "variable": "MLP learning rate",
+            "operator": "==",
+            "value": 0.1,
+            "free_text": null
+          },
+          {
+            "variable": "MLP learning target",
+            "operator": "==",
+            "value": "0.00001",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "KPLS RP-kernel: 1.3836, 1.2643, 0.7598; MLP: 4.052, 4.4166, 2.8895",
+          "unit": null,
+          "comparator": "lower"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.3836",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row",
+            "quote": "4.052",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "1.2643",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row",
+            "quote": "4.4166",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, KPLS RP-kernel row",
+            "quote": "0.7598",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 3, MLP row",
+            "quote": "2.8895",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 3.5, Comparison with Other Methods",
+            "quote": "In the MLP model, the hidden layer is 10, the learning rate is 0.1 and the learning target is 0.00001.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_error(KPLS_RP) < mean_error(MLP)"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "empirical_result",
+        "statement": "The authors report that the KPLS root-polynomial-function expansion model has better color-difference results than the weighted nonlinear regression, neural-network, and root-polynomial regression models.",
+        "conditions": [
+          {
+            "variable": "experimental evaluation",
+            "operator": "==",
+            "value": "Canon EOS 1000D imaging of the SG color card",
+            "free_text": null
+          },
+          {
+            "variable": "metrics",
+            "operator": "==",
+            "value": "CIELAB, CIELUV, and CIEDE2000 color differences",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "better color-difference results",
+          "unit": null,
+          "comparator": "better than"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5, Conclusions",
+            "quote": "The results show that the color difference of the KPLS colorimetric characterization model based on root polynomial function expansion is better",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "error(KPLS_RP) < error(comparison_models)"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The RGB-to-XYZ mapping definition has no matching id in the closed vocabulary, so no link is proposed.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The kernel matrix definition K = PP^T has no matching id in the closed vocabulary.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The kernel-expanded RGB input definition has no matching id in the closed vocabulary.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The inner-loop CIEDE2000 selection objective is related to cross-validated mean delta E00 but is a different quantity (validation-set objective versus outer-fold mean), so the link is diagnostic only.",
+        "confidence": 0.35
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The absolute Pearson correlation threshold of 0.6 has no matching id in the closed vocabulary.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The VIF relative-to-non-collinearity threshold of 100 has no matching id in the closed vocabulary.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "The reported root-polynomial KPLS ten-fold test averages include a CIEDE2000 mean of 0.7598, which corresponds to the cross-validated mean delta E00 variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The RP-OLS CIEDE2000 mean of 0.7775 is a comparison value on the same delta E00 quantity, used only as a benchmark for the KPLS result.",
+        "confidence": 0.45
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": "VAR-000043",
+        "relation": "benchmark_only",
+        "rationale": "The MLP CIEDE2000 mean of 2.8895 is a comparison value on the same delta E00 quantity, used only as a benchmark.",
+        "confidence": 0.45
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The general authors' conclusion that the RP-kernel KPLS model is better spans several metrics and models, so no single closed-vocabulary id fits.",
+        "confidence": 0.3
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-005"
+        ],
+        "rule_sketch": "IF abs(Pearson_correlation(x, y)) > 0.6 THEN flag the vector pair (x, y) as high correlation.",
+        "scope": "Correlation analysis between input and output vectors as described in the source (Section 3.2).",
+        "notes": "The threshold and condition are stated explicitly by the authors, but no closed-vocabulary id exists for the correlation metric, so the rule cannot yet be bound to vocabulary."
+      },
+      {
+        "claim_keys": [
+          "C-006"
+        ],
+        "rule_sketch": "IF VIF_j / VIF_noncollinear > 100 THEN mark the confidence interval as too wide and the significance test as not credible.",
+        "scope": "Collinearity diagnostics of kernel-expanded RGB input variables as described in the source (Section 3.2).",
+        "notes": "The condition is explicit in the record, but the VIF metric and the non-collinearity reference value have no closed-vocabulary ids, and the reference value is not given numerically."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "kernel_type",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source compares polynomial, Gaussian, and root polynomial kernel expansions as a categorical input, and no closed-vocabulary id covers it."
+      },
+      {
+        "name": "polynomial_kernel_order",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The polynomial order is a hyperparameter optimized by inner cross-validation and is not represented in the closed vocabulary."
+      },
+      {
+        "name": "gaussian_kernel_sigma",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The Gaussian kernel width sigma is a hyperparameter the source optimizes, with no closed-vocabulary id."
+      },
+      {
+        "name": "pls_component_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The number of PLS components is a tuned hyperparameter of the KPLS model and is absent from the closed vocabulary."
+      },
+      {
+        "name": "cross_validation_fold_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source uses ten folds for both outer accuracy evaluation and inner hyperparameter optimization, and no vocabulary id captures fold count."
+      },
+      {
+        "name": "sample_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source reports 96 non-neutral ColorChecker SG patches and 96 RGB-XYZ pairs, and no closed-vocabulary id records the dataset size."
+      },
+      {
+        "name": "abs_pearson_correlation",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "The source defines a high-correlation threshold on the absolute Pearson correlation coefficient, which has no closed-vocabulary metric."
+      },
+      {
+        "name": "variance_inflation_factor",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source uses VIF as its collinearity diagnostic with a stated 100-times threshold, and no closed-vocabulary metric covers it."
+      },
+      {
+        "name": "mean_cielab_color_difference",
+        "kind": "metric",
+        "unit": "delta_e_lab",
+        "rationale": "The source reports average CIELAB color differences per model, and the closed vocabulary has only \u0394E00, \u0394E76, and \u0394L* metrics."
+      },
+      {
+        "name": "mean_cieluv_color_difference",
+        "kind": "metric",
+        "unit": "delta_e_luv",
+        "rationale": "The source reports average CIELUV color differences per model, and no closed-vocabulary id covers CIELUV."
+      },
+      {
+        "name": "camera_f_number",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source reports the F-number of the capture camera (F10), which is absent from the closed vocabulary, though ISO is present."
+      },
+      {
+        "name": "mlp_hidden_layer_size",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The comparison MLP uses a hidden layer size of 10, which is a model configuration not represented in the closed vocabulary."
+      }
+    ],
+    "operational_summary": "The record describes a method paper (SRC-000009) proposing kernel partial least squares (KPLS) for colorimetric characterization, mapping device RGB to CIE XYZ. Kernel expansions compared are polynomial, Gaussian, and root polynomial. The experiment uses 96 non-neutral ColorChecker SG patches, RAW RGB from a Canon EOS 1000D (ISO 800, F10), and XYZ measured with a PR715 under a D65 booth. Evaluation uses nested ten-fold cross-validation with CIELAB, CIELUV, and CIEDE2000 differences. Reported test averages for the KPLS root-polynomial kernel are 1.3836, 1.2643, and 0.7598, versus RP-OLS at 1.4221, 1.2933, and 0.7775, and MLP at 4.052, 4.4166, and 2.8895. The authors state that an absolute correlation above 0.6 indicates high correlation, and that a VIF more than 100 times the non-collinear value makes intervals too wide. Stated limitations include extrapolation for samples far from the training data and multicollinearity of kernel expansions. No source document was consulted; statements reflect only the verified record."
+  }
+}

@@ -599,3 +599,53 @@ def test_benchmark_model_selection_rule() -> None:
     )
     chosen_aud = select_winning_auditor([aud_same, aud_diff], extractor_family=winner.family)
     assert chosen_aud.model_id == "openai/gpt-6.2-sol"
+
+
+def test_quote_matching_tolerates_pdf_hyphen_loss_and_adjacent_page() -> None:
+    """ADR 0005: PDF text drops line-break hyphens; printed/PDF page confusion is +-1."""
+    page = "we propose to sort the rgb colour responses according to their rgchromaticity plane."
+    quote = "sort the RGB colour responses according to their rg-chromaticity plane"
+    assert verify_quote_on_page(quote, page)[0] is True
+    # Short fragments must not be rescued by squashing (false-positive guard).
+    assert verify_quote_on_page("a - b", "ab c d e f g")[0] is False
+    # An unrelated quote still fails.
+    assert verify_quote_on_page("completely different sentence about lasers", page)[0] is False
+
+
+def test_gate1_accepts_quote_on_adjacent_page_but_flags_it() -> None:
+    prep = _sample_prepared()
+    dr = _valid_dr()
+    ev = dr["module_e"]["claims"][0]["evidence"][0]
+    real_page = next(p.pdf_page for p in prep.pages if ev["quote"].casefold() in p.text.casefold())
+    ev["page_pdf"] = 2 if real_page == 1 else 1  # model declared the neighbouring page
+    rep = run_gate1(dr, prep)
+    assert rep.passed is True
+    assert "page_adjusted" in rep.flags
+    assert any(i.code == "page_adjusted" for i in rep.issues)
+    # A quote absent from both neighbours is still rejected.
+    ev["quote"] = "This fabricated sentence is nowhere in PDF."
+    assert run_gate1(dr, prep).passed is False
+
+
+def test_gate1_verifies_table_and_equation_evidence_by_kind() -> None:
+    from metron_csk.distill.gates import verify_equation_locator, verify_table_cell_quote
+
+    page = "Table 2 results. Sony SG mean 2.47 median 1.90 max 9.2 for HPPCC.\nXYZ = RGB * M (1)\n"
+    assert verify_table_cell_quote("Sony mean 2.47 max 9.2", page) is True
+    assert verify_table_cell_quote("Sony mean 2.48", page) is False  # number absent
+    assert verify_table_cell_quote("no numbers here", page) is False
+    assert verify_table_cell_quote("2.47 lasers photons quarks", page) is False  # words absent
+
+    prep = _sample_prepared()
+    p1 = prep.pages[0]
+    assert verify_equation_locator("Eq. (1)", p1) is True
+    assert verify_equation_locator("Eq. (7)", p1) is False
+    assert verify_equation_locator("Section 2", p1) is False
+
+    dr = _valid_dr()
+    ev = dr["module_b"]["equations"][0]["evidence"][0]
+    ev.update(quote="X Y Z = R G B * M ~ garbled math", quote_kind="equation", locator="Eq. (1)", page_pdf=1)
+    rep = run_gate1(dr, prep)
+    assert "equation_locator_match" in rep.flags
+    ev["locator"] = "Eq. (9)"
+    assert run_gate1(dr, prep).passed is False

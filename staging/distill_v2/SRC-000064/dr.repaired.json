@@ -1,0 +1,1980 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000064",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset",
+      "tool"
+    ],
+    "problem": {
+      "statement": "The CIECAM02 model can exhibit computational failures (e.g., during image processing of cross-media color reproduction) caused by negative achromatic signal A and incompatibility between the two adaptation spaces.",
+      "evidence": [
+        {
+          "page_printed": "703",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "computational failures can occur in certain cases such as during the image processing of cross-media color reproduction applications.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "704",
+          "page_pdf": 2,
+          "locator": "Section 1, paragraph on Equation 1\u20132",
+          "quote": "raising the negative ratio in the bracket of Equation 1 to the noninteger power cz, is not then possible, which causes early termination of the computing process.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "705",
+          "page_pdf": 3,
+          "locator": "Section 1, paragraph on nesting rule",
+          "quote": "the nesting rule can be exactly stated as37: XCIE  \u0003 XM  \u0003 XHPE.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Completing chromatic and luminance adaptations in the same transformed space via a new matrix M (M16) will avoid the CIECAM02 failures while maintaining or improving prediction accuracy.",
+      "evidence": [
+        {
+          "page_printed": "705",
+          "page_pdf": 3,
+          "locator": "end of Section 1",
+          "quote": "we now propose that the two adaptations, luminance, and color, be completed in the same space, and a new space be transformed from X, Y, and Z space via a new matrix, M16.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "706",
+          "page_pdf": 4,
+          "locator": "Section 2, paragraph after Equation 14",
+          "quote": "Thus, using M16 the two adaptations are made in only one new space and we have a new modified CAT02 transform (CAT16) and a new modified CIECAM02 model (CAM16).",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Prediction of corresponding color datasets (seven Luo and Hunt datasets, 584 pairs)",
+      "Prediction of color-appearance datasets (LUTCHI and University of Derby datasets)",
+      "Derivation of a new chromatic adaptation transform (CAT16) and uniform color space (CAM16-UCS)",
+      "Optimization of matrix M using corresponding-color and color-appearance datasets"
+    ],
+    "scope_out": [
+      "Solutions to the derivative-instability of Equation 8 (nonlinear postadaptation function)",
+      "Experimental acquisition of new perceptual datasets (no new psychophysical experiments conducted here)"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [
+        {
+          "name": "Illuminants used in corresponding-color and appearance tests (examples)",
+          "details": "Test and reference illuminants include daylight and non-daylight illuminants such as D65, A, D50, WF, TL84, D55, projector spectra as listed per dataset in Table 1.",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Table 1 (dataset illuminants)",
+              "quote": "Leeds D65 A; LUTCHI D65 D50; LUTCHI D65 WF; Kuo D65 A",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Reference white in model",
+          "details": "Reference white in reference illuminant is fixed in the model as Xwr = Ywr = Zwr = 100.",
+          "evidence": [
+            {
+              "page_printed": "716",
+              "page_pdf": 16,
+              "locator": "Appendix A, Part 1, Step 0",
+              "quote": "Reference white in reference illuminant: Xwr5 Ywr5 Zwr5100, fixed in the model",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Luminance of adapting field parameter",
+          "details": "Luminance of test adapting field LA (cd/m2) is an input parameter to the model and is used in computing FL and D.",
+          "evidence": [
+            {
+              "page_printed": "716",
+              "page_pdf": 16,
+              "locator": "Appendix A, Part 1, Step 0",
+              "quote": "Luminance of test adapting field (cd/m2): LA",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Color-difference metric for corresponding colors",
+          "details": "Weighted mean CIELAB color difference (DE) between predicted and experimental corresponding colors used as performance measure.",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, paragraph defining DE",
+              "quote": "The weighted mean CIELAB color difference DE between the predictions of the modified CAT02 transform and the experimental visual results was used here",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Performance statistic for appearance datasets",
+          "details": "Coefficient of Variation (CV) between model predictions and experimental visual results used as performance measure (Equation 16).",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, definition of CV",
+              "quote": "The mean values of the Coefficient of Variation CV between the modified CIECAM02 model predictions ... and the experimental visual results were used as a measure",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Corresponding-color datasets (Luo and Hunt)",
+          "details": "Seven color datasets accumulated by Luo and Hunt, providing 21 subsets and 584 pairs of corresponding colors.",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, paragraph on corresponding color datasets",
+              "quote": "The corresponding color datasets used here21,28\t633 are the seven color datasets accumulated by Luo and Hunt.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, same paragraph",
+              "quote": "Altogether, these seven datasets provide 21 subsets and 584 pairs of corresponding colors",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Color-appearance datasets (LUTCHI and University of Derby)",
+          "details": "LUTCHI datasets and datasets from the Color Imaging Institute of the University of Derby used for model fitting and evaluation.",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, paragraph on appearance datasets",
+              "quote": "The color appearance datasets are those accumulated at the Loughborough University of Technology Computer-Human Interface (LUTCHI) Research Centre21\t625 and those accumulated at the Color Imaging Institute of the University of Derby.26,27",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Color-difference datasets (SCD, LCD, A)",
+          "details": "Three groups: small color differences (SCD, 3813 pairs), large color differences (LCD, 2953 pairs), and illuminant A dataset (BFDA, 1053 pairs) used to test CAM16-UCS.",
+          "evidence": [
+            {
+              "page_printed": "710",
+              "page_pdf": 8,
+              "locator": "Section 3.5, paragraph introducing datasets",
+              "quote": "To test the performance of different UCSs, the same three groups of color-difference datasets that were used to test the CAM02-UCS space7 were used: small color differences (SCD), large color differences (LCD), and an illuminant A color-difference dataset (Table 5).",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "710",
+              "page_pdf": 8,
+              "locator": "Section 3.5, SCD description",
+              "quote": "The SCD group has 3813 sample pairs with an average color difference of 2.0 CIELAB units",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "710",
+              "page_pdf": 8,
+              "locator": "Section 3.5, LCD description",
+              "quote": "The LCD group has 2953 pairs with an average color difference of 11.1 CIELAB units",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "710",
+              "page_pdf": 8,
+              "locator": "Section 3.5, A group description",
+              "quote": "The illuminant A group includes only one dataset,54 BFDA, which was obtained under CIE illuminant A, having 1053 pairs of samples with an average color difference of 2.9 CIELAB units.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB fmincon",
+          "details": "MATLAB routine fmincon used to solve the constrained nonlinear optimization problem for matrix M.",
+          "evidence": [
+            {
+              "page_printed": "706",
+              "page_pdf": 4,
+              "locator": "Section 2, optimization paragraph",
+              "quote": "The MATLAB routine fmincon was used to solve this constrained nonlinear optimization problem",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "CIECAM02",
+        "definition_quote": "the CIECAM02 color-appearance model",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "703",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the CIECAM02 color-appearance model",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CAM16",
+        "definition_quote": "the new model (named CAM16)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "703",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the new model (named CAM16)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CAT16",
+        "definition_quote": "a new transformation, CAT16, is proposed to replace the previous CAT02 transformation",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "703",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a new transformation, CAT16, is proposed to replace the previous CAT02 transformation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CAM16-UCS",
+        "definition_quote": "the new CAM16-UCS uniform color space is proposed to replace the previous CAM02-UCS space",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "703",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the new CAM16-UCS uniform color space is proposed to replace the previous CAM02-UCS space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "nesting rule",
+        "definition_quote": "If we let XM be the chromaticity domain of all X, Y, and Z values giving non-negative R, G, and B response signals ... then the nesting rule can be exactly stated as: XCIE \u0003 XM \u0003 XHPE",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "705",
+            "page_pdf": 3,
+            "locator": "page 705 middle",
+            "quote": "the nesting rule can be exactly stated as37: XCIE  \u0003 XM  \u0003 XHPE:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "achromatic signal A",
+        "definition_quote": "The achromatic signal A, having the expression A=  [2R'_a + G'_a + (1/20)B'_a] Nbb^20.305",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "A5 2R0 a20:305  \u0003  G0 a1\u00f01=20\u00deB0  Nbb",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "M16",
+        "meaning": "3x3 linear transform matrix mapping X,Y,Z to the CAM16 cone-like R,G,B space",
+        "dimension": null,
+        "unit": null,
+        "convention": "matrix (3x3)",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation 18",
+            "quote": "M165 0:401288 0:650173 20:051461 20:250268 1:204414 0:045854 20:002079 0:048952 0:953127",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M02",
+        "meaning": "original CAT02 transform matrix (built-in CAT02 matrix)",
+        "dimension": null,
+        "unit": null,
+        "convention": "matrix (3x3)",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "Here, the matrix M02 is the built-in CAT02 matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K(D)",
+        "meaning": "diagonal adaptation matrix used for color adaptation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 5",
+            "quote": "the matrix K D \u00f0 \u00de is the adaptation diagonal matrix:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 5",
+            "quote": "K\u00f0D\u00de5 [Rw D Yw 112D; Gw D Yw 112D; Bw]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "achromatic response (achromatic signal) used to compute lightness J",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "The achromatic signal A, having the expression",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Appendix A Step 6",
+            "quote": "A5\u00bd2  \u0003 Ra1Ga1 Ba 20 20:305  \u0003 Nbb",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R,G,B",
+        "meaning": "cone-like response signals after linear transform from X,Y,Z",
+        "dimension": null,
+        "unit": null,
+        "convention": "components (scalars)",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "the sensor response signals R, G, and B are given by:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Appendix A Step 1",
+            "quote": "X R B  = M16  Y G Z",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R_c, G_c, B_c",
+        "meaning": "adapted cone responses after chromatic adaptation (post K(D) diagonal scaling)",
+        "dimension": null,
+        "unit": null,
+        "convention": "components (scalars)",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 4",
+            "quote": "Rc Gc Bc  = K(D)  R G B",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Appendix A Step 2",
+            "quote": "DR  R Rc  =  DG  G Gc  =  DB  B Bc",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R0, G0, B0",
+        "meaning": "HPE cone response signals (in original CIECAM02 flow)",
+        "dimension": null,
+        "unit": null,
+        "convention": "components (scalars)",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 7",
+            "quote": "The HPE cone response signals R0, G0, and B0 are given by the transformation:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 7",
+            "quote": "R0 Xc  = MHPE  Yc  Zc",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Aw",
+        "meaning": "reference white achromatic signal (Aw is positive for all CIE illuminants)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "page 704 para 1",
+            "quote": "Li and Luo11 showed that Aw is positive for all CIE illuminants.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J",
+        "meaning": "correlate of lightness",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Appendix A Step 7",
+            "quote": "J5100  \u0003  ( A )c z  Aw",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M (in CAM16-UCS)",
+        "meaning": "colorfulness correlate (used to derive a' and b' in CAM16-UCS)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "718",
+            "page_pdf": 16,
+            "locator": "Appendix B Equation A3",
+            "quote": "M05ln  (110:0228M)=0:0228",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "J',a',b'",
+        "meaning": "CAM16-UCS coordinates defining uniform color space",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "718",
+            "page_pdf": 16,
+            "locator": "Appendix B Equation A3",
+            "quote": "J0=1:7J/(110:007J), a0=M0cos(h), b0=M0sin(h)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "J = 100 \\left( \\frac{A}{A_w} \\right)^{c_z}",
+        "role": "estimator",
+        "variables": [
+          "J",
+          "A",
+          "A_w",
+          "c_z"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "703",
+            "page_pdf": 1,
+            "locator": "page 703 end of first column",
+            "quote": "J5100 A=Aw \u00f0 \u00decz:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "A=\\left[2R'_a+G'_a+\\left(\\tfrac{1}{20}\\right)B'_a\\right]N_{bb}^{0.305}",
+        "role": "transform",
+        "variables": [
+          "A",
+          "R'_a",
+          "G'_a",
+          "B'_a",
+          "N_{bb}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "a20:305  \u0003 A5 2R0  a1G0 a1(1=20)B0 Nbb",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\begin{pmatrix}R\\\\G\\\\B\\end{pmatrix}=M_{02}\\begin{pmatrix}X\\\\Y\\\\Z\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "R",
+          "G",
+          "B",
+          "M_{02}",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": "matrix (3x3)",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "the sensor response signals R, G, and B are given by:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "X R B  = M02  Y G Z",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "\\begin{pmatrix}R_c\\\\G_c\\\\B_c\\end{pmatrix}=K(D)\\begin{pmatrix}R\\\\G\\\\B\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "R_c",
+          "G_c",
+          "B_c",
+          "K(D)",
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 4",
+            "quote": "The color adaptation is then completed using the transform:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 4",
+            "quote": "R Rc B  = K(D)  G Gc B Bc",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "K(D)=\\begin{pmatrix}\\tfrac{R_wD}{Y_w(1+2D)}&0&0\\\\0&\\tfrac{G_wD}{Y_w(1+2D)}&0\\\\0&0&\\tfrac{B_wD}{Y_w(1+2D)}\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "K(D)",
+          "R_w",
+          "G_w",
+          "B_w",
+          "Y_w",
+          "D"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 5",
+            "quote": "the matrix K D \u00f0 \u00de is the adaptation diagonal matrix:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 5",
+            "quote": "K\u00f0D\u00de5 Rw D Yw 112D; Gw D Yw 112D; Bw",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\begin{pmatrix}X_c\\\\Y_c\\\\Z_c\\end{pmatrix}=M_{02}^{-1}\\begin{pmatrix}R_c\\\\G_c\\\\B_c\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "X_c",
+          "Y_c",
+          "Z_c",
+          "M_{02}^{-1}",
+          "R_c",
+          "G_c",
+          "B_c"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 6",
+            "quote": "To complete the luminance adaptation, the adapted color signals Rc; Gc; and Bc are transformed back to X, Y, and Z space via the inverse transform:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 6",
+            "quote": "Xc Yc Zc  = M02^{-1}  Rc Gc Bc",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "\\begin{pmatrix}R^0\\\\G^0\\\\B^0\\end{pmatrix}=M_{HPE}\\begin{pmatrix}X_c\\\\Y_c\\\\Z_c\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "R^0",
+          "G^0",
+          "B^0",
+          "M_{HPE}",
+          "X_c",
+          "Y_c",
+          "Z_c"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 7",
+            "quote": "The HPE cone response signals R0, G0, and B0 are given by the transformation:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 7",
+            "quote": "R0 Xc  = MHPE  Yc  Zc",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "R'_a=\\operatorname{sign}(R^0)\\frac{400\\,F_L|R^0|/100^{0.42}}{27.13+F_L|R^0|/100^{0.42}}\\times10.1",
+        "role": "transform",
+        "variables": [
+          "R'_a",
+          "R^0",
+          "F_L"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Equation 8",
+            "quote": "a5 sign( R0 ) 400 FLjR0j/100 ( )0:42 27:131 FLjR0j/100 ( )0:42 10:1:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(18)",
+        "latex": "M_{16}=\\begin{pmatrix}0.401288 & 0.650173 & -0.051461\\\\-0.250268 & 1.204414 & 0.045854\\\\-0.002079 & 0.048952 & 0.953127\\end{pmatrix}",
+        "role": "transform",
+        "variables": [
+          "M_{16}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": "matrix (3x3)",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation 18",
+            "quote": "Thus, using M16 the two adaptations are made in only one new space",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation 18",
+            "quote": "M165 0:401288 0:650173 20:051461 20:250268 1:204414 0:045854 20:002079 0:048952 0:953127",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(19)",
+        "latex": "\\Delta E' = 1.41\\,\\Delta E^{0.63}",
+        "role": "transform",
+        "variables": [
+          "\\Delta E'",
+          "\\Delta E"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Equation 19",
+            "quote": "DE51:41 DE 0:63",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(20)",
+        "latex": "U_{r;t}=M_{16}^{-1}K_{r;t}M_{16}",
+        "role": "transform",
+        "variables": [
+          "U_{r;t}",
+          "M_{16}",
+          "K_{r;t}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "712",
+            "page_pdf": 10,
+            "locator": "Equation 20",
+            "quote": "Ur;t5M21 16 Kr;tM16",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(22)",
+        "latex": "W_{t;r}=\\left(M_{16}^{-1}K_{r;t}M_{16}\\right)^{-1}=M_{16}^{-1}K_{r;t}^{-1}M_{16}",
+        "role": "transform",
+        "variables": [
+          "W_{t;r}",
+          "M_{16}",
+          "K_{r;t}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "712",
+            "page_pdf": 10,
+            "locator": "Equation 22",
+            "quote": "Wt;r5U21 r;t 5( M21 16 (Kr;tM16) )215M21 16 (Kr;t)21M16",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(23)",
+        "latex": "P_{r;t}=W_{r;se}U_{se;t}=M_{16}^{-1}(K_{se;r})^{-1}K_{se;t}M_{16}",
+        "role": "transform",
+        "variables": [
+          "P_{r;t}",
+          "M_{16}",
+          "K_{se;r}",
+          "K_{se;t}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "712",
+            "page_pdf": 10,
+            "locator": "Equation 23",
+            "quote": "Pr;t5Wr;se  \u0003 Use;t = M21 16  (Kse;r)21Kse;tM16",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(A3)",
+        "latex": "J' = \\dfrac{1.7J}{1+0.007J},\\quad M' = \\dfrac{\\ln(1+0.0228M)}{0.0228},\\quad a'=M'\\cos(h),\\quad b'=M'\\sin(h)",
+        "role": "transform",
+        "variables": [
+          "J'",
+          "J",
+          "M'",
+          "M",
+          "a'",
+          "b'",
+          "h"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "718",
+            "page_pdf": 16,
+            "locator": "Appendix B Equation A3",
+            "quote": "J05 1:7J 110:007J M05ln  (110:0228M)=0:0228 a05M0cos  (h) b05M0sin  (h)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(A4)",
+        "latex": "\\Delta E_0 = \\sqrt{(\\Delta J')^2+(\\Delta a')^2+(\\Delta b')^2}",
+        "role": "metric",
+        "variables": [
+          "\\Delta E_0",
+          "\\Delta J'",
+          "\\Delta a'",
+          "\\Delta b'"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "718",
+            "page_pdf": 16,
+            "locator": "Appendix B Equation A4",
+            "quote": "DE05 \\u0003 DJ021Da021Db02",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_CAM16_forward",
+        "name": "CAM16 forward model",
+        "purpose": "Compute CAM16 correlates (J, C, H, h, M, s, Q) from input tristimulus X,Y,Z under test illuminant",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Set illuminant, viewing surround and background parameters; compute constants FL, n, z, Nbb, Ncb, Aw, and adaptation factors (D, DR, DG, DB).",
+            "inputs": [
+              "Xw, Yw, Zw (adopted white under test illuminant)",
+              "Yb (background luminance factor)",
+              "LA (luminance of test adapting field)",
+              "surround parameters (average/dim/dark)"
+            ],
+            "outputs": [
+              "FL, n, z, Nbb, Ncb, Aw, D, DR, DG, DB"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "715",
+                "page_pdf": 13,
+                "locator": "Appendix A Step 0",
+                "quote": "Step 0: Calculate all values/parameters which are independent of the input sample",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Transform input X,Y,Z to cone-like 'R,G,B' responses using matrix M16.",
+            "inputs": [
+              "X, Y, Z (under test illuminant)",
+              "M16"
+            ],
+            "outputs": [
+              "R, G, B (cone responses)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "715",
+                "page_pdf": 13,
+                "locator": "Appendix A Step 1",
+                "quote": "Step 1: Calculate \u2018cone\u2019 responses",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Apply chromatic adaptation in the cone response space using DR, DG, DB to obtain Rc, Gc, Bc.",
+            "inputs": [
+              "R, G, B",
+              "DR, DG, DB"
+            ],
+            "outputs": [
+              "Rc, Gc, Bc (adapted cone responses)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "715",
+                "page_pdf": 13,
+                "locator": "Appendix A Step 2",
+                "quote": "Step 2: Complete the color adaptation of the illuminant in the corresponding cone response space",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply post-adaptation non-linear dynamic range compression to Rc,Gc,Bc to obtain Ra,Ga,Ba.",
+            "inputs": [
+              "Rc, Gc, Bc",
+              "FL"
+            ],
+            "outputs": [
+              "Ra, Ga, Ba (postadaptation cone responses)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "715",
+                "page_pdf": 13,
+                "locator": "Appendix A Step 3",
+                "quote": "Step 3: Calculate the postadaptation cone response (resulting in dynamic range compression)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compute opponent components a and b, and hue angle h from Ra, Ga, Ba.",
+            "inputs": [
+              "Ra, Ga, Ba"
+            ],
+            "outputs": [
+              "a, b, h"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "715",
+                "page_pdf": 13,
+                "locator": "Appendix A Step 4",
+                "quote": "Step 4: Calculate Redness \t6 Greenness (a), Yellowness \t6 Blueness (b) components, and hue angle (h):",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Compute hue quadrature H and hue composition Hc using unique-hue table and eccentricity et.",
+            "inputs": [
+              "h"
+            ],
+            "outputs": [
+              "et, H, Hc"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "716",
+                "page_pdf": 14,
+                "locator": "Appendix A Step 5",
+                "quote": "Step 5: Calculate eccentricity [et, hue quadrature composition (H) and hue composition (Hc)]",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Compute achromatic response A from Ra, Ga, Ba.",
+            "inputs": [
+              "Ra, Ga, Ba",
+              "Nbb"
+            ],
+            "outputs": [
+              "A"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "716",
+                "page_pdf": 14,
+                "locator": "Appendix A Step 6",
+                "quote": "Step 6: Calculate achromatic response A",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Compute lightness correlate J from A and Aw using exponent c and z.",
+            "inputs": [
+              "A, Aw, c, z"
+            ],
+            "outputs": [
+              "J"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "716",
+                "page_pdf": 14,
+                "locator": "Appendix A Step 7",
+                "quote": "Step 7: Calculate the correlate of lightness J",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "action": "Compute brightness Q, chroma C, colorfulness M, and saturation s from J, A, et, and surround factors.",
+            "inputs": [
+              "J, A, et, Nc, Ncb, F, Nbb"
+            ],
+            "outputs": [
+              "Q, C, M, s"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "716",
+                "page_pdf": 14,
+                "locator": "Appendix A Steps 8-9",
+                "quote": "Step 8: Calculate the correlate of brightness Q\nStep 9: Calculate the correlates of chroma (C), colorfulness (M), and saturation (s)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "715",
+            "page_pdf": 13,
+            "locator": "Appendix A header",
+            "quote": "APPENDIX A\nCOLOR APPEARANCE MODEL\nCAM16",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "M16 (CAM16 transform matrix)",
+        "value": "[[0.401288, 0.650173, -0.051461], [-0.250268, 1.204414, 0.045854], [-0.002079, 0.048952, 0.953127]]",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation (18) matrix M16",
+            "quote": "Finally, the matrix M16 was obtained numerically:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation (18) matrix entries",
+            "quote": "0.401288 0.650173 -0.051461  -0.250268 1.204414 0.045854  -0.002079 0.048952 0.953127",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Optimization weights w1 and w2",
+        "value": "0.5",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "weights chosen to give same load to corresponding color and appearance datasets",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Equation (17)",
+            "quote": "where both w1 and w2 were set equal to 0.5",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "z (exponent for lightness computation)",
+        "value": "1.481",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "715",
+            "page_pdf": 13,
+            "locator": "Appendix A Step 0",
+            "quote": "z=1:481",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Inverse matrix M16^{-1} coefficients (recommended)",
+        "value": "[[1.86206786, -1.01125463, 0.14918677], [0.38752654, 0.62144744, -0.00897398], [-0.01584150, -0.03412294, 1.04996444]]",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Used for inverse CAM16 model"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Notes to Appendices A (note 1)",
+            "quote": "It is recommended to use the matrix coefficients given below for the inverse matrix",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Notes to Appendices A (note 1) matrix",
+            "quote": "1.86206786 -1.01125463 0.14918677  0.38752654 0.62144744 -0.00897398  -0.01584150 -0.03412294 1.04996444",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Power correction for CAM16-UCS color difference",
+        "value": "DE' = 1.41 * DE^{0.63}",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Applied to Euclidean color difference in CAM16-UCS"
+          }
+        ],
+        "rationale_quote": "improves performance of CAM16-UCS color-difference metric",
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Equation (19) and related text",
+            "quote": "DE' = 1:41 DE^{0:63}",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "mean_CIELAB_color_difference_overall",
+        "value": "6.3",
+        "unit": "CIELAB units",
+        "condition": "CAT02 (matrix M02); corresponding-color datasets (21 subsets, 584 pairs); evaluation: mean across datasets",
+        "dataset_ref": "corresponding color datasets (Luo and Hunt et al. references 21,28\u201333)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 21,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "overall mean and weighted mean value of 6.3 and 5.5 CIELAB units, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "weighted_mean_CIELAB_color_difference",
+        "value": "5.5",
+        "unit": "CIELAB units",
+        "condition": "CAT02 (matrix M02); corresponding-color datasets (weighted mean)",
+        "dataset_ref": "corresponding color datasets (Luo and Hunt et al. references 21,28\u201333)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 584,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "overall mean and weighted mean value of 6.3 and 5.5 CIELAB units, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean_CIELAB_color_difference_overall",
+        "value": "6.3",
+        "unit": "CIELAB units",
+        "condition": "CAT16 (CAT02 with matrix M16); corresponding-color datasets (21 subsets, 584 pairs); evaluation: mean across datasets",
+        "dataset_ref": "corresponding color datasets (Luo and Hunt et al. references 21,28\u201333)",
+        "baseline": "CAT02 (matrix M02)",
+        "uncertainty": null,
+        "n": 21,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "the CAT02 transform with the matrix M16, that is, the proposed CAT16 transform, with an overall mean of 6.3 CIELAB units",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "weighted_mean_CIELAB_color_difference",
+        "value": "5.6",
+        "unit": "CIELAB units",
+        "condition": "CAT16 (CAT02 with matrix M16); corresponding-color datasets (weighted mean)",
+        "dataset_ref": "corresponding color datasets (Luo and Hunt et al. references 21,28\u201333)",
+        "baseline": "CAT02 (matrix M02)",
+        "uncertainty": null,
+        "n": 584,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "a weighted mean value of 5.6 CIELAB units, which is only 0.1 CIELAB units higher than that found for the original CAT02 transform.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "STRESS_mean_SCD_group_CAM16-UCS",
+        "value": "26.7",
+        "unit": "STRESS units",
+        "condition": "SCD group (small color differences): mean across datasets; CAM16-UCS",
+        "dataset_ref": "color-difference datasets SCD (RIT-DuPont, Leeds, BFD, WITT) references 43\u201346",
+        "baseline": "CAM02-UCS",
+        "uncertainty": null,
+        "n": 3813,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "table 5",
+            "quote": "Mean 2.00 38.5 27.1 37.6 26.7 23.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "CAT02 (matrix M02)",
+        "method_b": "CAT16 (matrix M16)",
+        "metric": "mean CIELAB color difference (overall)",
+        "outcome": "perform equally well",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "Thus, it can be concluded that the CAT02 and CAT16 transforms performed equally well.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "CAM16",
+        "method_b": "CIECAM02",
+        "metric": "color-appearance prediction (CV for attributes)",
+        "outcome": "CAM16 performed at least as well for lightness, and better for colorfulness and hue composition",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "710",
+            "page_pdf": 8,
+            "locator": "text",
+            "quote": "the CAM16 model performed at least as well as the CIECAM02 model for the lightness attribute (Table 2), and better than CIECAM02 model for the colorfulness (Table 3) and the hue composition (Table 4) attributes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "CAM16-UCS",
+        "method_b": "CAM02-UCS",
+        "metric": "color-difference STRESS (SCD/LCD/A groups)",
+        "outcome": "CAM16-UCS gave similar or better performance than CAM02-UCS",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "text",
+            "quote": "Overall, Table 5 shows that CAM16-UCS gave similar or better performance than CAM02-UCS.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "All symbols used in this article have the same meaning as in the original CIE document.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph after Equation 1",
+            "quote": "At this stage, we want to make it clear that all symbols used in this article have the same meaning as in the original CIE document.1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Aw (reference-white achromatic signal) is positive for all CIE illuminants.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph after Equation 1",
+            "quote": "Li and Luo11 showed that Aw is positive for all CIE illuminants.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The diagonal adaptation matrix K(D) is always non-negative.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, paragraph after Equation 12",
+            "quote": "the diagonal matrix K(D) (Equation 5) is always non-negative.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The weighted mean CIELAB color difference (DE) and the mean Coefficient of Variation (CV) between model predictions and experimental visual results are appropriate objective measures for fitting the matrix M.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, paragraphs defining DE and CV and Equation 17",
+            "quote": "The weighted mean CIELAB color difference DE between the predictions of the modified CAT02 transform and the experimental visual results was used here ... The mean values of the Coefficient of Variation CV between the modified CIECAM02 model predictions ... and the experimental visual results were used as a measure",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sum of elements of each row of the matrix M is unity (row-sum constraint).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, Equation 15 and adjacent text",
+            "quote": "Additional constraints set the sum of the elements of each row to be unity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "If M satisfies M [x(k) y(k) z(k)]^T >= 0 for the CIE (1931 or 1964) color-matching functions, then the achromatic signal A is non-negative.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, Equation 14 and adjacent text",
+            "quote": "Hence, if Equation 14 is satisfied, the achromatic signal A can be shown to be non-negative, resulting in proper values for the lightness J (Equation 1) since AW is always positive.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "row-sum-of-M equals unity",
+        "behavior": "preserved for candidate matrices (each row of M sums to 1)",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, Equation 15",
+            "quote": "Additional constraints set the sum of the elements of each row to be unity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "reference white fixed",
+        "behavior": "reference white in reference illuminant is fixed at Xwr = Ywr = Zwr = 100 in the model",
+        "evidence": [
+          {
+            "page_printed": "716",
+            "page_pdf": 14,
+            "locator": "Appendix A, Part 1, Step 0",
+            "quote": "Reference white in reference illuminant: Xwr5 Ywr5 Zwr5100, fixed in the model",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "positivity of Aw",
+        "behavior": "Aw remains positive for all CIE illuminants (assumed invariant)",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph after Equation 1",
+            "quote": "Li and Luo11 showed that Aw is positive for all CIE illuminants.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Use of Equation 8 (original CIECAM02 post-adaptation non-linear function) is retained",
+        "effect": "The derivative of the function approaches infinity as R0 approaches zero, resulting in unstable behaviour in this area.",
+        "detection_signal": "unstable behaviour when R0 approaches zero",
+        "mitigation": "The article retains Equation 8 and does not address this problem.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph after Equation 8",
+            "quote": "the derivative of the function defined by Equation 8 approaches infinity as R0 approaches zero, resulting in unstable behaviour in this area.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "704",
+            "page_pdf": 2,
+            "locator": "same paragraph after Equation 8",
+            "quote": "This article however, does not address this problem and Equation 8 is still used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use of matrices MHPE and MOPT to satisfy nesting rule without changing model structure",
+        "effect": "They solved mathematical nesting issues but produced worse accuracy predicting corresponding-color datasets.",
+        "detection_signal": "worse fit to corresponding-color datasets (higher DE)",
+        "mitigation": "Change the model structure and re-optimize the matrix M (leading to M16).",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "705",
+            "page_pdf": 3,
+            "locator": "Section 1, paragraph discussing MHPE/MCAM performance",
+            "quote": "The accuracy of the predictions of the visual results using the MHPE and MCAM matrices, however, became worse compared with that obtained using the original CIECAM02 and CAT02 models.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "713",
+            "page_pdf": 11,
+            "locator": "Conclusions paragraph",
+            "quote": "It was subsequently found that both matrices failed because they focused on solving the mathematical problem in the CIECAM02 model at the expense of losing accuracy in the prediction of the results from visual experiments.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use of one-step CAT16 forward transform Ur;t (Equation 20)",
+        "effect": "The one-step method is not transitive; forward then forward is not identity in general.",
+        "detection_signal": "final transformed X,Y,Z values differ from original inputs after forward+forward",
+        "mitigation": "Use the two-step method via an intermediate state (e.g., equal-energy SE) to ensure transitivity and identity on round trips.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "712",
+            "page_pdf": 10,
+            "locator": "Section 3.6, paragraph describing one-step method",
+            "quote": "the one-step method has the problem that a forward transformation from test to reference illuminant, followed by a forward transformation from reference to test illuminant, is not an identity transformation",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "712",
+            "page_pdf": 10,
+            "locator": "Section 3.6, paragraph describing two-step method",
+            "quote": "The alternative two-step method does not have this problem.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1471",
+        "claim_type": "mathematical_property",
+        "statement": "A matrix M satisfying M [x(k) y(k) z(k)]^T >= 0 for CIE color-matching functions ensures a non-negative achromatic signal A and therefore proper lightness J.",
+        "conditions": [
+          {
+            "variable": "x(k), y(k), z(k)",
+            "operator": "are",
+            "value": "CIE (1931 or 1964) color-matching functions",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, Equation 14 and adjacent text",
+            "quote": "Hence, if Equation 14 is satisfied, the achromatic signal A can be shown to be non-negative",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Given M, compute M * CMF vectors; if all components >= 0 then A >= 0 and J computable"
+      },
+      {
+        "claim_key": "C-2016",
+        "claim_type": "empirical_result",
+        "statement": "The CAT02 transform with the original matrix M02 and the CAT16 transform with matrix M16 perform equally well on the corresponding-color datasets (overall mean CIELAB = 6.3).",
+        "conditions": [
+          {
+            "variable": "datasets",
+            "operator": "is",
+            "value": "seven corresponding-color datasets providing 21 subsets and 584 pairs",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 6.3,
+          "unit": "CIELAB",
+          "comparator": "equals"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "Table 1, last rows (Overall Mean)",
+            "quote": "Overall Mean 6.3 7.5 7.3 6.3",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "Section 3.2 concluding paragraph",
+            "quote": "Thus, it can be concluded that the CAT02 and CAT16 transforms performed equally well.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute weighted mean CIELAB DE for M02 and M16 on the 584 pairs; compare means"
+      },
+      {
+        "claim_key": "C-3016",
+        "claim_type": "empirical_result",
+        "statement": "The CAM16 model performs at least as well as CIECAM02 for lightness and better for colorfulness and hue composition on the tested color-appearance datasets.",
+        "conditions": [
+          {
+            "variable": "datasets",
+            "operator": "are",
+            "value": "LUTCHI and University of Derby color-appearance datasets (eight groups)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "710",
+            "page_pdf": 8,
+            "locator": "Section 3.4 summary paragraph",
+            "quote": "the CAM16 model performed at least as well as the CIECAM02 model for the lightness attribute (Table 2), and better than CIECAM02 model for the colorfulness (Table 3) and the hue composition (Table 4) attributes.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "710",
+            "page_pdf": 8,
+            "locator": "Tables 2-4 mean rows",
+            "quote": "Mean 14.0 14.2 14.2 14.0; Mean 18.6 18.9 18.7 18.2; Mean 6.9 7.0 6.9 6.6",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute mean CV for lightness, colorfulness, hue for CAM16 and CIECAM02; compare values"
+      },
+      {
+        "claim_key": "C-4016",
+        "claim_type": "empirical_result",
+        "statement": "CAM16-UCS gives similar or better performance than CAM02-UCS on the three tested groups of color-difference datasets (SCD, LCD, BFDA).",
+        "conditions": [
+          {
+            "variable": "datasets",
+            "operator": "are",
+            "value": "SCD (3813 pairs), LCD (2953 pairs), BFDA (1053 pairs)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": "STRESS",
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Section 3.5 concluding sentence",
+            "quote": "Overall, Table 5 shows that CAM16-UCS gave similar or better performance than CAM02-UCS.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Table 5 mean rows",
+            "quote": "Mean 2.00 38.5 27.1 37.6 26.7 23.6; Mean 11.1 25.2 23.5 25.0 23.3 18.8; BFDA 1053 2.9 37.7 31.3 35.2 29.9 25.9",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute STRESS for CAM02-UCS and CAM16-UCS on each dataset group; compare means"
+      },
+      {
+        "claim_key": "C-5016",
+        "claim_type": "definition",
+        "statement": "The new matrix M16 is: [[0.401288, 0.650173, -0.051461], [-0.250268, 1.204414, 0.045854], [-0.002079, 0.048952, 0.953127]].",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "706",
+            "page_pdf": 4,
+            "locator": "Section 2, Equation 18",
+            "quote": "M165 0:401288 0:650173 20:051461 20:250268 1:204414 0:045854 20:002079 0:048952 0:953127",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Use the numeric 3x3 matrix as given"
+      },
+      {
+        "claim_key": "C-6016",
+        "claim_type": "mathematical_property",
+        "statement": "The matrix M16 satisfies the nesting rule (XCIE \u2282 XM with M = M16), so the positive response region XM contains the CIE spectrum-locus domain XCIE.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "709",
+            "page_pdf": 7,
+            "locator": "Section 3.3 and Figure 4 caption",
+            "quote": "Therefore, the positive response region XM (with M5M16) is the open \"quadrilateral\" region, which contains the domain XCIE",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute chromaticity triangle of M16 primaries and verify it encloses spectrum locus"
+      },
+      {
+        "claim_key": "C-7016",
+        "claim_type": "recommendation",
+        "statement": "The CAM16/CAT16/CAM16-UCS model should be considered as a good candidate to replace CIECAM02/CAT02/CAM02-UCS.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "713",
+            "page_pdf": 11,
+            "locator": "Conclusions, final paragraph",
+            "quote": "the CAM16/CAT16/CAM16-UCS model should be considered as a good candidate to replace the current CIECAM02/CAT02/CAM02-UCS model.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-8016",
+        "claim_type": "empirical_result",
+        "statement": "Applying the power correction DE' = 1.41 * DE^{0.63} to the CAM16-UCS Euclidean color difference improves STRESS performance.",
+        "conditions": [
+          {
+            "variable": "DE",
+            "operator": "is",
+            "value": "Euclidean color difference in CAM16-UCS",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": "STRESS",
+          "comparator": "improves (reduces)"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Section 3.5, paragraph discussing power correction and Table 5",
+            "quote": "Results in the last column of Table 5 also show that the color-difference metric associated with CAM16-UCS can be further improved by the use of the power correction function, Equation 19",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "711",
+            "page_pdf": 9,
+            "locator": "Table 5 (mean rows with and without power correction)",
+            "quote": "Mean ... 26.7 23.6; ... 23.3 18.8; ... 29.9 25.9",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute DE in CAM16-UCS, apply power correction, compute STRESS; compare STRESS before/after"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1471",
+        "target_id": "VAR-000042",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns non-negativity of the achromatic signal A from matrix M, which relates to regression conditioning only loosely, so this is a weak diagnostic pointer rather than a direct match.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-2016",
+        "target_id": "VAR-000052",
+        "relation": "benchmark_only",
+        "rationale": "The record reports mean CIELAB color difference for CAT02 vs CAT16 on corresponding-color datasets, a different metric from the CIE76 maximum in this variable.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-3016",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The CV-based appearance attribute comparison has no matching vocabulary variable.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-4016",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "STRESS on color-difference datasets has no matching vocabulary metric.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-5016",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The M16 matrix definition has no matching vocabulary entry.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-6016",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The nesting rule has no matching vocabulary entry.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-7016",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The recommendation is not operationalizable and has no matching vocabulary entry.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-8016",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The power correction is evaluated on CAM16-UCS color differences, which is related to but not the same as the 95th percentile CIEDE2000 metric.",
+        "confidence": 0.15
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "cam16_ucs_stress",
+        "kind": "metric",
+        "unit": "STRESS units",
+        "rationale": "The source reports STRESS values for CAM16-UCS and CAM02-UCS on color-difference datasets, and no vocabulary entry covers this metric."
+      },
+      {
+        "name": "weighted_mean_ciela_b_color_difference_corresponding_colors",
+        "kind": "metric",
+        "unit": "CIELAB units",
+        "rationale": "The source reports weighted mean CIELAB color difference on corresponding-color datasets for CAT02 and CAT16, which the vocabulary does not cover."
+      },
+      {
+        "name": "cv_appearance_attribute",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source reports mean coefficient of variation for lightness, colorfulness, and hue composition, which the vocabulary does not cover."
+      },
+      {
+        "name": "achromatic_signal_A",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source's central failure mode concerns the sign of the achromatic signal A, which has no vocabulary entry."
+      }
+    ],
+    "operational_summary": "SRC-000064 is a journal article proposing CAM16, CAT16 and CAM16-UCS as replacements for CIECAM02, CAT02 and CAM02-UCS. It addresses computational failures from negative achromatic signal A by using a new matrix M16 that completes chromatic and luminance adaptation in one space. Reported results: CAT16 and CAT02 perform equally on corresponding-color datasets (overall mean 6.3 CIELAB units; weighted 5.6 vs 5.5); CAM16 performs at least as well as CIECAM02 for lightness and better for colorfulness and hue composition; CAM16-UCS gives similar or better STRESS than CAM02-UCS, improved further by a power correction. Stated limitations include retained instability of the post-adaptation function near R0 approaching zero and the one-step CAT16 transform not being transitive. The vocabulary covers few of the source's metrics, so most links are null or benchmark-only. No numeric threshold with explicit conditions was found for rule drafting."
+  }
+}

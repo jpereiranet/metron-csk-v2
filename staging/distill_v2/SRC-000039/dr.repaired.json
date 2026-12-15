@@ -1,0 +1,2274 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000039",
+  "module_a": {
+    "document_kind": "software_documentation",
+    "contribution_type": [
+      "tool",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The author created DCamProf because existing tools lacked functionality and control for generating camera profiles (DCP/ICC) and related simulations.",
+      "evidence": [
+        {
+          "page_printed": "9",
+          "page_pdf": 9,
+          "locator": "What is DCamProf? / paragraph",
+          "quote": "The reason I started this software was that 1) Argyll can't do DCPs, and 2) I was not pleased with the commercially available alternatives for making own camera profiles.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Generating camera profiles from test target measurements or camera spectral sensitivity functions (SSFs).",
+      "Import/export measurement data from Argyll.",
+      "Simulate re\ufb02ective spectra and render virtual raw images from SSFs.",
+      "Support for making DNG (DCP) and ICC profiles, including embedding tone-reproduction and subjective look operators.",
+      "Flat-field and glare correction for test-chart photography."
+    ],
+    "scope_out": [
+      "Measuring hardware (DCamProf has no measurement functionality).",
+      "Providing a GUI (tool is command-line only).",
+      "Full replacement of scene-dependent spatial tone-mapping (DCamProf provides global tone reproduction operator only)."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Argyll CMS (scanin, chartread, printtarg, spotread)",
+          "details": "Used to produce/read .ti1/.ti2/.ti3/.sp files, measure targets, print charts, and read illuminant spectra.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target / step 4",
+              "quote": "Use Argyll scanin command to generate a .ti3 \ufb01le.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Making your own target / step 2",
+              "quote": "Generate a .tif for printing, a .cht \ufb01le for chart recognition and .ti2 \ufb01le for scanning using Argyll's printtarg command:",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "33",
+              "page_pdf": 33,
+              "locator": "make-target / flags",
+              "quote": "With Argyll spotread you can read ambient light to a spectrum \ufb01le",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Spectrometer (example: X-Rite Colormunki Photo)",
+          "details": "Used for measuring re\ufb02ectance spectra of printed targets (example workflow uses Colormunki).",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Making your own target / paragraph",
+              "quote": "using a Colormunki Photo for scanning the patches:",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Digital cameras (example: Canon EOS 5D Mark II, Sony A7r-II)",
+          "details": "Cameras provide raw files and SSFs may be provided; examples and SSF-based work\ufb02ows reference specific camera SSF JSON files.",
+          "evidence": [
+            {
+              "page_printed": "43",
+              "page_pdf": 43,
+              "locator": "make-dcp / Examples",
+              "quote": "dcamprof make-dcp -n \"Canon EOS 5D mark II\" profile.json profile.dcp",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "27",
+              "page_pdf": 27,
+              "locator": "Handling extreme colors / example matrix",
+              "quote": "CIE Y = R * 0.267 + G * 1.016 + B * -0.283",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "37",
+              "page_pdf": 37,
+              "locator": "Deep blue handling / example",
+              "quote": "dcamprof make-profile -y -0.15 -a adjust.json cc24.ti3 profile.json",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Inkjet printer (user printer for custom targets)",
+          "details": "Used with Argyll printtarg to print custom test charts on OBA-free paper; printer spectral properties affect target quality.",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Making your own target / step 2",
+              "quote": "Print the tiff \ufb01le on an OBA-free paper matte or semi-gloss, with color management disabled",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Monitor for visual verification (wide-gamut recommended)",
+          "details": "Used when visually evaluating saturation and gamut clipping; wide-gamut screens recommended for saturated color testing.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 21,
+              "locator": "Verifying tone reproduction accuracy / paragraph",
+              "quote": "Using a wide gamut screen will certainly not hurt in this case.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Standard light sources (halogen/Solux, fluorescent, daylight)",
+          "details": "Used to illuminate test targets; recommendations to use high temperature halogen (Solux) or outdoor daylight for spectral fidelity.",
+          "evidence": [
+            {
+              "page_printed": "16",
+              "page_pdf": 16,
+              "locator": "Shooting test targets / paragraph",
+              "quote": "If you are simulating daylight using an arti\ufb01cial light source it's better to use a high temperature halogen lamp, such as a Solux lamp",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Raw converters for TIFF export (examples: RawTherapee, DCRaw, Adobe DNG Converter, Capture One)",
+          "details": "Used to convert raw files to 16-bit linear TIFFs for scanin/profiling and to extract/apply transfer functions.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Basic work\ufb02ow / step 3",
+              "quote": "You can use a recent version of RawTherapee (export for pro\ufb01ling, with disabled white balance), or DCRaw",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le / paragraph",
+              "quote": "Capture One: Select ICC pro\ufb01le: \"Phase One Effects: No Color Correction\", Select Curve: \"Linear Response\"",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Spectral image formats / multispectral data (SPB format, monochrome TIFF bands)",
+          "details": "Spectral image formats supported for rendering via si-render (SPB or directory of monochrome TIFFs with band wavelengths).",
+          "evidence": [
+            {
+              "page_printed": "53",
+              "page_pdf": 53,
+              "locator": "si-render / paragraph",
+              "quote": "The spectral image format must either be the SPB format or be a directory with normal monochrome TIFF \ufb01les with spectral band",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Macbeth / X-Rite Classic ColorChecker (CC24)",
+          "details": "Classic 24-patch colorchecker; DCamProf distribution includes cc24_ref.cie (pre-Nov 2014 variant).",
+          "evidence": [
+            {
+              "page_printed": "14",
+              "page_pdf": 14,
+              "locator": "Choosing test target / paragraph",
+              "quote": "The classic 24 patch Macbeth color checker is a \ufb01ne choice.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Basic work\ufb02ow / step 1",
+              "quote": "look for \"cc24_ref.cie\" in the DCamProf distribution.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "ColorChecker SG (semi-gloss)",
+          "details": "Mentioned with two reference versions (pre-Nov 2014 and newer), semi-glossy targets noted as glare-prone.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "News / changes",
+              "quote": "Added reference \ufb01les for the ColorChecker SG, two versions, one for pre November 2014 and one for newer targets.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "16",
+              "page_pdf": 16,
+              "locator": "Shooting test targets / paragraph",
+              "quote": "(Semi-)glossy targets, such as X-Rite's ColorChecker SG, are extremely glare-prone",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Munsell datasets (full 1600 glossy, bright subset)",
+          "details": "Built-in spectral database includes Munsell sets for target generation and simulations.",
+          "evidence": [
+            {
+              "page_printed": "30",
+              "page_pdf": 30,
+              "locator": "Built-in spectral data / list",
+              "quote": "munsell -- spectral re\ufb02ectance of the full 1600 patch Munsell glossy patch set.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "30",
+              "page_pdf": 30,
+              "locator": "Built-in spectral data / list",
+              "quote": "munsell-bright -- subset of Munsell, only the lightest and most saturated colors included.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "User-generated printed targets (Argyll .ti1 via make-testchart)",
+          "details": "DCamProf can generate .ti1 files for Argyll printtarg to produce printable test charts; generated targets may include white speckling.",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Making your own target / step 1",
+              "quote": "dcamprof make-testchart -l 15 -d 14.5,12.3 -O -p 210 target.ti1",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D50",
+          "details": "Used as the pro\ufb01le connection space and default reference illuminant for output.",
+          "evidence": [
+            {
+              "page_printed": "23",
+              "page_pdf": 23,
+              "locator": "Chromatic adaptation transforms in camera pro\ufb01ling / paragraph",
+              "quote": "In camera pro\ufb01ling a chromatic adaptation transform is needed when the calibration illuminant is different from D50.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "D65",
+          "details": "Common calibration/test illuminant referenced for RGB re-generation and examples.",
+          "evidence": [
+            {
+              "page_printed": "33",
+              "page_pdf": 33,
+              "locator": "make-target / examples",
+              "quote": "dcamprof make-target -I D65 -p argyll.ti3 output.ti3",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "StdA (tungsten, 2850K) and other exif lightsources",
+          "details": "StdA (tungsten) used as example calibration illuminant; EXIF lightsource tags used in DNG dual-illuminant profiles.",
+          "evidence": [
+            {
+              "page_printed": "38",
+              "page_pdf": 38,
+              "locator": "White balance / paragraph",
+              "quote": "Dual-illuminant pro\ufb01les is an exception. In that case you have two matrices, usually one for StdA and one for D65.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "13",
+              "page_pdf": 13,
+              "locator": "Basic work\ufb02ow from SSFs / example",
+              "quote": "dcamprof make-profile -c ssf.json -i StdA target.ti3 profile.json",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Argyll scanin / chartread tools",
+          "details": "Used to convert TIFFs to .ti3 and to measure targets with spectrometer; scanin generates diagnostic images and .ti3 files.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Basic work\ufb02ow / step 4",
+              "quote": "The scanin command will generate a diag.tif which shows patch matching",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "spotread (Argyll) for illuminant spectrum",
+          "details": "Argyll spotread reads ambient light spectrum for illuminant specification.",
+          "evidence": [
+            {
+              "page_printed": "33",
+              "page_pdf": 33,
+              "locator": "make-target / note",
+              "quote": "To get desired results with a different observer one needs at some point transform to colors for the 1931_2 observer",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Average-targets command (DCamProf)",
+          "details": "Averages multiple .ti3 measurements to reduce noise; alternative to HDR merging for linear data.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Version changes / list",
+              "quote": "Added new command average-targets, useful if you want to reduce noise in measurements.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "cc24 / cc24_ref.cie (BabelColor)",
+          "details": "Macbeth 24 patch spectral reference (pre-Nov 2014 production); distributed with DCamProf as cc24_ref.cie.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Basic work\ufb02ow / step 1",
+              "quote": "look for \"cc24_ref.cie\" in the DCamProf distribution.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Version notes",
+              "quote": "Added standard illuminants D55 and D75 to the built-in spectral database.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Kuopio / natural spectra (University of Eastern Finland)",
+          "details": "Built-in 'kuopio-natural' spectral re\ufb02ectance dataset of nature colors (leaves, flowers).",
+          "evidence": [
+            {
+              "page_printed": "30",
+              "page_pdf": 30,
+              "locator": "Built-in spectral data / list",
+              "quote": "kuopio-natural -- spectral re\ufb02ectance of colors occurring in typical nature in Finland, leaves, \ufb02owers etc.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "BabelColor ColorChecker spectra",
+          "details": "BabelColor's assembled spectral data for CC24 referenced as second-best choice when measured spectra unavailable.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le / paragraph",
+              "quote": "the reference \ufb01le with re\ufb02ectance spectra assembled by BabelColor is the second best choice",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Munsell and FReD / Lippmann2000",
+          "details": "Other spectral databases referenced (Munsell, Floral Re\ufb02ectance Database, Lippmann2000) and importable via txt2ti3.",
+          "evidence": [
+            {
+              "page_printed": "57",
+              "page_pdf": 57,
+              "locator": "Links to spectral databases",
+              "quote": "http://www.uef.\ufb01/sv/spectral/spectral-database",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "57",
+              "page_pdf": 57,
+              "locator": "Links to spectral databases",
+              "quote": "http://www.cis.rit.edu/research/mcsl2/online/lippmann2000.php",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "DCamProf (this software)",
+          "details": "Open-source command-line tool for camera profiling, LUT/matrix optimizers, tone reproduction operator, look operators, and plotting/reporting.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "What is DCamProf? / opening sentence",
+              "quote": "DCamProf is a free and open-source command line tool for generating camera pro\ufb01les and perform tasks related to camera pro\ufb01les and pro\ufb01ling.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "RawTherapee",
+          "details": "Used to export linear 16-bit TIFFs for profiling (export for profiling with disabled white balance) and for designing curves.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Basic work\ufb02ow / step 3",
+              "quote": "You can use a recent version of RawTherapee (export for pro\ufb01ling, with disabled white balance)",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "46",
+              "page_pdf": 46,
+              "locator": "Designing a subjective look / paragraph",
+              "quote": "You can design the curves operator look there and export the curves, open in a text editor, reformat and put it in your JSON \ufb01le.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "DCRaw / dcraw",
+          "details": "Command-line raw converter option referenced for linear TIFF export example.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Basic work\ufb02ow / step 3 example",
+              "quote": "or DCRaw dcraw -v -r 1 1 1 1 -o 0 -H 0 -T -W -g 1 1 <rawfile>",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Adobe DNG Converter / DNG pipeline (DCP)",
+          "details": "Referenced for converting proprietary raw to DNG and for DNG profile behavior (LookTable, curve handling).",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Basic work\ufb02ow / step 3",
+              "quote": "If you have an odd camera format and you want to use the pro\ufb01le in Adobe's products it may be safer to convert to DNG \ufb01rst using Adobe's DNG converter",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "22",
+              "page_pdf": 22,
+              "locator": "DNG pro\ufb01le implementation notes / paragraph",
+              "quote": "When making a DNG pro\ufb01le the operator is implemented through the LookTable and curve.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "gnuplot",
+          "details": "Used to visualize report data and plots generated by DCamProf.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Report directory \ufb01les / paragraph",
+              "quote": "Save reports and data \ufb01les for plotting (using gnuplot for example).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "exiftool",
+          "details": "Mentioned as useful for extracting white-balance information from raw files.",
+          "evidence": [
+            {
+              "page_printed": "41",
+              "page_pdf": 41,
+              "locator": "Analyzing camera color separation performance / paragraph",
+              "quote": "To \ufb01nd out what multipliers a camera is using you can use exiftool on a raw \ufb01le.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "libtiff",
+          "details": "Dependency added to read transfer functions for ICC workflows.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Version notes",
+              "quote": "To read transfer functions a new dependency was added, libtiff.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "2.5D LUT",
+        "definition_quote": "That is DCamProf works with a LUT with 2D input and 3D output, commonly referred to as a 2.5D LUT.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "2.5D vs 3D LUT paragraph",
+            "quote": "That is DCamProf works with a LUT with 2D input and 3D output, commonly referred to as a 2.5D LUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "3D LUT",
+        "definition_quote": "It will then use a full 3D LUT so you can make lightness-dependent adjustments, but the colorimetric part always stays 2.5D",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "2.5D vs 3D LUT paragraph",
+            "quote": "It will then use a full 3D LUT so you can make lightness-dependent adjustments, but the colorimetric part always stays 2.5D",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "neutral tone reproduction operator",
+        "definition_quote": "DCamProf's neutral tone reproduction operator",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Tone reproduction operators section heading",
+            "quote": "DCamProf's neutral tone reproduction operator",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "DCamProf's neutral tone reproduction operator properties",
+            "quote": "Luminance is the same as an DCP RGB-HSL curve applied in linear ProPhoto space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "relighting transform",
+        "definition_quote": "In this documentation \"relighting transform\" will be used.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Chromatic adaptation transforms in camera profiling paragraph",
+            "quote": "In this documentation \"relighting transform\" will be used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "chromatic adaptation transform (CAT)",
+        "definition_quote": "A CAT does the following: provided a CIE XYZ tristimulus value under a source illuminant, predict what the XYZ tristimulus value should be under a destination illuminant.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Chromatic adaptation transforms in camera profiling paragraph",
+            "quote": "A CAT does the following: provided a CIE XYZ tristimulus value under a source illuminant, predict what the XYZ tristimulus value should be under a destination illuminant.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "gamut compression",
+        "definition_quote": "Gamut compression takes place in the colorimetric stage to enforce this with as little clipping as possible.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Version 0.9.13 changes paragraph",
+            "quote": "Gamut compression takes place in the colorimetric stage to enforce this with as little clipping as possible.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "scene-referred camera profile",
+        "definition_quote": "A scene-referred camera pro\ufb01le simply means that the purpose of the pro\ufb01le is to correct the colors so the output represents a true linear colorimetric measurement of the original scene.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "Scene-referred vs output-referred paragraph",
+            "quote": "A scene-referred camera pro\ufb01le simply means that the purpose of the pro\ufb01le is to correct the colors so the output represents a true linear colorimetric measurement of the original scene.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "output-referred camera profile",
+        "definition_quote": "An output-referred camera pro\ufb01le should instead produce output that can be directly connected to a screen or printer ICC pro\ufb01le and produce a pleasing output for that media.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "Scene-referred vs output-referred paragraph",
+            "quote": "An output-referred camera pro\ufb01le should instead produce output that can be directly connected to a screen or printer ICC pro\ufb01le and produce a pleasing output for that media.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white-balanced data (in profiling)",
+        "definition_quote": "Both DCPs and ICCs make corrections on white-balanced data, that is you feed the pro\ufb01le with a white-balanced image.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "White balance and camera pro\ufb01les paragraph",
+            "quote": "Both DCPs and ICCs make corrections on white-balanced data, that is you feed the pro\ufb01le with a white-balanced image.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "R, G, B",
+        "meaning": "camera raw channel values (red, green, blue)",
+        "dimension": null,
+        "unit": null,
+        "convention": "scalar channels",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Example matrix paragraph",
+            "quote": "CIE X = R * 0.766 + G * 0.221 + B * -0.023",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CIE X, CIE Y, CIE Z",
+        "meaning": "CIE tristimulus outputs",
+        "dimension": null,
+        "unit": null,
+        "convention": "scalar tristimulus components",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Example matrix paragraph",
+            "quote": "CIE Y = R * 0.267 + G * 1.016 + B * -0.283",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u0394E",
+        "meaning": "color difference (CIEDE2000)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "33",
+            "page_pdf": 33,
+            "locator": "Weighting section",
+            "quote": "This is controlled with the -l parameter and in the simplest case you just specify one number, like -l 2. This instructs the LUT optimizer that an error of 2 Delta E is acceptable",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u'v'",
+        "meaning": "chromaticity coordinates (CIE 1976 u'v')",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "Generated spectral data flags",
+            "quote": "The spacing is given in u'v' chromaticity distance, default is 0.03.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "example_matrix_1",
+        "latex": "\\begin{aligned} \\text{CIE }X &= R \\cdot 0.766 + G \\cdot 0.221 + B \\cdot -0.023 \\\\ \\text{CIE }Y &= R \\cdot 0.267 + G \\cdot 1.016 + B \\cdot -0.283 \\\\ \\text{CIE }Z &= R \\cdot 0.015 + G \\cdot 0.140 + B \\cdot 0.951 \\end{aligned}",
+        "role": "transform",
+        "variables": [
+          "R",
+          "G",
+          "B",
+          "CIE X",
+          "CIE Y",
+          "CIE Z"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Matrix example is a linear mapping from camera raw RGB to CIE XYZ"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Example matrix paragraph",
+            "quote": "CIE X = R * 0.766 + G * 0.221 + B * -0.023",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Example matrix paragraph",
+            "quote": "CIE Y = R * 0.267 + G * 1.016 + B * -0.283",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Example matrix paragraph",
+            "quote": "CIE Z = R * 0.015 + G * 0.140 + B *  0.951",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc-1",
+        "name": "Make DNG profile from test target",
+        "purpose": "Generate a DNG (DCP) camera profile from a photographed test target",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Shoot test target under desired illuminant and store raw file",
+            "inputs": [
+              "physical test target",
+              "illumination",
+              "camera raw file"
+            ],
+            "outputs": [
+              "rawfile.raw"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "target has reference file or spectra available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "Shoot your test target under the desired light source. Store in raw format.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Convert raw to a 16 bit linear TIFF without white balancing",
+            "inputs": [
+              "rawfile.raw"
+            ],
+            "outputs": [
+              "rawfile.tif"
+            ],
+            "parameters": [
+              "16 bit linear TIFF",
+              "no white balance"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "Convert the raw \ufb01le to a 16 bit linear TIFF without white balancing.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Crop/rotate so only target is visible and preserve full 16-bit range",
+            "inputs": [
+              "rawfile.tif"
+            ],
+            "outputs": [
+              "cropped_rawfile.tif"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "use image editor that preserves 16-bit"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "Crop so only the target is visible, and rotate if needed. Argyll is very sensitive to target orientation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Use Argyll scanin to generate a .ti3 file pairing camera RGB with reference data",
+            "inputs": [
+              "cropped_rawfile.tif",
+              "target.cht",
+              "cc24_ref.cie"
+            ],
+            "outputs": [
+              "rawfile.ti3",
+              "diag.tif"
+            ],
+            "parameters": [
+              "scanin -v -dipn rawfile.tif ColorChecker.cht cc24_ref.cie"
+            ],
+            "preconditions": [
+              "have target layout and reference .cie file"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "scanin -v -dipn rawfile.tif ColorChecker.cht cc24_ref.cie",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "The scanin command will generate a diag.tif which shows patch matching",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Run dcamprof make-profile to create native profile JSON from .ti3",
+            "inputs": [
+              "rawfile.ti3",
+              "cc24-layout.json"
+            ],
+            "outputs": [
+              "profile.json"
+            ],
+            "parameters": [
+              "dcamprof make-profile -g cc24-layout.json rawfile.ti3 profile.json"
+            ],
+            "preconditions": [
+              ".ti3 contains spectra or XYZ related to D50 unless -i used"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "dcamprof make-profile -g cc24-layout.json rawfile.ti3 profile.json",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "The above command doesn't specify any illuminants, which means that the pro\ufb01le will be made for D50",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Convert native profile to DCP with make-dcp",
+            "inputs": [
+              "profile.json"
+            ],
+            "outputs": [
+              "profile.dcp"
+            ],
+            "parameters": [
+              "dcamprof make-dcp -n \"Camera manufacturer and model\" -d \"My Profile\" profile.json profile.dcp"
+            ],
+            "preconditions": [
+              "choose camera manufacturer and model string matching raw converter expectations"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "dcamprof make-dcp -n \"Camera manufacturer and model\" -d \"My Profile\" profile.json profile.dcp",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "For many raw converters the camera manufacturer and model must exactly match what the raw converter is expecting.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+            "quote": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc-2",
+        "name": "Make ICC profile using a test target (Capture One special case)",
+        "purpose": "Generate an ICC camera profile from a test target, handling raw-converter pre-processing curves when required",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Export pro\ufb01ling TIFF(s) from raw converter: one linear and one with desired curve",
+            "inputs": [
+              "raw converter",
+              "rawfile"
+            ],
+            "outputs": [
+              "linear.tif",
+              "curve.tif"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "raw converter can export 16-bit TIFF and embed transfer function"
+            ],
+            "evidence": [
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+                "quote": "Export to a tiff for pro\ufb01ling in the raw converter you will be using.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "13",
+                "page_pdf": 13,
+                "locator": "Capture One and curves",
+                "quote": "Export a pro\ufb01ling TIFF one with the \"Linear Response\" (let's call it linear.tif) and the other with the desired curve",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "If raw converter applies pre-processing curve, re-process .ti3 to get linear RGB data using make-target",
+            "inputs": [
+              "target.tif",
+              "target.ti3"
+            ],
+            "outputs": [
+              "new-target.ti3"
+            ],
+            "parameters": [
+              "dcamprof make-target -X -f target.tif -p target.ti3 new-target.ti3"
+            ],
+            "preconditions": [
+              "transfer function can be read from TIFF or provided in JSON"
+            ],
+            "evidence": [
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+                "quote": "If the raw converter applies a pre-processing curve (like Capture One), re-process the .ti3 \ufb01le to get linear RGB data.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+                "quote": "dcamprof make-target -X -f target.tif -p target.ti3 new-target.ti3",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Run dcamprof make-profile to create native profile JSON from .ti3",
+            "inputs": [
+              "new-target.ti3"
+            ],
+            "outputs": [
+              "profile.json"
+            ],
+            "parameters": [
+              "dcamprof make-profile -g cc24-layout.json new-target.ti3 profile.json"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Basic work\ufb02ow for making a DNG pro\ufb01le using a test target",
+                "quote": "dcamprof make-profile -g cc24-layout.json new-target.ti3 profile.json",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Convert native profile to ICC with make-icc, supplying pre-processing curve if used",
+            "inputs": [
+              "profile.json",
+              "curve.tif_or_json"
+            ],
+            "outputs": [
+              "profile.icc"
+            ],
+            "parameters": [
+              "dcamprof make-icc -n \"Camera manufacturer and model\" -f curve.tif profile.json profile.icc",
+              "or",
+              "dcamprof make-icc -n \"Camera manufacturer and model\" profile.json profile.icc"
+            ],
+            "preconditions": [
+              "if pre-processing used provide -f parameter"
+            ],
+            "evidence": [
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+                "quote": "dcamprof make-icc -n \"Camera manufacturer and model\" -f target.tif profile.json profile.icc",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+                "quote": "If pre-processing curve cannot be had from the tiff, you need to supply it in a json \ufb01le",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "When Capture One uses separate curve, extract modifier curve with tiff-tf, then re-run make-icc with cascaded modifier curve",
+            "inputs": [
+              "linear.tif",
+              "curve.tif"
+            ],
+            "outputs": [
+              "tone-curve.json",
+              "profile.icc"
+            ],
+            "parameters": [
+              "dcamprof tiff-tf -f linear.tif curve.tif tone-curve.json",
+              "dcamprof make-icc -n \"Camera manufacturer and model\" -f curve.tif -t tone-curve.json -t modifier-curve.json profile.json profile.icc"
+            ],
+            "preconditions": [
+              "have both linear and curved TIFF exports"
+            ],
+            "evidence": [
+              {
+                "page_printed": "13",
+                "page_pdf": 13,
+                "locator": "Capture One and curves",
+                "quote": "dcamprof tiff-tf -f linear.tif curve.tif tone-curve.json",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "13",
+                "page_pdf": 13,
+                "locator": "Capture One and curves",
+                "quote": "dcamprof make-icc -n \"Camera manufacturer and model\" -f curve.tif -t tone-curve.json -t modifier-curve.json profile.json profile.icc",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+            "quote": "Basic work\ufb02ow for making an ICC pro\ufb01le using a test target",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "observer",
+        "value": "1931_2",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "33",
+            "page_pdf": 33,
+            "locator": "make-profile overview of flags",
+            "quote": "-o, observer, default 1931_2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "matrix Y lower limit (-y)",
+        "value": "-0.2",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "matrix optimization",
+            "operator": "used",
+            "value": null,
+            "free_text": "Limits smallest allowed Y row value in forward matrix optimization"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 35,
+            "locator": "make-profile overview of flags",
+            "quote": "-y <Y | X,Y,Z> smallest allowed Y (or X,Y,Z) row value in forward matrix optimization (default: -0.2 on Y only).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Hue/Sat/Value divisions for DNG LUT (-h)",
+        "value": "90,30,30",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "making DCP with 3D LUT",
+            "operator": "enabled",
+            "value": null,
+            "free_text": "Used as hue and saturation divisions of LUTs"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Version 0.9.13 changes",
+            "quote": "Replaced 90,30,15 DCP LUT division default with 90,30,30 as the former was a bit too low density",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "43",
+            "page_pdf": 43,
+            "locator": "make-dcp overview of flags",
+            "quote": "-h <hdiv,sdiv,vdiv>, hue and saturation divisions of LUTs (default: 90,30,30).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "tone-curve option (-t)",
+        "value": "acr | linear | none | custom.json",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "apply tone curve",
+            "operator": "==",
+            "value": "yes",
+            "free_text": "Embed/apply a tone curve in output DCP or ICC"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "43",
+            "page_pdf": 43,
+            "locator": "make-dcp overview of flags",
+            "quote": "-t <linear | none | acr | custom.json> embed a tone-curve in output DCP or ICC, and apply the default tone reproduction operator.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "48",
+            "page_pdf": 48,
+            "locator": "make-icc overview of flags",
+            "quote": "-t <none | acr | custom.json>, apply a tone curve to the LUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "enable spectral rendering for missing spectra (-S)",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "target lacks spectra",
+            "operator": "==",
+            "value": true,
+            "free_text": "Render spectra for inputs that lack it"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "30",
+            "page_pdf": 30,
+            "locator": "make-target overview of flags",
+            "quote": "-S render spectra for inputs that lacks it",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "\"Relighting\" transform",
+            "quote": "With DCamProf the software can generate a virtual spectrum which matches the given XYZ coordinate",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "generate report directory (-r)",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "need diagnostics",
+            "operator": "==",
+            "value": true,
+            "free_text": "Save informational reports and plots"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "33",
+            "page_pdf": 33,
+            "locator": "make-profile overview of flags",
+            "quote": "-r <dir>, directory to save informational reports and plots.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "53",
+            "page_pdf": 53,
+            "locator": "testchart-ff overview of flags",
+            "quote": "-r <dir>, directory to save informational reports and plots.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "white balance multipliers input (-w)",
+        "value": "mR,G,B",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "testing with custom WB",
+            "operator": "==",
+            "value": true,
+            "free_text": "Provide camera WB as RGB multipliers with leading 'm'"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "39",
+            "page_pdf": 39,
+            "locator": "test-profile overview of \ufb02ags",
+            "quote": "-w <r,g,b> | m<r,g,b>, provide camera WB as RGB levels or RGB multipliers.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "39",
+            "page_pdf": 39,
+            "locator": "test-profile white balance",
+            "quote": "To find out what multipliers a camera is using you can use exiftool on a raw \ufb01le.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "default camera model/name for DCP (-n)",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "writing DCP",
+            "operator": "==",
+            "value": true,
+            "free_text": "Must match what raw converters expect"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "43",
+            "page_pdf": 43,
+            "locator": "make-dcp overview of flags",
+            "quote": "-n <unique camera name>, must match what raw converters are expecting, provide within quotes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LUT cube divisions for ICC (-s)",
+        "value": "33 (default)",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [
+          {
+            "variable": "making ICC LUT",
+            "operator": "==",
+            "value": true,
+            "free_text": "Side divisions of ICC 3D LUT cube"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "48",
+            "page_pdf": 48,
+            "locator": "make-icc overview of flags",
+            "quote": "-s <CLUT side division>, how many divisions the LUT cube side should be divided in, default is 33.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "observer choice caution",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "changing observer",
+            "operator": "==",
+            "value": true,
+            "free_text": "Only change observer when full spectral information is available"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "31",
+            "page_pdf": 31,
+            "locator": "Observers",
+            "quote": "If you change observer note that evaluation of pro\ufb01le-making results must be made with the same observer otherwise you will get larger Delta E than you should.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "matrix deep-blue Y lower limit",
+        "comparator": "==",
+        "threshold": "-0.2",
+        "unit": null,
+        "condition": "default smallest allowed Y row value in forward matrix optimization",
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 35,
+            "locator": "make-profile overview of flags",
+            "quote": "(default: -0.2 on Y only).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "acceptable dynamic range difference between channels",
+        "comparator": "<=",
+        "threshold": "0.25",
+        "unit": "stops",
+        "condition": "difference between Y and G dynamic range indicated by dynamic range test",
+        "evidence": [
+          {
+            "page_printed": "38",
+            "page_pdf": 38,
+            "locator": "Pro\ufb01le-making tips",
+            "quote": "up to about 0.25 should be okay",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "38",
+            "page_pdf": 38,
+            "locator": "Pro\ufb01le-making tips",
+            "quote": "Camera G on darkest patch(es) is 9.8% lighter compared to observer Y.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "HueSatMap default divisions",
+        "comparator": "==",
+        "threshold": "90,30,30",
+        "unit": null,
+        "condition": "used for DNG HueSatMap generation (default)",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Version 0.9.13 changes",
+            "quote": "Replaced 90,30,15 DCP LUT division default with 90,30,30 as the former was a bit too low density",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "43",
+            "page_pdf": 43,
+            "locator": "make-dcp overview of flags",
+            "quote": "-h <hdiv,sdiv,vdiv>, hue and saturation divisions of LUTs (default: 90,30,30).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "DNG_LUT_divisions_default",
+        "value": "90,30,30",
+        "unit": null,
+        "condition": "default DCP LUT division settings (changed from previous default)",
+        "dataset_ref": null,
+        "baseline": "90,30,15",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "release notes",
+            "quote": "Replaced 90,30,15 DCP LUT division default with 90,30,30 as the former was a bit too low density for the neutral tone",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DNG_profile_size_with_tone_operator",
+        "value": "about 1.5 megabytes",
+        "unit": "megabytes",
+        "condition": "DNG profiles with the tone operator (high resolution LUT)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "release notes",
+            "quote": "DCamProf DNG pro\ufb01les with the tone operator indeed becomes quite large (about 1.5 megabytes),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "example_forward_matrix_coefficients",
+        "value": "CIE X = R * 0.766 + G * 0.221 + B * -0.023; CIE Y = R * 0.267 + G * 1.016 + B * -0.283; CIE Z = R * 0.015 + G * 0.140 + B * 0.951",
+        "unit": null,
+        "condition": "example matrix shown for a real camera (no further conditions stated)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "matrix example",
+            "quote": "CIE X = R * 0.766 + G * 0.221 + B * -0.023   CIE Y = R * 0.267 + G * 1.016 + B * -0.283   CIE Z = R * 0.015 + G * 0.140 + B *  0.951",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "matrix_y_minimum_default_parameter",
+        "value": "-0.2",
+        "unit": null,
+        "condition": "-y parameter default used to limit matrix negative row values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 35,
+            "locator": "make-profile reference (-y)",
+            "quote": "The default value of -y is -0.2 and will thus limit the matrix of some cameras.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic_range_glare_difference_example",
+        "value": "0.14",
+        "unit": "stops",
+        "condition": "example printed in console output from make-profile comparing Y and G dynamic range",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "38",
+            "page_pdf": 38,
+            "locator": "dynamic range test example",
+            "quote": "G dynamic range is 4.64 stops, difference 0.14 stops.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "relighting_virtual_spectra_accuracy",
+        "value": "within 1 DE (average)",
+        "unit": "Delta E (CIEDE2000)",
+        "condition": "when generating virtual spectra to relight targets lacking measured spectra",
+        "dataset_ref": null,
+        "baseline": "CAT02 performance 2-4 DE",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "relighting vs CAT discussion",
+            "quote": "virtual spectra often gets you within 1 DE from the correct answer, while the CAT is often in the range 2-4 DE.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "camera_color_separation_unit_definition",
+        "value": "how many 16 bit units (65536 steps) the camera raw signal changes for 1 CIEDE2000 unit in chromaticity",
+        "unit": "16 bit units per CIEDE2000",
+        "condition": "SSF-based camera color separation heat-map unit definition used in ssf-csep.dat",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "40",
+            "page_pdf": 40,
+            "locator": "ssf color separation description",
+            "quote": "The unit of the heat map is how many 16 bit units (65536 steps) the camera raw signal changes if the color chromaticity changes with 1 CIEDE2000 unit.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "DCP_LUT_divisions_90,30,15",
+        "method_b": "DCP_LUT_divisions_90,30,30",
+        "metric": "LUT_density (hue,sat,value divisions)",
+        "outcome": "replaced",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "release notes",
+            "quote": "Replaced 90,30,15 DCP LUT division default with 90,30,30",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "relighting_using_virtual_spectra",
+        "method_b": "CAT02_chromatic_adaptation_transform",
+        "metric": "Delta E (accuracy of relighting to D50)",
+        "outcome": "virtual spectra relighting reported smaller average DE (within 1 DE) than CAT02 (2-4 DE)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "relighting vs CAT discussion",
+            "quote": "virtual spectra often gets you within 1 DE from the correct answer, while the CAT is often in the range 2-4 DE.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Camera raw sensor response is linear: doubling intensity doubles raw values (within normal exposure range).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras",
+            "quote": "DCamProf assumes that the camera is linear, that is if you for example double the intensity of a certain spectrum the raw values will also double",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A 2.5D LUT is sufficient under the linearity assumption because the same color in a darker shade has the same spectrum shape (only scaled).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "2.5D vs 3D LUT",
+            "quote": "With a 2.5D LUT we assume that the same color in a darker shade will have the same shape of its spectrum, only scaled down.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The perfect camera is considered colorimetric: camera SSFs match the CIE XYZ color matching functions.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras / opening",
+            "quote": "DCamProf looks on the perfect camera as a colorimetric camera, that is the SSFs matches the color matching functions for the CIE XYZ color space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When spectral data is available, XYZ reference values are generated from spectra for the calibration illuminant and then (if needed) converted to D50 for the profile connection space.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "33",
+            "page_pdf": 33,
+            "locator": "make-target / re-generation behavior",
+            "quote": "If you have spectra the XYZ values will be generated for the calibration illuminant \ufb01rst, and then converted via CAT02 to the pro\ufb01le connection space D50",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A global neutral tone reproduction operator can preserve hue and adapt saturation based on measured contrast to avoid hue shifts of RGB curves.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "DCamProf's neutral tone reproduction operator / properties",
+            "quote": "Hue is kept constant.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "DCamProf's neutral tone reproduction operator / properties",
+            "quote": "The contrast of the curve is measured and the saturation is adapted accordingly so the perceptual impression is that saturation is kept constant.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Invariance of LUT indexing to exposure scale (value/lightness) under linearity assumption",
+        "behavior": "LUT input indexing excludes lightness; chromaticity (hue and saturation) alone indexes corrections while outputs include lightness factors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras / 2.5D vs 3D LUT",
+            "quote": "the correction lookup table only needs to be indexed on chromaticity (that is saturation and hue, but not lightness), but the output still needs correction factors for all three dimensions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Profile connection space (white point) is fixed to D50",
+        "behavior": "Forward matrix and LUT operate in D50; reference values are converted to D50 for color correction",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "When are CATs and relighting used?",
+            "quote": "DCamProf also needs D50 reference values, as this is the pro\ufb01le connection space where the color correction matrix (the \"forward matrix\") and LUT works.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Assumed shape-invariance of spectra under uniform exposure change",
+        "behavior": "Same spectrum shape but scaled when lowering/raising exposure is assumed; justification for 2.5D LUT",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras / 2.5D vs 3D LUT",
+            "quote": "With a 2.5D LUT we assume that the same color in a darker shade will have the same shape of its spectrum, only scaled down.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Observer/whitepoint remapping for DNG compatibility",
+        "behavior": "If a non-default observer is used, DCamProf remaps matrices/LUTs (linear transform) to match 1931_2 D50 so DNG loaders accept the profile",
+        "evidence": [
+          {
+            "page_printed": "46",
+            "page_pdf": 46,
+            "locator": "Observer remapping",
+            "quote": "DCamProf will also do this check and if it detects a different whitepoint it assumes a different observer has been used in pro\ufb01le making and adjusts the matrices",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Only 2.5D LUTs are directly supported for the colorimetric base profile; full 3D LUT support is limited",
+        "effect": "Cannot represent lightness-dependent spectral-shape changes in the colorimetric base; full 3D corrections require other tools or larger DNG HSM 3D tables",
+        "detection_signal": "Default behavior produces 2.5D HueSatMap; user must supply -D to make 3D HSM",
+        "mitigation": "Enable 3D HSM (-D) for DNG (larger profile) or use external ICC 3D LUT tools; accept larger pro\ufb01le size",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras / 2.5D vs 3D LUT",
+            "quote": "As a 3D LUT only makes sense in this very narrow use case DCamProf supports only 2.5D (so far).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "make-dcp discussion",
+            "quote": "make-dcp still makes 2.5D HueSatMap per default. A 3D LUT can be enabled with the -D \ufb02ag.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Target lacks measured spectral data",
+        "effect": "Relighting from XYZ must be done with CAT or virtual-spectrum generation; CAT is approximate and can introduce errors",
+        "detection_signal": "Target .ti3 file missing spectral columns",
+        "mitigation": "Enable virtual spectra rendering (-S) or provide measured spectra; supply illuminant spectrum via spotread",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "\"Relighting\" transform / when spectra missing",
+            "quote": "If the re\ufb02ectance spectrum is missing DCamProf can generate a virtual spectrum which matches the given XYZ coordinate",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "33",
+            "page_pdf": 33,
+            "locator": "make-target flags",
+            "quote": "-S render spectra for inputs that lacks it",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Glare in target photography (especially semi-glossy targets)",
+        "effect": "Glare causes non-linear measurement errors, reducing profiling accuracy and dynamic range; can force incorrect LUT stretches",
+        "detection_signal": "Large dynamic range difference printed by make-profile or visible mismatch in patch diagnostics",
+        "mitigation": "Minimize glare at capture; use flatfield correction and optional glare matching (testchart-ff -L) with caution",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Shooting test targets / glare warning",
+            "quote": "(Semi-)glossy targets, such as X-Rite's ColorChecker SG, are extremely glare-prone and therefore hard to use.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "51",
+            "page_pdf": 51,
+            "locator": "testchart-ff / glare matching notes",
+            "quote": "As glare lowers contrast affecting dark colors the resulting pro\ufb01le will thus compensate and the result will be opposite",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "DNG LookTable and curve behavior is not standardized across converters",
+        "effect": "Tone reproduction implemented via LookTable + curve may behave differently in various raw converters",
+        "detection_signal": "Different raw converter shows unexpected colors when using a curve-embedded DNG profile",
+        "mitigation": "Test pro\ufb01les in intended raw converter; provide matching curve or use ICC alternative if required",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "DNG pro\ufb01le implementation notes",
+            "quote": "There is one potential problem though: it's not speci\ufb01ed in the DNG speci\ufb01cation how the tone curve should work, so there may be raw converters out there that does not use Adobe's hue-stabilized RGB curve variant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Using observer other than 1931_2 when making a profile",
+        "effect": "Some raw converters may consider the DCP invalid if forward matrix whitepoint differs; remapping performed by DCamProf is approximate",
+        "detection_signal": "Raw converter refuses to load profile or reports whitepoint mismatch",
+        "mitigation": "Prefer default observer 1931_2; DCamProf will attempt linear Bradford remapping",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "46",
+            "page_pdf": 46,
+            "locator": "Observer remapping",
+            "quote": "Many raw converters sanity-check the pro\ufb01les to see that the whitepoint in the forward matrix matches 1931_2 D50... DCamProf will also do this check and ... adjusts the matrices",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Rendering virtual spectra (when spectra missing) often yields relighting results within 1 CIEDE2000 unit of correct answer, while using a CAT often yields 2\u20134 CIEDE2000 units error.",
+        "conditions": [
+          {
+            "variable": "reference data availability",
+            "operator": "==",
+            "value": "spectra missing",
+            "free_text": "applies when reference file lacks reflectance spectra and virtual spectra are generated"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "\"Relighting\" transform / Performance of relighting vs CAT",
+            "quote": "rendering virtual spectra often gets you within 1 DE from the correct answer, while the CAT is often in the range 2-4 DE.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "If target lacks spectra and DCamProf generates virtual spectra then expected relighting error \u2248\u22641 DE; CAT error \u22482\u20134 DE."
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "A CAT02 conversion from StdA to D65 has about 3\u20134 CIEDE2000 average error compared to correlated color experiments.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "Performance of CATs",
+            "quote": "A CAT02 conversion from StdA to D65 will have about 3-4 DE on average compared to the correlated color set experiments.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute mean CIEDE2000 between CAT02-mapped colors and experimental correlated set for StdA\u2192D65; expect ~3\u20134 DE."
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "convention",
+        "statement": "DCamProf treats D50 as the pro\ufb01le connection space where the forward matrix and LUT operate.",
+        "conditions": [],
+        "payload": {
+          "value": "D50",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "24",
+            "page_pdf": 24,
+            "locator": "When are CATs and relighting used?",
+            "quote": "DCamProf also needs D50 reference values, as this is the pro\ufb01le connection space where the color correction matrix (the \"forward matrix\") and LUT works.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Always convert calibration illuminant reference values to D50 for forward matrix/LUT optimization."
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "Under DCamProf's 2.5D assumption, LUT is indexed by chromaticity (hue and saturation) and not by lightness.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "How DCamProf models cameras / 2.5D vs 3D LUT",
+            "quote": "the correction lookup table only needs to be indexed on chromaticity (that is saturation and hue, but not lightness)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "LUT input dims = (hue,saturation); lightness adjustments applied as per-output scaling."
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "Example camera matrix coefficients given: CIE X = 0.766R + 0.221G -0.023B; CIE Y = 0.267R +1.016G -0.283B; CIE Z = 0.015R +0.140G +0.951B.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Handling extreme colors / example matrix",
+            "quote": "CIE X = R * 0.766 + G * 0.221 + B * -0.023",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Handling extreme colors / example matrix",
+            "quote": "CIE Y = R * 0.267 + G * 1.016 + B * -0.283",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "27",
+            "page_pdf": 27,
+            "locator": "Handling extreme colors / example matrix",
+            "quote": "CIE Z = R * 0.015 + G * 0.140 + B *  0.951",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Apply provided matrix coefficients to camera raw RGB to predict CIE XYZ."
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "threshold",
+        "statement": "Default forward-matrix Y-row minimum limit is -0.2 (parameter -y defaults to -0.2) to avoid unstable matrices on problematic cameras.",
+        "conditions": [],
+        "payload": {
+          "value": "-0.2",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "35",
+            "page_pdf": 35,
+            "locator": "make-profile flags / -y default",
+            "quote": "-y <Y | X,Y,Z> smallest allowed Y (or X,Y,Z) row value in forward matrix optimization (default: -0.2 on Y only).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Version notes / deep blue handling mention",
+            "quote": "the default value is set to -0.2 to avoid generating unstable matrices on problematic cameras.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Set constraint min(Y_row) \u2265 -0.2 during forward matrix optimization."
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "threshold",
+        "statement": "A camera is likely problematic in the deep-blue range if the forward-matrix middle-row third-column (blue multiplier for CIE Y) is less than -0.15.",
+        "conditions": [],
+        "payload": {
+          "value": "-0.15",
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "37",
+            "page_pdf": 37,
+            "locator": "Deep blue handling diagnostic",
+            "quote": "if the middle row value of the third column (raw blue multiplier for CIE Y output) is less than say -0.15 your camera is likely to have some issues in this range.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "If matrix[2,3] < -0.15, flag camera as deep-blue problematic."
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "empirical_result",
+        "statement": "DCamProf DNG profiles with the neutral tone operator become large (about 1.5 megabytes) with default high-density HSM LUT.",
+        "conditions": [],
+        "payload": {
+          "value": "about 1.5 megabytes",
+          "unit": "megabytes",
+          "comparator": "\u2248"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "DNG LUT density / file size comment",
+            "quote": "DCamProf DNG pro\ufb01les with the tone operator indeed becomes quite large (about 1.5 megabytes),",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Generate DNG with default HSM divisions (90,30,30) and neutral operator; file size \u22481.5MB."
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "convention",
+        "statement": "Default HueSatMap (HSM) divisions chosen for DNG are 90,30,30 (hue,saturation,value).",
+        "conditions": [],
+        "payload": {
+          "value": "90,30,30",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "43",
+            "page_pdf": 43,
+            "locator": "make-dcp flags / -h default",
+            "quote": "-h <hdiv,sdiv,vdiv>, hue and saturation divisions of LUTs (default: 90,30,30).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Use HSM divisions = (90,30,30) unless -h provided."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns relighting error in \u0394E units, which is conceptually related to the CIEDE2000 metric variable but the claim is about relighting, not calibration model error.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The CAT02 StdA-to-D65 error figure is an external benchmark with no matching vocabulary variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The D50 profile connection space convention has no matching variable in the closed list.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The chromaticity-indexed LUT property has no matching variable in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The example matrix coefficients have no matching variable in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The -0.2 Y-row minimum is a matrix optimization threshold with no matching vocabulary variable.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "defines_threshold_for",
+        "rationale": "The -0.15 deep-blue diagnostic threshold has no matching vocabulary variable.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The profile file size has no matching vocabulary variable.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The HSM division defaults have no matching vocabulary variable.",
+        "confidence": 0.3
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-007"
+        ],
+        "rule_sketch": "If the forward-matrix middle-row third-column value is less than -0.15, flag the camera as likely problematic in the deep-blue range.",
+        "scope": "Stated by authors as a diagnostic heuristic ('say -0.15'); the source gives no further conditions.",
+        "notes": "Threshold is hedged ('say') in the source; treat as heuristic, not normative."
+      },
+      {
+        "claim_keys": [
+          "C-006"
+        ],
+        "rule_sketch": "During forward matrix optimization, constrain the smallest allowed Y row value to be at least -0.2 unless overridden by the -y parameter.",
+        "scope": "Applies to make-profile forward matrix optimization with default -y.",
+        "notes": "Default value stated explicitly in the source."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "deep_blue_matrix_middle_row_blue_coefficient",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source defines a diagnostic on the blue coefficient of the forward-matrix Y row, which is not in the closed list."
+      },
+      {
+        "name": "forward_matrix_y_row_min",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source sets a minimum allowed Y-row value in forward matrix optimization (-y), not represented in the closed list."
+      },
+      {
+        "name": "dng_hsm_divisions",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source specifies hue/saturation/value LUT division settings (90,30,30) for DNG HueSatMap, not in the closed list."
+      },
+      {
+        "name": "relighting_virtual_spectra_error",
+        "kind": "metric",
+        "unit": "CIEDE2000",
+        "rationale": "Source reports relighting error with virtual spectra versus CAT, not in the closed list."
+      },
+      {
+        "name": "cat02_stda_to_d65_error",
+        "kind": "metric",
+        "unit": "CIEDE2000",
+        "rationale": "Source reports average CAT02 error for StdA to D65 conversion, not in the closed list."
+      },
+      {
+        "name": "profile_connection_space",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source fixes the profile connection space to D50, not in the closed list."
+      },
+      {
+        "name": "dng_profile_file_size",
+        "kind": "metric",
+        "unit": "megabytes",
+        "rationale": "Source reports DNG profile size with the tone operator, not in the closed list."
+      }
+    ],
+    "operational_summary": "SRC-000039 is DCamProf software documentation describing a command-line open-source tool for generating DNG (DCP) and ICC camera profiles from test-target measurements or SSFs, with a 2.5D LUT model, D50 profile connection space, and a neutral tone reproduction operator. The record contains nine claims: relighting via virtual spectra (within about 1 CIEDE2000) versus CAT02 (2-4 CIEDE2000), a CAT02 StdA-to-D65 error of 3-4, D50 as connection space, chromaticity-indexed LUTs, an example matrix, a -0.2 default Y-row limit, a -0.15 deep-blue heuristic, a DNG file size of about 1.5 MB, and default HSM divisions of 90,30,30. None of the claims map to the closed vocabulary, so most links are null-target diagnostic references. Two threshold rules were drafted from explicit numeric defaults or heuristics. Several source variables are missing from the list."
+  }
+}

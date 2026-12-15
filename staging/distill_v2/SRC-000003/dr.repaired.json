@@ -1,0 +1,4810 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000003",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Camera RGB responses do not generally have a unique or straightforward mapping to standard-observer XYZ values, and the original Hue Plane Preserving Colour Correction method used user-defined chromatic-color selection and was not open to optimization.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "A problem with the original HPCC method is that the selection of chromatic colors was a user de\ufb01ned choice",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Since no unique solution generally exist for the relation between camera RGB values and standard observer XYZ values",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Hue Plane Preserving Colour Correction using Constrained Least Squares can flexibly optimize hue-plane subregions while preserving continuity and white points, producing consistently high colorimetric accuracy for synthetic and real camera data.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The method is compared to a choice of other state-of-the-art characterization methods and the results show that our method consistently gives high colorimetric accuracy for both synthetic and real camera data.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "White-balanced RGB camera responses, where each RGB response is divided by the respective colour response of the perfect diffuser.",
+      "Mapping camera RGB values to estimated colorimetric XYZ values using piecewise 3 by 3 matrices constrained to preserve white points and continuity across hue-plane boundaries.",
+      "Synthetic experiments using Sony DXC-930 and Foveon sensor sensitivities.",
+      "Real-camera experiments using Nikon D70 and Sigma SD15 datasets.",
+      "Evaluation using mean, median, and 95 percentile \u0394E in the CIELUV colour space with leave-one-out cross-validation."
+    ],
+    "scope_out": [
+      "Cases in which the light source and the illuminant to which the sensor and observer responses are related are unknown or spectrally different; this difficulty is explicitly not considered.",
+      "Perceptual hue constancy on a hue plane, which the source states is not necessarily maintained."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Sony DXC-930 camera",
+          "details": "Camera used for the synthetic data experiments.",
+          "evidence": [
+            {
+              "page_printed": "20",
+              "page_pdf": 3,
+              "locator": "Synthetic data experiments",
+              "quote": "For the synthetic experiments, we used the Sony DXC-930 camera",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Foveon sensor sensitivities",
+          "details": "Sensor sensitivity set used in the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "20",
+              "page_pdf": 3,
+              "locator": "Synthetic data experiments",
+              "quote": "and Foveon sensor sensitivities",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Nikon D70",
+          "details": "Real camera used to capture the colour-checker dataset in RAW image capture mode.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "The two datasets have been captured as follows.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "The scene containing the colour checker was imaged with both cameras set to RAW image capture mode.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sigma SD15",
+          "details": "Real camera used to capture the colour-checker dataset in RAW image capture mode.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "Here, we use the two real camera datasets (Nikon D70 and Sigma SD15)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Viewing box",
+          "details": "Box in which the X-rite SG colour checker was placed for the real-camera experiment.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "We placed the X-rite SG colour checker in a viewing box",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "X-rite SG colour chart",
+          "details": "Reflectance target comprising 96 reflectances in the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 4,
+              "locator": "Synthetic data experiments",
+              "quote": "the X-rite SG colour chart comprising 96 reflectances",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Macbeth DC chart",
+          "details": "Reflectance target comprising 180 patches in the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 4,
+              "locator": "Synthetic data experiments",
+              "quote": "the Macbeth DC chart comprising 180 patches",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "X-rite SG colour checker",
+          "details": "Colour checker with 96 patches used in the real-camera experiment.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "Photo Research PR-650 spectrophotometer was used to measure the XYZs of the 96 patches of the colour checker.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D65 metamer",
+          "details": "Illumination condition for the real-camera colour-checker capture.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "which was illuminated by a D65 metamer",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Gamma Scienti\ufb01c RS-5B LED illuminator",
+          "details": "Illuminator providing the illumination for the real-camera experiment.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "The illumination was provided by Gamma Scienti\ufb01c RS-5B LED illuminator",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Photo Research PR-650 spectrophotometer",
+          "details": "Instrument used to measure XYZ values of the 96 colour-checker patches.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "Photo Research PR-650 spectrophotometer was used to measure the XYZs of the 96 patches of the colour checker.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Average RGB response measurement",
+          "details": "Average RGB was calculated for each manually segmented colour-checker patch.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "We calculated the average RGB of each manually segmented colour checker patch.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Dark-frame measurement",
+          "details": "Dark frames were captured with the lens cap on and subtracted from the average camera responses.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "The dark frames were captured with the lens cap on and then subtracted from the average camera responses.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Spectral sampling",
+          "details": "Reflectance, illuminant, and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm for the synthetic experiments.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 4,
+              "locator": "Synthetic data experiments",
+              "quote": "The re\ufb02ectance, illuminant and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simon Fraser University reflectance dataset",
+          "details": "Synthetic reflectance dataset comprising 1995 reflectances.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 4,
+              "locator": "Synthetic data experiments",
+              "quote": "the Simon Fraser University re\ufb02ectance dataset comprising 1995 re\ufb02ectances",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthetic dataset evaluation split",
+          "details": "Leave-one-out cross-validation: for a dataset containing n samples, a model was built from all but one sample and tested on the held-out sample; this was repeated n times.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 4,
+              "locator": "Synthetic data experiments",
+              "quote": "we built a model from all but one sample, which is later used for testing. This is repeated n times",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Nikon D70 real-camera dataset",
+          "details": "Real camera dataset acquired from the X-rite SG colour checker under the stated illumination and measured XYZ references.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "Here, we use the two real camera datasets (Nikon D70 and Sigma SD15)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sigma SD15 real-camera dataset",
+          "details": "Real camera dataset acquired from the X-rite SG colour checker under the stated illumination and measured XYZ references.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "Here, we use the two real camera datasets (Nikon D70 and Sigma SD15)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Real dataset evaluation split",
+          "details": "The real-camera models were validated and evaluated in the same way as the synthetic-data models.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "The models were also validated and evaluated in the same way as those derived from the synthetic data.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "DCRAW",
+          "details": "Software used to extract 16-bit linear images from the Nikon data.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "We used DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) to extract the 16-bit linear images.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "PROXEL X3F",
+          "details": "Software used to extract 16-bit linear images from the Sigma data.",
+          "evidence": [
+            {
+              "page_printed": "21",
+              "page_pdf": 5,
+              "locator": "Real data experiments",
+              "quote": "We used DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) to extract the 16-bit linear images.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Hue plane",
+        "definition_quote": "A hue plane is a geometrical half-plane defined by the neutral axis and a chromatic colour.",
+        "scope": "Colour-space geometry",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "A hue plane is a geometrical half-plane defined by the neutral axis and a chromatic colour.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Hue Plane Preserving Colour Correction (HPPCC)",
+        "definition_quote": "maps RGBs to XYZs using a set of linear transforms, where each transform is learned and applied in a subregion of colour space, defined by two adjacent hue planes.",
+        "scope": "Camera colour characterization",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "maps RGBs to XYZs using a set of linear transforms, where each transform is learned and applied in a subregion of colour space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "HPPCC-CLSQ",
+        "definition_quote": "Hue Plane Preserving Colour Correction using Constrained Least Squares",
+        "scope": "Colour correction method",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Hue Plane Preserving Colour Correction using Constrained Least Squares (HPPCC-CLSQ).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white point preservation",
+        "definition_quote": "the normalized adopted white point in camera response is mapped directly to the adapted white point in colorimetric response",
+        "scope": "Colour-correction constraint",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "the normalized adopted white point in camera response is mapped directly to the adapted white point in colorimetric response",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "exposure and shading independence",
+        "definition_quote": "scalings of reflectances recorded by the camera device are mapped to the exact same scalings of the reflectances matched by the observer",
+        "scope": "Colour-correction property",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "scalings of reflectances recorded by the camera device are mapped to the exact same scalings of the reflectances matched by the observer",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white-balanced RGB colour response",
+        "definition_quote": "each RGB response has been divided by the respective colour response of the perfect diffuser",
+        "scope": "Method assumptions",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "each RGB response has been divided by the respective colour response of the perfect diffuser",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "chromaticity values",
+        "definition_quote": "the chromaticity values are calculated by",
+        "scope": "rg-chromaticity plane",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Hue Plane Preserving Colour Correction",
+            "quote": "and the chromaticity values are calculated by:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "C0 continuity",
+        "definition_quote": "we need to enforce C0 continuity at the boundaries of the hue regions.",
+        "scope": "Hue-region boundaries",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Constraints before Eq. 6",
+            "quote": "we need to enforce C0 continuity at the boundaries of the hue regions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "R_i",
+        "meaning": "Red camera response for colour sample i.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_i",
+        "meaning": "Green camera response for colour sample i.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_i",
+        "meaning": "Blue camera response for colour sample i.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "r_i",
+        "meaning": "Red rg-chromaticity coordinate for sample i.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "g_i",
+        "meaning": "Green rg-chromaticity coordinate for sample i.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "Piecewise integer used in the hue-correlate angle definition.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Hue-correlate definition",
+            "quote": "where m =",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "theta_i",
+        "meaning": "Hue correlate of RGB colour response i in the rg-chromaticity plane.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Hue-correlate definition",
+            "quote": "sort the RGB colour responses according to their hue correlates \u03b8i in the rg-chromaticity plane",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_k",
+        "meaning": "Chromatic RGB sample defining a boundary between hue regions.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Hue Plane Preserving Colour Correction",
+            "quote": "they choose K chromatic RGB samples denoted as qk that will define the boundaries between K hue regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p_k",
+        "meaning": "Measured XYZ corresponding to colour response q_k.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 1 definition",
+            "quote": "where pk denotes a measured XYZ corresponding to the colour response qk",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p_{k+1}",
+        "meaning": "Measured XYZ corresponding to colour response q_{k+1}.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 1",
+            "quote": "pk, pk+1, pw",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "p_w",
+        "meaning": "Measured XYZ corresponding to the neutral patch w.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 1 definition",
+            "quote": "and pw a measured XYZ corresponding to the colour response of the neutral patch w.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "White-balanced camera response to the neutral patch; it is defined as (R_N,G_N,B_N).",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "the perfect diffuser denoted as w = (RN,GN,BN).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R_N",
+        "meaning": "Red colour response of the perfect diffuser.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "w = (RN,GN,BN).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_N",
+        "meaning": "Green colour response of the perfect diffuser.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "w = (RN,GN,BN).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_N",
+        "meaning": "Blue colour response of the perfect diffuser.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "w = (RN,GN,BN).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "T_k",
+        "meaning": "3 \u00d7 3 colour-correction transform for region k.",
+        "dimension": "3 \u00d7 3",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 1",
+            "quote": "Tk = .",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Q",
+        "meaning": "N \u00d7 3 matrix of camera responses.",
+        "dimension": "N \u00d7 3",
+        "unit": null,
+        "convention": "Rows contain camera responses.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "Let us denote N \u00d7 3 matrix of camera responses as Q",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "N-vector of corresponding measured X responses.",
+        "dimension": "N-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "and an N-vector of corresponding measured X responses as x.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "3-vector to be found for linear colour correction.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 2",
+            "quote": "where t is a 3-vector to be found.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q_k",
+        "meaning": "N_k \u00d7 3 matrix containing the camera responses in subset k.",
+        "dimension": "N_k \u00d7 3",
+        "unit": null,
+        "convention": "Rows contain camera responses.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "each subset containing Nk samples such that \u2211K k=1 Nk = N. We can place each subset samples into the rows of K Nk \u00d7 3 matrices denoted as Qk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x_k",
+        "meaning": "Partition of the sorted measured-response vector x for subset k.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "Analogously, x is sorted and partitioned into K subsets denoted as xk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Total number of colour samples.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "Let us denote N \u00d7 3 matrix of camera responses as Q",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N_k",
+        "meaning": "Number of samples in subset k.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "each subset containing Nk samples",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "Number of hue subsets or regions.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "dividing them into K subsets",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "Non-square block diagonal matrix.",
+        "dimension": "N \u00d7 3K",
+        "unit": null,
+        "convention": "Block diagonal.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 5",
+            "quote": "where A is a non-square (N \u00d73K) block diagonal matrix:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T",
+        "meaning": "3K-vector in the single-channel formulation, and a 3K \u00d7 3 matrix of K colour-correction matrices in the three-channel formulation.",
+        "dimension": "3K-vector or 3K \u00d7 3 matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eqs. 4 and 11",
+            "quote": "T is a 3K-vector: T = (tT1,...,tTK,)T.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "N-vector in the single-channel formulation and N \u00d7 3 matrix of measured and sorted XYZs in the three-channel formulation.",
+        "dimension": "N-vector or N \u00d7 3 matrix",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 11",
+            "quote": "where X is an N\u00d73 matrix of measured and sorted XYZs",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C",
+        "meaning": "Constraint matrix imposing continuity and equal neutral responses.",
+        "dimension": "(2K \u2212 1) \u00d7 3K",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 8",
+            "quote": "where C is a 2K \u2212 1\u00d73K matrix:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "z",
+        "meaning": "Vector of Lagrange multipliers.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 10",
+            "quote": "where z is a vector of Lagrange multipliers.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "Matrix of Lagrange multipliers in the three-channel formulation.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 11",
+            "quote": "We can write the above equation for all three XYZ channels as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t_k",
+        "meaning": "Separate colour-correction transform for subset k.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "Then, we seek a separate solution to colour correction problem (different correction transforms tk) for each subset k of the dataset.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t_{k+1}",
+        "meaning": "Colour-correction transform for the region adjacent to region k.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 6",
+            "quote": "qT k tk = qT k tk+1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "t_1",
+        "meaning": "Colour-correction transform for region 1.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 6",
+            "quote": "qT k tk = qT k t1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "t_2",
+        "meaning": "Colour-correction transform for region 2.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 6",
+            "quote": "wTt1 = wTt2 = ... = wTtK",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "t_K",
+        "meaning": "Colour-correction transform for region K.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 6",
+            "quote": "wTt1 = wTt2 = ... = wTtK",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "C_{rgb}",
+        "meaning": "device response",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "the device response can be written Crgb(kw,kd) = kwWc + kdDc.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C_{xyz}",
+        "meaning": "response from the observer",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "The corresponding response from the observer is Cxyz(kw,kd) = kwWo + kcDo",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D_c",
+        "meaning": "responses to the chromatic surface",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "Dc and Do are the responses to the chromatic surface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D_o",
+        "meaning": "responses to the chromatic surface",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "Dc and Do are the responses to the chromatic surface",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q_1",
+        "meaning": "K Nk \u00d7 3 matrices",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "We can place each subset samples into the rows of K Nk \u00d7 3 matrices denoted as Qk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q_2",
+        "meaning": "K Nk \u00d7 3 matrices",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "We can place each subset samples into the rows of K Nk \u00d7 3 matrices denoted as Qk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q_K",
+        "meaning": "K Nk \u00d7 3 matrices",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "We can place each subset samples into the rows of K Nk \u00d7 3 matrices denoted as Qk.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W_c",
+        "meaning": "responses to the neutral",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "Wc and Wo are the responses to the neutral",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W_o",
+        "meaning": "responses to the neutral",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "Wc and Wo are the responses to the neutral",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "mapping transformation function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "f () denotes the mapping transformation function.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_d",
+        "meaning": "scalars that determine the mixture",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "kw and kd are the scalars that determine the mixture.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_w",
+        "meaning": "scalars that determine the mixture",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "column 1",
+            "quote": "kw and kd are the scalars that determine the mixture.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_1",
+        "meaning": "colour response at the boundary of regions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "the last row of matrix Qk (denoted as qT k ) contains a colour response that is at the boundary of regions k and k+1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_2",
+        "meaning": "colour response at the boundary of regions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "the last row of matrix Qk (denoted as qT k ) contains a colour response that is at the boundary of regions k and k+1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_K",
+        "meaning": "colour response at the boundary of regions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "the last row of matrix Qk (denoted as qT k ) contains a colour response that is at the boundary of regions k and k+1",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "T_k=\\begin{bmatrix}p_k&p_{k+1}&p_w\\end{bmatrix}\\begin{bmatrix}q_k&q_{k+1}&w\\end{bmatrix}^{-1}",
+        "role": "transform",
+        "variables": [
+          "T_k",
+          "p_k",
+          "p_{k+1}",
+          "p_w",
+          "q_k",
+          "q_{k+1}",
+          "w"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The first matrix is 3 by 3 and invertible."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Eq. 1",
+            "quote": "Tk = .",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "\\minimize_t\\ \\|Qt-x\\|",
+        "role": "loss",
+        "variables": [
+          "Q",
+          "t",
+          "x"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The colour-correction problem is limited to one colorimetric output channel, such as X."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Eq. 2",
+            "quote": "||Qt \u2212x||",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "\\minimize_{t_1...t_K}\\ \\sum_{k=1}^{K}\\|Q_kt_k-x_k\\|",
+        "role": "loss",
+        "variables": [
+          "K",
+          "Q_k",
+          "t_k",
+          "x_k"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The sorted colour responses are divided into K subsets."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Eq. 3",
+            "quote": "||Qktk \u2212xk||.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "\\minimize_T\\ \\|AT-X\\|",
+        "role": "loss",
+        "variables": [
+          "A",
+          "T",
+          "X"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Eq. 4",
+            "quote": "||AT \u2212X||.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "A=\\begin{bmatrix}Q_1&0&\\cdots&0\\\\0&Q_2&\\cdots&0\\\\\\vdots&\\vdots&\\ddots&\\vdots\\\\0&0&\\cdots&Q_K\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "A",
+          "Q_1",
+          "Q_2",
+          "Q_K"
+        ],
+        "dimensions": "N \u00d7 3K",
+        "assumptions": [
+          "A is block diagonal."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 5",
+            "quote": "A =                                                           ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "\\begin{aligned}q_k^Tt_k&=q_k^Tt_{k+1},\\quad k=1,...,K-1\\\\q_k^Tt_k&=q_k^Tt_1,\\quad k=K\\\\w^Tt_1&=w^Tt_2=...=w^Tt_K\\end{aligned}",
+        "role": "constraint",
+        "variables": [
+          "q_k",
+          "t_k",
+          "t_{k+1}",
+          "t_1",
+          "t_2",
+          "t_K",
+          "w",
+          "K"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The last row of Q_k contains a colour response at the boundary of regions k and k+1; the last row of Q_K is the wraparound boundary."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 6",
+            "quote": "qT k tk = qT k tk+1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "CT=0",
+        "role": "constraint",
+        "variables": [
+          "C",
+          "T"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 7",
+            "quote": "CT = 0,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "latex": "C=\\begin{bmatrix}q_1^T&-q_1^T&0&\\cdots&0\\\\0&q_2^T&-q_2^T&\\cdots&0\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\vdots\\\\q_K^T&0&\\cdots&0&-q_K^T\\\\w^T&-w^T&0&\\cdots&0\\\\0&w^T&-w^T&\\cdots&0\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\vdots\\\\0&\\cdots&0&w^T&-w^T\\end{bmatrix}",
+        "role": "constraint",
+        "variables": [
+          "C",
+          "q_1",
+          "q_2",
+          "q_K",
+          "w"
+        ],
+        "dimensions": "(2K \u2212 1) \u00d7 3K",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 8",
+            "quote": "C =                                                            ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "latex": "\\minimize_T\\ \\|AT-X\\|\\quad\\text{subject to}\\quad CT=0",
+        "role": "loss",
+        "variables": [
+          "A",
+          "T",
+          "X",
+          "C"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The colour correction problem is subject to the continuity and neutral-response constraints."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 9",
+            "quote": "subject to",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "latex": "\\begin{bmatrix}2A^TA&C^T\\\\C&0\\end{bmatrix}\\begin{bmatrix}T\\\\z\\end{bmatrix}=\\begin{bmatrix}2A^TX\\\\0\\end{bmatrix}",
+        "role": "estimator",
+        "variables": [
+          "A",
+          "C",
+          "T",
+          "z",
+          "X"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The constrained least-squares problem is solved using Lagrange multipliers."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 10",
+            "quote": "where z is a vector of Lagrange multipliers.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "latex": "\\begin{bmatrix}2A^TA&C^T\\\\C&0\\end{bmatrix}\\begin{bmatrix}T\\\\Z\\end{bmatrix}=\\begin{bmatrix}2A^TX\\\\0\\end{bmatrix}",
+        "role": "estimator",
+        "variables": [
+          "A",
+          "C",
+          "T",
+          "Z",
+          "X"
+        ],
+        "dimensions": "T is a 3K \u00d7 3 matrix",
+        "assumptions": [
+          "The equation is written for all three XYZ channels.",
+          "X is an N \u00d7 3 matrix of measured and sorted XYZs."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. 11",
+            "quote": "where X is an N\u00d73 matrix of measured and sorted XYZs",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "HPPCC-model",
+        "latex": "C_{rgb}(k_w,k_d)=k_wW_c+k_dD_c",
+        "role": "model",
+        "variables": [
+          "C_{rgb}",
+          "k_w",
+          "k_d",
+          "W_c",
+          "D_c"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The reflection is characterized by a mixture of a neutral reflection and a diffuse chromatic reflection."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation model",
+            "quote": "the device response can be written Crgb(kw,kd) = kwWc + kdDc.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "HPPCC-observer-model",
+        "latex": "C_{xyz}(k_w,k_d)=k_wW_o+k_cD_o",
+        "role": "model",
+        "variables": [
+          "C_{xyz}",
+          "k_w",
+          "k_d",
+          "W_o",
+          "D_o"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The response is the corresponding observer response for the neutral and chromatic components."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation model",
+            "quote": "The corresponding response from the observer is Cxyz(kw,kd) = kwWo + kcDo",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "HPPCC-mapping",
+        "latex": "f\\bigl(C_{rgb}(k_w,k_d)\\bigr)=C_{xyz}(k_w,k_d)",
+        "role": "transform",
+        "variables": [
+          "f",
+          "C_{rgb}",
+          "C_{xyz}",
+          "k_w",
+          "k_d"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The mapping holds for all k_w and k_d."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation model",
+            "quote": "the mapping f (Crgb(kw,kd)) = Cxyz(kw,kd) for all kw and kd",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "chromaticity",
+        "latex": "r_i=\\frac{R_i}{R_i+G_i+B_i};\\quad g_i=\\frac{G_i}{R_i+G_i+B_i}",
+        "role": "transform",
+        "variables": [
+          "r_i",
+          "g_i",
+          "R_i",
+          "G_i",
+          "B_i"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Chromaticity definition",
+            "quote": "ri = Ri/(Ri +Gi +Bi); gi = Gi/(Ri +Gi +Bi).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "white-balance",
+        "latex": "w=(R_N,G_N,B_N)",
+        "role": "normalization",
+        "variables": [
+          "w",
+          "R_N",
+          "G_N",
+          "B_N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "RGB responses are white-balanced and divided by the corresponding perfect-diffuser responses."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "the perfect diffuser denoted as w = (RN,GN,BN).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Original Hue Plane Preserving Colour Correction",
+        "purpose": "Partition white-balanced camera RGB responses into hue regions and derive one 3 \u00d7 3 colour correction transform for each region.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "White-balance each RGB colour response by dividing it by the respective colour response of the perfect diffuser, denoted as w = (RN,GN,BN).",
+            "inputs": [
+              "Camera RGB colour responses",
+              "Perfect-diffuser response w = (RN,GN,BN)"
+            ],
+            "outputs": [
+              "White-balanced RGB responses"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "The camera RGB responses and perfect-diffuser responses are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Method",
+                "quote": "each RGB response has been divided by the respective colour response of the perfect diffuser denoted as w = (RN,GN,BN).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Sort the RGB colour responses according to their hue correlates \u03b8i in the rg-chromaticity plane in ascending order.",
+            "inputs": [
+              "White-balanced RGB responses"
+            ],
+            "outputs": [
+              "RGB responses sorted by \u03b8i"
+            ],
+            "parameters": [
+              "Hue correlate \u03b8i",
+              "rg-chromaticity plane"
+            ],
+            "preconditions": [
+              "RGB responses have been white-balanced."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Hue Plane Preserving Colour Correction",
+                "quote": "proposed to sort the RGB colour responses according to their hue correlates \u03b8i in the rg-chromaticity plane in the ascending order",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Select K chromatic RGB samples qk to define the boundaries between K hue regions.",
+            "inputs": [
+              "Sorted RGB responses"
+            ],
+            "outputs": [
+              "Hue-region boundary samples qk"
+            ],
+            "parameters": [
+              "K chromatic RGB samples",
+              "K hue regions"
+            ],
+            "preconditions": [
+              "RGB responses have been sorted by \u03b8i."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Hue Plane Preserving Colour Correction",
+                "quote": "Next, they choose K chromatic RGB samples denoted as qk that will define the boundaries between K hue regions.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "For each region k, obtain the 3 \u00d7 3 colour correction transform by inverting the matrix relation containing pk, pk+1, pw and qk, qk+1, w.",
+            "inputs": [
+              "Boundary RGB samples qk and qk+1",
+              "Measured XYZ values pk and pk+1",
+              "Neutral response w and pw"
+            ],
+            "outputs": [
+              "One colour correction transform Tk per region"
+            ],
+            "parameters": [
+              "3 \u00d7 3 transform"
+            ],
+            "preconditions": [
+              "The first matrix in Eq. 1 is invertible."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Eq. (1)",
+                "quote": "Finally, they find the 3 \u00d7 3 colour correction transform for each region k by inverting the following equation:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Eq. (1)",
+                "quote": "The first matrix in Eq. 1 is 3 by 3 and invertible",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue Plane Preserving Colour Correction",
+            "quote": "Next, they choose K chromatic RGB samples denoted as qk that will define the boundaries between K hue regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-002",
+        "name": "Hue Plane Preserving Colour Correction using Constrained Least Squares",
+        "purpose": "Fit separate linear colour correction transforms for hue subsets while enforcing C0 continuity at hue-region boundaries and a common neutral mapping.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Represent the camera responses as an N \u00d7 3 matrix Q and the corresponding measured X responses as an N-vector x.",
+            "inputs": [
+              "Camera responses",
+              "Measured X responses"
+            ],
+            "outputs": [
+              "Matrix Q",
+              "Vector x"
+            ],
+            "parameters": [
+              "N \u00d7 3 matrix Q",
+              "N-vector x"
+            ],
+            "preconditions": [
+              "Corresponding camera and measured colorimetric responses are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Hue Plane Preserving Colour Correction using Constrained Least Squares",
+                "quote": "Let us denote N \u00d7 3 matrix of camera responses as Q and an N-vector of corresponding measured X responses as x.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Sort the N colour responses according to \u03b8 and divide them into K subsets, with subset k containing Nk samples and the subset counts summing to N.",
+            "inputs": [
+              "N colour responses",
+              "Hue correlates \u03b8"
+            ],
+            "outputs": [
+              "K response subsets",
+              "Matrices Qk",
+              "Vectors xk"
+            ],
+            "parameters": [
+              "K subsets",
+              "Nk samples per subset",
+              "\u2211K k=1 Nk = N"
+            ],
+            "preconditions": [
+              "The responses have hue correlates \u03b8."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Method",
+                "quote": "sorting N colour responses according to \u03b8 and dividing them into K subsets, each subset containing Nk samples such that \u2211K k=1 Nk = N.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Place each subset into an Nk \u00d7 3 matrix Qk and partition the sorted measured responses into corresponding vectors xk.",
+            "inputs": [
+              "Sorted camera responses",
+              "Sorted measured responses"
+            ],
+            "outputs": [
+              "Qk matrices",
+              "xk vectors"
+            ],
+            "parameters": [
+              "Nk \u00d7 3 matrices Qk"
+            ],
+            "preconditions": [
+              "The responses have been divided into K subsets."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Method",
+                "quote": "We can place each subset samples into the rows of K Nk \u00d7 3 matrices denoted as Qk. Analogously, x is sorted and partitioned into K subsets denoted as xk.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Solve for separate correction transforms tk for the subsets by minimizing the summed residual norm.",
+            "inputs": [
+              "Qk matrices",
+              "xk vectors"
+            ],
+            "outputs": [
+              "Transforms tk"
+            ],
+            "parameters": [
+              "Separate solution tk for each subset"
+            ],
+            "preconditions": [
+              "The subset matrices and response vectors are formed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "19",
+                "page_pdf": 2,
+                "locator": "Eq. (3)",
+                "quote": "Then, we seek a separate solution to colour correction problem (different correction transforms tk) for each subset k of the dataset.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Define hue-region boundaries using the last row qkT of Qk, including wraparound between the last and first regions.",
+            "inputs": [
+              "Matrices Qk",
+              "Boundary rows qkT"
+            ],
+            "outputs": [
+              "Boundary definitions"
+            ],
+            "parameters": [
+              "k = 1,...,K \u2212 1",
+              "k = K wraparound"
+            ],
+            "preconditions": [
+              "Each Qk has a designated last row at the region boundary."
+            ],
+            "evidence": [
+              {
+                "page_printed": "20",
+                "page_pdf": 3,
+                "locator": "Constraints before Eq. (6)",
+                "quote": "we assume that the last row of matrix Qk (denoted as qT k) contains a colour response that is at the boundary of regions k and k+1 with wraparound",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Construct equality constraints that equate adjacent-transform outputs at each hue boundary and equate all transforms' outputs for the neutral response w.",
+            "inputs": [
+              "Boundary responses qk",
+              "White-balanced neutral response w"
+            ],
+            "outputs": [
+              "Constraint matrix C"
+            ],
+            "parameters": [
+              "2K \u2212 1 \u00d7 3K matrix C"
+            ],
+            "preconditions": [
+              "Hue-region boundaries have been defined."
+            ],
+            "evidence": [
+              {
+                "page_printed": "20",
+                "page_pdf": 3,
+                "locator": "Eqs. (6)\u2013(8)",
+                "quote": "Then we formulate the following equality constraints:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "20",
+                "page_pdf": 3,
+                "locator": "Eq. (8)",
+                "quote": "C is a 2K \u2212 1\u00d73K matrix",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Solve the constrained least-squares problem subject to CT = 0 using the Lagrange-multiplier closed-form system.",
+            "inputs": [
+              "A",
+              "C",
+              "X"
+            ],
+            "outputs": [
+              "Transform matrix T",
+              "Lagrange multipliers Z or z"
+            ],
+            "parameters": [
+              "Constraint CT = 0"
+            ],
+            "preconditions": [
+              "The block-diagonal matrix A, measurement matrix X, and constraint matrix C are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "20",
+                "page_pdf": 3,
+                "locator": "Eqs. (9)\u2013(11)",
+                "quote": "Hence, the colour correction problem to be solved becomes:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "20",
+                "page_pdf": 3,
+                "locator": "Eq. (9)",
+                "quote": "subject to CT = 0.",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Method",
+            "quote": "Therefore, we require additional constraints to eliminate the two above possibilities i.e. we need to enforce C0 continuity at the boundaries of the hue regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-003",
+        "name": "Synthetic and real camera evaluation",
+        "purpose": "Evaluate colour-correction models using synthetic and real camera data with cross-validation and CIELUV colour-difference statistics.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Generate synthetic camera RGBs and XYZs from reflectance, illuminant, and sensor-sensitivity spectra sampled over the stated wavelength range.",
+            "inputs": [
+              "Reflectance datasets",
+              "Illuminant spectra",
+              "Sensor sensitivity spectra"
+            ],
+            "outputs": [
+              "Synthetic RGB and XYZ response sets"
+            ],
+            "parameters": [
+              "10nm spectral sampling",
+              "400nm to 700nm range"
+            ],
+            "preconditions": [
+              "The spectral datasets are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 4,
+                "locator": "Synthetic data experiments",
+                "quote": "The reflectance, illuminant and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Build each colour-correction model for each dataset and evaluate it with leave-one-out cross-validation.",
+            "inputs": [
+              "RGB and XYZ response sets",
+              "Colour-correction models"
+            ],
+            "outputs": [
+              "Cross-validated colour-error results"
+            ],
+            "parameters": [
+              "Leave-one-out cross-validation",
+              "n samples"
+            ],
+            "preconditions": [
+              "A dataset contains n samples."
+            ],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 4,
+                "locator": "Synthetic data experiments",
+                "quote": "For each of the three datasets, we built the above colour correction models, which were then evaluated using the leave-one-out cross-validation",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate the mean \u0394E in the CIELUV colour space for each cross-validation experiment.",
+            "inputs": [
+              "Cross-validation predictions",
+              "Measured XYZ values"
+            ],
+            "outputs": [
+              "Mean \u0394E values"
+            ],
+            "parameters": [
+              "CIELUV colour space"
+            ],
+            "preconditions": [
+              "Cross-validation predictions are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 4,
+                "locator": "Synthetic data experiments",
+                "quote": "the mean \u2206E in the CIELUV colour space [12] was calculated.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Vary the number of HPPCC-CLSQ hue partitions and calculate mean, median, and 95 percentile \u0394E errors for the datasets and sensor sets.",
+            "inputs": [
+              "HPPCC-CLSQ model",
+              "Synthetic datasets",
+              "Sensor sets"
+            ],
+            "outputs": [
+              "Mean, median, and 95 percentile \u0394E errors"
+            ],
+            "parameters": [
+              "1 to 10 hue partitions",
+              "Mean \u0394E",
+              "Median \u0394E",
+              "95 percentile \u0394E"
+            ],
+            "preconditions": [
+              "The HPPCC-CLSQ model is available for each tested partition count."
+            ],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 4,
+                "locator": "Synthetic data experiments",
+                "quote": "We varied the number of the hue partitions from 1 to 10 and calculated the mean, median and 95 percentile \u2206E errors for the three datasets and the two sensor sets.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Use six hue partitions for further comparisons with prior-art algorithms.",
+            "inputs": [
+              "Hue-partition experiment results"
+            ],
+            "outputs": [
+              "HPPCC-CLSQ-6 model"
+            ],
+            "parameters": [
+              "Six hue partitions"
+            ],
+            "preconditions": [
+              "The partition-count experiment has been completed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "21",
+                "page_pdf": 4,
+                "locator": "Synthetic data experiments",
+                "quote": "This is why we have chosen this number of hue partitions for further comparisons with the prior art algorithms.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "For real-camera evaluation, image the X-rite SG colour checker with Nikon D70 and Sigma SD15 cameras under a D65 metamer, extract 16-bit linear images, subtract dark frames, and calculate average RGB responses for manually segmented patches.",
+            "inputs": [
+              "X-rite SG colour checker",
+              "Nikon D70",
+              "Sigma SD15",
+              "D65 metamer illumination",
+              "Dark frames"
+            ],
+            "outputs": [
+              "Average RGB patch responses",
+              "Measured XYZ patch values"
+            ],
+            "parameters": [
+              "96 patches",
+              "RAW image capture mode",
+              "16-bit linear images"
+            ],
+            "preconditions": [
+              "The colour checker is placed in a viewing box and illuminated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Real data experiments",
+                "quote": "The scene containing the colour checker was imaged with both cameras set to RAW image capture mode.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Real data experiments",
+                "quote": "We used DCRAW 1 (Nikon) and PROXEL X3F 2 (Sigma) to extract the 16-bit linear images.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Colour-characterise both cameras using all tested models and validate and evaluate them as for the synthetic data.",
+            "inputs": [
+              "Average RGB responses",
+              "Measured XYZs",
+              "Colour-correction models"
+            ],
+            "outputs": [
+              "Real-camera colour-error statistics"
+            ],
+            "parameters": [
+              "Nikon D70",
+              "Sigma SD15"
+            ],
+            "preconditions": [
+              "Average RGB responses and measured XYZs have been obtained."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Real data experiments",
+                "quote": "We used the average RGB responses and the measured XYZs to colour characterise the two cameras according to all the models described in the above section.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2 and Real data experiments",
+            "quote": "The results of these experiments can be seen in Table 2.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "K chromatic RGB samples",
+        "value": "K",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "original HPPCC",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Next, they choose K chromatic RGB samples denoted as qk that will define the boundaries between K hue regions.",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue Plane Preserving Colour Correction",
+            "quote": "Next, they choose K chromatic RGB samples denoted as qk that will define the boundaries between K hue regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of response subsets",
+        "value": "K",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "HPPCC-CLSQ",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "dividing them into K subsets",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "sorting N colour responses according to \u03b8 and dividing them into K subsets",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Samples per subset",
+        "value": "Nk",
+        "unit": "samples",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "HPPCC-CLSQ",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "each subset containing Nk samples",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "each subset containing Nk samples such that \u2211K k=1 Nk = N.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral sampling interval",
+        "value": 10,
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthetic data",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The reflectance, illuminant and sensor sensitivity spectra were sampled every 10nm",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "The reflectance, illuminant and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Spectral sampling range",
+        "value": "400nm to 700nm",
+        "unit": null,
+        "range": "400nm to 700nm",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthetic data",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "from 400nm to 700nm",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "The reflectance, illuminant and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Hue-partition search range",
+        "value": "1 to 10",
+        "unit": "partitions",
+        "range": "1 to 10",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "initial HPPCC-CLSQ parameter experiment",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "We varied the number of the hue partitions from 1 to 10",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "We varied the number of the hue partitions from 1 to 10 and calculated the mean, median and 95 percentile \u2206E errors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Selected hue partitions for comparison",
+        "value": 6,
+        "unit": "partitions",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "HPPCC-CLSQ",
+            "free_text": "Further comparisons with prior-art algorithms"
+          }
+        ],
+        "rationale_quote": "This is why we have chosen this number of hue partitions for further comparisons with the prior art algorithms.",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "This is why we have chosen this number of hue partitions for further comparisons with the prior art algorithms.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Original HPPCC hue slices",
+        "value": 12,
+        "unit": "slices",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "original HPPCC",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "For the latter, the hue circle was divided into twelve slices",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Experiments and Discussion",
+            "quote": "For the latter, the hue circle was divided into twelve slices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Polynomial and root-polynomial degree",
+        "value": 3,
+        "unit": "degree",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "in",
+            "value": "polynomial and root-polynomial colour correction",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we compared the performance of the above to the polynomial and root-polynomial colour correction methods up to degree of three.",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Experiments and Discussion",
+            "quote": "polynomial and root-polynomial colour correction methods up to degree of three.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LUT size",
+        "value": "13\u00d713\u00d713",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "tri-linear LUT interpolation",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The size of the LUT we used was 13\u00d713\u00d713.",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Experiments and Discussion",
+            "quote": "The size of the LUT we used was 13\u00d713\u00d713.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic SG reflectance count",
+        "value": 96,
+        "unit": "reflectances",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "X-rite SG colour chart",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The X-rite SG colour chart comprising 96 reflectances",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Synthetic data experiments",
+            "quote": "The X-rite SG colour chart comprising 96 reflectances",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic DC patch count",
+        "value": 180,
+        "unit": "patches",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "Macbeth DC chart",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "the Macbeth DC chart comprising 180 patches",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Synthetic data experiments",
+            "quote": "the Macbeth DC chart comprising 180 patches",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic SFU reflectance count",
+        "value": 1995,
+        "unit": "reflectances",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "Simon Fraser University reflectance dataset",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "the Simon Fraser University reflectance dataset comprising 1995 reflectances",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Synthetic data experiments",
+            "quote": "the Simon Fraser University reflectance dataset comprising 1995 reflectances",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real-camera colour-checker patch count",
+        "value": 96,
+        "unit": "patches",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "real data",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Photo Research PR-650 spectrophotometer was used to measure the XYZs of the 96 patches of the colour checker.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "Photo Research PR-650 spectrophotometer was used to measure the XYZs of the 96 patches of the colour checker.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real-camera image bit depth",
+        "value": 16,
+        "unit": "bit",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "real data",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "extract the 16-bit linear images",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "to extract the 16-bit linear images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Real-camera illumination",
+        "value": "D65 metamer",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "real data",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "which was illuminated by a D65 metamer",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "We placed the X-rite SG colour checker in a viewing box, which was illuminated by a D65 metamer",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "4.8; 3.2; 18",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 4.8 3.2 18",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "4.0; 2.7; 11",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, PCC,2",
+            "quote": "PCC,2 4.0 2.7 11",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.2; 2.2; 7.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, PCC,3",
+            "quote": "PCC,3 3.2 2.2 7.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.7; 1.9; 7.3",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, LUT",
+            "quote": "LUT 2.7 1.9 7.3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.8; 1.8; 8.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, RPCC,2",
+            "quote": "RPCC,2 2.8 1.8 8.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.6; 1.6; 8.1",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, RPCC,3",
+            "quote": "RPCC,3 2.6 1.6 8.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.8; 2.2; 14",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, HPPCC",
+            "quote": "HPPCC 3.8 2.2 14",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.5; 2.5; 10",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SG, HPPCC-ConL-6",
+            "quote": "HPPCC-ConL-6 3.5 2.5 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.9; 2.1; 14",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 3.9 2.1 14",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.1; 1.8; 10",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, PCC,2",
+            "quote": "PCC,2 3.1 1.8 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.4; 1.3; 7.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, PCC,3",
+            "quote": "PCC,3 2.4 1.3 7.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.8; 1.0; 6.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, LUT",
+            "quote": "LUT 1.8 1.0 6.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.4; 1.3; 8.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, RPCC,2",
+            "quote": "RPCC,2 2.4 1.3 8.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.2; 1.3; 7.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, RPCC,3",
+            "quote": "RPCC,3 2.2 1.3 7.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.8; 1.4; 10",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, HPPCC",
+            "quote": "HPPCC 2.8 1.4 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.5; 1.3; 8.2",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, DC, HPPCC-ConL-6",
+            "quote": "HPPCC-ConL-6 2.5 1.3 8.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.6; 1.4; 7.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 2.6 1.4 7.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.4; 1.4; 7.2",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, PCC,2",
+            "quote": "PCC,2 2.4 1.4 7.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.9; 1.2; 6.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, PCC,3",
+            "quote": "PCC,3 1.9 1.2 6.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.5; 1.0; 5.0",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, LUT",
+            "quote": "LUT 1.5 1.0 5.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.1; 1.2; 7.0",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, RPCC,2",
+            "quote": "RPCC,2 2.1 1.2 7.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.8; 1.2; 6.1",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, RPCC,3",
+            "quote": "RPCC,3 1.8 1.2 6.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.6; 1.8; 14",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, HPPCC",
+            "quote": "HPPCC 3.6 1.8 14",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.3; 1.3; 7.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Sony sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Sony, SFU, HPPCC-ConL-6",
+            "quote": "HPPCC-ConL-6 2.3 1.3 7.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "4.0; 3.6; 10",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 4.0 3.6 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.9; 2.4; 6.8",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, PCC,2",
+            "quote": "PCC,2 2.9 2.4 6.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.2; 1.6; 5.8",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, PCC,3",
+            "quote": "PCC,3 2.2 1.6 5.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.4; 2.7; 9.9",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, LUT",
+            "quote": "LUT 3.4 2.7 9.9",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.0; 2.3; 7.1",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, RPCC,2",
+            "quote": "RPCC,2 3.0 2.3 7.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.0; 1.6; 5.1",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, RPCC,3",
+            "quote": "RPCC,3 2.0 1.6 5.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "4.9; 2.7; 19",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, HPPCC",
+            "quote": "HPPCC 4.9 2.7 19",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.6; 1.7; 6.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic SG dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SG",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SG, HPPCC-CLSQ-6",
+            "quote": "HPPCC-CLSQ-6 2.6 1.7 6.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.6; 2.5; 10",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 3.6 2.5 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.9; 2.2; 8.6",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, PCC,2",
+            "quote": "PCC,2 2.9 2.2 8.6",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.1; 1.6; 6.3",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, PCC,3",
+            "quote": "PCC,3 2.1 1.6 6.3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.7; 1.7; 8.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, LUT",
+            "quote": "LUT 2.7 1.7 8.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.9; 1.8; 7.0",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, RPCC,2",
+            "quote": "RPCC,2 2.9 1.8 7.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.2; 1.4; 6.4",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, RPCC,3",
+            "quote": "RPCC,3 2.2 1.4 6.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "5.4; 3.4; 18",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, HPPCC",
+            "quote": "HPPCC 5.4 3.4 18",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.4; 1.6; 6.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic DC dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "DC",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 180,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, DC, HPPCC-CLSQ-6",
+            "quote": "HPPCC-CLSQ-6 2.4 1.6 6.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.5; 1.6; 7.3",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 2.5 1.6 7.3",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.2; 1.7; 5.7",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, PCC,2",
+            "quote": "PCC,2 2.2 1.7 5.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.9; 1.5; 5.0",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, PCC,3",
+            "quote": "PCC,3 1.9 1.5 5.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.0; 1.4; 5.2",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, LUT",
+            "quote": "LUT 2.0 1.4 5.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.0; 1.4; 5.5",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, RPCC,2",
+            "quote": "RPCC,2 2.0 1.4 5.5",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.9; 1.4; 5.0",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, RPCC,3",
+            "quote": "RPCC,3 1.9 1.4 5.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.3; 2.2; 9.2",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, HPPCC",
+            "quote": "HPPCC 3.3 2.2 9.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.9; 1.4; 5.2",
+        "unit": "\u0394E",
+        "condition": "Synthetic SFU dataset; Foveon sensor; CIELUV; leave-one-out cross-validation",
+        "dataset_ref": "SFU",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1995,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1, Foveon, SFU, HPPCC-CLSQ-6",
+            "quote": "HPPCC-CLSQ-6 1.9 1.4 5.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.5; 2.3; 5.1",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 2.5 2.3 5.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.1; 1.8; 4.8",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, PCC,2",
+            "quote": "PCC,2 2.1 1.8 4.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.7; 1.6; 3.1",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, PCC,3",
+            "quote": "PCC,3 1.7 1.6 3.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.7; 1.4; 4.4",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, LUT",
+            "quote": "LUT 1.7 1.4 4.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.9; 1.7; 4.0",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, RPCC,2",
+            "quote": "RPCC,2 1.9 1.7 4.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "1.6; 1.3; 3.4",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, RPCC,3",
+            "quote": "RPCC,3 1.6 1.3 3.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.5; 2.1; 6.0",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, HPPCC",
+            "quote": "HPPCC 2.5 2.1 6.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "2.0; 1.7; 4.2",
+        "unit": "\u0394E",
+        "condition": "Nikon D70 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Nikon D70",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Nikon D70, HPPCC-CLSQ-6",
+            "quote": "HPPCC-CLSQ-6 2.0 1.7 4.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "5.2; 4.0; 16",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, PCC,1 (LCC)",
+            "quote": "PCC,1 (LCC) 5.2 4.0 16",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.9; 3.2; 9.4",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, PCC,2",
+            "quote": "PCC,2 3.9 3.2 9.4",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.1; 2.3; 7.0",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, PCC,3",
+            "quote": "PCC,3 3.1 2.3 7.0",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "4.3; 3.3; 12",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, LUT",
+            "quote": "LUT 4.3 3.3 12",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.8; 2.8; 8.7",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, RPCC,2",
+            "quote": "RPCC,2 3.8 2.8 8.7",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.2; 2.4; 9.1",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, RPCC,3",
+            "quote": "RPCC,3 3.2 2.4 9.1",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "5.0; 3.2; 17",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, HPPCC",
+            "quote": "HPPCC 5.0 3.2 17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "mean/median/95 percentile \u0394E",
+        "value": "3.7; 2.5; 10",
+        "unit": "\u0394E",
+        "condition": "Sigma SD15 real camera dataset; CIELUV; validation/evaluation as described for synthetic data",
+        "dataset_ref": "Sigma SD15",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 96,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2, Sigma SD15, HPPCC-CLSQ-6",
+            "quote": "HPPCC-CLSQ-6 3.7 2.5 10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "HPPCC-CLSQ-6",
+        "method_b": "linear colour correction (LCC)",
+        "metric": "\u0394E",
+        "outcome": "HPPCC-CLSQ-6 always performs better than LCC in the synthetic results.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Experiments and Discussion",
+            "quote": "We can see that HPPCC-CLSQ-6 always performs better than the linear colour correction (LCC) and the original HPPCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC-CLSQ-6",
+        "method_b": "original HPPCC",
+        "metric": "\u0394E",
+        "outcome": "HPPCC-CLSQ-6 always performs better than the original HPPCC in the synthetic and real-camera results.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Experiments and Discussion",
+            "quote": "We can see that HPPCC-CLSQ-6 always performs better than the linear colour correction (LCC) and the original HPPCC.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "HPPCC-CLSQ-6 is always better than the linear colour correction as well as the original HPPCC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC-CLSQ-6",
+        "method_b": "root-polynomial colour correction (RPCC)",
+        "metric": "\u0394E",
+        "outcome": "HPPCC-CLSQ-6 produces results in most cases comparable to RPCC for synthetic data and comparable performance to the remaining methods including RPCC for real data.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Experiments and Discussion",
+            "quote": "The above results also show that the results of our new method are in most cases comparable to the state-of-art root-polynomial colour correction (RPCC).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "It also provides a comparable performance to the remaining methods including root-polynomial colour correction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC-CLSQ-6",
+        "method_b": "high order polynomial colour correction or 3-D LUT",
+        "metric": "\u0394E",
+        "outcome": "HPPCC-CLSQ-6 produces slightly higher error for some high-order polynomial or 3-D LUT methods.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Experiments and Discussion",
+            "quote": "It is true that our new method produces slightly higher error for some high order polynomial (PCC) or the 3-D LUT method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "HPPCC-CLSQ-6",
+        "method_b": "HPPCC-CLSQ with fewer partitions",
+        "metric": "\u0394E",
+        "outcome": "The error trends usually level off after around six hue partitions; six partitions were selected for further comparisons.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "From Figs 2 to 4, we can also see that the error trends usually level off after around six hue partitions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The method label in Table 1 is HPPCC-ConL-6 for the Sony rows, whereas the text and Foveon rows identify the method as HPPCC-CLSQ-6.",
+        "evidence_a": {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Table 1, Sony rows",
+          "quote": "HPPCC-ConL-6 3.5 2.5 10",
+          "quote_kind": "table_cell"
+        },
+        "evidence_b": {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Table 1, Foveon rows",
+          "quote": "HPPCC-CLSQ-6 2.6 1.7 6.7",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera light source and the illuminant to which sensor and observer responses are related are known and spectrally identical.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "With the assumption that the light source and the illuminant to which the sensor and observer responses are related are known and indeed are the same",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "RGB colour responses are white-balanced by division by the respective colour response of the perfect diffuser.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Method",
+            "quote": "each RGB response has been divided by the respective colour response of the perfect diffuser denoted as w = (RN,GN,BN).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A hue-plane reflection can be characterized as a mixture of a neutral reflection and a chromatic-surface reflection.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation model",
+            "quote": "an object or a surface has a reflection which entirely (or at least approximately) can be characterized by a mixture of a neutral reflection",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For the original transform construction, the matrix containing the measured XYZ boundary and neutral samples is 3 by 3 and invertible.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Eq. (1) definition",
+            "quote": "The first matrix in Eq. 1 is 3 by 3 and invertible",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For synthetic experiments, reflectance, illuminant and sensor-sensitivity spectra are sampled every 10nm from 400nm to 700nm.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "The re\ufb02ectance, illuminant and sensor sensitivity spectra were sampled every 10nm from 400nm to 700nm.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Synthetic model evaluation uses leave-one-out cross-validation, with each model fitted using all but one sample and tested on the omitted sample.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "we built a model from all but one sample, which is later used for testing. This is repeated n times",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The real-camera experiment uses an X-rite SG colour checker illuminated by a D65 metamer, with Nikon D70 and Sigma SD15 cameras in RAW capture mode.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "We placed the X-rite SG colour checker in a viewing box, which was illuminated by a D65 metamer",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "The scene containing the colour checker was imaged with both cameras set to RAW image capture mode.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Exposure and shading scaling",
+        "behavior": "The 3 by 3 matrix method maps camera-response scalings to the same scalings in the observer response; HPPCC is stated to combine white-point preservation with exposure independence.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "scalings of reflectances recorded by the camera device are mapped to the exact same scalings of the reflectances matched by the observer",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The 3 by 3 matrix method is inherently exposure and shading independent",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "White point preservation",
+        "behavior": "The normalized adopted camera white point is mapped directly to the adapted colorimetric white point; the constrained formulation enforces equal neutral responses across transforms.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "the normalized adopted white point in camera response is mapped directly to the adapted white point in colorimetric response",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (6)",
+            "quote": "wTt1 = wTt2 = ... = wTtK",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "property": "Hue-plane preservation",
+        "behavior": "The mapping preserves the stated linear relations for mixtures of neutral and chromatic-surface responses for all mixture scalars under the hue-plane-preserving model.",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation model equation",
+            "quote": "the mapping f (Crgb(kw,kd)) = Cxyz(kw,kd) for all kw and kd",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "property": "Boundary continuity",
+        "behavior": "Adjacent hue-region transforms are constrained to agree at each boundary, enforcing C0 continuity.",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Constraints preceding Eq. (6)",
+            "quote": "we need to enforce C0 continuity at the boundaries of the hue regions.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (6)",
+            "quote": "qT k tk = qT k tk+1 k = 1,...,K \u22121",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "The light source is unknown or spectrally different from the reference illuminant.",
+        "effect": "The resulting estimation can have significant inaccuracy; this case is not considered in the paper.",
+        "detection_signal": null,
+        "mitigation": "Use the assumption that the light source and reference illuminant are known and the same.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Often the light source under which the camera images are taken (i.e. \ufb02ash light, daylight etc.) is unknown and thus could be differing spectrally",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "this difficulty can be ruled out and thus not considered here.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "A single 3 by 3 matrix is used to map multiple hue planes.",
+        "effect": "Only two different hue planes can be mapped with guaranteed zero error, limiting matrix-mapping accuracy.",
+        "detection_signal": null,
+        "mitigation": "Use multiple locally applied transforms in hue-defined subregions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 2,
+            "locator": "Hue plane preservation discussion",
+            "quote": "But only two different hue planes can be mapped with a guarantee of zero error, limiting the matrix mapping accuracy.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Original HPPCC chromatic boundary colors are selected by the user.",
+        "effect": "The user might choose poorly, and the original method is not open to optimization.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the selection of chromatic colors was a user de\ufb01ned choice (and the user might choose poorly) and the method as formed was not open to optimization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Foveon sensor responses are very much desaturated.",
+        "effect": "Desaturated samples close to the achromatic centre pose a problem for HPPCC because selecting appropriate samples for each hue partition is more difficult.",
+        "detection_signal": "Responses are described as very much desaturated and relatively close to the achromatic centre.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 5,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "The desaturated samples that are relatively close to the achromatic centre pose a problem for the HPPCC method",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The original HPPCC is applied to the SFU dataset.",
+        "effect": "Its result is worse because only 12+1 = 13 reflectances are used to calculate the colour-correction transform.",
+        "detection_signal": "The authors identify the SFU result as exposing use of only 12+1 = 13 reflectances.",
+        "mitigation": "The new method enforces use of all dataset samples in the model fit.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "this method was using only a small number of re\ufb02ectances of this very large dataset (in fact 12+1 = 13)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "Our new method improves on this by enforcing all dataset samples to be used in the model \ufb01t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "High-order polynomial and 3-D LUT methods are used instead of the proposed method.",
+        "effect": "They can have lower error in some cases, but the authors state that they lack exposure invariance and hue-plane preservation.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 5,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "our new method produces slightly higher error for some high order polynomial (PCC) or the 3-D LUT method.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "22",
+            "page_pdf": 5,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "These include the lack of exposure invariance and the lack of hue plane preservation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "A hue plane is a geometrical half-plane defined by the neutral axis and a chromatic colour.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "A hue plane is a geometrical half-plane defined by the neutral axis and a chromatic colour.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The constrained formulation enforces agreement between adjacent transforms at hue-region boundaries and equal neutral responses across all transforms.",
+        "conditions": [
+          {
+            "variable": "region boundary",
+            "operator": "=",
+            "value": null,
+            "free_text": "Adjacent hue regions"
+          },
+          {
+            "variable": "neutral response",
+            "operator": "=",
+            "value": null,
+            "free_text": "All hue-region transforms"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (6)",
+            "quote": "qT k tk = qT k tk+1 k = 1,...,K \u22121",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (6)",
+            "quote": "wTt1 = wTt2 = ... = wTtK",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "boundary_output(k, t_k) = boundary_output(k, t_{k+1}) AND neutral_output(w,t_1)=...=neutral_output(w,t_K)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "The HPPCC-CLSQ optimization is a least-squares objective constrained by CT = 0.",
+        "conditions": [],
+        "payload": {
+          "value": "CT = 0",
+          "unit": null,
+          "comparator": "subject to"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (9)",
+            "quote": "subject to",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "20",
+            "page_pdf": 3,
+            "locator": "Eq. (9)",
+            "quote": "CT = 0.",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "minimize_T norm(A T - X) subject_to C T = 0"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "procedure_hint",
+        "statement": "The error trends usually level off after around six hue partitions, and six partitions were selected for further comparisons.",
+        "conditions": [
+          {
+            "variable": "number of hue partitions",
+            "operator": "approximately",
+            "value": "six",
+            "free_text": "Synthetic datasets and two sensor sets"
+          }
+        ],
+        "payload": {
+          "value": "six",
+          "unit": null,
+          "comparator": "selected"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Hue-partition selection",
+            "quote": "the error trends usually level off after around six hue partitions.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Hue-partition selection",
+            "quote": "This is why we have chosen this number of hue partitions for further comparisons with the prior art algorithms.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "partition_count = 6 for further comparisons"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "In the synthetic experiments, HPPCC-CLSQ-6 always performs better than linear colour correction and original HPPCC according to the reported error statistics.",
+        "conditions": [
+          {
+            "variable": "evaluation",
+            "operator": "=",
+            "value": "synthetic experiments",
+            "free_text": "Three reflectance datasets and two sensor sets; mean, median and 95 percentile \u0394E"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "lower for HPPCC-CLSQ-6"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 4,
+            "locator": "Synthetic data experiments",
+            "quote": "We can see that HPPCC-CLSQ-6 always performs better than the linear colour correction (LCC) and the original HPPCC.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "error(HPPCC-CLSQ-6) < error(LCC) AND error(HPPCC-CLSQ-6) < error(HPPCC)"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "In the real-camera experiments, HPPCC-CLSQ-6 is always better than linear colour correction and original HPPCC.",
+        "conditions": [
+          {
+            "variable": "cameras",
+            "operator": "=",
+            "value": "Nikon D70 and Sigma SD15",
+            "free_text": "Real-camera datasets; reported mean, median and 95 percentile \u0394E"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "lower for HPPCC-CLSQ-6"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Real data experiments",
+            "quote": "HPPCC-CLSQ-6 is always better than the linear colour correction",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "error(HPPCC-CLSQ-6) < error(LCC) AND error(HPPCC-CLSQ-6) < error(HPPCC)"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "empirical_result",
+        "statement": "HPPCC-CLSQ-6 produces results in most cases comparable to root-polynomial colour correction.",
+        "conditions": [
+          {
+            "variable": "evaluation",
+            "operator": "=",
+            "value": "synthetic experiments",
+            "free_text": "Reported \u0394E comparisons"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "comparable"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 5,
+            "locator": "Synthetic data experiments discussion",
+            "quote": "results of our new method are in most cases comparable to the state-of-art root-polynomial colour correction (RPCC).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "performance(HPPCC-CLSQ-6) approximately comparable_to performance(RPCC)"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "mathematical_property",
+        "statement": "The 3 by 3 matrix method is exposure and shading independent.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The 3 by 3 matrix method is inherently exposure and shading independent",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "map(k C_rgb) = k map(C_rgb)"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "empirical_result",
+        "statement": "The method provides results comparable to state-of-art root-polynomial colour correction.",
+        "conditions": [
+          {
+            "variable": "evaluation",
+            "operator": "=",
+            "value": "tested cameras and datasets",
+            "free_text": "Conclusion statement"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "comparable"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "It provides results that are comparable to state-of-art root-polynomial colour correction.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "performance(HPPCC-CLSQ) approximately comparable_to performance(RPCC)"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "empirical_result",
+        "statement": "The method provides significant improvement over linear colour correction for all tested cameras and datasets.",
+        "conditions": [
+          {
+            "variable": "cameras and datasets",
+            "operator": "=",
+            "value": null,
+            "free_text": "All tested cameras and datasets"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "significant improvement"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "it provides signi\ufb01cant improvement over linear colour correction for all tested cameras and datasets.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "improvement(HPPCC-CLSQ, LCC) for_all tested_cameras_and_datasets"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim defines a hue plane, and no vocabulary id describes colour-space geometry.",
+        "confidence": 0.9
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns boundary continuity and neutral-response constraints in a transform fit, and no vocabulary id covers this.",
+        "confidence": 0.8
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim is a constrained least-squares formulation (CT = 0), and no vocabulary id represents an optimization constraint.",
+        "confidence": 0.8
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns a hue-partition count of six, and the closed vocabulary has no partition-count id.",
+        "confidence": 0.8
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim compares synthetic CIELUV error statistics, and the closed vocabulary only holds CIEDE2000 and CIE76 metrics.",
+        "confidence": 0.7
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim compares real-camera CIELUV error statistics, and the closed vocabulary has no CIELUV metric.",
+        "confidence": 0.7
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim compares performance with root-polynomial correction, and no vocabulary id covers this comparison.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns exposure and shading scaling invariance, and no vocabulary id represents this property.",
+        "confidence": 0.7
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The conclusion on comparability with root-polynomial correction has no matching vocabulary id.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The conclusion on significant improvement over linear correction has no matching vocabulary id.",
+        "confidence": 0.6
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "hue_partition_count",
+        "kind": "variable",
+        "unit": "partitions",
+        "rationale": "The source varies and selects the number of hue partitions (1 to 10, with six selected), and no closed-vocabulary id covers this."
+      },
+      {
+        "name": "cieluv_delta_e_mean",
+        "kind": "metric",
+        "unit": "delta_e_cieluv",
+        "rationale": "The source reports mean CIELUV colour difference, which is distinct from the CIEDE2000 and CIE76 metrics in the list."
+      },
+      {
+        "name": "cieluv_delta_e_median",
+        "kind": "metric",
+        "unit": "delta_e_cieluv",
+        "rationale": "The source reports median CIELUV colour difference, and the closed list has no CIELUV metric."
+      },
+      {
+        "name": "cieluv_delta_e_p95",
+        "kind": "metric",
+        "unit": "delta_e_cieluv",
+        "rationale": "The source reports 95th percentile CIELUV colour difference, which differs from the CIEDE2000 p95 id in the list."
+      },
+      {
+        "name": "reflectance_sample_count",
+        "kind": "variable",
+        "unit": "samples",
+        "rationale": "The source uses dataset sample counts (96, 180, 1995, and n for leave-one-out), and no closed-vocabulary id covers this."
+      },
+      {
+        "name": "cv_fold_count",
+        "kind": "variable",
+        "unit": "folds",
+        "rationale": "The source uses leave-one-out cross-validation with n repetitions, and the closed list has no fold-count id."
+      },
+      {
+        "name": "colour_correction_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source compares HPPCC, HPPCC-CLSQ, LCC, RPCC, PCC and 3D LUT methods, and the closed list has no method id."
+      },
+      {
+        "name": "dark_frame_subtracted",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source subtracts dark frames from average camera responses, and no closed-vocabulary id records this step."
+      }
+    ],
+    "operational_summary": "Conference paper (method and benchmark) proposes HPPCC-CLSQ, a hue-plane preserving colour correction using constrained least squares. It fits piecewise 3x3 transforms over hue subsets with C0 continuity at boundaries and equal neutral mapping. Stated assumptions include a known, identical illuminant, white-balanced RGB responses, and leave-one-out cross-validation. Synthetic datasets contain 1995 (SFU), 180 (DC) and 96 (SG) reflectances. Real data are Nikon D70 and Sigma SD15 captures of a 96-patch X-rite SG checker under a D65 metamer, with dark-frame subtraction. Six hue partitions were selected for comparison. The paper reports CIELUV error statistics stating that HPPCC-CLSQ-6 beats LCC and original HPPCC, is comparable to RPCC, and is slightly worse than some high-order PCC or 3D LUT methods. Stated limitations include unknown illuminants, the two-hue-plane limit of a single 3x3 matrix, and difficulty with desaturated Foveon samples. A table label inconsistency (HPPCC-ConL-6 versus HPPCC-CLSQ-6) is noted. No vocabulary ids match the claims, so links are null."
+  }
+}

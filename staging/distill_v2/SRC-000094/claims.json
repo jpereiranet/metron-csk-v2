@@ -1,0 +1,213 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-01034",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Dark current varies with temperature, exposure time, and ISO setting.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Measure pixel dark counts versus temperature, exposure time, ISO; observe dependence"
+    },
+    "locator": "p. 1, Abstract",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-01035",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Dark current increases in successive images taken in a series (per-frame increase).",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Acquire N sequential dark frames and confirm median pixel counts increase with frame index"
+    },
+    "locator": "p. 1, Introduction",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-01036",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Internal sensor temperature can increase more than external enclosure temperature during sequences, explaining increased dark current.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compare sensor dark count changes versus measured external temperature; infer larger internal temperature rise"
+    },
+    "locator": "p. 4, Discussion below Fig. 3",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-01037",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "procedure_hint",
+    "canonical_lang": "en",
+    "statement": "Hot pixels can be identified by comparing a pixel to its neighbors via a weighted 3\u00d73 sum (hotpix) and ranking the results.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute hotpix via Eq.(1), sort, choose top-n"
+    },
+    "locator": "p. 5, Sec. 3 opening",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-01038",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "convention",
+    "canonical_lang": "en",
+    "statement": "Per-pixel dark response can be modeled as a quadratic function of the chip dark-current indicator Dind: hotpix(x,y) = a\u00b7Dind^2 + b\u00b7Dind + c.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Fit per-pixel data to quadratic in Dind to obtain a,b,c"
+    },
+    "locator": "p. 5, Equation (2)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-01039",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Computed dark-frame subtraction using hot-pixel-based coefficients reduces image histogram standard deviation compared to uncorrected images and to individual dark-frame subtraction; similar or better than averaged master frame.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_models",
+          "operator": "in",
+          "value": "Canon EOS-20D, Canon PowerShot SD1000 (examples shown)",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Compute coefficients, generate computed dark frame for image Dind, subtract, compare histogram stddev"
+    },
+    "locator": "p. 6, Fig. 10 discussion",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-01040",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Across seven cameras analyzed, computed-frame corrections show a 40% to 72% decrease in amount of noise compared to originals.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_count",
+          "operator": "==",
+          "value": 7,
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "40 to 72%",
+        "unit": "percent",
+        "comparator": null
+      },
+      "predicate_sketch": "Apply computed correction across dataset of seven cameras and compute % noise decrease"
+    },
+    "locator": "p. 10, Summary section",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-01041",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "precondition",
+    "canonical_lang": "en",
+    "statement": "RAW (uncompressed, unprocessed) images are required to accurately study dark noise in consumer cameras; JPEG compression and camera processing obscure dark-noise signal.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Acquire RAW images or use CHDK to avoid JPEG/compression"
+    },
+    "locator": "p. 1, End of Introduction",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-01042",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "For the Canon PowerShot SD1000, pixel saturation level is 1023 counts.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_model",
+          "operator": "==",
+          "value": "Canon PowerShot SD1000",
+          "free_text": null
+        }
+      ],
+      "payload": {
+        "value": "1023",
+        "unit": "counts",
+        "comparator": null
+      },
+      "predicate_sketch": "Observe saturation of pixel values near 1023 counts for SD1000 exposures"
+    },
+    "locator": "p. 4, Discussion of Fig. 5",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-01043",
+    "chunk_id": "CHK-SRC-000094-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Example per-pixel weighting used: center=1, corner neighbors=\u22120.05, adjacent neighbors=\u22120.2.",
+    "formal": {
+      "conditions": [],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "Use specified weights in Eq.(1) when computing hotpix"
+    },
+    "locator": "p. 5, Sec. 3 paragraph after Eq. (1)",
+    "verification_level": "pending_visual_check"
+  }
+]

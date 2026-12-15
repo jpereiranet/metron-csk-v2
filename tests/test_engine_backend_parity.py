@@ -215,6 +215,7 @@ def test_distilled_k4_bundle_publishes_to_staging_and_stays_out_of_production(pg
         ClaimIdRegistry.load(ROOT / "knowledge" / "registries" / "claim_ids.json"),
         release_id="2026.12.15-k4-test",
         source_ids=["SRC-000003", "SRC-000006"],
+        claim_policy="all",
     )
     assert rep.documents == 2 and rep.claims > 0
     with psycopg.connect(pg_dsn, autocommit=True) as conn:

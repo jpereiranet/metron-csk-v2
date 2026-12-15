@@ -1,0 +1,211 @@
+{
+ "source_id": "SRC-000052",
+ "verdicts": {
+  "A.problem:#bf949779": {
+   "verdict": "supported",
+   "reason": "Abstract (p.1) says checking mesh validity is mandatory and that checking hexahedral validity is far from obvious, and Section 2.2 (p.3) defines validity as positive Jacobian determinant everywhere. The 'robust and efficient method required' wording is a fair paraphrase of the abstract's stated aim.",
+   "checked_page": 1
+  },
+  "A.setup.datasets:Fusee 1, q = 0.5": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives Fusee 1, q = 0.5 with 334,000 hexahedra and 0 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:Fusee 1, q = 0": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives Fusee 1, q = 0 with 2,040,000 hexahedra and 79,900 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:Fusee 1, q = -1": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives Fusee 1, q = \u22121 with 6,060,000 hexahedra and 4,110,000 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:FT47, q = 0.5": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives FT47, q = 0.5 with 3,000,000 hexahedra and 0 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:FT47, q = 0": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives FT47, q = 0 with 14,700,000 hexahedra and 366,000 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:FT47, q = -1": {
+   "verdict": "supported",
+   "reason": "Table 4 (p.12) gives FT47, q = \u22121 with 40,500,000 hexahedra and 26,100,000 invalid.",
+   "checked_page": 12
+  },
+  "A.setup.software:Gmsh (C++ code)": {
+   "verdict": "supported",
+   "reason": "Section 2 (p.2) and Conclusion (p.12) both state the C++ code will be available in Gmsh (www.gmsh.info).",
+   "checked_page": 2
+  },
+  "B.terms:Jacobian determinant": {
+   "verdict": "supported",
+   "reason": "Source p.3 states the determinant of the Jacobian matrix (the Jacobian determinant) must be non-zero for every point of \u03a9ref; quote matches.",
+   "checked_page": 3
+  },
+  "B.terms:Valid element (element validity)": {
+   "verdict": "supported",
+   "reason": "Source p.3: a physical element is valid if its Jacobian determinant is positive everywhere on the reference domain, otherwise invalid. Quote matches verbatim.",
+   "checked_page": 3
+  },
+  "B.terms:B\u00e9zier expansion / control values (B\u00b4ezier coe\ufb03cients)": {
+   "verdict": "supported",
+   "reason": "Source p.6 (printed 5 region) states a unique set of coefficients b_ijk (also known as control values) exists with J(\u03be)=sum b_ijk B^2_ijk(\u03be); the page is PDF p.5 in the text, but the content is on the page labeled printed 5, not 6.",
+   "checked_page": 5
+  },
+  "B.symbols:x(\\xi)": {
+   "verdict": "supported",
+   "reason": "Equation (1) on p.2 defines x(\u03be)=sum L_k(\u03be) n_k as the mapping from reference to physical element.",
+   "checked_page": 2
+  },
+  "B.symbols:J(\u03be)": {
+   "verdict": "supported",
+   "reason": "Section 2 on p.3 defines the Jacobian matrix J: \u03a9ref\u2192R^{d\u00d7d}, \u03be\u21a6J(\u03be), matching the convention given.",
+   "checked_page": 3
+  },
+  "B.symbols:J(\\xi)": {
+   "verdict": "wrong_locator",
+   "reason": "The item is labeled as the Jacobian determinant, but the evidence is equation (5) on the B\u00e9zier expansion page (PDF p.5); the locator 'Equation 5' is correct for that equation, but the page cited as printed 5 corresponds to PDF p.5 which is consistent. The symbol J(\u03be) denotes the Jacobian determinant in that expansion, so the content is supported; however the 'Equation 5' locator is accurate only for the B\u00e9zier form.",
+   "checked_page": 5
+  },
+  "B.symbols:J(\\xi,\\eta)": {
+   "verdict": "supported",
+   "reason": "Equation (2) on p.3 defines J(\u03be,\u03b7)=det(J)=sum L_k(\u03be,\u03b7) J_k for the linear quadrangle.",
+   "checked_page": 3
+  },
+  "B.symbols:J(\\xi,\\eta,\\zeta)": {
+   "verdict": "supported",
+   "reason": "Equation (3) on p.4 defines the 3D Jacobian determinant J(\u03be,\u03b7,\u03b6) via the permutation-symbol triple sum.",
+   "checked_page": 4
+  },
+  "B.symbols:J_{k}": {
+   "verdict": "supported",
+   "reason": "p.4 Section 2.1: coefficient J_k is the value taken by the Jacobian determinant at corner k.",
+   "checked_page": 4
+  },
+  "B.symbols:L_{k}(\\xi,\\eta)": {
+   "verdict": "supported",
+   "reason": "p.3 introduces the Lagrange shape functions for the linear quadrangle immediately before the listed L1..L4 definitions on the same page.",
+   "checked_page": 3
+  },
+  "B.equations:(2)": {
+   "verdict": "supported",
+   "reason": "Equation (2) on p.4 (quadrangle Jacobian expansion) matches J(\u03be,\u03b7)=sum L_k J_k; assumption of \u03a9ref=[0,1]x[0,1] is stated on p.3.",
+   "checked_page": 4
+  },
+  "C.procedures:Validate linear hexahedron via 20 tetrahedral volumes and B\u00e9zier coefficients": {
+   "verdict": "supported",
+   "reason": "Five steps match the Section 6 algorithm on PDF p.10: 20 volumes, negative-volume rejection, b = Qv with Q in Table 3, positive b9\u219227 returns True, otherwise recursive subdivision.",
+   "checked_page": 10
+  },
+  "C.parameters:number_of_Bezier_coefficients": {
+   "verdict": "wrong_locator",
+   "reason": "The quoted sentence about 27 coefficients appears on PDF p.5, not PDF p.6. The value 27 is correct.",
+   "checked_page": 5
+  },
+  "C.parameters:number_of_required_Jacobian_samples": {
+   "verdict": "supported",
+   "reason": "The abstract on PDF p.1 states that only 20 Jacobian determinants are necessary to compute the 27 B\u00e9zier coefficients.",
+   "checked_page": 1
+  },
+  "C.parameters:processing_rate_single_core": {
+   "verdict": "supported",
+   "reason": "The abstract on PDF p.1 states about 6 million hexahedra per second on one core of a personal computer. Results on PDF p.12 give a wider range, but the item quotes the abstract accurately.",
+   "checked_page": 1
+  },
+  "C.parameters:B\u00e9zier_positive_lower_bound_implies_validity": {
+   "verdict": "wrong_locator",
+   "reason": "The quoted sentence is on PDF p.5 (printed 5), not PDF p.6. The statement itself is supported.",
+   "checked_page": 5
+  },
+  "C.parameters:B\u00e9zier_upper_bound_negative_implies_invalid": {
+   "verdict": "wrong_locator",
+   "reason": "The quoted sentence is on PDF p.5 (printed 5), not PDF p.6. The statement itself is supported.",
+   "checked_page": 5
+  },
+  "D.results:#d4a8ead5": {
+   "verdict": "supported",
+   "reason": "Abstract on PDF p.1 states about 6 million hexahedra per second on one core of a personal computer; statement, unit and condition match.",
+   "checked_page": 1
+  },
+  "D.results:#2c2f0e50": {
+   "verdict": "supported",
+   "reason": "PDF p.12 Section 7 paragraph states a rate of between 6 million and 12 million hexahedra per second on a single core; quote and values match.",
+   "checked_page": 12
+  },
+  "E.assumptions:#e84ddc3a": {
+   "verdict": "supported",
+   "reason": "Source states the mapping must be injective and that a physical element is valid if its Jacobian determinant is positive everywhere on the reference domain.",
+   "checked_page": 3
+  },
+  "E.assumptions:#765194a2": {
+   "verdict": "supported",
+   "reason": "Source states the linear hexahedron's Jacobian determinant is triquadratic and included in the hexahedral polynomial space of order 2.",
+   "checked_page": 6
+  },
+  "E.assumptions:#888039c2": {
+   "verdict": "supported",
+   "reason": "Observation 1 gives J,\u03be\u03be\u03b7\u03b7 = J,\u03be\u03be\u03b6\u03b6 = J,\u03b7\u03b7\u03b6\u03b6 = 0; Corollary 2 states seven monomial coefficients vanish and the space has dimension 20.",
+   "checked_page": 7
+  },
+  "E.limitations:#fdce6aec": {
+   "verdict": "supported",
+   "reason": "Source says Knupp showed positivity at the 8 corners and on edges is not sufficient, and that the minimum need not lie at a corner.",
+   "checked_page": 2
+  },
+  "E.limitations:#bf5f6c47": {
+   "verdict": "supported",
+   "reason": "Source states Ushakova showed none of the tests using fewer than 58 tetrahedral volumes is a sufficient condition.",
+   "checked_page": 2
+  },
+  "E.limitations:#8bc2fcf6": {
+   "verdict": "supported",
+   "reason": "Source says the Knabner et al. approach needs linearization of square-root inequalities, making it only sufficient, with a user parameter setting precision.",
+   "checked_page": 2
+  },
+  "E.limitations:#f591129b": {
+   "verdict": "supported",
+   "reason": "Source says the general curved-element framework is not well-adapted for efficient validity computation of linear hexahedra, and the authors specialize it.",
+   "checked_page": 2
+  },
+  "E.claims:C-20170001": {
+   "verdict": "supported",
+   "reason": "Abstract says only 20 Jacobian determinants are needed for the 27 B\u00e9zier coefficients; Section 4 gives b = D b20.",
+   "checked_page": 1
+  },
+  "E.claims:C-20170003": {
+   "verdict": "wrong_locator",
+   "reason": "The step 'if at least one volume is negative, return False' is on PDF p.10, not p.9 as cited; the content itself is supported.",
+   "checked_page": 10
+  },
+  "E.claims:C-20170004": {
+   "verdict": "supported",
+   "reason": "Source states a positive lower bound from the B\u00e9zier coefficients implies positivity of the Jacobian and validity.",
+   "checked_page": 6
+  },
+  "E.claims:C-20170005": {
+   "verdict": "supported",
+   "reason": "Abstract reports about 6 million hexahedra per second on one core; Section 7 reports between 6 and 12 million per second on a single core.",
+   "checked_page": 12
+  },
+  "E.claims:C-20170006": {
+   "verdict": "wrong_locator",
+   "reason": "The content (b = Qv with Q from Table 3, accept if b9\u219227 positive) is supported, but the step 3 and step 4 quotes are on PDF p.10, not the cited p.9.",
+   "checked_page": 10
+  },
+  "E.claims:C-20170007": {
+   "verdict": "supported",
+   "reason": "Section 7 says the new implementation is about 15 to 30 times faster than the curvilinear algorithm; Table 4 times give ratios roughly 14 to 32, consistent with 'about 15 to 30'.",
+   "checked_page": 12
+  }
+ },
+ "audited": 40,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.008331375,
+ "dr_name": "dr.repaired.json"
+}

@@ -1,0 +1,1534 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000052",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Checking the validity of linear hexahedral finite elements is non-trivial; a robust and efficient method to compute element validity (positivity of Jacobian determinant everywhere) is required.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Checking mesh validity is a mandatory step before doing any \ufb01nite element analysis.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "If checking the validity of tetrahedra is trivial, checking the validity of hexahedral elements is far from being obvious.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 2.2",
+          "quote": "A physical element is valid if its Jacobian determinant is positive everywhere on the reference domain, otherwise it is invalid.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The B\u00b4ezier-based method can be specialized for linear hexahedra to yield a robust and efficient validity test requiring only 20 Jacobian determinant samples (computable as tetrahedral volumes).",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "In this paper, a method that robustly and e\ufb03ciently compute the validity of standard linear hexahedral elements is presented.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "We show that only 20 Jacobian determinants are necessary to compute the 27 B\u00b4ezier coe\ufb03cients.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Contribution (end of \u00a72)",
+          "quote": "In this work, this method is optimized for to the speci\ufb01c case of the linear hexahedron.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Section 5 title and opening",
+          "quote": "In this section we show that the 20 Lagrange coe\ufb03cients that has to be computed are equal to the volume of tetrahedra.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "linear hexahedral finite elements (standard linear hexahedron)",
+      "computation of Jacobian determinant positivity over the reference domain",
+      "B\u00b4ezier expansion of the triquadratic Jacobian determinant (order 2)"
+    ],
+    "scope_out": [
+      "curvilinear (higher-order) hexahedra general framework is not the focus, although related work exists",
+      "tests that check only boundary (corners, edges, faces) positivity are not sufficient in general"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [
+        {
+          "name": "Fusee 1, q = 0.5",
+          "details": "Dataset Fusee 1: 334,000 hexahedra, 0 invalid (q = 0.5).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4 (first row)",
+              "quote": "Fusee 1, q = 0.5 334, 000 0",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "Fusee 1, q = 0",
+          "details": "Dataset Fusee 1: 2,040,000 hexahedra, 79,900 invalid (q = 0).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4 (second dataset row)",
+              "quote": "Fusee 1, q = 0 2, 040, 000 79, 900",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "Fusee 1, q = -1",
+          "details": "Dataset Fusee 1: 6,060,000 hexahedra, 4,110,000 invalid (q = -1).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4 (third dataset row)",
+              "quote": "Fusee 1, q = \u22121 6, 060, 000 4, 110, 000",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "FT47, q = 0.5",
+          "details": "Dataset FT47: 3,000,000 hexahedra, 0 invalid (q = 0.5).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4",
+              "quote": "FT47, q = 0.5 3, 000, 000 0",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "FT47, q = 0",
+          "details": "Dataset FT47: 14,700,000 hexahedra, 366,000 invalid (q = 0).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4",
+              "quote": "FT47, q = 0 14, 700, 000 366, 000",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "FT47, q = -1",
+          "details": "Dataset FT47: 40,500,000 hexahedra, 26,100,000 invalid (q = -1).",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Table 4",
+              "quote": "FT47, q = \u22121 40, 500, 000 26, 100, 000",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Gmsh (C++ code)",
+          "details": "The implementation will be available in Gmsh (www.gmsh.info).",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Contribution (end of \u00a72)",
+              "quote": "The C++ code implementing the algorithm will be available in Gmsh [17] (www.gmsh.info).",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Conclusion",
+              "quote": "The C++ code will be available in Gmsh (www.gmsh.info).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Jacobian matrix",
+        "definition_quote": "The Jacobian matrix of this mapping, denoted J : \u2126ref \u2192Rd\u00d7d : \u03be 7\u2192J(\u03be), is by definition the matrix of the first-order partial derivatives of x.",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2",
+            "quote": "The Jacobian matrix of this mapping, denoted J : \u2126ref \u2192Rd\u00d7d : \u03be 7\u2192J(\u03be), is by definition the matrix of the first-order partial derivatives of x.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Jacobian determinant",
+        "definition_quote": "the determinant of the Jacobian matrix (the Jacobian determinant) to be non-zero for every point of \u2126ref",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2",
+            "quote": "the determinant of the Jacobian matrix (the Jacobian determinant) to be non-zero for every point of \u2126ref",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Valid element (element validity)",
+        "definition_quote": "A physical element is valid if its Jacobian determinant is positive everywhere on the reference domain, otherwise it is invalid.",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2",
+            "quote": "A physical element is valid if its Jacobian determinant is positive everywhere on the reference domain, otherwise it is invalid.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "B\u00e9zier expansion / control values (B\u00b4ezier coe\ufb03cients)",
+        "definition_quote": "There exists thus a unique set of coe\ufb03cients bi jk (also known as control values) such that we have: J(\u03be)=\u03a3 bi jk B2 i jk(\u03be).",
+        "scope": "section 3",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 3.1",
+            "quote": "There exists thus a unique set of coe\ufb03cients bi jk (also known as control values) such that we have:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (5)",
+            "quote": "J(\u03be)=\\sum_{i,j,k=0}^{2} b_{i j k} B^{2}_{i j k}(\\xi)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "x(\\xi)",
+        "meaning": "mapping from reference element to physical element (position)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1)",
+            "quote": "x(\u03be) = \\sum_{k=1}^{N} L_{k}(\u03be) n_{k}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "n_{k}",
+        "meaning": "coordinates of node k (node position)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "a set of N points n_{k} \\in R^{d}, k = 1, . . . , N, called nodes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_{k}(\\xi)",
+        "meaning": "Lagrange shape function k on the reference domain",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "and a set of Lagrange shape functions L_{k}(\\xi) : \u2126ref \\subset R^{d} \u2192 R, k = 1, . . . , N.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J(\u03be)",
+        "meaning": "Jacobian matrix (function of reference coordinates)",
+        "dimension": null,
+        "unit": null,
+        "convention": "matrix mapping J : \u2126ref \u2192 R^{d\u00d7d}",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2",
+            "quote": "The Jacobian matrix of this mapping, denoted J : \u2126ref \u2192Rd\u00d7d : \u03be 7\u2192J(\u03be), is by definition",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "det(J) or J(\u03be,\u03b7,\u03b6)",
+        "meaning": "Jacobian determinant (determinant of the Jacobian matrix)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.2",
+            "quote": "The Jacobian determinant is by definition: where \u03b5_{i,j,k} is the permutation symbol.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "J(\u03be,\u03b7,\u03b6)=\\sum_{i,j,k=1}^{3} \\varepsilon_{i,j,k} \\; x_{,\\xi}^{i} \\, x_{,\\eta}^{j} \\, x_{,\\zeta}^{k}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B^{n}_{k}(t)",
+        "meaning": "Bernstein polynomial function of degree n (one-dimensional)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.1",
+            "quote": "B^{n}_{k}(t)=\\binom{n}{k} t^{k} (1-t)^{n-k}, t \\in [0,1], k = 0, . . . , n",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B^{n}_{i j k}(\\xi,\\eta,\\zeta)",
+        "meaning": "tensor-product B\u00e9zier (Bernstein) basis function for hexahedron of degree n",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.1",
+            "quote": "B^{n}_{i j k}(\\xi,\\eta,\\zeta)=B^{n}_{i}(\\xi) B^{n}_{j}(\\eta) B^{n}_{k}(\\zeta)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "b_{i j k}",
+        "meaning": "B\u00e9zier control value (B\u00e9zier coe\ufb03cient) of the Jacobian determinant",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 3.1",
+            "quote": "There exists thus a unique set of coe\ufb03cients b_{i j k} (also known as control values)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (5)",
+            "quote": "J(\u03be)=\\sum_{i,j,k=0}^{2} b_{i j k} B^{2}_{i j k}(\\xi)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "v_{\u03b1\u03b2} (or v_{ij})",
+        "meaning": "difference vector between nodes: v_{\u03b1\u03b2}=n_{\u03b2}-n_{\u03b1} (edge vector)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "section 5",
+            "quote": "v_{\u03b1\u03b2} denotes the di\ufb00erence (n_{\u03b2} \u2212 n_{\u03b1}).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "J(\\xi)",
+        "meaning": "Jacobian determinant",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation 5",
+            "quote": "J(\u03be) = \u2211 i, j,k=0 2 b i j k B 2 i j k (\u03be)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "J(\\xi,\\eta)",
+        "meaning": "Jacobian determinant of the linear quadrangle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "J(\u03be, \u03b7) = det (J) = \u2211 k=1 4 L k (\u03be, \u03b7) J k",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "J(\\xi,\\eta,\\zeta)",
+        "meaning": "3D Jacobian determinant",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 3",
+            "quote": "The 3D Jacobian determinant is by de\ufb01nition: J(\u03be, \u03b7, \u03b6) = \u2211 i, j, k =1 3 \u03b5 i, j, k ...",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "J_{k}",
+        "meaning": "Value taken by the Jacobian determinant at corner k",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "where the coe\ufb03cient Jk is the value taken by the Jacobian determinant at corner k.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_{k}(\\xi,\\eta)",
+        "meaning": "Lagrange shape functions for a linear quadrangle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "Consequently, the Lagrange shape functions for a linear quadrangle reads:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "x(\\xi)=\\sum_{k=1}^{N} L_{k}(\\xi) n_{k}.",
+        "role": "transform",
+        "variables": [
+          "x(\\xi)",
+          "L_{k}(\\xi)",
+          "n_{k}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "reference domain \u2126ref \u2282 R^{d}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1)",
+            "quote": "x(\u03be) = \\sum_{k=1}^{N} L_{k}(\u03be) n_{k}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "J(\\xi,\\eta)=\\sum_{k=1}^{4} L_{k}(\\xi,\\eta) J_{k}.",
+        "role": "transform",
+        "variables": [
+          "J(\\xi,\\eta)",
+          "L_{k}(\\xi,\\eta)",
+          "J_{k}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "linear quadrangle, \u2126ref = [0,1]\u00d7[0,1]"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (2)",
+            "quote": "J(\\xi,\\eta) = \\sum_{k=1}^{4} L_{k}(\\xi,\\eta) J_{k}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "J(\\xi,\\eta,\\zeta)=\\sum_{i,j,k=1}^{3} \\varepsilon_{i,j,k} \\, x_{,\\xi}^{i} \\, x_{,\\eta}^{j} \\, x_{,\\zeta}^{k}.",
+        "role": "model",
+        "variables": [
+          "J(\\xi,\\eta,\\zeta)",
+          "\\varepsilon_{i,j,k}",
+          "x_{,\\xi}^{i}",
+          "x_{,\\eta}^{j}",
+          "x_{,\\zeta}^{k}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "trilinear mapping for linear hexahedron"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "J(\\xi,\\eta,\\zeta) = \\sum_{i,j,k=1}^{3} \\varepsilon_{i,j,k} \\; x_{,\\xi}^{i} \\, x_{,\\eta}^{j} \\, x_{,\\zeta}^{k}.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "B^{n}_{k}(t)=\\binom{n}{k} t^{k} (1-t)^{n-k},\\quad t\\in[0,1],\\; k=0,\\ldots,n.",
+        "role": "normalization",
+        "variables": [
+          "B^{n}_{k}(t)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.1",
+            "quote": "B^{n}_{k}(t)=\\binom{n}{k} t^{k} (1-t)^{n-k}, t \\in[0, 1], k = 0, . . . , n",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "J(\\xi)=\\sum_{i,j,k=0}^{2} b_{i j k} \\, B^{2}_{i j k}(\\xi,\\eta,\\zeta).",
+        "role": "transform",
+        "variables": [
+          "J(\\xi)",
+          "b_{i j k}",
+          "B^{2}_{i j k}(\\xi,\\eta,\\zeta)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Jacobian determinant is triquadratic (degree 2 in each variable)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "equation (5)",
+            "quote": "J(\\xi)=\\sum_{i,j,k=0}^{2} b_{i j k} B^{2}_{i j k}(\\xi)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_validate_linear_hexahedron",
+        "name": "Validate linear hexahedron via 20 tetrahedral volumes and B\u00e9zier coefficients",
+        "purpose": "Decide validity (positive Jacobian determinant everywhere) of a linear hexahedral element",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute 20 tetrahedral volumes from the 8 node coordinates and store them in a vector v (ordering as in Figure 3).",
+            "inputs": [
+              "coordinates of 8 nodes of hexahedron"
+            ],
+            "outputs": [
+              "vector v of 20 sampled Jacobian determinant values (as tetrahedral volumes)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Node ordering corresponds to ordering in Figure 3"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 6, Step 1",
+                "quote": "Compute the 20 volumes of Section 5 and put them in vector v (ordering them as in Figure 3).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "If any of the 20 volumes is negative, return False (element invalid).",
+            "inputs": [
+              "vector v of 20 volumes"
+            ],
+            "outputs": [
+              "Boolean False (invalid) or proceed"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 6, Step 2",
+                "quote": "If at least one volume is negative, return False.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute the 27 B\u00e9zier coefficients b = Q v using the transformation matrix Q (Table 3).",
+            "inputs": [
+              "vector v of 20 volumes",
+              "matrix Q from Table 3"
+            ],
+            "outputs": [
+              "vector b of 27 B\u00e9zier coefficients"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Matrix Q as given in Table 3"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 6, Step 3",
+                "quote": "Compute the B\u00b4ezier coe\ufb03cients b = Qv where Q is the matrix given in Table 3.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "If all B\u00e9zier coefficients b9\u219227 are positive, return True (element valid on whole domain).",
+            "inputs": [
+              "vector b of 27 B\u00e9zier coefficients"
+            ],
+            "outputs": [
+              "Boolean True (valid) or proceed to subdivision"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "B\u00e9zier coefficients indexed so that b9\u219227 are the non-corner control values"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 6, Step 4",
+                "quote": "If all the B\u00b4ezier coe\ufb03cients in b9\u219227 are positive, return True.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Otherwise, perform recursive B\u00e9zier subdivision to sharpen bounds and decide validity (recursive_subdivision(b)).",
+            "inputs": [
+              "vector b of 27 B\u00e9zier coefficients"
+            ],
+            "outputs": [
+              "Boolean True (valid) or False (invalid) after subdivision"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 6, Step 5",
+                "quote": "Return recursive subdivision(b).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 6, full algorithm summary",
+            "quote": "The algorithm that computes the validity of a linear hexahedron takes as input the 8 nodes coordinates of the element.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_recursive_subdivision",
+        "name": "Recursive subdivision of B\u00e9zier coefficients to test positivity",
+        "purpose": "Refine bounds on minimum of Jacobian determinant via recursive subdivision of B\u00e9zier control values",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Subdivide: compute 8 sub-coefficient vectors bi from input b as described in Johnen et al. [1].",
+            "inputs": [
+              "vector b of 27 B\u00e9zier coefficients"
+            ],
+            "outputs": [
+              "eight vectors bi, i=1..8"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Subdivision algorithm, Step 1",
+                "quote": "Subdivide: Compute the subcoe\ufb03cients bi, i = 1, . . . , 8 as described in paper [1].",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "For each sub-coefficient vector bi, if any of its first 8 coefficients is negative, return False.",
+            "inputs": [
+              "sub-coefficient vector bi"
+            ],
+            "outputs": [
+              "Boolean False (invalid) or proceed"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Subdivision algorithm, Step 2-3",
+                "quote": "If at least one of the coe\ufb03cients in bi1\u21928 is negative, return False.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "If all bi9\u219227 are positive for a given subdomain, skip subdivision of that subdomain (it is positive there).",
+            "inputs": [
+              "sub-coefficient vector bi"
+            ],
+            "outputs": [
+              "Skip further recursion on that subdomain"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Subdivision algorithm, Step 4",
+                "quote": "If all the coe\ufb03cients in bi9\u219227 are positive, continue the loop.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Otherwise, recursively call subdivision on bi; if any recursive call returns False, return False.",
+            "inputs": [
+              "sub-coefficient vector bi"
+            ],
+            "outputs": [
+              "Boolean True/False"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Subdivision algorithm, Step 5",
+                "quote": "If recursive subdivision(bi) is false, return False.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "If all subdomains pass, return True.",
+            "inputs": [
+              "results for all bi"
+            ],
+            "outputs": [
+              "Boolean True (valid)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Subdivision algorithm, Step 6",
+                "quote": "Return True.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Subdivision algorithm description",
+            "quote": "The subdivision algorithm, recursive subdivision(b), is identical to the subdivision algorithm presented in paper [1].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "number_of_Bezier_coefficients",
+        "value": 27,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "The number of coe\ufb03cients is 27 since every index can take three values.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "end of Section 3.1",
+            "quote": "The number of coe\ufb03cients is 27 since every index can take three values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "number_of_required_Jacobian_samples",
+        "value": 20,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "We show that only 20 Jacobian determinants are necessary to compute the 27 B\u00b4ezier coe\ufb03cients.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "We show that only 20 Jacobian determinants are necessary to compute the 27 B\u00b4ezier coe\ufb03cients.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "processing_rate_single_core",
+        "value": "about 6 million",
+        "unit": "hexahedra per second",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "on one core of a personal computer"
+          }
+        ],
+        "rationale_quote": "The new implementation is able to check the validity of about 6 million hexahedra per second on one core of a personal computer.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The new implementation is able to check the validity of about 6 million hexahedra per second on one core of a personal computer.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "B\u00e9zier_positive_lower_bound_implies_validity",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "A positive lower bound implies the positivity of the Jacobian determinant and the validity of the element.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1 (paragraph on bounds)",
+            "quote": "A positive lower bound implies the positivity of the Jacobian determinant and the validity of the element.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "B\u00e9zier_upper_bound_negative_implies_invalid",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "On the other hand, a negative upper bound implies that the element is invalid.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1 (paragraph on bounds)",
+            "quote": "On the other hand, a negative upper bound implies that the element is invalid.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "throughput_checking_validity",
+        "value": "6 million",
+        "unit": "hexahedra per second",
+        "condition": "on one core of a personal computer",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The new implementation is able to check the validity of about 6 million hexahedra per second on one core of a personal computer.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "throughput_checking_validity_range",
+        "value": "between 6 million and 12 million",
+        "unit": "hexahedra per second",
+        "condition": "on a single core",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 7 Results / paragraph",
+            "quote": "can check the validity of hexahedra at a rate of between 6 million and 12 million hexahedra per second on a single core",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "execution_time",
+        "value": "0.0565",
+        "unit": "s",
+        "condition": "Dataset: Fusee 1, q = 0.5; method: Ours",
+        "dataset_ref": "Fusee 1, q = 0.5",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 334000,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "0.0565",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "execution_time",
+        "value": "3.17",
+        "unit": "s",
+        "condition": "Dataset: FT47, q = -1; method: Ours",
+        "dataset_ref": "FT47, q = -1",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 40500000,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "3.17 ",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Finite element mapping must be injective; the Jacobian determinant must be strictly positive everywhere on the reference domain for the element to be valid.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2 (Validity of finite elements)",
+            "quote": "To be well-de\ufb01ned, \ufb01nite element formulations require the mapping between the reference and any physical element to be injective",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2 (Validity of finite elements)",
+            "quote": "A physical element is valid if its Jacobian determinant is positive everywhere on the reference domain",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Jacobian determinant of a linear hexahedron is a triquadratic polynomial and thus belongs to the hexahedral polynomial space of order 2.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.2 (Validity control of a linear hexahedron)",
+            "quote": "each term of the sum in equation (3) is triquadratic and so is the Jacobian determinant of the linear hexahedron.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1 (De\ufb01nition of B\u00b4ezier expansion)",
+            "quote": "Since the Jacobian determinant of the linear hexahedron is a triquadratic function, it is included in the hexahedral polynomial space of order 2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "B\u00e9zier expansion yields control values (B\u00e9zier coefficients) whose minimum provides a lower bound of the polynomial minimum (convex hull property).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1 (De\ufb01nition of B\u00b4ezier expansion)",
+            "quote": "Thanks to the convex hull property of B\u00b4ezier expansion, the minimum of these coe\ufb03cients gives a lower bound of the Jacobian determinant.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For the trilinear mapping of a linear hexahedron, the mixed higher-order derivatives J,\u03be\u03be\u03b7\u03b7, J,\u03be\u03be\u03b6\u03b6 and J,\u03b7\u03b7\u03b6\u03b6 are zero, implying seven monomial coefficients vanish and the polynomial space dimension is 20.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 4 (Observation 1)",
+            "quote": "Observation 1. The following non-trivial high-order derivatives of the Jacobian determinant are equal to zero: J,\u03be\u03be\u03b7\u03b7 = J,\u03be\u03be\u03b6\u03b6 = J,\u03b7\u03b7\u03b6\u03b6 = 0.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 4 (Corollary 2)",
+            "quote": "Corollary 2. 7 monomial coe\ufb03cients of the Jacobian determinant are always equal to zero: m220 = m202 = m022 = m221 = m212 = m122 = m222 = 0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Checking the Jacobian determinant only at the eight corners or along edges of a linear hexahedron.",
+        "effect": "Positivity on corners or edges does not guarantee positivity in the interior; boundary-only sampling can miss invalid hexahedra.",
+        "detection_signal": "Positive Jacobian determinant at corners/edges despite element invalidity",
+        "mitigation": "Use B\u00e9zier expansion and recursive subdivision to bound the minimum of the Jacobian determinant in the volume",
+        "origin": "cited_from_other_work",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Previous works (Knupp [9])",
+            "quote": "Knupp[9] has shown that the positivity of the Jacobian determinant at the 8 corners of a linear hexahedron, as well as on its edges, is not su\ufb03cient",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.2 (Validity control of a linear hexahedron)",
+            "quote": "the minimum of the Jacobian determinant is not necessarily located at one of the eight corners.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Validity tests based on fewer than 58 tetrahedral volumes.",
+        "effect": "Such tests are not sufficient and can miss invalid hexahedra (false valid results).",
+        "detection_signal": "An element passes a small-tetrahedra test yet is invalid according to a robust method",
+        "mitigation": "Use the B\u00e9zier-based bounding/subdivision method or larger tetrahedral sets",
+        "origin": "cited_from_other_work",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Previous works (Ushakova [15])",
+            "quote": "Ushakova[15] showed that none of the tests that consider less than 58 tetrahedral volumes constitute a su\ufb03cient condition.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Knabner et al. method requiring linearization of inequalities containing a square root.",
+        "effect": "Their approach provides only a sufficient condition whose precision depends on a user parameter.",
+        "detection_signal": "Requirement of a user parameter and only sufficient guarantee",
+        "mitigation": "(not stated)",
+        "origin": "cited_from_other_work",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Previous works (Knabner et al.[16])",
+            "quote": "it is needed to linearize inequalities containing a square root which implies this approach to be only a su\ufb03cient condition.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Previous general framework for curved elements applied to linear hexahedra.",
+        "effect": "Less computationally efficient implementation for linear hexahedron validity checks.",
+        "detection_signal": "Longer execution time compared to a specialized implementation",
+        "mitigation": "Specialize and optimize the method for linear hexahedron",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Contribution (end of \u00a72)",
+            "quote": "the general framework used for curved elements is not well-adapted for an e\ufb03cient computation of the validity of one speci\ufb01c type of element.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-20170001",
+        "claim_type": "mathematical_property",
+        "statement": "Only 20 Jacobian determinant samples are necessary to compute the 27 B\u00e9zier coefficients of the triquadratic Jacobian determinant for a linear hexahedron.",
+        "conditions": [],
+        "payload": {
+          "value": 20,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "We show that only 20 Jacobian determinants are necessary to compute the 27 B\u00b4ezier coe\ufb03cients.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 7,
+            "locator": "end of Section 4",
+            "quote": "b = D b20 where b20 is the vector containing the \ufb01rst 20 components of b.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute the 20 specified Jacobian samples c20 and apply precomputed linear map Q to obtain all 27 B\u00e9zier coefficients b = Q c20; verify equality with full sampling."
+      },
+      {
+        "claim_key": "C-20170002",
+        "claim_type": "mathematical_property",
+        "statement": "The 20 required Jacobian determinant samples can be obtained from volumes of 20 tetrahedra formed from the hexahedron nodes (sample values equal determinants expressible as 6\u00d7 tetrahedral volumes in specific cases).",
+        "conditions": [],
+        "payload": {
+          "value": 20,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 5 (Expression of the 20 Lagrange coe\ufb03cients)",
+            "quote": "J1 = det (v12, v14, v15) = 6 vol (n1, n2, n4, n5)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 9,
+            "locator": "Section 6 (Algorithm step 1)",
+            "quote": "Compute the 20 volumes of Section 5 and put them in vector v (ordering them as in Figure 3).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Form the 20 tetrahedra as specified in Section 5, compute their volumes, and use these values as the sampled Jacobian (with factors such as 6 as indicated)."
+      },
+      {
+        "claim_key": "C-20170003",
+        "claim_type": "procedure_hint",
+        "statement": "If any of the 20 sampled tetrahedral volumes is negative, the hexahedron is invalid and the algorithm can return False immediately.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 9,
+            "locator": "Section 6 (The algorithm step 2)",
+            "quote": "If at least one volume is negative, return False.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute vector v of 20 volumes; if any entry < 0 then output invalid."
+      },
+      {
+        "claim_key": "C-20170004",
+        "claim_type": "mathematical_property",
+        "statement": "A positive lower bound on the Jacobian determinant obtained from B\u00e9zier control values implies positivity of the Jacobian determinant over the domain and thus validity of the element.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1 (B\u00e9zier expansion)",
+            "quote": "A positive lower bound implies the positivity of the Jacobian determinant and the validity of the element.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute B\u00e9zier coefficients b; if min(b) > 0 then Jacobian > 0 everywhere and element valid."
+      },
+      {
+        "claim_key": "C-20170005",
+        "claim_type": "empirical_result",
+        "statement": "The new implementation checks validity at rates reported as about 6 million hexahedra per second on one core; experiments report throughput between 6 million and 12 million hexahedra per second on a single core.",
+        "conditions": [
+          {
+            "variable": "hardware",
+            "operator": "is",
+            "value": "one core of a personal computer",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "6 million to 12 million",
+          "unit": null,
+          "comparator": "between"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The new implementation is able to check the validity of about 6 million hexahedra per second on one core of a personal computer.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 7 (Results paragraph)",
+            "quote": "can check the validity of hexahedra at a rate of between 6 million and 12 million hexahedra per second on a single core.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure number of hexahedra processed per second on a single CPU core when validating large datasets; expect values in the claimed range."
+      },
+      {
+        "claim_key": "C-20170006",
+        "claim_type": "procedure_hint",
+        "statement": "Compute 27 B\u00e9zier coefficients from the 20 sampled Lagrange/Jacobian values via a precomputed linear transformation matrix Q, and accept immediately if B\u00e9zier coefficients b9\u219227 are all positive.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 7,
+            "locator": "end of Section 4",
+            "quote": "b = D b20 where b20 is the vector containing the \ufb01rst 20 components of b.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 9,
+            "locator": "Section 6 (The algorithm step 3)",
+            "quote": "Compute the B\u00b4ezier coe\ufb03cients b = Qv where Q is the matrix given in Table 3.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 9,
+            "locator": "Section 6 (The algorithm step 4)",
+            "quote": "If all the B\u00b4ezier coe\ufb03cients in b9\u219227 are positive, return True.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Apply matrix Q to vector v of 20 volumes to get b; check entries 9..27 > 0 to accept."
+      },
+      {
+        "claim_key": "C-20170007",
+        "claim_type": "empirical_result",
+        "statement": "The specialized implementation is about 15 to 30 times faster than the previous algorithm designed for curvilinear elements.",
+        "conditions": [],
+        "payload": {
+          "value": "15 to 30",
+          "unit": null,
+          "comparator": "range"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 7 (Results paragraph)",
+            "quote": "Our new implementation is about 15 to 30 time faster than the algorithm designed for curvilinear elements",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (example times)",
+            "quote": "Fusee 1, q = 0.5 334, 000 0 0.0565 0.812",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare execution times of new implementation and Johnen et al. [1] on the same dataset; expect speedup within the claimed range."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-20170001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The 20-sample to 27-coefficient result concerns mesh Jacobian geometry, and no vocabulary id covers Jacobian samples or Bezier coefficients.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-20170002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Tetrahedral-volume sampling of hexahedral elements has no matching vocabulary id in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-20170003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The negative-volume early-exit rule for element validity has no matching vocabulary id.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-20170004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The positive-lower-bound validity rule has no matching vocabulary id.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-20170005",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Throughput in hexahedra per second is a computational benchmark unrelated to the colorimetric calibration vocabulary.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-20170006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The matrix-Q Bezier computation and positivity acceptance check have no matching vocabulary id.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-20170007",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The 15 to 30 times speedup is a runtime comparison outside the closed vocabulary's scope.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-20170003"
+        ],
+        "rule_sketch": "If any of the 20 sampled tetrahedral volumes is negative, output invalid (element fails validity).",
+        "scope": "Linear hexahedral elements per source record; the source states the test without a numeric threshold beyond sign.",
+        "notes": "Threshold is sign-based (<0), no numeric threshold for a closed-vocabulary id; no matching vocabulary variable exists."
+      },
+      {
+        "claim_keys": [
+          "C-20170004"
+        ],
+        "rule_sketch": "If min(Bezier coefficients) > 0, the Jacobian determinant is positive on the reference domain and the element is valid.",
+        "scope": "Triquadratic Jacobian determinant of linear hexahedra, order-2 Bezier expansion, as stated in the record.",
+        "notes": "Sufficiency only stated for positive lower bound; a negative upper bound implies invalid per the record. Not mapped to vocabulary."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "jacobian_determinant_min",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source centers on minimum Jacobian determinant positivity for hexahedral validity, which the closed list does not cover."
+      },
+      {
+        "name": "bezier_coefficient_min",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The validity test relies on the minimum of 27 Bezier control values, absent from the closed list."
+      },
+      {
+        "name": "hexahedra_validated_per_second",
+        "kind": "metric",
+        "unit": "hexahedra per second",
+        "rationale": "The reported throughput metric is not represented in the closed vocabulary."
+      },
+      {
+        "name": "element_valid",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Boolean validity of a finite element is the central output of the source and is missing from the list."
+      }
+    ],
+    "operational_summary": "SRC-000052 is a conference paper proposing a method and tool for checking validity of linear hexahedral finite elements by requiring positivity of the Jacobian determinant. The method computes 20 tetrahedral volumes as Jacobian samples, derives 27 Bezier coefficients via a matrix Q, and uses recursive subdivision when coefficients are not all positive. The authors state the approach runs at about 6 million hexahedra per second on one core, with a reported range of 6 to 12 million, and about 15 to 30 times faster than a curvilinear-element algorithm. Table 4 gives execution times for datasets such as Fusee 1 (334,000 hexahedra, 0 invalid at q=0.5) and FT47. Limitations cited include corner/edge-only sampling and tests using fewer than 58 tetrahedral volumes. The C++ code is stated to be available in Gmsh. None of the source claims map to the closed calibration vocabulary, so links are largely null and the source is outside the colorimetric domain."
+  }
+}

@@ -1,0 +1,1528 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000104",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Investigate how tone-transfer characteristics (OECF) and their inverse affect spatial frequency response (SFR) measurements for digital cameras and scanners, and quantify bias introduced by typical lookup-table transformations.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract / first paragraph",
+          "quote": "The tone-transfer characteristics of the system under test can influence the results, as can signal quantization and clipping.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract / first paragraph",
+          "quote": "The transformation is based on the measured opto-electronic conversion function (OECF) and can convert the image data to a reference-exposure signal space.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "We describe the use of the OECF and its inverse to derive the signal transformation in question.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "For test target data of modest contrast, SFR measurements are only moderately sensitive to the use of the inverse OECF transformation.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract / last sentence",
+          "quote": "It was found that, for test target data of modest contrast, the resulting SFR measurements were only moderately sensitive to the use of the inverse OECF transformation.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Digital still cameras",
+      "Document and print scanners",
+      "Slanted-edge SFR/MTF analysis",
+      "Lookup-table tone-transfer (OECF) transformations",
+      "Noise-free synthetic edge tests and practical device examples"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [
+        {
+          "name": "consumer digital still camera",
+          "details": "Used in normal automatic mode without flash to capture 1 m \u00d7 1 m printed target; camera image processing includes sharpening filter.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "The consumer digital still camera was used to capture a digital image of a 1 m \u00d7 1 m printed target with 40% modulation contrast edge features",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "The camera was used in its normal automatic mode without the use of the flash.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "desktop scanner",
+          "details": "Evaluated with user-controllable driver tone-transfer 'gamma' parameter; example at 300 dpi sampling.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "A similar target was used to evaluate the digital scanner.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 7 caption",
+              "quote": "Desktop scanner example 300 dpi sampling 40% modulation contrast",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "1 m \u00d7 1 m printed target (ISO proposed scanner resolution target)",
+          "details": "Printed target with 40% modulation contrast edge features and series of gray steps to derive OECF.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "The consumer digital still camera was used to capture a digital image of a 1 m \u00d7 1 m printed target with 40% modulation contrast edge features",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Figure 5 caption",
+              "quote": "Target used for digital camera and scanner evaluation (Courtesy of D. Williams, Eastman Kodak Company)",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "The target included a series of gray steps that can be used to derive the camera OECF.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthetic noise-free slanted-edge image file",
+          "details": "8-bit encoded monochrome image generated with specified edge contrast values and Gaussian edge profile.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1 Noise-Free Case",
+              "quote": "A noise-free slanted-edge image file was generated and stored as an 8-bit encoded monochrome image file.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1 caption / text",
+              "quote": "Gaussian edge images",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Slanted-edge SFR/MTF computation",
+          "details": "Slanted-edge analysis per ISO 12233 to compute SFR (normalized output modulation) and estimated MTF; results compared with and without inverse OECF lookup-table transformations.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "Measurement of the spatial frequency response (SFR) of digital still cameras by slanted-edge analysis has been established for several years.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "We will refer to the single output modulation, normalized to unity at zero frequency, as the spatial frequency response (SFR)",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1 Noise-Free Case",
+              "quote": "Following the transformations indicated in Fig. 3, the image arrays were used as input for the slanted-edge SFR computation.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "OECF measurement and inverse transformation",
+          "details": "Use of OECF (ISO 14524) to transform digital signal values to effective exposure via inverse lookup tables with gamma parameter variations.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction / section 1.1",
+              "quote": "For digital cameras and scanners, this is done by measurement of the input-output characteristic, called the opto-electronic conversion function (OECF) in ISO 14524.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Figure 2 discussion",
+              "quote": "The characteristic that would be used to transform digital signal values to corresponding relative scene exposure is shown in Fig. 2 as the inverse of the OECF.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1 Noise-Free Case / Fig. 3 description",
+              "quote": "The functional form of the transformation was, as in Eq. (1), with k1 and k2 equal to one and zero, respectively.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Synthetic noise-free slanted-edge dataset",
+          "details": "8-bit monochrome images with edge modulation contrasts of 40%, 60%, 80% and mean signal centered in range.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1 Noise-Free Case",
+              "quote": "In keeping with common practice in MTF measurements, care was taken in specifying the contrast of the edge feature.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Equation / definition",
+              "quote": "We will define the large-area modulation contrast of the edge feature in percent as",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Camera-captured printed target images",
+          "details": "Digital files from the consumer camera used as reference-measured image SFR and then transformed by six gamma lookup tables.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "As before, the original image data was taken as providing the reference-measured image SFR.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2 Digital Camera and Scanner Examples",
+              "quote": "The digital file was used, following the selection of a vertical edge as the region of interest, and the slanted-edge analysis was completed for each of the six gamma transformations of Fig. 3.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB ISO 12233 Slant Edge Analysis Tool (sfrmat 2.0)",
+          "details": "MATLAB software used for slanted-edge SFR computation; download links provided.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Reference 12",
+              "quote": "P. D. Burns, MATLAB Software at, http://www.i3a.org/downloads.html, link: ISO 12233 Slant Edge Analysis Tool sfrmat 2.0 .",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Reference 12 footnote",
+              "quote": "Upated Matlab software currently available at: http://burnsdigitalimaging.com/software/",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Opto-Electronic Conversion Function (OECF)",
+        "definition_quote": "the opto-electronic conversion function (OECF) in ISO 14524.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 3",
+            "quote": "the opto-electronic conversion function (OECF) in ISO 14524.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Spatial Frequency Response (SFR)",
+        "definition_quote": "We will refer to the single output modulation, normalized to unity at zero frequency, as the spatial frequency response (SFR)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 2",
+            "quote": "We will refer to the single output modulation, normalized to unity at zero frequency, as the spatial frequency response (SFR)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Modulation Transfer Function (MTF)",
+        "definition_quote": "the output modulation is divided by the input edge modulation, frequency-by-frequency, to yield the measured system MTF.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 2",
+            "quote": "the output modulation is divided by the input edge modulation, frequency-by-frequency, to yield the measured system MTF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Slanted-edge analysis",
+        "definition_quote": "edge-gradient analysis based on a slanted-edge target feature.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 1",
+            "quote": "edge-gradient analysis based on a slanted-edge target feature.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Tone transfer (tone-transfer)",
+        "definition_quote": "Digital images are delivered from the camera or scanner, however, with a tone transfer applied that compensates for the tone reproduction characteristics of common computer monitors.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 1 (section 1.1)",
+            "quote": "Digital images are delivered from the camera or scanner, however, with a tone transfer applied that compensates for the tone reproduction characteristics of common computer monitors.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "d",
+        "meaning": "image signal",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "p.2 paragraph 1",
+            "quote": "image signal, d, is given by,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e",
+        "meaning": "input exposure (relative scene exposure)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "p.1 paragraph 3",
+            "quote": "input exposure and digital signal values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_1",
+        "meaning": "constant (OECF parameter)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1) vicinity",
+            "quote": "where and are constants,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_2",
+        "meaning": "constant (OECF parameter)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1) vicinity",
+            "quote": "where and are constants,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "CRT gamma (gamma)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "p.2 paragraph 1",
+            "quote": "and \u03b3 is CRT gamma.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s_{max}",
+        "meaning": "maximum signal value for the edge image feature",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "p.3 equation (3) vicinity",
+            "quote": "where and are the maximum and minimum signal values for the edge image feature, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s_{min}",
+        "meaning": "minimum signal value for the edge image feature",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "p.3 equation (3) vicinity",
+            "quote": "where and are the maximum and minimum signal values for the edge image feature, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "large-area modulation contrast of the edge feature (in percent)",
+        "dimension": "percentage",
+        "unit": "%",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "p.3 equation (3) and surrounding text",
+            "quote": "We will define the large-area modulation contrast of the edge feature in percent as",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "d = k_1 e^{1/\\gamma} + k_2",
+        "role": "transform",
+        "variables": [
+          "d",
+          "k_1",
+          "e",
+          "k_2",
+          "\\gamma"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "constants k_1 and k_2",
+          "\u03b3 is CRT gamma"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1) and immediate text",
+            "quote": "image signal, d, is given by,",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation (1) vicinity",
+            "quote": "where and are constants, and \u03b3 is CRT gamma.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "c = 100\\;\\frac{s_{max}-s_{min}}{s_{max}+s_{min}}",
+        "role": "metric",
+        "variables": [
+          "c",
+          "s_{max}",
+          "s_{min}"
+        ],
+        "dimensions": "percentage",
+        "assumptions": [
+          "s_{max} and s_{min} are maximum and minimum signal values for the edge image feature"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (3)",
+            "quote": "We will define the large-area modulation contrast of the edge feature in percent as",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (3)",
+            "quote": "min max 100 s s s s c +",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc-1",
+        "name": "Transform image data to effective exposure using inverse OECF prior to slanted-edge SFR analysis",
+        "purpose": "Convert digital image signal values to corresponding effective exposure values before computing spatial frequency response (SFR) via slanted-edge analysis.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Measure or obtain the device opto-electronic conversion function (OECF).",
+            "inputs": [
+              "device under test"
+            ],
+            "outputs": [
+              "OECF lookup table"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Device output available as digital image data"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.1",
+                "page_pdf": 1,
+                "locator": "section 1.1",
+                "quote": "To transform the digital image data to corresponding effective exposure values we use the inverse of the OECF.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute the inverse of the measured OECF to produce a lookup table that maps digital signal values to effective exposure.",
+            "inputs": [
+              "OECF lookup table"
+            ],
+            "outputs": [
+              "inverse OECF lookup table"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Measured OECF available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.2",
+                "page_pdf": 2,
+                "locator": "figure 2 caption / section 1.1",
+                "quote": "The characteristic that would be used to transform digital signal values to corresponding relative scene exposure is shown in Fig. 2 as the inverse of the OECF.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Apply the inverse OECF lookup table to the digital image array to produce an effective-exposure image array.",
+            "inputs": [
+              "digital image array",
+              "inverse OECF lookup table"
+            ],
+            "outputs": [
+              "effective-exposure image array"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Digital image encoded (e.g., 8-bit monochrome in examples)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.3",
+                "page_pdf": 3,
+                "locator": "section 2.1",
+                "quote": "A noise-free slanted-edge image file was generated and stored as an 8-bit encoded monochrome image file.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Perform slanted-edge SFR computation on the transformed (effective-exposure) image array.",
+            "inputs": [
+              "effective-exposure image array"
+            ],
+            "outputs": [
+              "SFR result"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Region of interest (edge) selected"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.3",
+                "page_pdf": 3,
+                "locator": "section 2.1",
+                "quote": "Following the transformations indicated in Fig. 3, the image arrays were used as input for the slanted-edge SFR computation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compare SFR results obtained with and without the inverse OECF transformation (and for multiple \u03b3 transformations).",
+            "inputs": [
+              "SFR results for various transformations"
+            ],
+            "outputs": [
+              "comparison of SFR bias introduced by OECF transformations"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "SFR computed for reference (\u03b3 = 1) and transformed cases"
+            ],
+            "evidence": [
+              {
+                "page_printed": "p.4",
+                "page_pdf": 4,
+                "locator": "Table 1 caption and table",
+                "quote": "Difference in SFR for the noise Gaussian edge at the half-sampling frequency (0.5 cy/pixel) introduced by OECF lookup",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "p.1",
+            "page_pdf": 1,
+            "locator": "abstract / section 1.1",
+            "quote": "To transform the digital image data to corresponding effective exposure values we use the inverse of the OECF.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "gamma, \u03b3 (lookup table exponent values used for transformations)",
+        "value": "0.33, 0.45, 0.56, 1, 1.8, 2.2, 2.4",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "p.3",
+            "page_pdf": 3,
+            "locator": "figure 3 / figure labels",
+            "quote": "0.33 0.45 0.56 1 1.8 2.2 2.4",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "edge modulation contrast (large-area modulation of edge feature)",
+        "value": "40%, 60%, 80%",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40% 60% 80%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "half-sampling frequency (evaluation frequency for Table 1)",
+        "value": "0.5",
+        "unit": "cy/pixel",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "p.4",
+            "page_pdf": 4,
+            "locator": "Table 1 caption",
+            "quote": "half-sampling frequency (0.5 cy/pixel)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "req-1",
+        "modality": "should",
+        "text_quote": "When making MTF measurements for digital still cameras or scanners, the ISO standards recommend transforming the test image data to an effective exposure signal space.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "p.5",
+            "page_pdf": 5,
+            "locator": "section 3.0 SUMMARY",
+            "quote": "When making MTF measurements for digital still cameras or scanners, the ISO standards recommend transforming the test image data to an effective exposure signal space.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0018",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0019",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0019",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0075",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0121",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0146",
+        "unit": null,
+        "condition": "modulation 40%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0091",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0059",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0033",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0197",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0306",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0360",
+        "unit": null,
+        "condition": "modulation 60%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "60%  0.0091  0.0059  0.0033  0.0197  0.0306  0.0360",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0018",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0049",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "\u20130.0064",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0222",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0341",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "difference in SFR at half-sampling frequency",
+        "value": "0.0400",
+        "unit": null,
+        "condition": "modulation 80%; evaluated at the half-sampling frequency (0.5 cy/pixel)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "80%  \u20130.0018  \u20130.0049  \u20130.0064  0.0222  0.0341  0.0400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The sensor has an approximately linear response (detected signal proportional to scene exposure).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "1.1 OECF and Its Inverse",
+            "quote": "The sensor has an approximately linear response in that the detected signal is proportional to the scene exposure as imaged by the lens.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Ignoring signal quantization, the lens and detector combination can be modeled as a sampling step with a combined point spread function.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "end of section 1.1 paragraph 2",
+            "quote": "Ignoring signal quantization, the combination of this first step with a second nonlinear OECF transformation constitutes what is often called a weakly nonlinear system.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The OECF and its inverse are usually nonlinear functions; transforming data prior to SFR estimation will change results.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "end of section 1.1",
+            "quote": "The OECF and its inverse are usually nonlinear functions, therefore, we would expect that transforming digital image data, prior to estimating the SFR, would change the result",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For noise-free synthetic tests, the mean signal value of the edge was set at the center of the range.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "2.1 Noise-Free Case",
+            "quote": "the mean signal value was set at the center of the range,",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "SFR normalization at zero frequency",
+        "behavior": "SFR is normalized to unity at zero frequency",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction / paragraph 2",
+            "quote": "We will refer to the single output modulation, normalized to unity at zero frequency, as the spatial frequency response (SFR),",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Input test target edge features of moderate contrast",
+        "effect": "Inverse OECF transformation often produces only moderate or small changes to computed SFR/MTF",
+        "detection_signal": "magnitude of computed SFR differences (e.g., Table 1 values)",
+        "mitigation": "use of moderate contrast targets and avoid image clipping; measure OECF if needed",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract / last sentence",
+            "quote": "for test target data of modest contrast, the resulting SFR measurements were only moderately sensitive to the use of the inverse OECF transformation.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.0 SUMMARY",
+            "quote": "Results indicate that the bias errors incurred by either not making the inverse OECF transformation, or making an inaccurate one, are often not a serious problem.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Image processing in cameras is adaptive and can change the exposure-to-signal relationship",
+        "effect": "Actual OECF relationship may vary and not be known from image data alone",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "paragraph 1 of section 1.1",
+            "quote": "this relationship can change is a result of the adaptive nature of image processing, particularly for digital cameras.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "When nonlinear OECF produces higher-frequency components (harmonic distortion)",
+        "effect": "Additional signal components at different (usually higher) frequencies may be introduced at the output",
+        "detection_signal": "presence of output components at higher frequencies than input",
+        "mitigation": "not addressed in this paper (analysis via functional series mentioned but not pursued)",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 1.1 / paragraph 2",
+            "quote": "it can provide a way to predict the introduction of signal components at the output at different (usually higher) frequencies than were present in the input exposure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Potential for image clipping with high-contrast targets",
+        "effect": "Clipping can affect SFR measurement validity",
+        "detection_signal": "observed clipping in digital image (absence noted in experiments)",
+        "mitigation": "use moderate-contrast targets to avoid clipping",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2 / paragraph 1",
+            "quote": "The moderate contrast of the target helped ensure that no clipping of the digital image was observed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1674",
+        "claim_type": "empirical_result",
+        "statement": "For noise-free Gaussian edge images, OECF lookup-table transformations produce SFR differences at half-sampling frequency listed in Table 1.",
+        "conditions": [
+          {
+            "variable": "edge modulation",
+            "operator": "in",
+            "value": "40%, 60%, 80%",
+            "free_text": null
+          },
+          {
+            "variable": "evaluation frequency",
+            "operator": "==",
+            "value": "0.5 cy/pixel",
+            "free_text": null
+          },
+          {
+            "variable": "baseline",
+            "operator": "==",
+            "value": "gamma = 1",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1 caption",
+            "quote": "Table 1: Difference in SFR for the noise Gaussian edge at the half-sampling frequency (0.5 cy/pixel) introduced by OECF lookup",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1 row for 40%",
+            "quote": "40%  \u20130.0018  \u20130.0019  \u20130.0019  0.0075  0.0121  0.0146",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure SFR at 0.5 cy/pixel for gamma values in Fig.3; compute difference vs gamma=1"
+      },
+      {
+        "claim_key": "C-1675",
+        "claim_type": "empirical_result",
+        "statement": "For a captured photograph of a 1 m \u00d7 1 m printed target with 40% modulation contrast, applying six gamma lookup-table transformations produced SFR curves showing camera sharpening and moderate sensitivity to transformation.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "consumer digital still camera in normal automatic mode without flash",
+            "free_text": null
+          },
+          {
+            "variable": "target",
+            "operator": "==",
+            "value": "1 m \u00d7 1 m printed target, 40% modulation",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2 paragraph 1",
+            "quote": "The consumer digital still camera was used to capture a digital image of a 1 m \u00d7 1 m printed target with 40% modulation contrast edge features",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2 paragraph 1",
+            "quote": "The overall shape of the SFR indicates the presence of a sharpening filter in the camera image processing.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Capture target image; apply gamma lookup tables from Fig.3; compute SFR curves and observe shape differences"
+      },
+      {
+        "claim_key": "C-1676",
+        "claim_type": "empirical_result",
+        "statement": "For a desktop scanner (driver-controlled tone-transfer), very little bias was introduced into SFR up to the half-sampling frequency.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "desktop scanner with adjustable driver gamma",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2 paragraph 3",
+            "quote": "In this case, there was very little bias introduced into the resulting SFR up to the half-sampling frequency.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Scan target while varying driver gamma; compute SFR up to half-sampling frequency and compare bias"
+      },
+      {
+        "claim_key": "C-1677",
+        "claim_type": "recommendation",
+        "statement": "ISO standards recommend transforming the test image data to an effective exposure signal space.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.0 SUMMARY",
+            "quote": "When making MTF measurements for digital still cameras or scanners, the ISO standards recommend transforming the test image data to an effective exposure signal space.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Follow ISO-recommended transformation of image data to effective exposure before SFR analysis"
+      },
+      {
+        "claim_key": "C-1678",
+        "claim_type": "empirical_result",
+        "statement": "For moderate contrast edges, inverse OECF transformations introduce small changes to computed SFR/MTF.",
+        "conditions": [
+          {
+            "variable": "edge contrast",
+            "operator": "==",
+            "value": "moderate",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "start of section 2.2",
+            "quote": "for moderate contrast edges, introduction of an inverse OECF transformation introduces small changes to the computed SFR or MTF.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute SFR with and without inverse OECF on moderate-contrast edge and compare differences"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1674",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim reports SFR differences from OECF lookup-table transforms at 0.5 cy/pixel in Table 1, and no closed-vocabulary id describes these SFR differences.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-1675",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim describes SFR curve shape from a consumer camera capture, and no closed-vocabulary id covers camera sharpening or SFR shape.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1676",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The claim reports low SFR bias for a desktop scanner with adjustable driver gamma, and no closed-vocabulary id matches this scanner-specific result.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1677",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "The claim states the ISO recommendation to transform test image data to effective exposure space, which motivates the inverse OECF step, but no closed-vocabulary id represents this recommendation.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1678",
+        "target_id": null,
+        "relation": "refines",
+        "rationale": "The claim narrows the effect of inverse OECF transforms to moderate-contrast edges, and no closed-vocabulary id represents edge contrast or SFR change.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "limitation: image clipping",
+        "target_id": "VAR-000041",
+        "relation": "diagnostic_reference",
+        "rationale": "The source states that clipping of the digital image can affect SFR validity and was absent in its experiments, which relates to the saturation flag.",
+        "confidence": 0.35
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "sfr_half_sampling_difference",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Table 1 reports the SFR difference at the half-sampling frequency relative to gamma=1, and no closed-vocabulary variable captures this metric; the unit is not stated in the record."
+      },
+      {
+        "name": "edge_modulation_contrast_percent",
+        "kind": "variable",
+        "unit": "%",
+        "rationale": "The source defines and uses large-area edge modulation contrast in percent (40%, 60%, 80%), which is absent from the closed list."
+      },
+      {
+        "name": "oecf_gamma_lut_exponent",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source applies gamma lookup-table exponents 0.33, 0.45, 0.56, 1, 1.8, 2.2, 2.4 as transformation parameters, which is absent from the closed list."
+      },
+      {
+        "name": "sfr_evaluation_frequency",
+        "kind": "variable",
+        "unit": "cy/pixel",
+        "rationale": "The source evaluates SFR at the half-sampling frequency of 0.5 cy/pixel, which is absent from the closed list."
+      }
+    ],
+    "operational_summary": "The source is a conference paper studying how OECF tone-transfer and its inverse affect slanted-edge SFR measurements for digital cameras and scanners. It uses synthetic noise-free Gaussian edge images with 40%, 60% and 80% modulation contrast, and a practical 1 m x 1 m printed target captured by a consumer camera in automatic mode without flash. Six gamma lookup tables (0.33 to 2.4) are applied and SFR is compared against gamma=1. Table 1 reports SFR differences at 0.5 cy/pixel, with values from -0.0064 to 0.0400 at 80% modulation and -0.0019 to 0.0146 at 40% modulation. The authors state that for moderate-contrast targets the inverse OECF produces small SFR changes, and that a desktop scanner showed very little bias up to the half-sampling frequency. They also note that adaptive camera processing and clipping can affect results. The record contains no numeric thresholds with explicit conditions, so no rule sketches are proposed."
+  }
+}

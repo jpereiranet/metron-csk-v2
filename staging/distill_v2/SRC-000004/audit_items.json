@@ -1,0 +1,716 @@
+{
+ "source_id": "SRC-000004",
+ "verdicts": {
+  "A.problem:#aaa41a05": {
+   "verdict": "supported",
+   "reason": "Source p.1 Introduction states device RGBs from scanners, copiers and cameras are not a linear transformation away from XYZ, and the abstract and introduction motivate preserving white and gray-scale; the quote is verbatim.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#f3440d2e": {
+   "verdict": "supported",
+   "reason": "Source p.1 Abstract says achromatic colors should be preserved and that WPPLS performs as well as or better than LS; both quotes are verbatim.",
+   "checked_page": 1
+  },
+  "A.setup.devices:Sharp JX450 color scanner": {
+   "verdict": "supported",
+   "reason": "Source p.1 Introduction states RGBs were generated for a Sharp JX450 color scanner; quote is verbatim.",
+   "checked_page": 1
+  },
+  "A.setup.targets:Macbeth ColorChecker": {
+   "verdict": "supported",
+   "reason": "Source p.2 Section 3 refers to the 24 Macbeth Color checker patches as a spectral reflectance data set.",
+   "checked_page": 2
+  },
+  "A.setup.illumination:D65": {
+   "verdict": "supported",
+   "reason": "Source p.2 uses viewing illuminant D65 in the Figure 1 discussion and in Section 3 for generating XYZ tristimuli.",
+   "checked_page": 2
+  },
+  "A.setup.measurement:CMC color difference formulae": {
+   "verdict": "supported",
+   "reason": "Source p.2 Section 3 states that after applying the transforms residual error was calculated using the CMC color difference formulae; quote is verbatim.",
+   "checked_page": 2
+  },
+  "A.setup.datasets:Munsell": {
+   "verdict": "supported",
+   "reason": "Source p.2 Section 3 states the 462 Munsells measured by Nickerson; quote is verbatim.",
+   "checked_page": 2
+  },
+  "A.setup.datasets:Macbeth": {
+   "verdict": "supported",
+   "reason": "Source p.2 Section 3 states the 24 Macbeth Color checker patches; quote is verbatim.",
+   "checked_page": 2
+  },
+  "A.setup.datasets:Object": {
+   "verdict": "supported",
+   "reason": "Source p.2 Section 3 states the 170 real object reflectances measured by Vrhel et al.; quote is verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:linear color correction": {
+   "verdict": "supported",
+   "reason": "Section 2 states the aim of linear color correction is to find a transform T (a 3x3 matrix, garbled in extraction) with M approximately N T; the quote is verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:least-squares (LS)": {
+   "verdict": "supported",
+   "reason": "Section 2 defines LS as finding the transform T minimizing the residual squared error; quote matches.",
+   "checked_page": 2
+  },
+  "B.terms:white-point preserving least-squares (WPPLS)": {
+   "verdict": "supported",
+   "reason": "Section 2 and Conclusions describe WPPLS as minimizing residual error subject to preserving white and gray-scale.",
+   "checked_page": 2
+  },
+  "B.terms:residual squared error": {
+   "verdict": "supported",
+   "reason": "Abstract says LS is guaranteed to minimize the residual squared error; quote is verbatim.",
+   "checked_page": 1
+  },
+  "B.terms:maximum ignorance": {
+   "verdict": "supported",
+   "reason": "Section 3 states the maximum ignorance assumption makes all reflectances equally likely and the correction transform can be derived without a calibration procedure.",
+   "checked_page": 2
+  },
+  "B.terms:CMC color difference": {
+   "verdict": "supported",
+   "reason": "Section 3 says residual error was calculated using the CMC color difference formulae.",
+   "checked_page": 2
+  },
+  "B.terms:gray-scale": {
+   "verdict": "supported",
+   "reason": "Section 1 says when white is mapped correctly this implies the gray-scale is also preserved; quote is verbatim.",
+   "checked_page": 1
+  },
+  "B.terms:achromatic colors": {
+   "verdict": "supported",
+   "reason": "Abstract says achromatic colors should be preserved in color correction.",
+   "checked_page": 1
+  },
+  "B.terms:device-independent description": {
+   "verdict": "partially_supported",
+   "reason": "Source says the RGB-to-XYZ transform is the first step toward a device-independent description; it does not define that description as the transformed values themselves, so the definition overstates it.",
+   "checked_page": 1
+  },
+  "B.symbols:n": {
+   "verdict": "partially_supported",
+   "reason": "Source says XYZ values are measured for a set of n surfaces; the phrase 'calibration set' is added and not stated for n in Section 2.",
+   "checked_page": 2
+  },
+  "B.symbols:M": {
+   "verdict": "supported",
+   "reason": "Section 2 says XYZ tristimuli for n surfaces are placed in the rows of M.",
+   "checked_page": 2
+  },
+  "B.symbols:N": {
+   "verdict": "supported",
+   "reason": "Section 2 says the n RGB response triplets are placed in the rows of N.",
+   "checked_page": 2
+  },
+  "B.symbols:T": {
+   "verdict": "supported",
+   "reason": "Section 2 defines T as the 3x3 transform solving M approximately N T.",
+   "checked_page": 2
+  },
+  "B.symbols:\u2248": {
+   "verdict": "supported",
+   "reason": "Source explicitly says the symbol denotes approximation.",
+   "checked_page": 2
+  },
+  "B.symbols:(x_w, y_w, z_w)": {
+   "verdict": "supported",
+   "reason": "Section 2 says the XYZ response to a white reflectance is (x_w, y_w, z_w).",
+   "checked_page": 2
+  },
+  "B.symbols:u": {
+   "verdict": "supported",
+   "reason": "Section 2 defines u as a row vector equal to (1,1,1) representing white.",
+   "checked_page": 2
+  },
+  "B.symbols:t": {
+   "verdict": "supported",
+   "reason": "Section 2 says the superscript t denotes the transpose operation.",
+   "checked_page": 2
+  },
+  "B.symbols:0": {
+   "verdict": "supported",
+   "reason": "Section 2 says 0 represents normalizing to white.",
+   "checked_page": 2
+  },
+  "B.symbols:||\u00b7||": {
+   "verdict": "supported",
+   "reason": "Appendix states ||.|| is the L2 norm, i.e., vector length; it is on PDF p.4.",
+   "checked_page": 4
+  },
+  "B.symbols:(x_i, y_i, z_i)": {
+   "verdict": "supported",
+   "reason": "Section 2 defines the ith normalized XYZ row vector as (x_i/y_w, ..., z_i/y_w) style normalized tristimulus.",
+   "checked_page": 2
+  },
+  "B.symbols:(r_i, g_i, b_i)": {
+   "verdict": "supported",
+   "reason": "Section 2 defines the ith row of N normalized to white as the RGB triplet for surface i.",
+   "checked_page": 2
+  },
+  "B.equations:linear-color-correction": {
+   "verdict": "supported",
+   "reason": "Section 2 gives the model M approximately N T with M and N as n x 3 and T as 3x3; the RGB-to-XYZ linearity assumption is stated in Section 1.",
+   "checked_page": 2
+  },
+  "B.equations:white-point-preserving-color-correction": {
+   "verdict": "supported",
+   "reason": "Section 2 states the WPPLS problem as M approximately N T with the white constraint u^t T = u^t (garbled in extraction but consistent with the text).",
+   "checked_page": 2
+  },
+  "C.procedures:Least-squares (LS) color correction": {
+   "verdict": "supported",
+   "reason": "Section 2 on p.2 defines LS as minimizing residual squared error to find T, with M as the n-row XYZ matrix. The quote is split by a hyphen in the source ('mini-mizes'), a minor formatting issue.",
+   "checked_page": 2
+  },
+  "C.procedures:White-point preserving least-squares (WPPLS)": {
+   "verdict": "supported",
+   "reason": "p.2 describes WPPLS as minimizing residual error subject to preserving white, normalizing to white, and enforcing column sums of T equal to 1 via Lagrange multipliers. Equation (8) on p.4 gives the solution.",
+   "checked_page": 2
+  },
+  "C.procedures:Simulation experiments": {
+   "verdict": "supported",
+   "reason": "p.2 Section 3 describes D65 XYZ generation for 462 Munsells, 24 Macbeth patches and 170 object reflectances, scanner RGB for the Sharp JX450, LS/WPPLS transforms, and CMC error.",
+   "checked_page": 2
+  },
+  "C.procedures:Maximum ignorance color correction": {
+   "verdict": "supported",
+   "reason": "p.3 states that under maximum ignorance the correction transform can be derived via a numerical procedure involving the device spectral sensitivities and XYZ matching curves.",
+   "checked_page": 3
+  },
+  "C.procedures:Appendix least-squares solution": {
+   "verdict": "supported",
+   "reason": "Appendix p.4 states Equation (4) is the solution to the LS color correction problem.",
+   "checked_page": 4
+  },
+  "C.procedures:Appendix WPPLS solution": {
+   "verdict": "supported",
+   "reason": "Appendix p.4 states Equation (8) provides a solution to the white-point preserving LS problem, and that the ith column of M is substituted for v.",
+   "checked_page": 4
+  },
+  "C.parameters:n": {
+   "verdict": "supported",
+   "reason": "p.2 says the XYZ values are measured for a set of n surfaces.",
+   "checked_page": 2
+  },
+  "C.parameters:M": {
+   "verdict": "supported",
+   "reason": "p.2 places the XYZ tristimuli of n surfaces in the rows of an n x 3 matrix M.",
+   "checked_page": 2
+  },
+  "C.parameters:N": {
+   "verdict": "supported",
+   "reason": "p.2 places the n RGB response triplets in an n x 3 matrix N.",
+   "checked_page": 2
+  },
+  "C.parameters:T": {
+   "verdict": "partially_supported",
+   "reason": "p.2 defines T as the transform mapping RGB to XYZ. The 3x3 dimension is only implied by garbled extraction ('a matrix') on pp.1-2, not explicit in the extracted text.",
+   "checked_page": 2
+  },
+  "C.parameters:white XYZ response": {
+   "verdict": "supported",
+   "reason": "p.2 states the XYZ response to a white reflectance is (x_w, y_w, z_w).",
+   "checked_page": 2
+  },
+  "C.parameters:white RGB response": {
+   "verdict": "supported",
+   "reason": "p.2 gives the device RGB response to white as (r_w, g_w, b_w).",
+   "checked_page": 2
+  },
+  "C.parameters:normalized white": {
+   "verdict": "supported",
+   "reason": "p.2 states that normalized to white, the RGB and XYZ responses for a perfect white diffuser both equal (1,1,1).",
+   "checked_page": 2
+  },
+  "C.parameters:XYZ normalized to white": {
+   "verdict": "supported",
+   "reason": "p.2 defines the ith XYZ row normalized to white as (x_i/x_w, y_i/y_w, z_i/z_w).",
+   "checked_page": 2
+  },
+  "C.parameters:RGB normalized to white": {
+   "verdict": "supported",
+   "reason": "p.2 defines the ith RGB row normalized to white as (r_i/r_w, g_i/g_w, b_i/b_w).",
+   "checked_page": 2
+  },
+  "C.parameters:LS CMC error range in Figure 1": {
+   "verdict": "supported",
+   "reason": "p.2 says the errors for LS range from 1.7 to 6.9 CMC units.",
+   "checked_page": 2
+  },
+  "C.parameters:LS white CMC error in Figure 1": {
+   "verdict": "supported",
+   "reason": "p.2 says the LS corrected white response gives a CMC error of 1.9.",
+   "checked_page": 2
+  },
+  "C.parameters:WPPLS white CMC error in Figure 1": {
+   "verdict": "supported",
+   "reason": "p.2 says white has been perfectly corrected with 0 CMC error under WPPLS.",
+   "checked_page": 2
+  },
+  "C.parameters:Table 1 Munsell LS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Munsell LS values 1.54, 1.45, 1.71 (mean, sd, white).",
+   "checked_page": 3
+  },
+  "C.parameters:Table 1 Munsell WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Munsell WPPLS values 1.75, 1.57, 0.41.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 1 Macbeth LS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Macbeth LS values 2.01, 1.29, 1.55.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 1 Macbeth WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Macbeth WPPLS values 1.86, 1.51, 0.40.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 1 Object LS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Object LS values 1.53, 1.63, 1.51.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 1 Object WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.3 gives Object WPPLS values 1.60, 1.72, 0.40.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 MUN LS": {
+   "verdict": "supported",
+   "reason": "Table 2 on p.4 gives MUN LS values 6.31, 2.25, 12.70.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 MUN WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 2 gives MUN WPPLS values 3.44, 2.15, 0.70.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 MAC LS": {
+   "verdict": "supported",
+   "reason": "Table 2 gives MAC LS values 6.49, 2.87, 12.70.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 MAC WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 2 gives MAC WPPLS values 4.03, 3.12, 0.70.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 OBJ LS": {
+   "verdict": "supported",
+   "reason": "Table 2 gives OBJ LS values 6.20, 2.72, 12.70.",
+   "checked_page": 3
+  },
+  "C.parameters:Table 2 OBJ WPPLS": {
+   "verdict": "supported",
+   "reason": "Table 2 gives OBJ WPPLS values 4.14, 2.51, 0.70.",
+   "checked_page": 3
+  },
+  "C.parameters:dataset sizes": {
+   "verdict": "supported",
+   "reason": "p.2 lists 462 Munsells, 24 Macbeth Color checker patches and 170 real object reflectances.",
+   "checked_page": 2
+  },
+  "C.parameters:viewing illuminant": {
+   "verdict": "supported",
+   "reason": "p.2 specifies viewing illuminant D65.",
+   "checked_page": 2
+  },
+  "C.parameters:scanner": {
+   "verdict": "supported",
+   "reason": "p.2 names the Sharp JX450 color scanner.",
+   "checked_page": 2
+  },
+  "C.parameters:color difference formula": {
+   "verdict": "supported",
+   "reason": "p.2 says residual error is calculated using the CMC[7] color difference formulae.",
+   "checked_page": 2
+  },
+  "C.normative_requirements:#0f048136": {
+   "verdict": "supported",
+   "reason": "The abstract on p.1 states achromatic colors should be preserved in color correction.",
+   "checked_page": 1
+  },
+  "C.normative_requirements:#c8edf26d": {
+   "verdict": "supported",
+   "reason": "p.3 states correction transforms should preserve white.",
+   "checked_page": 3
+  },
+  "C.normative_requirements:#4e404a95": {
+   "verdict": "supported",
+   "reason": "p.3 states maximum ignorance correction is acceptable if and only if the white-point preserving regression is used.",
+   "checked_page": 3
+  },
+  "C.normative_requirements:#6e3cb381": {
+   "verdict": "wrong_value",
+   "reason": "The source says the WPPLS regression 'must' deliver poorer correction in squared error, not 'may'. The modality is wrong, and the quote itself is verbatim.",
+   "checked_page": 1
+  },
+  "C.acceptance_criteria:#62acb15c": {
+   "verdict": "supported",
+   "reason": "p.2 gives the LS CMC error range 1.7 to 6.9 for the Figure 1 example.",
+   "checked_page": 2
+  },
+  "C.acceptance_criteria:#fad13ecf": {
+   "verdict": "supported",
+   "reason": "p.2 says white has 0 CMC error after WPPLS correction in the Figure 1 example.",
+   "checked_page": 2
+  },
+  "C.acceptance_criteria:#070cd73b": {
+   "verdict": "supported",
+   "reason": "The quote matches the Section 3 text on p.3 verbatim, apart from ligature rendering. The claim of no significant colorimetric overhead versus unconstrained LS is stated there.",
+   "checked_page": 3
+  },
+  "C.acceptance_criteria:#3de9547d": {
+   "verdict": "supported",
+   "reason": "p.3 states that under the maximum ignorance assumption, in all cases, WPPLS 'delivers substantially better performance' than LS. The quote fragment is verbatim and the condition matches.",
+   "checked_page": 3
+  },
+  "C.acceptance_criteria:#52dbf57f": {
+   "verdict": "overgeneralized",
+   "reason": "The quote is verbatim from the Conclusions on p.3. However, the item drops the context of the claim. Table 1 on p.3 shows LS slightly better than WPPLS for the Munsell and Object sets under real calibration, so 'always' is not supported without the maximum-ignorance or other qualifying condition.",
+   "checked_page": 3
+  },
+  "D.results:#b5465a8b": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, LS mean column is 1.54 (CMC).",
+   "checked_page": 3
+  },
+  "D.results:#5d9d73be": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, LS sd column is 1.45.",
+   "checked_page": 3
+  },
+  "D.results:#e9609e8d": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, LS white column is 1.71.",
+   "checked_page": 3
+  },
+  "D.results:#577f9a4f": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, WPPLS mean column is 1.75.",
+   "checked_page": 3
+  },
+  "D.results:#ab20f149": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, WPPLS sd column is 1.57.",
+   "checked_page": 3
+  },
+  "D.results:#d953ffd8": {
+   "verdict": "supported",
+   "reason": "Table 1 Munsell row, WPPLS white column is 0.41.",
+   "checked_page": 3
+  },
+  "D.results:#cba29887": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, LS mean column is 2.01.",
+   "checked_page": 3
+  },
+  "D.results:#cdd6d583": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, LS sd column is 1.29.",
+   "checked_page": 3
+  },
+  "D.results:#ad02696b": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, LS white column is 1.55.",
+   "checked_page": 3
+  },
+  "D.results:#a904f7b7": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, WPPLS mean column is 1.86.",
+   "checked_page": 3
+  },
+  "D.results:#581fd2ca": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, WPPLS sd column is 1.51.",
+   "checked_page": 3
+  },
+  "D.results:#4a355488": {
+   "verdict": "supported",
+   "reason": "Table 1 Macbeth row, WPPLS white column is 0.40.",
+   "checked_page": 3
+  },
+  "D.results:#7ea0f5a9": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, LS mean column is 1.53.",
+   "checked_page": 3
+  },
+  "D.results:#69eada5f": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, LS sd column is 1.63.",
+   "checked_page": 3
+  },
+  "D.results:#66ebfbeb": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, LS white column is 1.51.",
+   "checked_page": 3
+  },
+  "D.results:#1adfc08b": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, WPPLS mean column is 1.60.",
+   "checked_page": 3
+  },
+  "D.results:#79606631": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, WPPLS sd column is 1.72.",
+   "checked_page": 3
+  },
+  "D.results:#f3fabff3": {
+   "verdict": "supported",
+   "reason": "Table 1 Object row, WPPLS white column is 0.40.",
+   "checked_page": 3
+  },
+  "D.results:#debdc2c7": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, LS mean column is 6.31.",
+   "checked_page": 3
+  },
+  "D.results:#2cf9685d": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, LS sd column is 2.25.",
+   "checked_page": 3
+  },
+  "D.results:#00914e1b": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, LS white column is 12.70.",
+   "checked_page": 3
+  },
+  "D.results:#02c28594": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, WPPLS mean column is 3.44.",
+   "checked_page": 3
+  },
+  "D.results:#3d49c3c4": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, WPPLS sd column is 2.15.",
+   "checked_page": 3
+  },
+  "D.results:#ecfad7f4": {
+   "verdict": "supported",
+   "reason": "Table 2 MUN row, WPPLS white column is 0.70.",
+   "checked_page": 3
+  },
+  "D.results:#f2b85a41": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, LS mean column is 6.49.",
+   "checked_page": 3
+  },
+  "D.results:#ba27b7dd": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, LS sd column is 2.87.",
+   "checked_page": 3
+  },
+  "D.results:#24d853bc": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, LS white column is 12.70.",
+   "checked_page": 3
+  },
+  "D.results:#15fbc965": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, WPPLS mean column is 4.03.",
+   "checked_page": 3
+  },
+  "D.results:#eabf66e5": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, WPPLS sd column is 3.12.",
+   "checked_page": 3
+  },
+  "D.results:#601bedb4": {
+   "verdict": "supported",
+   "reason": "Table 2 MAC row, WPPLS white column is 0.70.",
+   "checked_page": 3
+  },
+  "D.results:#ca75b5a4": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, LS mean column is 6.20.",
+   "checked_page": 3
+  },
+  "D.results:#ef92f985": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, LS sd column is 2.72.",
+   "checked_page": 3
+  },
+  "D.results:#c214f682": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, LS white column is 12.70.",
+   "checked_page": 3
+  },
+  "D.results:#9ef73b77": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, WPPLS mean column is 4.14.",
+   "checked_page": 3
+  },
+  "D.results:#73d1a0e6": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, WPPLS sd column is 2.51.",
+   "checked_page": 3
+  },
+  "D.results:#b26f60e5": {
+   "verdict": "supported",
+   "reason": "Table 2 OBJ row, WPPLS white column is 0.70.",
+   "checked_page": 3
+  },
+  "D.results:#44ec1cef": {
+   "verdict": "partially_supported",
+   "reason": "Quote matches verbatim, but the text gives the 1.7 to 6.9 range for the LS errors without saying it includes the white patch; the listed values do not clearly match a 6-patch LS column, so the condition is only loosely supported.",
+   "checked_page": 2
+  },
+  "D.results:#d1f48708": {
+   "verdict": "supported",
+   "reason": "Text states a CMC error of 1.9 for the LS-corrected white response (99.8,100.0,104.1).",
+   "checked_page": 2
+  },
+  "D.results:#9a04a9f7": {
+   "verdict": "supported",
+   "reason": "Text states white has been perfectly corrected with 0 CMC error under WPPLS.",
+   "checked_page": 2
+  },
+  "D.comparisons:#c3e48d84": {
+   "verdict": "supported",
+   "reason": "Text says LS is slightly better for Munsell and Object; Table 1 means 1.54 vs 1.75 and 1.53 vs 1.60 agree.",
+   "checked_page": 3
+  },
+  "D.comparisons:#1d4d3dd8": {
+   "verdict": "partially_supported",
+   "reason": "Table 1 Macbeth row gives WPPLS mean 1.86 vs LS 2.01, so the values match. But the source says the Macbeth advantage is 'probably due to' the achromatic patches; the item states it as attribution without that hedge. The quote also has an extra comma ('WPPLS,') relative to the source.",
+   "checked_page": 3
+  },
+  "D.comparisons:#3f164d4b": {
+   "verdict": "partially_supported",
+   "reason": "The text sentence concerns only the whitest Munsell reflectance. Its Munsell values (0.41 vs 1.71) match Table 1, but the Macbeth and Object white values are extended beyond what the text states for that metric.",
+   "checked_page": 3
+  },
+  "D.comparisons:#20cbffb3": {
+   "verdict": "supported",
+   "reason": "Table 2 gives MUN LS 6.31 vs WPPLS 3.44, MAC 6.49 vs 4.03, OBJ 6.20 vs 4.14, and the text states WPPLS is substantially better in all cases under maximum ignorance.",
+   "checked_page": 3
+  },
+  "D.comparisons:#6b7c1610": {
+   "verdict": "supported",
+   "reason": "Text states the white-point preserving correction attains broadly similar performance for the 6 Macbeth patches and that white is perfectly corrected with 0 CMC error.",
+   "checked_page": 2
+  },
+  "D.comparisons:#e349f608": {
+   "verdict": "supported",
+   "reason": "Abstract states the WPPLS procedure performs as well or better than the LS regression, verbatim.",
+   "checked_page": 1
+  },
+  "D.comparisons:#b96bd9fd": {
+   "verdict": "supported",
+   "reason": "Conclusions state the WPPLS regression always performs at least as well as unconstrained linear regression and sometimes substantially better, in terms of colorimetric error.",
+   "checked_page": 3
+  },
+  "D.comparisons:#d550349f": {
+   "verdict": "supported",
+   "reason": "Introduction says that with a real calibration set both regressions perform comparably, though WPPLS maps achromatic colors with much smaller error.",
+   "checked_page": 1
+  },
+  "E.assumptions:#c3aab2e2": {
+   "verdict": "supported",
+   "reason": "Abstract states that it is often assumed RGBs are approximately linearly related to XYZs; the quote matches.",
+   "checked_page": 1
+  },
+  "E.assumptions:#47689016": {
+   "verdict": "supported",
+   "reason": "Section 2 defines the approximate linear model M \u2248 N T; the quoted sentence is a verbatim lead-in and the equation appears on the same page.",
+   "checked_page": 2
+  },
+  "E.assumptions:#21eaf05e": {
+   "verdict": "supported",
+   "reason": "Section 2 gives the white-point preserving problem with the constraint u^t T = u^t; the second quote is verbatim.",
+   "checked_page": 2
+  },
+  "E.assumptions:#483ba207": {
+   "verdict": "supported",
+   "reason": "Section 2 states that the XYZ and RGB responses for a perfect white diffuser are both (1,1,1).",
+   "checked_page": 2
+  },
+  "E.assumptions:#d87628ea": {
+   "verdict": "supported",
+   "reason": "Section 3 states the maximum ignorance assumption that all reflectances occur with equal likelihood; quote is verbatim.",
+   "checked_page": 3
+  },
+  "E.assumptions:#2ff08290": {
+   "verdict": "supported",
+   "reason": "Footnote 1 on p.2 contains both quoted sentences verbatim about CMC and CIELAB units.",
+   "checked_page": 2
+  },
+  "E.assumptions:#18f016e4": {
+   "verdict": "supported",
+   "reason": "Appendix defines the L2 norm as vector length; quote matches.",
+   "checked_page": 4
+  },
+  "E.assumptions:#89babb26": {
+   "verdict": "supported",
+   "reason": "Appendix augments the minimization with a Lagrange multiplier term; quote matches.",
+   "checked_page": 4
+  },
+  "E.assumptions:#6c4ffd76": {
+   "verdict": "supported",
+   "reason": "Section 2 states that if u^t T = u^t then the sum of components in each column of T must equal 1.",
+   "checked_page": 2
+  },
+  "E.assumptions:#1edf9aa0": {
+   "verdict": "supported",
+   "reason": "Appendix states that relation (6), c^t u = 1, is the condition needed for white-point preserving minimization.",
+   "checked_page": 4
+  },
+  "E.invariances:#03ed713e": {
+   "verdict": "supported",
+   "reason": "Section 2 states the WPPLS transform minimizes residual error while preserving white; quote is verbatim.",
+   "checked_page": 2
+  },
+  "E.invariances:#f1ec672c": {
+   "verdict": "supported",
+   "reason": "Introduction states that when white is mapped correctly the gray-scale is also preserved; quote matches.",
+   "checked_page": 1
+  },
+  "E.invariances:#79c376b5": {
+   "verdict": "supported",
+   "reason": "Same normalization statement as the assumption item: perfect white diffuser XYZ and RGB both (1,1,1), on p.2.",
+   "checked_page": 2
+  },
+  "E.invariances:#61df4bc8": {
+   "verdict": "supported",
+   "reason": "Section 3 says XYZ tristimuli were generated for viewing illuminant D65; this text is on p.2 of the PDF.",
+   "checked_page": 2
+  },
+  "E.limitations:#de5fd75c": {
+   "verdict": "supported",
+   "reason": "Abstract states that by definition WPPLS must, in terms of squared error, deliver poorer correction than LS; quote matches.",
+   "checked_page": 1
+  },
+  "E.limitations:#d9746149": {
+   "verdict": "supported",
+   "reason": "Abstract states LS makes no a priori statement about which colors will be mapped well or poorly; quote matches.",
+   "checked_page": 1
+  },
+  "E.limitations:#0396788b": {
+   "verdict": "supported",
+   "reason": "Introduction states there is no mechanism for choosing which surfaces are mapped well or poorly under LS.",
+   "checked_page": 1
+  },
+  "E.limitations:#3d01cede": {
+   "verdict": "supported",
+   "reason": "Introduction states a white reflectance may be mapped exactly for one calibration set and with high error for another.",
+   "checked_page": 1
+  },
+  "E.limitations:#3e9602d2": {
+   "verdict": "supported",
+   "reason": "Section 2 text on Figure 1 says the LS corrected B(lue) response of 104.1 is bigger than 100 and physically impossible since white is the most reflective surface.",
+   "checked_page": 2
+  }
+ },
+ "audited": 141,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.018989545,
+ "dr_name": "dr.json"
+}

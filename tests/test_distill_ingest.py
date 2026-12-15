@@ -61,7 +61,7 @@ def test_claim_ids_are_global_unique_stable_and_above_reserved_range(tmp_path: P
     _write_source(tmp_path, "SRC-000001", ["A is B.", "C is D."])
     _write_source(tmp_path, "SRC-000002", ["E is F."])  # same local keys/ids as source 1
     reg = ClaimIdRegistry()
-    bundle, rep = build_k4_bundle(BASE, tmp_path, reg, release_id="r-k4")
+    bundle, rep = build_k4_bundle(BASE, tmp_path, reg, release_id="r-k4", claim_policy="all")
     base_ids = {x["claim_id"] for x in BASE["claims"]}
     new = [c["claim_id"] for c in bundle["claims"] if c["claim_id"] not in base_ids]
     assert len(new) == 3 == len(set(new))
@@ -70,26 +70,26 @@ def test_claim_ids_are_global_unique_stable_and_above_reserved_range(tmp_path: P
 
     # Re-running with the persisted registry reproduces identical ids (idempotent).
     reg2 = ClaimIdRegistry(json.loads(reg.to_json())["ids"])
-    bundle2, _ = build_k4_bundle(BASE, tmp_path, reg2, release_id="r-k4")
+    bundle2, _ = build_k4_bundle(BASE, tmp_path, reg2, release_id="r-k4", claim_policy="all")
     assert bundle2 == bundle
 
 
 def test_changed_statement_gets_new_id_and_old_id_is_never_reused(tmp_path: Path) -> None:
     _write_source(tmp_path, "SRC-000001", ["A is B."])
     reg = ClaimIdRegistry()
-    b1, _ = build_k4_bundle(BASE, tmp_path, reg, release_id="r1")
+    b1, _ = build_k4_bundle(BASE, tmp_path, reg, release_id="r1", claim_policy="all")
     old = b1["claims"][-1]["claim_id"]
     (tmp_path / "SRC-000001" / "claims.json").unlink()
     claims = [{"local_claim_key": "C-001", "chunk_id": None, "claim_kind": "definition",
                "statement": "A is not B.", "locator": "p. 2"}]
     (tmp_path / "SRC-000001" / "claims.json").write_text(json.dumps(claims), encoding="utf-8")
-    b2, _ = build_k4_bundle(BASE, tmp_path, reg, release_id="r2")
+    b2, _ = build_k4_bundle(BASE, tmp_path, reg, release_id="r2", claim_policy="all")
     assert b2["claims"][-1]["claim_id"] != old
 
 
 def test_everything_is_draft_pending_and_never_production(tmp_path: Path) -> None:
     _write_source(tmp_path, "SRC-000001", ["A is B."])
-    bundle, rep = build_k4_bundle(BASE, tmp_path, ClaimIdRegistry(), release_id="r-k4")
+    bundle, rep = build_k4_bundle(BASE, tmp_path, ClaimIdRegistry(), release_id="r-k4", claim_policy="all")
     doc = bundle["documents"][-1]
     assert doc["status"] == "draft" and doc["visibility"] == "licensed"
     assert doc["frontmatter"]["distillation_gates"]["gate1_passed"] is False
@@ -97,13 +97,17 @@ def test_everything_is_draft_pending_and_never_production(tmp_path: Path) -> Non
     assert all(c["verification_level"] == "pending_visual_check" for c in bundle["claims"][-1:])
     assert validate_release_bundle(bundle, schemas_dir=ROOT / "schemas") == []
     with pytest.raises(ValueError, match="production"):
-        build_k4_bundle(BASE, tmp_path, ClaimIdRegistry(), release_id="r", channel="production")
+        build_k4_bundle(
+            BASE, tmp_path, ClaimIdRegistry(), release_id="r", channel="production", claim_policy="all"
+        )
 
 
 def test_only_gate1_passed_skips_failing_sources(tmp_path: Path) -> None:
     _write_source(tmp_path, "SRC-000001", ["A is B."], gate1=False)
     _write_source(tmp_path, "SRC-000002", ["C is D."], gate1=True)
-    _, rep = build_k4_bundle(BASE, tmp_path, ClaimIdRegistry(), release_id="r", only_gate1_passed=True)
+    _, rep = build_k4_bundle(
+        BASE, tmp_path, ClaimIdRegistry(), release_id="r", only_gate1_passed=True, claim_policy="all"
+    )
     assert rep.sources_ingested == ["SRC-000002"]
     assert rep.sources_skipped == {"SRC-000001": "gate1_failed"}
 
@@ -117,3 +121,19 @@ def test_committed_registry_is_consistent() -> None:
     assert len(ids) == len(set(ids))
     assert all(int(i.split("-")[1]) >= DISTILLED_CLAIM_ID_START for i in ids)
     assert data["next_id"] > max(int(i.split("-")[1]) for i in ids)
+
+
+def test_audited_policy_keeps_only_claims_supported_by_gate2(tmp_path: Path) -> None:
+    _write_source(tmp_path, "SRC-000001", ["A is B.", "C is D.", "E is F.", "G is H."])
+    d = tmp_path / "SRC-000001"
+    summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
+    summary["gate2_summary"] = {
+        "kept_refs": ["module_e.claims[C-001]"],
+        "discarded_refs": ["module_e.claims[C-002]"],
+        "disputed_refs": ["module_e.claims[C-003]"],
+    }
+    (d / "summary.json").write_text(json.dumps(summary), encoding="utf-8")  # C-004: unaudited
+    bundle, rep = build_k4_bundle(BASE, tmp_path, ClaimIdRegistry(), release_id="r")
+    new = [c for c in bundle["claims"] if c["statement"] in {"A is B.", "C is D.", "E is F.", "G is H."}]
+    assert [c["statement"] for c in new] == ["A is B."]
+    assert rep.claims_excluded == {"discarded": 1, "disputed": 1, "unaudited": 1}

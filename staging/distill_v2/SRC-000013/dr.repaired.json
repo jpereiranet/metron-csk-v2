@@ -1,0 +1,2545 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000013",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The RGB values recorded by consumer digital cameras are device-dependent and illuminant-dependent, so camera-specific pixel values are not strictly colorimetric; thus transforming camera RGB to device-independent CIE XYZ is required for accurate color documentation.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "the RGB values recorded by the silicon sensor of consumer digital cameras are device-dependent, and none of them satisfy the Luther\u2013Ives condition;",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Introduction",
+          "quote": "The transformation matrices are illuminant-dependent since the relative RAW RGB values are highly sensitive to changes in the spectral distribution of the scene illumination.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Applying a white point preservation (WPP) constraint during RGB-to-XYZ linear regression produces transformation matrices that are more robust to changes in illumination, enabling accurate camera characterization from photos captured under diverse, real-world lighting.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1 (end)",
+          "quote": "The present study aims to obtain an accurate RGB-to-XYZ transformation matrix from photos acquired under different illumination conditions.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 2.2",
+          "quote": "One way to address the variation in the RGB-to-XYZ matrix is via the WPP constraint, which normalizes the RGB and XYZ data into the range [0, 1] using the reflectance closest to a perfect white diffuser.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "camera characterization for cultural heritage documentation",
+      "graffiti photography within INDIGO project",
+      "photos captured under laboratory and in situ illuminants (indoor and outdoor)",
+      "use of RAW camera data and COOLPI software"
+    ],
+    "scope_out": [
+      "models or procedures requiring full spectral camera sensitivity measurement via monochromators",
+      "colorimetric workflows that do not use device-to-XYZ transformation matrices"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Nikon D5600",
+          "details": "Consumer DSLR camera used to acquire RAW images (NEF) for model training and evaluation.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 2.5",
+              "quote": "Two different digital cameras were used for this study: a Nikon D5600 (Nikon Corporation, Spain, Valencia) and a Nikon Z 7II (Nikon Corporation, Austria, Vienna),",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Nikon Z 7II",
+          "details": "Mirrorless camera used within INDIGO to acquire in situ RAW images and to compute/apply transformation matrices to graffiti photos.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 2.5",
+              "quote": "Two different digital cameras were used for this study: a Nikon D5600 (Nikon Corporation, Spain, Valencia) and a Nikon Z 7II (Nikon Corporation, Austria, Vienna),",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Calibrite ColorChecker Digital SG (CCDSG)",
+          "details": "Color reference target; 96 patches (when edge achromatic patches removed) used for camera characterization.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.3",
+              "quote": "Calibrite ColorChecker Digital SG (CCDSG, 96 patches or color samples when the achromatic patches from the edges are removed);",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Calibrite ColorChecker Classic (CCC)",
+          "details": "Color reference target; 24 patches used for camera characterization.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.3",
+              "quote": "Calibrite ColorChecker Classic (CCC, 24 patches);",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "X-rite ColorChecker Passport Photo 2 (XRCCPP)",
+          "details": "Color reference target; 24 patches used as the preferred chart for many experiments and for graffiti field photos.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.3",
+              "quote": "X-rite ColorChecker Passport Photo 2 (XRCCPP, 24 patches);",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Datacolor Spyder Checkr (SCK100)",
+          "details": "Color reference target; 48 patches used for camera characterization.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.3",
+              "quote": "Datacolor Spyder Checkr (SCK100, 48 patches).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "JN-D65",
+          "details": "Laboratory cabin illuminant approximately corresponding to CIE D65; CCT 6658 K; white point Xn=96.49, Yn=100, Zn=113.77 (CIE 1931 2\u00b0).",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "JN-D65 6658 96.49 100 113.77",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "JN-A",
+          "details": "Laboratory cabin illuminant approximately corresponding to CIE A; CCT 2681 K; white point Xn=112.11, Yn=100, Zn=30.53.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "JN-A 2681 112.11 100 30.53",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "JN-F",
+          "details": "Laboratory cabin illuminant approximately corresponding to CIE F11 (TL84); CCT 3872 K; white point Xn=99.70, Yn=100, Zn=56.42.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "JN-F 3872 99.70 100 56.42",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "JN-D50",
+          "details": "Laboratory cabin illuminant approximately corresponding to CIE D50; CCT 4963 K; white point Xn=99.13, Yn=100, Zn=87.52.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "JND50 4963 99.13 100 87.52",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "IN-29",
+          "details": "In situ indoor illuminant measured at time of capture; CCT 3066 K; white point Xn=106.69, Yn=100, Zn=38.75.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "IN-29 3066 106.69 100 38.75",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "IN-30",
+          "details": "In situ indoor ambient natural light; CCT 5027 K; white point Xn=93.60, Yn=100, Zn=76.96.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "IN-30 5027 93.60 100 76.96",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "OUT-38",
+          "details": "In situ outdoor natural daylight/direct sunlight; CCT 5557 K; white point Xn=96.41, Yn=100, Zn=94.72.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "OUT-38 5557 96.41 100 94.72",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Konica Minolta CM600d spectrophotometer",
+          "details": "Used to measure reflectance data of the color patches; coupled with SpectraMagic NX software v.3.31.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.3",
+              "quote": "Konica Minolta CM600d spectrophotometer (Konica Minolta, Spain, Valencia) with the SpectraMagic NX software v.3.31.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sekonic C-7000 SPECTROMASTER spectrometer",
+          "details": "Used to measure the spectral power distributions (SPDs) of illuminants at time of photo capture.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.4",
+              "quote": "Sekonic C-7000 SPECTROMASTER spectrometer (SEKONIC, Austria, Viena)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "ND-ODS (Nikon D5600 original data set)",
+          "details": "Dataset of Nikon D5600 RAW images without WPP normalization: 16 laboratory photos (768 patches), 12 in situ photos (576 patches), total 28 photos (1344 patches).",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Table 2",
+              "quote": "Nikon D5600 ND-ODS 16 768 12 576 28 1344",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "ND-WPPDS (Nikon D5600 WPP dataset)",
+          "details": "Same Nikon D5600 photos normalized using white point preservation: 16 laboratory photos (768 patches), 12 in situ photos (576 patches), total 28 photos (1344 patches).",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Table 2",
+              "quote": "Nikon D5600 ND-WPPDS 16 768 12 576 28 1344",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "NZ-WPPDS (Nikon Z 7II WPP dataset)",
+          "details": "Nikon Z 7II in situ dataset: 12 photos (576 patches) acquired under IN-29, IN-30, OUT-38 used to compute transformation matrix applied to graffiti photos.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Table 2",
+              "quote": "Nikon Z 7II NZ-WPPDS - - 12 576 12 576",
+              "quote_kind": "table_cell"
+            },
+            {
+              "page_printed": "16",
+              "page_pdf": 16,
+              "locator": "Section 4",
+              "quote": "Upon obtaining the RGB-to-XYZ transformation matrix for the Nikon Z 7II camera (i.e., the in situ matrix, Table 11), the color transformation was applied to 45 photos of graffiti located along Vienna\u2019s Donaukanal.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "COOLPI (COlor Operations Library for Processing Images)",
+          "details": "Python-based open-source toolbox developed in INDIGO for colorimetric and spectral processing, including RAW conversion and camera characterization workflows.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Introduction",
+              "quote": "COlor Operations Library for Processing Images or COOLPI package",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 2.10",
+              "quote": "COOLPI is an open-source and completely free Python package, including classes, methods, and functions for colorimetric and spectral data treatment",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Scikit-learn Python package",
+          "details": "Used to compare regression models (OLS, MTLCV, Bayesian ridge, Huber, Theil\u2013Sen) during model comparison.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Section 2.7",
+              "quote": "The model comparison was performed using the Scikit-learn Python package, so details about these different regression models can be found in the Scikit-learn API documentation [42].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "camera characterization",
+        "definition_quote": "camera characterization, a procedure yielding a bespoke RGB-to-XYZ matrix.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "abstract",
+            "quote": "camera characterization, a procedure yielding a bespoke RGB-to-XYZ matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white point preservation (WPP)",
+        "definition_quote": "WPP is a variant of a linear least square regression model in which a constraint is added to preserve the reference white point",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1 (end) / Section 2.2",
+            "quote": "WPP is a variant of a linear least square regression model in which a constraint is added to preserve the reference white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white point preservation constraint (normalization)",
+        "definition_quote": "normalizes the RGB and XYZ data into the range [0, 1] using the reflectance closest to a perfect white diffuser.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "normalizes the RGB and XYZ data into the range [0, 1] using the reflectance closest to a perfect white diffuser.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "RGB-to-XYZ transformation matrix (3\u00d73)",
+        "definition_quote": "a 3 \u00d7 3 color correction matrix or camera characterization matrix is obtained that characterizes the RGB-to-XYZ transformation.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1 (paragraph)",
+            "quote": "a 3 \u00d7 3 color correction matrix or camera characterization matrix is obtained that characterizes the RGB-to-XYZ transformation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "RAW RGB (original data, unconstrained)",
+        "definition_quote": "The resulting data are henceforth referred to as the original data (unconstrained).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.5",
+            "quote": "The resulting data are henceforth referred to as the original data (unconstrained).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CIEXYZ tristimulus values (2\u00b0 observer, D65)",
+        "definition_quote": "The CIE XYZ tristimulus values for the standard D65 illuminant were computed in COOLPI directly from the reflectance data",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3",
+            "quote": "The CIE XYZ tristimulus values for the standard D65 illuminant were computed in COOLPI directly from the reflectance data",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "R",
+        "meaning": "RAW red channel value (component of RAW RGB triplet)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (6) / surrounding text",
+            "quote": "RGBRAW = {R, G, B}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "RAW green channel value (component of RAW RGB triplet)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (6) / surrounding text",
+            "quote": "RGBRAW = {R, G, B}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "RAW blue channel value (component of RAW RGB triplet)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (6) / surrounding text",
+            "quote": "RGBRAW = {R, G, B}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "CIE X tristimulus value (2\u00b0 observer)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7) / surrounding text",
+            "quote": "XYZ = {X, Y, Z}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "CIE Y tristimulus value (2\u00b0 observer)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7) / surrounding text",
+            "quote": "XYZ = {X, Y, Z}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "CIE Z tristimulus value (2\u00b0 observer)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7) / surrounding text",
+            "quote": "XYZ = {X, Y, Z}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Rwpp",
+        "meaning": "RAW red channel value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "R/Rwpp, G/Gwpp, B/Bwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Gwpp",
+        "meaning": "RAW green channel value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "R/Rwpp, G/Gwpp, B/Bwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Bwpp",
+        "meaning": "RAW blue channel value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "R/Rwpp, G/Gwpp, B/Bwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xwpp",
+        "meaning": "CIE X value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "X/Xwpp, Y/Ywpp, Z/Zwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ywpp",
+        "meaning": "CIE Y value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "X/Xwpp, Y/Ywpp, Z/Zwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Zwpp",
+        "meaning": "CIE Z value of the white patch used for WPP normalization",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5) / surrounding text",
+            "quote": "X/Xwpp, Y/Ywpp, Z/Zwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "RAW RGB to CIE XYZ 3 \u00d7 3 transformation matrix",
+        "dimension": "3\u00d73 matrix",
+        "unit": null,
+        "convention": "matrix",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8)",
+            "quote": "[XYZ]3\u00d7n = M3\u00d73\u00b7[RGB]3\u00d7n",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m00, m01, m02, m10, m11, m12, m20, m21, m22",
+        "meaning": "Elements of the 3\u00d73 transformation matrix M (row-major indices)",
+        "dimension": null,
+        "unit": null,
+        "convention": "row-major indices as shown in matrix expansion",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8) matrix expansion",
+            "quote": "m00 m01 m02 m10 m11 m12 m20 m21 m22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2206L*, \u2206a*, \u2206b*",
+        "meaning": "Differences in CIELAB coordinates L*, a*, and b* between two stimuli",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9) surrounding text",
+            "quote": "where \u2206L*, \u2206a*, and \u2206b* are the differences between the L*, a*, and b* coordinates",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2206E*ab",
+        "meaning": "CIELAB (1976) color difference metric",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9)",
+            "quote": "\u2206E*ab = (\u2206L*)2 + (\u2206a*)2 + (\u2206b*)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2206E00",
+        "meaning": "CIEDE2000 color difference metric",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10) / surrounding text",
+            "quote": "The \u2206E00 equation corrects the non-uniformity of the CIELAB color space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "RGB",
+        "meaning": "RAW RGB color values registered by the digital camera",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (6)",
+            "quote": "RGBRAW = {R, G, B}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZ",
+        "meaning": "CIE XYZ tristimulus values",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7)",
+            "quote": "XYZ = {X, Y, Z}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta L^{*}",
+        "meaning": "Difference between the L* coordinates of the two-color stimuli",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9)",
+            "quote": "where \u2206L*, \u2206a*, and \u2206b* are the differences between the L*, a*, and b* coordinates of the two-color stimuli.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta a^{*}",
+        "meaning": "Difference between the a* coordinates of the two-color stimuli",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9)",
+            "quote": "where \u2206L*, \u2206a*, and \u2206b* are the differences between the L*, a*, and b* coordinates of the two-color stimuli.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta b^{*}",
+        "meaning": "Difference between the b* coordinates of the two-color stimuli",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9)",
+            "quote": "where \u2206L*, \u2206a*, and \u2206b* are the differences between the L*, a*, and b* coordinates of the two-color stimuli.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_L",
+        "meaning": "Parametric factor or correction term for variations in experimental conditions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "kL, kC, and kH are the parametric factors or correction terms for variations in experimental conditions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_C",
+        "meaning": "Parametric factor or correction term for variations in experimental conditions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "kL, kC, and kH are the parametric factors or correction terms for variations in experimental conditions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_H",
+        "meaning": "Parametric factor or correction term for variations in experimental conditions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "kL, kC, and kH are the parametric factors or correction terms for variations in experimental conditions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S_L",
+        "meaning": "Weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "where the SL, SC, SH, and RT are the weighting functions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S_C",
+        "meaning": "Weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "where the SL, SC, SH, and RT are the weighting functions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S_H",
+        "meaning": "Weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "where the SL, SC, SH, and RT are the weighting functions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_T",
+        "meaning": "Weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10)",
+            "quote": "where the SL, SC, SH, and RT are the weighting functions",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_RGB_norm",
+        "latex": "\\left[\\dfrac{R}{R_{wpp}},\\,\\dfrac{G}{G_{wpp}},\\,\\dfrac{B}{B_{wpp}}\\right]",
+        "role": "normalization",
+        "variables": [
+          "R",
+          "G",
+          "B",
+          "Rwpp",
+          "Gwpp",
+          "Bwpp"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "WPP normalization uses white patch values"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5)",
+            "quote": "R/Rwpp, G/Gwpp, B/Bwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_XYZ_norm",
+        "latex": "\\left[\\dfrac{X}{X_{wpp}},\\,\\dfrac{Y}{Y_{wpp}},\\,\\dfrac{Z}{Z_{wpp}}\\right]",
+        "role": "normalization",
+        "variables": [
+          "X",
+          "Y",
+          "Z",
+          "Xwpp",
+          "Ywpp",
+          "Zwpp"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "WPP normalization uses white patch values"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5)",
+            "quote": "X/Xwpp, Y/Ywpp, Z/Zwpp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_RGBRAW_vec",
+        "latex": "RGB_{RAW} = \\{R,\\;G,\\;B\\}",
+        "role": "transform",
+        "variables": [
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (6)",
+            "quote": "RGBRAW = {R, G, B}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_XYZ_vec",
+        "latex": "XYZ = \\{X,\\;Y,\\;Z\\}",
+        "role": "transform",
+        "variables": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7)",
+            "quote": "XYZ = {X, Y, Z}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_RGB_to_XYZ_matrix",
+        "latex": "[XYZ]_{3\\times n} = M_{3\\times3}\\cdot[RGB]_{3\\times n}",
+        "role": "model",
+        "variables": [
+          "M",
+          "RGB",
+          "XYZ"
+        ],
+        "dimensions": "3\u00d73 matrix multiplies 3\u00d7n",
+        "assumptions": [
+          "linear relationship between RAW RGB and CIE XYZ"
+        ],
+        "convention": "matrix",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8)",
+            "quote": "[XYZ]3\u00d7n = M3\u00d73\u00b7[RGB]3\u00d7n",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "eq_matrix_elements",
+        "latex": "\\begin{bmatrix}m_{00} & m_{01} & m_{02}\\\\ m_{10} & m_{11} & m_{12}\\\\ m_{20} & m_{21} & m_{22}\\end{bmatrix}",
+        "role": "model",
+        "variables": [
+          "m00",
+          "m01",
+          "m02",
+          "m10",
+          "m11",
+          "m12",
+          "m20",
+          "m21",
+          "m22"
+        ],
+        "dimensions": "3\u00d73",
+        "assumptions": [],
+        "convention": "row-major matrix elements",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8) expansion",
+            "quote": "m00 m01 m02 m10 m11 m12 m20 m21 m22",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_dE76",
+        "latex": "\\Delta E^*_{ab} = \\sqrt{(\\Delta L^*)^{2} + (\\Delta a^{*})^{2} + (\\Delta b^{*})^{2}}",
+        "role": "metric",
+        "variables": [
+          "\\Delta L^{*}",
+          "\\Delta a^{*}",
+          "\\Delta b^{*}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIELAB differences under reference conditions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (9) / surrounding text",
+            "quote": "where \u2206L*, \u2206a*, and \u2206b* are the differences between the L*, a*, and b* coordinates",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq_dE00_form",
+        "latex": "\\Delta E_{00} = \\sqrt{\\left(\\dfrac{\\Delta L'}{k_L S_L}\\right)^2 + \\left(\\dfrac{\\Delta C'}{k_C S_C}\\right)^2 + \\left(\\dfrac{\\Delta H'}{k_H S_H}\\right)^2 + R_T\\left(\\dfrac{\\Delta C'}{k_C S_C}\\right)\\left(\\dfrac{\\Delta H'}{k_H S_H}\\right)}",
+        "role": "metric",
+        "variables": [
+          "\\Delta L'",
+          "\\Delta C'",
+          "\\Delta H'",
+          "S_L",
+          "S_C",
+          "S_H",
+          "k_L",
+          "k_C",
+          "k_H",
+          "R_T"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "use kL = kC = kH = 1 under reference conditions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (10) / surrounding text",
+            "quote": "The \u2206E00 equation corrects the non-uniformity of the CIELAB color space",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_1",
+        "name": "Color correction pipeline for graffito photos (COOLPI)",
+        "purpose": "Compute white-balanced, color-corrected images from RAW graffito photos using measured illuminant SPD and an RGB-to-XYZ transformation matrix",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Load and minimally process the RAW graffito sample photo",
+            "inputs": [
+              "RAW graffito photo (includes XRCCPP color chart)"
+            ],
+            "outputs": [
+              "Minimally processed RAW image"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "RAW photo contains an XRCCPP color reference target"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 1",
+                "quote": "Load and minimally process (see Section 2.5) the RAW graffito sample photo, which includes an XRCCPP as a colorimetric reference;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Obtain the measured SPD of the illuminant corresponding to the graffito photo",
+            "inputs": [
+              "SPD measurement from spectrometer"
+            ],
+            "outputs": [
+              "Measured illuminant SPD"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Spectrometer measurement taken at time of photo"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 2",
+                "quote": "Obtain the measured SPD of the illuminant corresponding to the graffito photo;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute the SPD's CIE XYZ values and multiply by the inverse of the transformation matrix to yield white balance multipliers",
+            "inputs": [
+              "Measured SPD",
+              "RGB-to-XYZ transformation matrix"
+            ],
+            "outputs": [
+              "White balance multipliers"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Available RGB-to-XYZ transformation matrix"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 3",
+                "quote": "Compute the SPD\u2019s CIE XYZ values and multiply them by the inverse of the transformation matrix to yield the white balance multipliers;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply the multipliers to compute the white-balanced graffito photo",
+            "inputs": [
+              "White balance multipliers",
+              "Minimally processed RAW image"
+            ],
+            "outputs": [
+              "White-balanced image (RAW)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "White balance multipliers computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 4",
+                "quote": "Apply the multipliers to compute the white-balanced graffito photo;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Apply the RGB-to-XYZ color transformation to the white-balanced graffito photo",
+            "inputs": [
+              "White-balanced image",
+              "RGB-to-XYZ 3\u00d73 matrix"
+            ],
+            "outputs": [
+              "CIE XYZ image"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "White-balanced image available",
+              "Transformation matrix available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 5",
+                "quote": "Apply the RGB-to-XYZ color transformation to the white-balanced graffito photo;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Transform the CIE XYZ image to sRGB to obtain a 16-bit color-corrected TIFF image",
+            "inputs": [
+              "CIE XYZ image"
+            ],
+            "outputs": [
+              "16-bit sRGB TIFF color-corrected image"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "CIE XYZ image computed",
+              "sRGB transform defined"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 6",
+                "quote": "Transform the CIE XYZ to sRGB to obtain a 16-bit color-corrected TIFF image;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Extract the RAW RGB data of the patches of the XRCCPP for color accuracy evaluation",
+            "inputs": [
+              "Color-corrected image",
+              "XRCCPP patch locations"
+            ],
+            "outputs": [
+              "Extracted RAW RGB of chart patches"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "XRCCPP visible in image"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 7",
+                "quote": "Extract the RAW RGB data of the patches of the XRCCPP (for color accuracy evaluation);",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Assess the color accuracy achieved after the process using specified color difference metrics",
+            "inputs": [
+              "Extracted patch RGB",
+              "Reference CIE XYZ from spectrophotometer"
+            ],
+            "outputs": [
+              "Color difference metrics (\u2206E*ab, \u2206E00, RMSE, residuals)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Reference CIE XYZ values available",
+              "Extracted RGB patch data available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.9, step 8",
+                "quote": "Assess the color accuracy achieved after the process (computing the metrics described in Section 2.8).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 2.9; Figure 4",
+            "quote": "All the steps of the processing pipeline\u2014which was entirely executed within COOLPI (Section 2.10)\u2014can be summarized as follows",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Spectral power distribution (SPD) illuminant labels",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.4",
+            "quote": "the SPD for all color cabin illuminants were measured ... labeled using the prefix JN-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Measured in situ illuminant labels",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.4",
+            "quote": "For photographs taken under uncontrolled lighting conditions, the SPDs of the illuminants were also measured ... labeled with the prefixes IN- and OUT-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Color reference targets used",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.3",
+            "quote": "Calibrite ColorChecker Digital SG (CCDSG, 96 patches ...); Calibrite ColorChecker Classic (CCC, 24 patches); X-rite ColorChecker Passport Photo 2 (XRCCPP, 24 patches); Datacolor Spyder Checkr (SCK100, 48 patches).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "CIE standard observer for XYZ computations",
+        "value": "2\u00b0",
+        "unit": "observer",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3",
+            "quote": "the color-matching-functions for the 2\u25e6observer (a mathematical representation of the average color vision of humans)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Example tonal range for 12-bit RAW image",
+        "value": "4095",
+        "unit": "tonal levels",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "bit depth",
+            "operator": "==",
+            "value": "12",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.6",
+            "quote": "a 12-bit RAW image maximally contains 212\u20141 or 4095 tonal levels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "White point preservation normalization",
+        "value": null,
+        "unit": null,
+        "range": "[0,1]",
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "normalizes the RGB and XYZ data into the range [0, 1] using the reflectance closest to a perfect white diffuser",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "normalizes the RGB and XYZ data into the range [0, 1] using the reflectance closest to a perfect white diffuser.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Observer and illuminant for final CIELAB conversion",
+        "value": "D65",
+        "unit": "illuminant",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.8",
+            "quote": "the 2\u25e6CIE XYZ predicted values must be transformed into the CIELAB color space (under illuminant D65)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "average \u2206E*ab for all patches",
+        "comparator": "<=",
+        "threshold": "4",
+        "unit": "\u2206E*ab",
+        "condition": "used as an acceptability threshold for color differences when viewing images on a monitor or for general acceptability",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.8",
+            "quote": "Song and Luo [50] stablished \u2206E*ab \u22644.5 as the acceptability threshold when viewing images on a monitor.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "average \u2206E*ab for CCDSG neutral patches",
+        "comparator": "<=",
+        "threshold": "2.83",
+        "unit": "\u2206E*ab",
+        "condition": "Metamorfoze Preservation Imaging Guidelines for CCDSG neutral patches",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.8",
+            "quote": "the Metamorfoze Preservation Imaging Guidelines ... mentions an average \u2206E*ab color difference of \u22642.83 for the neutral patches",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "average \u2206E00 for all patches",
+        "comparator": "<=",
+        "threshold": "4",
+        "unit": "\u2206E00",
+        "condition": "adopted in this paper as an average threshold equivalent to \u2206E*ab \u22644 for assessment",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.8",
+            "quote": "this paper adopts an average \u2206E00 threshold of \u22644.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CIELAB color difference perceptibility for model testing",
+        "comparator": "<",
+        "threshold": "5",
+        "unit": "\u2206E (general)",
+        "condition": "used with reference to regression relation between \u2206E00 and \u2206E*ab (Lee and Powers) for color differences below 5",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 2.8",
+            "quote": "regression equation proposed by Lee and Powers for colour differences below 5",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Illuminant correlated color temperature and white point (CIE 1931 2\u00b0)",
+        "value": "JN-D65: CCT 6658 K; Xn 96.49; Yn 100; Zn 113.77",
+        "unit": null,
+        "condition": "Laboratory illuminant (JN-D65) measured with Sekonic C-7000",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 1",
+            "quote": "JN-D65 6658 96.49 100 113.77",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Dataset: Nikon D5600 photos and patches (ND-ODS and ND-WPPDS)",
+        "value": "28 photos; 1344 patches",
+        "unit": "images/patches",
+        "condition": "ND-ODS and ND-WPPDS datasets include 16 laboratory and 12 in situ photos",
+        "dataset_ref": "ND-ODS / ND-WPPDS",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 28,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table 2",
+            "quote": "Nikon D5600 ND-ODS 16 768 12 576 28 1344",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Color reference target selection (OLS on ND-WPPDS under JN-D65) - XRCCPP",
+        "value": "Training patches 19; Test patches 5; RMSE 0.010; R2 0.968; \u2206E00 1.642",
+        "unit": null,
+        "condition": "OLS model on ND-WPPDS dataset under JN-D65 illuminant",
+        "dataset_ref": "ND-WPPDS (XRCCPP)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 3",
+            "quote": "XRCCPP 19 5 0.010 0.968 ... 2.254 1.642",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "ND-ODS vs ND-WPPDS OLS model (JN-D65) - test RMSE and \u2206E00",
+        "value": "ND-ODS: RMSE 0.009; R2 0.968; \u2206E00 1.523. ND-WPPDS: RMSE 0.010; R2 0.968; \u2206E00 1.642",
+        "unit": null,
+        "condition": "XRCCPP target, JN-D65 illuminant, training/test split as in study",
+        "dataset_ref": "ND-ODS, ND-WPPDS",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 4",
+            "quote": "JN-D65 ND-ODS 19 5 0.009 0.968 ... 2.103 1.523",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Table 4",
+            "quote": "JN-D65 NP-WPPDS 19 5 0.010 0.968 ... 2.254 1.642",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Grouped ND-ODS vs ND-WPPDS performance (All illuminants)",
+        "value": "ND-ODS: RMSE 0.048; R2 0.927; \u2206E00 4.157. ND-WPPDS: RMSE 0.038; R2 0.971; \u2206E00 3.279",
+        "unit": null,
+        "condition": "XRCCPP target, grouping all illuminants",
+        "dataset_ref": "ND-ODS, ND-WPPDS",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 168,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (rows 'All')",
+            "quote": "All ND-ODS 134 34 0.048 0.927 ... 5.925 4.157",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (rows 'All')",
+            "quote": "All NP-WPPDS 134 34 0.038 0.971 ... 5.896 3.279",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Full ND-WPPDS model assessment for individual in situ illuminants (test \u2206E00)",
+        "value": "IN-29 \u2206E00 2.844; IN-30 \u2206E00 1.576; OUT-38 \u2206E00 2.288",
+        "unit": null,
+        "condition": "Full ND-WPPDS dataset, per-illuminant test results",
+        "dataset_ref": "ND-WPPDS (full)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 192,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6",
+            "quote": "IN-29 153 39 0.054 0.946 ... 4.980 2.844",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6",
+            "quote": "IN-30 153 39 0.013 0.997 ... 2.984 1.576",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6",
+            "quote": "OUT-38 153 39 0.019 0.993 ... 4.140 2.288",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Full ND-WPPDS grouped performance (Laboratory / In situ / All)",
+        "value": "Laboratory RMSE 0.058 R2 0.921 \u2206E00 5.067; In situ RMSE 0.027 R2 0.985 \u2206E00 2.810; All RMSE 0.043 R2 0.966 \u2206E00 3.698",
+        "unit": null,
+        "condition": "Full ND-WPPDS, grouped by illuminant origin",
+        "dataset_ref": "ND-WPPDS (full)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1075,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6 (rows 'Laboratory/In situ/All')",
+            "quote": "Laboratory 614 154 0.058 0.921 ... 8.245 5.067",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6 (rows 'Laboratory/In situ/All')",
+            "quote": "In situ 460 116 0.027 0.985 ... 5.022 2.810",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6 (rows 'Laboratory/In situ/All')",
+            "quote": "All 1075 269 0.043 0.966 ... 6.071 3.698",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Linear regression model comparison (full ND-WPPDS) - test RMSE and \u2206E00",
+        "value": "OLS RMSE 0.043 R2 0.966 \u2206E00 3.698; MTLCV RMSE 0.043 R2 0.966 \u2206E00 3.771; BR RMSE 0.043 R2 0.966 \u2206E00 3.698; HR RMSE 0.043 R2 0.967 \u2206E00 3.657; TSR RMSE 0.044 R2 0.964 \u2206E00 3.701",
+        "unit": null,
+        "condition": "Full ND-WPPDS dataset, comparison of OLS, MTLCV, BR, HR, TSR models",
+        "dataset_ref": "ND-WPPDS (full)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 1075,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 8",
+            "quote": "OLS 1075 269 0.043 0.966 ... 6.071 3.698",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 8",
+            "quote": "HR 1075 269 0.043 0.967 ... 5.991 3.657",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Nikon Z 7II (NZ-WPPDS) in situ grouped performance",
+        "value": "In situ (all): RMSE 0.027; R2 0.985; \u2206E00 2.911",
+        "unit": null,
+        "condition": "NZ-WPPDS dataset using in situ illuminants IN-29, IN-30, OUT-38",
+        "dataset_ref": "NZ-WPPDS",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 459,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 10 (row 'In situ')",
+            "quote": "In situ 459 117 0.027 0.985 ... 4.959 2.911",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Graffiti sample: number of photos with average \u2206E00 \u22644",
+        "value": "22 photos (49%) with \u2206E00 in (0,4]",
+        "unit": "images",
+        "condition": "45 graffiti photos processed using Nikon Z 7II in situ transformation matrix",
+        "dataset_ref": "Graffiti sample (45 photos)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Table 13",
+            "quote": "(0, 4] 22 49 3.037/3.133",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Graffiti sample: number of photos with average \u2206E00 >4",
+        "value": "23 photos (51%) with \u2206E00 in (4,24)",
+        "unit": "images",
+        "condition": "45 graffiti photos processed using Nikon Z 7II in situ transformation matrix",
+        "dataset_ref": "Graffiti sample (45 photos)",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Table 13",
+            "quote": "(4, 24) 23 51 14.518/15.315",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "OLS (ordinary least squares)",
+        "method_b": "HR (Huber regressor)",
+        "metric": "test RMSE, R2, \u2206E00 on full ND-WPPDS",
+        "outcome": "HR gave marginally better robustness to outliers but no major improvement over OLS",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 8",
+            "quote": "HR 1075 269 0.043 0.967 ... 5.991 3.657",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Text",
+            "quote": "The best result was obtained using the HR model, since this model is robust to outliers.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Text",
+            "quote": "using the OLS model is appropriate: it is straightforward to interpret, easy to implement, and computationally effective",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "ND-ODS (unconstrained data)",
+        "method_b": "ND-WPPDS (white point preservation constraint)",
+        "metric": "stability of RGB-to-XYZ matrix coefficients across illuminants and colorimetric accuracy (\u2206E00)",
+        "outcome": "WPP constraint yields more homogeneous coefficients across illuminants and lower grouped \u2206E00",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Text",
+            "quote": "the coefficients obtained are more homogeneous across illumination changes thanks to the WPP constraint",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "All ND-ODS 134 34 0.048 0.927 ... 5.925 4.157",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4",
+            "quote": "All NP-WPPDS 134 34 0.038 0.971 ... 5.896 3.279",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "method_a": "Training on laboratory illuminants only",
+        "method_b": "Training on in situ illuminants only",
+        "metric": "predictive capability and color difference metrics (RMSE, R2, \u2206E00)",
+        "outcome": "Models trained on in situ illuminants produced equivalent or better in situ performance; in situ grouping yielded lower \u2206E00",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6",
+            "quote": "Laboratory 614 154 0.058 0.921 ... 8.245 5.067",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6",
+            "quote": "In situ 460 116 0.027 0.985 ... 5.022 2.810",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The relationship between RAW RGB values and CIE XYZ tristimulus values is linear, so a 3 \u00d7 3 linear transformation matrix suffices.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1 / paragraph",
+            "quote": "A linear regression model suffices to compute the matrix since the relationship between the RAW RGB values and CIE XYZ tristimulus values is expected to be linear",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8)",
+            "quote": "[XYZ]3\u00d7n = M3\u00d73\u00b7[RGB]3\u00d7n",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "RAW RGB values are approximately linear with image radiance and are preferred over in-camera JPG/TIFF for matrix computation.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1 first paragraph",
+            "quote": "it is highly recommended to use RAW RGB values for the computations since RAW data tend to be linear to the image radiance",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1 first paragraph",
+            "quote": "RAW data are not subject to the pre-processing that in-camera-generated JPG or TIFF images undergo",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "White point preservation (WPP) is implemented by normalizing RAW RGB and XYZ by the white-patch values (division by white patch coordinates).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2 White Point Preservation paragraph",
+            "quote": "all RAW RGB and CIE XYZ values are divided by the RGB and XYZ coordinates corresponding to a white patch on a color reference target",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equations (4)-(5)",
+            "quote": "R/Rwpp, G/Gwpp, B/Bwpp",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "CIE standard D65 is the recommended illuminant for colorimetric calculations (average daylight, ~6500 K).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.4 / paragraph",
+            "quote": "the standard illuminant D65 defined by the CIE should be used in all colorimetric calculations",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.4 / paragraph",
+            "quote": "D65 represents average daylight and has a correlated color temperature of approximately 6500 K",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Model assessment uses an 80% training / 20% testing random split for regression evaluation.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.7 OLS stages",
+            "quote": "Splitting these patches into two randomly selected datasets: training (80%) and testing (20%)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Whites and grays preservation under the WPP normalization",
+        "behavior": "Pixels with maximum RAW RGB (1,1,1) map onto CIE XYZ (1,1,1); whites (and grays) are preserved regardless of illuminant",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2 White Point Preservation paragraph",
+            "quote": "any pixel with the maximum possible RGB values (1,1,1) in the RAW image will map onto CIE XYZ (1,1,1) values",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2 White Point Preservation paragraph",
+            "quote": "the whites (and the grays) are preserved regardless of the illuminant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "RGB-to-XYZ matrix dimensionality",
+        "behavior": "Transformation is represented by a 3 \u00d7 3 matrix mapping 3-channel RAW RGB to 3-channel CIE XYZ",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1 (paragraph)",
+            "quote": "a 3 \u00d7 3 color correction matrix or camera characterization matrix is obtained that characterizes the RGB-to-XYZ transformation.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (8)",
+            "quote": "[XYZ]3\u00d7n = M3\u00d73\u00b7[RGB]3\u00d7n",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Change of scene illumination (different spectral distribution than training data)",
+        "effect": "RGB-to-XYZ transformation matrices are illuminant-dependent and must not be used across different illuminants without adjustment.",
+        "detection_signal": "Matrix coefficients vary depending on illuminant; performance degrades when applied across illuminants",
+        "mitigation": "Apply WPP constraint or compute new transformation for the new illuminant; measure SPD and compute white-balance multipliers",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1 paragraph",
+            "quote": "The transformation matrices are illuminant-dependent since the relative RAW RGB values are highly sensitive to changes in the spectral distribution of the scene illumination.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Paragraph after Table 5",
+            "quote": "Large coefficient differences can be observed for the ND-ODS dataset, where it is clear that they depend on the illumination used to obtain them.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "WPP normalization enforces maximum XYZ of (1,1,1)",
+        "effect": "WPP-constrained matrix will not work well for pixels whose tristimulus values exceed (1,1,1).",
+        "detection_signal": "Higher RMSE and residuals for WPPDS compared to ODS for some metrics; explicit warning about pixels exceeding (1,1,1).",
+        "mitigation": "Avoid applying WPP-derived matrix to images with pixel XYZ > (1,1,1) or adjust preprocessing.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Paragraph after Table 5",
+            "quote": "the ND-WPPDS data yield higher values for the RMSE and residual CIE XYZ values than the ND-ODS data, because the former feature the constraint that the maximum value for CIE XYZ is (1,1,1).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "same paragraph",
+            "quote": "it will not work well for pixels whose tristimulus values exceed (1,1,1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Non-homogeneous illumination of target and scene in outdoor photography",
+        "effect": "Degraded color accuracy when target and subject are unevenly illuminated; reduces effectiveness of computed matrix.",
+        "detection_signal": "Higher \u2206E00 values in graffiti application; visual examples with shadows noted.",
+        "mitigation": "Improve data acquisition: ensure homogeneous illumination, correct target placement and orientation, and consistent SPD measurement.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 4 Practical Application paragraph",
+            "quote": "Such non-homogenous illumination of the target negatively affects achievable color accuracy.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Figure 11 caption / paragraph",
+            "quote": "Case A), for image of graffito take in a shadow area.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Spectrometer measurement not matching target illumination",
+        "effect": "Incorrect white-balance multipliers and compromised color correction.",
+        "detection_signal": "Poor \u2206E00 in application despite computed matrix; stated assumption that SPD and target measurement must be identical.",
+        "mitigation": "Ensure spectrometer SPD measurement under same illumination and geometry as the target.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 4 Practical Application paragraph",
+            "quote": "The correctness of this approach assumes a suitable camera transformation matrix and identical illumination conditions for the target and the spectrometer measurement.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Figure 11 caption / paragraph",
+            "quote": "Case B), for graffito including metal and fluorescent inks.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Target patches are not perfectly perpendicular or are non-Lambertian",
+        "effect": "Reflectance measurement and photographed RGB may differ, reducing accuracy.",
+        "detection_signal": "Noted as factor in degraded graffiti results; examples with non-Lambertian inks and orientation issues.",
+        "mitigation": "Ensure target is perpendicular and consider non-Lambertian behavior in acquisition.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 4 Practical Application paragraph",
+            "quote": "the target\u2019s patches are not Lambertian reflectors, so a target that is held not perfectly perpendicular to the camera\u2019s optical axis might negatively influence the results",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Figure 11 caption / paragraph",
+            "quote": "Case B), for graffito including metal and fluorescent inks.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1001",
+        "claim_type": "empirical_result",
+        "statement": "Applying the WPP constraint yields transformation matrices that are more robust to illumination changes and produce more homogeneous matrix coefficients across illuminants.",
+        "conditions": [
+          {
+            "variable": "Dataset",
+            "operator": "==",
+            "value": "ND-WPPDS (Nikon D5600, WPP normalization)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Paragraph after Table 5",
+            "quote": "In this case, the coefficients obtained are more homogeneous across illumination changes thanks to the WPP constraint (Table 5).",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (group 'All')",
+            "quote": "All ND-ODS 134 34 0.048 0.927",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6 (row 'All')",
+            "quote": "All 1075 269 0.043 0.966",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute RGB-to-XYZ via OLS with and without WPP on same camera/patches; compare coefficient variance across illuminants and grouped \u2206E00"
+      },
+      {
+        "claim_key": "C-1002",
+        "claim_type": "empirical_result",
+        "statement": "Using ND-WPPDS (Nikon D5600) grouped in situ illuminants produces lower RMSE and average \u2206E00 than ND-ODS grouped in situ illuminants.",
+        "conditions": [
+          {
+            "variable": "IlluminantGroup",
+            "operator": "==",
+            "value": "In situ (IN-29, IN-30, OUT-38)",
+            "free_text": null
+          },
+          {
+            "variable": "Target",
+            "operator": "==",
+            "value": "XRCCPP",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (In situ rows)",
+            "quote": "In situ ND-ODS 57 15 0.042 0.904",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 4 (In situ rows)",
+            "quote": "NP-WPPDS 57 15 0.019 0.989 0.009 0.014 0.011 3.266 1.856",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Fit OLS with and without WPP on in situ XRCCPP data; compare RMSE and average \u2206E00 on test set"
+      },
+      {
+        "claim_key": "C-1003",
+        "claim_type": "empirical_result",
+        "statement": "For the full ND-WPPDS dataset (all charts and illuminants), OLS yields test RMSE = 0.043 and average \u2206E00 = 3.698 (test patches = 269).",
+        "conditions": [
+          {
+            "variable": "Dataset",
+            "operator": "==",
+            "value": "ND-WPPDS (full)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 0.043,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 6 (row 'All')",
+            "quote": "All 1075 269 0.043 0.966 0.015 0.017 0.017 6.071 3.698",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run OLS on full ND-WPPDS; report RMSE and average \u2206E00 on test patches"
+      },
+      {
+        "claim_key": "C-1004",
+        "claim_type": "empirical_result",
+        "statement": "Comparing linear regression methods on full ND-WPPDS, the Huber regressor (HR) yielded marginally lower average \u2206E00 (3.657) but similar RMSE (0.043) to OLS.",
+        "conditions": [
+          {
+            "variable": "Dataset",
+            "operator": "==",
+            "value": "ND-WPPDS (full)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 8 (HR row)",
+            "quote": "HR 1075 269 0.043 0.967 0.013 0.015 0.014 5.991 3.657",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 8 (OLS row)",
+            "quote": "OLS 1075 269 0.043 0.966 0.015 0.017 0.017 6.071 3.698",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Fit HR and OLS on same data; compare RMSE and average \u2206E00 on identical test set"
+      },
+      {
+        "claim_key": "C-1005",
+        "claim_type": "empirical_result",
+        "statement": "An in situ-only WPP dataset for Nikon Z 7II (NZ-WPPDS) achieved grouped in situ RMSE = 0.027 and average \u2206E00 = 2.911 (test patches = 117).",
+        "conditions": [
+          {
+            "variable": "Dataset",
+            "operator": "==",
+            "value": "NZ-WPPDS (Nikon Z 7II, in situ)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 0.027,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 10 (row 'In situ')",
+            "quote": "In situ 459 117 0.027 0.985 0.007 0.008 0.007 4.959 2.911",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Fit OLS with WPP on NZ in situ data; report RMSE and average \u2206E00 on test patches"
+      },
+      {
+        "claim_key": "C-1006",
+        "claim_type": "empirical_result",
+        "statement": "Applying the Nikon Z 7II in situ WPP transformation matrix to 45 graffiti photos resulted in 22 images (49%) having average \u2206E00 \u2264 4 and 23 images (51%) having average \u2206E00 > 4.",
+        "conditions": [
+          {
+            "variable": "Application",
+            "operator": "==",
+            "value": "Nikon Z 7II in situ WPP matrix applied to graffiti photos (45 images)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 22,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Table 13",
+            "quote": "(0, 4] 22 49 3.037/3.133",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Table 13",
+            "quote": "(4, 24) 23 51 14.518/15.315",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Apply computed matrix to 45 graffiti images; compute average \u2206E00 per image and count images \u22644"
+      },
+      {
+        "claim_key": "C-1007",
+        "claim_type": "procedure_hint",
+        "statement": "COOLPI can be used to compute reflectance-derived CIE XYZ from measured spectral reflectance and to execute the full color correction pipeline.",
+        "conditions": [
+          {
+            "variable": "Software",
+            "operator": "==",
+            "value": "COOLPI",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "cited_work",
+        "origin": "stated_by_authors",
+        "confidence": "implicit_but_unambiguous",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3 Spectral Data",
+            "quote": "The CIE XYZ tristimulus values for the standard D65 illuminant were computed in COOLPI directly from the reflectance data",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 2.9 workflow summary",
+            "quote": "All the steps of the processing pipeline\u2014which was entirely executed within COOLPI (Section 2.10)\u2014can be summarized as follows",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run COOLPI sequence: reflectance->XYZ, compute matrix, apply to RAW, produce sRGB TIFF"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1001",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "The WPP-versus-unconstrained comparison reports grouped cross-validated mean \u0394E00 figures that relate to the cv_delta_e00_mean metric, though the record does not map the reported values to that variable exactly.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1003",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "The reported average \u0394E00 of 3.698 for full ND-WPPDS under OLS corresponds to the mean \u0394E00 metric concept.",
+        "confidence": 0.35
+      },
+      {
+        "claim_key": "C-1003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "RMSE of 0.043 has no matching vocabulary entry in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1006",
+        "target_id": "VAR-000026",
+        "relation": "benchmark_only",
+        "rationale": "The graffiti application counts relate to captures but the record does not provide clipped-ratio values, so the link is only contextual.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-1006",
+        "target_id": "VAR-000051",
+        "relation": "defines_threshold_for",
+        "rationale": "The \u22644 \u0394E00 count threshold applies to average \u0394E00 per photo, which is the closest vocabulary entry for the 95th percentile \u0394E00 metric only loosely.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1002",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "Grouped in situ \u0394E00 results for ND-WPPDS versus ND-ODS are a cross-validation-style accuracy measure matching the mean \u0394E00 concept.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1005",
+        "target_id": "VAR-000043",
+        "relation": "supports",
+        "rationale": "The NZ-WPPDS average \u0394E00 of 2.911 is an accuracy measure matching the mean \u0394E00 concept.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Comparison of Huber regressor and OLS has no matching vocabulary entry for regression method.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1007",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "COOLPI software pipeline has no matching vocabulary entry.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-1001"
+        ],
+        "rule_sketch": "Conditional on identical camera, patches and illuminant set, if WPP normalization is applied then coefficient variance across illuminants is expected to be lower than unconstrained fitting; no numeric threshold stated.",
+        "scope": "ND-WPPDS vs ND-ODS, Nikon D5600, XRCCPP-based training",
+        "notes": "No numeric threshold in source; rule is qualitative only."
+      },
+      {
+        "claim_keys": [
+          "C-1006"
+        ],
+        "rule_sketch": "Count photos where average \u0394E00 is at most 4 among 45 graffiti photos; source reports 22 of 45 (49%).",
+        "scope": "Nikon Z 7II in situ matrix applied to 45 Vienna graffiti photos",
+        "notes": "Threshold \u0394E00 \u22644 is adopted by the paper as an average threshold; conditions are as stated in source."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "rgb_to_xyz_matrix_method",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source compares OLS, MTLCV, BR, HR and TSR regression methods, which have no closed-list variable."
+      },
+      {
+        "name": "white_point_preservation_applied",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source's central hypothesis contrasts WPP-normalized and unconstrained datasets; no closed-list boolean captures this."
+      },
+      {
+        "name": "rmse_xyz",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source reports RMSE for matrix fits, which is absent from the closed list."
+      },
+      {
+        "name": "r2_fit",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Source reports R2 for each model and dataset, absent from the closed list."
+      },
+      {
+        "name": "illuminant_group",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source groups results by laboratory versus in situ illuminant, not represented in closed list."
+      },
+      {
+        "name": "target_patch_count",
+        "kind": "variable",
+        "unit": "patches",
+        "rationale": "Source uses patch counts per chart (96, 24, 48), not present as a closed-list variable."
+      }
+    ],
+    "operational_summary": "The record describes a 2024-era camera characterization study (SRC-000013) testing whether white point preservation (WPP) normalization improves RGB-to-XYZ 3x3 matrices across illuminants. Nikon D5600 and Z 7II cameras were used with four color targets; WPP datasets were compared against unconstrained data. Reported results include grouped \u0394E00 of 3.279 (WPP) versus 4.157 (unconstrained) for XRCCPP, full ND-WPPDS OLS \u0394E00 of 3.698 with RMSE 0.043, and 22 of 45 graffiti photos with average \u0394E00 at most 4. The Huber regressor gave marginally lower \u0394E00 than OLS but the authors favored OLS for simplicity. Stated limitations include illuminant dependence, WPP clipping above (1,1,1), non-homogeneous lighting, and non-Lambertian targets. Most reported results are single-dataset and the closed vocabulary covers few of them; links are therefore sparse and low-confidence."
+  }
+}

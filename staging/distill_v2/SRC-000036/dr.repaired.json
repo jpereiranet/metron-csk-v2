@@ -1,0 +1,4028 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000036",
+  "module_a": {
+    "document_kind": "standard",
+    "contribution_type": [
+      "method",
+      "normative_requirement"
+    ],
+    "problem": {
+      "statement": "The document addresses the lack of a publicly documented and supported format for storing raw camera data.",
+      "evidence": [
+        {
+          "page_printed": "11",
+          "page_pdf": 11,
+          "locator": "Introduction, The Pros and Cons of Raw Data",
+          "quote": "The challenge for end users and camera vendors alike is that there is no publicly-documented and supported format for storing raw camera data.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Non-proprietary storage format for camera raw files",
+      "DNG file-format organization, tags, processing models, color transformations, opcode processing, and compatibility with previous versions",
+      "Processing stored raw sensor values into linear reference values",
+      "Mapping camera color space coordinates to CIE XYZ coordinates"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [],
+      "software": [
+        {
+          "name": "Adobe Photoshop Camera Raw plug-in",
+          "details": "Identified as an example of software that can read and process DNG files without camera-specific knowledge.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Introduction, The Advantages of DNG, Self-Contained",
+              "quote": "software readers such as the Adobe Photoshop Camera Raw plug-in do not need camera-specific knowledge to decode and process files created by a camera that supports DNG.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Digital Negative (DNG)",
+        "definition_quote": "The Digital Negative (DNG) Specification describes a non-proprietary file format for storing camera raw files that can be used by a wide range of hardware and software vendors.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "About This Document",
+            "quote": "The Digital Negative (DNG) Specification describes a non-proprietary file format for storing camera raw files",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "digital negatives",
+        "definition_quote": "Because they are analogous to film negatives in a photographer\u2019s workflow, camera raw formats are often referred to as \u201cdigital negatives.\u201d",
+        "scope": "Camera raw formats",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "The Pros and Cons of Raw Data",
+            "quote": "camera raw formats are often referred to as \u201cdigital negatives.\u201d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "linear reference values",
+        "definition_quote": "Linear reference values encode zero light as 0.0, and the maximum useful value (limited by either sensor saturation or analog to digital converter clipping) as 1.0.",
+        "scope": "Mapping raw values to linear reference values",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "Linear reference values encode zero light as 0.0, and the maximum useful value",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "NoiseProfile model",
+        "definition_quote": "The model assumes that the noise is white and spatially independent, ignoring fixed pattern effects and other sources of noise.",
+        "scope": "Raw image noise",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "The model assumes that the noise is white and spatially independent, ignoring fixed pattern effects",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "photon (shot) noise",
+        "definition_quote": "Photon (shot) noise \ud835\udc5d, which has a white Poisson distribution",
+        "scope": "Noise model",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "Photon (shot) noise \ud835\udc5d, which has a white Poisson distribution",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "electronic readout noise",
+        "definition_quote": "Electronic readout noise \ud835\udc5f, which is present even in the absence of light and is assumed to have an approximately white normal (Gaussian) distribution.",
+        "scope": "Noise model",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "Electronic readout noise \ud835\udc5f, which is present even in the absence of light",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Weighted Sum Method",
+        "definition_quote": "The overall color transform is a linear combination of the tables, weighted by their corresponding Semantic Masks and a special weight for the Background Table (if any).",
+        "scope": "RGBTables color transforms",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method",
+            "quote": "The overall color transform is a linear combination of the tables, weighted by their corresponding Semantic Masks",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Sequential Method",
+        "definition_quote": "The overall color transform is the result of applying each table sequentially (i.e., in an ordered list).",
+        "scope": "RGBTables color transforms",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Sequential Method",
+            "quote": "The overall color transform is the result of applying each table sequentially (i.e., in an ordered list).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "gamut extension",
+        "definition_quote": "The GamutExtension tag indicates whether or not to perform \"gamut extension\" when applying the color table transform.",
+        "scope": "RGBTables",
+        "evidence": [
+          {
+            "page_printed": "77",
+            "page_pdf": 77,
+            "locator": "RGBTables",
+            "quote": "The GamutExtension tag indicates whether or not to perform \"gamut extension\"",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "High Dynamic Range camera profile",
+        "definition_quote": "A value of 1 (High Dynamic Range) indicates that the given camera profile should be applied in High Dynamic Range mode.",
+        "scope": "ProfileDynamicRange",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 94,
+            "locator": "ProfileDynamicRange",
+            "quote": "A value of 1 (High Dynamic Range) indicates that the given camera profile should be applied in High Dynamic Range mode.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "black subtraction",
+        "definition_quote": "The black level for each pixel is then computed and subtracted.",
+        "scope": "Mapping raw values to linear reference values",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Black Subtraction",
+            "quote": "The black level for each pixel is then computed and subtracted.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "rescaling (normalization)",
+        "definition_quote": "The black subtracted values are then rescaled to map them to a logical 0.0 to 1.0 range.",
+        "scope": "Mapping raw values to linear reference values",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Rescaling (Normalization)",
+            "quote": "The black subtracted values are then rescaled to map them to a logical 0.0 to 1.0 range.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "x",
+        "meaning": "Recorded linear signal in the normalized noise model.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "x\u2208[0,1]",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "\ud835\udc65, where \ud835\udc65 represents a recorded linear signal in the range \ud835\udc65\u2208[0,1].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N_i(x)",
+        "meaning": "Noise standard deviation for color plane i as a function of signal x.",
+        "dimension": "scalar function",
+        "unit": null,
+        "convention": "Normalized noise model",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc41\ud835\udc56(\ud835\udc65) = \u221a\ud835\udc46\ud835\udc56\ud835\udc65+ \ud835\udc42\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "S_i",
+        "meaning": "Scale term that models the amount of sensor amplification.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "S_i > 0",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "\ud835\udc46\ud835\udc56 is a scale term that models the amount of sensor amplification",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "O_i",
+        "meaning": "Offset term that models the amount of sensor readout noise.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "O_i \u2265 0",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "\ud835\udc42\ud835\udc56 is an offset term that models the amount of sensor readout noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "Photon (shot) noise.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Expressed in B-bit recorded digital values in the variance model; p\u0302 is expressed in photons.",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "Photon (shot) noise \ud835\udc5d, which has a white Poisson distribution",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "Electronic readout noise.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Expressed in B-bit recorded digital values in the variance model; r\u0302 is not separately defined.",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "Electronic readout noise \ud835\udc5f, which is present even in the absence of light",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Total noise, expressed as a standard deviation.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Expressed in B-bit recorded digital values in the unnormalized model",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc412 = \ud835\udc5d2 + \ud835\udc5f2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Bit depth of the recorded digital values.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Common values include 12, 14, and 16 bits",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "where common values of B include 12, 14, and 16 bits.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x\u0302",
+        "meaning": "Average signal level expressed in photons.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Photon-domain signal",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "If \ud835\udc65\u0302 is the average signal level expressed in photons",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p\u0302",
+        "meaning": "Photon noise expressed in photons.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Photon-domain noise",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "where \ud835\udc5d\u0302 denotes the photon noise, expressed in photons.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "Gain factor between photons and B-bit digital values.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "x=g\u22c5x\u0302 and p=g\u22c5p\u0302",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile",
+            "quote": "The conversion factor between photons (\ud835\udc65\u0302, \ud835\udc5d\u0302) and B-bit digital values (\ud835\udc65, \ud835\udc5d) is the gain factor \ud835\udc54:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "y",
+        "meaning": "Weighted average pixel value for RGB data.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "For RGB, P=3",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1 equation",
+            "quote": "\ud835\udc66=\ud835\udc581\ud835\udc5f+\ud835\udc582\ud835\udc54+\ud835\udc583\ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_1",
+        "meaning": "Weight for the red pixel value in the weighted average.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "RGB weighting",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1",
+            "quote": "where \ud835\udc581, \ud835\udc582, and \ud835\udc583 are the weights described in child tag 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_2",
+        "meaning": "Weight for the green pixel value in the weighted average.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "RGB weighting",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1",
+            "quote": "where \ud835\udc581, \ud835\udc582, and \ud835\udc583 are the weights described in child tag 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_3",
+        "meaning": "Weight for the blue pixel value in the weighted average.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "RGB weighting",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1",
+            "quote": "where \ud835\udc581, \ud835\udc582, and \ud835\udc583 are the weights described in child tag 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m_i",
+        "meaning": "Semantic mask corresponding to color table T_i.",
+        "dimension": "scalar weight",
+        "unit": null,
+        "convention": "Weighted Sum or Sequential Method",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method definitions",
+            "quote": "Let \ud835\udc5a\ud835\udc56 be the Semantic Mask corresponding to \ud835\udc47\ud835\udc56",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "b",
+        "meaning": "Background-table weight.",
+        "dimension": "scalar weight",
+        "unit": null,
+        "convention": "b=1\u2212min(1,\u2211m_i)",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method",
+            "quote": "where \ud835\udc4f= 1 \u2212min (1, \u2211\ud835\udc5a\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "p_Src",
+        "meaning": "Source color of a given pixel.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "RGB color vector",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method definitions",
+            "quote": "Let \ud835\udc5d\ud835\udc46\ud835\udc5f\ud835\udc50 be the source color of a given pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p_Result",
+        "meaning": "Final pixel color after RGB table transforms.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "RGB color vector",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method equation",
+            "quote": "To compute the final pixel color \ud835\udc5d\ud835\udc45\ud835\udc52\ud835\udc60\ud835\udc62\ud835\udc59\ud835\udc61, use the following equation:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p_i",
+        "meaning": "Intermediate pixel color in the Sequential Method.",
+        "dimension": "3-vector",
+        "unit": null,
+        "convention": "RGB color vector",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Sequential Method equation",
+            "quote": "\ud835\udc5d\ud835\udc56+1 = \ud835\udc5d\ud835\udc56+ \ud835\udc5a\ud835\udc56(\ud835\udc47(\ud835\udc5d\ud835\udc56) \u2212\ud835\udc5d\ud835\udc56)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "T_i",
+        "meaning": "The ith color table transform with a semantic mask.",
+        "dimension": "3\u00d73 transform",
+        "unit": null,
+        "convention": "RGB-to-RGB color transform",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method definitions",
+            "quote": "Let \ud835\udc47\ud835\udc56 be the ith color table transform with a Semantic Mask",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Background color table transform, or the identity transform if no background table exists.",
+        "dimension": "3\u00d73 transform",
+        "unit": null,
+        "convention": "RGB-to-RGB color transform",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method definitions",
+            "quote": "Let \ud835\udc35 be the Background color table transform, or the identity transform if there is no Background Table",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CM",
+        "meaning": "Interpolated matrix from the ColorMatrix calibration tags.",
+        "dimension": "n\u00d73 matrix",
+        "unit": null,
+        "convention": "Matrix dimensions stated by the source",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let CM be the n-by-3 matrix interpolated from the ColorMatrix1, ColorMatrix2, and ColorMatrix3 tags.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CC",
+        "meaning": "Interpolated camera-calibration matrix, or identity matrices when signatures do not match.",
+        "dimension": "n\u00d7n matrix",
+        "unit": null,
+        "convention": "Matrix dimensions stated by the source",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let CC be the n-by-n matrix interpolated from the CameraCalibration1, CameraCalibration2, and CameraCalibration3 tags",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "AB",
+        "meaning": "Analog-balance matrix with diagonal entries defined by the AnalogBalance tag.",
+        "dimension": "n\u00d7n matrix",
+        "unit": null,
+        "convention": "Zero except for diagonal entries",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let AB be the n-by-n matrix, which is zero except for the diagonal entries",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "RM",
+        "meaning": "Interpolated reduction matrix.",
+        "dimension": "3\u00d7n matrix",
+        "unit": null,
+        "convention": "Matrix dimensions stated by the source",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let RM be the 3-by-n matrix interpolated from the ReductionMatrix1, ReductionMatrix2, and ReductionMatrix3 tags.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "FM",
+        "meaning": "Interpolated forward matrix.",
+        "dimension": "3\u00d7n matrix",
+        "unit": null,
+        "convention": "Matrix dimensions stated by the source",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let FM be the 3-by-n matrix interpolated from the ForwardMatrix1, ForwardMatrix2, and ForwardMatrix3 tags.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZ",
+        "meaning": "XYZ tristimulus coordinate matrix.",
+        "dimension": "3\u00d71 matrix",
+        "unit": null,
+        "convention": "White-balance expansion assumes Y=1.0",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+            "quote": "The camera neutral can be found by expanding the xy value to a 3-by-1 XYZ matrix (assuming Y = 1.0)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CameraNeutral",
+        "meaning": "Camera neutral coordinate vector.",
+        "dimension": "n\u00d71 vector",
+        "unit": null,
+        "convention": "Obtained by XYZ-to-camera transformation",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+            "quote": "CameraNeutral = XYZtoCamera * XYZ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "XYZtoCamera",
+        "meaning": "XYZ-to-camera-space transformation matrix.",
+        "dimension": "n\u00d73 matrix",
+        "unit": null,
+        "convention": "XYZtoCamera = AB * CC * CM",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "The XYZ to camera space matrix is:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CameraToXYZ",
+        "meaning": "Camera-space-to-XYZ transformation matrix.",
+        "dimension": "3\u00d7n matrix",
+        "unit": null,
+        "convention": "Inverse, reduced inverse, or pseudoinverse depending on n and reduction matrices",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "CameraToXYZ = Inverse (XYZtoCamera)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CA",
+        "meaning": "Chromatic adaptation matrix mapping the white-balance xy value to the D50 white point.",
+        "dimension": "3\u00d73 matrix",
+        "unit": null,
+        "convention": "Recommended method is the linear Bradford algorithm",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "CA, above, is a chromatic adaptation matrix that maps from the white balance xy value to the D50 white point.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "Diagonal matrix computed so that the CameraToXYZ_D50 matrix maps the selected camera neutral to XYZ D50.",
+        "dimension": "n\u00d7n matrix",
+        "unit": null,
+        "convention": "Diagonal matrix",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 103,
+            "locator": "If the ForwardMatrix tags are included",
+            "quote": "D, above, is a diagonal n-by-n matrix",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "Normalized Euclidean distance from the optical center to a pixel in the FixVignetteRadial model.",
+        "dimension": "scalar",
+        "unit": "pixels",
+        "convention": "r\u2208[0,1]",
+        "evidence": [
+          {
+            "page_printed": "111",
+            "page_pdf": 111,
+            "locator": "FixVignetteRadial",
+            "quote": "\ud835\udc5f represents the normalized Euclidean distance (in \uf05b0\uf02c 1\uf05d) from the optical center to a given pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "Euclidean distance from the optical center to the farthest pixel.",
+        "dimension": "scalar",
+        "unit": "pixels",
+        "convention": "FixVignetteRadial model",
+        "evidence": [
+          {
+            "page_printed": "111",
+            "page_pdf": 111,
+            "locator": "FixVignetteRadial",
+            "quote": "\ud835\udc5a represents the Euclidean distance (in pixels) from the optical center to the farthest pixel in the image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "Radial gain in the FixVignetteRadial model.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Multiplicative gain",
+        "evidence": [
+          {
+            "page_printed": "111",
+            "page_pdf": 111,
+            "locator": "FixVignetteRadial equation",
+            "quote": "\ud835\udc54= 1 + \ud835\udc580\ud835\udc5f2 + \ud835\udc581\ud835\udc5f4 + \ud835\udc582\ud835\udc5f6 + \ud835\udc583\ud835\udc5f8 + \ud835\udc584\ud835\udc5f10",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_{r,p,i}",
+        "meaning": "Coefficient of radial-power term p for coefficient set i in WarpRectilinear2.",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Double-precision coefficient",
+        "evidence": [
+          {
+            "page_printed": "120",
+            "page_pdf": 120,
+            "locator": "WarpRectilinear2 equation",
+            "quote": "\ud835\udc53(\ud835\udc5f) = \u2211(\ud835\udc58\ud835\udc5f\ud835\udc5d,\ud835\udc56\u22c5\ud835\udc5f\ud835\udc5d)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CameraToXYZ_D50",
+        "meaning": "Camera to XYZ (D50) transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "71",
+            "page_pdf": 71,
+            "locator": "Chapter 6, Camera to XYZ (D50) Transform",
+            "quote": "CameraToXYZ_D50 = CA * CameraToXYZ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "blackLevel",
+        "meaning": "Black level for each pixel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 67,
+            "locator": "Chapter 5, Black Subtraction",
+            "quote": "The black level for each pixel is the sum of the black levels specified by the BlackLevel, BlackLevelDeltaH and BlackLevelDeltaV tags.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "blackLevel_max",
+        "meaning": "Maximum computed black level for the sample plane",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "65",
+            "page_pdf": 67,
+            "locator": "Chapter 5, Black Subtraction",
+            "quote": "The scale factor is the inverse of the difference between the value specified in the WhiteLevel tag and the maximum computed black level for the sample plane.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "v_clipped",
+        "meaning": "Rescaled values clipped to a 0.0 to 1.0 logical range",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "66",
+            "page_pdf": 68,
+            "locator": "Chapter 5, Clipping",
+            "quote": "The rescaled values are then clipped to a 0.0 to 1.0 logical range.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "whiteLevel",
+        "meaning": "The fully saturated encoding level for the raw sample values.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "26",
+            "page_pdf": 26,
+            "locator": "Tag 50717 (C61D.H)",
+            "quote": "This tag specifies the fully saturated encoding level for the raw sample values.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "NoiseProfile-1",
+        "latex": "N_i(x)=\\sqrt{S_i x+O_i}",
+        "role": "model",
+        "variables": [
+          "N_i(x)",
+          "S_i",
+          "x",
+          "O_i"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Normalized recorded linear signal x\u2208[0,1]"
+        ],
+        "convention": "Noise is the standard deviation of a random variable",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc41\ud835\udc56(\ud835\udc65) = \u221a\ud835\udc46\ud835\udc56\ud835\udc65+ \ud835\udc42\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NoiseProfile-2",
+        "latex": "N^2=p^2+r^2",
+        "role": "model",
+        "variables": [
+          "N",
+          "p",
+          "r"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Photon and electronic readout noise are independent"
+        ],
+        "convention": "Variance expressed as the sum of squared noise sources",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc412 = \ud835\udc5d2 + \ud835\udc5f2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NoiseProfile-3",
+        "latex": "\\hat{p}^{2}=\\hat{x}",
+        "role": "model",
+        "variables": [
+          "p\u0302",
+          "x\u0302"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Photon counts follow a Poisson distribution"
+        ],
+        "convention": "Photon-domain variables",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc5d\u03022 = \ud835\udc65\u0302",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NoiseProfile-4",
+        "latex": "x=g\\cdot\\hat{x}",
+        "role": "transform",
+        "variables": [
+          "x",
+          "g",
+          "x\u0302"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": "Conversion between photons and recorded digital values",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc65= \ud835\udc54\u22c5\ud835\udc65\u0302",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NoiseProfile-5",
+        "latex": "p=g\\cdot\\hat{p}",
+        "role": "transform",
+        "variables": [
+          "p",
+          "g",
+          "p\u0302"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": "Conversion between photons and recorded digital values",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc5d= \ud835\udc54\u22c5\ud835\udc5d\u0302",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NoiseProfile-6",
+        "latex": "N(x)=\\sqrt{g\\cdot x+r^2}=\\sqrt{S_i s+O_i}",
+        "role": "model",
+        "variables": [
+          "N",
+          "x",
+          "g",
+          "r",
+          "S_i",
+          "s",
+          "O_i"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "S_i=g",
+          "O_i=r\u00b2"
+        ],
+        "convention": "The source prints the final argument as s in the model-parameter expression",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile equation",
+            "quote": "\ud835\udc41(\ud835\udc65) = \u221a\ud835\udc54\u22c5\ud835\udc65+ \ud835\udc5f2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ImageStats-1",
+        "latex": "y=k_1r+k_2g+k_3b",
+        "role": "metric",
+        "variables": [
+          "y",
+          "k_1",
+          "r",
+          "k_2",
+          "g",
+          "k_3",
+          "b"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "RGB data with P=3"
+        ],
+        "convention": "Weighted average pixel value",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1 equation",
+            "quote": "\ud835\udc66= \ud835\udc581\ud835\udc5f+\ud835\udc582\ud835\udc54+\ud835\udc583\ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "RGBTables-1",
+        "latex": "p_{Result}=\\frac{\\sum_{i=0}^{N-1}m_iT_i(p_{Src})+bB(p_{Src})}{\\sum_{i=0}^{N-1}m_i+b}",
+        "role": "model",
+        "variables": [
+          "p_Result",
+          "m_i",
+          "T_i",
+          "p_Src",
+          "b",
+          "B"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "Weighted Sum Method"
+        ],
+        "convention": "RGB color transforms weighted by semantic masks and background weight",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method equation",
+            "quote": "To compute the final pixel color \ud835\udc5d\ud835\udc45\ud835\udc52\ud835\udc60\ud835\udc62\ud835\udc59\ud835\udc61, use the following equation:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "RGBTables-2",
+        "latex": "b=1-\\min\\left(1,\\sum_{i=0}^{N-1}m_i\\right)",
+        "role": "normalization",
+        "variables": [
+          "b",
+          "m_i"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Weighted Sum Method"
+        ],
+        "convention": "Background-table weight",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method equation",
+            "quote": "\ud835\udc4f= 1 \u2212min (1, \u2211\ud835\udc5a\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "RGBTables-3",
+        "latex": "p_{i+1}=p_i+m_i\\left(T(p_i)-p_i\\right)",
+        "role": "model",
+        "variables": [
+          "p_i",
+          "m_i",
+          "T"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "Sequential Method"
+        ],
+        "convention": "Tables are applied in tag order",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Sequential Method equation",
+            "quote": "\ud835\udc5d\ud835\udc56+1 = \ud835\udc5d\ud835\udc56+ \ud835\udc5a\ud835\udc56(\ud835\udc47(\ud835\udc5d\ud835\udc56) \u2212\ud835\udc5d\ud835\udc56)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "RGBTables-4",
+        "latex": "p_0=p_{Src}",
+        "role": "derivation_step",
+        "variables": [
+          "p_0",
+          "p_Src"
+        ],
+        "dimensions": "3-vector",
+        "assumptions": [
+          "Sequential Method"
+        ],
+        "convention": null,
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Sequential Method equation",
+            "quote": "\ud835\udc5d0 = \ud835\udc5d\ud835\udc46\ud835\udc5f\ud835\udc50",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-1",
+        "latex": "XYZtoCamera=AB\\cdot CC\\cdot CM",
+        "role": "transform",
+        "variables": [
+          "XYZtoCamera",
+          "AB",
+          "CC",
+          "CM"
+        ],
+        "dimensions": "n\u00d73 matrix",
+        "assumptions": [],
+        "convention": "Matrix multiplication",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "XYZtoCamera = AB * CC * CM",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-2",
+        "latex": "CameraNeutral=XYZtoCamera\\cdot XYZ",
+        "role": "transform",
+        "variables": [
+          "CameraNeutral",
+          "XYZtoCamera",
+          "XYZ"
+        ],
+        "dimensions": "n\u00d71 vector",
+        "assumptions": [
+          "XYZ is expanded to a 3-by-1 matrix with Y=1.0"
+        ],
+        "convention": "Matrix multiplication",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+            "quote": "CameraNeutral = XYZtoCamera * XYZ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-3",
+        "latex": "CameraToXYZ=\\operatorname{Inverse}(XYZtoCamera)",
+        "role": "transform",
+        "variables": [
+          "CameraToXYZ",
+          "XYZtoCamera"
+        ],
+        "dimensions": "3\u00d7n matrix",
+        "assumptions": [
+          "ForwardMatrix tags are not included",
+          "n=3 for the square inverse case"
+        ],
+        "convention": "Matrix inverse",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "CameraToXYZ = Inverse (XYZtoCamera)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-4",
+        "latex": "CameraToXYZ=\\operatorname{Inverse}(RM\\cdot XYZtoCamera)\\cdot RM",
+        "role": "transform",
+        "variables": [
+          "CameraToXYZ",
+          "RM",
+          "XYZtoCamera"
+        ],
+        "dimensions": "3\u00d7n matrix",
+        "assumptions": [
+          "n>3 and reduction matrix tags are included"
+        ],
+        "convention": "Matrix inverse and multiplication",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "CameraToXYZ = Inverse (RM * XYZtoCamera) * RM",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-5",
+        "latex": "CameraToXYZ=\\operatorname{PseudoInverse}(XYZtoCamera)",
+        "role": "transform",
+        "variables": [
+          "CameraToXYZ",
+          "XYZtoCamera"
+        ],
+        "dimensions": "3\u00d7n matrix",
+        "assumptions": [
+          "n>3 and reduction matrix tags are not included"
+        ],
+        "convention": "Pseudoinverse",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "Otherwise: CameraToXYZ = PseudoInverse (XYZtoCamera)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-6",
+        "latex": "CameraToXYZ_{D50}=CA\\cdot CameraToXYZ",
+        "role": "transform",
+        "variables": [
+          "CameraToXYZ_D50",
+          "CA",
+          "CameraToXYZ"
+        ],
+        "dimensions": "3\u00d7n matrix",
+        "assumptions": [
+          "ForwardMatrix tags are not included"
+        ],
+        "convention": "Chromatic adaptation followed by camera-to-XYZ transform",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "If the ForwardMatrix tags are not included",
+            "quote": "CameraToXYZ_D50 = CA * CameraToXYZ",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-7",
+        "latex": "CameraToXYZ_{D50}=FM\\cdot D\\cdot\\operatorname{Inverse}(AB\\cdot CC)",
+        "role": "transform",
+        "variables": [
+          "CameraToXYZ_D50",
+          "FM",
+          "D",
+          "AB",
+          "CC"
+        ],
+        "dimensions": "3\u00d7n matrix",
+        "assumptions": [
+          "ForwardMatrix tags are included"
+        ],
+        "convention": "Matrix multiplication",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 103,
+            "locator": "If the ForwardMatrix tags are included",
+            "quote": "CameraToXYZ_D50 = FM * D * Inverse (AB * CC)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-8",
+        "latex": "ReferenceNeutral=\\operatorname{Inverse}(AB\\cdot CC)\\cdot CameraNeutral",
+        "role": "transform",
+        "variables": [
+          "ReferenceNeutral",
+          "AB",
+          "CC",
+          "CameraNeutral"
+        ],
+        "dimensions": "n\u00d71 vector",
+        "assumptions": [
+          "ForwardMatrix tags are included"
+        ],
+        "convention": "Matrix multiplication",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 103,
+            "locator": "If the ForwardMatrix tags are included",
+            "quote": "ReferenceNeutral = Inverse (AB * CC) * CameraNeutral",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ColorTransform-9",
+        "latex": "D=\\operatorname{Invert}(\\operatorname{AsDiagonalMatrix}(ReferenceNeutral))",
+        "role": "transform",
+        "variables": [
+          "D",
+          "ReferenceNeutral"
+        ],
+        "dimensions": "n\u00d7n matrix",
+        "assumptions": [
+          "ForwardMatrix tags are included"
+        ],
+        "convention": "Diagonal matrix inversion",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 103,
+            "locator": "If the ForwardMatrix tags are included",
+            "quote": "D = Invert (AsDiagonalMatrix (ReferenceNeutral))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "ProfileGainTableMap-1",
+        "latex": "\\operatorname{table\\ input\\ value}=\\operatorname{clamp}((R,G,B,\\min(R,G,B),\\max(R,G,B))\\cdot MapInputWeights,0,1)",
+        "role": "model",
+        "variables": [
+          "R",
+          "G",
+          "B",
+          "MapInputWeights"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "ProfileGainTableMap"
+        ],
+        "convention": "Input is clamped to [0,1]",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "72",
+            "page_pdf": 72,
+            "locator": "ProfileGainTableMap",
+            "quote": "table input value = clamp ((R, G, B, min (R,G,B), max(R,G,B)) \u22c5 MapInputWeights, 0, 1)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "FixVignetteRadial-1",
+        "latex": "I_i(x,y)=g\\cdot I'_i(x,y)",
+        "role": "model",
+        "variables": [
+          "I_i",
+          "g",
+          "I'_i",
+          "x",
+          "y"
+        ],
+        "dimensions": "scalar pixel value",
+        "assumptions": [
+          "FixVignetteRadial"
+        ],
+        "convention": "Multiplicative gain correction",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "111",
+            "page_pdf": 111,
+            "locator": "FixVignetteRadial equation",
+            "quote": "\ud835\udc3c\ud835\udc56(\ud835\udc65, \ud835\udc66) = \ud835\udc54\u22c5\ud835\udc3c\u2032\ud835\udc56(\ud835\udc65, \ud835\udc66)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "FixVignetteRadial-2",
+        "latex": "g=1+k_0r^2+k_1r^4+k_2r^6+k_3r^8+k_4r^{10}",
+        "role": "model",
+        "variables": [
+          "g",
+          "k_0",
+          "r",
+          "k_1",
+          "k_2",
+          "k_3",
+          "k_4"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "FixVignetteRadial"
+        ],
+        "convention": "Radially symmetric gain function",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "111",
+            "page_pdf": 111,
+            "locator": "FixVignetteRadial equation",
+            "quote": "\ud835\udc54= 1 + \ud835\udc580\ud835\udc5f2 + \ud835\udc581\ud835\udc5f4 + \ud835\udc582\ud835\udc5f6 + \ud835\udc583\ud835\udc5f8 + \ud835\udc584\ud835\udc5f10",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "WarpRectilinear2-1",
+        "latex": "f(r)=\\sum_{p=0}^{14}(k_{r p,i}\\cdot r^p)",
+        "role": "model",
+        "variables": [
+          "f",
+          "r",
+          "k_{r,p,i}"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "reciprocalRadial=0"
+        ],
+        "convention": "Radial distortion polynomial",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "120",
+            "page_pdf": 120,
+            "locator": "WarpRectilinear2 equation",
+            "quote": "\ud835\udc53(\ud835\udc5f) = \u2211(\ud835\udc58\ud835\udc5f\ud835\udc5d,\ud835\udc56\u22c5\ud835\udc5f\ud835\udc5d)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "WarpRectilinear2-2",
+        "latex": "r_{real}=r_{ideal}\\cdot f(\\operatorname{clamp}(r_{ideal},min\\_valid\\_radius,max\\_valid\\_radius))",
+        "role": "model",
+        "variables": [
+          "r_real",
+          "r_ideal",
+          "f",
+          "min_valid_radius",
+          "max_valid_radius"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "reciprocalRadial=0"
+        ],
+        "convention": "Input to f is clamped to the valid radius range",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "120",
+            "page_pdf": 120,
+            "locator": "WarpRectilinear2 equation",
+            "quote": "\ud835\udc5f\ud835\udc5f\ud835\udc52\ud835\udc4e\ud835\udc59= \ud835\udc5f\ud835\udc56\ud835\udc51\ud835\udc52\ud835\udc4e\ud835\udc59\u22c5\ud835\udc53(clamp(\ud835\udc5f\ud835\udc56\ud835\udc51\ud835\udc52\ud835\udc4e\ud835\udc59, \u2008min_valid_radius, \u2008max_valid_radius))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "WarpRectilinear2-3",
+        "latex": "r_{real}=\\frac{r_{ideal}}{f(\\operatorname{clamp}(r_{ideal},min\\_valid\\_radius,max\\_valid\\_radius))}",
+        "role": "model",
+        "variables": [
+          "r_real",
+          "r_ideal",
+          "f",
+          "min_valid_radius",
+          "max_valid_radius"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "reciprocalRadial is non-zero"
+        ],
+        "convention": "Input to f is clamped to the valid radius range",
+        "transcription": "from_image",
+        "evidence": [
+          {
+            "page_printed": "121",
+            "page_pdf": 121,
+            "locator": "WarpRectilinear2 equation",
+            "quote": "\ud835\udc5f\ud835\udc5f\ud835\udc52\ud835\udc4e\ud835\udc59= \ud835\udc5f\ud835\udc56\ud835\udc51\ud835\udc52\ud835\udc4e\ud835\udc59",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "RawMapping-1",
+        "latex": "v_{normalized}=(v_{raw}-blackLevel)\\cdot\\frac{1}{whiteLevel-blackLevel_{max}}",
+        "role": "normalization",
+        "variables": [
+          "v_normalized",
+          "v_raw",
+          "blackLevel",
+          "whiteLevel",
+          "blackLevel_max"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Black subtraction precedes rescaling"
+        ],
+        "convention": "Logical normalized range 0.0 to 1.0",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Rescaling (Normalization)",
+            "quote": "The scale factor is the inverse of the difference between the value specified in the WhiteLevel tag and the maximum computed black level",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "RawMapping-2",
+        "latex": "v_{clipped}=\\min(1.0,v_{normalized})",
+        "role": "constraint",
+        "variables": [
+          "v_clipped",
+          "v_normalized"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Rescaled value is above 1.0"
+        ],
+        "convention": "Values above 1.0 should be clipped to 1.0",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "C-PROC-001",
+        "name": "Mapping raw values to linear reference values",
+        "purpose": "Map stored raw sensor values into linear reference values.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Process raw values through the lookup table specified by LinearizationTable, if present.",
+            "inputs": [
+              "Stored raw sensor values",
+              "LinearizationTable"
+            ],
+            "outputs": [
+              "Linearized raw values"
+            ],
+            "parameters": [
+              "If the raw value is greater than the size of the table, map it to the last entry of the table."
+            ],
+            "preconditions": [
+              "A LinearizationTable may be present."
+            ],
+            "evidence": [
+              {
+                "page_printed": "99",
+                "page_pdf": 99,
+                "locator": "Mapping Raw Values to Linear Reference Values \u2014 Linearization",
+                "quote": "The first step is to process the raw values through the look-up table specified by the LinearizationTable tag, if any.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute and subtract the black level for each pixel.",
+            "inputs": [
+              "Linearized raw values",
+              "BlackLevel",
+              "BlackLevelDeltaH",
+              "BlackLevelDeltaV"
+            ],
+            "outputs": [
+              "Black-subtracted values"
+            ],
+            "parameters": [
+              "The black level for each pixel is the sum of the black levels specified by the BlackLevel, BlackLevelDeltaH and BlackLevelDeltaV tags."
+            ],
+            "preconditions": [
+              "The black-level tags may be present."
+            ],
+            "evidence": [
+              {
+                "page_printed": "99",
+                "page_pdf": 99,
+                "locator": "Mapping Raw Values to Linear Reference Values \u2014 Black Subtraction",
+                "quote": "The black level for each pixel is then computed and subtracted.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Rescale the black-subtracted values to a logical 0.0 to 1.0 range.",
+            "inputs": [
+              "Black-subtracted values",
+              "WhiteLevel",
+              "Maximum computed black level"
+            ],
+            "outputs": [
+              "Rescaled linear reference values"
+            ],
+            "parameters": [
+              "The scale factor is the inverse of the difference between the value specified in the WhiteLevel tag and the maximum computed black level for the sample plane."
+            ],
+            "preconditions": [
+              "The black-subtracted values and WhiteLevel are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "99",
+                "page_pdf": 99,
+                "locator": "Mapping Raw Values to Linear Reference Values \u2014 Rescaling (Normalization)",
+                "quote": "The black subtracted values are then rescaled to map them to a logical 0.0 to 1.0 range.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Clip rescaled values according to the specified bounds.",
+            "inputs": [
+              "Rescaled linear reference values"
+            ],
+            "outputs": [
+              "Clipped linear reference values"
+            ],
+            "parameters": [
+              "Values above 1.0 should be clipped to 1.0.",
+              "Values below 0.0 may be clipped to 0.0."
+            ],
+            "preconditions": [
+              "Rescaling has been completed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "99",
+                "page_pdf": 99,
+                "locator": "Mapping Raw Values to Linear Reference Values \u2014 Clipping",
+                "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "99",
+                "page_pdf": 99,
+                "locator": "Mapping Raw Values to Linear Reference Values \u2014 Clipping",
+                "quote": "Rescaled values below 0.0 may be clipped to 0.0",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "Linear reference values encode zero light as 0.0, and the maximum useful value (limited by either sensor saturation or analog to digital converter clipping) as 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "C-PROC-002",
+        "name": "Mapping camera color space to CIE XYZ space",
+        "purpose": "Map camera color-space coordinates, represented as linear reference values, to CIE XYZ values with a D50 white point.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Determine whether the camera calibration signatures match the selected profile.",
+            "inputs": [
+              "CameraCalibrationSignature",
+              "ProfileCalibrationSignature"
+            ],
+            "outputs": [
+              "Calibration-matrix selection"
+            ],
+            "parameters": [
+              "If the signatures match, use the camera calibration tags; otherwise use identity matrices."
+            ],
+            "preconditions": [
+              "A camera profile is selected."
+            ],
+            "evidence": [
+              {
+                "page_printed": "100",
+                "page_pdf": 100,
+                "locator": "Camera Calibration Matrices",
+                "quote": "If they match, then use the camera calibration tags. If not, then use identity matrices.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Interpolate between the included color calibrations according to the selected white balance.",
+            "inputs": [
+              "Color calibration tag sets",
+              "User-selected white balance"
+            ],
+            "outputs": [
+              "Interpolated calibration matrices"
+            ],
+            "parameters": [
+              "If two or three sets are included, interpolate between the calibrations based on the white balance selected by the user."
+            ],
+            "preconditions": [
+              "Two or three calibration sets are included."
+            ],
+            "evidence": [
+              {
+                "page_printed": "100",
+                "page_pdf": 100,
+                "locator": "One, Two, or Three Color Calibrations",
+                "quote": "If two or three sets of color calibration tags are included, then the raw converter should interpolate between the calibrations based on the white balance selected by the user.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Construct the XYZ-to-camera matrix.",
+            "inputs": [
+              "AnalogBalance matrix AB",
+              "CameraCalibration matrix CC",
+              "ColorMatrix matrix CM"
+            ],
+            "outputs": [
+              "XYZtoCamera matrix"
+            ],
+            "parameters": [
+              "XYZtoCamera = AB * CC * CM"
+            ],
+            "preconditions": [
+              "AB, CC, and CM have been selected or interpolated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "101",
+                "page_pdf": 101,
+                "locator": "Definitions used in the following sections",
+                "quote": "The XYZ to camera space matrix is:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "101",
+                "page_pdf": 101,
+                "locator": "Equation following \u201cThe XYZ to camera space matrix is\u201d",
+                "quote": "XYZtoCamera = AB * CC * CM",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Derive camera-neutral coordinates from white-balance xy coordinates.",
+            "inputs": [
+              "White-balance xy coordinate",
+              "XYZtoCamera matrix"
+            ],
+            "outputs": [
+              "CameraNeutral"
+            ],
+            "parameters": [
+              "Expand the xy value to a 3-by-1 XYZ matrix assuming Y = 1.0, then multiply it by XYZtoCamera."
+            ],
+            "preconditions": [
+              "White balance is specified as a CIE xy coordinate."
+            ],
+            "evidence": [
+              {
+                "page_printed": "101",
+                "page_pdf": 101,
+                "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+                "quote": "The camera neutral can be found by expanding the xy value to a 3-by-1 XYZ matrix (assuming Y = 1.0) and multiplying it by the XYZtoCamera matrix:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "101",
+                "page_pdf": 101,
+                "locator": "Equation following camera-neutral description",
+                "quote": "CameraNeutral = XYZtoCamera * XYZ",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compute the camera-to-XYZ transform according to whether forward matrices are included.",
+            "inputs": [
+              "XYZtoCamera",
+              "ReductionMatrix RM",
+              "ForwardMatrix FM",
+              "Chromatic adaptation matrix CA"
+            ],
+            "outputs": [
+              "CameraToXYZ_D50"
+            ],
+            "parameters": [
+              "If n = 3, CameraToXYZ = Inverse (XYZtoCamera).",
+              "If n > 3 and reduction matrix tags are included, CameraToXYZ = Inverse (RM * XYZtoCamera) * RM.",
+              "Otherwise, CameraToXYZ = PseudoInverse (XYZtoCamera)."
+            ],
+            "preconditions": [
+              "The camera profile either includes or omits ForwardMatrix tags."
+            ],
+            "evidence": [
+              {
+                "page_printed": "102",
+                "page_pdf": 102,
+                "locator": "If the ForwardMatrix tags are not included in the camera profile",
+                "quote": "If n = 3, this is:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "102",
+                "page_pdf": 102,
+                "locator": "Camera to XYZ (D50) Transform",
+                "quote": "If n > 3, and the reduction matrix tags are included, then:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "102",
+                "page_pdf": 102,
+                "locator": "Camera to XYZ (D50) Transform",
+                "quote": "Otherwise:",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Mapping Camera Color Space to CIE XYZ Space",
+            "quote": "This section describes the DNG processing model for mapping between the camera color space coordinates (linear reference values) and CIE XYZ (with a D50 white point).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Linear reference zero-light value",
+        "value": "0.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Linear reference values encode zero light as 0.0",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "Linear reference values encode zero light as 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Linear reference maximum useful value",
+        "value": "1.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "the maximum useful value (limited by either sensor saturation or analog to digital converter clipping) as 1.0.",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "the maximum useful value (limited by either sensor saturation or analog to digital converter clipping) as 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Rescaling lower bound",
+        "value": "0.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "map them to a logical 0.0 to 1.0 range",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Rescaling (Normalization)",
+            "quote": "map them to a logical 0.0 to 1.0 range.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Rescaling upper bound",
+        "value": "1.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "map them to a logical 0.0 to 1.0 range",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Rescaling (Normalization)",
+            "quote": "map them to a logical 0.0 to 1.0 range.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Upper clipping threshold",
+        "value": "1.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "rescaled value",
+            "operator": ">",
+            "value": "1.0",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Lower clipping threshold",
+        "value": "0.0",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "rescaled value",
+            "operator": "<",
+            "value": "0.0",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Rescaled values below 0.0 may be clipped to 0.0",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values below 0.0 may be clipped to 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "White-balance XYZ Y coordinate",
+        "value": "1.0",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "white balance specification",
+            "operator": "==",
+            "value": "CIE xy coordinate",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "assuming Y = 1.0",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+            "quote": "assuming Y = 1.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera color-space dimensionality n",
+        "value": "3",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "camera color-space dimensionality",
+            "operator": "==",
+            "value": "3",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "If n = 3, this is:",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "Camera to XYZ (D50) Transform",
+            "quote": "If n = 3, this is:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Camera color-space dimensionality n",
+        "value": "> 3",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "camera color-space dimensionality",
+            "operator": ">",
+            "value": "3",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "If n > 3, and the reduction matrix tags are included, then:",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "Camera to XYZ (D50) Transform",
+            "quote": "If n > 3, and the reduction matrix tags are included, then:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "CIE XYZ white point",
+        "value": "D50",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "CIE XYZ (with a D50 white point)",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Mapping Camera Color Space to CIE XYZ Space",
+            "quote": "CIE XYZ (with a D50 white point).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "C-REQ-001",
+        "modality": "should",
+        "text_quote": "If SamplesPerPixel is greater than one, each sample plane should be processed independently.",
+        "applies_when": [
+          {
+            "variable": "SamplesPerPixel",
+            "operator": ">",
+            "value": "1",
+            "free_text": null
+          }
+        ],
+        "test_method": "Verify that processing is performed independently for each sample plane.",
+        "acceptance_criterion": "Each sample plane is processed independently.",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "If SamplesPerPixel is greater than one, each sample plane should be processed independently.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-002",
+        "modality": "should",
+        "text_quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+        "applies_when": [
+          {
+            "variable": "rescaled value",
+            "operator": ">",
+            "value": "1.0",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect output values after rescaling.",
+        "acceptance_criterion": "No rescaled output value exceeds 1.0.",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-003",
+        "modality": "may",
+        "text_quote": "Rescaled values below 0.0 may be clipped to 0.0",
+        "applies_when": [
+          {
+            "variable": "rescaled value",
+            "operator": "<",
+            "value": "0.0",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect handling of negative rescaled values.",
+        "acceptance_criterion": "Negative values are either preserved or clipped to 0.0.",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values below 0.0 may be clipped to 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-004",
+        "modality": "should",
+        "text_quote": "If they match, then use the camera calibration tags. If not, then use identity matrices.",
+        "applies_when": [
+          {
+            "variable": "CameraCalibrationSignature and ProfileCalibrationSignature",
+            "operator": "==",
+            "value": "match",
+            "free_text": "Use camera calibration tags; otherwise use identity matrices."
+          }
+        ],
+        "test_method": "Compare the two signature strings and inspect the selected matrices.",
+        "acceptance_criterion": "Matching signatures select camera calibration tags; nonmatching signatures select identity matrices.",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Camera Calibration Matrices",
+            "quote": "If they match, then use the camera calibration tags. If not, then use identity matrices.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-005",
+        "modality": "should",
+        "text_quote": "If two or three sets of color calibration tags are included, then the raw converter should interpolate between the calibrations based on the white balance selected by the user.",
+        "applies_when": [
+          {
+            "variable": "number of calibration sets",
+            "operator": "between",
+            "value": "2 and 3",
+            "free_text": null
+          }
+        ],
+        "test_method": "Inspect calibration selection for a user-selected white balance.",
+        "acceptance_criterion": "The selected calibration is interpolated based on the user-selected white balance.",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "One, Two, or Three Color Calibrations",
+            "quote": "If two or three sets of color calibration tags are included, then the raw converter should interpolate between the calibrations based on the white balance selected by the user.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "C-REQ-006",
+        "modality": "should",
+        "text_quote": "The use of the forward matrix tags is recommended for two reasons.",
+        "applies_when": [
+          {
+            "variable": "ForwardMatrix tags",
+            "operator": "==",
+            "value": "included",
+            "free_text": null
+          }
+        ],
+        "test_method": "Check whether the camera profile includes ForwardMatrix tags.",
+        "acceptance_criterion": "ForwardMatrix tags are used when included in the camera profile.",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "Camera to XYZ (D50) Transform",
+            "quote": "The use of the forward matrix tags is recommended for two reasons.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Rescaled linear-reference output",
+        "comparator": "<=",
+        "threshold": "1.0",
+        "unit": null,
+        "condition": "For values above 1.0 after rescaling",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Rescaled linear-reference output",
+        "comparator": ">=",
+        "threshold": "0.0",
+        "unit": null,
+        "condition": "When negative values are clipped",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values below 0.0 may be clipped to 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Camera calibration matrix selection",
+        "comparator": "==",
+        "threshold": "camera calibration tags when signatures match; identity matrices otherwise",
+        "unit": null,
+        "condition": "When rendering a DNG file using a camera profile",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Camera Calibration Matrices",
+            "quote": "If they match, then use the camera calibration tags. If not, then use identity matrices.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "White-balance XYZ expansion",
+        "comparator": "==",
+        "threshold": "Y = 1.0",
+        "unit": null,
+        "condition": "When white balance is specified as a CIE xy coordinate",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Translating White Balance xy Coordinates to Camera Neutral Coordinates",
+            "quote": "assuming Y = 1.0",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Linear reference value for zero light",
+        "value": "0.0",
+        "unit": null,
+        "condition": "DNG raw-value processing model",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "Linear reference values encode zero light as 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Linear reference value for maximum useful signal",
+        "value": "1.0",
+        "unit": null,
+        "condition": "Limited by either sensor saturation or analog to digital converter clipping",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "the maximum useful value (limited by either sensor saturation or analog to digital converter clipping) as 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Rescaling range after black subtraction",
+        "value": "0.0 to 1.0",
+        "unit": null,
+        "condition": "After black-subtracted values are rescaled; scale factor is inverse of the difference between WhiteLevel and maximum computed black level",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Rescaling (Normalization)",
+            "quote": "The black subtracted values are then rescaled to map them to a logical 0.0 to 1.0 range.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Clipping threshold for rescaled values above",
+        "value": "1.0",
+        "unit": null,
+        "condition": "Rescaled raw values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values above 1.0 should be clipped to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Permitted preservation threshold for negative rescaled values",
+        "value": "0.0",
+        "unit": null,
+        "condition": "Early stages of an image rendering pipeline; preservation is recommended for better noise reduction in the shadows",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values below 0.0 may be clipped to 0.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Noise model",
+        "value": "\ud835\udc41\ud835\udc56(\ud835\udc65) = \u221a\ud835\udc46\ud835\udc56\ud835\udc65+ \ud835\udc42\ud835\udc56",
+        "unit": null,
+        "condition": "Recorded linear signal \ud835\udc65\u2208[0,1]; \ud835\udc46\ud835\udc56 is positive and \ud835\udc42\ud835\udc56 is non-negative",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile, two-parameter noise model",
+            "quote": "\ud835\udc41\ud835\udc56(\ud835\udc65) = \u221a\ud835\udc46\ud835\udc56\ud835\udc65+ \ud835\udc42\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "NoiseProfile parameter estimate at BaselineNoise 1.0",
+        "value": "\ud835\udc46\ud835\udc56= 2 \u00d7 10\u20135 and \ud835\udc42\ud835\udc56= 4.5 \u00d7 10\u20137",
+        "unit": null,
+        "condition": "BaselineNoise tag value of 1.0 at ISO 100",
+        "dataset_ref": null,
+        "baseline": "BaselineNoise tag value of 1.0",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile parameter estimate",
+            "quote": "A BaselineNoise tag value of 1.0 at ISO 100 corresponds approximately to NoiseProfile parameter values of \ud835\udc46\ud835\udc56= 2 \u00d7 10\u20135 and \ud835\udc42\ud835\udc56= 4.5 \u00d7 10\u20137",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Noise standard deviation example",
+        "value": "approximately 0.00201",
+        "unit": null,
+        "condition": "Signal \ud835\udc65 = 0.18; BaselineNoise tag value of 1.0 at ISO 100",
+        "dataset_ref": null,
+        "baseline": "BaselineNoise tag value of 1.0",
+        "uncertainty": "approximately",
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile parameter estimate",
+            "quote": "(e.g., standard deviation of approximately 0.00201 when \ud835\udc65 = 0.18)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ImageStats weighted-average RGB equation",
+        "value": "\ud835\udc66= \ud835\udc581\ud835\udc5f+ \ud835\udc582\ud835\udc54+ \ud835\udc583\ud835\udc4f",
+        "unit": null,
+        "condition": "RGB data where P is 3",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats, child tag 1",
+            "quote": "where \ud835\udc581, \ud835\udc582, and \ud835\udc583 are the weights described in child tag 3.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats, child tag 1 equation",
+            "quote": "\ud835\udc66= \ud835\udc581\ud835\udc5f+ \ud835\udc582\ud835\udc54+ \ud835\udc583\ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "ImageStats sample-count lower bound",
+        "value": "\ud835\udc40\u22651",
+        "unit": null,
+        "condition": "Per list of samples in child tags 2 and 5",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 92,
+            "locator": "ImageStats, notes and restrictions on child tags 2 and 5",
+            "quote": "There must be at least 1 sample (\ud835\udc40\u22651) per list.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ImageStats sample-count upper bound",
+        "value": "\ud835\udc40\u22641024",
+        "unit": null,
+        "condition": "Per list of samples in child tags 2 and 5",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 92,
+            "locator": "ImageStats, notes and restrictions on child tags 2 and 5",
+            "quote": "The maximum number of samples per list is 1024 (\ud835\udc40\u22641024).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ImageStats fractional-position range",
+        "value": "[0,1]",
+        "unit": null,
+        "condition": "Fractional position F of a sample",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 92,
+            "locator": "ImageStats, fractional position",
+            "quote": "The \u201cfractional position\u201d F of a given sample is a value in [0,1]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "HDR encoding-function input domain",
+        "value": "[0, 16]",
+        "unit": null,
+        "condition": "High Dynamic Range camera profiles",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange, encoding function",
+            "quote": "The encoding function smoothly compresses the overrange domain [0, 16] to a normalized range [0, 1].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "HDR encoding-function output domain",
+        "value": "[0, 1]",
+        "unit": null,
+        "condition": "High Dynamic Range camera profiles",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange, encoding function",
+            "quote": "The encoding function smoothly compresses the overrange domain [0, 16] to a normalized range [0, 1].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "HDR example intended maximum output value",
+        "value": "8.0",
+        "unit": null,
+        "condition": "HintMaxOutputValue expressed using linear gamma encoding; DynamicRange is HDR",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange, HintMaxOutputValue",
+            "quote": "For example, a value of 8.0 indicates that the intended rendered output pixel values should not exceed 8.0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "HDR example output relative to UI White",
+        "value": "3 f-stops above UI White",
+        "unit": null,
+        "condition": "HintMaxOutputValue = 8.0; linear gamma encoding",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange, HintMaxOutputValue",
+            "quote": "(or 3 f-stops above UI White).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ProfileGainTableMap example tag size",
+        "value": "49216",
+        "unit": "bytes",
+        "condition": "MapPointsV = 6, MapPointsH = 8, MapPointsN = 256",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "71",
+            "page_pdf": 71,
+            "locator": "ProfileGainTableMap, tag count",
+            "quote": "For example, if MapPointsV = 6, MapPointsH = 8, and MapPointsN = 256, then the total tag size is 64 + (4 * 6 * 8 * 256) = 49216 bytes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "ProfileGainTableMap2 example tag size",
+        "value": "12368",
+        "unit": "bytes",
+        "condition": "MapPointsV = 6, MapPointsH = 8, MapPointsN = 256, DataType = 0",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "87",
+            "page_pdf": 87,
+            "locator": "ProfileGainTableMap2, tag count",
+            "quote": "then the total tag size is 80 + (1 * 6 * 8 * 256) = 12368 bytes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "JPEG XL distance parameter for lossless compression",
+        "value": "0.0",
+        "unit": null,
+        "condition": "JXLDistance tag",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "97",
+            "page_pdf": 97,
+            "locator": "JXLDistance",
+            "quote": "A value of 0.0 means lossless compression",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "JPEG XL effort parameter range",
+        "value": "1 to 9",
+        "unit": null,
+        "condition": "JXLEffort tag; 1 is low and 9 is high",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "98",
+            "page_pdf": 98,
+            "locator": "JXLEffort",
+            "quote": "Values range from 1 (low) to 9 (high).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "JPEG XL decode-speed parameter range",
+        "value": "1 to 4",
+        "unit": null,
+        "condition": "JXLDecodeSpeed tag; 1 is slow and 4 is fast",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "98",
+            "page_pdf": 98,
+            "locator": "JXLDecodeSpeed",
+            "quote": "Values range from 1 (slow) to 4 (fast).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Floating-point image bit depths supported",
+        "value": "16, 24 and 32",
+        "unit": "bits per sample",
+        "condition": "DNG 1.4.0.0 and later",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Floating Point Image Data",
+            "quote": "Floating point bit depths of 16, 24 and 32 bits per sample are supported.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Semantic-mask 8-bit encoding range",
+        "value": "0 to 255",
+        "unit": null,
+        "condition": "8-bit unsigned integer semantic-mask data",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Semantic Masks, valid pixel data types",
+            "quote": "8-bit unsigned integer (0 to 255)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Semantic-mask 16-bit encoding range",
+        "value": "0 to 65535",
+        "unit": null,
+        "condition": "16-bit unsigned integer semantic-mask data",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Semantic Masks, valid pixel data types",
+            "quote": "16-bit unsigned integer (0 to 65535)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Semantic-mask 32-bit floating-point encoding range",
+        "value": "0.0 to 1.0",
+        "unit": null,
+        "condition": "32-bit floating-point semantic-mask data",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Semantic Masks, valid pixel data types",
+            "quote": "32-bit floating point (0.0 to 1.0)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Weighted Sum Method",
+        "method_b": "Sequential Method",
+        "metric": "Color-transform application",
+        "outcome": "Weighted Sum Method computes a weighted combination of table transforms; Sequential Method applies table transforms in the order specified.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "RGBTables, Weighted Sum Method and Sequential Method",
+            "quote": "There are two methods for applying color transforms: Weighted Sum Method and Sequential Method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "NoiseProfile",
+        "method_b": "BaselineNoise",
+        "metric": "Noise-level description",
+        "outcome": "When both tags are present, DNG readers should prefer NoiseProfile because it describes noise levels more precisely.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile parameter estimate",
+            "quote": "When both tags are present, however, DNG readers should prefer using the NoiseProfile data, since it describes noise levels more precisely than BaselineNoise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The page-97 section heading identifies the additions as Version 1.7.1.0, while the same page states that the tags were added for version 1.7.0.0.",
+        "evidence_a": {
+          "page_printed": "97",
+          "page_pdf": 97,
+          "locator": "Additional Tags for Version 1.7.1.0",
+          "quote": "Additional Tags for Version 1.7.1.0",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "97",
+          "page_pdf": 97,
+          "locator": "Additional Tags for Version 1.7.1.0",
+          "quote": "The following tags have been added for the 1.7.0.0 version of this specification.",
+          "quote_kind": "text"
+        }
+      },
+      {
+        "description": "The document states that the DNGVersion tag for files compliant with the specification should contain version bytes 1, 7, 0, 0, while the document title and version identify the specification as 1.7.1.0.",
+        "evidence_a": {
+          "page_printed": "24",
+          "page_pdf": 24,
+          "locator": "DNGVersion description",
+          "quote": "this tag should contain the bytes: 1, 7, 0, 0.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Document title",
+          "quote": "Version 1.7.1.0",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The NoiseProfile model assumes noise is white and spatially independent and ignores fixed pattern effects and other listed spatially dependent effects.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "The model assumes that the noise is white and spatially independent, ignoring fixed pattern effects and other sources of noise",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The noise model treats photon noise and electronic readout noise as independent random variables.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile noise model",
+            "quote": "Assuming that \ud835\udc5d and \ud835\udc5f are independent random variables",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Photon noise is modeled with a white Poisson distribution.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile noise model",
+            "quote": "Photon (shot) noise \ud835\udc5d, which has a white Poisson distribution",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Electronic readout noise is present without light and is assumed to have an approximately white normal (Gaussian) distribution.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile noise model",
+            "quote": "Electronic readout noise \ud835\udc5f, which is present even in the absence of light and is assumed to have an approximately white normal (Gaussian) distribution.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The recorded linear signal in the normalized NoiseProfile model is restricted to x\u2208[0,1].",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile definition",
+            "quote": "\ud835\udc65, where \ud835\udc65 represents a recorded linear signal in the range \ud835\udc65\u2208[0,1].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The camera color-space dimensionality n is usually 3 or 4.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Definitions used in the following sections",
+            "quote": "Let n be the dimensionality of the camera color space (usually 3 or 4).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The weighted RGB image-statistic equation is specified for RGB data with P=3.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1",
+            "quote": "For example, for RGB data where P is 3:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Weighted Sum Method assumes one background table and N\u22121 tables with semantic masks.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Weighted Sum Method definitions",
+            "quote": "Let \ud835\udc41 be the number of tables, comprising one Background Table and \ud835\udc41\u22121 tables with Semantic Masks",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Sequential color-table transforms are applied in the order in which the tables are specified in the tag.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "80",
+            "page_pdf": 80,
+            "locator": "Sequential Method",
+            "quote": "The order of application is the same as the order of the tables specified in the tag.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For HDR profiles, the encoding function is used to operate on overrange data with lookup tables and curves normally defined on [0,1].",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange",
+            "quote": "This provides a mechanism for lookup tables and curves (which are normally defined on a limited range [0, 1]) to operate on overrange data.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For three color calibrations, the three calibration illuminants must have distinct white points.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "Requirements for three calibrations",
+            "quote": "The white points (x-y chromaticity values) of all three calibration illuminants must be distinct.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "NoiseProfile is used to characterize raw-image noise.",
+        "effect": "The model ignores fixed pattern effects and other sources including pixel response non-uniformity and spatially-dependent thermal effects.",
+        "detection_signal": "The image contains noise sources not represented by white, spatially independent shot/readout noise.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "ignoring fixed pattern effects and other sources of noise (e.g., pixel response non-uniformity, spatially-dependent thermal effects, etc.).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Raw values are rescaled during linear-reference processing.",
+        "effect": "Values above 1.0 should be clipped; negative values may be clipped, although preservation is recommended during early rendering stages.",
+        "detection_signal": "Rescaled values fall outside the nominal range.",
+        "mitigation": "Preserve negative values during at least the early stages of rendering.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Clipping",
+            "quote": "Rescaled values below 0.0 may be clipped to 0.0, but it is recommended to preserve negative values for at least the early stages",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera calibration and profile calibration signatures do not match.",
+        "effect": "The camera calibration tags should be ignored and identity matrices used.",
+        "detection_signal": "The two calibration signatures differ.",
+        "mitigation": "Use identity matrices.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Camera Calibration Matrices",
+            "quote": "If not, then use identity matrices.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ProfileGainTableMap produces RGB values greater than 1.",
+        "effect": "The output values may be overrange.",
+        "detection_signal": "Output RGB values are greater than 1.",
+        "mitigation": "Readers are encouraged to preserve the overrange values for downstream tone adjustments.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "72",
+            "page_pdf": 72,
+            "locator": "ProfileGainTableMap application",
+            "quote": "The resulting RGB values may be overrange (greater than 1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "An SDR camera profile is applied.",
+        "effect": "Rendered output pixels are limited to [0,1].",
+        "detection_signal": "Rendered output pixels fall outside [0,1].",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 94,
+            "locator": "ProfileDynamicRange",
+            "quote": "the rendered output pixels are limited to the range [0, 1]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "An HDR camera profile is applied.",
+        "effect": "Final rendered pixels may be outside [0,1], and intermediate clipping to [0,1] should be avoided.",
+        "detection_signal": "Intermediate or final pixels are clipped to [0,1].",
+        "mitigation": "Avoid prematurely clipping intermediate pixel values.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 94,
+            "locator": "ProfileDynamicRange",
+            "quote": "Implementations should avoid prematurely clipping intermediate pixel values within their rendering pipelines to [0, 1].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ImageStats values are computed using downsampled images.",
+        "effect": "The stored statistics are approximate.",
+        "detection_signal": "The tag was computed from a lower-resolution image.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 93,
+            "locator": "ImageStats",
+            "quote": "DNG readers should assume the values in this tag are approximate.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The ProfileGainTableMap tag is used according to its original tag-definition usage field.",
+        "effect": "The document contains a usage inconsistency: the tag definition says Raw IFD, while a later section states that this was an error and intended usage was IFD 0.",
+        "detection_signal": "The tag is assigned to Raw IFD in the tag definition.",
+        "mitigation": "The later section states that the intended usage is IFD 0.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "71",
+            "page_pdf": 71,
+            "locator": "ProfileGainTableMap tag definition",
+            "quote": "Usage Raw IFD",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "88",
+            "page_pdf": 88,
+            "locator": "IFD 0 vs Raw IFD",
+            "quote": "The DNG 1.6 specification mistakenly indicated \u201cRaw IFD\u201d instead of IFD 0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "Linear reference values encode zero light as 0.0 and the maximum useful value as 1.0.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Maximum useful value is limited by sensor saturation or analog-to-digital-converter clipping."
+          }
+        ],
+        "payload": {
+          "value": "0.0 and 1.0",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "99",
+            "page_pdf": 99,
+            "locator": "Mapping Raw Values to Linear Reference Values",
+            "quote": "Linear reference values encode zero light as 0.0, and the maximum useful value",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "zero_light == 0.0 && maximum_useful_value == 1.0"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The normalized NoiseProfile model is N_i(x)=\u221a(S_i x+O_i).",
+        "conditions": [
+          {
+            "variable": "x",
+            "operator": "in",
+            "value": "[0,1]",
+            "free_text": "Recorded linear signal"
+          }
+        ],
+        "payload": {
+          "value": "N_i(x)=\u221a(S_i x+O_i)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "displayed equation",
+            "quote": "\ud835\udc41\ud835\udc56(\ud835\udc65) = \u221a\ud835\udc46\ud835\udc56\ud835\udc65+ \ud835\udc42\ud835\udc56",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "N_i(x) == sqrt(S_i*x + O_i)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "precondition",
+        "statement": "Every NoiseProfile scale term must be positive and every offset term must be non-negative.",
+        "conditions": [
+          {
+            "variable": "NoiseProfile",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "S_i > 0 and O_i \u2265 0",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "59",
+            "page_pdf": 59,
+            "locator": "NoiseProfile",
+            "quote": "Each \ud835\udc46\ud835\udc56 term must be positive (\ud835\udc46\ud835\udc56 > 0), and each \ud835\udc42\ud835\udc56 term must be non-negative",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "forall i: S_i > 0 && O_i >= 0"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "The total noise variance is the sum of the squared photon-noise and readout-noise terms.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Photon noise and readout noise are independent random variables."
+          }
+        ],
+        "payload": {
+          "value": "N^2=p^2+r^2",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "displayed equation",
+            "quote": "\ud835\udc412 = \ud835\udc5d2 + \ud835\udc5f2",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "N^2 == p^2+r^2"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "threshold",
+        "statement": "ImageStats sample lists contain at least 1 and at most 1024 samples.",
+        "conditions": [
+          {
+            "variable": "ImageStats sample list",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "1 and 1024",
+          "unit": null,
+          "comparator": "between"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 92,
+            "locator": "ImageStats; Notes and restrictions on child tags 2 and 5",
+            "quote": "There must be at least 1 sample (\ud835\udc40\u22651) per list.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "92",
+            "page_pdf": 92,
+            "locator": "ImageStats; Notes and restrictions on child tags 2 and 5",
+            "quote": "The maximum number of samples per list is 1024 (\ud835\udc40\u22641024).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "1 <= M && M <= 1024"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "mathematical_property",
+        "statement": "For RGB data with P=3, the weighted image statistic is y=k\u2081r+k\u2082g+k\u2083b.",
+        "conditions": [
+          {
+            "variable": "P",
+            "operator": "==",
+            "value": 3,
+            "free_text": "RGB data"
+          }
+        ],
+        "payload": {
+          "value": "y=k_1r+k_2g+k_3b",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1",
+            "quote": "For example, for RGB data where P is 3:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "91",
+            "page_pdf": 91,
+            "locator": "ImageStats child tag 1 equation",
+            "quote": "\ud835\udc66= \ud835\udc581\ud835\udc5f+ \ud835\udc582\ud835\udc54+ \ud835\udc583\ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "y == k1*r + k2*g + k3*b"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "definition",
+        "statement": "The XYZ-to-camera transform is constructed as XYZtoCamera=AB\u00b7CC\u00b7CM.",
+        "conditions": [
+          {
+            "variable": "n",
+            "operator": null,
+            "value": null,
+            "free_text": "Camera color-space dimensionality"
+          }
+        ],
+        "payload": {
+          "value": "XYZtoCamera=AB\u00b7CC\u00b7CM",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 101,
+            "locator": "displayed equation",
+            "quote": "XYZtoCamera = AB * CC * CM",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "XYZtoCamera == AB * CC * CM"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "precondition",
+        "statement": "If calibration signatures do not match, identity matrices are used instead of the camera calibration tags.",
+        "conditions": [
+          {
+            "variable": "CameraCalibrationSignature",
+            "operator": "!=",
+            "value": "ProfileCalibrationSignature",
+            "free_text": "Selected camera profile"
+          }
+        ],
+        "payload": {
+          "value": "identity matrices",
+          "unit": null,
+          "comparator": "use"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "100",
+            "page_pdf": 100,
+            "locator": "Camera Calibration Matrices",
+            "quote": "If not, then use identity matrices.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if signatures_mismatch then CC == identity"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "definition",
+        "statement": "When ForwardMatrix tags are included, the camera-to-XYZ(D50) transform is CameraToXYZ_D50=FM\u00b7D\u00b7Inverse(AB\u00b7CC).",
+        "conditions": [
+          {
+            "variable": "ForwardMatrix tags",
+            "operator": "present",
+            "value": true,
+            "free_text": "Camera profile"
+          }
+        ],
+        "payload": {
+          "value": "CameraToXYZ_D50=FM\u00b7D\u00b7Inverse(AB\u00b7CC)",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 103,
+            "locator": "displayed equation",
+            "quote": "CameraToXYZ_D50 = FM * D * Inverse (AB * CC)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "CameraToXYZ_D50 == FM * D * inverse(AB * CC)"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "definition",
+        "statement": "When ForwardMatrix tags are absent and n=3, CameraToXYZ is the inverse of XYZtoCamera.",
+        "conditions": [
+          {
+            "variable": "ForwardMatrix tags",
+            "operator": "absent",
+            "value": true,
+            "free_text": "n=3"
+          }
+        ],
+        "payload": {
+          "value": "CameraToXYZ=Inverse(XYZtoCamera)",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 102,
+            "locator": "displayed equation",
+            "quote": "CameraToXYZ = Inverse (XYZtoCamera)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if n == 3 then CameraToXYZ == inverse(XYZtoCamera)"
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "threshold",
+        "statement": "WarpRectilinear2 valid-radius parameters must satisfy 0.0\u2264min_valid_radius<max_valid_radius\u22641.0.",
+        "conditions": [
+          {
+            "variable": "WarpRectilinear2",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "0.0 \u2264 min_valid_radius < max_valid_radius \u2264 1.0",
+          "unit": null,
+          "comparator": "satisfies"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "121",
+            "page_pdf": 121,
+            "locator": "WarpRectilinear2; Additional details",
+            "quote": "These parameters must satisfy the inequalities: 0.0 \u2264 min_valid_radius < max_valid_radius \u2264 1.0.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "0.0 <= min_valid_radius && min_valid_radius < max_valid_radius && max_valid_radius <= 1.0"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "definition",
+        "statement": "HDR encoding maps the overrange domain [0,16] to the normalized range [0,1] using f(x)=x(256+x)/(256(1+x)).",
+        "conditions": [
+          {
+            "variable": "camera profile",
+            "operator": "==",
+            "value": "HDR",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "f(x)=x(256+x)/(256(1+x))",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "ProfileDynamicRange, encoding function",
+            "quote": "The encoding function smoothly compresses the overrange domain [0, 16] to a normalized range [0, 1].",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "95",
+            "page_pdf": 95,
+            "locator": "displayed equation",
+            "quote": "\ud835\udc53(\ud835\udc65) = \ud835\udc65(256 + \ud835\udc65)",
+            "quote_kind": "equation"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "HDR && x in [0,16] => f(x) in [0,1]"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "recommendation",
+        "statement": "When both NoiseProfile and BaselineNoise are present, readers should prefer NoiseProfile because it describes noise levels more precisely.",
+        "conditions": [
+          {
+            "variable": "NoiseProfile",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          },
+          {
+            "variable": "BaselineNoise",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "NoiseProfile",
+          "unit": null,
+          "comparator": "prefer"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "60",
+            "page_pdf": 60,
+            "locator": "NoiseProfile description",
+            "quote": "DNG readers should prefer using the NoiseProfile data, since it describes noise levels more precisely than BaselineNoise.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if both_present then reader_input == NoiseProfile"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "recommendation",
+        "statement": "If ProfileGainTableMap2 and ProfileGainTableMap are both present, ProfileGainTableMap2 supersedes ProfileGainTableMap.",
+        "conditions": [
+          {
+            "variable": "ProfileGainTableMap2",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          },
+          {
+            "variable": "ProfileGainTableMap",
+            "operator": "present",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "ProfileGainTableMap2",
+          "unit": null,
+          "comparator": "supersedes"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 88,
+            "locator": "Compatibility with ProfileGainTableMap",
+            "quote": "ProfileGainTableMap2 supersedes ProfileGainTableMap",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if both_present then apply(ProfileGainTableMap2) && ignore(ProfileGainTableMap)"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "threshold",
+        "statement": "JPEG XL compression requires either 1 or 3 image planes.",
+        "conditions": [
+          {
+            "variable": "JPEG XL compression",
+            "operator": "used",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "1 or 3",
+          "unit": null,
+          "comparator": "image-plane count"
+        },
+        "evidence_strength": "normative_requirement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Compression; JPEG XL compression",
+            "quote": "The number of images planes must be either 1 or 3.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "JPEG_XL => planes == 1 || planes == 3"
+      },
+      {
+        "claim_key": "C-016",
+        "claim_type": "threshold",
+        "statement": "The JPEG XL distance value 0.0 denotes lossless compression.",
+        "conditions": [
+          {
+            "variable": "JPEG XL compression",
+            "operator": "used",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "0.0",
+          "unit": null,
+          "comparator": "means lossless compression"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "97",
+            "page_pdf": 97,
+            "locator": "JXLDistance",
+            "quote": "A value of 0.0 means lossless compression",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "JXLDistance == 0.0 => lossless"
+      },
+      {
+        "claim_key": "C-017",
+        "claim_type": "limitation",
+        "statement": "ImageStats values should be treated as approximate when writers compute them from downsampled images.",
+        "conditions": [
+          {
+            "variable": "ImageStats",
+            "operator": "computed_from",
+            "value": "downsampled images",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "approximate",
+          "unit": null,
+          "comparator": "treat as"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 93,
+            "locator": "ImageStats",
+            "quote": "DNG readers should assume the values in this tag are approximate.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "downsampled_source => ImageStats_approximate == true"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000026",
+        "relation": "diagnostic_reference",
+        "rationale": "captures.clipped_ratio measures clipped pixels on a 0-1 scale, which only loosely relates to the saturation-limited maximum useful value of 1.0 in C-001.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the NoiseProfile model N_i(x)=sqrt(S_i x+O_i).",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers NoiseProfile scale S_i or offset O_i positivity constraints.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the photon and readout noise variance decomposition.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the ImageStats sample-list size bounds of 1 to 1024.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the RGB weighted-average image statistic.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the XYZtoCamera matrix construction.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Signature matching selects identity matrices, but no closed-vocabulary id covers calibration signatures.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the ForwardMatrix-based camera-to-XYZ D50 transform.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the n=3 inverse camera-to-XYZ rule.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-011",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers WarpRectilinear2 valid-radius bounds.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the HDR encoding function over [0,16].",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the NoiseProfile versus BaselineNoise reader preference.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers ProfileGainTableMap2 superseding ProfileGainTableMap.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-015",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the JPEG XL plane-count requirement.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-016",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers the JPEG XL distance 0.0 lossless meaning.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-017",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "No closed-vocabulary id covers ImageStats approximation from downsampled images.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-003"
+        ],
+        "rule_sketch": "IF NoiseProfile is present THEN for all i: S_i > 0 AND O_i >= 0",
+        "scope": "Files containing a NoiseProfile tag",
+        "notes": "Taken from the record's C-003 precondition; the record does not state a fail behavior."
+      },
+      {
+        "claim_keys": [
+          "C-005"
+        ],
+        "rule_sketch": "IF ImageStats sample list is present THEN 1 <= M <= 1024",
+        "scope": "ImageStats child tags 2 and 5",
+        "notes": "M is the per-list sample count; the variable is not in the closed vocabulary."
+      },
+      {
+        "claim_keys": [
+          "C-011"
+        ],
+        "rule_sketch": "IF WarpRectilinear2 is present THEN 0.0 <= min_valid_radius < max_valid_radius <= 1.0",
+        "scope": "WarpRectilinear2 opcode parameters",
+        "notes": "Bounds are as stated in the record; no other conditions are given."
+      },
+      {
+        "claim_keys": [
+          "C-015"
+        ],
+        "rule_sketch": "IF JPEG XL compression is used THEN image plane count is 1 or 3",
+        "scope": "JPEG XL compressed image data",
+        "notes": "Stated as a normative requirement in the record."
+      },
+      {
+        "claim_keys": [
+          "C-016"
+        ],
+        "rule_sketch": "IF JPEG XL compression is used AND JXLDistance == 0.0 THEN compression is lossless",
+        "scope": "JXLDistance tag",
+        "notes": "Expert statement in the record; the condition is only the JPEG XL usage plus the distance value."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "imagestats_sample_count_M",
+        "kind": "variable",
+        "unit": "samples",
+        "rationale": "Number of samples per ImageStats list, bounded 1 to 1024 in C-005."
+      },
+      {
+        "name": "jxl_image_plane_count",
+        "kind": "variable",
+        "unit": "planes",
+        "rationale": "Image plane count constrained to 1 or 3 for JPEG XL compression in C-015."
+      },
+      {
+        "name": "warp_min_valid_radius",
+        "kind": "variable",
+        "unit": "normalized_radius",
+        "rationale": "Lower valid-radius bound of WarpRectilinear2 in C-011."
+      },
+      {
+        "name": "warp_max_valid_radius",
+        "kind": "variable",
+        "unit": "normalized_radius",
+        "rationale": "Upper valid-radius bound of WarpRectilinear2 in C-011."
+      },
+      {
+        "name": "noise_profile_scale_S",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "NoiseProfile scale term S_i, required positive in C-003."
+      },
+      {
+        "name": "noise_profile_offset_O",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "NoiseProfile offset term O_i, required non-negative in C-003."
+      },
+      {
+        "name": "jxl_distance",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "JXLDistance tag; 0.0 denotes lossless compression per C-016."
+      },
+      {
+        "name": "dng_version_bytes",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "DNGVersion bytes; the record reports a conflict between 1,7,0,0 and the 1.7.1.0 title."
+      },
+      {
+        "name": "linear_reference_value",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "Normalized linear reference value in 0.0 to 1.0 used throughout C-001 and C-002 processing."
+      }
+    ],
+    "operational_summary": "Source SRC-000036 is a standard describing the Adobe DNG format for storing camera raw data, classified as method and normative requirement. It covers DNG file organization, mapping raw sensor values to linear reference values (black subtraction, rescaling to 0.0-1.0, clipping), mapping camera color space to CIE XYZ with a D50 white point, and the NoiseProfile noise model with parameters S_i and O_i. Numeric thresholds include ImageStats sample counts of 1 to 1024, WarpRectilinear2 valid-radius bounds, and JPEG XL plane counts of 1 or 3. Recorded inconsistencies: the page 97 heading says version 1.7.1.0 while its text says 1.7.0.0, and the DNGVersion bytes 1,7,0,0 conflict with the 1.7.1.0 title. The closed vocabulary covers calibration-pipeline variables with little direct overlap, so most claims link to null targets."
+  }
+}

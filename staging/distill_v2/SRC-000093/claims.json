@@ -1,0 +1,320 @@
+[
+  {
+    "claim_id": "CLM-000001",
+    "local_claim_key": "C-11000",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Defects in image sensors develop continuously over sensor lifetime (number of defects grows approximately linearly with time).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "time",
+          "operator": "increasing",
+          "value": null,
+          "free_text": "derived from historical image collections and temporal growth plots (Figure 2b)"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "number_of_defects(t) \u2248 a\u00b7t + b (linear in time)"
+    },
+    "locator": "p. 3, Section 2 (temporal growth paragraph / Figure 2b)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000002",
+    "local_claim_key": "C-11001",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Defects are randomly distributed over the sensor area; no local defect clusters observed (average defect separation 10 mm on 24mm x 32mm sensors).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "sensor_area",
+          "operator": "equals",
+          "value": "24mm x 32 mm",
+          "free_text": "histogram of defect distances (Figure 2a)"
+        }
+      ],
+      "payload": {
+        "value": 10,
+        "unit": "mm",
+        "comparator": "average"
+      },
+      "predicate_sketch": "defect_positions ~ spatially_random; mean_distance_between_defects = 10 mm"
+    },
+    "locator": "p. 3, Section 2 (spatial distribution paragraph / Figure 2a)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000003",
+    "local_claim_key": "C-11002",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "CCD sensors exhibit a higher collective defect growth rate (5.2 defects/year) than APS sensors (2.2 defects/year) in the tested set.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "sensor_type",
+          "operator": "in",
+          "value": "[CCD, APS]",
+          "free_text": "derived from collective defect growth comparison of 14 tested cameras"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "growth_rate(CCD)=5.2 d/yr; growth_rate(APS)=2.2 d/yr"
+    },
+    "locator": "p. 3, Section 2 (temporal growth paragraph)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000004",
+    "local_claim_key": "C-11003",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Cumulative total of 170 in-field defects were observed across 14 tested cameras.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "camera_count",
+          "operator": "=",
+          "value": 14,
+          "free_text": "summary from Table 1"
+        }
+      ],
+      "payload": {
+        "value": 170,
+        "unit": "count",
+        "comparator": null
+      },
+      "predicate_sketch": "sum_defects_over_cameras(14)=170"
+    },
+    "locator": "p. 3, Table 1 (cumulative total cell)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000005",
+    "local_claim_key": "C-11004",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Both Bayesian accumulation and Maximum Likelihood detection algorithms can identify approximately 80% of defect dates accurately in Monte Carlo simulations.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "simulation",
+          "operator": "Monte Carlo",
+          "value": null,
+          "free_text": "varied exposure, dark current, interpolation"
+        }
+      ],
+      "payload": {
+        "value": 80,
+        "unit": "%",
+        "comparator": "\u2248"
+      },
+      "predicate_sketch": "hit_rate(Bayes,ML) \u2248 80% under reported simulation settings"
+    },
+    "locator": "p. 12, Conclusion paragraph",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000006",
+    "local_claim_key": "C-11005",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Maximum Likelihood detection achieved higher hit rates than Bayes at long exposure (example: 5\u00d75 averaging at 0.5 s: ML 93.00% vs Bayes 83.33%).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "exposure",
+          "operator": "=",
+          "value": "0.5",
+          "free_text": "exposure in seconds; example from Monte Carlo tables using 5\u00d75 ring averaging"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "hit_rate(ML,0.5s,5x5)=93.00%; hit_rate(Bayes,0.5s,5x5)=83.33%"
+    },
+    "locator": "p. 9, Table 3 (Exposure 0.5, 5\u00d75 ring averaging, % Hit cell)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000007",
+    "local_claim_key": "C-11006",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Bayesian detection achieves higher hit rates than Maximum Likelihood in short exposure images (example: at 0.06 s, 5\u00d75 averaging: Bayes 33.33% vs ML much lower).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "exposure",
+          "operator": "=",
+          "value": "0.06",
+          "free_text": "short exposure example from Monte Carlo"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "hit_rate(Bayes,0.06s,5x5)=33.33% > hit_rate(ML,0.06s,overall)\u224810%"
+    },
+    "locator": "p. 9, Table 4 (Exposure 0.06, 5\u00d75 ring averaging, % Hit cell)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000008",
+    "local_claim_key": "C-11007",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Both Bayes and Maximum Likelihood detection schemes are able to detect all hot pixels with dark current magnitude >0.2 /s in simulations.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dark_current",
+          "operator": ">",
+          "value": "0.2",
+          "free_text": "dark current in 1/s, simulation set"
+        }
+      ],
+      "payload": {
+        "value": "0.2",
+        "unit": "1/s",
+        "comparator": "<"
+      },
+      "predicate_sketch": "detectable_if(IDark > 0.2 /s) for both algorithms under reported simulation settings"
+    },
+    "locator": "p. 10, Section 4 (discussion following Tables 5-6)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000009",
+    "local_claim_key": "C-11008",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Applying Bayes detection with 5\u00d75 ring averaging and local-statistics correction to four real cameras (cumulative 35 hot pixels) yields defect growth rates within 3% of visual inspection.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "dataset",
+          "operator": "equals",
+          "value": "4 cameras, cumulative 35 hot pixels",
+          "free_text": "real image datasets; Bayes with 5\u00d75 and local-statistics correction"
+        }
+      ],
+      "payload": {
+        "value": null,
+        "unit": null,
+        "comparator": null
+      },
+      "predicate_sketch": "abs(growth_rate_bayes - growth_rate_visual) <= 3% for tested cameras"
+    },
+    "locator": "p. 11, Section 5 (first paragraph)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000010",
+    "local_claim_key": "C-11009",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "5\u00d75 ring averaging interpolation achieves the best detection accuracy among tested interpolation schemes in simulations.",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "interpolation_scheme",
+          "operator": "in",
+          "value": "[3\u00d73, 5\u00d75, 7\u00d77 ring averaging]",
+          "free_text": "Monte Carlo simulations varying exposure and dark current"
+        }
+      ],
+      "payload": {
+        "value": "5\u00d75",
+        "unit": null,
+        "comparator": "best_of_tested"
+      },
+      "predicate_sketch": "accuracy(5x5) > accuracy(3x3) and accuracy(5x5) > accuracy(7x7) under reported simulations"
+    },
+    "locator": "p. 9, Section 4 (simulation results paragraph)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000011",
+    "local_claim_key": "C-11010",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Specific simulation result: Maximum Likelihood detection % Hit = 93.00% using 5\u00d75 ring averaging at exposure 0.5 s (6MP sensor, 10 simulated hot pixels).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "sensor_model",
+          "operator": "equals",
+          "value": "6MP sensor model with 10 simulated hot pixels",
+          "free_text": "Monte Carlo fixed-exposure experiment"
+        },
+        {
+          "variable": "exposure",
+          "operator": "=",
+          "value": "0.5 s",
+          "free_text": "see Table 3"
+        }
+      ],
+      "payload": {
+        "value": 93.0,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "ML_hit_rate(5x5,0.5s,6MP,10defects)=93.00%"
+    },
+    "locator": "p. 9, Table 3 (Exposure 0.5, 5\u00d75 ring averaging, % Hit cell)",
+    "verification_level": "pending_visual_check"
+  },
+  {
+    "claim_id": "CLM-000012",
+    "local_claim_key": "C-11011",
+    "chunk_id": "CHK-SRC-000093-atomic_claims-en",
+    "claim_kind": "threshold",
+    "canonical_lang": "en",
+    "statement": "Specific simulation result: Bayes detection % Hit = 83.33% using 5\u00d75 ring averaging at exposure 0.5 s (same simulation conditions).",
+    "formal": {
+      "conditions": [
+        {
+          "variable": "exposure",
+          "operator": "=",
+          "value": "0.5 s",
+          "free_text": "see Table 4"
+        }
+      ],
+      "payload": {
+        "value": 83.33,
+        "unit": "%",
+        "comparator": null
+      },
+      "predicate_sketch": "Bayes_hit_rate(5x5,0.5s,6MP,10defects)=83.33%"
+    },
+    "locator": "p. 9, Table 4 (Exposure 0.5, 5\u00d75 ring averaging, % Hit cell)",
+    "verification_level": "pending_visual_check"
+  }
+]

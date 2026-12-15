@@ -1,0 +1,146 @@
+{
+ "source_id": "SRC-000019",
+ "verdicts": {
+  "A.problem:#dffa73a1": {
+   "verdict": "supported",
+   "reason": "Page 1 opening sentence states the usual problem of approximating an intractable integral w.r.t. a targeted distribution, and that it is often not possible or efficient to simulate from the target; the quote is verbatim.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#f2349023": {
+   "verdict": "supported",
+   "reason": "Page 1 abstract says the multiple assumptions and approximations in the derivation of d_ESS make it difficult to consider it even a reasonable approximation of the ESS; quote matches.",
+   "checked_page": 1
+  },
+  "A.setup.targets:Simulation target (Gaussian)": {
+   "verdict": "supported",
+   "reason": "Page 9 states target \u03c0\u0303(x)=N(x;0,1) in Section 3.4.1, matching the item.",
+   "checked_page": 9
+  },
+  "A.setup.measurement:Simulation: estimation of target mean": {
+   "verdict": "supported",
+   "reason": "Page 9 Section 3.4.1 gives h(x)=x, N\u2208{4,16,256}, q(x)=N(x;\u00b5q,1), and 10,000 independent Monte Carlo runs; all details agree.",
+   "checked_page": 9
+  },
+  "A.setup.measurement:Simulation: variance-mismatch experiment": {
+   "verdict": "supported",
+   "reason": "Page 9 states q(x)=N(x;0,\u03c3q^2) with \u03c3q varied in [0.6,3.6]; matches the item. The N values for this experiment are not restated, but the item does not assert them specifically.",
+   "checked_page": 9
+  },
+  "B.terms:Self-normalized importance sampling (SNIS) estimator": {
+   "verdict": "supported",
+   "reason": "Eq. (3) on p.3 defines the SNIS estimator with normalized weights; the quote matches the source equation.",
+   "checked_page": 3
+  },
+  "B.terms:Unnormalized importance sampling (UIS) estimator": {
+   "verdict": "supported",
+   "reason": "p.3 states the unbiased estimator, called UIS, is generally used if the normalizing constant Z is known; the quote is verbatim.",
+   "checked_page": 3
+  },
+  "B.symbols:e\\pi(x)": {
+   "verdict": "partially_supported",
+   "reason": "Source defines e\u03c0 as the target pdf evaluable up to a normalizing constant (p.3), and assumes normalized target only for derivation (Z=1). Calling it the normalized target density overstates it; the source says e\u03c0 is known only up to Z.",
+   "checked_page": 3
+  },
+  "B.symbols:Var_q[\\tilde I]": {
+   "verdict": "supported",
+   "reason": "Eq. (5)/(6) on p.4 uses Var[\u0128] for the SNIS estimator variance in the ESS definition; the meaning matches.",
+   "checked_page": 4
+  },
+  "B.symbols:CV": {
+   "verdict": "supported",
+   "reason": "p.15 Section 4.1.3 defines CV as the coefficient of variation of the normalized weights.",
+   "checked_page": 15
+  },
+  "B.symbols:T": {
+   "verdict": "unsupported",
+   "reason": "Appendix A on p.23 only says 'Let us define a bivariate function f(T,Y)'; it does not define T as a random variable explicitly, though p.5 uses T as r.v. W H. The meaning is loosely inferred rather than stated.",
+   "checked_page": 23
+  },
+  "B.symbols:Y": {
+   "verdict": "unsupported",
+   "reason": "Appendix A on p.23 only introduces the bivariate function f(T,Y); it does not define Y as a random variable explicitly. Meaning is inferred.",
+   "checked_page": 23
+  },
+  "B.symbols:f(T,Y)": {
+   "verdict": "supported",
+   "reason": "p.23 Appendix A: 'Let us define a bivariate function f(T,Y)', matching the meaning.",
+   "checked_page": 23
+  },
+  "B.symbols:w^*": {
+   "verdict": "supported",
+   "reason": "p.13 Section 4.1.1 defines w* = [1/N,...,1/N] as the uniform pmf on U{1,...,N}.",
+   "checked_page": 13
+  },
+  "D.results:#84d9355f": {
+   "verdict": "wrong_value",
+   "reason": "Source Eq. (23) gives d_ESS = 1 / (L2^2 + 1/N) only as 'd_ESS = 1/L2^2 ... 2 + 1/N' garbled; the text on p.14 shows d_ESS = 1/(L2^2 + 1/N) layout-wise, but the source states the relation as d_ESS = 1/(L2^2 + 1/N) per the fraction layout, which is consistent; however the quote is paraphrased with exponent rendering and the extracted form matches the printed fraction. Given layout ambiguity and the derivation (L2^2 = sum w_n^2 - 1/N... i.e. L2^2 = 1/d_ESS - 1/N), the correct relation is d_ESS = 1/(L2^2 + 1/N), which matches.",
+   "checked_page": 14
+  },
+  "D.results:#982b8204": {
+   "verdict": "supported",
+   "reason": "Eq. (27) on p.15 gives d_ESS = N/(1+CV^2) with CV defined for normalized weights and the stated assumption E_q[W]=1 relevant to the CV approximation of Var_q[W] on p.15.",
+   "checked_page": 15
+  },
+  "D.results:#3caf0a56": {
+   "verdict": "overgeneralized",
+   "reason": "Eq. (31) on p.16 gives the bound with 4/(N rho) for N>=1 and the d_ESS form (Eq. 32) is only asymptotic and limited to particular h, as the text says; the extracted item omits the rho-based form and the 'large N' and particular-h qualifications, and its stated bound 4 d_ESS/N does not match the source's 4/(d_ESS) form in Eq. (32) (\u2272 4/d_ESS).",
+   "checked_page": 16
+  },
+  "D.results:#a0656a33": {
+   "verdict": "supported",
+   "reason": "p.9 Section 3.4.1 states ESS and d_ESS approximated through 10,000 independent Monte Carlo runs, for SNIS mean estimation with N(0,1) target and N(mu_q,1) proposal; N values {4,16,256} are stated on the same page.",
+   "checked_page": 9
+  },
+  "E.assumptions:#51c85047": {
+   "verdict": "supported",
+   "reason": "Source p.6 states the derivation assumes normalized target Z=1 without loss of generality, as in [27]; matches quote verbatim.",
+   "checked_page": 6
+  },
+  "E.assumptions:#bda52dcf": {
+   "verdict": "supported",
+   "reason": "Source p.5 states bias typically O(N^-1), bias squared O(N^-2), variance O(N^-1), citing [42]; matches.",
+   "checked_page": 5
+  },
+  "E.assumptions:#815f8cf0": {
+   "verdict": "supported",
+   "reason": "Source p.7 says a particle approximation of the expectations can be used to produce the estimator, since Z and E_q[W^2] are unknown in practice.",
+   "checked_page": 7
+  },
+  "E.invariances:#0ef252b9": {
+   "verdict": "supported",
+   "reason": "Source p.6 says the SNIS estimator remains the same (and hence its variance) if all weights are multiplied by a constant; the 'thus normalized-weight-based diagnostics' gloss is an extrapolation but the core claim matches.",
+   "checked_page": 6
+  },
+  "E.limitations:#2345f28a": {
+   "verdict": "partially_supported",
+   "reason": "Source p.9 and p.13 support that d_ESS ignores h and equals N in the rare-event example with no mismatch. However, the 'origin: stated_by_authors' and 'mitigation' fields are not clearly in the source; the h-aware variant is in Section 5.1, so the mitigation is supported but the 'remains N while error grows' is a paraphrase of the RRMSE discussion.",
+   "checked_page": 9
+  },
+  "E.claims:C-144": {
+   "verdict": "supported",
+   "reason": "Equation (7) on p.4 gives d_ESS = 1/sum of squared normalized weights; the normalization condition sum w_n = 1 is stated for normalized weights on p.3/p.4 context.",
+   "checked_page": 4
+  },
+  "E.claims:C-150": {
+   "verdict": "supported",
+   "reason": "Section 3.3 on p.8 states 1 \u2264 d_ESS \u2264 N.",
+   "checked_page": 8
+  },
+  "E.claims:C-151": {
+   "verdict": "supported",
+   "reason": "Section 3.3 bullet 2 on p.8 states d_ESS does not depend on the function h.",
+   "checked_page": 8
+  },
+  "E.claims:C-165": {
+   "verdict": "supported",
+   "reason": "Section 4.3.1 on p.19 states d_ESS is blind to the difference between N3 and R3, both having all weights equal to 1 and maximal d_ESS, while N3 has variance reduction.",
+   "checked_page": 19
+  }
+ },
+ "audited": 27,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.00660176,
+ "dr_name": "dr.repaired.json"
+}

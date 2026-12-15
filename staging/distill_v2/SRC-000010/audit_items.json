@@ -1,0 +1,231 @@
+{
+ "source_id": "SRC-000010",
+ "verdicts": {
+  "A.problem:#6acdfcc1": {
+   "verdict": "supported",
+   "reason": "Intro on p.1 states only 8-bit sRGB JPEGs available in some workflows, poses challenge due to non-linear encoding and information loss from in-camera processing; quote is verbatim. Mixed lighting is covered by the illumination constraint on the same page.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#6e75d20b": {
+   "verdict": "supported",
+   "reason": "Quote appears verbatim on p.2 under Adaptive Weighted Least-Squares Formulation, stating the hypothesis that weighting patches improves fit with noisy real-world data.",
+   "checked_page": 2
+  },
+  "A.setup.targets:Passport Mini ColorCheckers": {
+   "verdict": "partially_supported",
+   "reason": "The quote on p.1 is verbatim: dataset of approximately 300 images each containing two Passport Mini ColorCheckers. But the item's details say 'used for validation' while the source says the dataset was for development/validation with a 38/13 split; the 300-image figure is an approximation and the item lacks that context. Details are loosely framed.",
+   "checked_page": 1
+  },
+  "A.setup.illumination:Uncontrolled outdoor illumination": {
+   "verdict": "supported",
+   "reason": "p.1 Illumination constraint states outdoor agricultural images feature extreme local lighting variations such as direct sunlight and deep shadows within the same frame; quote is verbatim.",
+   "checked_page": 1
+  },
+  "B.terms:Leave-One-Out Cross-Validation (LOOCV)": {
+   "verdict": "supported",
+   "reason": "The definition quote appears verbatim in the Introduction on this page, and the term is expanded there as the framework used for the method.",
+   "checked_page": 1
+  },
+  "B.terms:Tikhonov regularization": {
+   "verdict": "supported",
+   "reason": "The quote appears verbatim in the Adaptive Weighted Least-Squares Formulation section, where \u03bbI is described as the Tikhonov regularization term.",
+   "checked_page": 3
+  },
+  "B.symbols:X": {
+   "verdict": "supported",
+   "reason": "Source defines X as the N \u00d7 k design matrix of input sRGB values expanded into polynomial features; the quote is verbatim.",
+   "checked_page": 3
+  },
+  "B.symbols:Y": {
+   "verdict": "supported",
+   "reason": "Source defines Y as the N \u00d73 matrix of reference sRGB values for the N patches; the quote is verbatim.",
+   "checked_page": 3
+  },
+  "B.symbols:W": {
+   "verdict": "supported",
+   "reason": "Source defines W as the N \u00d7N diagonal matrix of patch weights; the quote is verbatim.",
+   "checked_page": 3
+  },
+  "B.symbols:\\lambda": {
+   "verdict": "supported",
+   "reason": "The source calls \u03bbI the Tikhonov regularization term and names \u03bb the regularization parameter in the hyperparameter list on the same page.",
+   "checked_page": 3
+  },
+  "B.symbols:I": {
+   "verdict": "supported",
+   "reason": "Source states I is the identity matrix in the \u03bbI sentence.",
+   "checked_page": 3
+  },
+  "B.symbols:d": {
+   "verdict": "supported",
+   "reason": "Source states d is the value of the input feature (e.g., color distance); the quote is verbatim in the Patch Weighting section.",
+   "checked_page": 3
+  },
+  "B.symbols:p": {
+   "verdict": "supported",
+   "reason": "Source states p is a tunable hyperparameter controlling the scale or rate of the function; the quote is verbatim.",
+   "checked_page": 3
+  },
+  "C.procedures:Adaptive Per-Patch Weighted Regression": {
+   "verdict": "supported",
+   "reason": "Steps match the source: sRGB normalization to [0,1] (p.2), LOOCV with a model trained on the remaining 23 patches (p.1 Introduction), and the weighted least-squares formula M = (X^T W X + \u03bbI)^-1 X^T W Y (Eq. 1, p.2). The procedure's purpose is consistent with the paper's stated contribution.",
+   "checked_page": 1
+  },
+  "C.parameters:Polynomial Degree": {
+   "verdict": "supported",
+   "reason": "Table 1 lists Polynomial Degree 1 (Linear) for the final optimized configuration, and the text confirms a degree-1 model was best.",
+   "checked_page": 3
+  },
+  "C.parameters:Regularization (lambda)": {
+   "verdict": "supported",
+   "reason": "Table 1 lists Regularization (\u03bb) 0.0001.",
+   "checked_page": 3
+  },
+  "C.parameters:RGB Weight Function Rate (p)": {
+   "verdict": "supported",
+   "reason": "Table 1 lists RGB Weight Function Exp. Decay (rate p = 10.0).",
+   "checked_page": 3
+  },
+  "C.parameters:LAB Weight Function Scale (p)": {
+   "verdict": "supported",
+   "reason": "Table 1 lists LAB Weight Function Inverse (scale p = 9.0).",
+   "checked_page": 3
+  },
+  "C.acceptance_criteria:#f4cf0749": {
+   "verdict": "supported",
+   "reason": "Text states that on the unseen test set (13 images) the mean \u0394E00 fell from 11.23 to 3.79. The threshold is correctly taken as the reported value.",
+   "checked_page": 3
+  },
+  "C.acceptance_criteria:#12351b69": {
+   "verdict": "supported",
+   "reason": "Text states the mean RGB error dropped from 0.24 to 0.07 on the unseen test set; Table 2 agrees (0.07 after weighting on test).",
+   "checked_page": 3
+  },
+  "D.results:#6c398a0a": {
+   "verdict": "supported",
+   "reason": "Table 2 Train Set Mean \u0394E Before is 13.36, matching the item value and locator.",
+   "checked_page": 3
+  },
+  "D.results:#e2fe43e2": {
+   "verdict": "partially_supported",
+   "reason": "Value 5.79 matches Table 2 Train Set After (Unweighted), but the source does not state that these train-set values were computed under cross-validation; the protocol label is not supported by the text.",
+   "checked_page": 3
+  },
+  "D.results:#0aca5c6d": {
+   "verdict": "partially_supported",
+   "reason": "Value 3.87 matches Table 2 Train Set After (Weighted), but the source does not state that these train-set values were computed under cross-validation; the protocol label is not supported by the text.",
+   "checked_page": 3
+  },
+  "D.results:#613625dc": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set Mean \u0394E Before is 11.23, consistent with the text and the abstract.",
+   "checked_page": 3
+  },
+  "D.results:#c828543d": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set After (Unweighted) is 5.60.",
+   "checked_page": 3
+  },
+  "D.results:#07b6818f": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set After (Weighted) is 3.79, matching the text.",
+   "checked_page": 3
+  },
+  "D.results:#96c59d24": {
+   "verdict": "supported",
+   "reason": "Table 2 Train Set Mean RGB Error Before is 0.27.",
+   "checked_page": 3
+  },
+  "D.results:#77b3d05d": {
+   "verdict": "partially_supported",
+   "reason": "Value 0.11 matches Table 2 Train Set After (Unweighted), but the cross_validation protocol label for the train set is not stated in the source.",
+   "checked_page": 3
+  },
+  "D.results:#e7cf0a52": {
+   "verdict": "partially_supported",
+   "reason": "Value 0.07 matches Table 2 Train Set After (Weighted), but the cross_validation protocol label for the train set is not stated in the source.",
+   "checked_page": 3
+  },
+  "D.results:#23cb239b": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set Mean RGB Error Before is 0.24, matching the text.",
+   "checked_page": 3
+  },
+  "D.results:#eaa54d5a": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set After (Unweighted) RGB error is 0.10.",
+   "checked_page": 3
+  },
+  "D.results:#72ba69d4": {
+   "verdict": "supported",
+   "reason": "Table 2 Test Set After (Weighted) RGB error is 0.07.",
+   "checked_page": 3
+  },
+  "D.comparisons:#33b7c150": {
+   "verdict": "supported",
+   "reason": "Text states the best-performing model was not a higher-order RPCC but a degree-1 model, supporting the comparison outcome.",
+   "checked_page": 3
+  },
+  "D.comparisons:#46f07d42": {
+   "verdict": "supported",
+   "reason": "Text states the weighting scheme provided approximately 32% additional improvement over the unweighted baseline.",
+   "checked_page": 3
+  },
+  "E.assumptions:#6b1e8345": {
+   "verdict": "supported",
+   "reason": "Quote is verbatim in the Introduction on p.1 and matches the statement.",
+   "checked_page": 1
+  },
+  "E.assumptions:#d888b1ad": {
+   "verdict": "supported",
+   "reason": "Verbatim quote on p.3 describes Tikhonov regularization adding a positive value to the diagonal of X^T W X, as stated.",
+   "checked_page": 3
+  },
+  "E.limitations:#01c5cab9": {
+   "verdict": "supported",
+   "reason": "Intro on p.1 states a single global correction becomes insufficient for mixed-light scenarios such as sunlight and deep shadow; the detection signal (two-checker gap) appears on p.4.",
+   "checked_page": 1
+  },
+  "E.limitations:#839667bc": {
+   "verdict": "supported",
+   "reason": "Verbatim quote on p.3 reports slight error increases for bluish-green, yellow-green and reddish-tone patches after weighting.",
+   "checked_page": 3
+  },
+  "E.limitations:#1e60ba4d": {
+   "verdict": "supported",
+   "reason": "Verbatim quote on p.5 Discussion states lack of pixel-wise ground truth and JPEG-only constraint make supervised training impractical.",
+   "checked_page": 5
+  },
+  "E.claims:C-001": {
+   "verdict": "supported",
+   "reason": "p.3 states mean \u0394E00 on the unseen test set fell from 11.23 to 3.79; Table 2 agrees.",
+   "checked_page": 3
+  },
+  "E.claims:C-002": {
+   "verdict": "supported",
+   "reason": "p.3 states mean RGB error dropped from 0.24 to 0.07 on the test set; Table 2 test column agrees.",
+   "checked_page": 3
+  },
+  "E.claims:C-003": {
+   "verdict": "supported",
+   "reason": "p.3 states about 32% additional improvement over the unweighted baseline, consistent across datasets; Table 2 gives about 32% (test: 5.60 to 3.79) and 33% (train).",
+   "checked_page": 3
+  },
+  "E.claims:C-004": {
+   "verdict": "supported",
+   "reason": "p.4 quote verbatim: 72.3% effective on source checker, dropped to 58.3% on second; consistent with 14.41\u21923.99 and 15.29\u21926.38.",
+   "checked_page": 4
+  },
+  "E.claims:C-005": {
+   "verdict": "supported",
+   "reason": "p.3 states the best-performing model was a degree-1 model rather than a higher-order RPCC, for the sRGB-to-sRGB task.",
+   "checked_page": 3
+  }
+ },
+ "audited": 44,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.00622029,
+ "dr_name": "dr.json"
+}

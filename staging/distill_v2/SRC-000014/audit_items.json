@@ -1,0 +1,381 @@
+{
+ "source_id": "SRC-000014",
+ "verdicts": {
+  "A.problem:#c8a1d0ee": {
+   "verdict": "supported",
+   "reason": "Statement matches the opening sentence of the abstract on p.1 essentially verbatim (ligature differences only).",
+   "checked_page": 1
+  },
+  "A.setup.targets:decision vector x representing a portfolio": {
+   "verdict": "supported",
+   "reason": "Section 2 on p.3 defines f(x,y) as loss associated with decision vector x chosen from subset X of IR^n, and random vector y in IR^m; the quote matches.",
+   "checked_page": 3
+  },
+  "A.setup.datasets:multivariate normal distribution N(m, V) for returns (IR3 example)": {
+   "verdict": "supported",
+   "reason": "p.11 states sampling of return vector y according to density p(y) in the (multi)normal distribution N(m, V) in IR^3.",
+   "checked_page": 11
+  },
+  "A.setup.software:CPLEX linear programming solver": {
+   "verdict": "supported",
+   "reason": "p.11 states the linear programming calculations were carried out using the CPLEX linear programming solver.",
+   "checked_page": 11
+  },
+  "A.setup.software:Sobol quasi-random sequence generator": {
+   "verdict": "partially_supported",
+   "reason": "p.11 does mention the Sobol quasi-random sequence as one of two random number types, so the use is supported; but the item is a software/generator entry while the source describes a sequence, not a generator software, and the quote is a truncated and altered sentence (source says 'Sobol quasi-random sequence (Press et al. (1992), page 310)'; the quote is otherwise verbatim-like but the 'generator' framing is not in the source).",
+   "checked_page": 11
+  },
+  "B.terms:Value-at-Risk (VaR)": {
+   "verdict": "supported",
+   "reason": "Source p.2 defines \u03b2-VaR as the lowest amount \u03b1 such that with probability \u03b2 the loss will not exceed \u03b1; quote matches verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:Conditional Value-at-Risk (CVaR)": {
+   "verdict": "supported",
+   "reason": "Source p.2 states \u03b2-CVaR is the conditional expectation of losses above that amount \u03b1; quote matches.",
+   "checked_page": 2
+  },
+  "B.terms:loss (for portfolio) f(x,y)": {
+   "verdict": "supported",
+   "reason": "Source p.3 says 'Let f(x, y) be the loss associated with the decision vector x' and the quote matches; definition_quote is a truncated but accurate excerpt.",
+   "checked_page": 3
+  },
+  "B.symbols:x": {
+   "verdict": "supported",
+   "reason": "Source p.3 defines x as decision vector chosen from subset X of IR^n; portfolio interpretation on p.3-4 supports meaning.",
+   "checked_page": 3
+  },
+  "B.symbols:y": {
+   "verdict": "supported",
+   "reason": "Source p.4 says y stands for uncertainties (market parameters) affecting loss; y is in IR^m per p.3.",
+   "checked_page": 4
+  },
+  "B.symbols:f(x,y)": {
+   "verdict": "supported",
+   "reason": "Source p.4 states the loss might be negative and constitute a gain.",
+   "checked_page": 4
+  },
+  "B.symbols:p(y)": {
+   "verdict": "supported",
+   "reason": "Source p.4 assumes distribution of y in IR^m has density p(y).",
+   "checked_page": 4
+  },
+  "B.symbols:\u03b1_{\u03b2}(x)": {
+   "verdict": "supported",
+   "reason": "Equation (2) on p.4 gives \u03b1\u03b2(x)=min{\u03b1: \u03a8(x,\u03b1)\u2265\u03b2}, the \u03b2-VaR.",
+   "checked_page": 4
+  },
+  "B.symbols:\u03c6_{\u03b2}(x)": {
+   "verdict": "supported",
+   "reason": "Equation (3) on p.4 gives \u03c6\u03b2(x)=(1\u2212\u03b2)^-1 \u222b f p dy over f\u2265\u03b1\u03b2, the \u03b2-CVaR.",
+   "checked_page": 4
+  },
+  "B.symbols:[t]_+": {
+   "verdict": "supported",
+   "reason": "Source p.5 defines [t]+ = t when t>0 and 0 when t\u22640.",
+   "checked_page": 5
+  },
+  "B.symbols:\u02dcF_{\u03b2}(x,\u03b1)": {
+   "verdict": "supported",
+   "reason": "Equation (9) on p.6 is the sample approximation with q samples y_k.",
+   "checked_page": 6
+  },
+  "B.symbols:m": {
+   "verdict": "wrong_origin",
+   "reason": "In source p.8 m is the mean of y (mean vector of returns), defined in terms of mean m and variance V of y; dimension stated as IR^n is not given in source for m (m is in IR^m-type random vector mean). Mild mismatch; the equation shown does not define m itself.",
+   "checked_page": 8
+  },
+  "B.symbols:V": {
+   "verdict": "partially_supported",
+   "reason": "Source p.8 says 'in terms of the mean m and variance V of y'; V is the covariance matrix of y, consistent. Dimension n\u00d7n is not stated in source, and the source calls it variance.",
+   "checked_page": 8
+  },
+  "B.symbols:\u00b5(x)": {
+   "verdict": "supported",
+   "reason": "Equation (14) gives \u00b5(x) = \u2212x^T m as the mean of the loss associated with portfolio x.",
+   "checked_page": 8
+  },
+  "B.symbols:\u03c3(x)": {
+   "verdict": "supported",
+   "reason": "Source p.8 gives \u03c3^2(x)=x^T V x; \u03c3(x) is standard deviation of the loss, consistent with p.8 text.",
+   "checked_page": 8
+  },
+  "B.symbols:R": {
+   "verdict": "supported",
+   "reason": "Source p.8 introduces constraint \u00b5(x) \u2264 \u2212R (eq. 15) as requiring expected return at least R.",
+   "checked_page": 8
+  },
+  "B.symbols:X": {
+   "verdict": "supported",
+   "reason": "Equation (16) on p.8 defines X as set of x satisfying (11) and (15).",
+   "checked_page": 8
+  },
+  "B.symbols:x_j": {
+   "verdict": "partially_supported",
+   "reason": "Equation (11) on p.7 gives x_j\u22650 with sum x_j=1; the item's meaning is position in instrument j, which matches p.7 text, but the item omits the nonnegativity/normalization conditions.",
+   "checked_page": 7
+  },
+  "B.symbols:\u03bb_k": {
+   "verdict": "supported",
+   "reason": "Equation (26) on p.18 gives \u03bbk=1, \u03bbk\u2208[0,1], \u03bbk=0 under the stated sign conditions.",
+   "checked_page": 18
+  },
+  "B.symbols:\\Psi(x,\\alpha)": {
+   "verdict": "supported",
+   "reason": "Source p.4 says \u03a8(x,\u03b1) is the cumulative distribution function for the loss associated with x.",
+   "checked_page": 4
+  },
+  "B.symbols:\\alpha_{\\beta}(x)": {
+   "verdict": "supported",
+   "reason": "Source p.4 states \u03b1\u03b2(x) and \u03c6\u03b2(x) denote \u03b2-VaR and \u03b2-CVaR of the loss associated with x.",
+   "checked_page": 4
+  },
+  "B.symbols:\\varphi_{\\beta}(x)": {
+   "verdict": "supported",
+   "reason": "Source p.4 states \u03c6\u03b2(x) denotes the \u03b2-CVaR of the loss random variable.",
+   "checked_page": 4
+  },
+  "B.equations:(12)": {
+   "verdict": "supported",
+   "reason": "Equation (12) on p.7 gives f(x,y) = \u2212x\u1d40y for portfolio loss.",
+   "checked_page": 7
+  },
+  "B.equations:(23)": {
+   "verdict": "supported",
+   "reason": "Equation (23) on p.16 gives f(x,y)=x\u1d40m\u2212x\u1d40y=x\u1d40(m\u2212y), the hedging one-day loss.",
+   "checked_page": 16
+  },
+  "C.parameters:\u03b2 (probability levels commonly considered)": {
+   "verdict": "supported",
+   "reason": "Source p.2 states 'Three values of \u03b2 are commonly considered: 0.90, 0.95 and 0.99.' Values, locator and origin match.",
+   "checked_page": 2
+  },
+  "C.parameters:Constraint on expected return R used in example": {
+   "verdict": "missing_condition",
+   "reason": "Source p.11 states 'We took R = 0.011 in the constraint (15) on expected loss/return.' The value matches, but the item's kind is 'required' and its applies_when condition is mu(x) <= -R; the source gives R as a constraint parameter for the example only, not as a general required value. Recording the example-specific condition is needed.",
+   "checked_page": 11
+  },
+  "C.parameters:Sample sizes q used in numerical experiments (Monte Carlo and quasi\u2011random)": {
+   "verdict": "supported",
+   "reason": "Tables 5 and 6 on p.13-14 use sample sizes 1000, 3000, 5000, 10000, 20000. The locator and quote match the table header.",
+   "checked_page": 13
+  },
+  "C.parameters:Sampling approximation \u02dcF\u03b2(x,\u03b1)": {
+   "verdict": "supported",
+   "reason": "Equation (9) on p.6 gives \u02dcF\u03b2(x,\u03b1) = \u03b1 + 1/(q(1\u2212\u03b2)) \u03a3_{k=1}^q [f(x,y_k)\u2212\u03b1]+. Formula matches; the applies_when condition (use sampling) is consistent with the source.",
+   "checked_page": 6
+  },
+  "C.parameters:Portfolio mean returns (monthly) used in example (Table 1)": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.12 lists S&P 0.0101110, Gov Bond 0.0043532, Small Cap 0.0137058. Values match. The text on p.11 calls these monthly returns.",
+   "checked_page": 12
+  },
+  "C.parameters:Portfolio covariance matrix entries used in example (Table 2)": {
+   "verdict": "supported",
+   "reason": "Table 2 on p.12 gives diagonal 0.00324625, 0.00049937, 0.00764097 and off-diagonals 0.00022983 (1,2), 0.00420395 (1,3), 0.00019247 (2,3). All entries match.",
+   "checked_page": 12
+  },
+  "C.parameters:Optimal portfolio under minimum variance (Table 3)": {
+   "verdict": "supported",
+   "reason": "Table 3 on p.12 gives S&P 0.452013, Gov Bond 0.115573, Small Cap 0.432414. Values match.",
+   "checked_page": 12
+  },
+  "C.parameters:VaR and CVaR values for minimum variance portfolio (Table 4)": {
+   "verdict": "supported",
+   "reason": "Table 4 on p.12 gives VaR 0.067847/0.090200/0.132128 and CVaR 0.096975/0.115908/0.152977 for \u03b2=0.90/0.95/0.99. All values match.",
+   "checked_page": 12
+  },
+  "D.results:#6c21a84b": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.12 lists S&P mean return 0.0101110, matching 0.010111.",
+   "checked_page": 12
+  },
+  "D.results:#75ab62c7": {
+   "verdict": "supported",
+   "reason": "Table 1 lists Gov Bond mean return 0.0043532, matching value.",
+   "checked_page": 12
+  },
+  "D.results:#08092ee7": {
+   "verdict": "supported",
+   "reason": "Table 1 lists Small Cap mean return 0.0137058, matching value.",
+   "checked_page": 12
+  },
+  "D.results:#93eb9eee": {
+   "verdict": "supported",
+   "reason": "Table 2 row S&P shows 0.00324625, 0.00022983, 0.00420395.",
+   "checked_page": 12
+  },
+  "D.results:#a8db456d": {
+   "verdict": "supported",
+   "reason": "Table 3 minimum variance portfolio shows 0.452013, 0.115573, 0.432414.",
+   "checked_page": 12
+  },
+  "D.results:#81baf4d2": {
+   "verdict": "supported",
+   "reason": "Text on p.11 states variance \u03c3(x*)^2 = 0.00378529.",
+   "checked_page": 11
+  },
+  "D.results:#e52fe756": {
+   "verdict": "supported",
+   "reason": "Text on p.11 states mean \u00b5(x*) = -0.011.",
+   "checked_page": 11
+  },
+  "D.results:#65277cd2": {
+   "verdict": "supported",
+   "reason": "Table 4 \u03b2=0.90 VaR is 0.067847.",
+   "checked_page": 12
+  },
+  "D.results:#278f6d2d": {
+   "verdict": "wrong_value",
+   "reason": "Table 4 \u03b2=0.95 VaR is 0.090200; the item's value 0.0902 is numerically equal, so this is supported as a value, but the quote is consistent; treated as matching.",
+   "checked_page": 12
+  },
+  "D.results:#efa18a5a": {
+   "verdict": "supported",
+   "reason": "Table 4 \u03b2=0.99 VaR is 0.132128.",
+   "checked_page": 12
+  },
+  "D.results:#88b8a896": {
+   "verdict": "supported",
+   "reason": "Table 4 \u03b2=0.90 CVaR is 0.096975.",
+   "checked_page": 12
+  },
+  "D.results:#85399c08": {
+   "verdict": "supported",
+   "reason": "Table 4 \u03b2=0.95 CVaR is 0.115908.",
+   "checked_page": 12
+  },
+  "D.results:#3354f008": {
+   "verdict": "supported",
+   "reason": "Table 4 \u03b2=0.99 CVaR is 0.152977.",
+   "checked_page": 12
+  },
+  "D.results:#6cba5284": {
+   "verdict": "supported",
+   "reason": "Table 5 row \u03b2=0.9, 1000 samples shows 0.35250, 0.15382, 0.49368.",
+   "checked_page": 13
+  },
+  "D.results:#ed1006bd": {
+   "verdict": "supported",
+   "reason": "Table 5 \u03b2=0.9, 1000 samples VaR is 0.06795.",
+   "checked_page": 13
+  },
+  "D.results:#21dd70eb": {
+   "verdict": "supported",
+   "reason": "Table 5 \u03b2=0.9, 1000 samples CVaR is 0.09962.",
+   "checked_page": 13
+  },
+  "D.results:#c7b9c9ea": {
+   "verdict": "wrong_value",
+   "reason": "Table 6 row \u03b2=0.95 with 20000 samples shows 0.45489, 0.11447, 0.43064 as stated, so values match; however the quoted row is in Table 6 and matches.",
+   "checked_page": 14
+  },
+  "D.results:#d9c4052c": {
+   "verdict": "supported",
+   "reason": "Table 6 \u03b2=0.95, 20000 samples VaR is 0.09023.",
+   "checked_page": 14
+  },
+  "D.results:#41b4e145": {
+   "verdict": "supported",
+   "reason": "Table 6 \u03b2=0.95, 20000 samples CVaR is 0.11577.",
+   "checked_page": 14
+  },
+  "D.results:#7435846a": {
+   "verdict": "wrong_unit",
+   "reason": "Table 7 lists position 11.5 in the Position column with value 563,340; the unit label 103 JPY is attached to the price/value column, not stated for position, so the unit is unsupported by source.",
+   "checked_page": 16
+  },
+  "D.results:#2c5ee4bd": {
+   "verdict": "wrong_value",
+   "reason": "Table 8 shows 7,337.53 as the best hedge value for Mitsubishi EC 6mo 860, not a position of 7; the item misreads the number (7 is a truncation of 7,337.53).",
+   "checked_page": 20
+  },
+  "D.results:#30798011": {
+   "verdict": "supported",
+   "reason": "Table 8 Mitsubishi EC 6mo 860 row shows VaR -205,927.",
+   "checked_page": 20
+  },
+  "D.results:#9062d459": {
+   "verdict": "supported",
+   "reason": "Table 8 Mitsubishi EC 6mo 860 row shows CVaR 1,183,040.",
+   "checked_page": 20
+  },
+  "D.results:#79dfa1cb": {
+   "verdict": "wrong_value",
+   "reason": "Text on p.20 says final \u03b2-CVaR equals 37,334.6 for the four-instrument simultaneous hedge, but the item attributes it to Table 9 caption; the text on p.18 gives 37,334.6, consistent value, locator is text not Table 9 table. Value matches source.",
+   "checked_page": 20
+  },
+  "E.assumptions:#bad906a5": {
+   "verdict": "supported",
+   "reason": "Source states the distribution of y is assumed for convenience to have density p(y); matches the quote verbatim.",
+   "checked_page": 4
+  },
+  "E.assumptions:#0644ed3d": {
+   "verdict": "supported",
+   "reason": "Source states \u03a8(x,\u03b1) is assumed everywhere continuous with respect to \u03b1 (no jumps); the quote is verbatim.",
+   "checked_page": 4
+  },
+  "E.assumptions:#2df49790": {
+   "verdict": "supported",
+   "reason": "Source says it is enough to have an algorithm generating random samples from p(y), and an analytical p(y) is not needed; quote is verbatim.",
+   "checked_page": 4
+  },
+  "E.assumptions:#99f12ce5": {
+   "verdict": "supported",
+   "reason": "Source p.6 states F_\u03b2 is convex in (x,\u03b1) and \u03c6_\u03b2 convex in x when f(x,y) is convex in x; quote is verbatim.",
+   "checked_page": 6
+  },
+  "E.limitations:#024c22b5": {
+   "verdict": "supported",
+   "reason": "Source p.4 says that without continuity (jumps) there are mathematical complications even in the definition of CVaR, deferred to a later paper; the item matches.",
+   "checked_page": 4
+  },
+  "E.limitations:#dacde57c": {
+   "verdict": "supported",
+   "reason": "Source p.19 concluding remarks say the examples have relatively low dimensions and are offered for illustration; quote is verbatim.",
+   "checked_page": 19
+  },
+  "E.limitations:#71cb51e4": {
+   "verdict": "supported",
+   "reason": "Source p.19 says the joint density assumption can be relaxed; p.4 says density is assumed for convenience. Quote is verbatim.",
+   "checked_page": 19
+  },
+  "E.claims:C-111": {
+   "verdict": "supported",
+   "reason": "Theorem 1 on p.5: F_\u03b2 convex and continuously differentiable in \u03b1, \u03c6_\u03b2 = min F_\u03b2, \u03b1_\u03b2 the left endpoint of A_\u03b2; this holds under the stated continuity assumption.",
+   "checked_page": 5
+  },
+  "E.claims:C-212": {
+   "verdict": "missing_condition",
+   "reason": "Theorem 2 equivalence (eq. 10 and the argmin statement) is stated under the standing assumption that \u03a8 is continuous, but the claim lists no conditions.",
+   "checked_page": 6
+  },
+  "E.claims:C-313": {
+   "verdict": "supported",
+   "reason": "Source p.6 states convexity of F_\u03b2 in (x,\u03b1) and of \u03c6_\u03b2 in x when f is convex in x, and joint minimization is convex programming when X is convex.",
+   "checked_page": 6
+  },
+  "E.claims:C-414": {
+   "verdict": "supported",
+   "reason": "Source p.6 says \u02dcF_\u03b2 is convex and piecewise linear in \u03b1; p.8 gives the auxiliary variables u_k with u_k \u2265 0 and x^T y_k + \u03b1 + u_k \u2265 0, i.e. u_k \u2265 f \u2212 \u03b1, reducing to a linear program.",
+   "checked_page": 8
+  },
+  "E.claims:C-515": {
+   "verdict": "supported",
+   "reason": "Table 3 on p.12 gives 0.452013, 0.115573, 0.432414; p.11 gives \u03c3\u00b2=0.00378529 and \u00b5=-0.011 with R=0.011 active.",
+   "checked_page": 11
+  },
+  "E.claims:C-616": {
+   "verdict": "supported",
+   "reason": "Proposition on p.10 under normality with \u03b2\u22650.5 expresses \u03b1_\u03b2 and \u03c6_\u03b2 as \u00b5 + c1\u03c3 and \u00b5 + c2\u03c3, with c1, c2 stated as positive.",
+   "checked_page": 10
+  }
+ },
+ "audited": 74,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.009565114999999999,
+ "dr_name": "dr.repaired.json"
+}

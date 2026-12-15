@@ -32,6 +32,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--release-id", required=True)
     ap.add_argument("--only-gate1-passed", action="store_true")
     ap.add_argument("--source", action="append", dest="sources", help="Restrict to this SRC id")
+    ap.add_argument(
+        "--claim-policy",
+        choices=("audited", "all"),
+        default="audited",
+        help="audited (default): only claims kept by Gate 2; all: every extracted claim",
+    )
     ap.add_argument("--dry-run", action="store_true", help="Do not write the registry or bundle")
     args = ap.parse_args(argv)
 
@@ -44,12 +50,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         release_id=args.release_id,
         only_gate1_passed=args.only_gate1_passed,
         source_ids=args.sources,
+        claim_policy=args.claim_policy,
     )
     issues = validate_release_bundle(bundle, schemas_dir=REPO_ROOT / "schemas")
     print(
         f"sources={len(rep.sources_ingested)} skipped={len(rep.sources_skipped)} "
         f"documents={rep.documents} chunks={rep.chunks} claims={rep.claims} "
-        f"dropped_claims={rep.claims_dropped} gate1_failed_sources={rep.gate1_failed_sources}"
+        f"dropped_claims={rep.claims_dropped} excluded={rep.claims_excluded} "
+        f"gate1_failed_sources={rep.gate1_failed_sources}"
     )
     for sid, why in sorted(rep.sources_skipped.items())[:10]:
         print(f"  skipped {sid}: {why}")

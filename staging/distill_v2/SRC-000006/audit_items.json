@@ -1,0 +1,891 @@
+{
+ "source_id": "SRC-000006",
+ "verdicts": {
+  "A.problem:#9d9dc15e": {
+   "verdict": "supported",
+   "reason": "The quoted sentence appears verbatim in the Introduction and supports the statement that unknown irradiance variation makes the true XYZ values misrepresent the scene.",
+   "checked_page": 2
+  },
+  "A.hypothesis:#fb11dc64": {
+   "verdict": "supported",
+   "reason": "The Discussion and Conclusion states that the proposed methods deliver precisely the same calibration accuracy whether or not the irradiance varies; the quote is verbatim.",
+   "checked_page": 8
+  },
+  "A.setup.devices:Point Grey Research Grasshopper GRAS-20S4C camera": {
+   "verdict": "supported",
+   "reason": "The Experiments Using Captured Images section states the camera used was the Point Grey Research Grasshopper GRAS-20S4C, and it was used for captured-image calibration.",
+   "checked_page": 5
+  },
+  "A.setup.targets:X-Rite Digital ColorChecker SG": {
+   "verdict": "supported",
+   "reason": "The source states 96 interior patches remain after excluding the achromatic border and that ten patches were removed, leaving n=86 (rendered as 'n586' by OCR).",
+   "checked_page": 5
+  },
+  "A.setup.illumination:Macbeth Judge II light booth": {
+   "verdict": "supported",
+   "reason": "The source says the color checker image was taken inside the Macbeth Judge II light booth.",
+   "checked_page": 5
+  },
+  "A.setup.illumination:D65 light source simulator": {
+   "verdict": "supported",
+   "reason": "The captured-image setup uses the D65 light source simulator, and the white point (95.5, 100.0, 99.8) is stated for it on p.543.",
+   "checked_page": 4
+  },
+  "A.setup.illumination:Nonuniform irradiance field": {
+   "verdict": "supported",
+   "reason": "The source gives the ratio of maximum to minimum R+G+B across the color checker as 1.5 (OCR 'R1G1B').",
+   "checked_page": 5
+  },
+  "A.setup.illumination:Synthesized irradiance variation": {
+   "verdict": "supported",
+   "reason": "The source gives the ratio of largest to smallest intensity as 2.5 = max{a_i}, matching the item; the '5' is an OCR rendering of '='.",
+   "checked_page": 7
+  },
+  "A.setup.measurement:PR-650 SpectraScan Colorimeter": {
+   "verdict": "supported",
+   "reason": "The source states the light booth illuminant SPD was measured with a PR-650 SpectraScan Colorimeter.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:Patch reflectance spectra": {
+   "verdict": "supported",
+   "reason": "The source states the reflectance spectrum of each patch was measured in a previous experiment and used to compute the XYZ values.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:RGB image acquisition and averaging": {
+   "verdict": "supported",
+   "reason": "Both quotes are verbatim: several RAW linear images were captured and averaged, and RGB values across each patch were averaged to reduce noise.",
+   "checked_page": 5
+  },
+  "A.setup.datasets:Captured-image calibration dataset": {
+   "verdict": "supported",
+   "reason": "The source describes 96 interior patches, removal of dark patches with X+Y+Z<25 (OCR 'X1Y1Z'), and both the nonuniform original and the irradiance-corrected image.",
+   "checked_page": 5
+  },
+  "A.setup.datasets:Synthesized-image calibration dataset": {
+   "verdict": "supported",
+   "reason": "The source states the 96 interior patches were synthesized from the measured D65 SPD and camera sensitivity curves, the same 10 dark patches were excluded (n=86), and nonuniform values were made by scaling with a_i.",
+   "checked_page": 7
+  },
+  "A.setup.datasets:Calibration and testing split for captured images": {
+   "verdict": "supported",
+   "reason": "The source states that matrices were computed from the irradiance-adjusted ground-truth image and that residual error was computed using the ground-truth image.",
+   "checked_page": 6
+  },
+  "A.setup.datasets:Calibration and testing split for synthesized images": {
+   "verdict": "supported",
+   "reason": "The Table V and Table VI captions state the calibration and testing conditions for nonuniform and uniform synthetic images.",
+   "checked_page": 8
+  },
+  "A.setup.software:MATLAB fminsearch": {
+   "verdict": "supported",
+   "reason": "The source states that Nelder\u2013Mead optimization was implemented using the fminsearch function of MATLAB.",
+   "checked_page": 3
+  },
+  "B.terms:color correction matrix": {
+   "verdict": "supported",
+   "reason": "The definition quote matches the Introduction text verbatim on p.1, and the term is used for mapping camera RGB to XYZ.",
+   "checked_page": 1
+  },
+  "B.terms:irradiance-independent calibration": {
+   "verdict": "quote_not_verbatim",
+   "reason": "The definition_quote 'camera color calibration that is unaffected by any irradiance variation' does not appear verbatim. The evidence quote on p.3 is verbatim but only names the regression technique.",
+   "checked_page": 3
+  },
+  "B.terms:normalized least-distance": {
+   "verdict": "supported",
+   "reason": "The evidence quote matches p.3, where normalized least-distance minimizes the sum of distances between vectors projected onto the unit sphere.",
+   "checked_page": 3
+  },
+  "B.terms:DE minimization": {
+   "verdict": "partially_supported",
+   "reason": "The naming sentence is on p.4 and is correct. The definition_quote comes from the p.3 description of Funt et al.'s display-calibration result, not from a definition of this method.",
+   "checked_page": 4
+  },
+  "B.terms:normalized DE minimization": {
+   "verdict": "supported",
+   "reason": "The evidence sentence about normalizing color vectors in CIEXYZ before converting to the DE color space is verbatim on p.4 (Eq. 7 context).",
+   "checked_page": 4
+  },
+  "B.terms:root-polynomial regression": {
+   "verdict": "supported",
+   "reason": "The quoted sentence is verbatim on p.4: higher-order regressions can be used without being affected by RGB scaling.",
+   "checked_page": 4
+  },
+  "B.terms:normalized root-polynomial regression": {
+   "verdict": "supported",
+   "reason": "The naming sentence 'We shall refer to this method as the normalized root-polynomial regression' is on p.5. The source describes it as combining the irradiance-independent method with root-polynomial regression, though the definition_quote is a paraphrase.",
+   "checked_page": 5
+  },
+  "B.terms:root-polynomial DE minimization": {
+   "verdict": "supported",
+   "reason": "The naming sentence and the definition text (invariant to intensity scaling and minimizing a perceptual error) are both on p.5.",
+   "checked_page": 5
+  },
+  "B.terms:relative difference": {
+   "verdict": "supported",
+   "reason": "The evidence sentence is verbatim on p.6 and matches the Eq. (10) discussion.",
+   "checked_page": 6
+  },
+  "B.symbols:I(k)": {
+   "verdict": "supported",
+   "reason": "p.3 defines I(k) as the measured SPD of the incident illuminant.",
+   "checked_page": 3
+  },
+  "B.symbols:f(k)": {
+   "verdict": "partially_supported",
+   "reason": "The vector [x(k), y(k), z(k)]^T is defined on p.3. The claim that the source states transposed column-vector notation is not stated explicitly; only the transpose symbol appears.",
+   "checked_page": 3
+  },
+  "B.symbols:x(k)": {
+   "verdict": "supported",
+   "reason": "x(k) is the first component of f(k) on p.3.",
+   "checked_page": 3
+  },
+  "B.symbols:y(k)": {
+   "verdict": "supported",
+   "reason": "y(k) is the second component of f(k) on p.3.",
+   "checked_page": 3
+  },
+  "B.symbols:z(k)": {
+   "verdict": "supported",
+   "reason": "z(k) is the third component of f(k) on p.3.",
+   "checked_page": 3
+  },
+  "B.symbols:k_min": {
+   "verdict": "supported",
+   "reason": "p.3 states k_min is taken to be 380 nm.",
+   "checked_page": 3
+  },
+  "B.symbols:k_max": {
+   "verdict": "supported",
+   "reason": "p.3 states k_max is taken to be 780 nm.",
+   "checked_page": 3
+  },
+  "B.symbols:M": {
+   "verdict": "supported",
+   "reason": "p.6 gives 3x3 matrices for linear methods and 3x6 for root-polynomial methods, mapping (R,G,B,\u221aRB,\u221aRG,\u221aGB) to (X,Y,Z).",
+   "checked_page": 6
+  },
+  "B.symbols:n": {
+   "verdict": "supported",
+   "reason": "p.5 states that 10 patches were removed, leaving n=86 color vectors. The extracted 'n586' is the n=86 rendering.",
+   "checked_page": 5
+  },
+  "B.symbols:P": {
+   "verdict": "supported",
+   "reason": "p.3 states P and Q are matrices whose column vectors are p_i and q_i.",
+   "checked_page": 3
+  },
+  "B.symbols:Q": {
+   "verdict": "supported",
+   "reason": "p.3 states Q is the matrix whose column vectors are q_i.",
+   "checked_page": 3
+  },
+  "B.symbols:E_LSQ(M)": {
+   "verdict": "supported",
+   "reason": "Eq. (2) on p.3 is the least-squares objective, and the footnote states the L2 norm is assumed unless otherwise stated.",
+   "checked_page": 3
+  },
+  "B.symbols:E_AM(M)": {
+   "verdict": "supported",
+   "reason": "Eq. (4) on p.3 defines E_AM as the sum of angle differences between RGB and XYZ vectors.",
+   "checked_page": 3
+  },
+  "B.symbols:h_i": {
+   "verdict": "supported",
+   "reason": "p.3 defines h_i as the angle difference between RGB and XYZ color vectors.",
+   "checked_page": 3
+  },
+  "B.symbols:E_NLD(M)": {
+   "verdict": "supported",
+   "reason": "p.3 defines E_NLD as the sum of distances between unit-normalized vectors (Eq. 5).",
+   "checked_page": 3
+  },
+  "B.symbols:d_i": {
+   "verdict": "supported",
+   "reason": "p.3 defines d_i as the distance between vectors projected onto the unit sphere, with the L2 norm assumed per the footnote.",
+   "checked_page": 3
+  },
+  "B.symbols:DE": {
+   "verdict": "supported",
+   "reason": "p.4 gives the general color difference measure DE in Eq. (7) and states CIEDE2000 is used in the experiments.",
+   "checked_page": 4
+  },
+  "B.symbols:p'_i": {
+   "verdict": "supported",
+   "reason": "p.5 defines p'_i as camera (R,G,B) vectors extended with higher-order root-polynomial terms.",
+   "checked_page": 5
+  },
+  "B.symbols:a_i": {
+   "verdict": "partially_supported",
+   "reason": "p.7 correctly shows a_i scaling the RGB of patch i. The 'arbitrary non-zero scaling' wording comes from the p.6 proof context, not the synthesized-image section.",
+   "checked_page": 7
+  },
+  "B.symbols:E_NRP(M)": {
+   "verdict": "supported",
+   "reason": "p.5 says Eq. (5) is adjusted to incorporate higher-order regressions, which defines the normalized root-polynomial objective (Eq. 8).",
+   "checked_page": 5
+  },
+  "B.symbols:E(\\widetilde{M})": {
+   "verdict": "supported",
+   "reason": "p.6 Eq. (12) shows E(~M) equals E(M) for irradiance-independent methods, which the evidence sentence supports.",
+   "checked_page": 6
+  },
+  "B.symbols:\\|\\cdot\\|_F": {
+   "verdict": "supported",
+   "reason": "The footnote on p.6 defines the Frobenius norm as the square root of the sum of squared matrix elements.",
+   "checked_page": 6
+  },
+  "B.symbols:B": {
+   "verdict": "supported",
+   "reason": "p.4 uses B as the blue channel in the camera RGB vector and in the higher-order terms.",
+   "checked_page": 4
+  },
+  "B.symbols:DE_{00}": {
+   "verdict": "supported",
+   "reason": "p.4 states DE00 is the CIEDE2000 measure used for the experiments.",
+   "checked_page": 4
+  },
+  "B.symbols:D_i(M)": {
+   "verdict": "supported",
+   "reason": "Eq. (13) on p.6 defines D_i(M) = DE00(M p_i, q_i).",
+   "checked_page": 6
+  },
+  "B.symbols:D_i(\\widetilde{M})": {
+   "verdict": "supported",
+   "reason": "Eq. (13) on p.6 defines D_i(~M) = DE00(~M p_i, q_i).",
+   "checked_page": 6
+  },
+  "B.symbols:E(M)": {
+   "verdict": "supported",
+   "reason": "Eq. (7) on p.4 defines E(M) as the normalized DE objective to be minimized.",
+   "checked_page": 4
+  },
+  "B.symbols:E_DE(M)": {
+   "verdict": "supported",
+   "reason": "Eq. (6) on p.4 defines E_DE(M) as the CIELAB color-difference objective on normalized vectors.",
+   "checked_page": 4
+  },
+  "B.symbols:G": {
+   "verdict": "supported",
+   "reason": "p.4 uses G as the green channel in the camera RGB vector and higher-order terms.",
+   "checked_page": 4
+  },
+  "B.symbols:R": {
+   "verdict": "supported",
+   "reason": "p.4 uses R as the red channel in the camera RGB vector and higher-order terms.",
+   "checked_page": 4
+  },
+  "B.symbols:d": {
+   "verdict": "supported",
+   "reason": "p.3 defines d as the length of the chord in a unit circle spanned by angle h.",
+   "checked_page": 3
+  },
+  "B.symbols:h": {
+   "verdict": "supported",
+   "reason": "Source p.542 states 'the sum of angle differences, hi, between RGB and XYZ color vectors'; quote is verbatim and locator/page match.",
+   "checked_page": 3
+  },
+  "B.equations:(3)": {
+   "verdict": "supported",
+   "reason": "Source p.542 gives Eq. (3) M=QP^T(PP^T)^-1 as the Moore-Penrose pseudo-inverse solution, with P and Q column-vector matrices of p_i and q_i; the quote matches the source text.",
+   "checked_page": 3
+  },
+  "C.procedures:Conventional camera RGB-to-XYZ calibration": {
+   "verdict": "supported",
+   "reason": "Least-squares objective, Eq. (3) M=QP^T(PP^T)^-1, and the 380\u2013780 nm integration limits all match pages 3 and 4 of the source.",
+   "checked_page": 3
+  },
+  "C.procedures:Irradiance-independent angle and normalized least-distance calibration": {
+   "verdict": "supported",
+   "reason": "Angle and normalized least-distance objectives (Eqs. 4-5), Nelder\u2013Mead initialized from Eq. (3), and rescaling by the second-row sum times 100 all match page 3.",
+   "checked_page": 3
+  },
+  "C.procedures:Normalized CIELAB color-difference calibration": {
+   "verdict": "supported",
+   "reason": "Normalization in CIEXYZ before CIELAB mapping, D65 white point (95.5, 100.0, 99.8), and DE00 as the reported measure all match pages 3 and 4.",
+   "checked_page": 4
+  },
+  "C.procedures:Normalized root-polynomial and normalized root-polynomial DE calibration": {
+   "verdict": "supported",
+   "reason": "Six root-polynomial terms, 3x6 matrix dimension, Eq. (8) normalized least distance and Eq. (9) DE minimization all match pages 4 and 6.",
+   "checked_page": 4
+  },
+  "C.procedures:Captured-image calibration experiment": {
+   "verdict": "supported",
+   "reason": "Averaged RAW images, 96 interior patches, X1Y1Z<25 exclusion removing 10 patches, 1.5 max/min ratio, and PR-650 SPD measurement all match page 5.",
+   "checked_page": 5
+  },
+  "C.procedures:Synthesized-image calibration experiment": {
+   "verdict": "supported",
+   "reason": "Synthesis of 96 interior patches under uniform lighting, scaling by a_i with 2.5 max/min ratio, and relative Frobenius difference (Eq. 10) all match pages 6 and 7.",
+   "checked_page": 7
+  },
+  "C.parameters:CIEXYZ integration lower wavelength": {
+   "verdict": "supported",
+   "reason": "Source states kmin = 380 nm.",
+   "checked_page": 3
+  },
+  "C.parameters:CIEXYZ integration upper wavelength": {
+   "verdict": "supported",
+   "reason": "Source states kmax = 780 nm.",
+   "checked_page": 3
+  },
+  "C.parameters:D65 simulator reference white point": {
+   "verdict": "supported",
+   "reason": "Source gives white point (95.5, 100.0, 99.8) for the D65 simulator.",
+   "checked_page": 4
+  },
+  "C.parameters:Maximum mapped Y after matrix rescaling": {
+   "verdict": "supported",
+   "reason": "Source states the maximum Y obtainable from the RGB-to-XYZ mapping is 100.",
+   "checked_page": 3
+  },
+  "C.parameters:Captured experiment interior patches": {
+   "verdict": "supported",
+   "reason": "Source states that excluding the border patches leaves 96 interior patches.",
+   "checked_page": 5
+  },
+  "C.parameters:Captured experiment dark-patch exclusion threshold": {
+   "verdict": "supported",
+   "reason": "Source states dark patches with X1Y1Z < 25 were removed.",
+   "checked_page": 5
+  },
+  "C.parameters:Captured experiment retained vectors": {
+   "verdict": "supported",
+   "reason": "Source reads 'n586' (OCR of n=86); 96 minus 10 removed patches gives 86, consistent with the source.",
+   "checked_page": 5
+  },
+  "C.parameters:Captured irradiance maximum-to-minimum ratio": {
+   "verdict": "supported",
+   "reason": "Source states the max-to-min R+G+B ratio across the color checker was 1.5; the 'observed_optimum' kind label is questionable but the value is correct.",
+   "checked_page": 5
+  },
+  "C.parameters:Synthetic experiment patch count": {
+   "verdict": "supported",
+   "reason": "Source states the RGB values of the 96 interior patches were synthesized.",
+   "checked_page": 7
+  },
+  "C.parameters:Synthetic experiment retained vectors": {
+   "verdict": "supported",
+   "reason": "Source gives 'n586' after excluding the same 10 dark patches, which is 86 as intended.",
+   "checked_page": 7
+  },
+  "C.parameters:Synthetic irradiance-gradient ratio": {
+   "verdict": "supported",
+   "reason": "Source states the largest-to-smallest intensity ratio is 2.5 = max{a_i}.",
+   "checked_page": 7
+  },
+  "D.results:#73956e94": {
+   "verdict": "supported",
+   "reason": "Table I, Least squares row gives 0.1400 for the relative Frobenius difference; condition and n=86 match the captured-image experiment.",
+   "checked_page": 6
+  },
+  "D.results:#890f4dac": {
+   "verdict": "supported",
+   "reason": "Table I, DE00 minimization row gives 0.0799; matches.",
+   "checked_page": 6
+  },
+  "D.results:#7e27252d": {
+   "verdict": "supported",
+   "reason": "Table I, Root-polynomial row gives 0.4357; matches.",
+   "checked_page": 6
+  },
+  "D.results:#09fda0f8": {
+   "verdict": "supported",
+   "reason": "Table I, Root-polynomial DE00 minimization row gives 0.4378; matches.",
+   "checked_page": 6
+  },
+  "D.results:#889fe729": {
+   "verdict": "supported",
+   "reason": "Table I, Angle minimization row gives 0.0000; matches.",
+   "checked_page": 6
+  },
+  "D.results:#7d640c58": {
+   "verdict": "supported",
+   "reason": "Table I, Normalized least distance row gives 0.0000; matches.",
+   "checked_page": 6
+  },
+  "D.results:#a9870011": {
+   "verdict": "supported",
+   "reason": "Table I, Normalized DE00 minimization row gives 0.0000; matches.",
+   "checked_page": 6
+  },
+  "D.results:#2f012e62": {
+   "verdict": "supported",
+   "reason": "Table I, Normalized root-polynomial row gives 0.0000; matches.",
+   "checked_page": 6
+  },
+  "D.results:#d264fccd": {
+   "verdict": "supported",
+   "reason": "Table I, Normalized root-polynomial DE00 minimization row gives 0.0000; matches.",
+   "checked_page": 6
+  },
+  "D.results:#22b35344": {
+   "verdict": "supported",
+   "reason": "Table II, Least squares row mean 3.46; matches.",
+   "checked_page": 6
+  },
+  "D.results:#8845a992": {
+   "verdict": "supported",
+   "reason": "Table II, Least squares row median 2.70; matches.",
+   "checked_page": 6
+  },
+  "D.results:#18e9cdf5": {
+   "verdict": "supported",
+   "reason": "Table II, Least squares row maximum 16.77; matches.",
+   "checked_page": 6
+  },
+  "D.results:#61a488ec": {
+   "verdict": "supported",
+   "reason": "Table II, DE00 minimization row 2.88; 2.54; 9.44; matches.",
+   "checked_page": 6
+  },
+  "D.results:#e4e9d68a": {
+   "verdict": "supported",
+   "reason": "Table II, Root-polynomial row 2.47; 2.05; 8.78; matches.",
+   "checked_page": 6
+  },
+  "D.results:#e5a4e7f6": {
+   "verdict": "supported",
+   "reason": "Table II, Root-polynomial DE00 minimization row (label wrapped) 2.55; 2.28; 8.12; matches.",
+   "checked_page": 6
+  },
+  "D.results:#ac73033a": {
+   "verdict": "supported",
+   "reason": "Table II, Angle minimization row 2.80; 2.29; 9.44; matches.",
+   "checked_page": 6
+  },
+  "D.results:#bc010d04": {
+   "verdict": "supported",
+   "reason": "Table II, Normalized least distance row 2.78; 2.31; 9.45; matches.",
+   "checked_page": 6
+  },
+  "D.results:#2cc83986": {
+   "verdict": "supported",
+   "reason": "Table II, Normalized DE00 minimization row 2.90; 2.42; 8.89; matches.",
+   "checked_page": 6
+  },
+  "D.results:#2595d755": {
+   "verdict": "supported",
+   "reason": "Table II, Normalized root-polynomial row 3.42; 3.05; 12.43; matches.",
+   "checked_page": 6
+  },
+  "D.results:#b020dd03": {
+   "verdict": "supported",
+   "reason": "Table II, Normalized root-polynomial DE00 minimization row 3.36; 3.03; 10.16; matches.",
+   "checked_page": 6
+  },
+  "D.results:#56c7412d": {
+   "verdict": "supported",
+   "reason": "Table III, Least squares row 3.03; 2.45; 11.43; matches the on-same-image condition.",
+   "checked_page": 7
+  },
+  "D.results:#ef27cb90": {
+   "verdict": "supported",
+   "reason": "Table III, DE00 minimization row 2.69; 2.18; 9.33; matches.",
+   "checked_page": 7
+  },
+  "D.results:#70da3163": {
+   "verdict": "supported",
+   "reason": "Table III, Root-polynomial row 2.24; 1.78; 7.85; matches.",
+   "checked_page": 7
+  },
+  "D.results:#d8e59ad1": {
+   "verdict": "supported",
+   "reason": "Table III, Root-polynomial DE00 minimization row 2.10; 1.53; 8.06; matches.",
+   "checked_page": 7
+  },
+  "D.results:#6e792002": {
+   "verdict": "supported",
+   "reason": "Table III, Angle minimization row 2.80; 2.29; 9.44; matches.",
+   "checked_page": 7
+  },
+  "D.results:#dddf36c1": {
+   "verdict": "supported",
+   "reason": "Table III, Normalized least distance row 2.78; 2.31; 9.45; matches.",
+   "checked_page": 7
+  },
+  "D.results:#acab744c": {
+   "verdict": "supported",
+   "reason": "Table III, Normalized DE00 minimization row 2.90; 2.42; 8.89; matches.",
+   "checked_page": 7
+  },
+  "D.results:#c7c0356b": {
+   "verdict": "supported",
+   "reason": "Table III, Normalized root-polynomial row 3.42; 3.05; 12.43; matches.",
+   "checked_page": 7
+  },
+  "D.results:#35882fc6": {
+   "verdict": "supported",
+   "reason": "Table III, Normalized root-polynomial DE00 minimization row 3.36; 3.03; 10.16; matches.",
+   "checked_page": 7
+  },
+  "D.results:#170cd93e": {
+   "verdict": "supported",
+   "reason": "Table IV, Least squares row 0.2611; matches.",
+   "checked_page": 7
+  },
+  "D.results:#d065745c": {
+   "verdict": "supported",
+   "reason": "Table IV, DE00 minimization row 0.3494; matches.",
+   "checked_page": 7
+  },
+  "D.results:#b4bcb173": {
+   "verdict": "supported",
+   "reason": "Table IV, Root-polynomial row 0.7813; matches.",
+   "checked_page": 7
+  },
+  "D.results:#3d65e9d4": {
+   "verdict": "supported",
+   "reason": "Table IV, Root-polynomial DE00 minimization row 0.7463; matches.",
+   "checked_page": 7
+  },
+  "D.results:#9c3650b3": {
+   "verdict": "supported",
+   "reason": "Table IV, Angle minimization row 0.0000; matches.",
+   "checked_page": 7
+  },
+  "D.results:#40474f4c": {
+   "verdict": "supported",
+   "reason": "Table IV, Normalized least distance row 0.0000; matches.",
+   "checked_page": 7
+  },
+  "D.results:#a5d9d5b0": {
+   "verdict": "supported",
+   "reason": "Table IV, Normalized DE00 minimization row 0.0000; matches.",
+   "checked_page": 7
+  },
+  "D.results:#bbfd6e47": {
+   "verdict": "supported",
+   "reason": "Table IV, Normalized root-polynomial row 0.0000; matches.",
+   "checked_page": 7
+  },
+  "D.results:#b0c9435b": {
+   "verdict": "supported",
+   "reason": "Table IV, Normalized root-polynomial DE00 minimization row 0.0000; matches.",
+   "checked_page": 7
+  },
+  "D.results:#05a010ab": {
+   "verdict": "supported",
+   "reason": "Table V, Least squares row 4.93; 5.06; 9.87; matches the synthesized nonuniform-train, ground-truth-test condition.",
+   "checked_page": 8
+  },
+  "D.results:#6ee95c08": {
+   "verdict": "supported",
+   "reason": "Table V, DE00 minimization row 6.50; 6.92; 10.15; matches.",
+   "checked_page": 8
+  },
+  "D.results:#d0254dd1": {
+   "verdict": "supported",
+   "reason": "Table V Root-polynomial row gives 5.11; 5.44; 7.95 for the synthesized nonuniform calibration tested on ground truth.",
+   "checked_page": 8
+  },
+  "D.results:#529f3557": {
+   "verdict": "supported",
+   "reason": "Table V Root-polynomial DE00 minimization row gives 6.85; 7.69; 11.22.",
+   "checked_page": 8
+  },
+  "D.results:#8ddec7f5": {
+   "verdict": "supported",
+   "reason": "Table V Angle minimization row gives 3.22; 2.90; 7.58.",
+   "checked_page": 8
+  },
+  "D.results:#18c5449a": {
+   "verdict": "supported",
+   "reason": "Table V Normalized least distance row gives 3.22; 2.90; 7.58.",
+   "checked_page": 8
+  },
+  "D.results:#11397f84": {
+   "verdict": "supported",
+   "reason": "Table V Normalized DE00 minimization row gives 3.14; 2.76; 8.17.",
+   "checked_page": 8
+  },
+  "D.results:#965fe800": {
+   "verdict": "supported",
+   "reason": "Table V Normalized root-polynomial row gives 3.36; 3.05; 8.78.",
+   "checked_page": 8
+  },
+  "D.results:#bbec18c9": {
+   "verdict": "supported",
+   "reason": "Table V Normalized root-polynomial DE00 minimization row gives 2.93; 2.61; 7.53.",
+   "checked_page": 8
+  },
+  "D.results:#3bd2df7d": {
+   "verdict": "supported",
+   "reason": "Table VI Least squares row gives 2.98; 2.62; 7.20 for uniform-lit calibration tested on same image.",
+   "checked_page": 8
+  },
+  "D.results:#41ac0a5d": {
+   "verdict": "supported",
+   "reason": "Table VI DE00 minimization row gives 2.65; 2.10; 7.18.",
+   "checked_page": 8
+  },
+  "D.results:#3a72dc86": {
+   "verdict": "supported",
+   "reason": "Table VI Root-polynomial row gives 2.37; 1.99; 6.22.",
+   "checked_page": 8
+  },
+  "D.results:#51d4a0cb": {
+   "verdict": "supported",
+   "reason": "Table VI Root-polynomial DE00 minimization row gives 2.17; 1.63; 6.20.",
+   "checked_page": 8
+  },
+  "D.results:#efe3e896": {
+   "verdict": "supported",
+   "reason": "Table VI Angle minimization row gives 3.22; 2.90; 7.58.",
+   "checked_page": 8
+  },
+  "D.results:#38f041eb": {
+   "verdict": "supported",
+   "reason": "Table VI Normalized least distance row gives 3.22; 2.90; 7.58.",
+   "checked_page": 8
+  },
+  "D.results:#9066cd9a": {
+   "verdict": "supported",
+   "reason": "Table VI Normalized DE00 minimization row gives 3.14; 2.76; 8.17.",
+   "checked_page": 8
+  },
+  "D.results:#3af5a3a9": {
+   "verdict": "supported",
+   "reason": "Table VI Normalized root-polynomial row gives 3.36; 3.05; 8.78.",
+   "checked_page": 8
+  },
+  "D.results:#a87676ef": {
+   "verdict": "supported",
+   "reason": "Table VI Normalized root-polynomial DE00 minimization row gives 2.93; 2.61; 7.53.",
+   "checked_page": 8
+  },
+  "D.results:#59a28bdb": {
+   "verdict": "supported",
+   "reason": "Text on p.544 says 96 interior patches with 10 removed, leaving 86 vectors; the n=86 value is correct (the quote's n586 is a flattened subscript artifact).",
+   "checked_page": 5
+  },
+  "D.results:#d85cc238": {
+   "verdict": "supported",
+   "reason": "Text on p.544 states the max-to-min R+G+B ratio across the color checker was 1.5.",
+   "checked_page": 5
+  },
+  "D.results:#71474c97": {
+   "verdict": "supported",
+   "reason": "Text on p.546 says the remaining set is 86 color vectors after excluding the same 10 dark patches.",
+   "checked_page": 7
+  },
+  "D.results:#7eb2578c": {
+   "verdict": "supported",
+   "reason": "Text on p.546 gives the largest-to-smallest synthesized irradiance ratio as 2.5 = max{a_i}.",
+   "checked_page": 7
+  },
+  "D.comparisons:#45d56449": {
+   "verdict": "supported",
+   "reason": "Table I has nonzero values for the first four methods and 0.0000 for the last five; the quoted sentence appears on p.545.",
+   "checked_page": 6
+  },
+  "D.comparisons:#fac5a3c8": {
+   "verdict": "supported",
+   "reason": "p.546 states errors increase for traditional methods when the gradient is present, and the proposed-method errors are the same in both cases.",
+   "checked_page": 7
+  },
+  "D.comparisons:#e4e399f8": {
+   "verdict": "supported",
+   "reason": "p.546 states that when the irradiance gradient is small or nonexistent, irradiance-dependent methods can give a more accurate calibration.",
+   "checked_page": 7
+  },
+  "D.comparisons:#10c55594": {
+   "verdict": "supported",
+   "reason": "Abstract says the combined (normalized root-polynomial DE minimization) technique gave least average CIEDE2000 error under nonuniformly lit scenes; Table V agrees (mean 2.93, lowest).",
+   "checked_page": 2
+  },
+  "D.comparisons:#0fb0d145": {
+   "verdict": "supported",
+   "reason": "Tables V and VI both list Angle minimization and Normalized least distance as 3.22; 2.90; 7.58.",
+   "checked_page": 8
+  },
+  "E.assumptions:#b1023ad1": {
+   "verdict": "supported",
+   "reason": "Abstract states the camera response is assumed linear in scene luminance.",
+   "checked_page": 1
+  },
+  "E.assumptions:#e7d667fd": {
+   "verdict": "supported",
+   "reason": "Abstract says relative SPD must be constant across the checker while irradiance may vary.",
+   "checked_page": 1
+  },
+  "E.assumptions:#c2908561": {
+   "verdict": "supported",
+   "reason": "p.544 states the illuminant irradiance is implicitly assumed constant across the target when computing XYZ.",
+   "checked_page": 5
+  },
+  "E.assumptions:#404c1d05": {
+   "verdict": "supported",
+   "reason": "Equation (1) text gives kmin and kmax as 380 and 780 nm.",
+   "checked_page": 3
+  },
+  "E.assumptions:#31d8bb89": {
+   "verdict": "supported",
+   "reason": "Footnote to Eq. (2) states the L2 norm is assumed unless otherwise stated.",
+   "checked_page": 3
+  },
+  "E.assumptions:#2b118161": {
+   "verdict": "partially_supported",
+   "reason": "The quoted sentence only says the measures do not depend on magnitudes; the projection onto unit vectors is stated in the surrounding text, so the quote does not fully support the statement.",
+   "checked_page": 3
+  },
+  "E.assumptions:#6584adc1": {
+   "verdict": "supported",
+   "reason": "p.543 gives white point (95.5, 100.0, 99.8) for the D65 simulator illuminant.",
+   "checked_page": 4
+  },
+  "E.assumptions:#6d1c2cdf": {
+   "verdict": "supported",
+   "reason": "p.544 states several RAW images are averaged and RGB values across each patch are averaged to reduce noise.",
+   "checked_page": 5
+  },
+  "E.assumptions:#020007e4": {
+   "verdict": "supported",
+   "reason": "p.544: 96 interior patches, dark patches with X+Y+Z<25 removed (OCR'd as X1Y1Z), ten removed leaving n=86.",
+   "checked_page": 5
+  },
+  "E.assumptions:#60ae7886": {
+   "verdict": "supported",
+   "reason": "p.546 states RGB values scaled by ai and the largest-to-smallest intensity ratio is 2.5.",
+   "checked_page": 7
+  },
+  "E.invariances:#b1df05bb": {
+   "verdict": "supported",
+   "reason": "p.545 Eq. (11) shows normalized vector direction unchanged under any nonzero scaling ai.",
+   "checked_page": 6
+  },
+  "E.invariances:#c0ff7d37": {
+   "verdict": "supported",
+   "reason": "p.545 states the generalized minimization problems for M and M-tilde become equivalent, with Eq. (12) giving E(M-tilde)=E(M).",
+   "checked_page": 6
+  },
+  "E.invariances:#37f66d6b": {
+   "verdict": "supported",
+   "reason": "p.545 states irradiance-independent methods determine the same matrix, M = M-tilde.",
+   "checked_page": 6
+  },
+  "E.invariances:#0a5af5b1": {
+   "verdict": "supported",
+   "reason": "p.542 states an overall scaling of the transform does not alter E_AM or E_NLD.",
+   "checked_page": 3
+  },
+  "E.invariances:#80b6c46e": {
+   "verdict": "supported",
+   "reason": "p.543 states root-polynomial accounts for overall RGB scaling but not local scalings from nonuniform irradiance.",
+   "checked_page": 4
+  },
+  "E.invariances:#088d50e6": {
+   "verdict": "supported",
+   "reason": "p.547 conclusion states the methods deliver precisely the same calibration accuracy whether or not irradiance varies.",
+   "checked_page": 8
+  },
+  "E.limitations:#f8edb1c6": {
+   "verdict": "supported",
+   "reason": "p.543 states root-polynomial regression does not account for local scalings from nonuniform irradiance; combining with irradiance-independent calibration is the remedy.",
+   "checked_page": 4
+  },
+  "E.limitations:#a27ba3b7": {
+   "verdict": "supported",
+   "reason": "p.546 states errors increase for traditional methods when the irradiance gradient is present.",
+   "checked_page": 7
+  },
+  "E.limitations:#78549a0e": {
+   "verdict": "supported",
+   "reason": "p.547 states the methods are only slightly less accurate when irradiance is perfectly spatially constant.",
+   "checked_page": 8
+  },
+  "E.limitations:#bd17d727": {
+   "verdict": "supported",
+   "reason": "p.542 states M is of arbitrary magnitude and is rescaled using the second-row sum times 100.",
+   "checked_page": 3
+  },
+  "E.limitations:#4773daba": {
+   "verdict": "supported",
+   "reason": "p.541 states that with unknown irradiance variation the true XYZ values will not correctly model the scene, leading to an incorrect mapping.",
+   "checked_page": 2
+  },
+  "E.claims:C-001": {
+   "verdict": "supported",
+   "reason": "p.540 Introduction: M is a mapping RGB to XYZ computed to map camera response to XYZ.",
+   "checked_page": 1
+  },
+  "E.claims:C-002": {
+   "verdict": "supported",
+   "reason": "p.545 derives equivalence of normalized objectives under per-patch nonzero scaling.",
+   "checked_page": 6
+  },
+  "E.claims:C-003": {
+   "verdict": "supported",
+   "reason": "p.542 states angle and normalized least-distance measures do not depend on vector magnitudes.",
+   "checked_page": 3
+  },
+  "E.claims:C-004": {
+   "verdict": "supported",
+   "reason": "p.545 states the irradiance-independent methods determine the same matrix M = M-tilde.",
+   "checked_page": 6
+  },
+  "E.claims:C-005": {
+   "verdict": "supported",
+   "reason": "p.545 Table I gives 0.0000 for angle minimization; captured experiment uses n=86.",
+   "checked_page": 6
+  },
+  "E.claims:C-006": {
+   "verdict": "supported",
+   "reason": "p.545 Table I gives 0.0000 for normalized least distance.",
+   "checked_page": 6
+  },
+  "E.claims:C-007": {
+   "verdict": "supported",
+   "reason": "p.545 Table I gives 0.0000 for normalized DE00 minimization.",
+   "checked_page": 6
+  },
+  "E.claims:C-008": {
+   "verdict": "supported",
+   "reason": "p.545 Table I gives 0.0000 for normalized root-polynomial.",
+   "checked_page": 6
+  },
+  "E.claims:C-009": {
+   "verdict": "supported",
+   "reason": "p.545 Table I gives 0.0000 for normalized root-polynomial DE00 minimization.",
+   "checked_page": 6
+  },
+  "E.claims:C-010": {
+   "verdict": "supported",
+   "reason": "p.546 Table IV shows 0.0000 for all five irradiance-independent methods in the synthesized experiment, with n=86 synthetic vectors.",
+   "checked_page": 7
+  },
+  "E.claims:C-011": {
+   "verdict": "supported",
+   "reason": "p.547 Table V normalized root-polynomial DE00 row reads 2.93, 2.61, 7.53.",
+   "checked_page": 8
+  },
+  "E.claims:C-012": {
+   "verdict": "supported",
+   "reason": "p.547 says traditional methods may be preferable if irradiance is easily controlled; the claim's 'perfectly uniform' wording is a close paraphrase of the nearby sentence.",
+   "checked_page": 8
+  },
+  "E.claims:C-013": {
+   "verdict": "supported",
+   "reason": "p.542 states rescaling by dividing by second-row sum times 100 so maximum Y is 100.",
+   "checked_page": 3
+  },
+  "E.claims:C-014": {
+   "verdict": "supported",
+   "reason": "p.543 states Mp_i and q_i are normalized in CIEXYZ first and then mapped to CIELAB.",
+   "checked_page": 4
+  },
+  "E.claims:C-015": {
+   "verdict": "supported",
+   "reason": "p.543 lists the six root-polynomial terms R, G, B and the square-root cross terms; the OCR is garbled but the content matches, consistent with p.545.",
+   "checked_page": 4
+  }
+ },
+ "audited": 176,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.02154951,
+ "dr_name": "dr.repaired.json"
+}

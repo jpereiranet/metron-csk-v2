@@ -1,0 +1,691 @@
+{
+ "source_id": "SRC-000050",
+ "verdicts": {
+  "A.hypothesis:#ef04df85": {
+   "verdict": "partially_supported",
+   "reason": "The mechanism (minimizing regularized interpolation error) is supported on p.1 and p.3, but the source states the accuracy and smoothness claim as a hypothesis. The smoothness hypothesis was later found unsuccessful (p.6), and the evidence quotes do not contain the claim about smoothness.",
+   "checked_page": 1
+  },
+  "A.setup.devices:HP Photosmart D7260 ink jet printer": {
+   "verdict": "supported",
+   "reason": "p.3 Experiments states lattice regression was tested on an HP Photosmart D7260 ink jet printer for accuracy and perceptual smoothness.",
+   "checked_page": 3
+  },
+  "A.setup.devices:Samsung CLP-300 laser printer": {
+   "verdict": "supported",
+   "reason": "p.3 Experiments names the Samsung CLP-300 laser printer as a test device alongside the HP inkjet.",
+   "checked_page": 3
+  },
+  "A.setup.targets:Gretag Macbeth TC9.18 RGB target": {
+   "verdict": "supported",
+   "reason": "p.4 states the TC9.18 RGB target has 918 values, including 789 regularly-sampled RGB values and 189 neutral ramp samples.",
+   "checked_page": 4
+  },
+  "A.setup.illumination:D50 illuminant": {
+   "verdict": "supported",
+   "reason": "p.4 states the targets were measured using D50 illuminant at a 2\u00b0 observer angle and UV filter.",
+   "checked_page": 4
+  },
+  "A.setup.illumination:approx D50 from two 4700K Sollux lamps": {
+   "verdict": "supported",
+   "reason": "p.4 Perceptual Experimental Details states approximately D50 lighting produced by two 4700K Sollux lamps.",
+   "checked_page": 4
+  },
+  "A.setup.measurement:X-Rite iSis spectrophotometer": {
+   "verdict": "supported",
+   "reason": "p.4 names the X-Rite iSis with D50, 2\u00b0 observer and UV filter, and reports the five-round stability test.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:Training dataset: measured Gretag Macbeth TC9.18": {
+   "verdict": "supported",
+   "reason": "p.4 says the 918 training samples were used to build the 1D calibration LUTs and then the 17x17x17 3D LUTs. The evidence quote covers only the 1D step, but the 3D use is stated in the same passage.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:Test dataset: 918 in-gamut CIELab values": {
+   "verdict": "supported",
+   "reason": "p.4 states 918 in-gamut CIELab test values were formed by randomly sampling the RGB cube, printing them and measuring them.",
+   "checked_page": 4
+  },
+  "A.setup.software:sparse Cholesky factorization (method)": {
+   "verdict": "wrong_locator",
+   "reason": "The sparse Cholesky suggestion appears on p.4 under the Experiments section, in the paragraph on solving the md\u00d7md system, not under a 'Lattice Regression / computational considerations' locator. The content and citation [15] are correct.",
+   "checked_page": 4
+  },
+  "B.terms:multidimensional look-up-table (LUT)": {
+   "verdict": "supported",
+   "reason": "Quote matches the Introduction on p.1 verbatim and the definition as a multidimensional LUT stored in an ICC profile is stated there.",
+   "checked_page": 1
+  },
+  "B.terms:lattice (md lattice)": {
+   "verdict": "supported",
+   "reason": "p.1 states 'herein, A is referred to as an md lattice' and the quoted following sentence about lattice nodes and outputs b_j follows it.",
+   "checked_page": 1
+  },
+  "B.terms:empirical risk": {
+   "verdict": "supported",
+   "reason": "Quote matches p.2 Empirical Risk section: B minimizes squared interpolation error on training pairs {X,Y}.",
+   "checked_page": 2
+  },
+  "B.terms:Laplacian regularization": {
+   "verdict": "supported",
+   "reason": "p.2 Laplacian Regularization section says the term penalizes the squared difference of outputs on adjacent lattice nodes.",
+   "checked_page": 2
+  },
+  "B.terms:global bias (global trilinear function)": {
+   "verdict": "supported",
+   "reason": "p.3 Global Bias section: 'we propose to use a global trilinear function as a bias.'",
+   "checked_page": 3
+  },
+  "B.terms:interpolation matrix W": {
+   "verdict": "supported",
+   "reason": "p.2 defines the md \u00d7 n interpolation matrix W used to interpolate training inputs X from lattice A.",
+   "checked_page": 2
+  },
+  "B.terms:graph adjacency matrix E (lattice adjacency)": {
+   "verdict": "supported",
+   "reason": "p.2 defines E as the md\u00d7md lattice adjacency matrix with entries 1 for adjacent nodes and 0 otherwise.",
+   "checked_page": 2
+  },
+  "B.terms:cell indexing function c_j(x)": {
+   "verdict": "supported",
+   "reason": "p.2 gives c_j(x) = floor(x)+N2(j) for indexing nodes of the cell around x.",
+   "checked_page": 2
+  },
+  "B.terms:node-coordinate mapping Nm": {
+   "verdict": "supported",
+   "reason": "p.2 defines Nm : N \u2192 N^d returning d-dimensional coordinates of the jth node.",
+   "checked_page": 2
+  },
+  "B.terms:trilinear interpolation weight \u03bd_j(x)": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u03bd_j(x) as the trilinear weight of the jth node in the cell containing x.",
+   "checked_page": 3
+  },
+  "B.terms:interpolation sparse vector w(x)": {
+   "verdict": "supported",
+   "reason": "p.3 defines w(x) as the md\u00d71 sparse vector with kth element \u03bd_j(x) if k = c_j(x).",
+   "checked_page": 3
+  },
+  "B.terms:empirical objective (matrix form)": {
+   "verdict": "supported",
+   "reason": "p.2 states that with fixed node outputs B, interpolated training outputs equal BW.",
+   "checked_page": 2
+  },
+  "B.symbols:A": {
+   "verdict": "supported",
+   "reason": "p.1 defines A as a d \u00d7 md matrix with columns a_j being nodes of a regular lattice with m nodes per dimension.",
+   "checked_page": 1
+  },
+  "B.symbols:d": {
+   "verdict": "supported",
+   "reason": "p.1 defines X as a d \u00d7 n matrix with x_j in R^d, so d is the input dimensionality.",
+   "checked_page": 1
+  },
+  "B.symbols:p": {
+   "verdict": "supported",
+   "reason": "p.1 defines Y as a p \u00d7 n matrix with y_j in R^p, so p is the output dimensionality.",
+   "checked_page": 1
+  },
+  "B.symbols:m": {
+   "verdict": "supported",
+   "reason": "p.1 states the lattice has m nodes per dimension.",
+   "checked_page": 1
+  },
+  "B.symbols:w(x)": {
+   "verdict": "supported",
+   "reason": "p.3 defines w(x) as an md\u00d71 sparse vector.",
+   "checked_page": 3
+  },
+  "B.symbols:Nm": {
+   "verdict": "supported",
+   "reason": "p.2 defines Nm : N \u2192 N^d for node coordinates.",
+   "checked_page": 2
+  },
+  "B.symbols:c_j(x)": {
+   "verdict": "supported",
+   "reason": "p.2 defines c_j(x) as the index of the jth node forming a cell around x.",
+   "checked_page": 2
+  },
+  "B.symbols:\u03bb(x_k)": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u03bb(x_k) = x_k \u2212 floor(x_k) as the fractional part.",
+   "checked_page": 3
+  },
+  "B.symbols:E": {
+   "verdict": "supported",
+   "reason": "p.2 defines E as the md\u00d7md lattice adjacency matrix.",
+   "checked_page": 2
+  },
+  "B.symbols:\u03b1": {
+   "verdict": "supported",
+   "reason": "Quote on p.3 says \u03b1 and \u03b3 control average smoothness and divergence from the global bias; \u03b1 is the smoothness trade-off parameter.",
+   "checked_page": 3
+  },
+  "B.symbols:\u03b3": {
+   "verdict": "supported",
+   "reason": "p.3 states \u03b3 controls the average divergence from the global bias.",
+   "checked_page": 3
+  },
+  "B.symbols:\u02dcB": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u02dcB as lattice outputs for the global trilinear function that best fits the data.",
+   "checked_page": 3
+  },
+  "B.symbols:I": {
+   "verdict": "supported",
+   "reason": "p.3 states I is the md\u00d7md identity matrix.",
+   "checked_page": 3
+  },
+  "B.symbols:B^*": {
+   "verdict": "supported",
+   "reason": "p.3 Equation 5 gives the closed-form solution B* for the lattice outputs.",
+   "checked_page": 3
+  },
+  "B.symbols:B_{k,j}": {
+   "verdict": "wrong_locator",
+   "reason": "The Laplacian sum with (B_{k,i} \u2212 B_{k,j})^2 appears in the Laplacian Regularization section on p.2, not p.3 as the locator states.",
+   "checked_page": 2
+  },
+  "B.symbols:\\alpha": {
+   "verdict": "wrong_locator",
+   "reason": "The sentence 'the parameter \u03b1 trades-off the average smoothness with the average fidelity' is in the Laplacian section on p.2, not p.3.",
+   "checked_page": 2
+  },
+  "B.symbols:\\beta^T": {
+   "verdict": "supported",
+   "reason": "p.1 gives the generalized Tikhonov model f(g) = g^T \u03b2^T + \u0233.",
+   "checked_page": 1
+  },
+  "B.symbols:\\beta_{global}": {
+   "verdict": "supported",
+   "reason": "p.1 defines \u03b2_global as the least-squares linear regression coefficient vector fitted to all n training pairs.",
+   "checked_page": 1
+  },
+  "B.symbols:\\gamma": {
+   "verdict": "supported",
+   "reason": "p.3 states \u03b3 controls the average divergence from the global bias.",
+   "checked_page": 3
+  },
+  "B.symbols:\\lambda(x_k)": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u03bb(x_k) = x_k \u2212 floor(x_k).",
+   "checked_page": 3
+  },
+  "B.symbols:\\nu_j(x)": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u03bd_j(x) as the trilinear weight for the jth node in the cell containing x.",
+   "checked_page": 3
+  },
+  "B.symbols:\\tilde B": {
+   "verdict": "supported",
+   "reason": "p.3 defines \u02dcB as the lattice outputs of the global trilinear fit.",
+   "checked_page": 3
+  },
+  "B.symbols:k": {
+   "verdict": "supported",
+   "reason": "p.1 says \u0233 is the scalar mean of the k neighborhood training sample outputs.",
+   "checked_page": 1
+  },
+  "B.symbols:w(x)_k": {
+   "verdict": "supported",
+   "reason": "p.3 Equation 4 gives the kth element of w(x) as \u03bd_j(x) if k = c_j(x), else 0.",
+   "checked_page": 3
+  },
+  "B.equations:eq:w_element": {
+   "verdict": "supported",
+   "reason": "p.3 defines w(x)_k piecewise with \u03bd_j(x) when k = c_j(x) and 0 otherwise.",
+   "checked_page": 3
+  },
+  "C.procedures:Lattice regression LUT estimation": {
+   "verdict": "partially_supported",
+   "reason": "Step contents mostly match the paper's lattice regression description, but step 6 quotes Equation (5) with a formula whose placement of terms is paraphrased, and steps 2 and 4 evidence quotes are partial or not the defining statements; the procedure as a whole is a composite of several source passages (overview on p.3 and equations) and the 'inputs' for step 5 and 6 are not all stated on that page. Step 3 evidence (Equation 1 text on p.2) is correct in locator page.",
+   "checked_page": 3
+  },
+  "C.parameters:\u03b3 (global-bias regularization)": {
+   "verdict": "supported",
+   "reason": "p.4 states five 3D LUTs for lattice regression with \u03b3 \u2208 {.1,1,10,20,50}, matching the value.",
+   "checked_page": 4
+  },
+  "C.parameters:\u03b1 (Laplacian regularization)": {
+   "verdict": "supported",
+   "reason": "p.3 states \u03b1 (or \u03b3) held at baseline 1 while the other varied over {.1,1,10,100} in preliminary experiments; matches.",
+   "checked_page": 3
+  },
+  "C.parameters:\u03bb (Tikhonov regularization)": {
+   "verdict": "supported",
+   "reason": "p.4 states three 3D LUTs for Tikhonov with \u03bb \u2208 {1,10,20}.",
+   "checked_page": 4
+  },
+  "C.parameters:3D LUT grid size": {
+   "verdict": "supported",
+   "reason": "p.4 states a 17 \u00d7 17 \u00d7 17 3D LUT. The 'applies_when' inverse device characterization is a scope condition the paper does state in intro (p.2 mentions focus on inverse characterization), but the grid-size statement itself is directly supported.",
+   "checked_page": 4
+  },
+  "C.parameters:L* range for 3D LUT": {
+   "verdict": "supported",
+   "reason": "p.4 gives L* \u2208 [0,100] for the 17\u00d717\u00d717 LUT.",
+   "checked_page": 4
+  },
+  "C.parameters:a*, b* range for 3D LUT": {
+   "verdict": "supported",
+   "reason": "p.4 gives a*,b* \u2208 [\u2212100,100].",
+   "checked_page": 4
+  },
+  "C.parameters:number of training samples": {
+   "verdict": "supported",
+   "reason": "p.4 states training samples measured from TC9.18 target with 918 values, and p.5 confirms 918 training samples.",
+   "checked_page": 4
+  },
+  "C.parameters:measurement device and conditions": {
+   "verdict": "supported",
+   "reason": "p.4 states X-Rite iSis spectrophotometer, D50 illuminant, 2\u00b0 observer angle, UV filter.",
+   "checked_page": 4
+  },
+  "C.parameters:measurement variability (stability test)": {
+   "verdict": "supported",
+   "reason": "p.4 states variability of less than .1 mean and 1 maximum \u0394E2000 over five rounds of 918-sample target.",
+   "checked_page": 4
+  },
+  "C.parameters:time to solve 173 LUTs with lattice regression": {
+   "verdict": "supported",
+   "reason": "p.4 states 173 LUTs solved in under .5 seconds on an Intel 1.83GHz Core 2 Duo.",
+   "checked_page": 4
+  },
+  "D.results:#01b3d2a9": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=.1 median is 2.33.",
+   "checked_page": 5
+  },
+  "D.results:#86f8bcc3": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=.1 95%-ile is 5.87.",
+   "checked_page": 5
+  },
+  "D.results:#79199023": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=.1 max is 9.79.",
+   "checked_page": 5
+  },
+  "D.results:#3f94b409": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=1 median is 2.77.",
+   "checked_page": 5
+  },
+  "D.results:#f98b6f95": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=1 95%-ile is 6.48.",
+   "checked_page": 5
+  },
+  "D.results:#54fe3330": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=1 max is 11.74.",
+   "checked_page": 5
+  },
+  "D.results:#9fc4ab3d": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=10 median is 3.25.",
+   "checked_page": 5
+  },
+  "D.results:#54f0c4be": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=10 95%-ile is 8.92.",
+   "checked_page": 5
+  },
+  "D.results:#2f68f30b": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=10 max is 15.34.",
+   "checked_page": 5
+  },
+  "D.results:#34c78243": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=20 median is 3.80.",
+   "checked_page": 5
+  },
+  "D.results:#6f73d065": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=20 95%-ile is 9.62.",
+   "checked_page": 5
+  },
+  "D.results:#82acbe18": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=20 max is 17.67.",
+   "checked_page": 5
+  },
+  "D.results:#5db11200": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=50 median is 4.19.",
+   "checked_page": 5
+  },
+  "D.results:#8aa1ca75": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=50 95%-ile is 10.21.",
+   "checked_page": 5
+  },
+  "D.results:#3543e0ed": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Lattice \u03b3=50 max is 19.11.",
+   "checked_page": 5
+  },
+  "D.results:#5d14d85e": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=1 median is 3.25.",
+   "checked_page": 5
+  },
+  "D.results:#620136b4": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=1 95%-ile is 7.20.",
+   "checked_page": 5
+  },
+  "D.results:#24195dfd": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=1 max is 14.29.",
+   "checked_page": 5
+  },
+  "D.results:#79ebaa20": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=10 median is 3.04.",
+   "checked_page": 5
+  },
+  "D.results:#06347d53": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=10 95%-ile is 6.93.",
+   "checked_page": 5
+  },
+  "D.results:#45f3ba3e": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=10 max is 13.49.",
+   "checked_page": 5
+  },
+  "D.results:#8defc4ed": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=20 median is 3.14.",
+   "checked_page": 5
+  },
+  "D.results:#bb693975": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=20 95%-ile is 7.05.",
+   "checked_page": 5
+  },
+  "D.results:#06fbcc33": {
+   "verdict": "supported",
+   "reason": "Table 1 Samsung, Tikhonov \u03bb=20 max is 13.48.",
+   "checked_page": 5
+  },
+  "D.results:#64e8bc1c": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=.1 median is 1.03.",
+   "checked_page": 5
+  },
+  "D.results:#4b28260a": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=.1 95%-ile is 2.56.",
+   "checked_page": 5
+  },
+  "D.results:#b7f640e6": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=.1 max is 6.19.",
+   "checked_page": 5
+  },
+  "D.results:#a6adeb46": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=1 median is 1.22.",
+   "checked_page": 5
+  },
+  "D.results:#f0447f0b": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=1 95%-ile is 3.25.",
+   "checked_page": 5
+  },
+  "D.results:#7914baea": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=1 max is 5.50.",
+   "checked_page": 5
+  },
+  "D.results:#4cfc852d": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=10 median is 2.38.",
+   "checked_page": 5
+  },
+  "D.results:#3e487596": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=10 95%-ile is 5.98.",
+   "checked_page": 5
+  },
+  "D.results:#f7f136bb": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=10 max is 10.26.",
+   "checked_page": 5
+  },
+  "D.results:#2a472c33": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=20 median is 2.81.",
+   "checked_page": 5
+  },
+  "D.results:#b79e9f06": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=20 95%-ile is 6.56.",
+   "checked_page": 5
+  },
+  "D.results:#0bff09d1": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=20 max is 10.58.",
+   "checked_page": 5
+  },
+  "D.results:#23c11e4c": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=50 median is 3.26.",
+   "checked_page": 5
+  },
+  "D.results:#541909d0": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=50 95%-ile is 7.13.",
+   "checked_page": 5
+  },
+  "D.results:#fa6a008e": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Lattice \u03b3=50 max is 10.88.",
+   "checked_page": 5
+  },
+  "D.results:#64b90c1a": {
+   "verdict": "supported",
+   "reason": "Table 2 HP, Tikhonov \u03bb=1 median is 1.27.",
+   "checked_page": 5
+  },
+  "D.results:#f7923807": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=1 row (1.27 2.94 5.16) gives 95%-ile 2.94 for HP inkjet.",
+   "checked_page": 5
+  },
+  "D.results:#dbc1e55e": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=1 row gives max 5.16 for HP inkjet.",
+   "checked_page": 5
+  },
+  "D.results:#f8ab0e5b": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=10 row (1.34 3.09 5.28) gives median 1.34 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#7370b665": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=10 row gives 95%-ile 3.09 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#eb8abd73": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=10 row gives max 5.28 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#d05cb9e9": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=20 row (1.38 3.06 6.10) gives median 1.38 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#8b61944b": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=20 row gives 95%-ile 3.06 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#56105e64": {
+   "verdict": "supported",
+   "reason": "Table 2 Tikhonov \u03bb=20 row gives max 6.10 for HP.",
+   "checked_page": 5
+  },
+  "D.results:#3988c00f": {
+   "verdict": "partially_supported",
+   "reason": "Table 3 gives Samsung lattice median 2.33, but the item's claim that the test set is 12 random points is not stated; the 12 points were used to select \u03b3, and the test-set description is not supported by the source.",
+   "checked_page": 5
+  },
+  "D.results:#525e7b47": {
+   "verdict": "partially_supported",
+   "reason": "Table 3 gives Samsung lattice 95%-ile 5.87, but the item's 12-point test-set description is not supported; the 12 points were only used for parameter selection.",
+   "checked_page": 5
+  },
+  "D.results:#45a7fe83": {
+   "verdict": "supported",
+   "reason": "Table 3 Samsung Lattice smoothness entry is 9/13, versus Tikhonov 4/13.",
+   "checked_page": 5
+  },
+  "D.results:#cb3181ae": {
+   "verdict": "partially_supported",
+   "reason": "Table 3 gives HP lattice median 1.03, but the 12-point test-set description is not supported by the source.",
+   "checked_page": 5
+  },
+  "D.results:#6eccd365": {
+   "verdict": "partially_supported",
+   "reason": "Table 3 gives HP lattice 95%-ile 2.56, but the 12-point test-set description is not supported by the source.",
+   "checked_page": 5
+  },
+  "D.results:#2b747542": {
+   "verdict": "supported",
+   "reason": "Table 3 HP Lattice smoothness entry is 2/13.",
+   "checked_page": 5
+  },
+  "D.comparisons:#34cd3cbb": {
+   "verdict": "supported",
+   "reason": "Text states lattice \u03b3=.1 gave 23%, 15%, and 27% lower median, 95th percentile, and maximum error than best Tikhonov; quote is verbatim and Table 1 values (2.33 vs 3.04) are consistent.",
+   "checked_page": 4
+  },
+  "D.comparisons:#8ebecf94": {
+   "verdict": "partially_supported",
+   "reason": "Table 3 supports lower median and comparable smoothness for Samsung, but the cited quote shows only Samsung rows; the HP smoothness claim (2/13 vs 11/13) is not in the evidence quote.",
+   "checked_page": 5
+  },
+  "E.assumptions:#f7a5db2c": {
+   "verdict": "supported",
+   "reason": "Quote appears verbatim on p.1 in the Tikhonov paragraph: 'we assume all the data have been properly standard normalized'.",
+   "checked_page": 1
+  },
+  "E.assumptions:#5e410de7": {
+   "verdict": "supported",
+   "reason": "p.2 states the domain is scaled and translated so the md lattice spans [0,m-1]^d, with nodes at integer coordinates.",
+   "checked_page": 2
+  },
+  "E.assumptions:#cb7a6959": {
+   "verdict": "supported",
+   "reason": "p.2 says trilinear, pyramidal and tetrahedral interpolation are linear weightings; p.3 defines the trilinear weights nu_j used to build w(x) and W.",
+   "checked_page": 3
+  },
+  "E.assumptions:#8bc358c5": {
+   "verdict": "supported",
+   "reason": "p.3 states that inclusion of the Laplacian term guarantees a solution to (1).",
+   "checked_page": 3
+  },
+  "E.assumptions:#37db373b": {
+   "verdict": "supported",
+   "reason": "p.4 Accuracy Experimental Details: X-Rite iSis, D50 illuminant, 2\u00b0 observer, UV filter.",
+   "checked_page": 4
+  },
+  "E.assumptions:#0118abbb": {
+   "verdict": "supported",
+   "reason": "p.4 Perceptual Experimental Details states approximately D50 lighting from two 4700K Sollux lamps.",
+   "checked_page": 4
+  },
+  "E.assumptions:#be154001": {
+   "verdict": "supported",
+   "reason": "p.6 states smoothness tests focused on in-gamut gradients only so as not to confound LUT estimation with gamut mapping.",
+   "checked_page": 6
+  },
+  "E.invariances:#cb582ace": {
+   "verdict": "supported",
+   "reason": "p.4 confirms D50 illuminant at 2\u00b0 observer for the spectrophotometer measurements.",
+   "checked_page": 4
+  },
+  "E.invariances:#1520d840": {
+   "verdict": "supported",
+   "reason": "p.4 confirms approximately D50 lighting from two 4700K Sollux lamps for the perceptual experiments.",
+   "checked_page": 4
+  },
+  "E.invariances:#d1d899bb": {
+   "verdict": "supported",
+   "reason": "p.2 says trilinear, pyramidal and tetrahedral interpolation are linear weightings; p.3 and p.6 tie the objective to trilinear interpolation.",
+   "checked_page": 2
+  },
+  "E.limitations:#a7ca74f7": {
+   "verdict": "supported",
+   "reason": "p.2 says without ample training data the solution is not necessarily unique; p.3 says Laplacian regularization guarantees a solution to (1).",
+   "checked_page": 2
+  },
+  "E.limitations:#787c0e83": {
+   "verdict": "supported",
+   "reason": "p.3 describes severe clipping near the gamut edge without the global bias, and introduces the global bias term as the remedy.",
+   "checked_page": 3
+  },
+  "E.limitations:#00d603f8": {
+   "verdict": "supported",
+   "reason": "p.5 Conclusions state the cross-validated parameter choices were at the extremes of the considered ranges, and recommend a wider range.",
+   "checked_page": 5
+  },
+  "E.limitations:#920034ea": {
+   "verdict": "supported",
+   "reason": "p.6 says lattice regression is designed for trilinear interpolation, other linear methods are only hypothesized to work, and this requires testing.",
+   "checked_page": 6
+  },
+  "E.limitations:#45e7eb40": {
+   "verdict": "supported",
+   "reason": "p.6 says the smoothing terms were hoped to yield smooth RGB outputs but results were comparable to Tikhonov, which the authors count as unsuccessful.",
+   "checked_page": 6
+  },
+  "E.claims:C-0101": {
+   "verdict": "supported",
+   "reason": "p.3 presents the closed-form solution (Equation 5) for the objective combining empirical risk, Laplacian regularization and global bias, with W, L and B-tilde defined as stated.",
+   "checked_page": 3
+  },
+  "E.claims:C-0102": {
+   "verdict": "supported",
+   "reason": "p.5 Table 1 gives Lattice \u03b3=.1 values 2.33 / 5.87 / 9.79 for the Samsung printer; p.4 describes the 918 in-gamut CIELab test values.",
+   "checked_page": 5
+  },
+  "E.claims:C-0103": {
+   "verdict": "supported",
+   "reason": "p.5 Table 2 gives Lattice \u03b3=.1 values 1.03 / 2.56 / 6.19 for the HP printer; the 918-point test set is described on p.4.",
+   "checked_page": 5
+  },
+  "E.claims:C-0104": {
+   "verdict": "supported",
+   "reason": "p.5 states cross-validation with 12 random test points selected \u03b3=.1 for lattice and \u03bb=20 for Tikhonov for both printers.",
+   "checked_page": 5
+  },
+  "E.claims:C-0105": {
+   "verdict": "supported",
+   "reason": "p.4 states 173 LUTs were solved in under .5 seconds versus upwards of 60 seconds for Tikhonov on an Intel 1.83GHz Core 2 Duo.",
+   "checked_page": 4
+  },
+  "E.claims:C-0106": {
+   "verdict": "supported",
+   "reason": "p.5 states 23%, 15% and 27% lower median, 95th percentile and max error. Recomputing from Table 1 against the best Tikhonov values (3.04, 6.93, 13.48) gives 23.4%, 15.3% and 27.4%.",
+   "checked_page": 5
+  },
+  "E.claims:C-0107": {
+   "verdict": "overgeneralized",
+   "reason": "The lower-error part is supported, but Table 3 on p.5 shows smoothness of 2/13 for HP lattice versus 11/13 for HP Tikhonov, so 'comparable smoothness' holds only for Samsung (9/13 vs 4/13). The claim omits this.",
+   "checked_page": 5
+  }
+ },
+ "audited": 136,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.015261325,
+ "dr_name": "dr.repaired.json"
+}

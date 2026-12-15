@@ -1,0 +1,1171 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000089",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "dataset",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Existing image segmentation methods are either too slow for practical use or fail to capture perceptually important non-local properties of an image.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Introduction",
+          "quote": "While the past few years have seen considerable progress in eigenvector-based methods of image segmentation (e.g., [14, 16]), these methods are too slow to be practical for many applications.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Introduction",
+          "quote": "While there are other approaches to image segmentation that are highly e\ufb03cient, these methods generally fail to capture perceptually important non-local properties of an image as discussed below.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A graph-based segmentation method that adaptively adjusts the segmentation criterion based on the degree of variability in neighboring regions can capture perceptually important non-local properties while remaining computationally efficient.",
+      "evidence": [
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Introduction",
+          "quote": "our technique adaptively adjusts the segmentation criterion based on the degree of variability in neighboring regions of the image. This results in a method that, while making greedy decisions, can be shown to obey certain non-obvious global properties.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Image segmentation",
+      "Graph-based representation",
+      "Grid graphs",
+      "Nearest neighbor graphs"
+    ],
+    "scope_out": [
+      "Segmentation using quantiles (NP-hard)",
+      "Eigenvector-based methods"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Computer",
+          "details": "General purpose computing for algorithm execution.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Introduction",
+              "quote": "The method also runs in a small fraction of a second for the 320 \u00d7 240 image in the example.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Synthetic image",
+          "details": "Rectangular-shaped intensity ramp and constant intensity region with a hole.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Introduction",
+              "quote": "Consider the image shown in the top left of Figure 1. Most people will say that this image has three distinct regions",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Street scene",
+          "details": "320 x 240 color image.",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Figure 2",
+              "quote": "Figure 2: A street scene (320 \u00d7 240 color image), and the segmentation results produced by our algorithm",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Baseball scene",
+          "details": "432 x 294 grey image.",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Figure 3",
+              "quote": "Figure 3: A baseball scene (432 \u00d7 294 grey image), and the segmentation results produced by our algorithm",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Indoor scene",
+          "details": "320 x 240 color image.",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Figure 4",
+              "quote": "Figure 4: An indoor scene (image 320 \u00d7 240, color), and the segmentation results produced by our algorithm",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Not specified",
+          "details": "The source does not specify the illumination conditions for the images used.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "We apply the algorithm to image segmentation using two di\ufb00erent kinds of local neighborhoods in constructing the graph, and illustrate the results with both real and synthetic images.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Pairwise region comparison predicate",
+          "details": "Predicate D(C1, C2) based on internal difference Int(C) and difference between components Dif(C1, C2).",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Equation 3",
+              "quote": "D(C1, C2) = true if Dif(C1, C2) > MInt(C1, C2) false otherwise",
+              "quote_kind": "equation"
+            }
+          ]
+        },
+        {
+          "name": "Internal difference",
+          "details": "Largest weight in the minimum spanning tree of the component.",
+          "evidence": [
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Equation 1",
+              "quote": "Int(C) = max e\u2208MST(C,E) w(e)",
+              "quote_kind": "equation"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "COIL database",
+          "details": "128 x 128 images of objects.",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Section 5",
+              "quote": "For instance, in the 128\u00d7128 images of the COIL database of objects we use k = 150.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "ANN algorithm",
+          "details": "Used to find nearest neighbors for feature space graphs.",
+          "evidence": [
+            {
+              "page_printed": "18",
+              "page_pdf": 18,
+              "locator": "Section 6",
+              "quote": "We use the ANN algorithm [1] to \ufb01nd the nearest neighbors for each point.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Internal difference",
+        "definition_quote": "We de\ufb01ne the internal di\ufb00erence of a component C \u2286V to be the largest weight in the minimum spanning tree of the component, MST(C, E).",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.1",
+            "quote": "We de\ufb01ne the internal di\ufb00erence of a component C \u2286V to be the largest weight in the minimum spanning tree of the component, MST(C, E).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Difference between two components",
+        "definition_quote": "We de\ufb01ne the di\ufb00erence between two components C1, C2 \u2286V to be the minimum weight edge connecting the two components.",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.1",
+            "quote": "We de\ufb01ne the di\ufb00erence between two components C1, C2 \u2286V to be the minimum weight edge connecting the two components.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Pairwise region comparison predicate",
+        "definition_quote": "The region comparison predicate evaluates if there is evidence for a boundary between a pair or components by checking if the di\ufb00erence between the components, Dif(C1, C2), is large relative to the internal di\ufb00erence within at least one of the components",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.1",
+            "quote": "The region comparison predicate evaluates if there is evidence for a boundary between a pair or components by checking if the di\ufb00erence between the components, Dif(C1, C2), is large relative to the internal di\ufb00erence within at least one of the components",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Minimum internal difference",
+        "definition_quote": "MInt(C1, C2) = min(Int(C1) + \u03c4(C1), Int(C2) + \u03c4(C2)).",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 4",
+            "quote": "MInt(C1, C2) = min(Int(C1) + \u03c4(C1), Int(C2) + \u03c4(C2)).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Too fine",
+        "definition_quote": "A segmentation S is too \ufb01ne if there is some pair of regions C1, C2 \u2208S for which there is no evidence for a boundary between them.",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Definition 1",
+            "quote": "De\ufb01nition 1 A segmentation S is too \ufb01ne if there is some pair of regions C1, C2 \u2208S for which there is no evidence for a boundary between them.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Too coarse",
+        "definition_quote": "A segmentation S is too coarse when there exists a proper re\ufb01nement of S that is not too \ufb01ne.",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Definition 2",
+            "quote": "De\ufb01nition 2 A segmentation S is too coarse when there exists a proper re\ufb01nement of S that is not too \ufb01ne.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Refinement",
+        "definition_quote": "Given two segmentations S and T of the same base set, we say that T is a re\ufb01nement of S when each component of T is contained in (or equal to) some component of S.",
+        "scope": "Graph-based image segmentation",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "Given two segmentations S and T of the same base set, we say that T is a re\ufb01nement of S when each component of T is contained in (or equal to) some component of S.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Int(C)",
+        "meaning": "Internal difference of a component C",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 1",
+            "quote": "Int(C) = max e\u2208MST(C,E) w(e)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Dif(C1, C2)",
+        "meaning": "Difference between two components C1 and C2",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 2",
+            "quote": "Dif(C1, C2) = min vi\u2208C1,vj\u2208C2,(vi,vj)\u2208E w((vi, vj))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "D(C1, C2)",
+        "meaning": "Pairwise region comparison predicate",
+        "dimension": "boolean",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 3",
+            "quote": "D(C1, C2) = true if Dif(C1, C2) > MInt(C1, C2) false otherwise",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "MInt(C1, C2)",
+        "meaning": "Minimum internal difference between components C1 and C2",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 4",
+            "quote": "MInt(C1, C2) = min(Int(C1) + \u03c4(C1), Int(C2) + \u03c4(C2)).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c4(C)",
+        "meaning": "Threshold function for component C",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 5",
+            "quote": "\u03c4(C) = k/|C|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "Constant parameter for threshold function",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3.1",
+            "quote": "\u03c4(C) = k/|C|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "|C|",
+        "meaning": "Size of component C",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3.1",
+            "quote": "\u03c4(C) = k/|C|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w(e)",
+        "meaning": "Weight of edge e",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 1",
+            "quote": "Int(C) = max e\u2208MST(C,E) w(e)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "Int(C) = \\max_{e \\in MST(C,E)} w(e)",
+        "role": "model",
+        "variables": [
+          "Int(C)",
+          "e",
+          "MST(C,E)",
+          "w(e)"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 1",
+            "quote": "Int(C) = max e\u2208MST(C,E) w(e)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "Dif(C_1, C_2) = \\min_{v_i \\in C_1, v_j \\in C_2, (v_i, v_j) \\in E} w((v_i, v_j))",
+        "role": "model",
+        "variables": [
+          "Dif(C_1, C_2)",
+          "v_i",
+          "C_1",
+          "v_j",
+          "C_2",
+          "E",
+          "w((v_i, v_j))"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 2",
+            "quote": "Dif(C1, C2) = min vi\u2208C1,vj\u2208C2,(vi,vj)\u2208E w((vi, vj))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "D(C_1, C_2) = \\begin{cases} \\text{true} & \\text{if } Dif(C_1, C_2) > MInt(C_1, C_2) \\\\ \\text{false} & \\text{otherwise} \\end{cases}",
+        "role": "model",
+        "variables": [
+          "D(C_1, C_2)",
+          "Dif(C_1, C_2)",
+          "MInt(C_1, C_2)"
+        ],
+        "dimensions": "boolean",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation 3",
+            "quote": "D(C1, C2) = true if Dif(C1, C2) > MInt(C1, C2) false otherwise",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "MInt(C_1, C_2) = \\min(Int(C_1) + \\tau(C_1), Int(C_2) + \\tau(C_2))",
+        "role": "model",
+        "variables": [
+          "MInt(C_1, C_2)",
+          "Int(C_1)",
+          "\\tau(C_1)",
+          "Int(C_2)",
+          "\\tau(C_2)"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 4",
+            "quote": "MInt(C1, C2) = min(Int(C1) + \u03c4(C1), Int(C2) + \u03c4(C2)).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "\\tau(C) = k/|C|",
+        "role": "model",
+        "variables": [
+          "\\tau(C)",
+          "k",
+          "|C|"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 5",
+            "quote": "\u03c4(C) = k/|C|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "Dif(C_1, C_2) = Kth_{(v_i, v_j) \\in E, v_i \\in C_1, v_j \\in C_2} w((v_i, v_j))",
+        "role": "model",
+        "variables": [
+          "Dif(C_1, C_2)",
+          "Kth",
+          "w((v_i, v_j))"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Equation 6",
+            "quote": "Dif(C1, C2) = Kth w((vi, vj))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "c/d \\le v \\iff d/(c+d) \\ge 1/(v+1)",
+        "role": "model",
+        "variables": [
+          "c",
+          "d",
+          "v"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "22",
+            "page_pdf": 22,
+            "locator": "Equation 7",
+            "quote": "c d \u2264v \u21d4 d c + d \u2265 1 v + 1",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "segmentation_algorithm_1",
+        "name": "Segmentation Algorithm",
+        "purpose": "To segment an image into regions using a graph-based representation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Sort E into pi = (o1, . . . , om), by non-decreasing edge weight.",
+            "inputs": [
+              "E (edge set)"
+            ],
+            "outputs": [
+              "pi (sorted edge list)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Graph G = (V, E) defined"
+            ],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Algorithm 1",
+                "quote": "0. Sort E into \u03c0 = (o1, . . . , om), by non-decreasing edge weight.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Start with a segmentation S0, where each vertex vi is in its own component.",
+            "inputs": [
+              "V (vertices)"
+            ],
+            "outputs": [
+              "S0 (initial segmentation)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Algorithm 1",
+                "quote": "1. Start with a segmentation S0, where each vertex vi is in its own component.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Repeat step 3 for q = 1, . . . , m.",
+            "inputs": [
+              "m (number of edges)"
+            ],
+            "outputs": [],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Algorithm 1",
+                "quote": "2. Repeat step 3 for q = 1, . . . , m.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Construct Sq given Sq-1. If vi and vj are in disjoint components and w(oq) <= MInt(Ci, Cj), merge the two components.",
+            "inputs": [
+              "Sq-1",
+              "oq (q-th edge)"
+            ],
+            "outputs": [
+              "Sq"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Algorithm 1",
+                "quote": "3. Construct Sq given Sq\u22121 as follows. Let vi and vj denote the vertices connected by the q-th edge in the ordering, i.e., oq = (vi, vj).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Return S = Sm.",
+            "inputs": [
+              "Sm"
+            ],
+            "outputs": [
+              "S (final segmentation)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Algorithm 1",
+                "quote": "4. Return S = Sm.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Algorithm 1",
+            "quote": "Algorithm 1 Segmentation algorithm.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "value": 300,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "image_resolution",
+            "operator": ">=",
+            "value": "320x240",
+            "free_text": "In the 320 \u00d7 240 or larger images"
+          }
+        ],
+        "rationale_quote": "In the 320 \u00d7 240 or larger images, such as the street scene and the baseball player, we use k = 300.",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Section 5",
+            "quote": "In the 320 \u00d7 240 or larger images, such as the street scene and the baseball player, we use k = 300.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "k",
+        "value": 150,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "image_resolution",
+            "operator": "==",
+            "value": "128x128",
+            "free_text": "In the 128\u00d7128 images of the COIL database of objects"
+          }
+        ],
+        "rationale_quote": "In the 128\u00d7128 images of the COIL database of objects we use k = 150.",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Section 5",
+            "quote": "In the 128\u00d7128 images of the COIL database of objects we use k = 150.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "sigma",
+        "value": 0.8,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "processing_step",
+            "operator": "==",
+            "value": "Gaussian smoothing",
+            "free_text": "We always use a Gaussian with \u03c3 = 0.8"
+          }
+        ],
+        "rationale_quote": "We always use a Gaussian with \u03c3 = 0.8, which does not produce any visible change to the image but helps remove artifacts.",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5",
+            "quote": "We always use a Gaussian with \u03c3 = 0.8, which does not produce any visible change to the image but helps remove artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "nearest_neighbors",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "graph_construction",
+            "operator": "==",
+            "value": "nearest_neighbor_graph",
+            "free_text": "For the examples reported here we use ten nearest neighbors of each pixel to generate the edges of the graph."
+          }
+        ],
+        "rationale_quote": "For the examples reported here we use ten nearest neighbors of each pixel to generate the edges of the graph.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6",
+            "quote": "For the examples reported here we use ten nearest neighbors of each pixel to generate the edges of the graph.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Algorithm running time",
+        "value": "O(n log n)",
+        "unit": null,
+        "condition": "n image pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1",
+            "quote": "e\ufb03cient \u2013 running in O(n log n) time for n image pixels and with low constant factors,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Algorithm running time",
+        "value": "O(m log m)",
+        "unit": null,
+        "condition": "m graph edges",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "It can be implemented to run in O(m log m) time, where m is the number of edges in the graph.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Algorithm running time (Steps 1-3)",
+        "value": "O(m\u03b1(m))",
+        "unit": null,
+        "condition": "m graph edges",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 4.1",
+            "quote": "Steps 1-3 of the algorithm take O(m\u03b1(m)) time, where \u03b1 is the very slow-growing inverse Ackerman\u2019s function.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The image is represented as an undirected graph G = (V, E) where vertices are pixels and edges connect neighboring pixels.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3",
+            "quote": "Let G = (V, E) be an undirected graph with vertices vi \u2208V , the set of elements to be segmented, and edges (vi, vj) \u2208E corresponding to pairs of neighboring vertices.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Edge weights w((vi, vj)) are non-negative measures of dissimilarity between neighboring elements.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3",
+            "quote": "Each edge (vi, vj) \u2208E has a corresponding weight w((vi, vj)), which is a non-negative measure of the dissimilarity between neighboring elements vi and vj.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The threshold function used to control the segmentation scale is \u03c4(C) = k/|C|.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation 5",
+            "quote": "\u03c4(C) = k/|C|",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Segmentation result",
+        "behavior": "The segmentation produced by the algorithm is independent of the non-decreasing weight order of the edges.",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Theorem 3",
+            "quote": "Theorem 3 The segmentation produced by Algorithm 1 does not depend on which non-decreasing weight order of the edges is used.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "The algorithm makes greedy decisions.",
+        "effect": "The algorithm may not produce globally optimal segmentations in the same sense as non-greedy methods.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "although this algorithm makes greedy decisions it produces segmentations that satisfy global properties.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The algorithm is based on grid graphs.",
+        "effect": "Narrow boundary regions (one or two pixels wide) can occur.",
+        "detection_signal": null,
+        "mitigation": "Such regions can be eliminated if desired, by removing long thin regions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5",
+            "quote": "Such narrow regions occur because there is a one or two pixel wide area that is halfway between the two neighboring regions in color and intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Using a quantile rather than the minimum edge weight for the difference measure.",
+        "effect": "The problem of finding a segmentation that is neither too coarse nor too fine becomes NP-hard.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Appendix",
+            "quote": "We show that with this modi\ufb01cation the problem of \ufb01nding a segmentation that is neither too coarse nor too \ufb01ne becomes NP-hard.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The segmentation algorithm runs in O(m log m) time.",
+        "conditions": [
+          {
+            "variable": "m",
+            "operator": "==",
+            "value": null,
+            "free_text": "m is the number of edges in the graph"
+          }
+        ],
+        "payload": {
+          "value": "O(m log m)",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "It can be implemented to run in O(m log m) time, where m is the number of edges in the graph.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Time complexity = O(m log m)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The segmentation produced by the algorithm is neither too coarse nor too fine.",
+        "conditions": [
+          {
+            "variable": "predicate D",
+            "operator": "==",
+            "value": null,
+            "free_text": "using the region comparison predicate D defined in (3)"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Theorem 1",
+            "quote": "Theorem 1 The segmentation S produced by Algorithm 1 is not too \ufb01ne according to De\ufb01nition 1, using the region comparison predicate D de\ufb01ned in (3).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Segmentation S is not too coarse and not too fine"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "Finding a segmentation that is neither too coarse nor too fine using a quantile-based difference measure is NP-hard.",
+        "conditions": [
+          {
+            "variable": "difference measure",
+            "operator": "==",
+            "value": null,
+            "free_text": "using Dif as defined in Equation 6"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Theorem 4",
+            "quote": "Theorem 4 The problem of \ufb01nding a segmentation that is neither too coarse nor too \ufb01ne using Dif as de\ufb01ned in Equation 6 is NP-hard.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "Complexity = NP-hard"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns algorithmic time complexity O(m log m) for graph segmentation, and no vocabulary id in the closed list covers computational runtime, so no link is made.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim that the segmentation is neither too coarse nor too fine is a mathematical property of a segmentation algorithm, and no closed-list id describes segmentation quality.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The NP-hardness claim for a quantile-based difference measure has no matching closed-list id, so it is returned as null.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-001"
+        ],
+        "rule_sketch": "For k parameter with image_resolution >= 320x240, the recommended value is k = 300 (no numeric threshold is claimed for the algorithm itself beyond this recommendation).",
+        "scope": "Graph-based image segmentation with images of at least 320 x 240 pixels, as stated in the source.",
+        "notes": "Drafted from the parameters section; the source describes this as a recommended parameter choice, not a hard requirement. Does not map to any closed-list variable."
+      },
+      {
+        "claim_keys": [
+          "C-001"
+        ],
+        "rule_sketch": "For k parameter with image_resolution == 128x128 (COIL database images), the recommended value is k = 150.",
+        "scope": "Graph-based image segmentation on 128 x 128 COIL object images only.",
+        "notes": "Drafted from the parameters section; the source describes this as a recommended parameter choice, not a hard requirement. Does not map to any closed-list variable."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "image_resolution",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source states parameter applicability conditions on image resolution (e.g., 320x240 or larger, 128x128), which no closed-list variable captures."
+      },
+      {
+        "name": "segmentation_k",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source defines a constant k controlling the threshold function tau(C)=k/|C| and reports recommended values 300 and 150."
+      },
+      {
+        "name": "algorithm_runtime_order",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source reports asymptotic runtime O(n log n), O(m log m) and O(m alpha(m)) for the algorithm, with no closed-list metric for runtime."
+      },
+      {
+        "name": "segmentation_too_fine_too_coarse",
+        "kind": "metric",
+        "unit": null,
+        "rationale": "The source defines and proves properties of segmentations being too fine or too coarse, which no closed-list metric covers."
+      }
+    ],
+    "operational_summary": "Source SRC-000089 is a journal article proposing a graph-based image segmentation method that adapts its criterion to local variability, aiming for efficiency and non-local perceptual properties. The record reports three claims: O(m log m) runtime for m graph edges, a theorem that the output is neither too coarse nor too fine under a region comparison predicate, and NP-hardness of the same goal with a quantile-based difference measure. Recommended parameter values are k = 300 for images of 320 x 240 or larger and k = 150 for 128 x 128 COIL images. The record lists synthetic, street, baseball and indoor scene targets, with illumination not specified. None of the claims maps to the closed colorimetric calibration vocabulary, so all links are null. The source is a computer-vision segmentation paper, so the closed vocabulary does not apply to its content."
+  }
+}

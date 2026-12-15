@@ -1,0 +1,3436 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000050",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "benchmark",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Estimate multidimensional look-up-table (LUT) outputs so that interpolation of the LUT reproduces training samples accurately while producing smooth transitions and a steady global trend.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "solves for an entire LUT at once by optimizing the three-fold objective of 1) low interpolation error on training data, 2) smooth transitions between adjacent LUT outputs, and 3) a steady overall functional trend.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "102",
+          "page_pdf": 2,
+          "locator": "Lattice Regression / Empirical Risk",
+          "quote": "Given fixed node outputs B, the result of interpolating the training data from the LUT can be expressed as \u02c6f(X) = BW.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Lattice regression, which minimizes regularized interpolation error on training data, will estimate accurate and smooth color mappings.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "we propose a framework to answer this question, termed lattice regression, that estimates LUTs by minimizing the regularized interpolation error on the training data.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "103",
+          "page_pdf": 3,
+          "locator": "Lattice Regression (first paragraph)",
+          "quote": "The main idea behind the proposed lattice regression is to choose output colors for LUT gridpoints that interpolate the training data accurately.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Inverse device characterization where placement of training examples cannot be controlled directly",
+      "LUTs populated on a regular lattice with trilinear interpolation",
+      "3D LUTs covering L* in [0,100], a*,b* in [\u2212100,100]"
+    ],
+    "scope_out": [
+      "Estimation methods for 1D LUTs using lattice regression (not designed for 1D LUTs)",
+      "Non-linear interpolation methods and non-trilinear interpolation implementations (not tested)",
+      "Gamut-mapping design integrated into LUT estimation (not investigated)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "HP Photosmart D7260 ink jet printer",
+          "details": "Used as one of two printers for accuracy and perceptual smoothness tests.",
+          "evidence": [
+            {
+              "page_printed": "103",
+              "page_pdf": 3,
+              "locator": "Experiments",
+              "quote": "The proposed lattice regression (5) was tested for color management accuracy and perceptual smoothness on an HP Photosmart D7260 ink jet printer",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Samsung CLP-300 laser printer",
+          "details": "Used as one of two printers for accuracy and perceptual smoothness tests.",
+          "evidence": [
+            {
+              "page_printed": "103",
+              "page_pdf": 3,
+              "locator": "Experiments",
+              "quote": "The proposed lattice regression (5) was tested for color management accuracy and perceptual smoothness on an HP Photosmart D7260 ink jet printer and a Samsung CLP-300 laser printer.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Gretag Macbeth TC9.18 RGB target",
+          "details": "918 values including 789 regularly-sampled RGB values and neutral ramps with 189 samples; used as training samples.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "Training samples were measured by printing the Gretag MacBeth TC9.18 RGB target, which has 918 values, including 789 regularly-sampled RGB values and neutral ramps with 189 samples.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "D50 illuminant",
+          "details": "Measurements with X-Rite iSis used D50 illuminant at a 2\u00b0 observer angle and UV filter.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "The targets were measured with an X-Rite iSis spectrophotometer using D50 illuminant at a 2\u25e6observer angle and UV filter.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "approx D50 from two 4700K Sollux lamps",
+          "details": "Lighting for perceptual experiments produced by two 4700K Sollux lamps.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Perceptual Experimental Details",
+              "quote": "The experiments were carried out with approximately D50 lighting produced by two 4700K Sollux lamps by Tailored Lighting.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "X-Rite iSis spectrophotometer",
+          "details": "Used to measure printed targets with D50 illuminant, 2\u00b0 observer and UV filter; device stability reported.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "The targets were measured with an X-Rite iSis spectrophotometer using D50 illuminant at a 2\u25e6observer angle and UV filter.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "A stability test of five measurement rounds of a 918-sample target with this device showed a measurement variability of less than .1 mean and 1 maximum \u0394E2000.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Training dataset: measured Gretag Macbeth TC9.18",
+          "details": "918 measured training samples used to build calibration and 3D LUTs.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "Given the 918 training samples, we built 1D gray-balanced calibration LUTs for each color channel",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Test dataset: 918 in-gamut CIELab values",
+          "details": "Formed by randomly sampling the RGB cube, printed and measured to obtain in-gamut CIELab test values.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Accuracy Experimental Details",
+              "quote": "We tested the LUTs on 918 in-gamut CIELab values formed by randomly sampling the RGB cube, printing those values on each printer, then measuring the corresponding (in-gamut) CIELab values",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Cross-validation set: 12 randomly sampled in-gamut test points",
+          "details": "12 extra samples used for cross-validation to select regularization parameters.",
+          "evidence": [
+            {
+              "page_printed": "105",
+              "page_pdf": 5,
+              "locator": "Results",
+              "quote": "cross-validating based on the \u21132 difference ... of only 12 randomly sampled in-gamut test points.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "105",
+              "page_pdf": 5,
+              "locator": "Results / Cross-validation outcomes",
+              "quote": "Cross-validating with 12 random test points produced the cross-validated parameter choices \u03b3 = .1 for lattice regression for both the HP and Samsung",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "sparse Cholesky factorization (method)",
+          "details": "Suggested efficient solver for the sparse md \u00d7 md system; no specific library named.",
+          "evidence": [
+            {
+              "page_printed": "104",
+              "page_pdf": 4,
+              "locator": "Lattice Regression / computational considerations",
+              "quote": "can therefore be solved efficiently by techniques such as sparse Cholesky factorization [15].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "multidimensional look-up-table (LUT)",
+        "definition_quote": "estimate the mapping only for a set of regularly-sampled color values and store this as a multidimensional look-up-table (LUT)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "estimate the mapping only for a set of regularly-sampled color values and store this as a multidimensional look-up-table (LUT)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "lattice (md lattice)",
+        "definition_quote": "A is referred to as an md lattice. Corresponding to each lattice node aj, is an output bj \u2208Rp",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "A is referred to as an md lattice. Corresponding to each lattice node aj, is an output bj \u2208Rp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "empirical risk",
+        "definition_quote": "the p\u00d7md matrix of lattice outputs B that minimize the squared interpolation error on the training pairs {X,Y}",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "the p\u00d7md matrix of lattice outputs B that minimize the squared interpolation error on the training pairs {X,Y}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Laplacian regularization",
+        "definition_quote": "penalizes the squared difference of the outputs on adjacent lattice nodes",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "penalizes the squared difference of the outputs on adjacent lattice nodes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "global bias (global trilinear function)",
+        "definition_quote": "use a global trilinear function as a bias.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias",
+            "quote": "use a global trilinear function as a bias.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "interpolation matrix W",
+        "definition_quote": "the md \u00d7 n interpolation matrix W used to interpolate the training inputs X from the lattice A",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "the md \u00d7 n interpolation matrix W used to interpolate the training inputs X from the lattice A",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "graph adjacency matrix E (lattice adjacency)",
+        "definition_quote": "md \u00d7md lattice adjacency matrix E with (i, j)-element 1 if ai adjacent to aj 0 otherwise.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "md \u00d7md lattice adjacency matrix E with (i, j)-element 1 if ai adjacent to aj 0 otherwise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "normalized Laplacian L",
+        "definition_quote": "The normalized Laplacian is defined as L = diag(1T E)\u2212E / 1T E1",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "The normalized Laplacian is defined as L = diag(1T E)\u2212E / 1T E1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "cell indexing function c_j(x)",
+        "definition_quote": "c j(x) = \u230ax\u230b+N2(j)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "c j(x) = \u230ax\u230b+N2(j)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "node-coordinate mapping Nm",
+        "definition_quote": "define the function Nm : N \u2192Nd that returns the d-dimensional coordinates of the jth node",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "define the function Nm : N \u2192Nd that returns the d-dimensional coordinates of the jth node",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "trilinear interpolation weight \u03bd_j(x)",
+        "definition_quote": "For trilinear interpolation, \u03bd j(x) returns the weight associated with the jth node",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "For trilinear interpolation, \u03bd j(x) returns the weight associated with the jth node",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "interpolation sparse vector w(x)",
+        "definition_quote": "let w(x) be the md \u00d71 sparse vector with kth element \u03bd j(x) if k = c j(x) for j = 1,...,2d",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "let w(x) be the md \u00d71 sparse vector with kth element \u03bd j(x) if k = c j(x) for j = 1,...,2d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "empirical objective (matrix form)",
+        "definition_quote": "Given \ufb01xed node outputs B, the result of interpolating the training data from the LUT can be expressed as \u02c6f(X) = BW.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "Given \ufb01xed node outputs B, the result of interpolating the training data from the LUT can be expressed as \u02c6f(X) = BW.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "X",
+        "meaning": "d \u00d7 n matrix of inputs (training inputs)",
+        "dimension": "d \u00d7 n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Given a d \u00d7 n matrix of inputs X = x1,...,xn where x j \u2208Rd",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "p \u00d7 n matrix of outputs (training outputs)",
+        "dimension": "p \u00d7 n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "and a p \u00d7 n matrix of outputs Y = y1,...,yn where y j \u2208Rp",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "d \u00d7 m d matrix with columns aj which are the nodes of a regular lattice (LUT) in Rd",
+        "dimension": "d \u00d7 m d",
+        "unit": null,
+        "convention": "columns aj are lattice nodes",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Let A be a d \u00d7 md matrix with columns aj which are the nodes of a regular lattice (LUT) in Rd with m nodes per dimension",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "p \u00d7 m d matrix of lattice outputs; outputs bj \u2208Rp corresponding to each lattice node aj",
+        "dimension": "p \u00d7 m d",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Corresponding to each lattice node aj, is an output bj \u2208Rp that will be interpolated ... denote by B the p \u00d7 md matrix of all such outputs.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "input space dimensionality",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Given a d \u00d7 n matrix of inputs X",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "output space dimensionality",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "and a p \u00d7 n matrix of outputs Y",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of training samples",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Given a d \u00d7 n matrix of inputs X = x1,...,xn",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of nodes per lattice dimension",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "with m nodes per dimension, spanning the achievable input space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "md",
+        "meaning": "total number of lattice nodes (m^d)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "Let A be a d \u00d7 md matrix ... an md lattice",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W",
+        "meaning": "md \u00d7 n interpolation matrix whose columns are w(xi)",
+        "dimension": "md \u00d7 n",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "W is defined as the md \u00d7 n matrix W = w(x1),...,w(xn)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w(x)",
+        "meaning": "md \u00d71 sparse vector of interpolation weights for input x",
+        "dimension": "md \u00d7 1",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "let w(x) be the md \u00d71 sparse vector with kth element \u03bd j(x) if k = c j(x) for j = 1,...,2d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Nm",
+        "meaning": "mapping Nm : N \u2192 Nd returning d-dimensional coordinates of jth node",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "define the function Nm : N \u2192Nd that returns the d-dimensional coordinates of the jth node",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_j(x)",
+        "meaning": "index of the jth node that forms a cell around x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "c j(x) that returns the index (in the lattice) of the jth node (j = 1,...,2d) that forms a cell around x.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bd_j(x)",
+        "meaning": "interpolation weight associated with the jth node in the cell containing x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "The weights applied to the nodes of the cell containing x will depend on the interpolation method chosen. ... For trilinear interpolation, \u03bd j(x) returns the weight associated with the jth node",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb(x_k)",
+        "meaning": "fractional part \u03bb(xk) = xk \u2212 \u230axk\u230b used in trilinear weights",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "where xk is the kth element of x and \u03bb(xk) = xk \u2212\u230axk\u230b.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E",
+        "meaning": "md \u00d7 md lattice adjacency matrix",
+        "dimension": "md \u00d7 md",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "md \u00d7md lattice adjacency matrix E with (i, j)-element 1 if ai adjacent to aj 0 otherwise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "normalized graph Laplacian of the lattice",
+        "dimension": "md \u00d7 md",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "The normalized Laplacian is defined as L = diag(1T E)\u2212E / 1T E1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b1",
+        "meaning": "regularization parameter trading off smoothness (Laplacian)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "where, relative to the empirical risk, \u03b1 and \u03b3 control the average smoothness and the average divergence from the global bias, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b3",
+        "meaning": "regularization parameter controlling divergence from global bias",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "where, relative to the empirical risk, \u03b1 and \u03b3 control the average smoothness and the average divergence from the global bias, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u02dcB",
+        "meaning": "lattice outputs corresponding to the global trilinear function that best fits the data",
+        "dimension": "p \u00d7 md",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias",
+            "quote": "Thus, \u02dcB are the lattice outputs corresponding to the global trilinear function that best \ufb01ts the data",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "identity matrix of size md \u00d7 md",
+        "dimension": "md \u00d7 md",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "where I is the md \u00d7md identity matrix.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B*",
+        "meaning": "closed-form solution for optimal lattice outputs B",
+        "dimension": "p \u00d7 md",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "This has the closed-form solution ... B\u2217 =",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B^*",
+        "meaning": "The closed-form solution for the lattice outputs B",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 5",
+            "quote": "This has the closed-form solution\nB\u2217= (1/n YWT + \u03b3/md \u02dcB)(1/n WW T + \u03b1L + \u03b3/md I)\u22121",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_{k,i}",
+        "meaning": "The output of the kth color plane at lattice node i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "p\n\u2211\nk=1\n(Bk,i \u2212Bk, j)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_{k,j}",
+        "meaning": "The output of the kth color plane at lattice node j",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "p\n\u2211\nk=1\n(Bk,i \u2212Bk, j)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "E_{ij}",
+        "meaning": "The (i, j)-element of the lattice adjacency matrix E",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "The graph Laplacian [11] of the lattice is fully de\ufb01ned by the md \u00d7md lattice adjacency matrix E with (i, j)-element\nEi j = 1 if ai adjacent to aj 0 otherwise.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "A parameter that trades-off the average smoothness with the average fidelity to the training points",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "where the parameter \u03b1 trades-off the average smoothness with the average \ufb01delity to the training points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta^T",
+        "meaning": "The generalized Tikhonov model coefficient vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "Then for the lattice node g \u2208Rd, the generalized Tikhonov model is \u02c6f (g) = gT \u03b2T + \u00afy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta_{global}",
+        "meaning": "The least-squares linear regression coefficient vector fitted to all n training sample pairs",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Let \u03b2global \u2208Rd be the least-squares linear regression coef\ufb01cient vector \ufb01tted to all n training sample pairs {(xi,yi)}.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "A parameter that controls the average divergence from the global bias",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "where, relative to the empirical risk, \u03b1 and \u03b3 control the average smoothness and the average divergence from the global bias, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\lambda(x_k)",
+        "meaning": "The fractional part of the kth element of x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "where xk is the kth element of x and \u03bb(xk) = xk \u2212\u230axk\u230b.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\nu_j(x)",
+        "meaning": "The weight associated with the jth node in the cell containing x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "For trilinear interpolation, \u03bd j(x) returns the weight associated with the jth node (j = 1,...,2d) in the cell containing x.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\tilde B",
+        "meaning": "The lattice outputs corresponding to the global trilinear function that best fits the data",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias",
+            "quote": "Thus, \u02dcB are the lattice outputs corresponding to the global trilinear function that best \ufb01ts the data",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "The number of neighborhood training sample output values",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "101",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u00afy is the scalar mean of the k neighborhood training sample output values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w(x)_k",
+        "meaning": "The kth element of the sparse vector w(x)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "Let w(x) be the md \u00d71 sparse vector with kth element\nw(x)k = \u03bd j(x) if k = c j(x) for j = 1,...,2d",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq:local_tikhonov_obj",
+        "latex": "\\sum_{j=1}^k (x_j^T \\beta^T - y_j)^2 + \\lambda \\|\\beta - \\beta_{global}\\|^2",
+        "role": "loss",
+        "variables": [
+          "\\beta^T",
+          "\\beta_{global}",
+          "\\lambda",
+          "x_j",
+          "y_j",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work",
+            "quote": "k \\sum_{j=1}^k (x^T_j \\beta^T -y_j)^2 +\\lambda\\|\\beta -\\betaglobal\\|^2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:local_tikhonov_closed",
+        "latex": "\\beta^T = (X^TX + \\lambda I)^{-1}(X^TY + \\lambda \\beta_{global})",
+        "role": "estimator",
+        "variables": [
+          "\\beta^T",
+          "X",
+          "\\lambda",
+          "I",
+          "Y",
+          "\\beta_{global}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Related Work",
+            "quote": "The closed form solution is, X^TX +\\lambda I)^{-1} (X^TY +\\lambda \\betaglobal",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:empirical_risk_matrix",
+        "latex": "\\operatorname{argmin}_B \\; \\operatorname{tr}\\big((BW - Y)(BW - Y)^T\\big)",
+        "role": "loss",
+        "variables": [
+          "B",
+          "W",
+          "Y"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk",
+            "quote": "Thus, the lattice outputs that minimize the \u21132 distortion of the known training outputs Y are given by",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:trilinear_weight",
+        "latex": "\\nu_j(x)=\\prod_{k=1}^d \\big(\\lambda(x_k)^{N_2(j)_k} (1-\\lambda(x_k))^{1-N_2(j)_k}\\big)",
+        "role": "transform",
+        "variables": [
+          "\\nu_j(x)",
+          "\\lambda(x_k)",
+          "N_2(j)_k",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "d \\prod_{k=1} \\lambda(xk)N2(j)k 1-\\lambda(xk) 1-N2(j)k, \\nu j(x) =",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:w_element",
+        "latex": "w(x)_k = \\begin{cases}\\nu_j(x) &\\text{if } k=c_j(x)\\\\0 &\\text{otherwise}\\end{cases}",
+        "role": "transform",
+        "variables": [
+          "w(x)_k",
+          "\\nu_j(x)",
+          "c_j(x)",
+          "k"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk",
+            "quote": "let w(x) be the md \u00d71 sparse vector with kth element \u03bd j(x) if k = c j(x) for j = 1,...,2d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:laplacian_quadratic",
+        "latex": "\\tfrac{1}{2}\\sum_{\\{i,j|E_{ij}=1\\}}\\sum_{k=1}^p (B_{k,i}-B_{k,j})^2 = \\operatorname{tr}(B L B^T)",
+        "role": "normalization",
+        "variables": [
+          "E_{ij}",
+          "B_{k,i}",
+          "B_{k,j}",
+          "L",
+          "B"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization",
+            "quote": "1 2 \\sum_{i j} E i j \\sum_{k=1}^p (B k,i -B k,j)^2 = tr(B L B^T)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:objective_with_laplacian",
+        "latex": "\\operatorname{argmin}_B \\; \\operatorname{tr}((BW-Y)(BW-Y)^T) + \\alpha \\operatorname{tr}(B L B^T)",
+        "role": "loss",
+        "variables": [
+          "B",
+          "W",
+          "Y",
+          "\\alpha",
+          "L"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Laplacian Regularization",
+            "quote": "Adding (2) as regularization to (1) yields the modi\ufb01ed objective ... argmin_B tr((BW-Y)(BW-Y)^T) + \u03b1 B L B^T",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:global_bias_term",
+        "latex": "\\tfrac{1}{md}\\operatorname{tr}((B-\\tilde B)(B-\\tilde B)^T)",
+        "role": "metric",
+        "variables": [
+          "B",
+          "\\tilde B",
+          "md"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias",
+            "quote": "the global bias term penalizes the average squared divergence from these values: (B-\u02dcB)^T 1 md (B-\u02dcB)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:full_objective",
+        "latex": "\\operatorname{argmin}_B \\; \\operatorname{tr}((BW-Y)(BW-Y)^T) + \\alpha\\operatorname{tr}(B L B^T) + \\gamma \\tfrac{1}{md}\\operatorname{tr}((B-\\tilde B)(B-\\tilde B)^T)",
+        "role": "loss",
+        "variables": [
+          "B",
+          "W",
+          "Y",
+          "\\alpha",
+          "L",
+          "\\gamma",
+          "\\tilde B",
+          "md"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "Combining the empirical risk minimization, the Laplacian regularization, and the global bias, the proposed lattice regression objective is given by ...",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:closed_form_solution",
+        "latex": "B^* = \\Big(\\tfrac{1}{n}Y W^T + \\tfrac{\\gamma}{md}\\tilde B\\Big)\\Big(\\tfrac{1}{n}W W^T + \\alpha L + \\tfrac{\\gamma}{md}I\\Big)^{-1}",
+        "role": "estimator",
+        "variables": [
+          "B^*",
+          "n",
+          "Y",
+          "W",
+          "\\gamma",
+          "md",
+          "\\tilde B",
+          "\\alpha",
+          "L",
+          "I"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "This has the closed-form solution B\u2217= 1 n YW T + \u03b3 md \u02dcB (1 n WW T +\u03b1L + \u03b3 md I)^{-1}",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_lattice_regression",
+        "name": "Lattice regression LUT estimation",
+        "purpose": "Estimate multidimensional LUT outputs B that minimize interpolation error with Laplacian and global-bias regularization",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Scale and translate domain so md lattice spans [0,m-1]^d and place nodes at integer coordinates",
+            "inputs": [
+              "domain bounds",
+              "m",
+              "d"
+            ],
+            "outputs": [
+              " lattice A with md nodes"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "domain can be scaled and translated to [0,m-1]^d"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Lattice Regression (paragraph on domain scaling)",
+                "quote": "assume that the domain is scaled and translated such that the md lattice spans [0,m-1]d",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Construct interpolation weight matrix W by computing per-sample sparse weight vectors w(x) based on trilinear interpolation weights \u03bd_j(x)",
+            "inputs": [
+              "training inputs X",
+              "lattice A",
+              "interpolation method (trilinear)"
+            ],
+            "outputs": [
+              "md \u00d7 n interpolation matrix W"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "use trilinear interpolation"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Lattice Regression (definitions of \u03bd_j(x), w(x), and W)",
+                "quote": "With these tools in hand, the operation of interpolating an output for x from the lattice can be expressed in matrix form.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Form empirical risk term as tr(BW - Y)^T(BW - Y) (Equation (1))",
+            "inputs": [
+              "W",
+              "training outputs Y"
+            ],
+            "outputs": [
+              "empirical risk term"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "102",
+                "page_pdf": 2,
+                "locator": "Equation (1)",
+                "quote": "Thus, the lattice outputs that minimize the \u21132 distortion of the known training outputs Y are given by",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Construct normalized graph Laplacian L from adjacency matrix E and form Laplacian regularization tr(B L B^T)",
+            "inputs": [
+              "lattice adjacency matrix E"
+            ],
+            "outputs": [
+              "normalized Laplacian L",
+              "Laplacian regularization term"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Laplacian Regularization (definition of L)",
+                "quote": "Given E, the normalized Laplacian is defined as L = diag(1T E)\u2212E / 1T E1",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Fit a global trilinear function to the data, compute its lattice outputs \u02dcB, and form global-bias regularization (1/md) tr((B\u2212\u02dcB)(B\u2212\u02dcB)^T)",
+            "inputs": [
+              "training pairs {X,Y}"
+            ],
+            "outputs": [
+              "global-bias values \u02dcB",
+              "global-bias regularization term"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Global Bias (paragraph defining \u02dcB and (4))",
+                "quote": "Thus, \u02dcB are the lattice outputs corresponding to the global trilinear function that best fits the data",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Solve closed-form linear system for B* given empirical, Laplacian, and global bias terms (Equation (5))",
+            "inputs": [
+              "W",
+              "Y",
+              "L",
+              "\u02dcB",
+              "regularization parameters \u03b1 and \u03b3"
+            ],
+            "outputs": [
+              "optimal lattice outputs B*"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Lattice Regression Objective Function (Equation (5))",
+                "quote": "B* = (1/n WW^T + \u03b1L + \u03b3/md I)^{-1} (1/n YW^T + \u03b3/md \u02dcB)",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Lattice Regression (overview)",
+            "quote": "the proposed form of lattice regression trades off three terms: empirical risk, Laplacian regularization, and global bias",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "\u03b3 (global-bias regularization)",
+        "value": "{.1,1,10,20,50}",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "We built five 3D LUTs for lattice regression for regularization parameters \u03b3 \u2208{.1,1,10,20,50}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03b1 (Laplacian regularization)",
+        "value": "1 (baseline) and varied {.1,1,10,100} in preliminary experiments",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "\u03b1 was held at a baseline value (\u03b1 = 1 ... while the other was varied from {.1,1,10,100})",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Experiments (preliminary visual experiments)",
+            "quote": "one parameter was held at a baseline value (\u03b1 = 1 or \u03b3 = 1) while the other was varied from {.1,1,10,100}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03bb (Tikhonov regularization)",
+        "value": "{1,10,20}",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "and three 3D LUTs for Tikhonov for regularization parameters \u03bb \u2208{1,10,20}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "3D LUT grid size",
+        "value": "17 \u00d7 17 \u00d7 17",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "device characterization",
+            "operator": "applies_to",
+            "value": "inverse device characterization",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "followed by a 17 \u00d7 17 \u00d7 17 3D LUT covering the range L\u2217\u2208 [0,100], a\u2217,b\u2217\u2208[\u2212100,100]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "L* range for 3D LUT",
+        "value": "[0,100]",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "3D LUT construction",
+            "operator": "applies_to",
+            "value": "L* dimension",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "17 \u00d7 17 \u00d7 17 3D LUT covering the range L\u2217\u2208 [0,100]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "a*, b* range for 3D LUT",
+        "value": "[-100,100]",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "3D LUT construction",
+            "operator": "applies_to",
+            "value": "a*, b* dimensions",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "17 \u00d7 17 \u00d7 17 3D LUT covering the range L\u2217\u2208 [0,100], a\u2217,b\u2217\u2208[\u2212100,100]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "number of training samples",
+        "value": "918",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "training measurement",
+            "operator": "equals",
+            "value": 918,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "Training samples were measured by printing the Gretag MacBeth TC9.18 RGB target, which has 918 values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "measurement device and conditions",
+        "value": "X-Rite iSis, D50 illuminant, 2\u00b0 observer, UV filter",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "spectrophotometer measurement",
+            "operator": "applies_to",
+            "value": "training samples",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "The targets were measured with an X-Rite iSis spectrophotometer using D50 illuminant at a 2\u25e6observer angle and UV filter",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "measurement variability (stability test)",
+        "value": "less than .1 mean and 1 maximum \u0394E2000",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "five measurement rounds of a 918-sample target",
+            "operator": "equals",
+            "value": null,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details (stability test)",
+            "quote": "A stability test of five measurement rounds of a 918-sample target with this device showed a measurement variability of less than .1 mean and 1 maximum \u0394E2000",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "cross-validation test points",
+        "value": "12",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "parameter selection via cross-validation",
+            "operator": "equals",
+            "value": 12,
+            "free_text": "12 randomly sampled in-gamut test points"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Cross-validation description",
+            "quote": "cross-validating based on the \u21132 difference ... of only 12 randomly sampled in-gamut test points",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "time to solve 173 LUTs with lattice regression",
+        "value": "under .5 seconds",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "hardware",
+            "operator": "equals",
+            "value": "Intel 1.83GHz Core 2 Duo",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Experiments (computation time)",
+            "quote": "Experiments for this paper using 173 LUTs were solved in under .5 seconds on an Intel 1.83GHz Core 2 Duo",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 2.33,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=.1 2.33 5.87 9.79",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 5.87,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=.1 2.33 5.87 9.79",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 9.79,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=.1 2.33 5.87 9.79",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 2.77,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=1 2.77 6.48 11.74",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 6.48,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=1 2.77 6.48 11.74",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 11.74,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=1 2.77 6.48 11.74",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.25,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=10 3.25 8.92 15.34",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 8.92,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=10 3.25 8.92 15.34",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 15.34,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=10 3.25 8.92 15.34",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.8,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=20 3.80 9.62 17.67",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 9.62,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=20 3.80 9.62 17.67",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 17.67,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=20 3.80 9.62 17.67",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 4.19,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=50 4.19 10.21 19.11",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 10.21,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=50 4.19 10.21 19.11",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 19.11,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Lattice \u03b3=50 4.19 10.21 19.11",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.25,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=1 3.25 7.20 14.29",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 7.2,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=1 3.25 7.20 14.29",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 14.29,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=1 3.25 7.20 14.29",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.04,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=10 3.04 6.93 13.49",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 6.93,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=10 3.04 6.93 13.49",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 13.49,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=10 3.04 6.93 13.49",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.14,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=20 3.14 7.05 13.48",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 7.05,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=20 3.14 7.05 13.48",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 13.48,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 1. Samsung CLP-300 laser printer",
+            "quote": "Tikhonov \u03bb=20 3.14 7.05 13.48",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 1.03,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=.1 1.03 2.56 6.19",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 2.56,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=.1 1.03 2.56 6.19",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 6.19,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=.1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=.1 1.03 2.56 6.19",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 1.22,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=1 1.22 3.25 5.50",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 3.25,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=1 1.22 3.25 5.50",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 5.5,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=1 1.22 3.25 5.50",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 2.38,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=10 2.38 5.98 10.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 5.98,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=10 2.38 5.98 10.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 10.26,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=10 2.38 5.98 10.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 2.81,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=20 2.81 6.56 10.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 6.56,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=20 2.81 6.56 10.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 10.58,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=20 2.81 6.56 10.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 3.26,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=50 3.26 7.13 10.88",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 7.13,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=50 3.26 7.13 10.88",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 10.88,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice \u03b3=50; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Lattice \u03b3=50 3.26 7.13 10.88",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 1.27,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=1 1.27 2.94 5.16",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 2.94,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=1 1.27 2.94 5.16",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 5.16,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=1; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=1 1.27 2.94 5.16",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 1.34,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=10 1.34 3.09 5.28",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 3.09,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=10 1.34 3.09 5.28",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 5.28,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=10; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=10 1.34 3.09 5.28",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 median",
+        "value": 1.38,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=20 1.38 3.06 6.10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 95%-ile",
+        "value": 3.06,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=20 1.38 3.06 6.10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E*2000 Max",
+        "value": 6.1,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Tikhonov \u03bb=20; test set: 918 in-gamut CIELab values",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 918,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2. HP Photosmart D7260 inkjet printer",
+            "quote": "Tikhonov \u03bb=20 1.38 3.06 6.10",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Cross-validated \u0394E*2000 median",
+        "value": 2.33,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice with cross-validated \u03b3; test set: cross-validation procedure using 12 random in-gamut points",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 12,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "Samsung Lattice 2.33 5.87 9/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Cross-validated \u0394E*2000 95%-ile",
+        "value": 5.87,
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; method: Lattice with cross-validated \u03b3; test set: cross-validation procedure using 12 random in-gamut points",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 12,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "Samsung Lattice 2.33 5.87 9/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual smoothness wins (fraction of subjects)",
+        "value": "9/13",
+        "unit": null,
+        "condition": "Samsung CLP-300 laser printer; comparison: Cross-validated Lattice (\u03b3=.1) versus Cross-validated Tikhonov (\u03bb=20); 13 subjects ranking",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "Samsung Lattice 2.33 5.87 9/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Cross-validated \u0394E*2000 median",
+        "value": 1.03,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice with cross-validated \u03b3; test set: cross-validation procedure using 12 random in-gamut points",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 12,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "HP Lattice 1.03 2.56 2/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Cross-validated \u0394E*2000 95%-ile",
+        "value": 2.56,
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; method: Lattice with cross-validated \u03b3; test set: cross-validation procedure using 12 random in-gamut points",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 12,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "HP Lattice 1.03 2.56 2/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Perceptual smoothness wins (fraction of subjects)",
+        "value": "2/13",
+        "unit": null,
+        "condition": "HP Photosmart D7260 inkjet printer; comparison: Cross-validated Lattice (\u03b3=.1) versus Cross-validated Tikhonov (\u03bb=20); 13 subjects ranking",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 13,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "HP Lattice 1.03 2.56 2/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Lattice \u03b3=.1 (Samsung)",
+        "method_b": "Tikhonov best (Samsung)",
+        "metric": "\u0394E*2000 median",
+        "outcome": "method_a lower",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Results (text)",
+            "quote": "produced 23%,15%, and 27% lower median, 95th percentile, and maximum error",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Lattice \u03b3=.1 (HP)",
+        "method_b": "Tikhonov best (HP)",
+        "metric": "\u0394E*2000 median",
+        "outcome": "method_a lower (median and 95%-ile), method_b lower (max)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Results (text)",
+            "quote": "produced at least 18% and 12% lower median and 95th percentile error ... maximum error is increased by 19%",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Lattice (cross-validated \u03b3=.1)",
+        "method_b": "Tikhonov (cross-validated \u03bb=20)",
+        "metric": "\u0394E*2000 median and perceived smoothness",
+        "outcome": "method_a lower median error on both printers; perceived smoothness comparable (Samsung) or inferior (HP)",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3. Cross-validated Algorithm Comparison",
+            "quote": "Samsung Lattice 2.33 5.87 9/13 Tikhonov 3.14 7.05 4/13",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "All the data have been properly standard normalized.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Related Work (Tikhonov paragraph)",
+            "quote": "we assume all the data have been properly standard normalized",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The domain is scaled and translated such that the md lattice spans [0,m-1]^d with nodes at integer coordinates.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk (first paragraph)",
+            "quote": "assume that the domain is scaled and translated such that the md lattice spans [0,m-1]d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Trilinear interpolation weights are linear and used to form the interpolation matrix W.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk / Interpolation paragraph",
+            "quote": "trilinear, pyramidal, and tetrahedral interpolation are all linear weightings",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Empirical Risk (weights)",
+            "quote": "For trilinear interpolation, \u03bd j(x) returns the weight associated with the jth node",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Laplacian regularization inclusion guarantees a solution to the empirical-risk interpolation problem (1).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Laplacian Regularization (first paragraph)",
+            "quote": "inclusion of this term guarantees a solution to (1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Spectrophotometer measurements used D50 illuminant at 2\u00b0 observer angle and an UV filter.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "measured with an X-Rite iSis spectrophotometer using D50 illuminant at a 2\u25e6observer angle and UV filter",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Perceptual experiments were carried out with approximately D50 lighting produced by two 4700K Sollux lamps.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Perceptual Experimental Details",
+            "quote": "The experiments were carried out with approximately D50 lighting produced by two 4700K Sollux lamps",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Perceptual smoothness tests focused on in-gamut gradients only to avoid confounding gamut mapping with LUT estimation.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "106",
+            "page_pdf": 6,
+            "locator": "Conclusions and Open Questions",
+            "quote": "For the smoothness tests, we focused on in-gamut gradients only, so as not to confound the estimation of the LUTs with gamut mapping",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Measurement illuminant and observer",
+        "behavior": "Measurements were performed under D50 illuminant at 2\u00b0 observer and are reported under those conditions.",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Accuracy Experimental Details",
+            "quote": "measured with an X-Rite iSis spectrophotometer using D50 illuminant at a 2\u25e6observer angle",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Perceptual experiment lighting",
+        "behavior": "Perceptual judgements were obtained under approximately D50 viewing produced by two 4700K Sollux lamps.",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Perceptual Experimental Details",
+            "quote": "The experiments were carried out with approximately D50 lighting produced by two 4700K Sollux lamps",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Interpolation linearity",
+        "behavior": "Trilinear (and other cited) interpolations are linear weightings; lattice regression objective assumes linear interpolation.",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Empirical Risk paragraph",
+            "quote": "trilinear, pyramidal, and tetrahedral interpolation are all linear weightings",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Underdetermined interpolation when training data are sparse relative to lattice size",
+        "effect": "Solution to empirical-risk problem (1) may not be unique without regularization.",
+        "detection_signal": "Problem (1) underdetermined; need for regularization noted.",
+        "mitigation": "Add Laplacian regularization and global bias.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "102",
+            "page_pdf": 2,
+            "locator": "Laplacian Regularization (first paragraph)",
+            "quote": "unless the LUT is populated with ample training data, this solution will not necessarily be unique",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Laplacian Regularization (first paragraph)",
+            "quote": "inclusion of this term guarantees a solution to (1)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Absence of global bias term (\u03b3)",
+        "effect": "Severe clipping for saturated, dark and light colors near the gamut edge (poor extrapolation).",
+        "detection_signal": "High accuracy interior but severe clipping near gamut edge observed.",
+        "mitigation": "Include global trilinear bias term and penalize divergence from it (\u03b3).",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias (first paragraph)",
+            "quote": "produced high accuracy in the interior of the gamut, but exhibited severe clipping for saturated, dark and light colors near the edge of the gamut",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Global Bias (first paragraph)",
+            "quote": "inclusion of a global bias term: a penalty for the divergence of lattice node outputs from the overall functional trend",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Limited parameter exploration",
+        "effect": "Cross-validated parameter choices may lie at tested-range extremes; optimal parameters may be outside tested values.",
+        "detection_signal": "Cross-validated parameters chosen at range extremes.",
+        "mitigation": "Future studies should consider a wider range of parameter choices.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Conclusions and Open Questions",
+            "quote": "The cross-validated parameter choices were at the extremes of the considered ranges",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use of trilinear interpolation assumption",
+        "effect": "Method optimized for trilinear interpolation; performance with other interpolation methods was not tested.",
+        "detection_signal": "Authors did not test lattice regression for other interpolations.",
+        "mitigation": "Require testing with other linear interpolations to confirm performance.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "106",
+            "page_pdf": 6,
+            "locator": "Conclusions and Open Questions",
+            "quote": "lattice regression is designed to minimize error on the training samples after trilinear interpolation, but not all color management systems use trilinear interpolation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Smoothness design intent",
+        "effect": "Smoothing terms did not yield appreciably smoother RGB outputs compared to Tikhonov in experiments.",
+        "detection_signal": "Smoothness results were comparable to Tikhonov.",
+        "mitigation": "Open question how to design in smoothness and choose parameters automatically.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "106",
+            "page_pdf": 6,
+            "locator": "Conclusions and Open Questions",
+            "quote": "we had hoped that the smoothing terms in lattice regression would lead to smooth RGB outputs, but the smoothness results were comparable to those with Tikhonov",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-0101",
+        "claim_type": "mathematical_property",
+        "statement": "The lattice regression objective combining empirical risk, Laplacian regularization, and global bias has a closed-form solution given by Equation (5).",
+        "conditions": [
+          {
+            "variable": "W",
+            "operator": "defined_as",
+            "value": "md \u00d7 n interpolation matrix formed from trilinear weights",
+            "free_text": null
+          },
+          {
+            "variable": "L",
+            "operator": "defined_as",
+            "value": "normalized graph Laplacian of lattice adjacency E",
+            "free_text": null
+          },
+          {
+            "variable": "\u02dcB",
+            "operator": "defined_as",
+            "value": "global trilinear bias lattice outputs",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "103",
+            "page_pdf": 3,
+            "locator": "Lattice Regression Objective Function",
+            "quote": "This has the closed-form solution",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute W, L, and \u02dcB then evaluate the closed-form expression given as Equation (5)."
+      },
+      {
+        "claim_key": "C-0102",
+        "claim_type": "empirical_result",
+        "statement": "On the Samsung CLP-300 laser printer, lattice regression with \u03b3 = .1 achieved \u0394E*2000 median 2.33, 95%-ile 5.87, max 9.79 on the 918-point test set.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "Samsung CLP-300 laser printer",
+            "free_text": null
+          },
+          {
+            "variable": "test_dataset",
+            "operator": "==",
+            "value": "918 in-gamut CIELab values from randomly sampled RGB cube, printed and measured",
+            "free_text": null
+          },
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "Lattice regression with \u03b3 = .1 (17\u00d717\u00d717 LUT)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Table 1",
+            "quote": "Lattice \u03b3=.1 2.33 5.87 9.79",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Recompute lattice regression (\u03b3=.1) on Samsung device and measure \u0394E*2000 on the specified 918 test set."
+      },
+      {
+        "claim_key": "C-0103",
+        "claim_type": "empirical_result",
+        "statement": "On the HP Photosmart D7260 inkjet printer, lattice regression with \u03b3 = .1 achieved \u0394E*2000 median 1.03, 95%-ile 2.56, max 6.19 on the 918-point test set.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "HP Photosmart D7260 inkjet printer",
+            "free_text": null
+          },
+          {
+            "variable": "test_dataset",
+            "operator": "==",
+            "value": "918 in-gamut CIELab values from randomly sampled RGB cube, printed and measured",
+            "free_text": null
+          },
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "Lattice regression with \u03b3 = .1 (17\u00d717\u00d717 LUT)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Table 2",
+            "quote": "Lattice \u03b3=.1 1.03 2.56 6.19",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Recompute lattice regression (\u03b3=.1) on HP device and measure \u0394E*2000 on the specified 918 test set."
+      },
+      {
+        "claim_key": "C-0104",
+        "claim_type": "empirical_result",
+        "statement": "Cross-validation using 12 randomly sampled in-gamut test points selected \u03b3 = .1 for lattice regression and \u03bb = 20 for Tikhonov for both printers.",
+        "conditions": [
+          {
+            "variable": "cross-validation",
+            "operator": "==",
+            "value": "12 randomly sampled in-gamut test points added to training (930 total samples)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Results (cross-validation paragraph)",
+            "quote": "Cross-validating with 12 random test points produced the cross-validated parameter choices \u03b3 = .1 for lattice regression",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Results (cross-validation paragraph)",
+            "quote": "and \u03bb = 20 for Tikhonov",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Perform 12-sample cross-validation as described and observe selected parameters."
+      },
+      {
+        "claim_key": "C-0105",
+        "claim_type": "empirical_result",
+        "statement": "Lattice regression solution is computationally faster: experiments solving 173 LUTs completed in under .5 seconds versus upwards of 60 seconds for Tikhonov on an Intel 1.83GHz Core 2 Duo.",
+        "conditions": [
+          {
+            "variable": "hardware",
+            "operator": "==",
+            "value": "Intel 1.83GHz Core 2 Duo",
+            "free_text": null
+          },
+          {
+            "variable": "workload",
+            "operator": "==",
+            "value": "173 LUTs",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Experiments (computation paragraph)",
+            "quote": "Experiments for this paper using 173 LUTs were solved in under .5 seconds",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "104",
+            "page_pdf": 4,
+            "locator": "Experiments (computation paragraph)",
+            "quote": "compared to upwards of 60 seconds for the Tikhonov method",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run both algorithms on specified hardware and workload and compare wall-clock times."
+      },
+      {
+        "claim_key": "C-0106",
+        "claim_type": "empirical_result",
+        "statement": "For the Samsung CLP-300, lattice regression with \u03b3 = .1 produced 23%, 15%, and 27% lower median, 95th-percentile, and maximum error compared to the best Tikhonov regression in the study.",
+        "conditions": [
+          {
+            "variable": "device",
+            "operator": "==",
+            "value": "Samsung CLP-300 laser printer",
+            "free_text": null
+          },
+          {
+            "variable": "comparison",
+            "operator": "==",
+            "value": "best Tikhonov \u03bb in the presented range",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Results (paragraph)",
+            "quote": "lattice regression with a small bias term (\u03b3 = .1) produced 23%,15%, and 27% lower median, 95th percentile, and maximum error",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute percent differences between median, 95%-ile, and max \u0394E*2000 for \u03b3=.1 lattice vs best Tikhonov on Samsung test set."
+      },
+      {
+        "claim_key": "C-0107",
+        "claim_type": "empirical_result",
+        "statement": "When cross-validated parameters (\u03b3 = .1 for lattice, \u03bb = 20 for Tikhonov) are used, lattice regression produced lower \u0394E*2000 error and comparable perceptual smoothness.",
+        "conditions": [
+          {
+            "variable": "parameter_selection",
+            "operator": "==",
+            "value": "cross-validation with 12 random samples",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Results and Table 3",
+            "quote": "cross-validating based only on accuracy leads to lower error with the lattice regression and comparable smoothness.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "105",
+            "page_pdf": 5,
+            "locator": "Table 3",
+            "quote": "Samsung Lattice 2.33 5.87 9/13",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Select parameters by 12-sample cross-validation, then measure \u0394E*2000 and collect perceptual rankings to compare methods."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-0101",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The closed-form lattice regression solution concerns regularized LUT estimation and has no matching vocabulary id in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-0102",
+        "target_id": "VAR-000051",
+        "relation": "supports",
+        "rationale": "The reported 95th-percentile \u0394E*2000 for the Samsung lattice model is conceptually aligned with the 95th-percentile \u0394E00 metric, though the source reports \u0394E*2000 on a 918-point test set rather than a validated calibration model.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-0102",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The median and maximum \u0394E*2000 values have no matching vocabulary id in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-0103",
+        "target_id": "VAR-000051",
+        "relation": "supports",
+        "rationale": "The reported 95th-percentile \u0394E*2000 for the HP lattice model is conceptually aligned with the 95th-percentile \u0394E00 metric, though the test set differs from a validated calibration model.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-0103",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The median and maximum \u0394E*2000 values have no matching vocabulary id in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-0104",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Selection of \u03b3 and \u03bb by 12-point cross-validation has no matching vocabulary id; VAR-000035 denotes grouped cross-validation models, which is a different procedure.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-0105",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Wall-clock solve time for 173 LUTs has no matching vocabulary id in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-0106",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Percent error reductions relative to Tikhonov have no matching vocabulary id in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-0107",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The cross-validated \u0394E*2000 median is a median, while VAR-000043 is a mean \u0394E00, so no id fits.",
+        "confidence": 0.25
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "delta_e2000_median",
+        "kind": "metric",
+        "unit": "delta_e00",
+        "rationale": "The source reports median \u0394E*2000 for each printer and method, and no closed-list id covers a median."
+      },
+      {
+        "name": "delta_e2000_max",
+        "kind": "metric",
+        "unit": "delta_e00",
+        "rationale": "The source reports maximum \u0394E*2000 on the test set, and no closed-list id covers a maximum."
+      },
+      {
+        "name": "lattice_gamma",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The global-bias regularization parameter \u03b3 is central to the claims and has no closed-list id."
+      },
+      {
+        "name": "lattice_alpha",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The Laplacian regularization parameter \u03b1 is a tunable variable in the source and has no closed-list id."
+      },
+      {
+        "name": "tikhonov_lambda",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The Tikhonov regularization parameter \u03bb is compared against lattice regression and has no closed-list id."
+      },
+      {
+        "name": "lut_grid_size",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The 17\u00d717\u00d717 LUT grid is a stated configuration parameter with no closed-list id."
+      },
+      {
+        "name": "solve_time_seconds",
+        "kind": "metric",
+        "unit": "s",
+        "rationale": "Computation time for solving 173 LUTs is a reported result with no closed-list id."
+      },
+      {
+        "name": "perceptual_smoothness_win_fraction",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Subject preference fractions such as 9/13 are reported results with no closed-list id."
+      },
+      {
+        "name": "training_sample_count",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The 918 training samples from the TC9.18 target define the dataset size and have no closed-list id."
+      }
+    ],
+    "operational_summary": "The source (SRC-000050) proposes lattice regression to estimate 3D LUT outputs by minimizing a combined objective of empirical interpolation error, Laplacian smoothness regularization (\u03b1), and global trilinear bias divergence (\u03b3), with a closed-form solution given as Equation (5). Experiments used HP Photosmart D7260 and Samsung CLP-300 printers, 918 measured TC9.18-derived training samples, and a 17\u00d717\u00d717 LUT over L* in [0,100] and a*,b* in [-100,100]. Reported test results on 918 in-gamut CIELab values give \u0394E*2000 median/95th-percentile/max of 2.33/5.87/9.79 (Samsung, \u03b3=.1) and 1.03/2.56/6.19 (HP, \u03b3=.1). Cross-validation with 12 points selected \u03b3=.1 and \u03bb=20. Lattice solving of 173 LUTs took under 0.5 s versus over 60 s for Tikhonov. The authors note that smoothness was not appreciably better than Tikhonov and that cross-validated parameters lay at range extremes. The closed vocabulary covers \u0394E00 95th percentile but lacks median/max \u0394E, regularization parameters, and solve time."
+  }
+}

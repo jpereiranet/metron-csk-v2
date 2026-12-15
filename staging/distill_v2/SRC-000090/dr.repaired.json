@@ -1,0 +1,2454 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000090",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Detection of visually salient image regions is useful for applications like object segmentation, adaptive compression, and object recognition. Current methods generate low resolution maps, poorly defined borders, or are expensive to compute.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract / Introduction",
+          "quote": "Detection of visually salient image regions is useful for applications like object segmentation, adaptive compression, and object recognition.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Current methods of saliency detection generate regions that have low resolution, poorly de\ufb01ned borders, or are expensive to compute.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A frequency-tuned approach using color and luminance features produces full-resolution saliency maps with well-defined boundaries and outperforms five state-of-the-art methods in precision and recall.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "We introduce a frequency-tuned approach to estimate center-surround contrast using color and luminance features",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Our method outperforms the \ufb01ve algorithms both on the ground-truth evaluation and on the segmentation task by achieving both higher precision and better recall.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "low-level, pre-attentive, bottom-up saliency",
+      "use of color and luminance features (Lab color space)",
+      "generation of full-resolution saliency maps for salient object segmentation"
+    ],
+    "scope_out": [
+      "top-down, task-dependent attention mechanisms",
+      "biological modeling (method is not based on any biological model)"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "precision-recall evaluation",
+          "details": "Precision versus recall curves computed by thresholding saliency maps; precision, recall, and F-Measure (F\u03b2) computed over 1000-image ground-truth database; F\u03b2 uses \u03b22 = 0.3.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.1 / 5.2",
+              "quote": "The resulting precision versus recall curve is shown in Fig. 5.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.2",
+              "quote": "F\u03b2 = (1 + \u03b22)Precision \u00d7 Recall\n\u03b22 \u00d7 Precision + Recall",
+              "quote_kind": "equation"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.2",
+              "quote": "We use \u03b22 = 0.3 in our work to weigh precision more than recall.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "1000-image object-contour based ground truth database",
+          "details": "Database derived from Liu et al. [20] bounding-box dataset; authors created accurate object-contour based ground truth of 1000 images used for evaluation.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5",
+              "quote": "we derived the database from the publicly available database used by Liu et al. [20].",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5",
+              "quote": "we created an accurate object-contour based ground truth database2 of 1000 images",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "mean-shift segmentation",
+          "details": "Mean-shift segmentation used for pre-segmentation in Lab color space with fixed parameters sigmaS=7, sigmaR=10, minRegion=20.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.2",
+              "quote": "we replace the hill-climbing based k-means segmentation algorithm by the mean-shift segmentation algorithm [5],",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5.2",
+              "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 4.4 / color features",
+              "quote": "Using the Lab color space, each pixel location is an [L, a, b]T vector",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "bicubic interpolation (for resizing low-resolution saliency maps)",
+          "details": "Bicubic interpolation used to resize lower-resolution saliency maps to original image size for segmentation experiments.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5 / footnote",
+              "quote": "For the four methods that give lower resolution saliency maps, bicubic interpolation is used to resize them to the original image size.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Visual saliency",
+        "definition_quote": "Visual saliency is the perceptual quality that makes an object, person, or pixel stand out relative to its neighbors and thus capture our attention.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Visual saliency is the perceptual quality that makes an object, person, or pixel stand out relative to its neighbors and thus capture our attention.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "center-surround contrast",
+        "definition_quote": "inspired by the biological concept of center-surround contrast",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "inspired by the biological concept of center-surround contrast",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Difference of Gaussians (DoG)",
+        "definition_quote": "Difference of Gaussians (DoG) approach.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Sec. 2",
+            "quote": "Difference of Gaussians (DoG) approach.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "spectral residual",
+        "definition_quote": "the spectral residual R is found by subtracting a smoothed version of the FFT log-magnitude spectrum from the original log-magnitude spectrum",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Sec. 3.2",
+            "quote": "the spectral residual R is found by subtracting a smoothed version of the FFT log-magnitude spectrum from the original log-magnitude spectrum",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "saliency map",
+        "definition_quote": "Our method of finding the saliency map S for an image I of width W and height H pixels can thus be formulated as:",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "Our method of finding the saliency map S for an image I of width W and height H pixels can thus be formulated as:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "N",
+        "meaning": "a small neighborhood of a pixel (in the resized image)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1) and explanatory text",
+            "quote": "where N is a small neighborhood of a pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "Euclidean distance between Luv pixel vectors",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1) explanatory text",
+            "quote": "d is a Euclidean distance between Luv pixel vectors p and q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p(x, y)",
+        "meaning": "Luv pixel vector at position (x,y) (center) in resized image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1) explanatory text",
+            "quote": "d is a Euclidean distance between Luv pixel vectors p and q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q(m, n)",
+        "meaning": "Luv pixel vector at position (m,n) in neighborhood (surround)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1) explanatory text",
+            "quote": "d is a Euclidean distance between Luv pixel vectors p and q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X(k)",
+        "meaning": "FFT coefficient (log-magnitude) at frequency index k",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "R(k) = ln|X(k)| \u2212gn \u2217ln|X(k)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "g_n",
+        "meaning": "smoothing kernel used on log-magnitude spectrum (mean filter)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2) explanatory text",
+            "quote": "with gn = [ 1/3, 1/3, 1/3], and \u2217denoting convolution.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R(k)",
+        "meaning": "spectral residual at frequency index k",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "R(k) = ln|X(k)| \u2212gn \u2217ln|X(k)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "S(x,y)",
+        "meaning": "saliency map value at pixel (x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (7) and (8)",
+            "quote": "S(x, y) = |I\u00b5 \u2212I\u03c9hc(x, y)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "I\u00b5",
+        "meaning": "arithmetic mean pixel value of the image (mean image feature vector)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (7) explanatory text",
+            "quote": "where I\u00b5 is the arithmetic mean pixel value of the image",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8) explanatory text",
+            "quote": "I\u00b5 is the mean image feature vector",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I_{\u03c9hc}(x,y)",
+        "meaning": "Gaussian blurred version of the original image (with high-frequency cutoff \u03c9hc) at pixel (x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (7) explanatory text",
+            "quote": "I\u03c9hc is the Gaussian blurred version of the original image to eliminate fine texture details as well as noise and coding artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2225\u00b7\u2225",
+        "meaning": "L2 norm (Euclidean distance)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8) explanatory text",
+            "quote": "and \u2225\u2225is the L2 norm. Using the Lab color space, each pixel location is an [L, a, b]T vector, and the L2 norm is the Euclidean distance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "[L,a,b]^T",
+        "meaning": "Lab color space pixel feature vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8) explanatory text",
+            "quote": "Using the Lab color space, each pixel location is an [L, a, b]T vector",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W, H",
+        "meaning": "width (W) and height (H) of image/saliency map in pixels",
+        "dimension": "pixels",
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (9) explanatory text",
+            "quote": "where W and H are the width and height of the saliency map in pixels, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T_a",
+        "meaning": "adaptive threshold equal to two times the mean saliency of an image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (9)",
+            "quote": "Ta = 2/(W \u00d7 H) \\sum_{x=0}^{W-1} \\sum_{y=0}^{H-1} S(x, y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "F_\u03b2",
+        "meaning": "F-measure combining precision and recall with weight \u03b2",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (10)",
+            "quote": "F\u03b2 = (1 + \u03b22)Precision \u00d7 Recall / (\u03b22 \u00d7 Precision + Recall)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b2",
+        "meaning": "weighting factor for F-measure (used \u03b22 = 0.3)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (10) explanatory text",
+            "quote": "We use \u03b22 = 0.3 in our work to weigh precision more than recall.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c31, \u03c32",
+        "meaning": "standard deviations of the two Gaussians in DoG (\u03c31 > \u03c32)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5) explanatory text",
+            "quote": "where \u03c31 and \u03c32 are the standard deviations of the Gaussian (\u03c31 > \u03c32).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G(x,y,\u03c3)",
+        "meaning": "Gaussian function with standard deviation \u03c3 at (x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5)",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) \u2212G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "DoG(x,y)",
+        "meaning": "Difference of Gaussians filter value at (x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5)",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) \u2212G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c1",
+        "meaning": "ratio \u03c31/\u03c32 used when combining DoG filters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.2",
+            "quote": "If we define \u03c31 = \u03c1\u03c3 and \u03c32 = \u03c3 so that \u03c1 = \u03c31/\u03c32, we find that a summation over DoG with standard deviations in the ratio \u03c1 results in:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "F_{\\beta}",
+        "meaning": "F-Measure",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. 10",
+            "quote": "Average values of precision, recall, and F-Measure (Eq. 10) are obtained",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "Gaussian function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) - G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G(x,y,\\sigma_1)",
+        "meaning": "Gaussian function with standard deviation \u03c31",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) - G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G(x,y,\\sigma_2)",
+        "meaning": "Gaussian function with standard deviation \u03c32",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) - G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "H",
+        "meaning": "height of the saliency map in pixels",
+        "dimension": "pixels",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. 9",
+            "quote": "where W and H are the width and height of the saliency map in pixels, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I_{\\mu}",
+        "meaning": "arithmetic mean pixel value of the image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 7",
+            "quote": "where I\u00b5 is the arithmetic mean pixel value of the image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I_{\\omega_{hc}}(x,y)",
+        "meaning": "Gaussian blurred version of the original image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 7",
+            "quote": "I\u03c9hc is the Gaussian blurred version of the original image to eliminate \ufb01ne texture details as well as noise and coding artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W",
+        "meaning": "width of the saliency map in pixels",
+        "dimension": "pixels",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. 9",
+            "quote": "where W and H are the width and height of the saliency map in pixels, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "weighting parameter for precision vs recall",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. 10",
+            "quote": "We use \u03b22 = 0.3 in our work to weigh precision more than recall.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "ratio of standard deviations \u03c31/\u03c32",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 6",
+            "quote": "If we define \u03c31 = \u03c1\u03c3 and \u03c32 = \u03c3 so that \u03c1 = \u03c31/\u03c32",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "standard deviation parameter",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 6",
+            "quote": "If we define \u03c31 = \u03c1\u03c3 and \u03c32 = \u03c3",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma_1",
+        "meaning": "standard deviation of the Gaussian",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "where \u03c31 and \u03c32 are the standard deviations of the Gaussian (\u03c31 > \u03c32).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma_2",
+        "meaning": "standard deviation of the Gaussian",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "where \u03c31 and \u03c32 are the standard deviations of the Gaussian (\u03c31 > \u03c32).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p(x,y)",
+        "meaning": "Luv pixel vector at position (x,y)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "d is a Euclidean distance between Luv pixel vectors p and q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q(m,n)",
+        "meaning": "Luv pixel vector at position (m,n)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "d is a Euclidean distance between Luv pixel vectors p and q.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\|\\cdot\\|",
+        "meaning": "L2 norm",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.4",
+            "quote": "and \u2225\u2225is the L2 norm.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "S(x,y)=\\sum_{(m,n)\\in N} d\\big[p(x,y),q(m,n)\\big]",
+        "role": "transform",
+        "variables": [
+          "S(x,y)",
+          "(m,n)",
+          "N",
+          "d",
+          "p(x,y)",
+          "q(m,n)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "N is a small neighborhood of a pixel in the resized image",
+          "d is Euclidean distance between Luv vectors"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "X S(x, y) = \\n(m,n)\\inN d[p(x, y), q(m, n)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "R(k)=\\ln|X(k)| - g_n * \\ln|X(k)|",
+        "role": "transform",
+        "variables": [
+          "R(k)",
+          "X(k)",
+          "g_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "g_n = [1/3, 1/3, 1/3]",
+          "* denotes convolution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "R(k) = ln|X(k)| \u2212gn \u2217ln|X(k)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "R(k)=\\tfrac{1}{3}\\ln\\frac{|X(k)|^2}{|X(k-1)||X(k+1)|}",
+        "role": "transform",
+        "variables": [
+          "R(k)",
+          "X(k)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Sec. 3.2",
+            "quote": "R(k) = 1 3ln  [ |X(k)|2 ] / |X(k \u22121)||X(k + 1)|",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "S(x,y)=\\tfrac{1}{3}\\big[F_{W/2}(x,y)+F_{W/4}(x,y)+F_{W/8}(x,y)\\big],\\quad F_t(x,y)=d\\big(c(x,y),s_t(x,y)\\big)",
+        "role": "transform",
+        "variables": [
+          "S(x,y)",
+          "F_{W/2}(x,y)",
+          "F_{W/4}(x,y)",
+          "F_{W/8}(x,y)",
+          "F_t(x,y)",
+          "d",
+          "c(x,y)",
+          "s_t(x,y)",
+          "W"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "W is the smaller of the image dimensions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (4)",
+            "quote": "S(x, y) = 1 3[F W 2 (x, y) + F W 4 (x, y) + F W 8 (x, y)]",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (4) continuation",
+            "quote": "Ft(x, y) = d(c(x, y), st(x, y))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "DoG(x,y)=G(x,y,\\sigma_1)-G(x,y,\\sigma_2)",
+        "role": "transform",
+        "variables": [
+          "DoG(x,y)",
+          "G(x,y,\\sigma_1)",
+          "G(x,y,\\sigma_2)",
+          "\\sigma_1",
+          "\\sigma_2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "\\sigma_1>\\sigma_2"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5)",
+            "quote": "DoG(x, y) = G(x, y, \u03c31) \u2212G(x, y, \u03c32)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\sum_{n=0}^{N-1}\\big[G(x,y,\\rho^{n+1}\\sigma)-G(x,y,\\rho^n\\sigma)\\big]=G(x,y,\\sigma\\rho^{N})-G(x,y,\\sigma)",
+        "role": "derivation_step",
+        "variables": [
+          "G",
+          "\\rho",
+          "\\sigma",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "\\rho = \u03c31/\u03c32 when \u03c31=\u03c1\u03c3 and \u03c32=\u03c3"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (6)",
+            "quote": "\\n_{n=0}^{N-1} G(x, y, \u03c1n+1\u03c3) \u2212G(x, y, \u03c1n\u03c3) = G(x, y, \u03c3\u03c1N) \u2212G(x, y, \u03c3)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "S(x,y)=|I_{\\mu}-I_{\\omega_{hc}}(x,y)|",
+        "role": "transform",
+        "variables": [
+          "S(x,y)",
+          "I_{\\mu}",
+          "I_{\\omega_{hc}}(x,y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "I_{\\mu} is arithmetic mean pixel value",
+          "I_{\\omega_{hc}} is Gaussian blurred image"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (7)",
+            "quote": "S(x, y) = |I\u00b5 \u2212I\u03c9hc(x, y)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "S(x,y)=\\|I_{\\mu}-I_{\\omega_{hc}}(x,y)\\|",
+        "role": "transform",
+        "variables": [
+          "S(x,y)",
+          "I_{\\mu}",
+          "I_{\\omega_{hc}}(x,y)",
+          "\\|\\cdot\\|"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "I_{\\mu} and I_{\\omega_{hc}} are image feature vectors in Lab space",
+          "\\|\\cdot\\| is L2 norm"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8)",
+            "quote": "S(x, y) = \u2225I\u00b5 \u2212I\u03c9hc(x, y)\u2225",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "T_a=\\frac{2}{W\\times H}\\sum_{x=0}^{W-1}\\sum_{y=0}^{H-1}S(x,y)",
+        "role": "transform",
+        "variables": [
+          "T_a",
+          "W",
+          "H",
+          "S(x,y)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (9)",
+            "quote": "Ta = 2 / (W \u00d7 H) \\n_{x=0}^{W-1} \\n_{y=0}^{H-1} S(x, y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "F_{\\beta}=\\frac{(1+\\beta^2)\\,\\mathrm{Precision}\\times\\mathrm{Recall}}{\\beta^2\\,\\mathrm{Precision}+\\mathrm{Recall}}",
+        "role": "metric",
+        "variables": [
+          "F_{\\beta}",
+          "\\beta",
+          "Precision",
+          "Recall"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "used \\beta^2 = 0.3 in experiments"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (10)",
+            "quote": "F\u03b2 = (1 + \u03b22)Precision \u00d7 Recall / (\u03b22 \u00d7 Precision + Recall)",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (10) explanatory text",
+            "quote": "We use \u03b22 = 0.3 in our work to weigh precision more than recall.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_IG_saliency",
+        "name": "Frequency-tuned saliency map computation (IG)",
+        "purpose": "Compute a full-resolution saliency map using mean image feature vector and a Gaussian-blurred image (color and luminance) and L2 norm.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute arithmetic mean image feature vector I\u00b5 of the input image in Lab color space.",
+            "inputs": [
+              "input image I (RGB)"
+            ],
+            "outputs": [
+              "I\u00b5 (mean [L,a,b]T)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Image converted to Lab color space."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Eq. 8",
+                "quote": "S(x, y) = \\|I\\mu - I_{\\omega_{hc}}(x, y)\\|",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute Gaussian-blurred version I_{\\omega_{hc}} of the original image using a 5 \u00d7 5 separable binomial kernel to remove fine texture and noise.",
+            "inputs": [
+              "input image I"
+            ],
+            "outputs": [
+              "I_{\\omega_{hc}} (blurred image)"
+            ],
+            "parameters": [
+              "5 \u00d7 5 separable binomial kernel"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Sec. 4.4",
+                "quote": "using a 5 \u00d7 5 separable binomial kernel",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Sec. 4.3",
+                "quote": "We use 1 16[1, 4, 6, 4, 1] giving \u03c9hc = \u03c0/2.75.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "At each pixel (x,y) compute the Euclidean (L2) norm between I\u00b5 and I_{\\omega_{hc}}(x,y) to obtain saliency S(x,y).",
+            "inputs": [
+              "I\u00b5",
+              "I_{\\omega_{hc}}(x,y)"
+            ],
+            "outputs": [
+              "S(x,y)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Eq. 7",
+                "quote": "S(x, y) = |I\\mu - I_{\\omega_{hc}}(x, y)|",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Eq. 8",
+                "quote": "S(x, y) = \\|I\\mu - I_{\\omega_{hc}}(x, y)\\|",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Optionally perform mean-shift pre-segmentation on the input image in Lab space with fixed parameters, compute average saliency per segment, and binarize segments using an adaptive threshold.",
+            "inputs": [
+              "S(x,y)",
+              "input image I"
+            ],
+            "outputs": [
+              "binary salient-object mask"
+            ],
+            "parameters": [
+              "mean-shift segmentation with sigmaS, sigmaR, minRegion; adaptive threshold Ta"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Sec. 5.2",
+                "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Sec. 5.2",
+                "quote": "The adaptive threshold (Ta) value is determined as two times the mean saliency of a given image:",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Eq. 9",
+                "quote": "Ta = \\n\\frac{2}{W \\times H} \\sum_{x=0}^{W-1} \\sum_{y=0}^{H-1} S(x,y)",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "To extend Eq. 7 to use features of color and luminance, we rewrite it as:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "\u03c9hc",
+        "value": "\u03c0/2.75",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Sec. 4.3",
+            "quote": "giving \u03c9hc = \u03c0/2.75.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "binomial kernel (discrete coefficients)",
+        "value": "1/16[1, 4, 6, 4, 1]",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Sec. 4.3",
+            "quote": "We use 1 16[1, 4, 6, 4, 1] giving \u03c9hc = \u03c0/2.75.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Gaussian-blur kernel size",
+        "value": "5 \u00d7 5",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "using a 5 \u00d7 5 separable binomial kernel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Color space for feature vectors",
+        "value": "Lab",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "Using the Lab color space, each pixel location is an [L, a, b]T vector",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Feature vector norm",
+        "value": "L2 (Euclidean)",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "and \\|\\| is the L2 norm. Using the Lab color space, each pixel location is an [L, a, b]T vector, and the L2 norm is the Euclidean distance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Mean-shift sigmaS",
+        "value": 7,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "use_mean_shift",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Mean-shift sigmaR",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "use_mean_shift",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Mean-shift minRegion",
+        "value": 20,
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "use_mean_shift",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Adaptive threshold Ta definition",
+        "value": "two times the mean saliency of a given image",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "The adaptive threshold (Ta) value is determined as two times the mean saliency of a given image:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. 9",
+            "quote": "Ta = \\n\\frac{2}{W \\times H} \\sum_{x=0}^{W-1} \\sum_{y=0}^{H-1} S(x,y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "F-measure \u03b22 parameter",
+        "value": 0.3,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "We use \u03b22 = 0.3 in our work to weigh precision more than recall.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "IG 1-D frequency range (reported)",
+        "value": "(0, \u03c0/2.75]",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IG (0, \u03c0/2.75]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Combined DoG ratio \u03c1 (edge detector typical)",
+        "value": "1.6",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Sec. 4.2",
+            "quote": "as needed for an ideal edge detector), then we essentially add up the output of several edge detectors (or selective band pass filters) at several image scales.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "frequency_range",
+        "value": "[\u03c0/256, \u03c0/16]",
+        "unit": null,
+        "condition": "method IT",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IT [\u03c0/256, \u03c0/16]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "S/256",
+        "unit": null,
+        "condition": "method IT",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "S/256",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kIT N)",
+        "unit": null,
+        "condition": "method IT",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kIT N)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "frequency_range",
+        "value": "[0, \u03c0/10]",
+        "unit": null,
+        "condition": "method MZ",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "MZ [0, \u03c0/10]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "S/100",
+        "unit": null,
+        "condition": "method MZ",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "S/100",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kMZN)",
+        "unit": null,
+        "condition": "method MZ",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kMZN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "frequency_range",
+        "value": "[\u03c0/128, \u03c0/8]",
+        "unit": null,
+        "condition": "method GB",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "GB [\u03c0/128, \u03c0/8]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "S/64",
+        "unit": null,
+        "condition": "method GB",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "S/64 ",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kGBN 4K)",
+        "unit": null,
+        "condition": "method GB",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kGBN 4K)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "frequency_range",
+        "value": "[0, \u03c0/5]",
+        "unit": null,
+        "condition": "method SR",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "SR [0, \u03c0/5]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "64 \u00d7 64",
+        "unit": "pixels",
+        "condition": "method SR",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "64 \u00d7 64",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kSRN)",
+        "unit": null,
+        "condition": "method SR",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kSRN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "frequency_range",
+        "value": "(0, \u03c0]",
+        "unit": null,
+        "condition": "method AC",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "AC (0, \u03c0]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "S",
+        "unit": null,
+        "condition": "method AC",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "S  \nO(kACN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kACN)",
+        "unit": null,
+        "condition": "method AC",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kACN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "frequency_range",
+        "value": "(0, \u03c0/2.75]",
+        "unit": null,
+        "condition": "method IG (proposed)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IG (0, \u03c0/2.75]",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "resolution",
+        "value": "S",
+        "unit": null,
+        "condition": "method IG (proposed)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IG S  O(kIGN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "complexity",
+        "value": "O(kIGN)",
+        "unit": null,
+        "condition": "method IG (proposed)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "O(kIGN)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "high_frequency_cutoff",
+        "value": "\u03c0/2.75",
+        "unit": null,
+        "condition": "selected 5\u00d75 separable binomial kernel 1/16[1,4,6,4,1]",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.3 Parameter selection",
+            "quote": "\u03c9hc = \u03c0/2.75",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "saliency_definition_equation",
+        "value": "S(x, y) = |I\u00b5 \u2212I\u03c9hc(x, y)|",
+        "unit": null,
+        "condition": "grayscale; Eq. 7",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 7",
+            "quote": "S(x, y) = |I\u00b5 \u2212I\u03c9hc(x, y)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "saliency_definition_equation_vector",
+        "value": "S(x, y) = \u2225I\u00b5 \u2212I\u03c9hc(x, y)\u2225",
+        "unit": null,
+        "condition": "color Lab space, L2 norm; Eq. 8",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 8",
+            "quote": "S(x, y) = \u2225I\u00b5 \u2212I\u03c9hc(x, y)\u2225",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "IG (proposed)",
+        "method_b": "IT",
+        "metric": "precision and recall (ground-truth evaluation and segmentation)",
+        "outcome": "IG outperforms IT by achieving higher precision and better recall",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Our method outperforms the five algorithms both on the ground-truth evaluation and on the segmentation task",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2",
+            "quote": "our method (IG) shows the highest precision, recall, and F\u03b2 values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "IG (proposed)",
+        "method_b": "MZ, GB, SR, AC",
+        "metric": "precision and recall (ground-truth evaluation and segmentation)",
+        "outcome": "IG outperforms these methods by achieving higher precision and better recall",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Our method outperforms the five algorithms both on the ground-truth evaluation and on the segmentation task",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2",
+            "quote": "our method (IG) shows the highest precision, recall, and F\u03b2 values.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "N is a small neighborhood of a pixel (in the resized image) used in method MZ (Eq. 1).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Sec. 3.2 / Eq. (1)",
+            "quote": "where N is a small neighborhood of a pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "g_n = [1/3, 1/3, 1/3] is the smoothing kernel used in spectral residual computation (Eq. 2).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Sec. 3.2 / Eq. (2)",
+            "quote": "with gn = [ 1 3, 1 3, 1 3], and \u2217denoting convolution",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "In the DoG filter \u03c31 and \u03c32 are standard deviations with \u03c31 > \u03c32 (DoG definition, Eq. 5).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5)",
+            "quote": "where \u03c31 and \u03c32 are the standard deviations of the Gaussian (\u03c31 > \u03c32).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For DoG-based multi-scale combination the ratio \u03c1 = \u03c31/\u03c32 may be kept at 1.6 for an ideal edge detector.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.2",
+            "quote": "keep \u03c1 constant at 1.6 (as needed for an ideal edge detector)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The high-frequency cutoff \u03c9hc for IG is set by using the 5\u00d75 separable binomial kernel 1/16[1, 4, 6, 4, 1], giving \u03c9hc = \u03c0/2.75.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.3",
+            "quote": "We use 1/16[1, 4, 6, 4, 1] giving \u03c9hc = \u03c0/2.75.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Saliency S(x,y) is computed as the L2 (Euclidean) norm between the mean image feature vector I\u00b5 and the Gaussian-blurred image I\u03c9hc in Lab color space (Eq. 8).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8)",
+            "quote": "S(x, y) = \u2225I\u00b5 \u2212I\u03c9hc(x, y)\u2225",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "Using the Lab color space, each pixel location is an [L, a, b]T vector",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Adaptive threshold Ta is defined as two times the mean saliency of the image (Eq. 9).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "The adaptive threshold (Ta) value is determined as two times the mean saliency of a given image:",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (9)",
+            "quote": "Ta = 2\nW \u00d7 H\nS(x, y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "Mean-shift segmentation is performed in Lab color space with fixed parameters sigmaS=7, sigmaR=10, minRegion=20.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.2",
+            "quote": "We use fixed parameters of 7, 10, 20 for sigmaS, sigmaR, and minRegion, respectively, for all the images",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "object not distinct from background in terms of visual contrast",
+        "effect": "method can fail to detect the object",
+        "detection_signal": "poor saliency map (low distinctiveness)",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2, paragraph 3",
+            "quote": "it can fail if the object of interest is not distinct from the background in terms of visual contrast",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "preference for larger salient objects (choice of filters)",
+        "effect": "method has a preference for larger salient objects",
+        "detection_signal": "saliency may emphasize larger objects over smaller ones",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2, paragraph 3",
+            "quote": "to ful\ufb01ll the \ufb01rst criterion of saliency in Sec. 4.1 our method has a preference for larger salient objects",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "mean-shift pre-segmentation is flawed",
+        "effect": "segmentation can fail despite having a good saliency map",
+        "detection_signal": "incorrect segmented regions",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2, paragraph 3",
+            "quote": "segmentation of the salient object itself can fail despite having a good saliency map if the mean-shift pre-segmentation is \ufb02awed",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-01001",
+        "claim_type": "definition",
+        "statement": "The proposed method IG computes saliency S(x,y) = \u2225I\u00b5 \u2212 I\u03c9hc(x,y)\u2225 using Lab color vectors and a 5\u00d75 separable binomial kernel.",
+        "conditions": [
+          {
+            "variable": "color_space",
+            "operator": "equals",
+            "value": "Lab",
+            "free_text": null
+          },
+          {
+            "variable": "blur_kernel",
+            "operator": "equals",
+            "value": "1/16[1, 4, 6, 4, 1]",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (8)",
+            "quote": "S(x, y) = \u2225I\u00b5 \u2212I\u03c9hc(x, y)\u2225",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.3",
+            "quote": "We use 1/16[1, 4, 6, 4, 1] giving \u03c9hc = \u03c0/2.75.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute I\u00b5, blur image with 1/16[1,4,6,4,1], compute per-pixel Euclidean distance in Lab."
+      },
+      {
+        "claim_key": "C-01002",
+        "claim_type": "empirical_result",
+        "statement": "IG retains more than twice as much high-frequency content from the original image as GB.",
+        "conditions": [],
+        "payload": {
+          "value": "more than twice as much",
+          "unit": null,
+          "comparator": "GB"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.3",
+            "quote": "we therefore retain more than twice as much high-frequency content from the original image as GB",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure retained high-frequency energy of IG and GB from original image and compare ratio > 2."
+      },
+      {
+        "claim_key": "C-01003",
+        "claim_type": "empirical_result",
+        "statement": "IG retains at least 40% more high-frequency content than SR.",
+        "conditions": [],
+        "payload": {
+          "value": "at least 40% more",
+          "unit": null,
+          "comparator": "SR"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.3",
+            "quote": "and at least 40% more than SR.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Measure retained high-frequency energy of IG and SR and check IG >= SR * 1.4."
+      },
+      {
+        "claim_key": "C-01004",
+        "claim_type": "empirical_result",
+        "statement": "IG outputs full-resolution saliency maps (resolution S).",
+        "conditions": [],
+        "payload": {
+          "value": "S",
+          "unit": "pixels",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IG (0, \u03c0/2.75]",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Sec. 4.4",
+            "quote": "as we operate on the original image without any downsam- pling, we obtain a full resolution saliency map",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Verify output map dimensions equal input image dimensions."
+      },
+      {
+        "claim_key": "C-01005",
+        "claim_type": "empirical_result",
+        "statement": "IG achieves higher precision and better recall than the five compared methods on the ground-truth evaluation and segmentation task.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "equals",
+            "value": "ground-truth database of 1000 images (contour-based)",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "higher precision and better recall",
+          "unit": null,
+          "comparator": "IT, MZ, GB, SR, AC"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Our method outperforms the five algorithms both on the ground-truth evaluation and on the segmentation task by achieving both higher precision and better recall.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Sec. 5.2, paragraph 2",
+            "quote": "our method (IG) shows the highest precision, recall, and F\u03b2 values.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute precision and recall for IG and each comparison method on the 1000-image ground-truth; verify IG > others."
+      },
+      {
+        "claim_key": "C-01006",
+        "claim_type": "empirical_result",
+        "statement": "Reported 1-D frequency range for IG is (0, \u03c0/2.75].",
+        "conditions": [],
+        "payload": {
+          "value": "(0, \u03c0/2.75]",
+          "unit": "radians",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 1",
+            "quote": "IG (0, \u03c0/2.75]",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute IG passband and confirm its 1-D frequency range equals (0, \u03c0/2.75]."
+      },
+      {
+        "claim_key": "C-01007",
+        "claim_type": "empirical_result",
+        "statement": "Itti\u2019s method (IT) shows high precision at very low recall (< 0.1) when using fixed thresholding.",
+        "conditions": [
+          {
+            "variable": "binarization",
+            "operator": "method",
+            "value": "fixed thresholding",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "high precision for recall < 0.1",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Sec. 5.1, paragraph 2",
+            "quote": "Itti\u2019s method shows high accuracy for a very low recall (< 0.1), and then the accuracy drops steeply.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Plot precision-recall curve for IT under fixed threshold; verify precision high at recall <0.1."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-01001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim concerns a saliency computation in Lab color space, which has no matching vocabulary variable in the closed list.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-01002",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The high-frequency retention comparison has no matching vocabulary variable or metric in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-01003",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The high-frequency retention comparison against SR has no matching vocabulary variable in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-01004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Full-resolution output relates to output map dimensions but no vocabulary entry covers saliency map resolution.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-01005",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Precision and recall comparisons are not represented by any metric in the closed vocabulary list.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-01006",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The reported frequency range has no matching vocabulary variable in the closed list.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-01007",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The IT precision-recall behaviour under fixed thresholding has no matching vocabulary variable in the closed list.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [],
+    "proposed_vocabulary": [
+      {
+        "name": "saliency_map_resolution",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source reports resolution classes (S, S/256, S/100, 64 x 64) for saliency methods, which the closed list cannot represent."
+      },
+      {
+        "name": "precision",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Ground-truth precision is the central evaluation metric in the record and is absent from the list."
+      },
+      {
+        "name": "recall",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Ground-truth recall is the central evaluation metric in the record and is absent from the list."
+      },
+      {
+        "name": "f_beta_measure",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "The F-measure with beta squared 0.3 is reported as an evaluation metric and is absent from the list."
+      },
+      {
+        "name": "adaptive_threshold_Ta",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The threshold of twice the mean saliency is a parameter used in segmentation and is absent from the list."
+      },
+      {
+        "name": "mean_shift_sigmaS",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "A mean-shift segmentation parameter is reported with a fixed value and is absent from the list."
+      },
+      {
+        "name": "high_frequency_cutoff_omega_hc",
+        "kind": "variable",
+        "unit": "radians",
+        "rationale": "The cutoff pi/2.75 is a key method parameter and is absent from the list."
+      }
+    ],
+    "operational_summary": "The source (SRC-000090, conference paper) proposes a frequency-tuned saliency method, IG, which computes per-pixel Euclidean distance in Lab color space between the mean image feature vector and a 5x5 binomial-blurred image, producing full-resolution saliency maps. The record reports that IG achieves higher precision and better recall than five compared methods on a 1000-image object-contour ground-truth database, using F-beta with beta squared 0.3, and on a segmentation task using mean-shift pre-segmentation with fixed parameters 7, 10, 20 and an adaptive threshold of twice the mean saliency. Stated limitations include failure when objects lack visual contrast with the background, a preference for larger objects, and segmentation failure when mean-shift pre-segmentation is flawed. The closed vocabulary covers none of the source's saliency or evaluation quantities, so no links were established to vocabulary ids."
+  }
+}

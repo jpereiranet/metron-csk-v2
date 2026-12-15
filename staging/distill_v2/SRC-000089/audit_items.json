@@ -1,0 +1,166 @@
+{
+ "source_id": "SRC-000089",
+ "verdicts": {
+  "A.problem:#fadd368e": {
+   "verdict": "supported",
+   "reason": "Both quotes appear verbatim on p.2 (Introduction) and support the claim that eigenvector methods are too slow and that efficient methods fail to capture non-local properties.",
+   "checked_page": 2
+  },
+  "A.setup.devices:Computer": {
+   "verdict": "unsupported",
+   "reason": "The source never describes computing hardware or a 'general purpose computer'; the quoted sentence only says the method runs in a fraction of a second for a 320x240 image.",
+   "checked_page": 4
+  },
+  "A.setup.targets:Synthetic image": {
+   "verdict": "supported",
+   "reason": "p.3 describes the synthetic example as a rectangular intensity ramp on the left and a constant intensity region with a hole on the right, with a high-variability region inside; the quote matches.",
+   "checked_page": 3
+  },
+  "A.setup.illumination:Not specified": {
+   "verdict": "partially_supported",
+   "reason": "The source indeed does not discuss illumination conditions, but the cited quote about local neighborhoods in graph construction does not show this. The evidence does not support the claim.",
+   "checked_page": 1
+  },
+  "A.setup.measurement:Pairwise region comparison predicate": {
+   "verdict": "supported",
+   "reason": "Equation (3) on p.8 defines D(C1,C2) as true if Dif(C1,C2) > MInt(C1,C2) and false otherwise, matching the item.",
+   "checked_page": 8
+  },
+  "A.setup.measurement:Internal difference": {
+   "verdict": "supported",
+   "reason": "Equation (1) on p.8 defines Int(C) as the maximum w(e) over e in MST(C,E), matching the item.",
+   "checked_page": 8
+  },
+  "A.setup.datasets:COIL database": {
+   "verdict": "supported",
+   "reason": "p.15 states that the 128x128 images of the COIL database of objects use k = 150, matching the item.",
+   "checked_page": 15
+  },
+  "A.setup.software:ANN algorithm": {
+   "verdict": "supported",
+   "reason": "p.18 states 'We use the ANN algorithm [1] to find the nearest neighbors for each point,' matching the item.",
+   "checked_page": 18
+  },
+  "B.terms:Minimum internal difference": {
+   "verdict": "supported",
+   "reason": "Equation 4 on PDF p.9 gives MInt(C1,C2)=min(Int(C1)+\u03c4(C1), Int(C2)+\u03c4(C2)); the quote matches and the term is the minimum internal difference, consistent with the text.",
+   "checked_page": 9
+  },
+  "B.symbols:Int(C)": {
+   "verdict": "wrong_locator",
+   "reason": "Equation 1 on PDF p.8 defines Int(C)=max over MST(C,E) of w(e), but the evidence quote is the Int(C) equation text with locator Equation 1 on page 8, which is correct; however the quote is truncated/garbled (missing 'e\u2208MST(C,E)' punctuation is minor). The definition itself is supported; the page is correct.",
+   "checked_page": 8
+  },
+  "B.symbols:Dif(C1, C2)": {
+   "verdict": "supported",
+   "reason": "Equation 2 on PDF p.8 defines Dif(C1,C2) as the min weight over edges between C1 and C2 (infinite if no edge, per text); the meaning 'difference between two components' matches.",
+   "checked_page": 8
+  },
+  "B.symbols:D(C1, C2)": {
+   "verdict": "supported",
+   "reason": "Equation 3 on PDF p.8 defines D as true if Dif(C1,C2) > MInt(C1,C2), false otherwise; boolean dimension matches.",
+   "checked_page": 8
+  },
+  "B.symbols:MInt(C1, C2)": {
+   "verdict": "supported",
+   "reason": "Equation 4 on PDF p.9 matches the stated definition and meaning.",
+   "checked_page": 9
+  },
+  "B.symbols:\u03c4(C)": {
+   "verdict": "supported",
+   "reason": "Equation 5 on PDF p.9 gives \u03c4(C)=k/|C|, consistent with the threshold function description.",
+   "checked_page": 9
+  },
+  "B.symbols:w(e)": {
+   "verdict": "partially_supported",
+   "reason": "The cited quote is Equation 1 which uses w(e) only as an argument; the actual definition of w is in Section 3 (PDF p.7) as non-negative dissimilarity weight of an edge. Locator is weak but meaning is supported.",
+   "checked_page": 7
+  },
+  "B.symbols:Kth": {
+   "verdict": "supported",
+   "reason": "PDF p.21 Appendix says Kth selects the Kth quantile of its arguments with K between zero and one; matches.",
+   "checked_page": 21
+  },
+  "B.symbols:c": {
+   "verdict": "supported",
+   "reason": "PDF p.22 Appendix: 'Let c be the number of edges from E crossing a cut (A, B)'; matches.",
+   "checked_page": 22
+  },
+  "B.symbols:e": {
+   "verdict": "overgeneralized",
+   "reason": "Theorem 2 on PDF p.12 uses e as a specific minimum weight edge in a proof, not a general definition of 'edge' as a symbol; the meaning 'Edge' is too generic and the quote is a local proof usage.",
+   "checked_page": 12
+  },
+  "B.symbols:v_i": {
+   "verdict": "supported",
+   "reason": "PDF p.7 Section 3 defines vi as vertices in V, the set of elements to be segmented; matches.",
+   "checked_page": 7
+  },
+  "B.symbols:v_j": {
+   "verdict": "supported",
+   "reason": "PDF p.7 Section 3 defines edges (vi,vj) corresponding to pairs of neighboring vertices; vj is the second vertex of such an edge, consistent.",
+   "checked_page": 7
+  },
+  "B.symbols:w((v_i, v_j))": {
+   "verdict": "supported",
+   "reason": "PDF p.7 Section 3 states each edge has weight w((vi,vj)), a non-negative dissimilarity measure; matches.",
+   "checked_page": 7
+  },
+  "C.procedures:Segmentation Algorithm": {
+   "verdict": "partially_supported",
+   "reason": "Step order and most actions match Algorithm 1 on p.11, but the merge condition in step 4 (w(oq) <= MInt) is not in the cited quote, which stops at 'oq = (vi, vj)'. The quoted step labels are also offset from the extracted order numbers (source step 0 is listed as order 1).",
+   "checked_page": 11
+  },
+  "C.parameters:k#23bda544": {
+   "verdict": "supported",
+   "reason": "p.15 Section 5 states 'In the 128\u00d7128 images of the COIL database of objects we use k = 150', matching the value, unit, resolution condition and quote verbatim. p.18 caption also gives k = 150 for COIL images.",
+   "checked_page": 15
+  },
+  "D.results:#6ac0119f": {
+   "verdict": "supported",
+   "reason": "Page 3 states the method runs in O(n log n) time for n image pixels; the quote matches and the condition agrees.",
+   "checked_page": 3
+  },
+  "D.results:#533049f0": {
+   "verdict": "supported",
+   "reason": "Page 10 states the algorithm can be implemented to run in O(m log m) time, where m is the number of edges; the quote and condition match.",
+   "checked_page": 10
+  },
+  "D.results:#9e63c71d": {
+   "verdict": "supported",
+   "reason": "Page 13 states Steps 1-3 take O(m\u03b1(m)) time with \u03b1 the inverse Ackermann function; quote and condition match.",
+   "checked_page": 13
+  },
+  "E.assumptions:#9387841c": {
+   "verdict": "supported",
+   "reason": "PDF p.7 Section 3 states edge weight is a non-negative measure of dissimilarity between neighboring elements; quote matches verbatim.",
+   "checked_page": 7
+  },
+  "E.assumptions:#6a45686e": {
+   "verdict": "supported",
+   "reason": "PDF p.9 Equation 5 gives \u03c4(C)=k/|C|; quote matches.",
+   "checked_page": 9
+  },
+  "E.limitations:#9c6e3bab": {
+   "verdict": "overgeneralized",
+   "reason": "Source (p.1 abstract) says greedy decisions yet the algorithm produces segmentations satisfying global properties; it does not state a limitation of non-global optimality. The effect claim is not in the source.",
+   "checked_page": 1
+  },
+  "E.limitations:#83fa2c94": {
+   "verdict": "partially_supported",
+   "reason": "PDF p.16 supports narrow one-or-two-pixel boundary regions from grid graphs and removal by removing long thin regions; but the stated condition is grid graphs, and the source says it is common to grid-graph methods, which is acceptable; the quote is verbatim. The origin 'stated_by_authors' is consistent. Minor: mitigation is conditional ('if desired').",
+   "checked_page": 16
+  },
+  "E.claims:C-001": {
+   "verdict": "wrong_origin",
+   "reason": "PDF p.10 states the O(m log m) running time, but it is a derivation/analysis claim in Section 4 rather than an empirical result; also the condition variable m has value null and the operator '==' is not meaningful. Claim type and evidence strength are mislabeled as empirical_result.",
+   "checked_page": 10
+  }
+ },
+ "audited": 31,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.006370875,
+ "dr_name": "dr.repaired.json"
+}

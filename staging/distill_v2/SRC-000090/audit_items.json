@@ -1,0 +1,481 @@
+{
+ "source_id": "SRC-000090",
+ "verdicts": {
+  "A.problem:#0c3d39a6": {
+   "verdict": "supported",
+   "reason": "Abstract and introduction on p.1 state both that salient region detection is useful for segmentation, compression, and recognition, and that current methods have low resolution, poorly defined borders, or are expensive to compute. Quotes verbatim.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#efe6d3df": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 describes the frequency-tuned color/luminance approach, full resolution maps, well-defined boundaries, and outperforming five algorithms with higher precision and better recall.",
+   "checked_page": 1
+  },
+  "A.setup.datasets:1000-image object-contour based ground truth database": {
+   "verdict": "supported",
+   "reason": "Section 5 on p.6 says the database was derived from Liu et al. [20] and the authors created an accurate object-contour based ground truth database of 1000 images.",
+   "checked_page": 6
+  },
+  "A.setup.software:mean-shift segmentation": {
+   "verdict": "wrong_value",
+   "reason": "Section 5.2 on p.6 gives fixed parameters 7, 10, 20 for sigmaS, sigmaR, and minRegion, so sigmaR=10 and minRegion=20 are correct. The statement's parameter values match the source. However, the cited quote on Lab color space is from Section 4.4 on p.5 and refers to the saliency features, not mean-shift; the Lab use for mean-shift is in Section 5.2 ('We perform mean-shift segmentation in Lab color space'), so the locator and supporting evidence are misattributed. Note the statement says sigmaS=7 and sigmaR=10 which matches; the mismatch is in evidence origin.",
+   "checked_page": 6
+  },
+  "A.setup.software:bicubic interpolation (for resizing low-resolution saliency maps)": {
+   "verdict": "supported",
+   "reason": "Footnote 1 on p.5 (continued on p.6 page of the paper) states bicubic interpolation resizes the four lower-resolution maps to original image size; the quote is verbatim on p.5 footnote, while the evidence cites p.6, a minor locator issue.",
+   "checked_page": 5
+  },
+  "B.terms:Visual saliency": {
+   "verdict": "supported",
+   "reason": "Definition quote matches verbatim on p.1 Introduction.",
+   "checked_page": 1
+  },
+  "B.terms:center-surround contrast": {
+   "verdict": "supported",
+   "reason": "Quote 'inspired by the biological concept of center-surround contrast' appears verbatim on p.1.",
+   "checked_page": 1
+  },
+  "B.terms:Difference of Gaussians (DoG)": {
+   "verdict": "supported",
+   "reason": "'Difference of Gaussians (DoG) approach' appears on p.2 Sec. 2.",
+   "checked_page": 2
+  },
+  "B.terms:saliency map": {
+   "verdict": "supported",
+   "reason": "Quoted sentence about finding the saliency map S appears verbatim on p.5 Sec. 4.4.",
+   "checked_page": 5
+  },
+  "B.symbols:N": {
+   "verdict": "supported",
+   "reason": "Eq. (1) text on p.3 says N is a small neighborhood of a pixel in the resized image.",
+   "checked_page": 3
+  },
+  "B.symbols:d": {
+   "verdict": "supported",
+   "reason": "p.3 states d is a Euclidean distance between Luv pixel vectors p and q.",
+   "checked_page": 3
+  },
+  "B.symbols:p(x, y)": {
+   "verdict": "partially_supported",
+   "reason": "Source says p is a Luv vector but does not state it is at position (x,y) as the center; the position is inferred.",
+   "checked_page": 3
+  },
+  "B.symbols:q(m, n)": {
+   "verdict": "partially_supported",
+   "reason": "Source says q is a Luv vector but the (m,n) position and surround role are only implicit in Eq. (1).",
+   "checked_page": 3
+  },
+  "B.symbols:X(k)": {
+   "verdict": "partially_supported",
+   "reason": "Source defines X(k) as the FFT coefficient; the log is applied outside, as ln|X(k)|, so 'log-magnitude' misdescribes X(k).",
+   "checked_page": 3
+  },
+  "B.symbols:R(k)": {
+   "verdict": "supported",
+   "reason": "R(k) is the spectral residual in Eq. (2) on p.3.",
+   "checked_page": 3
+  },
+  "B.symbols:S(x,y)": {
+   "verdict": "supported",
+   "reason": "S(x,y) is the saliency map value in Eqs. (7)-(8) on p.5.",
+   "checked_page": 5
+  },
+  "B.symbols:I\u00b5": {
+   "verdict": "supported",
+   "reason": "I\u00b5 is the arithmetic mean pixel value (Eq. 7 text) on p.5.",
+   "checked_page": 5
+  },
+  "B.symbols:I_{\u03c9hc}(x,y)": {
+   "verdict": "supported",
+   "reason": "Gaussian blurred version of the original image, p.5 Eq. 7 text.",
+   "checked_page": 5
+  },
+  "B.symbols:\u2225\u00b7\u2225": {
+   "verdict": "supported",
+   "reason": "p.5 Sec. 4.4: '\u2225\u2225is the L2 norm'.",
+   "checked_page": 5
+  },
+  "B.symbols:[L,a,b]^T": {
+   "verdict": "supported",
+   "reason": "p.5 Sec. 4.4: each pixel location is an [L, a, b]T vector in Lab space.",
+   "checked_page": 5
+  },
+  "B.symbols:W, H": {
+   "verdict": "wrong_locator",
+   "reason": "The quoted W and H definition is on p.7 (Eq. 9 text), not p.6 as stated.",
+   "checked_page": 7
+  },
+  "B.symbols:\u03b2": {
+   "verdict": "wrong_locator",
+   "reason": "The quote '\u03b22 = 0.3' is on p.7 (Eq. 10 text), not p.6.",
+   "checked_page": 7
+  },
+  "B.symbols:\u03c31, \u03c32": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. (5) text: \u03c31 and \u03c32 are standard deviations with \u03c31 > \u03c32.",
+   "checked_page": 5
+  },
+  "B.symbols:G(x,y,\u03c3)": {
+   "verdict": "supported",
+   "reason": "G is the Gaussian function in Eq. (5) on p.5.",
+   "checked_page": 5
+  },
+  "B.symbols:DoG(x,y)": {
+   "verdict": "supported",
+   "reason": "Eq. (5) on p.5 defines DoG as G(\u03c31) minus G(\u03c32).",
+   "checked_page": 5
+  },
+  "B.symbols:F_{\\beta}": {
+   "verdict": "supported",
+   "reason": "p.7 mentions F-Measure (Eq. 10) with precision and recall.",
+   "checked_page": 7
+  },
+  "B.symbols:G": {
+   "verdict": "supported",
+   "reason": "G is the Gaussian function in Eq. (5) on p.5.",
+   "checked_page": 5
+  },
+  "B.symbols:G(x,y,\\sigma_1)": {
+   "verdict": "supported",
+   "reason": "Eq. (5) on p.5 contains G(x,y,\u03c31).",
+   "checked_page": 5
+  },
+  "B.symbols:G(x,y,\\sigma_2)": {
+   "verdict": "supported",
+   "reason": "Eq. (5) on p.5 contains G(x,y,\u03c32).",
+   "checked_page": 5
+  },
+  "B.symbols:H": {
+   "verdict": "supported",
+   "reason": "p.7 Eq. 9 text: H is the height of the saliency map in pixels.",
+   "checked_page": 7
+  },
+  "B.symbols:I_{\\mu}": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 7 text: I\u00b5 is the arithmetic mean pixel value of the image.",
+   "checked_page": 5
+  },
+  "B.symbols:I_{\\omega_{hc}}(x,y)": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 7 text describes it as the Gaussian blurred version of the original image.",
+   "checked_page": 5
+  },
+  "B.symbols:W": {
+   "verdict": "supported",
+   "reason": "p.7 Eq. 9 text: W is the width of the saliency map in pixels.",
+   "checked_page": 7
+  },
+  "B.symbols:\\beta": {
+   "verdict": "supported",
+   "reason": "p.7 Eq. 10 text: \u03b22 = 0.3 weighs precision more than recall.",
+   "checked_page": 7
+  },
+  "B.symbols:\\rho": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 6 text: \u03c31 = \u03c1\u03c3 and \u03c32 = \u03c3 so that \u03c1 = \u03c31/\u03c32.",
+   "checked_page": 5
+  },
+  "B.symbols:\\sigma": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 6 text defines \u03c32 = \u03c3 as the base standard deviation.",
+   "checked_page": 5
+  },
+  "B.symbols:\\sigma_1": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 5 text defines \u03c31 as a standard deviation with \u03c31 > \u03c32.",
+   "checked_page": 5
+  },
+  "B.symbols:\\sigma_2": {
+   "verdict": "supported",
+   "reason": "p.5 Eq. 5 text defines \u03c32 as a standard deviation with \u03c31 > \u03c32.",
+   "checked_page": 5
+  },
+  "B.symbols:p(x,y)": {
+   "verdict": "partially_supported",
+   "reason": "Source says p is a Luv vector in Eq. (1), but it does not state the position (x,y) explicitly.",
+   "checked_page": 3
+  },
+  "B.symbols:q(m,n)": {
+   "verdict": "partially_supported",
+   "reason": "Source says q is a Luv vector in Eq. (1), but the (m,n) position is only implicit.",
+   "checked_page": 3
+  },
+  "B.symbols:\\|\\cdot\\|": {
+   "verdict": "supported",
+   "reason": "p.5 Sec. 4.4: the norm is the L2 norm.",
+   "checked_page": 5
+  },
+  "B.equations:(5)": {
+   "verdict": "supported",
+   "reason": "Eq. (5) on p.5 is DoG = G(\u03c31) \u2212 G(\u03c32) with \u03c31 > \u03c32.",
+   "checked_page": 5
+  },
+  "B.equations:(6)": {
+   "verdict": "supported",
+   "reason": "Eq. (6) on p.5 matches the telescoping sum with \u03c1^n \u03c3 terms and G(\u03c3\u03c1^N) \u2212 G(\u03c3).",
+   "checked_page": 5
+  },
+  "B.equations:(7)": {
+   "verdict": "supported",
+   "reason": "Eq. (7) on p.5: S(x,y) = |I\u00b5 \u2212 I\u03c9hc(x,y)|.",
+   "checked_page": 5
+  },
+  "B.equations:(8)": {
+   "verdict": "supported",
+   "reason": "Eq. (8) on p.5: S(x,y) = \u2225I\u00b5 \u2212 I\u03c9hc(x,y)\u2225 with L2 norm in Lab space.",
+   "checked_page": 5
+  },
+  "C.procedures:Frequency-tuned saliency map computation (IG)": {
+   "verdict": "partially_supported",
+   "reason": "Steps 1-4 match Sec. 4.3-4.4 and Eqs. 7-9 (Lab features, 5x5 binomial blur, L2 norm, mean-shift and adaptive threshold). However, step 1's input 'input image I (RGB)' and the RGB precondition are not stated in the source.",
+   "checked_page": 5
+  },
+  "C.parameters:\u03c9hc": {
+   "verdict": "supported",
+   "reason": "Source states 'giving \u03c9hc = \u03c0/2.75' in Sec. 4.3.",
+   "checked_page": 4
+  },
+  "C.parameters:binomial kernel (discrete coefficients)": {
+   "verdict": "supported",
+   "reason": "Sec. 4.3 states 'We use 1/16[1, 4, 6, 4, 1]'.",
+   "checked_page": 4
+  },
+  "C.parameters:Gaussian-blur kernel size": {
+   "verdict": "supported",
+   "reason": "Sec. 4.4 states a 5 \u00d7 5 separable binomial kernel; 'pixels' is the natural unit for a kernel size.",
+   "checked_page": 5
+  },
+  "C.parameters:Color space for feature vectors": {
+   "verdict": "supported",
+   "reason": "Sec. 4.4: 'Using the Lab color space, each pixel location is an [L, a, b]T vector'.",
+   "checked_page": 5
+  },
+  "C.parameters:Mean-shift sigmaS": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 gives fixed parameter 7 for sigmaS.",
+   "checked_page": 6
+  },
+  "C.parameters:Mean-shift sigmaR": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 gives fixed parameter 10 for sigmaR.",
+   "checked_page": 6
+  },
+  "C.parameters:Mean-shift minRegion": {
+   "verdict": "wrong_unit",
+   "reason": "Sec. 5.2 gives minRegion = 20 with no unit stated; the 'pixels' unit is not in the source.",
+   "checked_page": 6
+  },
+  "C.parameters:F-measure \u03b22 parameter": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2: 'We use \u03b22 = 0.3 in our work to weigh precision more than recall.'",
+   "checked_page": 6
+  },
+  "C.parameters:IG 1-D frequency range (reported)": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IG with frequency range (0, \u03c0/2.75].",
+   "checked_page": 3
+  },
+  "C.parameters:Combined DoG ratio \u03c1 (edge detector typical)": {
+   "verdict": "wrong_locator",
+   "reason": "The quoted text is correct, but it appears on PDF page 5 (Sec. 4.2), not page 4 as cited. The 1.6 ratio is stated there as 'kept constant at 1.6'.",
+   "checked_page": 5
+  },
+  "D.results:#7ff822c2": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IT frequency range [\u03c0/256, \u03c0/16], matching the item.",
+   "checked_page": 3
+  },
+  "D.results:#03b5bd5b": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IT resolution S/256.",
+   "checked_page": 3
+  },
+  "D.results:#737a7c4e": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IT complexity O(kIT N).",
+   "checked_page": 3
+  },
+  "D.results:#5b9ed416": {
+   "verdict": "supported",
+   "reason": "Table 1 lists MZ frequency range [0, \u03c0/10].",
+   "checked_page": 3
+  },
+  "D.results:#be553e3d": {
+   "verdict": "supported",
+   "reason": "Table 1 lists MZ resolution S/100.",
+   "checked_page": 3
+  },
+  "D.results:#19dc466e": {
+   "verdict": "supported",
+   "reason": "Table 1 lists MZ complexity O(kMZN).",
+   "checked_page": 3
+  },
+  "D.results:#19651270": {
+   "verdict": "supported",
+   "reason": "Table 1 lists GB frequency range [\u03c0/128, \u03c0/8].",
+   "checked_page": 3
+  },
+  "D.results:#b8a71818": {
+   "verdict": "supported",
+   "reason": "Table 1 lists GB resolution S/64.",
+   "checked_page": 3
+  },
+  "D.results:#ff1eb7f0": {
+   "verdict": "supported",
+   "reason": "Table 1 lists GB complexity O(kGBN 4K).",
+   "checked_page": 3
+  },
+  "D.results:#ccaacd8f": {
+   "verdict": "supported",
+   "reason": "Table 1 lists SR frequency range [0, \u03c0/5].",
+   "checked_page": 3
+  },
+  "D.results:#798c7ac5": {
+   "verdict": "supported",
+   "reason": "Table 1 and Sec. 3.1 give SR resolution as 64 \u00d7 64 pixels.",
+   "checked_page": 3
+  },
+  "D.results:#cbe21a0d": {
+   "verdict": "supported",
+   "reason": "Table 1 lists SR complexity O(kSRN).",
+   "checked_page": 3
+  },
+  "D.results:#0cbbd16a": {
+   "verdict": "supported",
+   "reason": "Table 1 lists AC frequency range (0, \u03c0].",
+   "checked_page": 3
+  },
+  "D.results:#428e0e2f": {
+   "verdict": "supported",
+   "reason": "Table 1 lists AC resolution S (input image size); quote is a table cell spanning into the complexity cell but the value is correct.",
+   "checked_page": 3
+  },
+  "D.results:#eda59c5c": {
+   "verdict": "supported",
+   "reason": "Table 1 lists AC complexity O(kACN).",
+   "checked_page": 3
+  },
+  "D.results:#c4600502": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IG frequency range (0, \u03c0/2.75].",
+   "checked_page": 3
+  },
+  "D.results:#dcbea253": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IG complexity O(kIGN).",
+   "checked_page": 3
+  },
+  "D.results:#4e5577c7": {
+   "verdict": "supported",
+   "reason": "Sec. 4.3 states the 1/16[1,4,6,4,1] kernel gives \u03c9hc = \u03c0/2.75; the 5\u00d75 separable binomial kernel is stated in Sec. 4.4.",
+   "checked_page": 5
+  },
+  "D.results:#a4ba4234": {
+   "verdict": "supported",
+   "reason": "Eq. 7 on p.5 matches the item's grayscale saliency equation.",
+   "checked_page": 5
+  },
+  "D.results:#5081eb9b": {
+   "verdict": "supported",
+   "reason": "Eq. 8 on p.5 matches the item; Lab color space and L2 norm are stated in Sec. 4.4.",
+   "checked_page": 5
+  },
+  "D.comparisons:#9422420f": {
+   "verdict": "supported",
+   "reason": "Abstract claims higher precision and better recall over the five methods; p.7 says IG shows the highest precision and recall, while IT has high precision but very poor recall.",
+   "checked_page": 7
+  },
+  "D.comparisons:#34adb6c5": {
+   "verdict": "supported",
+   "reason": "Abstract claims IG outperforms the five algorithms, and p.7 says IG has the highest precision, recall and F\u03b2, covering MZ, GB, SR and AC.",
+   "checked_page": 7
+  },
+  "E.assumptions:#5912f859": {
+   "verdict": "supported",
+   "reason": "Source states N is a small neighborhood of a pixel in the resized image for MZ (Eq. 1), matching the statement.",
+   "checked_page": 3
+  },
+  "E.assumptions:#30471f52": {
+   "verdict": "supported",
+   "reason": "Source defines gn = [1/3, 1/3, 1/3] as the smoothing kernel in Eq. 2 for the spectral residual.",
+   "checked_page": 3
+  },
+  "E.assumptions:#328af46a": {
+   "verdict": "supported",
+   "reason": "Source states \u03c31 and \u03c32 are the Gaussian standard deviations with \u03c31 > \u03c32 under Eq. 5.",
+   "checked_page": 5
+  },
+  "E.assumptions:#1df5fde2": {
+   "verdict": "supported",
+   "reason": "Source says \u03c1 is kept constant at 1.6 as needed for an ideal edge detector.",
+   "checked_page": 5
+  },
+  "E.assumptions:#c01c1d8f": {
+   "verdict": "supported",
+   "reason": "Eq. 8 defines S as the norm of I\u00b5 minus the Gaussian-blurred image, and Sec. 4.4 says Lab colour with L2/Euclidean norm.",
+   "checked_page": 5
+  },
+  "E.assumptions:#858a31cb": {
+   "verdict": "wrong_locator",
+   "reason": "The statement is correct (Ta is two times mean saliency), but the sentence and Eq. 9 appear on PDF page 7, not page 6 as the evidence states.",
+   "checked_page": 7
+  },
+  "E.assumptions:#23f3e199": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 gives fixed parameters 7, 10, 20 for sigmaS, sigmaR, minRegion, applied in Lab colour space.",
+   "checked_page": 6
+  },
+  "E.limitations:#32c161f6": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 says the method can fail if the object is not distinct from the background in visual contrast.",
+   "checked_page": 7
+  },
+  "E.limitations:#042ff3fb": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 says the method has a preference for larger salient objects, due to the choice of filters.",
+   "checked_page": 7
+  },
+  "E.limitations:#e449aa09": {
+   "verdict": "supported",
+   "reason": "Sec. 5.2 says segmentation can fail despite a good saliency map if the mean-shift pre-segmentation is flawed.",
+   "checked_page": 7
+  },
+  "E.claims:C-01002": {
+   "verdict": "supported",
+   "reason": "Sec. 4.3 states IG retains more than twice as much high-frequency content as GB.",
+   "checked_page": 5
+  },
+  "E.claims:C-01003": {
+   "verdict": "supported",
+   "reason": "Sec. 4.3 states IG retains at least 40% more than SR.",
+   "checked_page": 5
+  },
+  "E.claims:C-01004": {
+   "verdict": "supported",
+   "reason": "Table 1 lists IG resolution as S (input size), and Sec. 4.4 says the method yields a full-resolution map.",
+   "checked_page": 3
+  },
+  "E.claims:C-01005": {
+   "verdict": "supported",
+   "reason": "The abstract says the method outperforms the five algorithms on ground-truth evaluation and segmentation with higher precision and better recall; Sec. 5.2 says IG shows the highest values.",
+   "checked_page": 1
+  },
+  "E.claims:C-01006": {
+   "verdict": "partially_supported",
+   "reason": "Table 1 gives IG's range as (0, \u03c0/2.75], which matches, but the source describes frequencies as normalized and never states the unit 'radians'.",
+   "checked_page": 3
+  },
+  "E.claims:C-01007": {
+   "verdict": "supported",
+   "reason": "Sec. 5.1 says Itti's method shows high accuracy (precision in context) at recall below 0.1, then drops steeply.",
+   "checked_page": 6
+  }
+ },
+ "audited": 94,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.01115953,
+ "dr_name": "dr.repaired.json"
+}

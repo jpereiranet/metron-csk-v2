@@ -1,0 +1,3618 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000095",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Determine perceived color difference between image pairs by extending spatial filtering (S-CIELAB) combined with CIEDE2000 to images.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "While CIEDE2000 was designed for predicting the visual difference for large isolated patches, it is often desired to determine the perceived difference of color images.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction / first paragraph",
+          "quote": "This paper presents an overview of spatial filtering combined with CIEDE2000, to assist TC8-02 in the evaluation and implementation of an image color difference metric.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "Spatial filtering (S-CIELAB) as a pre-processing step combined with CIEDE2000 for image color-difference evaluation",
+      "Comparison between spatial-domain and frequency-domain filtering for image color difference",
+      "Analysis of viewing distance / resolution effects on image color-difference"
+    ],
+    "scope_out": [
+      "Prediction limited to large isolated patches only without spatial extension (original CIEDE2000 intended use)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "computer CRT displays (GOG model)",
+          "details": "Device characterization, such as the GOG model for computer CRT displays, used to transform input images into device-independent space.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Device Independent and Opponent Color Transformation / first paragraph",
+              "quote": "This can be accomplished though device characterization, such as the GOG model for computer CRT displays.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "example monitor (72 ppi viewed at 18 inches)",
+          "details": "Example used to compute samples-per-degree (pixels-per-degree) for viewing distance calculations.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Spatial Filtering via Convolution / example paragraph and Eq. 4",
+              "quote": "if a computer monitor is capable of displaying 72 pixels-per-inch (ppi) and is viewed at 18 inches then there are roughly 23 digital samples per degree of visual angle.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "original image and cluster dot halftone image",
+          "details": "Image pair used as example test images for spatial filtering and color-difference calculation (Fig. 2).",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Figure 2",
+              "quote": "Original Image and Cluster Dot Halftone Image.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "AC1C2 opponent transform (from XYZ)",
+          "details": "Linear transform from CIE 1931 XYZ to opponent AC1C2 channels as given in Eq. 1.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Eq. 1 / LMS and AC1C2 Response Functions",
+              "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Eq. 7",
+              "quote": "The \ufb01ltered opponent channels are then transformed back into CIE XYZ space using the inverse of Eq. 1, as shown in Eq. 7.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "separable Gaussian convolution kernels (S-CIELAB)",
+          "details": "Series of Gaussian, unit-sum, separable convolution kernels defined by weights wi and spreads \u03c3i; Eqs. 2\u20133 and Table I give parameters.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Eqs. 2\u20133 and accompanying text",
+              "quote": "These kernels are unit sum kernels, in the form of a series of Gaussian functions.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Table I",
+              "quote": "Table I shows these values for the kernels used in S-CIELAB.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "pixels-per-degree calculation",
+          "details": "Calculation relating ppi and viewing distance to cycles-per-degree / samples-per-degree (Eq. 4).",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Eq. 4",
+              "quote": "ppi 180 tan^{-1}(1 inch / viewing distance)  Cyc/deg =",
+              "quote_kind": "equation"
+            }
+          ]
+        },
+        {
+          "name": "frequency-domain contrast sensitivity functions (CSF) models",
+          "details": "Luminance CSF modeled by Movshon three-parameter exponential (Eq. 5); chrominance CSFs fit as sum of two Gaussians (Eq. 6) with parameters in Table II.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Eq. 5",
+              "quote": "csflum(f) = a + f^c e^{-b f}",
+              "quote_kind": "equation"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Eq. 6 / Table II",
+              "quote": "csfchrom(f) = a1 e^{-b1 f^{c1}} + a2 e^{-b2 f^{c2}}",
+              "quote_kind": "equation"
+            }
+          ]
+        },
+        {
+          "name": "CIEDE2000 color-difference per-pixel computation",
+          "details": "Per-pixel implementation of CIEDE2000 including a* adjustment (G), rectangular differences, weighting functions, rotation RT, and final \u0394E00 (Eqs. 11\u201334).",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Eqs. 11\u201313",
+              "quote": "The first step of the CIEDE2000 formula is an adjustment of the a* axis to correct for the color difference perception of low chroma colors.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "8",
+              "page_pdf": 8,
+              "locator": "Eq. 34",
+              "quote": "Finally, the total color difference for each pixel can be calculated, using Equation 34.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Van der Horst and Poirson datasets",
+          "details": "Used for fitting chrominance CSF parameters; Poirson data normalized to Van der Horst scale.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Chrominance CSF paragraph / Table II",
+              "quote": "Table II shows the values of the six parameters that were fit to the Van der Horst and Poirson datasets.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Chrominance CSF paragraph",
+              "quote": "The Poirson data were first normalized so that they were on the same scale as the Van der Horst data.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "S-CIELAB implementation (Zhang)",
+          "details": "Reference implementation URL provided for S-CIELAB.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Reference 5 / URL",
+              "quote": "Zhang X. http://white.stanford.edu/\\tbrian/scielab/scielab.html",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Fourier transform / DFT for frequency filtering",
+          "details": "Use of discrete Fourier transform to move opponent channels to frequency domain for multiplication with frequency filters.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+              "quote": "Filtering in the frequency domain is performed using a simple multiplication, rather than a series of convolutions.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Fig. 7 caption / paragraph",
+              "quote": "Once in frequency space, it is necessary to obtain frequency representations of the opponent spatial filters.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "S-CIELAB",
+        "definition_quote": "Zhang and Wandell describe this technique with the extension of the standard CIELAB \u001eE equation, known as the S-CIELAB metric.2",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Zhang and Wandell describe this technique with the extension of the standard CIELAB \u001eE equation, known as the S-CIELAB metric.2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "AC1C2 opponent color space",
+        "definition_quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Device Independent and Opponent Color Transformation / Eq. 1",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "contrast sensitivity functions (CSF)",
+        "definition_quote": "These kernels are unit sum kernels, in the form of a series of Gaussian functions. The parameters wi and \u0003i represent the weight and the spread (in degrees of visual angle) of the Gaussian functions, respectively.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution",
+            "quote": "The parameters wi and \u0003i represent the weight and the spread (in degrees of visual angle) of the Gaussian functions, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "DC component (zero frequency)",
+        "definition_quote": "Careful consideration needs to be taken regarding the DC component, 0 cycles-per-degree, of the filter.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Spatial Filtering via Frequency Modulation",
+            "quote": "Careful consideration needs to be taken regarding the DC component, 0 cycles-per-degree, of the filter.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CIEDE2000",
+        "definition_quote": "The CIE has recommended the use of this new color difference formula, CIEDE2000.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Color Difference Formula",
+            "quote": "The CIE has recommended the use of this new color difference formula, CIEDE2000.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "A, C1, C2",
+        "meaning": "Channels of the AC1C2 opponent color space (three opponent channels)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Device Independent and Opponent Color Transformation / Eq. 1",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X, Y, Z",
+        "meaning": "CIE 1931 tristimulus values",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Device Independent and Opponent Color Transformation / Eq. 1",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "filter, w_i, E_i",
+        "meaning": "Spatial convolution kernel represented as a weighted sum of basis functions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / Eq. 2",
+            "quote": "The separable nature of the kernels allows for the use of two relatively simple 1-D convolutions of the color planes, rather than a more complex 2-D convolution.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_i, x, y, \u0003_i, E_i(x,y)",
+        "meaning": "Gaussian basis function parameters: k_i normalize, \u0003_i spread, x and y spatial coordinates, E_i the Gaussian term",
+        "dimension": "spatial",
+        "unit": "degrees of visual angle",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / Eq. 3",
+            "quote": "The parameters k and k_i normalize the filters such that they sum to one, thus preserving the mean color value for uniform areas.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / Eq. 3",
+            "quote": "The parameters wi and \u0003i represent the weight and the spread (in degrees of visual angle) of the Gaussian functions, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ppi",
+        "meaning": "pixels per inch (display resolution)",
+        "dimension": null,
+        "unit": "ppi",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Spatial Filtering via Convolution / Eq. 4",
+            "quote": "For example, if a computer monitor is capable of displaying 72 pixels-per-inch (ppi) and is viewed at 18 inches then there are roughly 23 digital samples per degree of visual angle.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "csflum(f), a, b, c",
+        "meaning": "Luminance contrast sensitivity function and its parameters in the Movshon three-parameter exponential model",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 5",
+            "quote": "A three parameter exponential model, described by Movshon, is a simple description of the general shape of the luminance CSF",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "csfchrom(f), a1, b1, c1, a2, b2, c2",
+        "meaning": "Chrominance contrast sensitivity function modeled as sum of two Gaussians with six parameters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 6",
+            "quote": "There is considerably less available data for the chrominance channel filters. The available data can be fit with the sum of two Gaussian functions, as shown in Eq. 6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Xn, Yn, Zn",
+        "meaning": "reference white tristimulus values (white point) used for CIELAB conversion",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB",
+            "quote": "It is necessary to know the tristimulus values of the white point for the display device, Xn, Yn, Zn, in order to calculate the CIELAB coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L*, a*, b*, C*",
+        "meaning": "CIELAB lightness and chromaticity coordinates and chroma",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / Eqs. 8-10",
+            "quote": "The filtered XYZ pixel values for both the original and the test image are then transformed into the CIELAB space, using Eqs. 8\t6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "a weighting factor used in the CIEDE2000 adjusted a* calculation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eq. 13",
+            "quote": "G(x,y) = 0.5(1 - C'*(x,y)^7 / (C'*(x,y)^7 + 257^7)).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\u0394E (Delta E)",
+        "meaning": "CIEDE2000 total color difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eq. 34",
+            "quote": "Finally, the total color difference for each pixel can be calculated, using Equation 34.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "opponent channel (achromatic)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "column 2",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1 and Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C1",
+        "meaning": "opponent channel (chrominance)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "column 2",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1 and Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C2",
+        "meaning": "opponent channel (chrominance)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "column 2",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1 and Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S_H",
+        "meaning": "hue weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 30",
+            "quote": "SH(x,y) = 1 + 0.015C' * T(x,y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "S_L",
+        "meaning": "lightness weighting function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 27",
+            "quote": "The lightness and chroma functions, SL, SC are shown in Eqs. 27 and 28.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T",
+        "meaning": "hue angle dependency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 29",
+            "quote": "First, the hue angle dependency is determined, using Eq. 29.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X",
+        "meaning": "CIE 1931 XYZ tristimulus values",
+        "dimension": null,
+        "unit": null,
+        "convention": "CIE 1931",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The \ufb01rst step in using S-CIELAB is to transform the input images into a device independent space, such as LMS cone responsivities or CIE XYZ tristimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "X_n",
+        "meaning": "tristimulus values of the white point for the display device",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB section",
+            "quote": "It is necessary to know the tristimulus values of the white point for the display device, Xn, Yn, Zn, in order to calculate the CIELAB coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y",
+        "meaning": "CIE 1931 XYZ tristimulus values",
+        "dimension": null,
+        "unit": null,
+        "convention": "CIE 1931",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The \ufb01rst step in using S-CIELAB is to transform the input images into a device independent space, such as LMS cone responsivities or CIE XYZ tristimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Y_n",
+        "meaning": "tristimulus values of the white point for the display device",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB section",
+            "quote": "It is necessary to know the tristimulus values of the white point for the display device, Xn, Yn, Zn, in order to calculate the CIELAB coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "CIE 1931 XYZ tristimulus values",
+        "dimension": null,
+        "unit": null,
+        "convention": "CIE 1931",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The \ufb01rst step in using S-CIELAB is to transform the input images into a device independent space, such as LMS cone responsivities or CIE XYZ tristimulus values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_n",
+        "meaning": "tristimulus values of the white point for the display device",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB section",
+            "quote": "It is necessary to know the tristimulus values of the white point for the display device, Xn, Yn, Zn, in order to calculate the CIELAB coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta C'",
+        "meaning": "chroma difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 19",
+            "quote": "\u0394C' = C'orig - C'repro",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta E",
+        "meaning": "total color difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 34",
+            "quote": "Finally, the total color difference for each pixel can be calculated, using Equation 34.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta H'",
+        "meaning": "hue difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 21",
+            "quote": "\u0394H' = 2\u221aC'origC'repro sin(\u0394h'/2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta L'",
+        "meaning": "lightness difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 18",
+            "quote": "\u0394L' = L'orig - L'repro",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta \\theta",
+        "meaning": "hue angle dependency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 32",
+            "quote": "This is followed by a hue angle dependency, as shown in Eq. 32.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta h'",
+        "meaning": "hue angle difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 20",
+            "quote": "\u0394h' = h'orig - h'repro",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar{C'}",
+        "meaning": "arithmetic mean chroma",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 25",
+            "quote": "C' = (C'orig + C'rep) / 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar{L'}",
+        "meaning": "arithmetic mean lightness",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 24",
+            "quote": "L' = (L'orig + L'rep) / 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a",
+        "meaning": "parameter in the luminance CSF model",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "429",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "The parameters, a, b, and c can be \ufb01t to existing experimental data, if available.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a'",
+        "meaning": "adjusted a* term",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "COLOR DIFFERENCE FORMULA section",
+            "quote": "An adjusted a* term, to improve performance of low-chroma (gray) colors, was also in this new extension.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a^*",
+        "meaning": "CIELAB a* coordinate",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "Eq. 9",
+            "quote": "a* = 500[f(X/Xn) - f(Y/Yn)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_1",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "a_2",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "b",
+        "meaning": "Parameter for luminance CSF model",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "429",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "csflum(f) = a + fc + e-bf",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "b^*",
+        "meaning": "CIELAB b* coordinate",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "431",
+            "page_pdf": 7,
+            "locator": "Eq. 10",
+            "quote": "b* = 200[f(Y/Yn) - f(Z/Zn)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "b_1",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "b_2",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "Parameter for luminance CSF model",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "429",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "csflum(f) = a + fc + e-bf",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "c_1",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "c_2",
+        "meaning": "Parameter for chrominance CSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "TABLE II. Parameters for chrominance CSFs.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "csfchrom",
+        "meaning": "Contrast sensitivity function for chrominance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "430",
+            "page_pdf": 6,
+            "locator": "Eq. 6",
+            "quote": "csfchrom(f) = a1 e-b1f c1 + a2 e-b2f c2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "csflum",
+        "meaning": "Contrast sensitivity function for luminance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "429",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "csflum(f) = a + fc + e-bf",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "Spatial frequency",
+        "dimension": null,
+        "unit": "cycles-per-degree",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "429",
+            "page_pdf": 5,
+            "locator": "Eq. 5",
+            "quote": "csflum(f) = a + fc + e-bf",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "filter",
+        "meaning": "Convolution kernel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "427",
+            "page_pdf": 3,
+            "locator": "Eq. 2",
+            "quote": "filter = sum wiEi",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h'",
+        "meaning": "Hue angle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 17",
+            "quote": "h' = tan-1(b*/a')",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h'_{orig}",
+        "meaning": "Hue angle of original image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 26",
+            "quote": "h'orig + h'rep / 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h'_{repro}",
+        "meaning": "Hue angle of reproduced image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "432",
+            "page_pdf": 8,
+            "locator": "Eq. 26",
+            "quote": "h'orig + h'rep / 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_i",
+        "meaning": "Normalization parameter for filters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "427",
+            "page_pdf": 3,
+            "locator": "Eq. 3",
+            "quote": "Ei = ki e-(x2+y2)/sigmai2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "viewing distance",
+        "meaning": "Distance at which the image is viewed",
+        "dimension": "length",
+        "unit": "inch",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "428",
+            "page_pdf": 4,
+            "locator": "Eq. 4",
+            "quote": "Cyc/deg = ppi / 180 tan-1(1 inch / viewing distance)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w_i",
+        "meaning": "Weight of the Gaussian function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "427",
+            "page_pdf": 3,
+            "locator": "Eq. 2",
+            "quote": "filter = sum wiEi",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Eq. 1",
+        "latex": "\\begin{bmatrix}A\\\\C1\\\\C2\\end{bmatrix}=\\begin{bmatrix}0.990 & -0.106 & -0.094\\\\-0.669 & 0.742 & -0.027\\\\-0.212 & -0.354 & 0.911\\end{bmatrix}\\begin{bmatrix}X\\\\Y\\\\Z\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "A",
+          "C1",
+          "C2",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "opponent channels AC1C2 are a linear transform from CIE 1931 XYZ"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Device Independent and Opponent Color Transformation / Eq. 1",
+            "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 2",
+        "latex": "\\mathrm{filter}=\\sum_i w_i E_i",
+        "role": "transform",
+        "variables": [
+          "filter",
+          "w_i",
+          "E_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "unit sum kernels; separable convolution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / Eq. 2",
+            "quote": "These kernels are unit sum kernels, in the form of a series of Gaussian functions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 3",
+        "latex": "E_i(x,y)=k_i e^{-(x^2+y^2)/\\sigma_i^2}",
+        "role": "transform",
+        "variables": [
+          "E_i",
+          "k_i",
+          "x",
+          "y",
+          "\\sigma_i"
+        ],
+        "dimensions": "spatial",
+        "assumptions": [
+          "Gaussian basis functions; spreads in degrees of visual angle"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / Eq. 3",
+            "quote": "The parameters k and k_i normalize the filters such that they sum to one, thus preserving the mean color value for uniform areas.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 4",
+        "latex": "\\mathrm{Cyc/deg}=\\frac{\\mathrm{ppi}}{180\\tan^{-1}(1\\,\\mathrm{inch}/\\mathrm{viewing\\ distance})}",
+        "role": "transform",
+        "variables": [
+          "Cyc/deg",
+          "ppi",
+          "viewing distance"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "conversion of display resolution and viewing distance to samples per degree"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Spatial Filtering via Convolution / Eq. 4",
+            "quote": "For example, if a computer monitor is capable of displaying 72 pixels-per-inch (ppi) and is viewed at 18 inches then there are roughly 23 digital samples per degree of visual angle.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 5",
+        "latex": "\\mathrm{csflum}(f)=a + f^c + e^{-b f}",
+        "role": "model",
+        "variables": [
+          "csflum",
+          "f",
+          "a",
+          "b",
+          "c"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Movshon three-parameter exponential model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 5",
+            "quote": "A three parameter exponential model, described by Movshon, is a simple description of the general shape of the luminance CSF,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 6",
+        "latex": "\\mathrm{csfchrom}(f)=a_1 e^{-b_1 f^{c_1}} + a_2 e^{-b_2 f^{c_2}}",
+        "role": "model",
+        "variables": [
+          "csfchrom",
+          "f",
+          "a_1",
+          "b_1",
+          "c_1",
+          "a_2",
+          "b_2",
+          "c_2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "chrominance CSF fit as sum of two Gaussians"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 6",
+            "quote": "The available data can be fit with the sum of two Gaussian functions, as shown in Eq. 6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 7",
+        "latex": "\\begin{bmatrix}X\\\\Y\\\\Z\\end{bmatrix}=\\begin{bmatrix}0.979 & -1.535 & 0.445\\\\1.189 & 0.764 & 0.135\\\\1.232 & 1.163 & 2.079\\end{bmatrix}\\begin{bmatrix}A\\\\C1\\\\C2\\end{bmatrix}",
+        "role": "transform",
+        "variables": [
+          "X",
+          "Y",
+          "Z",
+          "A",
+          "C1",
+          "C2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "inverse linear transform from opponent space to XYZ"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / Eq. 7",
+            "quote": "The filtered opponent channels are then transformed back into CIE XYZ space using the inverse of Eq. 1, as shown in Eq. 7.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 8",
+        "latex": "L^*=\\begin{cases}116\\left(\\dfrac{Y}{Y_n}\\right)^{1/3} -16, & \\dfrac{Y}{Y_n} \\ge 0.008856 \\\\ 903.3 \\dfrac{Y}{Y_n}, & \\text{else}\\end{cases}",
+        "role": "transform",
+        "variables": [
+          "L^*",
+          "Y",
+          "Y_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIELAB forward transform"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / Eq. 8",
+            "quote": "The filtered XYZ pixel values for both the original and the test image are then transformed into the CIELAB space, using Eqs. 8\t6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 9",
+        "latex": "a^*=500\\left[f\\left(\\dfrac{X}{X_n}\\right)-f\\left(\\dfrac{Y}{Y_n}\\right)\\right]",
+        "role": "transform",
+        "variables": [
+          "a^*",
+          "X",
+          "X_n",
+          "Y",
+          "Y_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIELAB forward transform"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / Eq. 9",
+            "quote": "The filtered XYZ pixel values for both the original and the test image are then transformed into the CIELAB space, using Eqs. 8\t6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 10",
+        "latex": "b^*=200\\left[f\\left(\\dfrac{Y}{Y_n}\\right)-f\\left(\\dfrac{Z}{Z_n}\\right)\\right]",
+        "role": "transform",
+        "variables": [
+          "b^*",
+          "Y",
+          "Y_n",
+          "Z",
+          "Z_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIELAB forward transform"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / Eq. 10",
+            "quote": "The filtered XYZ pixel values for both the original and the test image are then transformed into the CIELAB space, using Eqs. 8\t6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 11-13",
+        "latex": "C^*_{orig/repro}=\\sqrt{a^{*2}+b^{*2}}\\\\C'^{*}=\\sqrt{a'^{*2}+b^{*2}}\\\\G=0.5\\left(1-\\dfrac{C'^{*7}}{C'^{*7}+257^7}\\right)",
+        "role": "transform",
+        "variables": [
+          "a^*",
+          "b^*",
+          "C^*",
+          "C'^*",
+          "G"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIEDE2000 a* adjustment for low chroma"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eqs. 11-13",
+            "quote": "The first step of the CIEDE2000 formula is an adjustment of the a* axis to correct for the color difference perception of low chroma colors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 14-17",
+        "latex": "a' = (1+G)\\,a^*\\\\L' = L^*\\\\C' = \\sqrt{a'^{2}+b^{*2}}\\\\h' = \\operatorname{atan2}(b^*,a')",
+        "role": "transform",
+        "variables": [
+          "a'",
+          "G",
+          "L'",
+          "L^*",
+          "C'",
+          "a'",
+          "b^*",
+          "h'"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "per-pixel adjusted chroma and hue for CIEDE2000"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eqs. 14-17",
+            "quote": "Equation 13 is then used to calculate the lightness, chroma and hue rectangular differences on a per-pixel basis for the image pair.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 18-23",
+        "latex": "\\Delta L' = L'_{orig}-L'_{repro}\\\\\\Delta C' = C'_{orig}-C'_{repro}\\\\\\Delta h' = h'_{orig}-h'_{repro}\\\\\\Delta H' = 2\\sqrt{C'_{orig}C'_{repro}}\\sin\\left(\\dfrac{\\Delta h'}{2}\\right)\\\\\\text{(hue wrap rules as in Eqs. 22-23)}",
+        "role": "transform",
+        "variables": [
+          "\\Delta L'",
+          "\\Delta C'",
+          "\\Delta h'",
+          "\\Delta H'",
+          "L'_{orig}",
+          "L'_{repro}",
+          "C'_{orig}",
+          "C'_{repro}",
+          "h'_{orig}",
+          "h'_{repro}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hue angle wrapping rules apply when absolute differences exceed 180 degrees"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eqs. 18-23",
+            "quote": "Care must be taken when calculating hue angle differences between the original and reproduced images, if the hue angles reside in different hue quadrants.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 24-33",
+        "latex": "\\bar{L'}=\\dfrac{L'_{orig}+L'_{repro}}{2},\\quad \\bar{C'}=\\dfrac{C'_{orig}+C'_{repro}}{2},\\\\T=1+0.17\\cos(\\bar{h}'-30)+0.24\\cos(2\\bar{h}')+0.32\\cos(3\\bar{h}'+6)-0.20\\cos(4\\bar{h}'-63),\\\\S_L=1+\\dfrac{0.015(\\bar{L'}-50)^2}{\\sqrt{20+ (\\bar{L'}-50)^2}},\\\\S_C=1+0.045\\bar{C'},\\\\S_H=1+0.015\\bar{C'}T,\\\\R_C=2\\sqrt{\\dfrac{\\bar{C'}^7}{\\bar{C'}^7+257^7}},\\\\\\Delta \\theta=30\\exp\\left(-\\left(\\dfrac{\\bar{h}'-275}{25}\\right)^2\\right),\\\\R_T=-\\sin(2\\Delta\\theta)R_C",
+        "role": "transform",
+        "variables": [
+          "\\bar{L'}",
+          "\\bar{C'}",
+          "T",
+          "S_L",
+          "S_C",
+          "S_H",
+          "R_C",
+          "\\Delta \\theta",
+          "R_T"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CIEDE2000 weighting and rotation terms"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eqs. 24-33",
+            "quote": "Weighting functions are then calculated, to adjust for the perceived color differences between lightness, chroma, and hue in the CIELAB space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Eq. 34",
+        "latex": "\\Delta E=\\sqrt{\\left(\\dfrac{\\Delta L'}{K_L S_L}\\right)^2+\\left(\\dfrac{\\Delta C'}{K_C S_C}\\right)^2+\\left(\\dfrac{\\Delta H'}{K_H S_H}\\right)^2+R_T\\left(\\dfrac{\\Delta C'}{K_C S_C}\\right)\\left(\\dfrac{\\Delta H'}{K_H S_H}\\right)}",
+        "role": "metric",
+        "variables": [
+          "\\Delta E",
+          "\\Delta L'",
+          "\\Delta C'",
+          "\\Delta H'",
+          "K_L",
+          "K_C",
+          "K_H",
+          "S_L",
+          "S_C",
+          "S_H",
+          "R_T"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "parametric weights K_L, K_C, K_H typically set to 1.0 for imaging applications"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / Eq. 34",
+            "quote": "Finally, the total color difference for each pixel can be calculated, using Equation 34.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_1",
+        "name": "S-CIELAB / CIEDE2000 image difference calculation",
+        "purpose": "Compute perceived color difference between image pairs using spatial filtering and CIEDE2000",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Transform input images into a device independent space (LMS or CIE XYZ) via device characterization",
+            "inputs": [
+              "original image",
+              "reproduced image",
+              "device characterization (e.g., GOG model for CRT)"
+            ],
+            "outputs": [
+              "images in LMS or CIE XYZ"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "Implementation / Device Independent and Opponent Color Transformation",
+                "quote": "the first step in using S-CIELAB is to transform the input images into a device independent space, such as LMS cone responsivities or CIE XYZ",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Transform XYZ or LMS into opponent AC1C2 color space using linear transform (Eq. 1)",
+            "inputs": [
+              "images in LMS or CIE XYZ"
+            ],
+            "outputs": [
+              "images in AC1C2 opponent color space"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Eq. 1",
+                "quote": "The opponent channels, AC1C2, are a linear transform from CIE 1931 XYZ or LMS as shown in Eq. 1",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Apply spatial filtering to each opponent channel using separable convolution kernels (unit-sum Gaussian series) approximating CSFs",
+            "inputs": [
+              "images in AC1C2"
+            ],
+            "outputs": [
+              "filtered AC1C2 channels"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Spatial Filtering via Convolution / Eqs. 2,3",
+                "quote": "The traditional S-CIELAB model uses two-dimensional separable convolution kernels. These kernels are unit sum kernels, in the form of a series of Gaussian functions.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Alternatively perform filtering in frequency domain: compute DFT of opponent channels, multiply by frequency-domain filters, inverse DFT",
+            "inputs": [
+              "images in AC1C2"
+            ],
+            "outputs": [
+              "filtered opponent channels"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Spatial Filtering via Frequency Modulation",
+                "quote": "In order to filter the image, the opponent channels must be first transformed into their respective frequency representations. This can be accomplished using a Fourier transform.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Normalize frequency-domain luminance filter to preserve DC component (maintain mean) or truncate CSF to low-pass to avoid DC modulation",
+            "inputs": [
+              "frequency-domain luminance filter"
+            ],
+            "outputs": [
+              "DC-preserving luminance filter"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Spatial Filtering via Frequency Modulation / Fig. 9 description",
+                "quote": "Therefore, it is strongly suggested that the DC component is preserved when performing frequency filtering.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Transform filtered opponent channels back to CIE XYZ using inverse of Eq. 1 (Eq. 7)",
+            "inputs": [
+              "filtered AC1C2 channels"
+            ],
+            "outputs": [
+              "filtered CIE XYZ images"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "Eq. 7",
+                "quote": "The filtered opponent channels are then transformed back into CIE XYZ space using the inverse of Eq. 1, as shown in Eq. 7.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Convert filtered XYZ pixel values to CIELAB using white point Xn, Yn, Zn (Eqs. 8\u201310)",
+            "inputs": [
+              "filtered CIE XYZ images",
+              "display white point Xn, Yn, Zn"
+            ],
+            "outputs": [
+              "filtered CIELAB images"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "device white point known"
+            ],
+            "evidence": [
+              {
+                "page_printed": "7",
+                "page_pdf": 7,
+                "locator": "CIEXYZ and CIELAB / Eqs. 8-10",
+                "quote": "The filtered XYZ pixel values for both the original and the test image are then transformed into the CIELAB space, using Eqs. 8\t6.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Compute per-pixel CIEDE2000 differences on filtered CIELAB images following equations (11) through (34)",
+            "inputs": [
+              "filtered CIELAB original image",
+              "filtered CIELAB reproduced image"
+            ],
+            "outputs": [
+              "per-pixel CIEDE2000 error image"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Color Difference Formula / Eq. 34",
+                "quote": "Finally, the total color difference for each pixel can be calculated, using Equation 34.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "action": "Reduce per-pixel error image to summary statistics (mean, median, std dev, percentiles, max) as desired",
+            "inputs": [
+              "per-pixel error image"
+            ],
+            "outputs": [
+              "summary error statistics"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "9",
+                "page_pdf": 9,
+                "locator": "Example and Data Reduction",
+                "quote": "Many times it is more desirable to reduce the error image into a single number, representing the overall perceived difference. This can be accomplished using image statistics, if care is taken.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract / Implementation",
+            "quote": "This paper presents an overview of spatial filtering combined with CIEDE2000",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Table I: Achromatic (i \u00066 1) weight and spread",
+        "value": "Weight 1.00327, Spread 0.0500",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 1) 1.00327 0.0500",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Achromatic (i \u00066 2) weight and spread",
+        "value": "Weight 0.11442, Spread 0.2250",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 2) 0.11442 0.2250",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Achromatic (i \u00066 3) weight and spread",
+        "value": "Weight -0.11769, Spread 7.0000",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 3) -0.11769 7.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Red-Green (i \u00066 1) weight and spread",
+        "value": "Weight 0.61673, Spread 0.0685",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 1) 0.61673 0.0685",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Red-Green (i \u00066 2) weight and spread",
+        "value": "Weight 0.38328, Spread 0.8260",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 2) 0.38328 0.8260",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Blue-Yellow (i \u00066 1) weight and spread",
+        "value": "Weight 0.56789, Spread 0.0920",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 1) 0.56789 0.0920",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table I: Blue-Yellow (i \u00066 2) weight and spread",
+        "value": "Weight 0.43212, Spread 0.6451",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 2) 0.43212 0.6451",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Movshon luminance CSF parameters (example fit)",
+        "value": "a=75, b=0.2, c=0.8",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Spatial Filtering via Frequency Modulation",
+            "quote": "values of 75, 0.2, and 0.8 for a, b, and c respectively fit reasonably well with the S-CIELAB filters.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Chrominance CSF model form",
+        "value": "csfchrom(f) = a1 e^{-b1 f^{c1}} + a2 e^{-b2 f^{c2}}",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. 6",
+            "quote": "csfchrom f = a1 e^{-b1 f c1} + a2 e^{-b2 f c2}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "Table II: Chrominance CSF parameters (Red-Green a1)",
+        "value": "a1 = 109.1413",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a1 109.1413",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table II: Chrominance CSF parameters (Red-Green b1)",
+        "value": "b1 = -0.0004",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "b1 -0.0004",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table II: Chrominance CSF parameters (Red-Green c1)",
+        "value": "c1 = 3.4244",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "c1 3.4244",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table II: Chrominance CSF parameters (Blue-Yellow a1)",
+        "value": "a1 = 7.0328",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a1 7.0328",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Pixels-per-degree example viewing conditions",
+        "value": "10 pixels-per-degree, 50 pixels-per-degree, 100 pixels-per-degree",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Spatial Filtering / Fig. 6 discussion",
+            "quote": "three viewing distances, which correspond to 10, 50, 100 pixels per degree.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Example: monitor 72 ppi viewed at 18 inches gives ~23 samples per degree",
+        "value": "72 pixels-per-inch, 18 inches viewing distance, ~23 samples per degree",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Spatial Filtering / Eq. 4 explanation",
+            "quote": "if a computer monitor is capable of displaying 72 pixels-per-inch (ppi) and is viewed at 18 inches then there are roughly 23 digital samples per degree of visual angle.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Table IV: Mean CIEDE2000 at 10 pixels-per-degree",
+        "value": "Mean 9.52",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "Viewing Condition",
+            "operator": "==",
+            "value": "10 pixels-per-degree",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "10 pixels-per-degree 9.52 5.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table IV: Mean CIEDE2000 at 50 pixels-per-degree",
+        "value": "Mean 2.11",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "Viewing Condition",
+            "operator": "==",
+            "value": "50 pixels-per-degree",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "50 pixels-per-degree 2.11 1.37",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Table IV: Mean CIEDE2000 at 100 pixels-per-degree",
+        "value": "Mean 1.66",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "Viewing Condition",
+            "operator": "==",
+            "value": "100 pixels-per-degree",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "100 pixels-per-degree 1.66 1.17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Weight (wi)",
+        "value": "1.00327",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 1) 1.00327 0.0500",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.0500",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 1) 1.00327 0.0500",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "0.11442",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 2) 0.11442 0.2250",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.2250",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 2) 0.11442 0.2250",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "-0.11769",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 3)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 3) -0.11769 7.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "7.0000",
+        "unit": null,
+        "condition": "Achromatic (i \u00066 3)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 3) -0.11769 7.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "0.61673",
+        "unit": null,
+        "condition": "Red-Green (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 1) 0.61673 0.0685",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.0685",
+        "unit": null,
+        "condition": "Red-Green (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 1) 0.61673 0.0685",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "0.38328",
+        "unit": null,
+        "condition": "Red-Green (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 2) 0.38328 0.8260",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.8260",
+        "unit": null,
+        "condition": "Red-Green (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Red-Green (i \u00066 2) 0.38328 0.8260",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "0.56789",
+        "unit": null,
+        "condition": "Blue-Yellow (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 1) 0.56789 0.0920",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.0920",
+        "unit": null,
+        "condition": "Blue-Yellow (i \u00066 1)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 1) 0.56789 0.0920",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Weight (wi)",
+        "value": "0.43212",
+        "unit": null,
+        "condition": "Blue-Yellow (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 2) 0.43212 0.6451",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Spread (\u0003c3_i)",
+        "value": "0.6451",
+        "unit": null,
+        "condition": "Blue-Yellow (i \u00066 2)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Blue-Yellow (i \u00066 2) 0.43212 0.6451",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter a1",
+        "value": "109.1413",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a1 109.1413 7.0328",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter b1",
+        "value": "-0.0004",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "b1 -0.0004 -0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter c1",
+        "value": "3.4244",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "c1 3.4244 4.2582",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter a2",
+        "value": "93.5971",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a2 93.5971 40.6910",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter b2",
+        "value": "-0.0037",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "b2 -0.0037 -0.1039",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter c2",
+        "value": "2.1677",
+        "unit": null,
+        "condition": "Red-Green chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "c2 2.1677 1.6487",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter a1",
+        "value": "7.0328",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a1 109.1413 7.0328",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter b1",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "b1 -0.0004 -0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter c1",
+        "value": "4.2582",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "c1 3.4244 4.2582",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter a2",
+        "value": "40.6910",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "a2 93.5971 40.6910",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter b2",
+        "value": "-0.1039",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "b2 -0.0037 -0.1039",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Parameter c2",
+        "value": "1.6487",
+        "unit": null,
+        "condition": "Blue-Yellow chrominance CSF (Table II)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Table II",
+            "quote": "c2 2.1677 1.6487",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIE \u001e*ab",
+        "value": "6.45",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "\u0003E*ab 6.45 10.48 2.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIE \u001e*ab",
+        "value": "10.48",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "\u0003E*ab 6.45 10.48 2.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Median CIE \u001e*ab",
+        "value": "2.40",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "\u0003E*ab 6.45 10.48 2.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIE \u001e*94",
+        "value": "5.07",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIE \u0003E*94 5.07 8.50 2.03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIE \u001e*94",
+        "value": "8.50",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIE \u0003E*94 5.07 8.50 2.03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Median CIE \u001e*94",
+        "value": "2.03",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIE \u0003E*94 5.07 8.50 2.03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIEDE2000",
+        "value": "4.21",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIEDE2000",
+        "value": "5.49",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Median CIEDE2000",
+        "value": "2.08",
+        "unit": null,
+        "condition": "Image statistics (Table III)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIEDE2000",
+        "value": "9.52",
+        "unit": null,
+        "condition": "Viewing condition: 10 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "10 pixels-per-degree 9.52 5.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIEDE2000",
+        "value": "5.35",
+        "unit": null,
+        "condition": "Viewing condition: 10 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "10 pixels-per-degree 9.52 5.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIEDE2000",
+        "value": "2.11",
+        "unit": null,
+        "condition": "Viewing condition: 50 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "50 pixels-per-degree 2.11 1.37",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIEDE2000",
+        "value": "1.37",
+        "unit": null,
+        "condition": "Viewing condition: 50 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "50 pixels-per-degree 2.11 1.37",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean CIEDE2000",
+        "value": "1.66",
+        "unit": null,
+        "condition": "Viewing condition: 100 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "100 pixels-per-degree 1.66 1.17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Std Dev CIEDE2000",
+        "value": "1.17",
+        "unit": null,
+        "condition": "Viewing condition: 100 pixels-per-degree (Table IV)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "100 pixels-per-degree 1.66 1.17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "CIE \u001e*ab",
+        "method_b": "CIE \u001e*94",
+        "metric": "mean error",
+        "outcome": "CIE \u001e*94 mean smaller than CIE \u001e*ab",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIE \\u03A6*94 5.07 8.50 2.03",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text near Table III",
+            "quote": "both CIE \\u03A6*94 and CIEDE2000 errors tend to be smaller than the standard \\u03A6*ab",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "CIEDE2000",
+        "method_b": "CIE \\u03A6*ab",
+        "metric": "standard deviation of error",
+        "outcome": "CIEDE2000 std dev smaller than CIE \\u03A6*ab",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "text near Table III",
+            "quote": "An interesting note is the closer grouping of all the CIEDE2000 errors, as shown by the lower error standard deviation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Viewing at 10 pixels-per-degree",
+        "method_b": "Viewing at 100 pixels-per-degree",
+        "metric": "mean CIEDE2000",
+        "outcome": "mean at 10 pixels-per-degree larger than at 100 pixels-per-degree",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "10 pixels-per-degree 9.52 5.35",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "100 pixels-per-degree 1.66 1.17",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "text",
+            "quote": "The average color difference between the original and the halftone image is very large when viewed at a distance corresponding to 10 pixels-per-degree.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The separable convolution kernels are unit-sum series of Gaussian functions that approximate the human contrast sensitivity functions (CSF).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "These kernels are unit sum kernels, in the form of a series of Gaussian functions.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "filters that approximate the contrast sensitivity functions (CSF) of the human visual system.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The filters are implemented as separable 1-D convolutions to approximate 2-D filtering.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "The separable nature of the kernels allows for the use of two relatively simple 1-D convolutions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Normalizing the convolution kernels to sum to one preserves the mean color value for large uniform areas (so S-CIELAB predictions equal CIELAB in those areas).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "The parameters k and ki normalize the filters such that they sum to one, thus preserving the mean color value for uniform areas.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "The unit sum was designed such that for large uniform areas S-CIELAB predictions are identical to the corresponding CIELAB predictions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Frequency-domain filtering is mathematically equivalent to spatial convolution (convolution operator equals multiplication in frequency domain).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "Mathematically the convolution operator is identical to multiplication in the frequency domain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The luminance CSF can be modeled by a three-parameter exponential model (Movshon model) with parameters a, b, c.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 5",
+            "quote": "A three parameter exponential model, described by Movshon, is a simple description of the general shape of the luminance CSF,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / Eq. 5",
+            "quote": "csflum f  =  a  +  f c  + e^{-b f}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "When CIEDE2000 parametric weights (KL, KC, KH) are unknown for imaging applications they should be set to 1.0.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Color Difference Formula / paragraph",
+            "quote": "For most imaging applications, these weights are unknown and should be all set to 1.0.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Mean color value for large uniform areas (DC component of filters)",
+        "behavior": "Preserved when convolution kernels are normalized to unit sum; S-CIELAB predictions identical to CIELAB for large uniform areas",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Spatial Filtering via Convolution / paragraph",
+            "quote": "The unit sum was designed such that for large uniform areas S-CIELAB predictions are identical to the corresponding CIELAB predictions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "DC component of the luminance filter",
+        "behavior": "Should be preserved (normalized to 1) in frequency filtering to avoid mean L* shifts",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "it is strongly suggested that the DC component is preserved when performing frequency filtering.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "When filtered with a band-pass filter that modulates the DC component, the mean L* value is reduced to 34.42",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "The AC1C2 opponent color space channels",
+        "effect": "Channels are not completely orthogonal; chrominance channels contain some luminance information potentially creating color fringes when spatially filtered with different size filters per channel",
+        "detection_signal": "presence of color fringes in filtered images (example: 'white' lighthouse contains additional chroma information)",
+        "mitigation": "None stated",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Fig. 3 / paragraph",
+            "quote": "One important note about the AC1C2 opponent color space is that the three channels are not completely orthogonal.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Fig. 4 / paragraph",
+            "quote": "The chrominance channels do contain some luminance information, and vice-versa.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Fig. 4 / paragraph",
+            "quote": "the transform has potential for improvement",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "S-CIELAB design intent",
+        "effect": "S-CIELAB is not designed to render images; intended only to calculate color differences",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Fig. 4 / paragraph",
+            "quote": "As S-CIELAB is not designed to render images, but rather to calculate color differences, this does not cause complications.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Limited available chrominance CSF experimental data (highest available spatial frequency 18 cycles-per-degree)",
+        "effect": "Higher frequencies required extrapolation; datasets were padded with zeros at higher frequencies to encourage Gaussian tails to cut off",
+        "detection_signal": null,
+        "mitigation": "padding with zeros and extrapolation applied when fitting models",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "The highest available spatial frequency in the data was 18 cycles-per-degree, so higher frequencies needed to be extrapolated.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "To help accommodate this extrapolation the data sets were padded with zeros at several higher frequencies.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-1006",
+        "claim_type": "empirical_result",
+        "statement": "For the halftone image pair and filtering used, the mean CIEDE2000 image error is 4.21 (standard deviation 5.49, median 2.08).",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "S-CIELAB spatial filtering + per-pixel CIEDE2000",
+            "free_text": null
+          },
+          {
+            "variable": "image pair",
+            "operator": "==",
+            "value": "original and cluster dot halftone image",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 4.21,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute per-pixel CIEDE2000 after S-CIELAB filtering and average across image"
+      },
+      {
+        "claim_key": "C-1007",
+        "claim_type": "empirical_result",
+        "statement": "CIEDE2000 mean image error (4.21) is smaller than CIE \u0394E*ab mean image error (6.45) for the same image pair and processing.",
+        "conditions": [
+          {
+            "variable": "processing",
+            "operator": "==",
+            "value": "S-CIELAB preprocessing then per-pixel color difference",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIEDE2000 4.21 5.49 2.08",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table III",
+            "quote": "CIE \\u0394E*ab 6.45 10.48 2.40",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Example and Data Reduction / paragraph",
+            "quote": "It should be noted that both CIE \\u0394E*94 and CIEDE2000 errors tend to be smaller than the standard \\u0394E*ab, due to the parameter weighting functions.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compare mean per-pixel errors computed using same filtered images with different \u0394E formulas"
+      },
+      {
+        "claim_key": "C-1008",
+        "claim_type": "empirical_result",
+        "statement": "Preserving the DC component of the luminance filter maintains the original L* distribution; modulating the DC component reduced mean L* from 47.94 to 34.42.",
+        "conditions": [
+          {
+            "variable": "filtering",
+            "operator": "in",
+            "value": "band-pass filter with DC modulated vs DC normalized to 1",
+            "free_text": null
+          },
+          {
+            "variable": "image",
+            "operator": "==",
+            "value": "original image used in example",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "Prior to filtering, the Mean L* value of the image was 47.94, with a standard deviation of 24.18.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / paragraph",
+            "quote": "When filtered with a band-pass filter that modulates the DC component, the mean L* value is reduced to 34.42",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Spatial Filtering via Frequency Modulation / caption/paragraph",
+            "quote": "Therefore, it is strongly suggested that the DC component is preserved when performing frequency filtering.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Apply frequency-domain filter with and without DC normalization and measure mean L*"
+      },
+      {
+        "claim_key": "C-1009",
+        "claim_type": "empirical_result",
+        "statement": "For the example halftone reproduction, mean CIEDE2000 decreases as pixels-per-degree increases: 9.52 at 10, 2.11 at 50, and 1.66 at 100 pixels-per-degree.",
+        "conditions": [
+          {
+            "variable": "viewing_condition",
+            "operator": "in",
+            "value": "10, 50, 100 pixels-per-degree",
+            "free_text": "see Table IV"
+          },
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "S-CIELAB filtering + per-pixel CIEDE2000",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "10 pixels-per-degree 9.52 5.35",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "50 pixels-per-degree 2.11 1.37",
+            "quote_kind": "table_cell"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table IV",
+            "quote": "100 pixels-per-degree 1.66 1.17",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Compute mean CIEDE2000 for same image pair at specified pixels-per-degree"
+      },
+      {
+        "claim_key": "C-1010",
+        "claim_type": "precondition",
+        "statement": "Calculation of CIELAB coordinates requires knowledge of the display device white point tristimulus values Xn, Yn, Zn.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "CIE XYZ and CIELAB / paragraph",
+            "quote": "It is necessary to know the tristimulus values of the white point for the display device, Xn, Yn, Zn, in order to calculate the CIELAB coordinates.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Require Xn, Yn, Zn when converting filtered XYZ to CIELAB"
+      },
+      {
+        "claim_key": "C-1011",
+        "claim_type": "convention",
+        "statement": "The S-CIELAB convolution kernel parameter values listed in Table I (weights and spreads) are used as the kernels in the S-CIELAB implementation presented.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "cited_work",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I / caption",
+            "quote": "Table I shows these values for the kernels used in S-CIELAB.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "Achromatic (i \u00066 1) 1.00327 0.0500",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Use weights and spreads from Table I when constructing separable Gaussian kernels"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-1006",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a mean CIEDE2000 image error, which is the closest vocabulary analogue, though VAR-000043 is defined as a cross-validated model mean \u0394E00 rather than an image-pair error.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1006",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim's 95th-percentile-style summary is not reported; VAR-000051 is only a loosely related \u0394E00 metric and should not be treated as supporting the reported mean.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1007",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The comparison of CIEDE2000 against CIE \u0394E*ab has no matching vocabulary id for \u0394E*ab mean error.",
+        "confidence": 0.5
+      },
+      {
+        "claim_key": "C-1008",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The reported mean L* values relate to lightness after DC modulation, but no vocabulary id covers mean L* of filtered images.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-1009",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Viewing condition in pixels-per-degree has no matching vocabulary variable in the closed list.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-1010",
+        "target_id": null,
+        "relation": "motivates",
+        "rationale": "The need for white point Xn, Yn, Zn has no vocabulary id, so no link is available.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-1011",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Table I kernel parameters have no matching vocabulary id in the closed list.",
+        "confidence": 0.2
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-1008"
+        ],
+        "rule_sketch": "If a frequency-domain luminance filter is applied without DC normalization (DC modulated), mean L* of the filtered image is expected to shift from its unfiltered value; with DC normalized to 1 the mean is preserved.",
+        "scope": "Single example image in the source; band-pass filter case only",
+        "notes": "Threshold is not numeric in the source; the 47.94 to 34.42 change is a single observation, so this is a qualitative rule only."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "mean_delta_L_star_filtered",
+        "kind": "metric",
+        "unit": "lstar",
+        "rationale": "Source reports mean L* before and after filtering (47.94 to 34.42) which is not covered by the closed list."
+      },
+      {
+        "name": "viewing_pixels_per_degree",
+        "kind": "variable",
+        "unit": "pixels_per_degree",
+        "rationale": "Source varies viewing condition at 10, 50 and 100 pixels-per-degree, a key independent variable absent from the list."
+      },
+      {
+        "name": "mean_delta_E_ab",
+        "kind": "metric",
+        "unit": "delta_e_ab",
+        "rationale": "Source reports CIE \u0394E*ab mean error as a baseline comparator (6.45), not covered by the closed list."
+      },
+      {
+        "name": "mean_delta_E94",
+        "kind": "metric",
+        "unit": "delta_e94",
+        "rationale": "Source reports CIE \u0394E*94 mean error (5.07), not covered by the closed list."
+      },
+      {
+        "name": "white_point_XYZn",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "Source requires display white point Xn, Yn, Zn as a precondition for CIELAB conversion, not in the closed list."
+      },
+      {
+        "name": "sigma_kernel_spread",
+        "kind": "variable",
+        "unit": "degrees_of_visual_angle",
+        "rationale": "Source defines S-CIELAB Gaussian kernel spreads and weights from Table I, absent from the closed list."
+      }
+    ],
+    "operational_summary": "Source SRC-000095 is a journal article presenting spatial filtering (S-CIELAB) combined with per-pixel CIEDE2000 to evaluate perceived color difference between image pairs, using an original and a cluster-dot halftone example. Reported results include a mean CIEDE2000 of 4.21 (SD 5.49, median 2.08) versus a CIE \u0394E*ab mean of 6.45, and mean CIEDE2000 decreasing from 9.52 at 10 pixels-per-degree to 2.11 at 50 and 1.66 at 100. The article states that DC-preserving frequency filtering is strongly suggested, since DC modulation reduced mean L* from 47.94 to 34.42. Limitations stated by the authors include non-orthogonal AC1C2 channels and extrapolated chrominance CSF data above 18 cycles-per-degree. Most claims lack matching vocabulary ids, so links are largely null or diagnostic only. Only one rule sketch is proposed and it is qualitative because the source gives no explicit numeric threshold."
+  }
+}

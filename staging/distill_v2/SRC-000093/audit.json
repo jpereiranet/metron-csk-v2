@@ -1,0 +1,223 @@
+{
+  "item_verdicts": [
+    {
+      "item_ref": "module_a.problem.evidence[1] p.4 quote",
+      "verdict": "supported",
+      "reason": "Quote 'To analyze how defects develop in individual sensors, we need a technique to identify the date on which the defect first appeared.' verified verbatim on PDF p.4.",
+      "checked_page": 4
+    },
+    {
+      "item_ref": "module_a.hypothesis (high radiation accelerates defect development)",
+      "verdict": "overgeneralized",
+      "reason": "Source p.2 says high radiation 'might be the main defect source' and p.1 says it 'appears to accelerate' development. Record states it as established fact.",
+      "checked_page": 2
+    },
+    {
+      "item_ref": "module_d.results CCD 5.2 / APS 2.2 defects/year",
+      "verdict": "supported",
+      "reason": "Values and linear-growth context verified on PDF p.3 (Section 2). Record condition '14 cameras' matches p.3 text.",
+      "checked_page": 3
+    },
+    {
+      "item_ref": "module_c.parameters exposure >0.125 s (ML)",
+      "verdict": "supported",
+      "reason": "Abstract p.1 states 90% perfect detection for exposures >0.125s.",
+      "checked_page": 1
+    },
+    {
+      "item_ref": "module_c.parameters minimum exposure longer than 0.06 s, kind recommended",
+      "verdict": "partially_supported",
+      "reason": "Quote verified on p.9, but source states this as a limitation ('can only operate on images captured at longer than 0.06s'), not a recommendation. Kind label is wrong.",
+      "checked_page": 9
+    },
+    {
+      "item_ref": "module_c.parameters dark current range (0.2 - 0.8/s)",
+      "verdict": "supported",
+      "reason": "Quote 'The dark current magnitude varied between (0.2 - 0.8/s)' verified on p.8.",
+      "checked_page": 8
+    },
+    {
+      "item_ref": "module_d.results Bayes 33% perfect at short exposure",
+      "verdict": "partially_supported",
+      "reason": "Table 4 row 0.06 5x5 = 33.33 and p.9 text supports 33%. But the record metric is labelled '<0.06s' while the source row is exactly 0.06s; and conclusions on p.12 state a 40% Bayes hit rate, which is inconsistent with the table and not reconciled.",
+      "checked_page": 9
+    },
+    {
+      "item_ref": "module_d.results Camera A-D Table 7 rows",
+      "verdict": "supported",
+      "reason": "Values 2.04/2.03, 1.34/1.34, 3.94/4.04, 9.36/9.36 verified on PDF p.11 Table 7. Record evaluation_protocol 'independent_test' is not stated in the source.",
+      "checked_page": 11
+    },
+    {
+      "item_ref": "module_d.results evaluation_protocol independent_test (Table 7 rows)",
+      "verdict": "unsupported",
+      "reason": "The source does not describe an independent test protocol for Table 7; the label is added by the record.",
+      "checked_page": 11
+    },
+    {
+      "item_ref": "module_e.claims C-11007 comparator",
+      "verdict": "wrong_value",
+      "reason": "Condition is '>' 0.2 /s and the source says 'magnitude >0.2/s' (p.10), but payload comparator is '<'. Operator contradicts the source.",
+      "checked_page": 10
+    },
+    {
+      "item_ref": "module_e.claims C-11005 / C-11011 Table 3-4 cells 93.00 and 83.33 at 0.5 s 5x5",
+      "verdict": "supported",
+      "reason": "Table 3 row 0.5 gives 5x5 = 93.00; Table 4 row 0.5 gives 5x5 = 83.33 (PDF p.9).",
+      "checked_page": 9
+    },
+    {
+      "item_ref": "module_e.equations (6) latex: recursive accumulation",
+      "verdict": "wrong_value",
+      "reason": "Source Eq. (6) on p.6 defines Prob(Hot|yk) as 1 minus Prob(Good|yk), not a recursive accumulation. Record latex does not match the source.",
+      "checked_page": 6
+    },
+    {
+      "item_ref": "module_b.equations (8)/(9)/(10) ids and MAX/PROG update rules",
+      "verdict": "wrong_locator",
+      "reason": "Record labels PROG update as (9) and MAX update as (10), but p.8 source has Eq. (9) = MAX update and Eq. (10) = PROG update. Record MAX latex also omits the (1-q) factor shown in source Eq. (9).",
+      "checked_page": 8
+    },
+    {
+      "item_ref": "module_b.equations (7) likelihood L(m,q)",
+      "verdict": "wrong_locator",
+      "reason": "The likelihood function is Equation (8) on p.7 in the source, not (7). Equation (7) in source is the constant failure rate definition.",
+      "checked_page": 7
+    },
+    {
+      "item_ref": "module_b.equations (1)",
+      "verdict": "partially_supported",
+      "reason": "Record latex is a placeholder text string, not the equation. Source Eq. (1) on p.2 is only partially extracted; variables and dimensions are not verifiable from the record.",
+      "checked_page": 2
+    }
+  ],
+  "omissions": [
+    {
+      "module": "C",
+      "description": "Offset of partially-stuck hot pixels can saturate at up to 40% of dynamic range and manifests in all capture conditions; relevant to calibration thresholds.",
+      "page_pdf": 3,
+      "quote": "the offset of these partially stuck hot pixels can saturate at as high as 40% of the pixel dynamic range; these defects will manifest themselves in all capturing conditions.",
+      "severity": "major"
+    },
+    {
+      "module": "C",
+      "description": "Bayes first-defect threshold rule (Prob(Good|yk) below 0.5) is absent from the record procedures.",
+      "page_pdf": 6,
+      "quote": "when Prob(Good|yk) drops below 0.5 this will identify the date of the first defect.",
+      "severity": "major"
+    },
+    {
+      "module": "E",
+      "description": "Camera background subtraction for long exposures alters hot-pixel visibility and limits usable data.",
+      "page_pdf": 10,
+      "quote": "Furthermore often several cameras have options that automatically do a background subtraction to remove some hot pixel effects for exposures >~0.8 sec, reducing this data set even further.",
+      "severity": "major"
+    },
+    {
+      "module": "D",
+      "description": "Fraction of images captured at exposures over 0.06 s, relevant to dataset suitability for ML.",
+      "page_pdf": 10,
+      "quote": "in our image data collection, less than 30% of the images were captured with exposures over 0.06s.",
+      "severity": "minor"
+    },
+    {
+      "module": "C",
+      "description": "Simulation note that only zero-offset hot pixels were simulated, while about 50% of identified hot pixels have an offset.",
+      "page_pdf": 10,
+      "quote": "For these simulations we only considered hot pixels with zero offset.  In reality, 50% of the hot pixels we have identified have an offset",
+      "severity": "major"
+    }
+  ],
+  "equation_audit": [
+    {
+      "equation_id": "(1)",
+      "latex_faithful": false,
+      "symbols_defined": false,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Record latex is a placeholder text string. Source Eq. (1) p.2 is garbled in text extraction; the record does not reproduce it. Dimensions null. No matrices, so orientation not applicable."
+    },
+    {
+      "equation_id": "(2)",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Record latex Delta + x = y does not match the source form y = x + (Texp\u00b7IDark) + b shown as Delta on p.5 (garbled). Delta definition is in text; dimensional units not stated. No matrices."
+    },
+    {
+      "equation_id": "(3)",
+      "latex_faithful": false,
+      "symbols_defined": false,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (3) on p.6 is Prob(Good|yk) based; record p_Good(y_k)=p_E(z_k-y_k) is not verifiable against it. The record's cited quote refers to Equation (5), a page reference error."
+    },
+    {
+      "equation_id": "(4)",
+      "latex_faithful": false,
+      "symbols_defined": false,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (4) on p.5 is garbled. Record p_Hot(y_k)=p_E(z_k-(y_k-Delta)) cannot be confirmed as faithful. Dimensions not checked."
+    },
+    {
+      "equation_id": "(5)",
+      "latex_faithful": false,
+      "symbols_defined": false,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (5) on p.6 is a Bayes ratio; record expresses it with pGood and pHot which the source does not define consistently. Cited quote is the p.6 sentence, not the equation."
+    },
+    {
+      "equation_id": "(6)",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (6) on p.6 is Prob(Hot|yk)=1-Prob(Good|yk). Record says accumulated recursively, which is not the source relation."
+    },
+    {
+      "equation_id": "(7)",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Record id (7) is the likelihood, which is Equation (8) in source p.7. Source (7) is the constant failure rate definition q = Prob(y=good)."
+    },
+    {
+      "equation_id": "(8)",
+      "latex_faithful": false,
+      "symbols_defined": false,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Record latex is a placeholder text. Source Eq. (8) on p.7 is the L(m,q) product form, which the record cites as (7)."
+    },
+    {
+      "equation_id": "(9)",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": true,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (10) on p.8 is PROG = PROG x G(y). Record id (9) cites the wrong equation number."
+    },
+    {
+      "equation_id": "(10)",
+      "latex_faithful": false,
+      "symbols_defined": true,
+      "dimensions_consistent": false,
+      "orientation_accurate": true,
+      "notes": "Source Eq. (9) on p.8 is the MAX update with max of two terms including (1-q) and q factors. Record omits those factors and cites Eq. (9) text, not the actual equation."
+    }
+  ],
+  "global_flags": [
+    "Record uses placeholder latex strings for equations (1), (8) and others; they are not faithful transcriptions.",
+    "Equation numbering in the record is shifted relative to source (7 vs 8, 9 vs 10).",
+    "Record claim C-11007 operator contradicts source (> vs <).",
+    "Table 7 error column (e.g. Camera C 3.94 vs 4.04 listed 3.0%) was not recomputed; the record copies source values without checking.",
+    "Source internal inconsistency: Bayes short-exposure hit rate is 33% in Table 4 and text p.9 but 40% in conclusions p.12; record does not flag this.",
+    "Record adds evaluation_protocol 'independent_test' not stated in source.",
+    "Record field 'internal_inconsistencies' is empty despite the above source conflicts.",
+    "Equation (3)-(5) quotes cite text rather than the equations themselves; equation evidence is weak."
+  ]
+}

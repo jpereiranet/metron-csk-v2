@@ -1,0 +1,1908 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000021",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Pixel values in conventional photographs are related to scene radiance by an unknown, nonlinear mapping; this mapping prevents recovering true relative radiance and limits dynamic range capture.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "multiple photographs of the scene are taken with different amounts of exposure.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "there is usually an unknown, nonlinear mapping that determines how radiance in the scene becomes pixel values in the image.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": null,
+    "scope_in": [
+      "image-based modeling and rendering",
+      "image compositing",
+      "image processing",
+      "recovering high dynamic range radiance maps from multiple exposures"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [
+        {
+          "name": "Kodak DCS460 digital camera",
+          "details": "Used to acquire a sequence of grayscale photographs for response recovery and radiance map reconstruction.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 3 caption",
+              "quote": "acquired with a Kodak DCS460 digital camera",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Canon 35mm SLR camera",
+          "details": "Used to take sixteen photographs inside a church on Fuji 100 ASA color print film at various exposures.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 6 caption",
+              "quote": "Canon 35mm SLR camera on Fuji 100 ASA color print \ufb01lm.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Canon EOS Elan camera",
+          "details": "Referenced when discussing testing of shutter timing accuracy and exposure increments.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.1 footnote/paragraph",
+              "quote": "We tested our Canon EOS Elan camera by using a Macintosh to make digital audio recordings of the shutter.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Kodak PhotoCD film scanner",
+          "details": "Used to scan the developed film frames into digital images (PhotoCD process).",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section discussing church photographs",
+              "quote": "scanned in using a Kodak PhotoCD \ufb01lm scanner.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "high dynamic range radiance map",
+          "details": "Array whose pixel values are proportional to scene radiance, reconstructed from multiple differently exposed photographs.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "fuse the multiple photographs into a single, high dynamic range radiance map",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "sunlit scenes and artificial light sources (examples of high dynamic range)",
+          "details": "Examples of scene illumination producing extreme radiance differences motivating multiple exposures.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 1 Introduction/Applications",
+              "quote": "Sunlit scenes, and scenes with shiny materials and arti\ufb01cial light sources, often have extreme differences in radiance values",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "known exposure durations / shutter speeds",
+          "details": "Photographs were taken with known exposure durations; exposure times recorded and used in equations (ln delta t).",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1 (equations and notation)",
+              "quote": "The input to our algorithm is a number of digitized photographs taken from the same vantage point with different known exposure durations",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 3 caption",
+              "quote": "shutter speeds progressing in 1-stop increments from 1/30 of a second to 30 seconds.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "image registration (normalized correlation)",
+          "details": "Geometric registration of multiple scans was performed using normalized correlation to determine corresponding pixels with sub-pixel accuracy.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section describing PhotoCD registration",
+              "quote": "we geometrically registered the images to each other using a using normalized correlation",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "eleven grayscale photographs sequence",
+          "details": "Sequence of 11 grayscale images acquired by DCS460 at exposure steps used to recover response and radiance map.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 3 caption",
+              "quote": "Eleven grayscale photographs of an indoor scene acquired with a Kodak DCS460 digital camera",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "sixteen church photographs",
+          "details": "Sequence of 16 color photographs of a church taken in 1-stop increments from 30 sec to 1/1000 sec on Fuji 100 ASA print film, scanned to PhotoCD.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 6 caption",
+              "quote": "Sixteen photographs of a church taken at 1-stop increments from 30 sec to 1/1000 sec.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section discussing church photographs",
+              "quote": "The \ufb01lm was developed professionally and scanned in using a Kodak PhotoCD \ufb01lm scanner.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB routine gsolve.m",
+          "details": "MATLAB code provided to solve the linear system minimizing the objective function for g and log irradiances.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Appendix header",
+              "quote": "gsolve.m \u2212 Solve for imaging system response function",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "RADIANCE format",
+          "details": "Mentioned as an efficient storage format for recovered radiance maps, with 8 bits for mantissa and exponent.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.2.1 Storage",
+              "quote": "the image format used in the RADIANCE simulation and rendering system",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "reciprocity",
+        "definition_quote": "the assumption that only the product E * \u0394t is important",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "the assumption that only the product E * \u0394t is important",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "exposure X",
+        "definition_quote": "The exposure X is defined as the product of the irradiance E at the film and exposure time \u0394t",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "The exposure X is defined as the product of the irradiance E at the film and exposure time, \u0394t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "characteristic curve",
+        "definition_quote": "This is a graph of the optical density D of the processed film against the logarithm of the exposure X",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "This is a graph of the optical density D of the processed film against the logarithm of the exposure X",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "response function f",
+        "definition_quote": "we obtain a digital number Z, which is a nonlinear function of the original exposure X at the pixel. Let us call this function f",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "we obtain a digital number Z, which is a nonlinear function of the original exposure X at the pixel. Let us call this function f",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "radiance map",
+        "definition_quote": "a single, high dynamic range radiance map whose pixel values are proportional to the true radiance values in the scene",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "abstract",
+            "quote": "a single, high dynamic range radiance map whose pixel values are proportional to the true radiance values in the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "working range (of the film)",
+        "definition_quote": "The working range of the film corresponds to the middle section of the response curve",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 2.3",
+            "quote": "The working range of the film corresponds to the middle section of the response curve",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "saturation (shoulder and toe)",
+        "definition_quote": "The ends of the curve, in which large changes in exposure cause only small changes in density (or pixel value), are called the toe and the shoulder",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 2.3",
+            "quote": "The ends of the curve, in which large changes in exposure cause only small changes in density (or pixel value), are called the toe and the shoulder",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "X",
+        "meaning": "exposure (product of irradiance and exposure time)",
+        "dimension": null,
+        "unit": "Jm\u22122",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "The exposure X is defined as the product of the irradiance E at the film and exposure time, \u0394t, so that its units are Jm\u22122",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E",
+        "meaning": "irradiance at the film / sensor site",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "The exposure X is defined as the product of the irradiance E at the film and exposure time, \u0394t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u0394t",
+        "meaning": "exposure time (integration time)",
+        "dimension": null,
+        "unit": "s",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "The exposure X is defined as the product of the irradiance E at the film and exposure time, \u0394t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z",
+        "meaning": "digital pixel value (final digital values)",
+        "dimension": null,
+        "unit": "integer (e.g. 0..255)",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "After the development, scanning and digitization processes, we obtain a digital number Z, which is a nonlinear function of the original exposure X at the pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "aggregate nonlinear mapping from exposure X to pixel value Z (response function)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "Let us call this function f, which is the composition of the characteristic curve of the film as well as all the nonlinearities introduced",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "g = ln f^{-1} (where g = ln f^{-1} and g(Z) = ln E + ln \u0394t)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "To simplify notation, let us define function g = ln f^{-1}",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "optical density of processed film",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "This is a graph of the optical density D of the processed film against the logarithm of the exposure X",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "scene radiance (proportional to irradiance at pixel)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "the irradiance E is recovered as E = X/\u0394t, which we will take to be proportional to the radiance L in the scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{min}, Z_{max}",
+        "meaning": "minimum and maximum possible pixel values in digitized image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "Letting Z_min and Z_max be the least and greatest pixel values (integers)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N, P",
+        "meaning": "N = number of pixel locations sampled; P = number of photographs",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "N be the number of pixel locations and P be the number of photographs",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w(z)",
+        "meaning": "weighting function on pixel value z (hat function emphasizing middle values)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (4)",
+            "quote": "A sensible choice of w is a simple hat function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb (lambda)",
+        "meaning": "scalar that weights the smoothness term relative to the data fitting term",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "paragraph after Equation 3",
+            "quote": "The scalar \u03bb weights the smoothness term relative to the data fitting term",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "number of photographs",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "P be the number of photographs",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g''(z)",
+        "meaning": "second derivative of g",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "column 2",
+            "quote": "The second term is a smoothness term on the sum of squared values of the second derivative of g",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w(Z_{ij})",
+        "meaning": "weighting function for pixel value Z_ij",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "column 1",
+            "quote": "we can introduce a weighting function w(z) to emphasize the smoothness and fitting terms toward the middle of the curve.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "Z_{ij} = f(E_i\\,\\Delta t_j)",
+        "role": "model",
+        "variables": [
+          "Z_{ij}",
+          "f",
+          "E_i",
+          "\\Delta t_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "reciprocity (only product E * \u0394t matters)",
+          "f is monotonic and invertible"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1, equation (1)",
+            "quote": "we may now write down the film reciprocity equation as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "g(Z_{ij}) = \\ln E_i + \\ln \\Delta t_j",
+        "role": "transform",
+        "variables": [
+          "g(Z_{ij})",
+          "E_i",
+          "\\Delta t_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "g = \\ln f^{-1}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1, after taking logs",
+            "quote": "Taking the natural logarithm of both sides, we have: ln f(Z) = ln E + ln \u0394t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "O = \\sum_{i=1}^N \\sum_{j=1}^P w(Z_{ij})\\left[g(Z_{ij}) - \\ln E_i - \\ln \\Delta t_j\\right]^2 + \\lambda \\sum_{z=Z_{min}+1}^{Z_{max}-1} [w(z) g''(z)]^2",
+        "role": "loss",
+        "variables": [
+          "O",
+          "w(Z_{ij})",
+          "g(Z_{ij})",
+          "E_i",
+          "\\Delta t_j",
+          "\\lambda",
+          "g''(z)",
+          "Z_{min}",
+          "Z_{max}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "minimize in least-squares sense",
+          "discrete second derivative used for g''"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1, Equation 3",
+            "quote": "we formulate the problem as one of finding the ... values of g and the N values of ln E_i that minimize the following quadratic objective function:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "w(z)=\\begin{cases} z-Z_{min} & \\text{for } z\\le\\frac{(Z_{min}+Z_{max})}{2} \\\\ Z_{max}-z & \\text{for } z>\\frac{(Z_{min}+Z_{max})}{2} \\end{cases}",
+        "role": "normalization",
+        "variables": [
+          "w(z)",
+          "z",
+          "Z_{min}",
+          "Z_{max}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hat weighting function emphasizing middle of range"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (4)",
+            "quote": "A sensible choice of w is a simple hat function:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\ln E_i = g(Z_{ij}) - \\ln \\Delta t_j",
+        "role": "transform",
+        "variables": [
+          "\\ln E_i",
+          "g(Z_{ij})",
+          "\\Delta t_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "single exposure relation from Equation 2"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2, Equation 5",
+            "quote": "From Equation 2, we obtain: ln E = g(Z) - ln \u0394t",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\ln E_i = \\frac{\\sum_{j=1}^P w(Z_{ij})\\left[g(Z_{ij}) - \\ln \\Delta t_j\\right]}{\\sum_{j=1}^P w(Z_{ij})}",
+        "role": "estimator",
+        "variables": [
+          "\\ln E_i",
+          "w(Z_{ij})",
+          "g(Z_{ij})",
+          "\\Delta t_j",
+          "P"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "weighted average over exposures using w(z)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2, Equation 6",
+            "quote": "For robustness, and to recover high dynamic range radiance values, we should use all the available exposures for a particular pixel",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_recover_response_and_radiance",
+        "name": "Recover imaging response function and construct high dynamic range radiance map",
+        "purpose": "Recover the imaging system response function g and per-pixel irradiances E from multiple images with known exposures, then construct a high dynamic range radiance map.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Acquire multiple digitized photographs from the same vantage point with different known exposure durations",
+            "inputs": [
+              "set of photographs",
+              "exposure durations \u0394t_j"
+            ],
+            "outputs": [
+              "pixel values Z_ij"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "scene is static during capture",
+              "exposure durations are known"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section 2.1",
+                "quote": "The input to our algorithm is a number of digitized photographs taken from the same vantage point with different known exposure durations",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section 2.1",
+                "quote": "We will assume that the scene is static and that this process is completed quickly enough that lighting changes can be safely ignored.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Formulate reciprocity equations g(Z_ij) = ln E_i + ln \u0394t_j for pixels across exposures",
+            "inputs": [
+              "pixel values Z_ij",
+              "exposure durations \u0394t_j"
+            ],
+            "outputs": [
+              "system of linear equations relating g(z) samples and ln E_i"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "equation 2",
+                "quote": "g(Zij) = ln E_i + ln \u0394t_j",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Set up quadratic objective O that penalizes data fitting error and the squared second derivative of g for smoothness, weighted by w(z)",
+            "inputs": [
+              "system of equations from reciprocity",
+              "weighting function w(z)",
+              "smoothness scalar \u03bb (lambda)"
+            ],
+            "outputs": [
+              "linear least-squares system (quadratic objective minimized)"
+            ],
+            "parameters": [
+              "\u03bb (smoothness weight)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "equation 3",
+                "quote": "O = \u03a3[g(Zij) - ln Ei - ln \u0394t_j]^2 + \u03bb \u03a3 g''(z)^2",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "equation 4",
+                "quote": "A sensible choice of w is a simple hat function",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Add constraint to fix scale: set g(Z_mid) = 0 (middle pixel value has unit exposure)",
+            "inputs": [],
+            "outputs": [
+              "unique solution up to chosen constraint"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.1",
+                "quote": "To establish a scale factor, we introduce the additional constraint g(Zmid) = 0",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Solve the resulting overdetermined linear system using singular value decomposition (SVD)",
+            "inputs": [
+              "assembled linear system matrix A and vector b"
+            ],
+            "outputs": [
+              "samples g(z) and ln E_i"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.1",
+                "quote": "Because it is quadratic ... minimizing O is a straightforward linear least squares problem. The ... system ... is robustly solved using the singular value decomposition (SVD) method.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Select a subset of pixel locations distributed across pixel-value range and spatially to form the N data pixels used in the recovery",
+            "inputs": [
+              "candidate pixel set"
+            ],
+            "outputs": [
+              "chosen pixel subset"
+            ],
+            "parameters": [
+              "N (number of pixels to sample)"
+            ],
+            "preconditions": [
+              "pixels should have low intensity variance"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.1",
+                "quote": "the pixel locations should be chosen so that they have a reasonably even distribution of pixel values ... and so that they are spatially well distributed in the image.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Compute per-pixel ln E using all available exposures with weighting w(Z) to favor mid-range samples: ln E_i = \u03a3_j w(Z_ij) (g(Z_ij)-ln \u0394t_j) / \u03a3_j w(Z_ij)",
+            "inputs": [
+              "recovered g(z)",
+              "pixel values Z_ij",
+              "exposure durations \u0394t_j",
+              "weighting function w(z)"
+            ],
+            "outputs": [
+              "per-pixel ln E_i"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "equation 6",
+                "quote": "ln E_i = (\u03a3_j w(Zij)(g(Zij) - ln \u0394t_j)) / (\u03a3_j w(Zij))",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.2",
+                "quote": "For robustness, and to recover high dynamic range radiance values, we should use all the available exposures for a particular pixel",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Store the recovered radiance map as single-precision floating point values or convert to RADIANCE format",
+            "inputs": [
+              "per-pixel radiance values"
+            ],
+            "outputs": [
+              "stored radiance map"
+            ],
+            "parameters": [
+              "storage format (single-precision float or RADIANCE)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.2.1",
+                "quote": "In our implementation the recovered radiance map is computed as an array of single-precision floating point values.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section 2.2.1",
+                "quote": "the map can be converted to the image format used in the RADIANCE",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2",
+            "quote": "This section presents our algorithm for recovering the film response function, and then presents our method of reconstructing the high dynamic range radiance image",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Zmin",
+        "value": 0,
+        "unit": "digital level",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 4,
+            "locator": "MATLAB code header",
+            "quote": "Assumes: Zmin = 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Zmax",
+        "value": 255,
+        "unit": "digital level",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 4,
+            "locator": "MATLAB code header",
+            "quote": "Assumes: Zmax = 255",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "\u03bb (lambda)",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "The scalar \u03bb weights the smoothness term relative to the data fitting term, and should be chosen appropriately for the amount of noise expected",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "The scalar \u03bb weights the smoothness term relative to the data fitting term, and should be chosen appropriately for the amount of noise expected in the Zij measurements.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "w(z) (weighting function)",
+        "value": "hat function",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "A sensible choice of w is a simple hat function",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 4",
+            "quote": "A sensible choice of w is a simple hat function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "N (number of pixels sampled)",
+        "value": "on the order of 50",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "For P = 11 photographs, a choice of N on the order of 50 pixels is more than adequate.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1",
+            "quote": "For the pixel value range ... P = 11 photographs, a choice of N on the order of 50 pixels is more than adequate.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Minimum photographs for response recovery",
+        "value": 2,
+        "unit": "photographs",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "Recovering the film response curve: This requires a minimum of two photographs.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 2.3",
+            "quote": "Recovering the film response curve: This requires a minimum of two photographs.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Exposure increments used in examples",
+        "value": "1-stop increments (powers of two exposures)",
+        "unit": "stops",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [],
+        "rationale_quote": "with each image receiving twice the exposure of the previous one",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 3",
+            "quote": "with exposure times ranging from 1/30 of a second to 30 seconds, with each image receiving twice the exposure of the previous one.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Storage format",
+        "value": "single-precision floating point (or RADIANCE format)",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "In our implementation the recovered radiance map is computed as an array of single-precision floating point values.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2.1",
+            "quote": "In our implementation the recovered radiance map is computed as an array of single-precision floating point values.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "req_use_all_exposures",
+        "modality": "should",
+        "text_quote": "For robustness, and to recover high dynamic range radiance values, we should use all the available exposures for a particular pixel",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.2",
+            "quote": "For robustness, and to recover high dynamic range radiance values, we should use all the available exposures for a particular pixel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_scene_static",
+        "modality": "shall",
+        "text_quote": "We will assume that the scene is static and that this process is completed quickly enough that lighting changes can be safely ignored.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2.1",
+            "quote": "We will assume that the scene is static and that this process is completed quickly enough that lighting changes can be safely ignored.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "req_fix_scale",
+        "modality": "shall",
+        "text_quote": "To establish a scale factor, we introduce the additional constraint g(Zmid) = 0",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1",
+            "quote": "To establish a scale factor, we introduce the additional constraint g(Zmid) = 0",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "minimum_number_of_photographs_for_response_recovery",
+        "comparator": ">=",
+        "threshold": 2,
+        "unit": "photographs",
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 2.3",
+            "quote": "Recovering the film response curve: This requires a minimum of two photographs.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "recommended_number_of_sampled_pixels",
+        "comparator": ">=",
+        "threshold": "on the order of 50",
+        "unit": "pixels",
+        "condition": "for P = 11 photographs",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1",
+            "quote": "For the pixel value range ... P = 11 photographs, a choice of N on the order of 50 pixels is more than adequate.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "domain_of_g_samples",
+        "comparator": "==",
+        "threshold": "Zmin..Zmax",
+        "unit": "digital levels",
+        "condition": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1",
+            "quote": "recovering g only requires recovering the finite number of values that g(z) can take since the domain of Z, pixel brightness values, is finite.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "assumed_pixel_value_bounds_in_code",
+        "comparator": "==",
+        "threshold": "Zmin = 0, Zmax = 255",
+        "unit": "digital levels",
+        "condition": "as assumed in provided MATLAB code",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 4,
+            "locator": "MATLAB code header",
+            "quote": "Assumes: Zmin = 0 Zmax = 255",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "number_of_photographs (DCS460 experiment)",
+        "value": 11,
+        "unit": "photographs",
+        "condition": "DCS460 grayscale sequence, f/8, exposures from 1/30s to 30s",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Fig. 3",
+            "quote": "Eleven grayscale photographs ... were taken at f/8 with exposure times ranging from 1/30 of a second to 30 seconds.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "number_of_pixel_locations_used (DCS460 response recovery)",
+        "value": 45,
+        "unit": "pixel locations",
+        "condition": "response curve recovered by algorithm from image sequence",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 45,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Fig. 4",
+            "quote": "the film curve recovered by our algorithm from 45 pixel locations observed across the image sequence is shown in Fig. 4.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic_range (DCS460 radiance map)",
+        "value": "over four orders of magnitude",
+        "unit": "orders of magnitude",
+        "condition": "useful dynamic range in reconstructed radiance map (marked pixel locations)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Fig. 5",
+            "quote": "The large range of values present in the radiance map (over four orders of magnitude of useful dynamic range) is shown",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "number_of_photographs (church sequence)",
+        "value": 16,
+        "unit": "photographs",
+        "condition": "Canon 35mm SLR on Fuji 100 ASA color print film, f/8, exposures in 1-stop increments",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Fig. 6",
+            "quote": "Figure 6 shows sixteen photographs of a church taken at 1-stop increments from 30 sec to 1/1000 sec.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "number_of_pixel_locations_used (church response recovery)",
+        "value": 28,
+        "unit": "pixel locations",
+        "condition": "response functions for R,G,B recovered from church image sequence",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 28,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Fig. 7(a-c)",
+            "quote": "Fig. 7(a-c) shows the response functions for the red, green, and blue channels of the church sequence recovered from 28 pixel locations.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "dynamic_range (church radiance map)",
+        "value": "over five orders of magnitude",
+        "unit": "orders of magnitude",
+        "condition": "useful dynamic range in recovered high dynamic range radiance map",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Fig. 8(d)",
+            "quote": "the highest listed radiance value is nearly 250,000 times that of the lowest.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Fig. 8(d)",
+            "quote": "the map contains over five orders of magnitude of useful dynamic range.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Reciprocity: only the product E\u00b7\u0394t (exposure X) is important; halving E and doubling \u0394t will not change the resulting optical density (except under reciprocity failure).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "the assumption that only the product E * \u0394t is important",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "Under extreme conditions (very large or very low \u0394t), the reciprocity assumption can break down",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The aggregate response function f is monotonically increasing and therefore invertible.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "We make the reasonable assumption that the function f is monotonically increasing, so its inverse f^{-1} is well de\ufb01ned.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Per-pixel irradiance E_i is constant across the exposure sequence (scene static; lighting changes can be ignored during acquisition).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1",
+            "quote": "We will assume that the scene is static and that this process is completed quickly enough that lighting changes can be safely ignored.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Function g = ln f^{-1} is smooth; smoothness is enforced via a second-derivative penalty (\u03bb term) in the objective.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "we assume that g is smooth and monotonic",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 3 description",
+            "quote": "The second term is a smoothness term on the sum of squared values of the second derivative of g",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The discrete domain of pixel values Z is finite (Z_min..Z_max); only the values g(Z) for those Z need be recovered.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "recovering g only requires recovering the finite number of values that g(z) can take since the domain of Z, pixel brightness values, is finite.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Scale indeterminacy: g and ln E_i are recoverable only up to a single additive constant unless a scale constraint like g(Z_mid) = 0 is added.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "The solution for the g(z) and E_i values can only be up to a single scale factor",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "To establish a scale factor, we introduce the additional constraint g(Zmid) = 0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Color channels may be treated independently; each channel has its own unknown scaling factor relating relative to absolute radiance.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.6",
+            "quote": "Color images ... can be processed by reconstructing the imaging system response curve for each channel independently.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.6",
+            "quote": "there will be three unknown scaling factors relating relative radiance to absolute radiance, one for each channel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Weighting function w(z) emphasizes mid-range Z values; a 'hat' function is a sensible choice.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4)",
+            "quote": "A sensible choice of w is a simple hat function:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Discrete implementation (provided MATLAB code) assumes Zmin = 0 and Zmax = 255 (n = 256 samples).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 4,
+            "locator": "Appendix MATLAB code header",
+            "quote": "Assumes: Zmin = 0",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 4,
+            "locator": "Appendix MATLAB code",
+            "quote": "n = 256;",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Additive shift invariance of g and ln E_i (scale invariance).",
+        "behavior": "Adding the same constant to g and to all ln E_i leaves the equations and objective unchanged.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "the system of equations 2 and also the objective function O would remain unchanged",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Per-channel independent scale for color channels.",
+        "behavior": "Different choices of per-channel scaling factors change color balance but do not affect relative radiances recovered per channel.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.6",
+            "quote": "different choices of these scaling factors will change the color balance of the radiance map",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Extreme exposure times (very large or very low \u0394t).",
+        "effect": "The reciprocity assumption can break down (reciprocity failure), invalidating the model.",
+        "detection_signal": "Exposure durations outside typical reciprocity range; known reciprocity failure regimes.",
+        "mitigation": "None specified in algorithm; reference given to [18] for reciprocity failure discussion.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "Under extreme conditions (very large or very low \u0394t), the reciprocity assumption can break down",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Scans or digitizations that produce 8-bits-per-channel images (e.g., PhotoCD) or apply brightness/contrast remapping.",
+        "effect": "Single scans may deliver only a portion of the detected dynamic range and produce increased quantization.",
+        "detection_signal": "Resulting images limited to 8 bits per channel or visibly quantized tonal range.",
+        "mitigation": "Scan with different density settings or combine multiple scans; use multiple exposures to recover full dynamic range.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.4",
+            "quote": "such scanners deliver only a portion of the detected dynamic range of print film in a single scan",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.4",
+            "quote": "since the resulting image is still 8-bits-per-channel, this results in increased quantization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "No overlapping working-range pixels across exposures (non-overlapping exposures).",
+        "effect": "There is no information to relate exposures and response recovery will fail or be ill-conditioned.",
+        "detection_signal": "No pixels fall into the film's working range in multiple images.",
+        "mitigation": "Use images with exposures similar enough so some pixels fall into the working range in multiple images; use more images.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "The photos must be similar enough in their exposure amounts that some pixels fall into the working range of the film in both images",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Varying aperture between shots.",
+        "effect": "Vignetting and spatial variation in response may be introduced, reducing consistency across images.",
+        "detection_signal": "Spatially varying response correlated with aperture changes.",
+        "mitigation": "Vary exposure by shutter speed rather than aperture.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1 footnote/paragraph",
+            "quote": "Because of problems associated with vignetting, varying the aperture is not recommended.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Imaging-system phenomena not modeled by the algorithm (e.g., film grain, chromatic aberration, blooming, MTF).",
+        "effect": "Such phenomena will not be corrected or represented by the recovered g and radiance map.",
+        "detection_signal": "Presence of these artifacts in images despite successful response fit.",
+        "mitigation": "None provided; authors explicitly note these are not modeled.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.7",
+            "quote": "this technique does not model many signi\ufb01cant qualities of an imaging system such as \ufb01lm grain, chromatic aberration, blooming, and the modulation transfer function",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Insufficient or poorly distributed sampled pixels (across Z range and spatially).",
+        "effect": "Underdetermined or poorly coupled system; poor g recovery especially near extremes.",
+        "detection_signal": "Ill-conditioned linear system or poor fit at curve extremes.",
+        "mitigation": "Choose a set of pixels with reasonably even distribution of pixel values and low intensity variance; authors recommend ~50 pixels for 11 images.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "the pixel locations should be chosen so that they have a reasonably even distribution of pixel values",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "For P = 11 photographs, a choice of N on the order of 50 pixels is more than adequate",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "PhotoCD scanning inconsistency (scanned areas differ between frames).",
+        "effect": "Geometric misalignment between scans requiring registration before pixel-wise processing.",
+        "detection_signal": "Misaligned image extents between scans.",
+        "mitigation": "Geometrically register the images using normalized correlation to sub-pixel accuracy.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3",
+            "quote": "An unfortunate aspect of the PhotoCD process is that it does not scan precisely the same area of each negative",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3",
+            "quote": "we geometrically registered the images to each other using a using normalized correlation",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-0001",
+        "claim_type": "precondition",
+        "statement": "Recovering the film response curve requires a minimum of two photographs.",
+        "conditions": [
+          {
+            "variable": "number_of_photographs",
+            "operator": ">=",
+            "value": 2,
+            "free_text": "and the photos must be similar enough that some pixels fall into the film's working range in both images"
+          }
+        ],
+        "payload": {
+          "value": 2,
+          "unit": "count",
+          "comparator": "minimum"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "This requires a minimum of two photographs.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "The photos must be similar enough in their exposure amounts that some pixels fall into the working range of the film in both images",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Acquire \u22652 exposures with overlapping working-range pixels; solve linear system for g."
+      },
+      {
+        "claim_key": "C-0002",
+        "claim_type": "mathematical_property",
+        "statement": "Minimizing the quadratic objective O (data term plus \u03bb\u00b7smoothness) reduces to a linear least squares problem solvable by SVD.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "Because it is quadratic in the E_i\u2019s and g(z)\u2019s, minimizing O is a straightforward linear least squares problem.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "The overdetermined system of linear equations is robustly solved using the singular value decomposition (SVD) method.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Assemble linear system per appendix and solve via SVD to obtain g and ln E."
+      },
+      {
+        "claim_key": "C-0003",
+        "claim_type": "empirical_result",
+        "statement": "Provided MATLAB implementation has running times on the order of a few seconds.",
+        "conditions": [
+          {
+            "variable": "implementation",
+            "operator": "==",
+            "value": "MATLAB gsolve.m",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": "on the order of a few seconds",
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "end of Section 2.1",
+            "quote": "Running times are on the order of a few seconds.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Run the provided MATLAB code on example datasets and measure wall-clock time."
+      },
+      {
+        "claim_key": "C-0004",
+        "claim_type": "recommendation",
+        "statement": "For P = 11 photographs, choosing N on the order of 50 sampled pixel locations is more than adequate to make the system overdetermined.",
+        "conditions": [
+          {
+            "variable": "P",
+            "operator": "==",
+            "value": 11,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "on the order of 50",
+          "unit": "pixels",
+          "comparator": "recommended"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "For P = 11 photographs, a choice of N on the order of 50 pixels is more than adequate",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Select ~50 well-distributed low-variance pixels when solving for g with 11 images."
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-0001",
+        "target_id": "VAR-000008",
+        "relation": "defines_threshold_for",
+        "rationale": "The claim requires at least two photographs with overlapping working-range pixels, which bears on whether a capture set is usable, but no single loaded-capture flag directly encodes the two-photograph minimum.",
+        "confidence": 0.4
+      },
+      {
+        "claim_key": "C-0001",
+        "target_id": "VAR-000024",
+        "relation": "defines_threshold_for",
+        "rationale": "The minimum of two photographs applies to the multicapture queue of captures used for response recovery.",
+        "confidence": 0.35
+      },
+      {
+        "claim_key": "C-0002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The SVD least-squares solve concerns response-function fitting, and no closed-vocabulary entry captures the solver or objective.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-0003",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The running-time claim concerns MATLAB wall-clock time, which has no matching vocabulary id.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-0004",
+        "target_id": "VAR-000023",
+        "relation": "defines_threshold_for",
+        "rationale": "The recommended sampled-pixel count and the 11-photograph condition are loosely related to multicapture queue size, though the vocabulary variable counts captures rather than pixels.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-0004",
+        "target_id": "VAR-000018",
+        "relation": "diagnostic_reference",
+        "rationale": "The sampled-pixel count is conceptually analogous to a detected patch count, but the vocabulary entry measures target detection rather than pixel sampling.",
+        "confidence": 0.15
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-0001"
+        ],
+        "rule_sketch": "If number_of_photographs >= 2 and pixels exist in the film working range in both images, then response recovery is permitted; otherwise response recovery is not permitted.",
+        "scope": "Response recovery from multi-exposure photographs as described in the source.",
+        "notes": "Threshold of two photographs is explicit; the overlap condition is stated only in free text and is not operationalized by any vocabulary id, so the rule relies on an unlisted variable."
+      },
+      {
+        "claim_keys": [
+          "C-0004"
+        ],
+        "rule_sketch": "If P == 11 then select approximately 50 well-distributed low-variance pixel locations for response recovery.",
+        "scope": "Only the P = 11 condition explicitly stated in the source.",
+        "notes": "Threshold is stated as 'on the order of 50' and is therefore approximate; no vocabulary id exists for the pixel count, so the rule is not bound to the closed list."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "number_of_photographs",
+        "kind": "variable",
+        "unit": "photographs",
+        "rationale": "The source uses photograph count as the central threshold for response recovery and reports counts of 11 and 16, which the closed list does not represent."
+      },
+      {
+        "name": "sampled_pixel_count",
+        "kind": "variable",
+        "unit": "pixels",
+        "rationale": "The source recommends and reports numbers of sampled pixel locations (about 50, 45, 28) used in response recovery, which has no matching id."
+      },
+      {
+        "name": "exposure_duration",
+        "kind": "variable",
+        "unit": "s",
+        "rationale": "Known exposure durations are a required input to the algorithm, and the closed list contains no exposure time variable."
+      },
+      {
+        "name": "gram_condition_number_not_applicable_radiance_dynamic_range",
+        "kind": "metric",
+        "unit": "orders_of_magnitude",
+        "rationale": "Reported dynamic range of recovered radiance maps (over four and over five orders of magnitude) is a result metric absent from the closed list."
+      }
+    ],
+    "operational_summary": "The record describes a 1997-era method for recovering a film or sensor response function g and per-pixel log irradiance from multiple photographs with known exposure durations, then assembling a high dynamic range radiance map. The method solves a regularized least-squares problem via SVD, weights mid-range pixel values with a hat function, and fixes scale with g(Zmid)=0. Stated requirements include a static scene and a minimum of two photographs with overlapping working-range pixels. Recommended sampling is about 50 pixels for 11 photographs. Reported examples use an 11-photograph DCS460 sequence (45 pixel locations) and a 16-photograph church sequence (28 pixel locations), with dynamic range reported as over four and over five orders of magnitude respectively. Stated limitations include reciprocity breakdown at extreme exposures, vignetting from aperture variation, and unmodeled grain, aberration, blooming and MTF. The closed vocabulary covers few of these concepts, so most claims lack a matching id."
+  }
+}

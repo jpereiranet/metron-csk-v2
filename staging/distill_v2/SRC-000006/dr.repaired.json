@@ -1,0 +1,4673 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000006",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Camera color calibration can become inaccurate when irradiance varies across the calibration target because reference XYZ coordinates are computed under an assumption of uniform illumination.",
+      "evidence": [
+        {
+          "page_printed": "541",
+          "page_pdf": 2,
+          "locator": "Introduction",
+          "quote": "If the amount of variation in the irradiance is unknown, then the true XYZ values will not correctly model the scene as captured by the camera",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The proposed irradiance-independent calibration methods provide the same calibration accuracy whether or not irradiance varies across the scene.",
+      "evidence": [
+        {
+          "page_printed": "547",
+          "page_pdf": 8,
+          "locator": "Discussion and Conclusion",
+          "quote": "The proposed methods offer the advantage of being completely unaffected by any irradiance gradient, and thus these methods deliver precisely the same calibration accuracy whether or not the irradiance varies.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Color correction matrix calibration mapping linear camera RGB to CIEXYZ.",
+      "Calibration with relative spectral power distribution constant across the color checker while irradiance may vary.",
+      "Captured-image experiments using a physical color checker and synthesized-image experiments using camera spectral sensitivity curves.",
+      "Evaluation using real and synthetic data under uniform and nonuniform illumination."
+    ],
+    "scope_out": [
+      "Look-up-table calibration; the article focuses on color correction matrix calibration.",
+      "Direct derivation of camera spectral sensitivity functions; the captured-image approach uses actual camera outputs."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Point Grey Research Grasshopper GRAS-20S4C camera",
+          "details": "Digital camera used to calibrate RGB-to-XYZ color correction matrices from captured images.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "we calibrated a Point Grey Research, Inc., Grasshopper GRAS-20S4C model camera",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "X-Rite Digital ColorChecker SG",
+          "details": "Color calibration target. The achromatic border patches were excluded, leaving 96 interior patches; 10 dark patches were subsequently removed, leaving n=86 color vectors.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "The achromatic patches around the border are excluded, leaving 96 interior patches.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "Ten patches were removed leaving n586 color vectors",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Macbeth Judge II light booth",
+          "details": "Light booth in which the physical color checker was imaged.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "An image of the color checker is taken inside the Macbeth Judge II light booth",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "D65 light source simulator",
+          "details": "Simulator illuminant used for the captured-image experiment; its reference white point was measured as (95.5, 100.0, 99.8).",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "under the D65 light source simulator",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "543",
+              "page_pdf": 4,
+              "locator": "Normalized CIE DE Minimization",
+              "quote": "For the D65 simulator illuminant that we used, this white point was measured to be (95.5, 100.0, 99.8).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Nonuniform irradiance field",
+          "details": "The physical color checker had spatial irradiance variation; the ratio of maximum to minimum R+G+B across the color checker was 1.5.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "The ratio of maximum to minimum R1G1B across the color checker was 1.5.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthesized irradiance variation",
+          "details": "Synthetic patch RGB values were scaled by ai, with max{ai}=2.5.",
+          "evidence": [
+            {
+              "page_printed": "546",
+              "page_pdf": 7,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5 5 max faig.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "PR-650 SpectraScan Colorimeter",
+          "details": "Instrument used to measure the spectral power distribution of the light booth illuminant.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "The SPD of the light booth illuminant, I\u00f0k\u00de, is measured using a PR-650 SpectraScan Colorimeter.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Patch reflectance spectra",
+          "details": "Reflectance spectrum of each color patch was measured in a previous experiment and used with the illuminant SPD to compute XYZ values.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "The re\ufb02ectance spectrum of each patch, fRi\u00f0k\u00degn i51, was measured in a previous experiment.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "RGB image acquisition and averaging",
+          "details": "Several RAW-format linear images were captured and averaged; RGB values across each patch were also averaged to reduce noise.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "Several RAW-format linear images of the color checker are captured and averaged to minimize noise.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "The RGB values across each patch are averaged to reduce noise",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Captured-image calibration dataset",
+          "details": "Physical X-Rite Digital ColorChecker SG data. Ninety-six interior patches were retained after excluding the achromatic border; 10 dark patches with X1Y1Z < 25 were removed, leaving n=86. Both the original nonuniform-lighting image and an irradiance-adjusted uniform-lighting image were used.",
+          "evidence": [
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "dark patches for which X1Y1Z < 25 were removed from this set",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "544",
+              "page_pdf": 5,
+              "locator": "Experiments Using Captured Images",
+              "quote": "Thus, we have an original image captured under nonuniform lighting and one that is corrected for the irradiance variation",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Synthesized-image calibration dataset",
+          "details": "Synthetic RGB values for the 96 interior patches were generated from the measured D65 source SPD and camera spectral sensitivity curves. The same 10 dark patches were excluded, leaving n=86. Uniform-lighting RGB values formed the ground truth; nonuniform values were generated by scaling each patch by ai.",
+          "evidence": [
+            {
+              "page_printed": "546",
+              "page_pdf": 7,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "we synthesized the RGB values of the 96 interior patches of the X-Rite Digital ColorChecker SG under uniform lighting",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "546",
+              "page_pdf": 7,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "The remaining set of n586 color vectors, fpign i51, form the ground-truth RGB values without irradiance variation.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "546",
+              "page_pdf": 7,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "we deliberately introduced some variations in the original synthesized camera output by scaling the RGB values of the ith patch by ai",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Calibration and testing split for captured images",
+          "details": "For each calibration method, matrices were obtained from raw RGBs with an irradiance gradient and from irradiance-adjusted RGBs; residual errors were evaluated using the ground-truth image.",
+          "evidence": [
+            {
+              "page_printed": "545",
+              "page_pdf": 6,
+              "locator": "Experiments Using Captured Images",
+              "quote": "For each method, we also used the irradiance-adjusted camera RGBs from the ground-truth image",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "545",
+              "page_pdf": 6,
+              "locator": "Experiments Using Captured Images",
+              "quote": "to compute the residual error, we need to use the ground-truth image (i.e., having any irradiance gradient removed) as input as well.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Calibration and testing split for synthesized images",
+          "details": "Matrices calibrated using nonuniform synthetic images were tested on uniform ground-truth synthetic RGBs; matrices calibrated using uniform synthetic RGBs were also tested on the same ground-truth image.",
+          "evidence": [
+            {
+              "page_printed": "547",
+              "page_pdf": 8,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "calibration is based on the synthesized image of the color checker under nonuniform lighting and is tested on the ground-truth image.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "547",
+              "page_pdf": 8,
+              "locator": "Experiments Using Synthesized Images",
+              "quote": "calibration is based on the synthesized image of the color checker under uniform lighting and is tested on the same ground-truth image.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB fminsearch",
+          "details": "Nelder\u2013Mead numerical optimization was implemented using the MATLAB fminsearch function.",
+          "evidence": [
+            {
+              "page_printed": "542",
+              "page_pdf": 3,
+              "locator": "Irradiance-Independent Calibration",
+              "quote": "using the Nelder\u2013Mead8,9 optimization method as implemented in the fminsearch function of MATLAB.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "color correction matrix",
+        "definition_quote": "a color correction matrix, a mapping M : RGB 7! XYZ, is computed that maps the camera\u2019s response from RGB space to XYZ.",
+        "scope": "camera color calibration",
+        "evidence": [
+          {
+            "page_printed": "540",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "a color correction matrix, a mapping M : RGB 7! XYZ, is computed that maps the camera\u2019s response from RGB space to XYZ.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "irradiance-independent calibration",
+        "definition_quote": "camera color calibration that is unaffected by any irradiance variation",
+        "scope": "calibration under spatially varying irradiance",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "We next proposed an irradiance-independent regression technique that is especially useful for camera calibration in circumstances where the scene irradiance is nonuniform.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "angle minimization",
+        "definition_quote": "the sum of angle differences between RGB and XYZ color vectors",
+        "scope": "irradiance-independent camera calibration",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "The first proposal for irradiance-independent camera calibration, which we shall refer to as angle minimization, seeks to minimize EAM\u00f0M\u00de, the sum of angle differences, hi, between RGB and XYZ color vectors:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "normalized least-distance",
+        "definition_quote": "the sum of distances between vectors projected onto the unit sphere",
+        "scope": "irradiance-independent camera calibration",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "A second method, which we refer to as normalized least-distance, minimizes the sum of distances, di, between vectors projected onto the unit sphere",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "DE minimization",
+        "definition_quote": "calibrating directly in a perceptually more uniform color space",
+        "scope": "calibration using perceptual color differences",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized CIE DE Minimization",
+            "quote": "We shall refer to this calibration scheme as DE minimization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "normalized DE minimization",
+        "definition_quote": "the color vectors are normalized in CIEXYZ space prior to them being converted to the color space in which the DE error is defined",
+        "scope": "calibration using a color-difference measure",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "As above, the color vectors are normalized in CIEXYZ space prior to them being converted to the color space in which the DE error is defined.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "root-polynomial regression",
+        "definition_quote": "higher-order regressions can still be used without being affected by a scaling of the image RGBs",
+        "scope": "mapping RGB values to CIEXYZ space",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized Root-Polynomial Regression",
+            "quote": "In this way, higher-order regressions can still be used without being affected by a scaling of the image RGBs.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "normalized root-polynomial regression",
+        "definition_quote": "a method combining the irradiance-independent calibration method with the root-polynomial method",
+        "scope": "higher-order camera color calibration",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "We shall refer to this method as the normalized root-polynomial regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "root-polynomial DE minimization",
+        "definition_quote": "higher-order calibration methods that are not only invariant with respect to the overall intensity scaling in the image but also minimize the difference between camera and target color using a perceptual error metric",
+        "scope": "higher-order perceptual calibration",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Normalized Root-Polynomial DE Minimization",
+            "quote": "We shall refer to this calibration scheme as root-polynomial DE minimization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "relative difference",
+        "definition_quote": "a measure of the degree to which the irradiance variation affects the calibration",
+        "scope": "comparison of color correction matrices",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (10)",
+            "quote": "the relative difference between M and ~M is a measure of the degree to which the irradiance variation affects the calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "p_i",
+        "meaning": "camera RGB response vector for color patch i",
+        "dimension": "RGB vector",
+        "unit": null,
+        "convention": "The set of camera RGB response vectors is indexed by i=1,\u2026,n.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Background",
+            "quote": "let fpign i51 be the set of camera RGB response vectors for n different color patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_i",
+        "meaning": "corresponding CIEXYZ vector for color patch i",
+        "dimension": "CIEXYZ vector",
+        "unit": null,
+        "convention": "The set is indexed by i=1,\u2026,n.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Background",
+            "quote": "let fqign i51 represent the set of corresponding CIEXYZ vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I(k)",
+        "meaning": "spectral power distribution of the incident illuminant",
+        "dimension": "spectral function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "the measured SPD of the incident illuminant, I\u00f0k\u00de",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_i(k)",
+        "meaning": "spectral reflectance function of patch i",
+        "dimension": "spectral function",
+        "unit": null,
+        "convention": "Indexed by patch i.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "the spectral reflectance function of each patch, Ri\u00f0k\u00de",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f(k)",
+        "meaning": "CIE color matching functions [x(k); y(k); z(k)]^T",
+        "dimension": "3-component vector",
+        "unit": null,
+        "convention": "Transposed column-vector notation is stated in the source.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "the CIE color matching functions, f \u00f0k\u00de5\u00bdx\u00f0k\u00de; y\u00f0k\u00de; z\u00f0k\u00deT:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x(k)",
+        "meaning": "first component of the CIE color matching functions",
+        "dimension": "scalar spectral function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "f \u00f0k\u00de5\u00bdx\u00f0k\u00de; y\u00f0k\u00de; z\u00f0k\u00deT:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "y(k)",
+        "meaning": "second component of the CIE color matching functions",
+        "dimension": "scalar spectral function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "f \u00f0k\u00de5\u00bdx\u00f0k\u00de; y\u00f0k\u00de; z\u00f0k\u00deT:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "z(k)",
+        "meaning": "third component of the CIE color matching functions",
+        "dimension": "scalar spectral function",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1) introduction",
+            "quote": "f \u00f0k\u00de5\u00bdx\u00f0k\u00de; y\u00f0k\u00de; z\u00f0k\u00deT:",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_min",
+        "meaning": "lower wavelength limit of the tristimulus integration",
+        "dimension": "scalar",
+        "unit": "nm",
+        "convention": "Taken to be 380 nm.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_max",
+        "meaning": "upper wavelength limit of the tristimulus integration",
+        "dimension": "scalar",
+        "unit": "nm",
+        "convention": "Taken to be 780 nm.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "color correction matrix mapping camera RGB to XYZ",
+        "dimension": "3\u00d73 matrix for linear calibration; 3\u00d76 matrix for root-polynomial calibration",
+        "unit": null,
+        "convention": "For root-polynomial regression, it maps (R,G,B,\u221aRB,\u221aRG,\u221aGB) to (X,Y,Z).",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Calibration matrices",
+            "quote": "For methods 1, 2, 5, 6, and 7, the color correction matrices ~M and M are 333 matrices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of color patches or color vectors",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "The experiments use n=86 color vectors.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Captured-image experiments",
+            "quote": "Ten patches were removed leaving n586 color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "matrix whose column vectors consist of p_i",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": "Column-vector convention is explicitly stated.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "where P and Q are the matrices whose column vectors consist of pi and qi, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Q",
+        "meaning": "matrix whose column vectors consist of q_i",
+        "dimension": "matrix",
+        "unit": null,
+        "convention": "Column-vector convention is explicitly stated.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "where P and Q are the matrices whose column vectors consist of pi and qi, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E_LSQ(M)",
+        "meaning": "least-squares calibration objective",
+        "dimension": "scalar functional",
+        "unit": null,
+        "convention": "Uses the L2 norm unless otherwise stated.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "Conventional calibration methods find the color correction matrix, M, using least-squares regression that minimizes*:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E_AM(M)",
+        "meaning": "sum of angle differences between transformed RGB and XYZ vectors",
+        "dimension": "scalar functional",
+        "unit": null,
+        "convention": "Angle minimization objective.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "seeks to minimize EAM\u00f0M\u00de, the sum of angle differences, hi, between RGB and XYZ color vectors:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h_i",
+        "meaning": "angle difference between the transformed RGB vector and the corresponding XYZ vector",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "the sum of angle differences, hi, between RGB and XYZ color vectors:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E_NLD(M)",
+        "meaning": "normalized least-distance objective",
+        "dimension": "scalar functional",
+        "unit": null,
+        "convention": "Measures L2 distances between normalized vectors.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "A second method, which we refer to as normalized least-distance, minimizes the sum of distances, di, between vectors projected onto the unit sphere",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d_i",
+        "meaning": "distance between normalized transformed RGB and XYZ vectors",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Distance is measured using the L2 norm.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "the sum of distances, di, between vectors projected onto the unit sphere",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L^*_{ab}",
+        "meaning": "mapping from CIEXYZ to CIELAB space",
+        "dimension": "mapping",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "where L*ab denotes the mapping from CIEXYZ to CIELAB space",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "DE^*_{ab}",
+        "meaning": "CIELAB color difference measure between two colors given in CIEXYZ space",
+        "dimension": "scalar metric",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "DE*ab denotes the CIELAB color difference measure between two colors given in CIEXYZ space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "DE",
+        "meaning": "a color difference measure",
+        "dimension": "scalar metric",
+        "unit": null,
+        "convention": "The source uses CIEDE2000, DE00, for the experiments.",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "it is easy to see how EDE\u00f0M\u00de can be generalized to any other color difference measure, DE:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p'_i",
+        "meaning": "camera (R,G,B) vector extended to include higher-order root-polynomial terms",
+        "dimension": "extended camera vector",
+        "unit": null,
+        "convention": "Used in normalized root-polynomial regression.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "where the p0i denote camera \u00f0R; G; B\u00de vectors extended to include the higher-order terms of root-polynomial calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a_i",
+        "meaning": "scaling factor applied to the RGB vector of the ith color patch",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "The synthesized irradiance variation uses arbitrary non-zero scaling.",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Synthesized-image experiments",
+            "quote": "scaling the RGB values of the ith patch by ai to obtain ~pi5aipi.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E_NRP(M)",
+        "meaning": "normalized root-polynomial regression objective",
+        "dimension": "scalar functional",
+        "unit": null,
+        "convention": "Uses extended root-polynomial camera vectors.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "Equation (5) can be adjusted to incorporate such higher-order regressions:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a'_i",
+        "meaning": "root-polynomial extended camera vector for patch i",
+        "dimension": "extended camera vector",
+        "unit": null,
+        "convention": "Used in normalized root-polynomial DE minimization.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (9)",
+            "quote": "This calibration method minimizes:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "E(\\widetilde{M})",
+        "meaning": "generalized color-difference objective evaluated using the irradiance-scaled camera vectors",
+        "dimension": "scalar functional",
+        "unit": null,
+        "convention": "Compared with E(M) for irradiance-independent methods.",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (12)",
+            "quote": "the generalized minimization problems for M and ~M as given by Eq. (7) become equivalent:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\|\\cdot\\|_F",
+        "meaning": "Frobenius matrix norm",
+        "dimension": "matrix norm",
+        "unit": null,
+        "convention": "The source defines it as the square root of the sum of the squares of the matrix elements.",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Footnote to Equation (10)",
+            "quote": "The Frobenius norm of a matrix is given by the square root of the sum of the squares of the matrix elements.",
+            "quote_kind": "footnote"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Blue channel value of the camera RGB vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, paragraph 2",
+            "quote": "using higher-order terms, such as R2; G2; B2; RG; GB; and RB, in addition to the linear terms (R, G, and B)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "DE_{00}",
+        "meaning": "CIEDE2000 color difference measure",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, paragraph 1",
+            "quote": "In particular, for the purpose of our experiments, we used the CIEDE2000 measure, DE00, wherever DE is used.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D_i(M)",
+        "meaning": "Residual error in the calibration for the ith patch using matrix M",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "column 2, equation 13",
+            "quote": "Di(M)=DE00(Mpi,qi) and Di( ~M)=DE00( ~Mpi,qi)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "D_i(\\widetilde{M})",
+        "meaning": "Residual error in the calibration for the ith patch using matrix ~M",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "column 2, equation 13",
+            "quote": "Di(M)=DE00(Mpi,qi) and Di( ~M)=DE00( ~Mpi,qi)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "E(M)",
+        "meaning": "Functional to be minimized for calibration",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, equation 7",
+            "quote": "E(M)= sum_{i=1}^{n} DE(Mpi/||Mpi||, qi/||qi||)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "E_DE(M)",
+        "meaning": "Calibration error functional using CIELAB color difference",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, equation 6",
+            "quote": "EDE(M)= sum_{i=1}^{n} DE*ab(Mpi/||Mpi||, qi/||qi||)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G",
+        "meaning": "Green channel value of the camera RGB vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, paragraph 2",
+            "quote": "using higher-order terms, such as R2; G2; B2; RG; GB; and RB, in addition to the linear terms (R, G, and B)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "Red channel value of the camera RGB vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "column 2, paragraph 2",
+            "quote": "using higher-order terms, such as R2; G2; B2; RG; GB; and RB, in addition to the linear terms (R, G, and B)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "Length of the chord in a unit circle spanned by angle h",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "column 2, paragraph 2",
+            "quote": "Consider the length, d, of the chord in a unit circle spanned by angle h.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "Angle between RGB and XYZ color vectors",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "column 2, paragraph 1",
+            "quote": "the sum of angle differences, hi, between RGB and XYZ color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "q_i=\\int_{k_{\\min}}^{k_{\\max}}R_i(k)I(k)f(k)\\,dk",
+        "role": "model",
+        "variables": [
+          "q_i",
+          "k_min",
+          "k_max",
+          "R_i(k)",
+          "I(k)",
+          "f(k)"
+        ],
+        "dimensions": "CIEXYZ vector",
+        "assumptions": [
+          "k_min and k_max are taken to be 380 and 780 nm, respectively."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "E_{LSQ}(M)=\\sum_{i=1}^{n}\\|Mp_i-q_i\\|^2",
+        "role": "loss",
+        "variables": [
+          "E_LSQ(M)",
+          "M",
+          "p_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The L2 norm is assumed unless otherwise stated."
+        ],
+        "convention": "L2 norm.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "Conventional calibration methods find the color correction matrix, M, using least-squares regression that minimizes*:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "M=QP^T(PP^T)^{-1}",
+        "role": "estimator",
+        "variables": [
+          "M",
+          "Q",
+          "P"
+        ],
+        "dimensions": "color correction matrix",
+        "assumptions": [
+          "P and Q are matrices whose column vectors consist of p_i and q_i, respectively."
+        ],
+        "convention": "P and Q use column vectors.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "It is well known that the best mapping minimizing Eq. (2) is given by the Moore-Penrose pseudo-inverse expression:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "E_{AM}(M)=\\sum_{i=1}^{n}h_i=\\sum_{i=1}^{n}\\cos^{-1}\\left(\\frac{Mp_i}{\\|Mp_i\\|}\\cdot\\frac{q_i}{\\|q_i\\|}\\right)",
+        "role": "loss",
+        "variables": [
+          "E_AM(M)",
+          "h_i",
+          "M",
+          "p_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The objective depends on vector directions rather than magnitudes."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "The first proposal for irradiance-independent camera calibration, which we shall refer to as angle minimization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "E_{NLD}(M)=\\sum_{i=1}^{n}d_i=\\sum_{i=1}^{n}\\left\\|\\frac{Mp_i}{\\|Mp_i\\|}-\\frac{q_i}{\\|q_i\\|}\\right\\|",
+        "role": "loss",
+        "variables": [
+          "E_NLD(M)",
+          "d_i",
+          "M",
+          "p_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The vectors are projected onto the unit sphere.",
+          "The L2 norm is used."
+        ],
+        "convention": "L2 norm.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "A second method, which we refer to as normalized least-distance, minimizes the sum of distances, di, between vectors projected onto the unit sphere",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "Taylor approximation",
+        "latex": "d=\\sqrt{2(1-\\cos h)}=\\sqrt{2\\left(1-\\left(1-\\frac{h^2}{2}\\right)\\right)}\\simeq h",
+        "role": "derivation_step",
+        "variables": [
+          "d",
+          "h"
+        ],
+        "dimensions": "scalar relation",
+        "assumptions": [
+          "For small angles, h\u226a1.",
+          "A second-degree Taylor approximation of cos h is used."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Taylor-approximation derivation",
+            "quote": "For small angles, h 1, using the second-degree Taylor approximation of cos h",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "E_{DE}(M)=\\sum_{i=1}^{n}\\left\\|L^*_{ab}\\left(\\frac{Mp_i}{\\|Mp_i\\|}\\right)-L^*_{ab}\\left(\\frac{q_i}{\\|q_i\\|}\\right)\\right\\|=\\sum_{i=1}^{n}DE^*_{ab}\\left(\\frac{Mp_i}{\\|Mp_i\\|},\\frac{q_i}{\\|q_i\\|}\\right)",
+        "role": "loss",
+        "variables": [
+          "E_DE(M)",
+          "L^*_{ab}",
+          "M",
+          "p_i",
+          "q_i",
+          "DE^*_{ab}",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The vectors are normalized in CIEXYZ space before conversion to CIELAB.",
+          "The reference white point is the XYZ coordinates of the illuminant."
+        ],
+        "convention": "CIELAB color difference.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "Thus, Eq. (6) minimizes the DE*ab between the calibrated camera data, Mpi, and the ground-truth data, qi",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "E(M)=\\sum_{i=1}^{n}DE\\left(\\frac{Mp_i}{\\|Mp_i\\|},\\frac{q_i}{\\|q_i\\|}\\right)",
+        "role": "loss",
+        "variables": [
+          "E(M)",
+          "DE",
+          "M",
+          "p_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "Color vectors are normalized in CIEXYZ space prior to conversion to the color space in which the DE error is defined."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "As above, the color vectors are normalized in CIEXYZ space prior to them being converted to the color space in which the DE error is defined.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "E_{NRP}(M)=\\sum_{i=1}^{n}\\left\\|\\frac{Mp'_i}{\\|Mp'_i\\|}-\\frac{q_i}{\\|q_i\\|}\\right\\|",
+        "role": "loss",
+        "variables": [
+          "E_NRP(M)",
+          "M",
+          "p'_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "p'_i contains higher-order root-polynomial terms.",
+          "The vectors are normalized before computing the distance."
+        ],
+        "convention": "L2 norm.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "where the p0i denote camera \u00f0R; G; B\u00de vectors extended to include the higher-order terms of root-polynomial calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "E(M)=\\sum_{i=1}^{n}DE\\left(\\frac{Ma'_i}{\\|Ma'_i\\|},\\frac{q_i}{\\|q_i\\|}\\right)",
+        "role": "loss",
+        "variables": [
+          "E(M)",
+          "DE",
+          "M",
+          "a'_i",
+          "q_i",
+          "n"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The color vectors are normalized in CIEXYZ space before the color-difference calculation."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Equation (9)",
+            "quote": "This calibration method minimizes:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "\\mathrm{relative\\ difference}=\\frac{\\|M-\\widetilde{M}\\|_F}{\\|M\\|_F}",
+        "role": "metric",
+        "variables": [
+          "M",
+          "\\widetilde{M}",
+          "\\|\\cdot\\|_F"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "The Frobenius matrix norm is used."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (10)",
+            "quote": "One method of evaluating the effect of illuminant irradiance variation on the camera calibration result is to compute the relative difference",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "\\frac{M\\widetilde{p}_i}{\\|M\\widetilde{p}_i\\|}=\\frac{M(a_ip_i)}{\\|M(a_ip_i)\\|}=\\frac{a_iMp_i}{\\|a_iMp_i\\|}=\\frac{a_iMp_i}{a_i\\|Mp_i\\|}=\\frac{Mp_i}{\\|Mp_i\\|}",
+        "role": "derivation_step",
+        "variables": [
+          "M",
+          "\\widetilde{p}_i",
+          "a_i",
+          "p_i"
+        ],
+        "dimensions": "normalized vector",
+        "assumptions": [
+          "a_i is a non-zero scaling factor.",
+          "\\widetilde{p}_i=a_ip_i."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (11)",
+            "quote": "for any arbitrary non-zero scaling, ai, of the RGB pi of the ith color patch",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "E(\\widetilde{M})=\\sum_{i=1}^{n}DE\\left(\\frac{M\\widetilde{p}_i}{\\|M\\widetilde{p}_i\\|},\\frac{q_i}{\\|q_i\\|}\\right)=\\sum_{i=1}^{n}DE\\left(\\frac{Mp_i}{\\|Mp_i\\|},\\frac{q_i}{\\|q_i\\|}\\right)=E(M)",
+        "role": "derivation_step",
+        "variables": [
+          "E(\\widetilde{M})",
+          "DE",
+          "M",
+          "\\widetilde{p}_i",
+          "p_i",
+          "q_i",
+          "n",
+          "E(M)"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "All color vectors are first normalized and then converted to the color space required for the color-difference metric."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (12)",
+            "quote": "the generalized minimization problems for M and ~M as given by Eq. (7) become equivalent:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "D_i(M)=DE_{00}(Mp_i,q_i)\\quad\\mathrm{and}\\quad D_i(\\widetilde{M})=DE_{00}(\\widetilde{M}p_i,q_i)",
+        "role": "metric",
+        "variables": [
+          "D_i(M)",
+          "D_i(\\widetilde{M})",
+          "DE_{00}",
+          "M",
+          "\\widetilde{M}",
+          "p_i",
+          "q_i"
+        ],
+        "dimensions": "scalar color difference",
+        "assumptions": [
+          "The distance is evaluated in CIELAB space using the CIEDE2000 color difference."
+        ],
+        "convention": "CIEDE2000.",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (13)",
+            "quote": "We then compute the DE00 color difference between the tristimulus values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "root-polynomial feature vector",
+        "latex": "(R,G,B,\\sqrt{RG},\\sqrt{GB},\\sqrt{RB})",
+        "role": "transform",
+        "variables": [
+          "R",
+          "G",
+          "B"
+        ],
+        "dimensions": "six-component feature vector",
+        "assumptions": [
+          "Terms such as \u221aR2, \u221aG2, and \u221aB2 are redundant and are dropped."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Root-polynomial regression",
+            "quote": "the six terms R, G, B, \u221aRG, \u221aGB, and \u221aRB",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "P1",
+        "name": "Conventional camera RGB-to-XYZ calibration",
+        "purpose": "Determine a color correction matrix mapping linear camera RGB responses to CIEXYZ coordinates using least-squares regression.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Acquire camera RGB response vectors for n color patches and compute corresponding CIEXYZ vectors from illuminant SPD, patch reflectance, and CIE color matching functions.",
+            "inputs": [
+              "Camera RGB response vectors",
+              "Illuminant spectral power distribution I(k)",
+              "Patch spectral reflectance Ri(k)",
+              "CIE color matching functions"
+            ],
+            "outputs": [
+              "RGB vectors pi",
+              "CIEXYZ vectors qi"
+            ],
+            "parameters": [
+              "kmin = 380 nm",
+              "kmax = 780 nm"
+            ],
+            "preconditions": [
+              "Patch reflectance spectra and illuminant SPD are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Eq. (1) and surrounding text",
+                "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute the color correction matrix by minimizing the sum of squared differences between transformed RGB vectors and corresponding XYZ vectors.",
+            "inputs": [
+              "RGB vectors pi",
+              "CIEXYZ vectors qi"
+            ],
+            "outputs": [
+              "Color correction matrix M"
+            ],
+            "parameters": [
+              "ELSQ(M) = \u03a3i=1n ||Mpi \u2212 qi||2",
+              "M = QPT(PPT)\u22121"
+            ],
+            "preconditions": [
+              "P and Q contain pi and qi as column vectors, respectively."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Eqs. (2) and (3)",
+                "quote": "Conventional calibration methods find the color correction matrix, M, using least-squares regression",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Eq. (3)",
+                "quote": "M5QPT\u00f0PPT\u00de21;",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "540",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the main step in the calibration is to determine a transformation matrix M mapping data from linear camera RGB to XYZ.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "P2",
+        "name": "Irradiance-independent angle and normalized least-distance calibration",
+        "purpose": "Determine a color correction transform using normalized color-vector directions so that the optimization does not depend on vector magnitudes.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Formulate angle minimization as the sum of angular differences between transformed RGB vectors and corresponding XYZ vectors.",
+            "inputs": [
+              "RGB vectors pi",
+              "CIEXYZ vectors qi"
+            ],
+            "outputs": [
+              "Angle-minimization objective EAM(M)"
+            ],
+            "parameters": [
+              "EAM(M) = \u03a3i=1n cos\u22121((Mpi/||Mpi||) \u00b7 (qi/||qi||))"
+            ],
+            "preconditions": [
+              "The camera response is represented by RGB vectors."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Eq. (4)",
+                "quote": "The first proposal for irradiance-independent camera calibration, which we shall refer to as angle minimization",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Formulate normalized least-distance minimization using the L2 distance between transformed and target vectors projected onto the unit sphere.",
+            "inputs": [
+              "RGB vectors pi",
+              "CIEXYZ vectors qi"
+            ],
+            "outputs": [
+              "Normalized least-distance objective ENLD(M)"
+            ],
+            "parameters": [
+              "ENLD(M) = \u03a3i=1n ||Mpi/||Mpi|| \u2212 qi/||qi||||"
+            ],
+            "preconditions": [
+              "The RGB and XYZ vectors can be normalized."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Eq. (5)",
+                "quote": "A second method, which we refer to as normalized least-distance, minimizes the sum of distances, di, between vectors projected onto the unit sphere",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Numerically minimize either objective using the Nelder\u2013Mead method, initialized with the least-squares solution.",
+            "inputs": [
+              "EAM(M) or ENLD(M)",
+              "Least-squares matrix from Eq. (3)"
+            ],
+            "outputs": [
+              "Unscaled irradiance-independent matrix M"
+            ],
+            "parameters": [
+              "Optimization method: Nelder\u2013Mead",
+              "Implementation: MATLAB fminsearch",
+              "Initialization: least-squares solution given by Eq. (3)"
+            ],
+            "preconditions": [
+              "A least-squares solution is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Irradiance-independent calibration",
+                "quote": "Both these functionals lead to a nonlinear minimization problem that is solved numerically using the Nelder\u2013Mead optimization method",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Rescale the optimized matrix by dividing it by the sum of the entries in its second row multiplied by 100.",
+            "inputs": [
+              "Unscaled matrix M"
+            ],
+            "outputs": [
+              "Scaled color correction matrix"
+            ],
+            "parameters": [
+              "Scaling denominator: sum of entries in the second row multiplied by 100",
+              "Maximum mapped Y: 100"
+            ],
+            "preconditions": [
+              "The optimized matrix has a defined second row sum."
+            ],
+            "evidence": [
+              {
+                "page_printed": "542",
+                "page_pdf": 3,
+                "locator": "Irradiance-independent calibration",
+                "quote": "it is rescaled by dividing it by the sum of the entries in its second row multiplied by 100.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-independent calibration",
+            "quote": "we instead seek to find a color correction matrix M by minimizing a functional that does not depend on the magnitude of the color vectors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "P3",
+        "name": "Normalized CIELAB color-difference calibration",
+        "purpose": "Minimize a perceptual color-difference measure after normalizing camera and target vectors in CIEXYZ space.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Normalize Mpi and qi in CIEXYZ space and map both normalized vectors to CIELAB.",
+            "inputs": [
+              "Transformed camera vector Mpi",
+              "Target vector qi",
+              "CIEXYZ-to-CIELAB mapping"
+            ],
+            "outputs": [
+              "Normalized CIELAB vectors"
+            ],
+            "parameters": [
+              "Reference white point (Xn, Yn, Zn) = (95.5, 100.0, 99.8) for the D65 simulator illuminant"
+            ],
+            "preconditions": [
+              "The reference illuminant is the D65 simulator illuminant."
+            ],
+            "evidence": [
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Eq. (6) and surrounding text",
+                "quote": "For the D65 simulator illuminant that we used, this white point was measured to be (95.5, 100.0, 99.8).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Minimize the CIELAB color difference between normalized transformed camera data and normalized target data.",
+            "inputs": [
+              "Normalized CIELAB camera vectors",
+              "Normalized CIELAB target vectors"
+            ],
+            "outputs": [
+              "Normalized DE calibration matrix M"
+            ],
+            "parameters": [
+              "EDE(M) = \u03a3i=1n DE*ab(Mpi/||Mpi||, qi/||qi||)",
+              "DE = DE00 for the reported experiments"
+            ],
+            "preconditions": [
+              "Vectors are normalized in CIEXYZ space before conversion to the color-difference space."
+            ],
+            "evidence": [
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Eqs. (6) and (7)",
+                "quote": "Thus, Eq. (6) minimizes the DE*ab between the calibrated camera data, Mpi, and the ground-truth data, qi, after they both have been normalized to be unit vectors.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Normalized CIE DE minimization",
+                "quote": "for the purpose of our experiments, we used the CIEDE2000 measure, DE00, wherever DE is used.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized CIE DE minimization",
+            "quote": "We shall refer to this calibration scheme as DE minimization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "P4",
+        "name": "Normalized root-polynomial and normalized root-polynomial DE calibration",
+        "purpose": "Combine root-polynomial regression with irradiance-independent normalization, optionally using a perceptual color-difference metric.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Replace conventional higher-order polynomial terms with root-polynomial terms.",
+            "inputs": [
+              "Camera RGB values R, G, B"
+            ],
+            "outputs": [
+              "Extended camera vector p\u2032i or a\u2032i"
+            ],
+            "parameters": [
+              "Six terms: R, G, B, \u221aRG, \u221aGB, \u221aRB",
+              "Mapping dimension for the reported root-polynomial matrices: 3\u00d76"
+            ],
+            "preconditions": [
+              "Root-polynomial regression is selected."
+            ],
+            "evidence": [
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Normalized root-polynomial regression",
+                "quote": "the nine terms R, G, B, R2; G2; B2; RG; GB; and RB are replaced with the six terms R, G, B",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "545",
+                "page_pdf": 6,
+                "locator": "Experimental matrix dimensions",
+                "quote": "for the remaining cases involving root-polynomial regression, they are 336 matrices",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Minimize normalized least distance using the extended root-polynomial vectors.",
+            "inputs": [
+              "Extended vectors p\u2032i",
+              "CIEXYZ vectors qi"
+            ],
+            "outputs": [
+              "Normalized root-polynomial matrix M"
+            ],
+            "parameters": [
+              "ENRP(M) = \u03a3i=1n ||Mp\u2032i/||Mp\u2032i|| \u2212 qi/||qi||||",
+              "Initial guess: Eq. (3) with P containing p\u2032i as column vectors"
+            ],
+            "preconditions": [
+              "Root-polynomial feature vectors have been constructed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Eq. (8)",
+                "quote": "We shall refer to this method as the normalized root-polynomial regression.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Minimize a selected color-difference measure between normalized root-polynomial camera vectors and normalized target vectors.",
+            "inputs": [
+              "Extended vectors a\u2032i",
+              "CIEXYZ vectors qi",
+              "Color-difference measure DE"
+            ],
+            "outputs": [
+              "Normalized root-polynomial DE matrix M"
+            ],
+            "parameters": [
+              "E(M) = \u03a3i=1n DE(Ma\u2032i/||Ma\u2032i||, qi/||qi||)",
+              "Reported color-difference measure: CIEDE2000, DE00"
+            ],
+            "preconditions": [
+              "The camera vectors are represented by root-polynomial features."
+            ],
+            "evidence": [
+              {
+                "page_printed": "543",
+                "page_pdf": 4,
+                "locator": "Eq. (9)",
+                "quote": "We shall refer to this technique as normalized root-polynomial DE minimization.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized root-polynomial regression",
+            "quote": "Although the root-polynomial method successfully accounts for any overall scaling of the image RGBs, it does not account for the local scalings caused by nonuniform irradiance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "P5",
+        "name": "Captured-image calibration experiment",
+        "purpose": "Evaluate calibration methods using captured images of an X-Rite Digital ColorChecker SG under a D65 simulator with measured irradiance variation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture several RAW-format linear images of the color checker in a light booth and average them to reduce noise.",
+            "inputs": [
+              "X-Rite Digital ColorChecker SG",
+              "Point Grey Research Grasshopper GRAS-20S4C camera",
+              "Macbeth Judge II light booth",
+              "D65 light source simulator"
+            ],
+            "outputs": [
+              "Averaged linear RAW image"
+            ],
+            "parameters": [
+              "Camera: Grasshopper GRAS-20S4C",
+              "Illuminant: D65 light source simulator"
+            ],
+            "preconditions": [
+              "The color checker is inside the Macbeth Judge II light booth."
+            ],
+            "evidence": [
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "Several RAW-format linear images of the color checker are captured and averaged to minimize noise.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Exclude achromatic border patches and remove dark patches whose XYZ product is below the stated threshold.",
+            "inputs": [
+              "96 interior patches",
+              "Computed XYZ coordinates"
+            ],
+            "outputs": [
+              "n = 86 color vectors"
+            ],
+            "parameters": [
+              "Initial interior patches: 96",
+              "Removal condition: X1Y1Z < 25",
+              "Removed patches: 10",
+              "Calibration vectors: n = 86"
+            ],
+            "preconditions": [
+              "Dark-patch XYZ values have been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "Dark patches for which X1Y1Z < 25 were removed from this set",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "Ten patches were removed leaving n586 color vectors",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Measure the illuminant irradiance variation by photographing the gray back wall with the color checker removed and sampling RGB values at the patch locations.",
+            "inputs": [
+              "Gray back wall",
+              "Camera"
+            ],
+            "outputs": [
+              "Background irradiance variation map"
+            ],
+            "parameters": [
+              "Maximum-to-minimum R1G1B ratio: 1.5"
+            ],
+            "preconditions": [
+              "The color checker has been removed from the scene."
+            ],
+            "evidence": [
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "The ratio of maximum to minimum R1G1B across the color checker was 1.5.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Scale each patch RGB value using the measured background irradiance map to create an irradiance-adjusted image representing uniform illumination.",
+            "inputs": [
+              "Nonuniformly illuminated color-checker image",
+              "Background irradiance variation map"
+            ],
+            "outputs": [
+              "Irradiance-adjusted RGB vectors pi"
+            ],
+            "parameters": [
+              "Adjustment target: uniform illumination"
+            ],
+            "preconditions": [
+              "The background irradiance variation map is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "we scaled the \u00f0R; G; B\u00de values of each patch from the image of the color checker to simulate uniform illumination.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compute true tristimulus values using Eq. (1), the measured booth SPD, and previously measured patch reflectance spectra.",
+            "inputs": [
+              "Measured illuminant SPD",
+              "Previously measured patch reflectance spectra",
+              "CIE color matching functions"
+            ],
+            "outputs": [
+              "True tristimulus values qi"
+            ],
+            "parameters": [
+              "SPD instrument: PR-650 SpectraScan Colorimeter"
+            ],
+            "preconditions": [
+              "Patch reflectance spectra have been measured previously."
+            ],
+            "evidence": [
+              {
+                "page_printed": "544",
+                "page_pdf": 5,
+                "locator": "Experiments using captured images",
+                "quote": "The SPD of the light booth illuminant, I\u00f0k\u00de, is measured using a PR-650 SpectraScan Colorimeter.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "we calibrated a Point Grey Research, Inc., Grasshopper GRAS-20S4C model camera using the X-Rite Digital ColorChecker SG.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "P6",
+        "name": "Synthesized-image calibration experiment",
+        "purpose": "Evaluate calibration methods under controlled synthetic irradiance variation using measured illuminant SPD and camera spectral sensitivity curves.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Synthesize RGB values for the 96 interior color-checker patches under uniform lighting using the camera spectral sensitivity curves.",
+            "inputs": [
+              "Measured D65-source SPD",
+              "Camera spectral sensitivity curves",
+              "ColorChecker patch reflectances"
+            ],
+            "outputs": [
+              "Uniform-lighting RGB vectors pi"
+            ],
+            "parameters": [
+              "Interior patches: 96",
+              "Excluded dark patches: 10",
+              "Remaining vectors: n = 86"
+            ],
+            "preconditions": [
+              "The D65-source SPD and camera spectral sensitivity curves have been measured."
+            ],
+            "evidence": [
+              {
+                "page_printed": "546",
+                "page_pdf": 7,
+                "locator": "Experiments using synthesized images",
+                "quote": "we synthesized the RGB values of the 96 interior patches of the X-Rite Digital ColorChecker SG under uniform lighting",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Introduce synthetic irradiance variation by scaling each patch RGB vector by ai to obtain p\u0303i = ai pi.",
+            "inputs": [
+              "Uniform-lighting RGB vectors pi",
+              "Synthetic scale factors ai"
+            ],
+            "outputs": [
+              "Nonuniform-lighting RGB vectors p\u0303i"
+            ],
+            "parameters": [
+              "Maximum scale-factor ratio: max{ai} = 2.5",
+              "Irradiance-gradient ratio: 2.5"
+            ],
+            "preconditions": [
+              "Uniform-lighting RGB vectors are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "546",
+                "page_pdf": 7,
+                "locator": "Experiments using synthesized images",
+                "quote": "scaling the RGB values of the ith patch by ai to obtain ~pi5aipi.",
+                "quote_kind": "equation"
+              },
+              {
+                "page_printed": "546",
+                "page_pdf": 7,
+                "locator": "Experiments using synthesized images",
+                "quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5 5 max faig.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute matrices from the uniform-lighting and nonuniform-lighting synthetic RGB sets and compare them using relative Frobenius-norm difference.",
+            "inputs": [
+              "Matrices M and M\u0303",
+              "Uniform and nonuniform synthetic RGB vectors"
+            ],
+            "outputs": [
+              "Relative matrix difference"
+            ],
+            "parameters": [
+              "Relative difference = ||M \u2212 M\u0303||F / ||M||F"
+            ],
+            "preconditions": [
+              "Both calibration matrices have been computed."
+            ],
+            "evidence": [
+              {
+                "page_printed": "545",
+                "page_pdf": 6,
+                "locator": "Eq. (10)",
+                "quote": "relative difference5 jjM2 ~MjjF=jjMjjF",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "The set of \u201ctrue\u201d tristimulus values of the color patches, fqign i51, is the same as in the previous section.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "CIEXYZ integration lower wavelength",
+        "value": "380",
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "CIEXYZ integration upper wavelength",
+        "value": "780",
+        "unit": "nm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "D65 simulator reference white point",
+        "value": "(95.5, 100.0, 99.8)",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "illuminant",
+            "operator": "==",
+            "value": "D65 simulator",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "For the D65 simulator illuminant that we used, this white point was measured to be (95.5, 100.0, 99.8).",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized CIE DE minimization",
+            "quote": "For the D65 simulator illuminant that we used, this white point was measured to be (95.5, 100.0, 99.8).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Maximum mapped Y after matrix rescaling",
+        "value": "100",
+        "unit": null,
+        "range": null,
+        "kind": "default",
+        "applies_when": [],
+        "rationale_quote": "In this way, the maximum Y that can be obtained from the RGB7!XYZ mapping is 100.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-independent calibration",
+            "quote": "the maximum Y that can be obtained from the RGB7!XYZ mapping is 100.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Captured experiment interior patches",
+        "value": 96,
+        "unit": "patches",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The achromatic patches around the border are excluded, leaving 96 interior patches.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "The achromatic patches around the border are excluded, leaving 96 interior patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Captured experiment dark-patch exclusion threshold",
+        "value": "25",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Dark patches for which X1Y1Z < 25 were removed from this set",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "Dark patches for which X1Y1Z < 25 were removed from this set",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Captured experiment retained vectors",
+        "value": 86,
+        "unit": "color vectors",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "Ten patches were removed leaving n586 color vectors",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "Ten patches were removed leaving n586 color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Captured irradiance maximum-to-minimum ratio",
+        "value": "1.5",
+        "unit": null,
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The ratio of maximum to minimum R1G1B across the color checker was 1.5.",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "The ratio of maximum to minimum R1G1B across the color checker was 1.5.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic experiment patch count",
+        "value": 96,
+        "unit": "interior patches",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthesized images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "we synthesized the RGB values of the 96 interior patches",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "we synthesized the RGB values of the 96 interior patches of the X-Rite Digital ColorChecker SG under uniform lighting",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic experiment retained vectors",
+        "value": 86,
+        "unit": "color vectors",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthesized images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The remaining set of n586 color vectors",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "The remaining set of n586 color vectors, fpign i51, form the ground-truth RGB values",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Synthetic irradiance-gradient ratio",
+        "value": "2.5",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthesized images",
+            "free_text": null
+          }
+        ],
+        "rationale_quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.1400",
+        "unit": null,
+        "condition": "Least-squares calibration; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Least squares row",
+            "quote": "Least squares\n0.1400",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0799",
+        "unit": null,
+        "condition": "DE00 minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, DE00 minimization row",
+            "quote": "DE00 minimization\n0.0799",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.4357",
+        "unit": null,
+        "condition": "Root-polynomial calibration; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Root-polynomial row",
+            "quote": "Root-polynomial\n0.4357",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.4378",
+        "unit": null,
+        "condition": "Root-polynomial DE00 minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial DE00 minimization\n0.4378",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Angle minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Angle minimization row",
+            "quote": "Angle minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized least-distance minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized least distance row",
+            "quote": "Normalized least distance\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized DE00 minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized root-polynomial calibration; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized root-polynomial DE00 minimization; captured-image experiment; raw nonuniform image versus irradiance-adjusted image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "Irradiance-adjusted transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 mean",
+        "value": "3.46",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Least squares row",
+            "quote": "Least squares\n3.46\n2.70\n16.77",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 median",
+        "value": "2.70",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Least squares row",
+            "quote": "Least squares\n3.46\n2.70\n16.77",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 maximum",
+        "value": "16.77",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Least squares row",
+            "quote": "Least squares\n3.46\n2.70\n16.77",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.88; 2.54; 9.44",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, DE00 minimization row",
+            "quote": "DE00 minimization\n2.88\n2.54\n9.44",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.47; 2.05; 8.78",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Root-polynomial row",
+            "quote": "Root-polynomial\n2.47\n2.05\n8.78",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.55; 2.28; 8.12",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial\n2.55\n2.28\n8.12\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.80; 2.29; 9.44",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Angle minimization row",
+            "quote": "Angle minimization\n2.80\n2.29\n9.44",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.78; 2.31; 9.45",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Normalized least distance row",
+            "quote": "Normalized least distance\n2.78\n2.31\n9.45",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.90; 2.42; 8.89",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n2.90\n2.42\n8.89",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.42; 3.05; 12.43",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n3.42\n3.05\n12.43",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.36; 3.03; 10.16",
+        "unit": "DE00",
+        "condition": "Calibration matrices calculated using the raw image with irradiance gradient; evaluated against the ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table II, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial\n3.36\n3.03\n10.16\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.03; 2.45; 11.43",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Least squares row",
+            "quote": "Least squares\n3.03\n2.45\n11.43",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.69; 2.18; 9.33",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, DE00 minimization row",
+            "quote": "DE00 minimization\n2.69\n2.18\n9.33",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.24; 1.78; 7.85",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Root-polynomial row",
+            "quote": "Root-polynomial\n2.24\n1.78\n7.85",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.10; 1.53; 8.06",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial DE00\n2.10\n1.53\n8.06\nminimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.80; 2.29; 9.44",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Angle minimization row",
+            "quote": "Angle minimization\n2.80\n2.29\n9.44",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.78; 2.31; 9.45",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Normalized least distance row",
+            "quote": "Normalized least distance\n2.78\n2.31\n9.45",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.90; 2.42; 8.89",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n2.90\n2.42\n8.89",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.42; 3.05; 12.43",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n3.42\n3.05\n12.43",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.36; 3.03; 10.16",
+        "unit": "DE00",
+        "condition": "Calibration on the ground-truth irradiance-adjusted image and testing on the same image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table III, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial\n3.36\n3.03\n10.16\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.2611",
+        "unit": null,
+        "condition": "Least-squares calibration; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Least squares row",
+            "quote": "Least squares\n0.2611",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.3494",
+        "unit": null,
+        "condition": "DE00 minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, DE00 minimization row",
+            "quote": "DE00 minimization\n0.3494",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.7813",
+        "unit": null,
+        "condition": "Root-polynomial calibration; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Root-polynomial row",
+            "quote": "Root-polynomial\n0.7813",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.7463",
+        "unit": null,
+        "condition": "Root-polynomial DE00 minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial DE00 minimization\n0.7463",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Angle minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Angle minimization row",
+            "quote": "Angle minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized least-distance minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Normalized least distance row",
+            "quote": "Normalized least distance\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized DE00 minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized root-polynomial calibration; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Relative Frobenius matrix difference",
+        "value": "0.0000",
+        "unit": null,
+        "condition": "Normalized root-polynomial DE00 minimization; synthesized nonuniform image versus adjusted synthetic image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "Adjusted synthetic transform",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "4.93; 5.06; 9.87",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Least squares row",
+            "quote": "Least squares\n4.93\n5.06\n9.87",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "6.50; 6.92; 10.15",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, DE00 minimization row",
+            "quote": "DE00 minimization\n6.50\n6.92\n10.15",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "5.11; 5.44; 7.95",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Root-polynomial row",
+            "quote": "Root-polynomial\n5.11\n5.44\n7.95",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "6.85; 7.69; 11.22",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial DE00 minimization\n6.85\n7.69\n11.22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.22; 2.90; 7.58",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Angle minimization row",
+            "quote": "Angle minimization\n3.22\n2.90\n7.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.22; 2.90; 7.58",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Normalized least distance row",
+            "quote": "Normalized least distance\n3.22\n2.90\n7.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.14; 2.76; 8.17",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n3.14\n2.76\n8.17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.36; 3.05; 8.78",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n3.36\n3.05\n8.78",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.93; 2.61; 7.53",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized nonuniformly lit image; tested on synthesized ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial\n2.93\n2.61\n7.53\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.98; 2.62; 7.20",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Least squares row",
+            "quote": "Least squares\n2.98\n2.62\n7.20",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.65; 2.10; 7.18",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, DE00 minimization row",
+            "quote": "DE00 minimization\n2.65\n2.10\n7.18",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.37; 1.99; 6.22",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Root-polynomial row",
+            "quote": "Root-polynomial\n2.37\n1.99\n6.22",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.17; 1.63; 6.20",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Root-polynomial DE00 minimization row",
+            "quote": "Root-polynomial DE00 minimization\n2.17\n1.63\n6.20",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.22; 2.90; 7.58",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Angle minimization row",
+            "quote": "Angle minimization\n3.22\n2.90\n7.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.22; 2.90; 7.58",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Normalized least distance row",
+            "quote": "Normalized least distance\n3.22\n2.90\n7.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.14; 2.76; 8.17",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n3.14\n2.76\n8.17",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "3.36; 3.05; 8.78",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n3.36\n3.05\n8.78",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DE00 statistics (mean; median; maximum)",
+        "value": "2.93; 2.61; 7.53",
+        "unit": "DE00",
+        "condition": "Calibration based on synthesized uniformly lit image; tested on the same ground-truth image",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": "None stated",
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table VI, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial\n2.93\n2.61\n7.53\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Usable color vectors",
+        "value": "n=86",
+        "unit": null,
+        "condition": "Captured-image experiment; 96 interior patches after excluding 10 dark patches",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "Ten patches were removed leaving n586 color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Maximum-to-minimum RGB ratio",
+        "value": "1.5",
+        "unit": null,
+        "condition": "Captured color checker under nonuniform light-booth illumination",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; captured images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments using captured images",
+            "quote": "The ratio of maximum to minimum R1G1B across the color checker was 1.5.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Usable synthetic color vectors",
+        "value": "n=86",
+        "unit": null,
+        "condition": "Synthetic-image experiment; 96 interior patches after excluding the same 10 dark patches",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "The remaining set of n586 color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Maximum-to-minimum synthesized irradiance ratio",
+        "value": "2.5 = max {a_i}",
+        "unit": null,
+        "condition": "Synthesized nonuniform irradiance variation across the color checker",
+        "dataset_ref": "X-Rite Digital ColorChecker SG; synthesized images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 86,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments using synthesized images",
+            "quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5 5 max faig.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Irradiance-dependent calibration methods",
+        "method_b": "Irradiance-independent calibration methods",
+        "metric": "Relative Frobenius matrix difference",
+        "outcome": "The first four methods had nonzero differences in Table I, whereas the last five methods had 0.0000.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I and accompanying text",
+            "quote": "the zeros in the last five rows of the table indicate that the irradiance-independent calibration methods are completely unaffected",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Traditional calibration methods",
+        "method_b": "Proposed irradiance-independent methods",
+        "metric": "DE00 calibration error",
+        "outcome": "The text states that errors increase for traditional methods when an irradiance gradient is present, while proposed-method errors are the same in both cases.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Discussion of Tables II and III",
+            "quote": "errors increase for the traditional methods when the irradiance gradient is present.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Irradiance-dependent methods",
+        "method_b": "Irradiance-independent methods",
+        "metric": "DE00 calibration error under perfectly uniform irradiance",
+        "outcome": "The text states that irradiance-dependent methods can result in a more accurate calibration when the irradiance is small or nonexistent.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Discussion of Tables II and III",
+            "quote": "when the irradiance gradient is small or nonexistent, the irradiance-dependent methods can result in a more accurate calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Normalized root-polynomial DE00 minimization",
+        "method_b": "Other methods",
+        "metric": "Mean CIEDE2000 error under nonuniform calibration scenes",
+        "outcome": "The abstract states that the combined technique provided the mapping with least average error.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "541",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "this combined technique provided the mapping with least average error as measured by CIEDE2000 color difference formula",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Angle minimization",
+        "method_b": "Normalized least-distance minimization",
+        "metric": "DE00 statistics in synthesized nonuniform and uniform experiments",
+        "outcome": "Both methods had identical values in Tables V and VI: mean 3.22, median 2.90, maximum 7.58.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Tables V and VI",
+            "quote": "Angle minimization\n3.22\n2.90\n7.58",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The abstract states that the combined technique had the least average CIEDE2000 error under nonuniformly lit calibration scenes, but Table II reports a lower mean for Root-polynomial (2.47) than for Normalized root-polynomial DE00 minimization (3.36).",
+        "evidence_a": {
+          "page_printed": "541",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "this combined technique provided the mapping with least average error as measured by CIEDE2000 color difference formula",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "545",
+          "page_pdf": 6,
+          "locator": "Table II, Root-polynomial and Normalized root-polynomial DE00 minimization rows",
+          "quote": "Root-polynomial\n2.47\n2.05\n8.78",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera response is assumed to be a linear function of scene luminance.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "540",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Assuming that the camera response is a linear function of scene luminance",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The relative spectral power distribution of the illumination is assumed to remain constant across the color checker, while irradiance may vary.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "540",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "require only that the relative spectral power distribution of the illumination be constant across the color checker, while its irradiance may vary",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The conventional computation of patch XYZ coordinates assumes constant illuminant irradiance across the calibration target.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "we are implicitly assuming that the illuminant irradiance is constant across the calibration target.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The tristimulus integration limits are taken to be 380 and 780 nm.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "where kmin and kmax are taken to be 380 and 780 nm, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The L2 norm is assumed unless otherwise stated.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Footnote to Equation (2)",
+            "quote": "Unless otherwise stated, the L2 norm is assumed here.",
+            "quote_kind": "footnote"
+          }
+        ]
+      },
+      {
+        "statement": "The normalized methods compare camera and target color vectors after projection onto unit vectors.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "both these measures do not depend on the vector magnitudes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For CIELAB conversion, the reference white point is set to the XYZ coordinates of the illuminant; for the D65 simulator it was measured as (95.5, 100.0, 99.8).",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized CIE DE Minimization",
+            "quote": "For the D65 simulator illuminant that we used, this white point was measured to be (95.5, 100.0, 99.8).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The captured-image experiment averages several RAW-format linear images and averages RGB values across each patch to reduce noise.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "Several RAW-format linear images of the color checker are captured and averaged to minimize noise.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "The RGB values across each patch are averaged to reduce noise",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The captured-image experiment retains 96 interior patches after excluding the achromatic border, removes dark patches for which X1Y1Z < 25, and leaves n=86 color vectors.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "The achromatic patches around the border are excluded, leaving 96 interior patches.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "dark patches for which X1Y1Z < 25 were removed from this set",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "544",
+            "page_pdf": 5,
+            "locator": "Experiments Using Captured Images",
+            "quote": "Ten patches were removed leaving n586 color vectors",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The synthetic experiment introduces irradiance variation by scaling each patch RGB vector by ai; the largest-to-smallest intensity ratio is 2.5.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments Using Synthesized Images",
+            "quote": "we deliberately introduced some variations in the original synthesized camera output by scaling the RGB values of the ith patch by ai",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Experiments Using Synthesized Images",
+            "quote": "The ratio of the largest intensity value (top-right corner) to the smallest (bottom-left corner) is 2.5",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Per-patch nonzero RGB scaling",
+        "behavior": "For an arbitrary nonzero scaling ai of patch RGB vector pi, normalization leaves the transformed vector direction unchanged.",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Equation (11) discussion",
+            "quote": "for any arbitrary non-zero scaling, ai, of the RGB pi of the ith color patch, that is, if ~pi5aipi, we have",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Irradiance-gradient invariance of the generalized normalized objective",
+        "behavior": "The generalized minimization problems using irradiance-scaled and unscaled RGB vectors are equivalent, with E(M\u0303)=E(M).",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Discussion following Equation (12)",
+            "quote": "the generalized minimization problems for M and ~M as given by Eq. (7) become equivalent:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Irradiance-gradient invariance of the estimated matrix",
+        "behavior": "The irradiance-independent methods determine the same color correction matrix with or without irradiance nonuniformity.",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Discussion following Equation (12)",
+            "quote": "the irradiance-independent methods determine the same color correction matrix, that is, M5 ~M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Overall transform magnitude for angle and normalized least-distance objectives",
+        "behavior": "An overall scaling of M does not alter EAM(M) or ENLD(M); the optimized matrix has arbitrary magnitude before rescaling.",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "an overall scaling of the transform will not alter the value of EAM\u00f0M\u00de or ENLD\u00f0M\u00de.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Overall image RGB scaling for root-polynomial regression",
+        "behavior": "Root-polynomial regression accounts for overall image RGB scaling but not local scaling caused by nonuniform irradiance.",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized Root-Polynomial Regression",
+            "quote": "Although the root-polynomial method successfully accounts for any overall scaling of the image RGBs, it does not account for the local scalings caused by nonuniform irradiance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Calibration accuracy under irradiance variation",
+        "behavior": "The authors state that the proposed irradiance-independent methods deliver the same calibration accuracy whether or not irradiance varies.",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Discussion and Conclusion",
+            "quote": "these methods deliver precisely the same calibration accuracy whether or not the irradiance varies.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Root-polynomial regression is used without normalized irradiance-independent calibration.",
+        "effect": "The method does not account for local scalings caused by nonuniform irradiance.",
+        "detection_signal": "Nonuniform irradiance across the scene or calibration target.",
+        "mitigation": "Combine root-polynomial regression with the irradiance-independent calibration method.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized Root-Polynomial Regression",
+            "quote": "it does not account for the local scalings caused by nonuniform irradiance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Irradiance-dependent methods are used when an irradiance gradient is present across the calibration target.",
+        "effect": "Errors increase for traditional methods when the irradiance gradient is present.",
+        "detection_signal": "A spatial irradiance gradient across the calibration target.",
+        "mitigation": "Use irradiance-independent calibration methods.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Discussion of Tables II and III",
+            "quote": "errors increase for the traditional methods when the irradiance gradient is present.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Irradiance-independent methods are used when irradiance is perfectly spatially constant.",
+        "effect": "They can be slightly less accurate than traditional methods because they discard relative irradiance information.",
+        "detection_signal": "The illuminant irradiance is perfectly uniform.",
+        "mitigation": "Traditional methods may be preferable if irradiance is easily controlled.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Discussion and Conclusion",
+            "quote": "The proposed irradiance-independent calibration methods were found to be only slightly less accurate than traditional methods in situations where the irradiance can be controlled to be perfectly spatially constant.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The irradiance-independent angular or normalized objectives are minimized before scale normalization.",
+        "effect": "The transformation matrix has arbitrary overall magnitude.",
+        "detection_signal": "The objective value is unchanged under overall scaling of M.",
+        "mitigation": "Rescale the matrix using the sum of the entries in its second row multiplied by 100.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "the resulting transformation matrix M is of arbitrary magnitude.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Reference patch XYZ coordinates are computed using one illuminant measurement while actual irradiance varies across the target.",
+        "effect": "The true XYZ values do not correctly model the captured scene, producing an incorrect color correction mapping and inaccurate color imaging.",
+        "detection_signal": "Unknown irradiance variation across the calibration target.",
+        "mitigation": "Measure or account for irradiance variation, or use irradiance-independent calibration.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "541",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "If the amount of variation in the irradiance is unknown, then the true XYZ values will not correctly model the scene as captured by the camera",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "The color correction matrix M maps camera RGB data to XYZ.",
+        "conditions": [],
+        "payload": {
+          "value": "M : RGB 7! XYZ",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "540",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "a color correction matrix, a mapping M : RGB 7! XYZ, is computed that maps the camera\u2019s response from RGB space to XYZ.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "map(camera_RGB, M) -> XYZ"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The normalized color-difference objective is invariant to arbitrary nonzero per-patch RGB scaling.",
+        "conditions": [
+          {
+            "variable": "a_i",
+            "operator": "!=",
+            "value": 0,
+            "free_text": "per-patch RGB scaling factor"
+          }
+        ],
+        "payload": {
+          "value": "E(M\u0303)=E(M)",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Discussion following Equation (12)",
+            "quote": "the generalized minimization problems for M and ~M as given by Eq. (7) become equivalent:",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if a_i != 0 then normalized_objective(a_i*p_i) == normalized_objective(p_i)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "Angle minimization and normalized least-distance objectives do not depend on vector magnitudes.",
+        "conditions": [],
+        "payload": {
+          "value": "magnitude-independent",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "both these measures do not depend on the vector magnitudes.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "objective(normalized_vectors) independent_of vector_magnitude"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "The normalized methods produce the same color correction matrix when evaluated using irradiance-scaled or unscaled RGB vectors.",
+        "conditions": [
+          {
+            "variable": "a_i",
+            "operator": "!=",
+            "value": 0,
+            "free_text": "arbitrary per-patch scale factors"
+          }
+        ],
+        "payload": {
+          "value": "M= M\u0303",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Discussion following Equation (12)",
+            "quote": "the irradiance-independent methods determine the same color correction matrix, that is, M5 ~M",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "calibrate(normalized, p_i) == calibrate(normalized, a_i*p_i)"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "In the captured-image experiment, the relative Frobenius matrix difference was 0.0000 for angle minimization.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": "raw nonuniform image versus irradiance-adjusted image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Angle minimization row",
+            "quote": "Angle minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "relative_frobenius_difference(angle_minimization) == 0.0000"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "In the captured-image experiment, the relative Frobenius matrix difference was 0.0000 for normalized least-distance minimization.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": "raw nonuniform image versus irradiance-adjusted image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized least distance row",
+            "quote": "Normalized least distance\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "relative_frobenius_difference(normalized_least_distance) == 0.0000"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "empirical_result",
+        "statement": "In the captured-image experiment, the relative Frobenius matrix difference was 0.0000 for normalized DE00 minimization.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": "raw nonuniform image versus irradiance-adjusted image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized DE00 minimization row",
+            "quote": "Normalized DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "relative_frobenius_difference(normalized_DE00) == 0.0000"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "empirical_result",
+        "statement": "In the captured-image experiment, the relative Frobenius matrix difference was 0.0000 for normalized root-polynomial calibration.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": "raw nonuniform image versus irradiance-adjusted image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized root-polynomial row",
+            "quote": "Normalized root-polynomial\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "relative_frobenius_difference(normalized_root_polynomial) == 0.0000"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "empirical_result",
+        "statement": "In the captured-image experiment, the relative Frobenius matrix difference was 0.0000 for normalized root-polynomial DE00 minimization.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "captured images",
+            "free_text": "raw nonuniform image versus irradiance-adjusted image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "545",
+            "page_pdf": 6,
+            "locator": "Table I, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial DE00 minimization\n0.0000",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "relative_frobenius_difference(normalized_root_polynomial_DE00) == 0.0000"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "empirical_result",
+        "statement": "In the synthesized-image experiment, the relative Frobenius matrix difference was 0.0000 for all five irradiance-independent methods.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthesized images",
+            "free_text": "synthesized nonuniform image versus adjusted synthetic image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "usable synthetic color vectors"
+          }
+        ],
+        "payload": {
+          "value": "0.0000",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "546",
+            "page_pdf": 7,
+            "locator": "Table IV, irradiance-independent method rows",
+            "quote": "Zero indicates that M5 ~M, as is expected for irradiance-independent calibration.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "for method in irradiance_independent_methods: relative_frobenius_difference(method) == 0.0000"
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "empirical_result",
+        "statement": "For synthesized nonuniform lighting, normalized root-polynomial DE00 minimization produced mean, median, and maximum CIEDE2000 differences of 2.93, 2.61, and 7.53.",
+        "conditions": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "synthesized images",
+            "free_text": "calibration based on synthesized nonuniformly lit image and tested on the synthesized ground-truth image"
+          },
+          {
+            "variable": "n",
+            "operator": "==",
+            "value": 86,
+            "free_text": "color vectors"
+          }
+        ],
+        "payload": {
+          "value": "2.93; 2.61; 7.53",
+          "unit": "DE00",
+          "comparator": "mean; median; maximum"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Table V, Normalized root-polynomial DE00 minimization row",
+            "quote": "Normalized root-polynomial\n2.93\n2.61\n7.53\nDE00 minimization",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "DE00_stats(normalized_root_polynomial_DE00, synthesized_nonuniform) == (2.93, 2.61, 7.53)"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "recommendation",
+        "statement": "For perfectly uniform irradiance, traditional methods may be preferable.",
+        "conditions": [
+          {
+            "variable": "irradiance",
+            "operator": "==",
+            "value": "uniform",
+            "free_text": "perfectly spatially constant"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "547",
+            "page_pdf": 8,
+            "locator": "Discussion and Conclusion",
+            "quote": "If the irradiance is easily controlled then it may be preferable to use traditional methods.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "if irradiance == uniform then traditional_methods_may_be_preferable"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "procedure_hint",
+        "statement": "The optimized irradiance-independent matrix is rescaled by dividing it by the sum of the entries in its second row multiplied by 100, so the maximum mapped Y is 100.",
+        "conditions": [],
+        "payload": {
+          "value": 100,
+          "unit": null,
+          "comparator": "maximum mapped Y"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "it is rescaled by dividing it by the sum of the entries in its second row multiplied by 100.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "542",
+            "page_pdf": 3,
+            "locator": "Irradiance-Independent Calibration",
+            "quote": "the maximum Y that can be obtained from the RGB7!XYZ mapping is 100.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "M_scaled = M / (100 * sum(second_row(M)))"
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "definition",
+        "statement": "The CIELAB normalized DE objective normalizes M p_i and q_i in CIEXYZ space before mapping them to CIELAB.",
+        "conditions": [],
+        "payload": {
+          "value": "CIEXYZ normalization before CIELAB conversion",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Equation (6) and surrounding text",
+            "quote": "the vectors Mpi and qi are normalized in CIEXYZ space first and then mapped to CIELAB.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "DE(normalize_CIEXYZ(M*p_i), normalize_CIEXYZ(q_i))"
+      },
+      {
+        "claim_key": "C-015",
+        "claim_type": "definition",
+        "statement": "The reported root-polynomial feature vector contains the six terms R, G, B, \u221aRG, \u221aGB, and \u221aRB.",
+        "conditions": [
+          {
+            "variable": "regression",
+            "operator": "==",
+            "value": "root-polynomial",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "R, G, B, \u221aRG, \u221aGB, \u221aRB",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "543",
+            "page_pdf": 4,
+            "locator": "Normalized Root-Polynomial Regression",
+            "quote": "the six terms R, G, B,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "features(R,G,B) = (R,G,B,sqrt(RG),sqrt(GB),sqrt(RB))"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": "VAR-000002",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim defines the RGB-to-XYZ color correction mapping, which is a calibration modality rather than an app state variable, so only a weak reference to the workflow mode is possible.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No vocabulary id in the list represents per-patch RGB scaling invariance of a normalized objective.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id covers objective magnitude-independence.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id covers equality of calibrated matrices under irradiance scaling.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": "VAR-000018",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a Frobenius difference on n=86 vectors, which relates only loosely to the detected patch count variable.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": "VAR-000041",
+        "relation": "diagnostic_reference",
+        "rationale": "The captured-image experiment involves a nonuniform irradiance condition related to capture saturation context only loosely.",
+        "confidence": 0.05
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id matches a Frobenius matrix difference metric.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id matches a Frobenius matrix difference metric.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id matches a Frobenius matrix difference metric.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id matches a Frobenius matrix difference metric.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id matches a Frobenius matrix difference metric for irradiance-independent methods.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-011",
+        "target_id": "VAR-000051",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports synthesized DE00 statistics including a maximum, and VAR-000051 is a 95th percentile DE00 metric, so the match is only partial and the reported statistic is a different one.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-011",
+        "target_id": "VAR-000043",
+        "relation": "diagnostic_reference",
+        "rationale": "The claim reports a mean DE00 under calibration on a nonuniform synthesized image, which is a related but distinct quantity from the cross-validated mean in VAR-000043.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": "VAR-000002",
+        "relation": "motivates",
+        "rationale": "The recommendation about traditional methods under controlled irradiance bears on which calibration pipeline modality is selected.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id covers the matrix rescaling denominator or the maximum mapped Y value.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id covers the CIEXYZ normalization step before CIELAB conversion.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-015",
+        "target_id": null,
+        "relation": "supports",
+        "rationale": "No closed vocabulary id covers root-polynomial feature construction.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-011"
+        ],
+        "rule_sketch": "Not drafted: the claim reports a result, not a numeric threshold with explicit conditions.",
+        "scope": "Not applicable",
+        "notes": "No threshold rule supported by the record."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "irradiance_gradient_ratio",
+        "kind": "variable",
+        "unit": "ratio",
+        "rationale": "The source reports max-to-min irradiance ratios (1.5 captured, 2.5 synthesized) that the closed list does not capture."
+      },
+      {
+        "name": "relative_frobenius_matrix_difference",
+        "kind": "metric",
+        "unit": "ratio",
+        "rationale": "Table I and IV report this matrix-difference metric, which has no closed vocabulary entry."
+      },
+      {
+        "name": "illuminant_white_point_XYZ",
+        "kind": "variable",
+        "unit": "XYZ",
+        "rationale": "The source defines a reference white point (95.5, 100.0, 99.8) for the D65 simulator, which is absent from the list."
+      },
+      {
+        "name": "relative_patch_rgb_scale_factor",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The synthetic irradiance variation is produced by per-patch scale factors a_i, which the closed list does not represent."
+      },
+      {
+        "name": "root_polynomial_feature_dimension",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source reports 3x6 root-polynomial matrices, which the closed list does not represent."
+      }
+    ],
+    "operational_summary": "SRC-000006 is a journal article proposing irradiance-independent color correction matrix calibration (angle minimization, normalized least-distance, normalized CIEDE2000 minimization, and root-polynomial variants) for camera RGB-to-XYZ mapping. The record reports captured-image (n=86) and synthesized-image experiments. Under the captured nonuniform setup, irradiance-independent methods show a relative Frobenius difference of 0.0000 while least-squares shows 0.1400. Under synthesized nonuniform lighting, normalized root-polynomial DE00 minimization yields mean/median/maximum DE00 of 2.93/2.61/7.53. The authors state that traditional methods may be preferable when irradiance is controlled to be perfectly uniform. The record contains an internal inconsistency: the abstract claims the combined technique gave the least average error, while Table II lists a lower mean for root-polynomial (2.47 versus 3.36). The closed vocabulary has no direct id for most reported metrics, so links are largely null or weak."
+  }
+}

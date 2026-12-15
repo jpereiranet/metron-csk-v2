@@ -1,0 +1,1983 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000022",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "There is a need for a workflow that generates color and luminance calibrated high dynamic range (HDR) images of daylit scenes with minimized uncertainties and artifacts.",
+      "evidence": [
+        {
+          "page_printed": "printed p.2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "This paper presents a new workflow for the generation of color and luminance calibrated high dynamic range (HDR) images.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Adjustments to the HDR pipeline and additional calibration steps (saturation point, shutter speed correction, merging to account for blooming and photon noise, demosaicing after merging, and calibrated color transform) will lead to more consistent and robust results across broad-spectrum lighting.",
+      "evidence": [
+        {
+          "page_printed": "printed p.2",
+          "page_pdf": 2,
+          "locator": "Abstract",
+          "quote": "These adjustments include: correctly setting the saturation point according to the raw sensor values, using a pre-calibrated shutter speed correction, merging to account for sensor-blooming and photon noise, demosaicing after merging to preserve details and avoid artifacts, and applying a calibrated color transform.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "daylit scenes and outdoor hemisphere fisheye environment maps",
+      "use of consumer digital cameras (manual control) for photometric and colorimetric HDR capture",
+      "scenarios where direct sun may be in the field of view"
+    ],
+    "scope_out": [
+      "laboratory-only light sources or non-daylit indoor-only scenes",
+      "methods that do not produce color and luminance calibrated outputs",
+      "neural-network-only flare removal that does not preserve absolute luminance"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon 70D camera",
+          "details": "APS-C sensor camera used for all captures in the study.",
+          "evidence": [
+            {
+              "page_printed": "printed p.6",
+              "page_pdf": 6,
+              "locator": "Capture (section 2.1)",
+              "quote": "The results in this paper were all captured with a Canon 70D, which has a APS-C sensor, mounted with a sigma 4.5 mm circular fisheye.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "sigma 4.5 mm circular fisheye lens",
+          "details": "Lens mounted on the Canon 70D to capture 180-degree fisheye environment maps.",
+          "evidence": [
+            {
+              "page_printed": "printed p.6",
+              "page_pdf": 6,
+              "locator": "Capture (section 2.1)",
+              "quote": "mounted with a sigma 4.5 mm circular fisheye.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Kodak Wratten 2 ND-3 filter",
+          "details": "Neutral density filter used to capture extremely bright sources (sun) at fastest shutter speeds.",
+          "evidence": [
+            {
+              "page_printed": "printed p.6",
+              "page_pdf": 6,
+              "locator": "Capture (section 2.1)",
+              "quote": "Using a Kodak Wratten 2 ND-3 filter, an image captured at 1/8000, IS0 100 and F-22 can record values up to 2.6 billion cd/m2",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "camera-mounted shadowband (prototype)",
+          "details": "2 mm ring/band that rotates about near-parallax point to block direct sun; used to capture vertical and horizontal shaded HDR sequences plus an ND-filtered sun image for merging.",
+          "evidence": [
+            {
+              "page_printed": "printed p.14",
+              "page_pdf": 14,
+              "locator": "Shadowband Merging (section 4.3)",
+              "quote": "By mounting a physical shadowband (a 2 mm ring that can rotate with two degrees of freedom about the lens\u2019s near parallax point), the direct sun can be blocked from entering the aperture of the lens",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.14",
+              "page_pdf": 14,
+              "locator": "Shadowband Merging (figure/process)",
+              "quote": "three separate HDR sequences are captured and merged. A sequence to image the direct sun is taken by attaching a small piece of ND filter to the band",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "LMK Color 6 (manufacturer-calibrated imaging color measuring device)",
+          "details": "Reference imaging colorimeter used to capture XYZ reference from X-rite color checker under direct sun for color transform optimization.",
+          "evidence": [
+            {
+              "page_printed": "printed p.12",
+              "page_pdf": 12,
+              "locator": "Color Transform (section 4.1)",
+              "quote": "The camera was calibrated using a manufacturer calibrated imaging color measuring device (LMK Color 6) as a reference",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Konica Minolta CL-200A Chroma Meter",
+          "details": "Handheld chroma/illuminance meter used to capture illuminance and chromaticity after each sequence (KMa); used as baseline reference.",
+          "evidence": [
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "a handheld Konica Minolta CL-200A Chroma Meter was used to capture illuminance and chromaticity of light arriving at the camera after each sequence (KMa) by holding the meter just in front of the lens.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "LMT pocket lux 2 illuminance meter",
+          "details": "Illuminance meter mounted to camera plane used to record illuminance before and after sequences (LMTb, LMTa) for consistency checks.",
+          "evidence": [
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "for the remaining 146 images an LMT pocket lux 2 illuminance meter mounted to the camera in the same plane as the lens was used to record illuminance before (LMTb) and after each sequence (LMTa)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Delta-T Devices SPN-1 pyranometer (Pyra)",
+          "details": "Pyranometer data from Meteoswiss IDAWEB used to derive solar luminance for comparison (global and diffuse 10 min averages).",
+          "evidence": [
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "10 min global and diffuse pyranometer data measured with a Delta-T Devices SPN-1 pyranometer (Pyra) run by the Meteoswiss IDAWEB monitoring network was acquired",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "X-rite color checker classic",
+          "details": "24-patch color target used for camera-to-XYZ color transform optimization under direct sun.",
+          "evidence": [
+            {
+              "page_printed": "printed p.12",
+              "page_pdf": 12,
+              "locator": "Color Transform (section 4.1)",
+              "quote": "capturing an X-rite color checker classic under direct illumination of the sun",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Direct sun and sky (broadband daylight conditions)",
+          "details": "Broad range of sky conditions including clear sun, overcast, and mixed scenes used for captures; sun captured with ND filter when required.",
+          "evidence": [
+            {
+              "page_printed": "printed p.2",
+              "page_pdf": 2,
+              "locator": "Abstract / overall scope",
+              "quote": "robust across a wide range of broad-spectrum lighting conditions.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.12",
+              "page_pdf": 12,
+              "locator": "Color Transform (figure 5A)",
+              "quote": "these patches, under direct sun illumination, cover a wide range of chromaticity coordinates",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "shutter speed calibration procedure (laser LED defocused target)",
+          "details": "Calibration of effective shutter speeds using averaged green channel over a defocused laser LED illuminated neutral target to derive correction curve.",
+          "evidence": [
+            {
+              "page_printed": "printed p.8",
+              "page_pdf": 8,
+              "locator": "Merging (section 3.1) / Fig.3 description",
+              "quote": "Exposures were captured with the camera aimed at a neutral target illuminated by a laser LED source with a defocused beam.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Poisson Photon Noise Estimator (PPNE) weighting",
+          "details": "PPNE used as weighting function during merging to account for photon noise.",
+          "evidence": [
+            {
+              "page_printed": "printed p.8",
+              "page_pdf": 8,
+              "locator": "Merging (section 3.1)",
+              "quote": "a simple Poisson Photon Noise Estimator (PPNE) performing as well as more complicated schemes",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Perez model for solar luminance estimation",
+          "details": "Perez model used with pyranometer global/diffuse radiation and solar altitude to derive solar luminance.",
+          "evidence": [
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "Solar luminance is derived from the global and diffuse radiation as well as solar altitude ... using the Perez model (Perez et al. 1993).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Hemispheric fisheye environment map dataset",
+          "details": "Collection of fisheye HDR environment maps captured between July 26 and August 23, 2023 for facade/view studies; includes shadowband captures.",
+          "evidence": [
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "Between July 26 and August 23, 2023, 270 fisheye HDR image sequences, of which 145 used the shadowband, were captured.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.16",
+              "page_pdf": 16,
+              "locator": "Methods (section 5.1)",
+              "quote": "For 261 images, a handheld Konica Minolta CL-200A Chroma Meter was used",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Subset used for validation with pyranometer",
+          "details": "Subset of images (98) where sun-in-view conditions matched pyranometer criteria for solar luminance comparison.",
+          "evidence": [
+            {
+              "page_printed": "printed p.17",
+              "page_pdf": 17,
+              "locator": "Results (section 5.2) / Table 1",
+              "quote": "Ninety-eight of the sun-in-view images were of conditions where it was determined ... suitable to compare to direct solar reference values from the pyranometer.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "pylinearhdr (linearhdr)",
+          "details": "Proposed software/tool implementing the presented workflow, merging prior to demosaicing, shutter correction, shadowband merging, and color calibration.",
+          "evidence": [
+            {
+              "page_printed": "printed p.4",
+              "page_pdf": 4,
+              "locator": "Process Overview (section 2) / Fig.1",
+              "quote": "the pylinearhdr software",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.5",
+              "page_pdf": 5,
+              "locator": "Process Overview (section 2)",
+              "quote": "Pylinearhdr is distributed with customized command line tool built with libraw",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "LibRaw / dcraw",
+          "details": "Libraries/tools used by many HDR pipelines to interpret raw files; libraw catalog of camera information used as reference.",
+          "evidence": [
+            {
+              "page_printed": "printed p.5",
+              "page_pdf": 5,
+              "locator": "Process Overview (section 2)",
+              "quote": "All of these tools ... rely on dcraw and LibRaw (2024), which maintains a catalog of information from different camera manufacturers",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.22",
+              "page_pdf": 22,
+              "locator": "References",
+              "quote": "LibRaw. 2024. [accessed 2024 Oct 21]. https://www.libraw.org/",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "hdrgen, raw2hdr, pfstools",
+          "details": "Existing HDR merging tools used for comparison to pylinearhdr and discussed regarding order of operations.",
+          "evidence": [
+            {
+              "page_printed": "printed p.5",
+              "page_pdf": 5,
+              "locator": "Process Overview (section 2)",
+              "quote": "workflows using hdrgen, raw2hdr, or pfstools ... merges the image sequence prior to demosaicing",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "printed p.12",
+              "page_pdf": 12,
+              "locator": "Color Transform (section 4.1)",
+              "quote": "Using pfstools with the command: pfsinme raw/*.CR2 | pfshdrcalibrate -r linear -v --bpp 16 | pfsout pfsraw.hdr yields poor results",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Anyhere (Ward)",
+          "details": "Referenced HDR-related software (library) in literature list.",
+          "evidence": [
+            {
+              "page_printed": "printed p.22",
+              "page_pdf": 22,
+              "locator": "References",
+              "quote": "Ward GJ. 2024. Anyhere [software]. [accessed 2024 Oct 21]. http://www.anyhere.com/",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "shadowband",
+        "definition_quote": "By mounting a physical shadowband (a 2 mm ring that can rotate with two degrees of freedom about the lens\u2019s near parallax point), the direct sun can be blocked",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging",
+            "quote": "By mounting a physical shadowband (a 2 mm ring that can rotate with two degrees of freedom about the lens\u2019s near parallax point), the direct sun can be blocked",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "darkness (darkness level)",
+        "definition_quote": "The darkness is the y-intercept, which must be applied before any scaling.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "The darkness is the y-intercept, which must be applied before any scaling.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "saturation (sensor saturation)",
+        "definition_quote": "This saturation will directly determine the equivalent gain of the sensor",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "This saturation will directly determine the equivalent gain of the sensor",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "sensor blooming",
+        "definition_quote": "When a camera sensor pixel gets over saturated, some of that energy will leak into adjacent pixels. This exchange, called blooming, results in a positive bias in the non-dominant color.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "When a camera sensor pixel gets over saturated, some of that energy will leak into adjacent pixels. This exchange, called blooming, results in a positive bias in the non-dominant color.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "demosaicing",
+        "definition_quote": "Demosaicing is the process of taking a single channel image, where each pixel holds a single Red, Blue or Green color value, and interpolating these so that every pixel contains all three.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Demosaicing",
+            "quote": "Demosaicing is the process of taking a single channel image, where each pixel holds a single Red, Blue or Green color value, and interpolating these so that every pixel contains all three.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "color transform (3 \u00d7 3 linear matrix)",
+        "definition_quote": "A 3 \u00d7 3 linear matrix transformation can be found first with a linear least squares minimization and then further optimized to the local minima using a non-linear optimization on LAB color difference.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Color Transform",
+            "quote": "A 3 \u00d7 3 linear matrix transformation can be found first with a linear least squares minimization and then further optimized to the local minima using a non-linear optimization on LAB color difference.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "s",
+        "meaning": "nominal shutter speed (camera-displayed shutter speed)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Image Generation / Merging",
+            "quote": "where s is the nominal shutter speed and [] means round to the nearest integer.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s_c",
+        "meaning": "corrected (effective) shutter speed fit to measured data",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Image Generation / Merging",
+            "quote": "As can be seen in both plots of Fig. 3, the shutter speeds of this Canon 70D camera are fairly self-consistent up to a nominal shutter speed of 1/300 after which the camera increasingly diverges",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Image Generation / Merging",
+            "quote": "sc \u00bc s  1 eas",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a",
+        "meaning": "exponential fit coefficient relating nominal to corrected shutter speed",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Image Generation / Merging",
+            "quote": "A simple exponential of the form sc \u00bc s  1 eas effectively fits this data as shown in the right plot of Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "v_j",
+        "meaning": "raw channel value at pixel j within neighborhood used for weighting",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Merging",
+            "quote": "where vj is the raw channel value at the 25 pixels centered on pixel i.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "i",
+        "meaning": "index of the target pixel for which weights and merged value are computed",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Merging",
+            "quote": "where vj is the raw channel value at the 25 pixels centered on pixel i.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u0394u0v0",
+        "meaning": "euclidean distance between chromaticity measured by KMa and derived from the image in CIELUV coordinates (scaled)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1 caption",
+            "quote": "*\u0394u0v0 is the euclidean distance between the chromaticity measured by KMa and derived from the image in CIELUV color coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta u0v0",
+        "meaning": "euclidean distance between the chromaticity measured by KMa and derived from the image in CIELUV color coordinates",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 17,
+            "locator": "Table 1 footnote",
+            "quote": "*\u0394u0v0 is the euclidean distance between the chromaticity measured by KMa and derived from the image in CIELUV color coordinates.",
+            "quote_kind": "footnote"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq:sc_fit",
+        "latex": "s_c = s \\; e^{a s}",
+        "role": "transform",
+        "variables": [
+          "s_c",
+          "s",
+          "a"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "single-camera empirical fit derived from measured exposures"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Image Generation / Merging",
+            "quote": "A simple exponential of the form sc \u00bc s  1 eas effectively fits this data as shown in the right plot of Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:neighborhood_v",
+        "latex": "\\text{where }v_j\\text{ is the raw channel value at the 25 pixels centered on pixel }i.",
+        "role": "transform",
+        "variables": [
+          "v_j",
+          "i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "weighting uses 5x5 pixel neighborhood centered on target pixel"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Merging",
+            "quote": "where vj is the raw channel value at the 25 pixels centered on pixel i.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "eq:Delta_u0v0_table",
+        "latex": "\\Delta u0v0 = \\text{euclidean distance between chromaticity measured by KMa and derived from the image (CIELUV)}",
+        "role": "metric",
+        "variables": [
+          "\\Delta u0v0"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1 caption",
+            "quote": "*\u0394u0v0 is the euclidean distance between the chromaticity measured by KMa and derived from the image in CIELUV color coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_shadowband_merge_01",
+        "name": "Shadowband capture and merging to mitigate lens flare",
+        "purpose": "Capture three HDR sequences (sun, vertical band, horizontal band) and merge them to produce an HDR image without lens flare from the direct sun.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture three separate HDR sequences: (a) direct sun with ND filter attached to shadowband, (b) vertical-band shadowed hemisphere, (c) horizontal-band shadowed hemisphere. Merge each sequence into an HDR.",
+            "inputs": [
+              "camera",
+              "shadowband with ND filter",
+              "tripod",
+              "exposure sequences"
+            ],
+            "outputs": [
+              "HDR image of direct sun (1a)",
+              "HDR image vertical band (1b)",
+              "HDR image horizontal band (1c)"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "shadowband aligned to block the sun",
+              "lens clean"
+            ],
+            "evidence": [
+              {
+                "page_printed": "14",
+                "page_pdf": 14,
+                "locator": "section Shadowband Merging (paragraph start)",
+                "quote": "First, three separate HDR sequences are captured and merged.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "14",
+                "page_pdf": 14,
+                "locator": "Fig. 6 caption / right side description",
+                "quote": "A sequence to image the direct sun is taken by attaching a small piece of ND filter to the band",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Locate direct sun in the ND-filtered HDR (1a) and record its location and radiant energy in a two-degree cone.",
+            "inputs": [
+              "HDR image 1a (ND-filtered)",
+              "merged HDR metadata"
+            ],
+            "outputs": [
+              "sun location (image coordinates)",
+              "sun radiant energy within two-degree cone"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "HDR 1a successfully merged without overflow"
+            ],
+            "evidence": [
+              {
+                "page_printed": "15",
+                "page_pdf": 14,
+                "locator": "Shadowband Merging (paragraph 2)",
+                "quote": "To begin the shadowband merging process, the direct sun is located in image 1a and its location and radiant energy in a two-degree cone are recorded.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Generate a blending mask for the band images (1b, 1c) using the sun location, then blend the vertical and horizontal band images outside a three-degree radius straightforwardly; inside three degrees use extrapolation and interpolation.",
+            "inputs": [
+              "HDR images 1b and 1c",
+              "sun location from 1a"
+            ],
+            "outputs": [
+              "blended HDR image combining 1b and 1c with mask applied"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "images 1b and 1c aligned (if necessary)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "15",
+                "page_pdf": 14,
+                "locator": "Shadowband Merging (paragraph 3)",
+                "quote": "The location is then used to generate a blending mask for images 1b and 1c.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "15",
+                "page_pdf": 14,
+                "locator": "Shadowband Merging (paragraph 3)",
+                "quote": "Far from the sun (more than three degrees) blending the images is straightforward",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Remove central artifact: extrapolate inside two degrees from the surrounding ring using interpolation and linear regression weighted by correlation between intensity and distance.",
+            "inputs": [
+              "blended HDR image from step 3"
+            ],
+            "outputs": [
+              "blended HDR with central two-degree region filled"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "blended image has accurate ring data for extrapolation"
+            ],
+            "evidence": [
+              {
+                "page_printed": "15",
+                "page_pdf": 14,
+                "locator": "Shadowband Merging (paragraph 3\u20134)",
+                "quote": "To remove the central artifact the area inside two degrees can be extrapolated from the ring of surrounding values",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Add the sun as a constant luminance disk with intensity and color determined from the ND-filtered HDR (1a). Optionally save sky-only HDR image separating solar source information.",
+            "inputs": [
+              "sun radiant energy from 1a",
+              "blended HDR from step 4"
+            ],
+            "outputs": [
+              "final HDR with sun disk inserted",
+              "or sky-only HDR and separate solar source record"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "sun measurement from 1a is in-range and color-calibrated"
+            ],
+            "evidence": [
+              {
+                "page_printed": "15",
+                "page_pdf": 14,
+                "locator": "Shadowband Merging (paragraph 4\u20135)",
+                "quote": "Step 5 adds the sun as a constant luminance disk with intensity (and color) determined from 1a.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "section Shadowband Merging (intro)",
+            "quote": "By mounting a physical shadowband ... the direct sun can be blocked from entering the aperture of the lens, nearly eliminating this source of lens flare.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "proc_hdr_workflow_order_01",
+        "name": "Preferred HDR pipeline order for pylinearhdr",
+        "purpose": "Process exposure sequences in an order that preserves raw linearity and reduces artifacts: set darkness/saturation, merge prior to demosaicing, apply shutter correction, then demosaic and color transform, then lens corrections.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Prepare raw images by setting darkness and saturation from raw metadata and regularize values to 0\u20131 in camera raw space.",
+            "inputs": [
+              "raw camera files"
+            ],
+            "outputs": [
+              "regularized raw channel images"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "section 2.2 Darkness and Saturation Levels (paragraph 1)",
+                "quote": "As a first processing step, HDR merging with raw image formats typically begins with converting the camera\u2019s specific format into real numbers between zero and one",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Apply pre-calibrated shutter speed correction to exposure times before merging.",
+            "inputs": [
+              "regularized raw images",
+              "shutter calibration curve"
+            ],
+            "outputs": [
+              "exposure-compensated images"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "section 3.1 Merging (paragraph 1\u20132)",
+                "quote": "Once calibrated, the inverse of this corrected shutter (1=sc) ... is used in place of tn for determining exposure compensation during the following merging process.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Merge the exposure sequence in raw CFA (pre-demosaic) using weights accounting for photon noise and nearby-pixel saturation (to handle blooming).",
+            "inputs": [
+              "exposure-compensated raw CFA images"
+            ],
+            "outputs": [
+              "merged HDR in raw CFA"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "section 3.1 Merging (paragraphs on weighting and bloom)",
+                "quote": "Operating on a raw image before demosaicing, where each pixel only contains one color, all pixels within two rows and two columns are tested for over/under saturation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Demosaic the merged HDR (after merging) using a component-consistent algorithm (DHT implemented).",
+            "inputs": [
+              "merged raw CFA HDR"
+            ],
+            "outputs": [
+              "demosaiced three-channel HDR"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "section 3.2 Demosaicing (paragraph 3)",
+                "quote": "Assuming the merging algorithm properly avoids pixels contaminated by sensor blooming ... demosaicing after merging will lead to sharper edges and better looking images.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Apply optimized color transform matrix to map camera raw RGB to target color space (XYZ) and perform final color/luminance calibration.",
+            "inputs": [
+              "demosaiced HDR",
+              "calibration matrices and reference measurements"
+            ],
+            "outputs": [
+              "color- and luminance-calibrated HDR"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "availability of reference colorimetric measurements for optimization"
+            ],
+            "evidence": [
+              {
+                "page_printed": "12",
+                "page_pdf": 12,
+                "locator": "section 4.1 Color Transform (paragraph 1\u20132)",
+                "quote": "A crucial step ... is the transformation from the as captured raw RGB values to a colorspace with color matching functions (CMF) that are related to human vision.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Figure 1 / process overview description",
+            "quote": "Compared to workflows using hdrgen, raw2hdr, or pfstools ... merges the image sequence prior to demosaicing and applying the color transform",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "camera ISO",
+        "value": 100,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Capture (paragraph with Canon 70D settings)",
+            "quote": "With an ISO of 100, aperture of F-11, and exposure sequence from 1/8000\u20131 s (14 images)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "camera aperture (example capture)",
+        "value": "F-11",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Capture (Canon 70D example)",
+            "quote": "With an ISO of 100, aperture of F-11, and exposure sequence from 1/8000\u20131 s (14 images)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "exposure sequence (example)",
+        "value": "1/8000\u20131 s (14 images)",
+        "unit": null,
+        "range": "1/8000\u20131 s",
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Capture (Canon 70D example)",
+            "quote": "With an ISO of 100, aperture of F-11, and exposure sequence from 1/8000\u20131 s (14 images)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "shadowband ring thickness",
+        "value": "2 mm",
+        "unit": "mm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging (intro)",
+            "quote": "shadowband (a 2 mm ring that can rotate with two degrees of freedom about the lens\u2019s near parallax point)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "shadowband apparent width",
+        "value": "two-degree",
+        "unit": "degree",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging (paragraph 1)",
+            "quote": "shades a near constant two-degree strip of the view.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ND filter for sun image",
+        "value": "ND-3",
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "capturing direct sun",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Capture / dynamic range example",
+            "quote": "Using a Kodak Wratten 2 ND-3 filter, an image captured at 1/8000, IS0 100 and F-22 can record values up to 2.6 billion cd/m2",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging (sun capture)",
+            "quote": "it was necessary to take this sequence with ISO 100, aperture F-22, and an ND-3 filter.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "solar apparent diameter (used in daylight simulation note)",
+        "value": "0.533",
+        "unit": "degrees",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "21",
+            "page_pdf": 21,
+            "locator": "Notes (note 3)",
+            "quote": "In daylight simulation the diameter is often taken as a constant 0.533 degrees",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "acceptable before/after sensor illuminance deviation for inclusion",
+        "value": 10,
+        "unit": "%",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Methods (filtering sequences)",
+            "quote": "only including sequences where the within sensor (KMb:KMa or LMTb:LMTa depending on which is available) before/after values have less than a 10% deviation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "norm_capture_sequence_01",
+        "modality": "should",
+        "text_quote": "the sequence should be captured quickly and carefully from a stable tripod mounted camera.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 4,
+            "locator": "section 2.1 Capture (paragraph 1)",
+            "quote": "the sequence should be captured quickly and carefully from a stable tripod mounted camera.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "norm_use_raw_for_merge_01",
+        "modality": "should",
+        "text_quote": "it is preferable to use the unscaled raw camera values during merging",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "section 2.1 Capture (paragraph 2)",
+            "quote": "Instead, as the next section will explore, it is preferable to use the unscaled raw camera values during merging",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "relative within-sequence illuminance stability",
+        "comparator": "<=",
+        "threshold": 10,
+        "unit": "%",
+        "condition": "before/after sensor illuminance measurements (KMb:KMa or LMTb:LMTa) used to filter sequences",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Methods (filtering sequences)",
+            "quote": "only including sequences where the within sensor (KMb:KMa or LMTb:LMTa depending on which is available) before/after values have less than a 10% deviation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "pyranometer temporal consistency for solar luminance comparison",
+        "comparator": "<=",
+        "threshold": 25,
+        "unit": "%",
+        "condition": "global and diffuse pyranometer measurements before and after best temporal match",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Methods (pyranometer inclusion criteria)",
+            "quote": "reference pyranometer measurements were only included if the measurements before and after the best temporal match were within 25% of each other",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean absolute percentage error (HDRi illuminance vs KMa)",
+        "comparator": "<=",
+        "threshold": "6.2%",
+        "unit": null,
+        "condition": "all images (reported in Table 1)",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1 (HDRi:KMa Illuminance, MAPE)",
+            "quote": "MAPE 6.2%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "MAPE (HDRi:KMa Illuminance)",
+        "value": "6.2%",
+        "unit": null,
+        "condition": "All images; count 210",
+        "dataset_ref": null,
+        "baseline": "KMa (Konica Minolta post-sequence)",
+        "uncertainty": null,
+        "n": 210,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance row",
+            "quote": "MAPE\n6.2%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MSPD (HDRi:KMa Illuminance)",
+        "value": "-1.3%",
+        "unit": null,
+        "condition": "All images; count 210",
+        "dataset_ref": null,
+        "baseline": "KMa (Konica Minolta post-sequence)",
+        "uncertainty": null,
+        "n": 210,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance row",
+            "quote": "MSPD\n\u22121.3%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MAPE (HDRi:KMa Illuminance)",
+        "value": "7.7%",
+        "unit": null,
+        "condition": "Sun visible in image; count 113",
+        "dataset_ref": null,
+        "baseline": "KMa (Konica Minolta post-sequence)",
+        "uncertainty": null,
+        "n": 113,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance (Sun Visible) column",
+            "quote": "MAPE\n7.7%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MAPE (HDRi:KMa Illuminance)",
+        "value": "4.4%",
+        "unit": null,
+        "condition": "No sun in image; count 97",
+        "dataset_ref": null,
+        "baseline": "KMa (Konica Minolta post-sequence)",
+        "uncertainty": null,
+        "n": 97,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance (No Sun) column",
+            "quote": "MAPE\n4.4%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MAPE (LMTa:KMa Illuminance)",
+        "value": "4.9%",
+        "unit": null,
+        "condition": "All images; count 134 (LMTa vs KMa)",
+        "dataset_ref": null,
+        "baseline": "KMa (Konica Minolta post-sequence)",
+        "uncertainty": null,
+        "n": 134,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, LMTa:KMa Illuminance row",
+            "quote": "MAPE\n4.9%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MAPE (HDRi:Pyra Solar Luminance)",
+        "value": "8.4%",
+        "unit": null,
+        "condition": "Sun visible and suitable for pyranometer comparison; count 98",
+        "dataset_ref": "Pyra (Delta-T Devices SPN-1 pyranometer via Meteoswiss IDAWEB)",
+        "baseline": "Pyra",
+        "uncertainty": null,
+        "n": 98,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:Pyra Solar Luminance row",
+            "quote": "MAPE\n8.4%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Chromaticity difference (\u0394u0v0) between HDRi and KMa",
+        "value": "0.187",
+        "unit": null,
+        "condition": "All images; reported as euclidean distance in CIELUV chromaticity",
+        "dataset_ref": null,
+        "baseline": "KMa chromaticity",
+        "uncertainty": null,
+        "n": 210,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Table 1, \u0394u0v0 row",
+            "quote": "0.187",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "pylinearhdr (linearhdr workflow)",
+        "method_b": "pfstools (pfshdrcalibrate) / hdrgen / raw2hdr",
+        "metric": "mean color error on color checker patches (CIELAB/JND proxy)",
+        "outcome": "pylinearhdr produced the lowest mean error; pfstools produced poor luminance-only results",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Color Transform section, discussion of Fig. 5B",
+            "quote": "linearhdr has the lowest mean error regardless of how complex a calibration is performed.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Color Transform section, discussion of pfstools",
+            "quote": "yields poor results for luminance only calibration",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Merge-before-demosaic (pylinearhdr)",
+        "method_b": "Demosaic-before-merge (common alternative workflows)",
+        "metric": "visual artifacts (banding, color artifacts) and noise in merged HDR",
+        "outcome": "Merging prior to demosaicing reduces color artifacts and noise; demosaic-first increases artifacts",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.2 Demosaicing, discussion of Fig. 4",
+            "quote": "Assuming the merging algorithm properly avoids pixels contaminated by sensor blooming ... demosaicing after merging will lead to sharper edges",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 3.2 Demosaicing, discussion of Fig. 4",
+            "quote": "Because these images show only the best exposure at each pixel there are visible bands",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Nominal shutter speeds reported by the camera differ from actual effective exposure times and can be fit with an exponential correction.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "printed p.8",
+            "page_pdf": 8,
+            "locator": "Merging / Fig. 3 description",
+            "quote": "the shutter speeds of this Canon 70D camera are fairly self-consistent up to a nominal shutter speed of 1/300 after which the camera increasingly diverges",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.8",
+            "page_pdf": 8,
+            "locator": "Merging",
+            "quote": "A simple exponential of the form sc \u00bc s  1 eas effectively fits this data as shown in the right plot of Fig. 3.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Camera raw channel values are linear between a darkness (black) level and a saturation point; saturation is provided by libraw as an offset from darkness.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "printed p.6",
+            "page_pdf": 6,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "Canon raw file formats include metadata about the darkness level (where the signal begins to respond over the background noise of the sensor)",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.6",
+            "page_pdf": 6,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "Using libraw, saturation is given as an offset from the darkness value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When a sensor pixel is oversaturated some of the energy leaks into adjacent pixels (blooming), producing a positive bias in neighboring channels.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "printed p.7",
+            "page_pdf": 7,
+            "locator": "Darkness and Saturation Levels",
+            "quote": "This exchange, called blooming, results in a positive bias in the non-dominant color.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sun can be represented as a circular disk subtending a near-constant solid angle and approximated as a uniform luminance disk for the shadowband merging process.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "printed p.14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging",
+            "quote": "for practical applications of fisheye HDR images the luminance of the sun can be taken to be uniform and second, when viewed directly the sun appears as a circular disk",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.21",
+            "page_pdf": 21,
+            "locator": "Notes (note 3)",
+            "quote": "In daylight simulation the diameter is often taken as a constant 0.533 degrees",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Merging should operate on unscaled raw camera values (camera CFA) to retain linear photon-signal relation and to allow correct weighting for Poisson photon noise estimation.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "printed p.6",
+            "page_pdf": 6,
+            "locator": "2.1. Capture",
+            "quote": "it is preferable to use the unscaled raw camera values during merging",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.8",
+            "page_pdf": 8,
+            "locator": "Merging / weighting",
+            "quote": "a simple Poisson Photon Noise Estimator (PPNE) performing as well as more complicated schemes",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Color transform optimized on reference patches is robust across a wide range of broad-spectrum daylight illuminants",
+        "behavior": "Optimized 3 \u00d7 3 linear color transform maintains low color error across varied daylight spectra",
+        "evidence": [
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Color Transform / Fig. 5A",
+            "quote": "these patches, under direct sun illumination, cover a wide range of chromaticity coordinates with substantial overlap of other broadband illuminants",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Color Transform / Fig. 5C",
+            "quote": "The general agreement between camera derived and actual CMFs suggests that this color calibration should be robust across a wide range of broad spectrum conditions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Merging order with merge-before-demosaic",
+        "behavior": "Merging on raw CFA prior to demosaicing preserves signal linearity and reduces color artifacts and banding compared to demosaic-first workflows",
+        "evidence": [
+          {
+            "page_printed": "printed p.5",
+            "page_pdf": 5,
+            "locator": "Process Overview / Fig. 1 description",
+            "quote": "merges the image sequence prior to demosaicing and applying the color transform",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.10",
+            "page_pdf": 10,
+            "locator": "Demosaicing / Fig. 4",
+            "quote": "demosaicing after merging will lead to sharper edges and better looking images",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Direct sun in camera field of view without shadowband or with dirty lens",
+        "effect": "Severe lens flare and diffraction artifacts that corrupt much of the captured image; shadowband reduces but does not eliminate issues if lens dirty",
+        "detection_signal": "Visible lens flare, scattering spots, or corrupted pixels near sun; visual artifacts in merged image",
+        "mitigation": "Use camera-mounted shadowband, clean lens, capture ND-filtered sun sequence and two orthogonal band sequences and merge",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "printed p.2",
+            "page_pdf": 3,
+            "locator": "Introduction",
+            "quote": "leads to severe degradation of much of the captured image due to extreme lens flare",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.14",
+            "page_pdf": 14,
+            "locator": "Shadowband Merging",
+            "quote": "Because the shadowband only shades the lens for the area directly around the sun, if the lens is not clean the sunlight will scatter in these unshaded portions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Very short nominal shutter speeds (fastest exposures, e.g. 1/4000\u20131/8000)",
+        "effect": "Shutter speed correction fit derived from longer exposures may be inaccurate, leading to bias in HDR scaling, especially for direct sun captured at fastest speeds",
+        "detection_signal": "Increased variance or bias in illuminance comparisons for sun-in-view images vs reference meters",
+        "mitigation": "Calibrate shutter correction including shortest exposure regime or capture repeated fastest exposures at smaller increments or use different ND strategy",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "printed p.8",
+            "page_pdf": 8,
+            "locator": "Merging / shutter calibration",
+            "quote": "the shutter speeds of this Canon 70D camera are fairly self-consistent up to a nominal shutter speed of 1/300 after which the camera increasingly diverges with shorter exposure times consistently having longer effective times.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 17,
+            "locator": "Results / discussion",
+            "quote": "The direct sun, which is captured through an ND-3 filter, is only in range at the fastest shutter speeds (1/4000, 1/8000)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Attempting to correct vignetting/chromatic peripheral effects for fisheye lens under varied lighting (including internal reflections)",
+        "effect": "Vignetting correction may not hold across source types and asymmetric lighting; correction could be inaccurate",
+        "detection_signal": "Spectral dependence of vignetting or changes in vignetting with asymmetric lighting visible",
+        "mitigation": "Do not apply aggressive vignetting correction for these conditions; apply corrections only when properly characterized for specific conditions",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Lens Correction",
+            "quote": "there is a strong spectral dependence of this vignetting that will not hold across source types, even if applied to the raw channels",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Lens Correction",
+            "quote": "with asymmetric lighting distributions (including the direct sun) it was observed that the vignetting changes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Use of JPEG or color-transformed images prior to merging",
+        "effect": "Breaks relation between photon noise and pixel values and can introduce color artifacts and increased noise in merged HDR",
+        "detection_signal": "Banding or color artifacts visible; poorer color calibration results compared to raw CFA merging",
+        "mitigation": "Prefer merging from unscaled raw CFA data and apply color transform after merging and demosaicing",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "printed p.6",
+            "page_pdf": 6,
+            "locator": "2.1. Capture",
+            "quote": "the use of jpeg images for generating accurate HDR images is not recommended when the raw data is available.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.11",
+            "page_pdf": 11,
+            "locator": "Demosaicing / Fig. 4 discussion",
+            "quote": "demosaicing first and applying the color-transform to sRGB increases the overall pixel noise because the channel values are no longer well correlated to photon noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-116",
+        "claim_type": "empirical_result",
+        "statement": "The HDR workflow (pylinearhdr) achieves a mean absolute percentage error (MAPE) of 6.2% against KMa reference illuminance across 210 images.",
+        "conditions": [
+          {
+            "variable": "count",
+            "operator": "==",
+            "value": 210,
+            "free_text": "All images included where within-sensor before/after stability criterion met"
+          }
+        ],
+        "payload": {
+          "value": 6.2,
+          "unit": "%",
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "achieving a mean absolute percentage error of 6.2% from reference illuminance measurements",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance",
+            "quote": "MAPE\n6.2%",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 6.2% for N=210"
+      },
+      {
+        "claim_key": "C-117",
+        "claim_type": "empirical_result",
+        "statement": "For images without the sun in the field of view (N=97) the HDR workflow achieves MAPE 4.4% against KMa reference illuminance.",
+        "conditions": [
+          {
+            "variable": "sun_in_view",
+            "operator": "==",
+            "value": false,
+            "free_text": "No direct sun in image"
+          },
+          {
+            "variable": "count",
+            "operator": "==",
+            "value": 97,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 4.4,
+          "unit": "%",
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance (No Sun)",
+            "quote": "MAPE\n4.4%",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 4.4% for N=97 when sun not visible"
+      },
+      {
+        "claim_key": "C-111",
+        "claim_type": "empirical_result",
+        "statement": "For images with the sun visible in image (N=113) the HDR workflow yields MAPE 7.7% against KMa reference illuminance.",
+        "conditions": [
+          {
+            "variable": "sun_in_view",
+            "operator": "==",
+            "value": true,
+            "free_text": null
+          },
+          {
+            "variable": "count",
+            "operator": "==",
+            "value": 113,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 7.7,
+          "unit": "%",
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:KMa Illuminance (Sun Visible)",
+            "quote": "MAPE\n7.7%",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "MAPE(HDRi_illuminance, KMa_illuminance) <= 7.7% for N=113 when sun visible"
+      },
+      {
+        "claim_key": "C-112",
+        "claim_type": "empirical_result",
+        "statement": "HDR-derived solar luminance compared to pyranometer-derived solar luminance yields MAPE 8.4% (N=98).",
+        "conditions": [
+          {
+            "variable": "measurement",
+            "operator": "==",
+            "value": "solar_luminance",
+            "free_text": null
+          },
+          {
+            "variable": "count",
+            "operator": "==",
+            "value": 98,
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": 8.4,
+          "unit": "%",
+          "comparator": null
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 16,
+            "locator": "Table 1, HDRi:Pyra Solar Luminance",
+            "quote": "MAPE\n8.4%",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "MAPE(HDRi_solar_luminance, Pyra_solar_luminance) <= 8.4% for N=98"
+      },
+      {
+        "claim_key": "C-113",
+        "claim_type": "empirical_result",
+        "statement": "Optimizing color transform on merged raw CFA inputs in pylinearhdr produces lower mean CIELAB patch errors than hdrgen, raw2hdr, and pfstools, achieving nearly all color checker patches within one JND.",
+        "conditions": [
+          {
+            "variable": "calibration_data",
+            "operator": "==",
+            "value": "X-rite color checker under direct sun",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "nearly all patches < 1 JND",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Color Transform / Fig. 5B",
+            "quote": "Our method, linearhdr ... has the lowest mean error regardless of how complex a calibration is performed.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.12",
+            "page_pdf": 12,
+            "locator": "Color Transform",
+            "quote": "almost the entire range of color checker patches fall under the JND threshold compared the reference device",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Mean_CIELAB_Error(pylinearhdr_color_calibration) < Mean_CIELAB_Error(other_workflows); most patches <= 1 JND"
+      },
+      {
+        "claim_key": "C-114",
+        "claim_type": "procedure_hint",
+        "statement": "Merging on raw CFA before demosaicing and applying the color transform reduces banding and color artifacts and preserves details.",
+        "conditions": [
+          {
+            "variable": "input",
+            "operator": "==",
+            "value": "raw CFA images",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.11",
+            "page_pdf": 11,
+            "locator": "Demosaicing / Fig. 4",
+            "quote": "demosaicing after merging will lead to sharper edges and better looking images",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.5",
+            "page_pdf": 5,
+            "locator": "Process Overview (Fig.1 discussion)",
+            "quote": "merges the image sequence prior to demosaicing and applying the color transform",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "If merge_before_demosaic then artifact_metrics < artifact_metrics(demosaic_before_merge)"
+      },
+      {
+        "claim_key": "C-115",
+        "claim_type": "empirical_result",
+        "statement": "The collected environment map dataset: 270 fisheye HDR sequences captured (July 26\u2013Aug 23, 2023), 145 used shadowband, 250 produced HDR images suitable for comparison.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "printed p.16",
+            "page_pdf": 16,
+            "locator": "Environment Map Data Set / capture counts",
+            "quote": "Between July 26 and August 23, 2023, 270 fisheye HDR image sequences, of which 145 used the shadowband, were captured.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "printed p.17",
+            "page_pdf": 16,
+            "locator": "Results",
+            "quote": "Of the 261 captured sequences, 250 produced HDR images suitable for comparison",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "dataset_counts = {captured:270, shadowband:145, suitable_HDRs:250}"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-116",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The overall 6.2% MAPE against KMa illuminance is an external benchmark result with no matching vocabulary variable for illuminance error.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-117",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The no-sun MAPE of 4.4% is a subgroup illuminance benchmark with no matching vocabulary entry.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-111",
+        "target_id": "VAR-000041",
+        "relation": "diagnostic_reference",
+        "rationale": "The sun-visible subgroup relates to sun presence in the capture, which is only loosely connected to the saturation flag.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-112",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "Solar luminance MAPE against a pyranometer has no matching vocabulary variable.",
+        "confidence": 0.6
+      },
+      {
+        "claim_key": "C-113",
+        "target_id": "VAR-000052",
+        "relation": "diagnostic_reference",
+        "rationale": "The color-error comparison uses CIELAB patch error, which is the nearest vocabulary metric but is a different color difference formula (\u0394E76 versus CIELAB JND proxy).",
+        "confidence": 0.35
+      },
+      {
+        "claim_key": "C-114",
+        "target_id": "VAR-000002",
+        "relation": "refines",
+        "rationale": "The recommended merge-before-demosaic order is a pipeline choice that bears on the workflow_mode modality, though the source does not name an enum value.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-115",
+        "target_id": "VAR-000023",
+        "relation": "diagnostic_reference",
+        "rationale": "Dataset capture counts are not multicapture queue counts, so this is only a loose conceptual match.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-116",
+        "target_id": "VAR-000014",
+        "relation": "diagnostic_reference",
+        "rationale": "The workflow uses ISO 100 captures, which relates to the ISO metadata variable but does not bear on the MAPE claim.",
+        "confidence": 0.15
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-115"
+        ],
+        "rule_sketch": "Dataset counts are captured=270, shadowband=145, suitable_HDRs=250 as stated; the record also reports 261 captured sequences in Results, which conflicts with 270 and should be flagged rather than resolved.",
+        "scope": "Only the stated counts from the record; no threshold or condition is present.",
+        "notes": "Internal count inconsistency (270 vs 261) noted in the source text; no numeric threshold with explicit conditions to justify a rule."
+      },
+      {
+        "claim_keys": [
+          "C-116"
+        ],
+        "rule_sketch": "Pass if MAPE(HDRi_illuminance, KMa_illuminance) <= 6.2% on N=210 images that met the within-sequence stability filter (<=10% deviation).",
+        "scope": "Applies to the source's stated filter with the 10% stability threshold from the acceptance criteria.",
+        "notes": "Threshold of 10% stability with explicit condition (KMb:KMa or LMTb:LMTa) is stated in the record."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "sequence_before_after_illuminance_deviation",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The source filters sequences by before/after sensor illuminance deviation at 10%, which has no matching vocabulary variable."
+      },
+      {
+        "name": "mape_illuminance_hdri_vs_kma",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The primary reported MAPE of HDR illuminance against KMa reference is not represented in the closed vocabulary."
+      },
+      {
+        "name": "mape_solar_luminance_hdri_vs_pyra",
+        "kind": "metric",
+        "unit": "%",
+        "rationale": "The solar luminance MAPE against pyranometer-derived values has no vocabulary entry."
+      },
+      {
+        "name": "shadowband_ring_thickness",
+        "kind": "variable",
+        "unit": "mm",
+        "rationale": "The 2 mm shadowband ring is a required setup parameter absent from the vocabulary."
+      },
+      {
+        "name": "shutter_correction_exponent_a",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The exponential shutter correction coefficient a is a fitted parameter with no vocabulary counterpart."
+      },
+      {
+        "name": "shadowband_sun_blocking_angle",
+        "kind": "variable",
+        "unit": "degree",
+        "rationale": "The two-degree shaded strip and three-degree blending radius are key procedural thresholds not represented in the vocabulary."
+      },
+      {
+        "name": "sun_in_view",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The sun-visible subgroup condition used in multiple claims is not represented as a vocabulary boolean."
+      }
+    ],
+    "operational_summary": "The record describes a pylinearhdr workflow for color and luminance calibrated HDR fisheye imaging with a Canon 70D, a shadowband for sun blocking, and merge-before-demosaic ordering. Reported results are illuminance MAPE of 6.2% overall (N=210), 7.7% with sun visible (N=113), and 4.4% without sun (N=97), plus 8.4% solar luminance MAPE against a pyranometer (N=98). Color transform comparisons claim lower CIELAB error than pfstools, hdrgen and raw2hdr. Stated limitations include lens flare when the sun is unshielded, shutter correction inaccuracy at the fastest speeds, and vignetting correction that may not transfer across sources. The dataset count of 270 captured sequences conflicts with 261 in the results text. Most claims lack a matching closed-vocabulary variable, so links are largely benchmark-only or diagnostic."
+  }
+}

@@ -1,0 +1,24 @@
+SOURCE TEXT (paginated; "=== PDF p.N | printed p.M ===" marks each page):
+{paginated_text}
+
+TASK: SYMBOL REPAIR. A previous extraction recorded equations but did not define some of their
+variables. For EACH symbol in the list below, decide whether the source itself defines it.
+
+EQUATIONS THAT USE THEM (id, latex, variables):
+{equations_json}
+
+SYMBOLS TO RESOLVE (exact strings, as written in the equations' "variables"):
+{missing_json}
+
+RULES
+1. SOURCE ONLY. Define a symbol only if the source text states its meaning (for example "where
+   Q is ...", a symbol table, or a sentence introducing it). Never use background knowledge or
+   standard notation to fill a gap. If the source does not define it, list the exact string in
+   "unresolved" and add no symbol entry.
+2. EVIDENCE. Every symbol entry needs at least one evidence object: "page_pdf" = the N of the
+   "=== PDF p.N" marker of the page containing the quote, "page_printed" = printed number M of that
+   page, a locator, quote_kind, and a VERBATIM quote of at most 30 words copied exactly from that
+   page, in the source language. Never paraphrase inside "quote".
+3. SYMBOL STRING. Use exactly the string from the list; do not rename or normalise it.
+4. DIMENSION / UNIT / CONVENTION. Fill them only if the source states them; otherwise null.
+5. Do not return symbols that are not in the list. Output only JSON valid against the schema.

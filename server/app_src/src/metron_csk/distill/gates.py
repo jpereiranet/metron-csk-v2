@@ -246,6 +246,15 @@ def normalize_quote_text(text: str) -> str:
     return norm
 
 
+_MIN_SQUASH_CHARS = 20
+_SQUASH_RE = re.compile(r"[\s\-\u00ad\u2010\u2011]+")
+
+
+def squash_for_match(normalized: str) -> str:
+    """Remove whitespace and hyphen-like characters from already normalized text."""
+    return _SQUASH_RE.sub("", normalized)
+
+
 def verify_quote_on_page(quote: str, page_text: str, *, min_similarity: float = 0.97) -> tuple[bool, float]:
     """Verify a <=30-word verbatim quote appears on page_text with similarity >= min_similarity."""
     words = quote.strip().split()
@@ -256,6 +265,11 @@ def verify_quote_on_page(quote: str, page_text: str, *, min_similarity: float = 
     if len(nq) < 5 or not np_txt:
         return False, 0.0
     if nq in np_txt:
+        return True, 1.0
+    # PDF extraction drops hyphens at line breaks ("rg-chromaticity" -> "rgchromaticity") and may
+    # glue or split words; compare again ignoring whitespace and hyphens (ADR 0005).
+    sq = squash_for_match(nq)
+    if len(sq) >= _MIN_SQUASH_CHARS and sq in squash_for_match(np_txt):
         return True, 1.0
 
     # Sliding window character similarity for minor OCR / spacing differences
@@ -319,6 +333,36 @@ def _number_appears_in_context(value: float | int | str, context_text: str) -> b
         except ValueError:
             continue
     return False
+
+
+_EQ_NUM_RE = re.compile(r"\((\d+[a-z]?)\)|\beq(?:uation)?s?\.?\s*\(?(\d+[a-z]?)\)?", re.IGNORECASE)
+
+
+def verify_table_cell_quote(quote: str, page_text: str) -> bool:
+    """Numeric check for table evidence: every number of the quote occurs on the page.
+
+    Table cells are rebuilt by the model from several extracted cells, so literal matching is too
+    strict; the numbers must match and at least half of the words (3+ letters) must occur on the page.
+    """
+    nums = _NUMERIC_RE.findall(quote)
+    if not nums:
+        return False
+    if not all(_number_appears_in_context(n, page_text) for n in nums):
+        return False
+    words = {w.casefold() for w in re.findall(r"[A-Za-z]{3,}", quote)}
+    if not words:
+        return True
+    page_cf = page_text.casefold()
+    return sum(w in page_cf for w in words) / len(words) >= 0.5
+
+
+def verify_equation_locator(locator: str, page: Any) -> bool:
+    """Equation evidence is math, not extractable text: require its equation number on the page."""
+    nums = {a or b for a, b in _EQ_NUM_RE.findall(locator)}
+    if not nums:
+        return False
+    on_page = {str(e.get("eq_number")) for e in getattr(page, "equations", ()) if e.get("eq_number")}
+    return any(n in on_page or f"({n})" in page.text for n in nums)
 
 
 def check_latex_syntax(latex: str) -> list[str]:
@@ -476,6 +520,44 @@ def run_gate1(
                 continue
 
             matched, sim = verify_quote_on_page(quote, page_obj.text, min_similarity=min_quote_similarity)
+            if not matched:
+                # Printed-vs-PDF page confusion: accept an exact match on an adjacent page (ADR 0005).
+                for delta in (-1, 1):
+                    adj = page_by_pdf.get(pg_num + delta)
+                    if adj is not None and verify_quote_on_page(quote, adj.text, min_similarity=1.0)[0]:
+                        matched = True
+                        flags.add("page_adjusted")
+                        issues.append(
+                            Gate1Issue(
+                                item_ref=f"{ref}.evidence[{ev_idx}]",
+                                code="page_adjusted",
+                                message=f"Quote found on PDF p.{pg_num + delta}, declared p.{pg_num}",
+                                page_pdf=pg_num + delta,
+                            )
+                        )
+                        break
+            if not matched and q_kind == "table_cell" and verify_table_cell_quote(quote, page_obj.text):
+                matched = True
+                flags.add("table_numeric_match")
+                issues.append(
+                    Gate1Issue(
+                        item_ref=f"{ref}.evidence[{ev_idx}]",
+                        code="table_numeric_match",
+                        message="Table evidence verified numerically, not literally",
+                        page_pdf=pg_num,
+                    )
+                )
+            if not matched and q_kind == "equation" and verify_equation_locator(locator, page_obj):
+                matched = True
+                flags.add("equation_locator_match")
+                issues.append(
+                    Gate1Issue(
+                        item_ref=f"{ref}.evidence[{ev_idx}]",
+                        code="equation_locator_match",
+                        message="Equation evidence verified by equation number; content pending visual check",
+                        page_pdf=pg_num,
+                    )
+                )
             if matched:
                 verified_quotes += 1
             else:

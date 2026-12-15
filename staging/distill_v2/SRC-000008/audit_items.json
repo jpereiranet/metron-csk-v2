@@ -1,0 +1,766 @@
+{
+ "source_id": "SRC-000008",
+ "verdicts": {
+  "A.problem:#677ccb5e": {
+   "verdict": "supported",
+   "reason": "Abstract says 3x3 matrix errors become significant for saturated colors; p.2 describes polynomial instability, and 3D LUT sizes constrained below 65^3 with sparsity issues. Quote for 653 is OCR of 65^3, consistent with source text.",
+   "checked_page": 2
+  },
+  "A.hypothesis:#4dffb058": {
+   "verdict": "supported",
+   "reason": "p.3 states the proposed 2D LUT needs memory comparable to 3D LUT with relatively low pixel-processing complexity, and p.3 says the LUT provides degrees of freedom to minimize errors; improved accuracy claims are supported by experiments.",
+   "checked_page": 3
+  },
+  "A.setup.devices:Cinematic camera": {
+   "verdict": "supported",
+   "reason": "p.5 describes a cinematic camera whose spectral response was directly measured, transformed camera native to ACES.",
+   "checked_page": 5
+  },
+  "A.setup.devices:Broadcast camera": {
+   "verdict": "supported",
+   "reason": "p.5 describes broadcast camera with spectral response curves provided by authors of [4], native to XYZ D65.",
+   "checked_page": 5
+  },
+  "A.setup.targets:ACES colorimetry / ACES RGB": {
+   "verdict": "supported",
+   "reason": "p.5 states reference ACES RGB computed per the RICD specification; the p.2 D60 statement is about the general RICD, which is consistent.",
+   "checked_page": 5
+  },
+  "A.setup.targets:XYZ": {
+   "verdict": "partially_supported",
+   "reason": "XYZ is a destination for the broadcast example (p.5) and the abstract mentions XYZ, but the claim that XYZ was the intermediate space for computing colorimetric errors is not stated; for the cinematic example errors were computed after converting ACES to XYZ, so the intermediate role is only partly supported.",
+   "checked_page": 5
+  },
+  "A.setup.targets:XYZ D65": {
+   "verdict": "supported",
+   "reason": "p.5: color transforms from 3200K camera native to XYZ D65 for a broadcast camera.",
+   "checked_page": 5
+  },
+  "A.setup.targets:Rec709 and Rec2020 boundaries": {
+   "verdict": "supported",
+   "reason": "p.6 states the Rec709 and Rec2020 boundaries are shown for illustration purposes.",
+   "checked_page": 6
+  },
+  "A.setup.illumination:Blackbody illuminant": {
+   "verdict": "supported",
+   "reason": "p.5 states native RGB computed assuming a blackbody illuminant at 3200K.",
+   "checked_page": 5
+  },
+  "A.setup.illumination:D-series illumination": {
+   "verdict": "supported",
+   "reason": "p.5 states reference ACES RGB computed with a 6000K D-series illumination.",
+   "checked_page": 5
+  },
+  "A.setup.illumination:3200K camera illumination": {
+   "verdict": "supported",
+   "reason": "p.5 describes the broadcast example as 3200K camera native to XYZ D65.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:Spectral response measurement": {
+   "verdict": "supported",
+   "reason": "p.5 says spectral response curves were directly measured; no instrument is named, consistent with item.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:CIELAB 1976 colorimetric error": {
+   "verdict": "supported",
+   "reason": "p.5 states colorimetric errors computed via CIELAB 1976 after ACES to XYZ conversion for the cinematic example.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:2D LUT size": {
+   "verdict": "supported",
+   "reason": "p.4 states 525x525 2D LUTs were constructed as a proof of concept.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:Reflectance dataset for cinematic-camera example": {
+   "verdict": "supported",
+   "reason": "p.5 states a 190-element reflectance dataset was used for the cinematic example.",
+   "checked_page": 5
+  },
+  "A.setup.datasets:Reflectance test database for broadcast-camera example": {
+   "verdict": "supported",
+   "reason": "p.5 states a set of 190 reflectances was used for the broadcast test database.",
+   "checked_page": 5
+  },
+  "A.setup.datasets:Training set for broadcast-camera matrix": {
+   "verdict": "supported",
+   "reason": "p.5 states a separate 772-element training set and Finlayson-Drew regression produced the matrix.",
+   "checked_page": 5
+  },
+  "A.setup.datasets:Natural reflectance set": {
+   "verdict": "supported",
+   "reason": "p.6 states the 12,000+ element natural reflectance set was used for the chromaticity error plots.",
+   "checked_page": 6
+  },
+  "B.terms:native raw": {
+   "verdict": "supported",
+   "reason": "Source defines native raw digital values as having no color processing applied, matching the scope and quote.",
+   "checked_page": 1
+  },
+  "B.terms:input color transform": {
+   "verdict": "partially_supported",
+   "reason": "Source says the paper focuses on the input color transform and that the target is well-defined by destination colorimetry, but it never gives the explicit definition stated in the scope.",
+   "checked_page": 2
+  },
+  "B.terms:Input Device Transform (IDT)": {
+   "verdict": "supported",
+   "reason": "Source says the IDT converts camera signals into ACES colorimetry.",
+   "checked_page": 1
+  },
+  "B.terms:Reference Image Capture Device (RICD)": {
+   "verdict": "supported",
+   "reason": "Source states the RICD assumes a D60 illuminant.",
+   "checked_page": 2
+  },
+  "B.terms:3x3 matrix transform": {
+   "verdict": "supported",
+   "reason": "Source says the most common input transform method uses 3x3 matrices.",
+   "checked_page": 2
+  },
+  "B.terms:root-polynomial transform": {
+   "verdict": "supported",
+   "reason": "Source says the root-polynomial transform preserves linear scaling with respect to intensity.",
+   "checked_page": 2
+  },
+  "B.terms:3D lookup table": {
+   "verdict": "supported",
+   "reason": "Source says 3D LUTs have been widely used for systems with larger resources.",
+   "checked_page": 2
+  },
+  "B.terms:2D lookup table": {
+   "verdict": "supported",
+   "reason": "Source describes the proposed architecture as a pre-processing block preceding a 2D lookup and a post-processing block.",
+   "checked_page": 3
+  },
+  "B.terms:chromaticity-like coordinates": {
+   "verdict": "supported",
+   "reason": "Source says chromaticity-like coordinates (p,q) are computed from native camera signals.",
+   "checked_page": 3
+  },
+  "B.terms:LUT node": {
+   "verdict": "supported",
+   "reason": "Source says (i,j) represent the LUT node coordinates.",
+   "checked_page": 3
+  },
+  "B.terms:white point preservation": {
+   "verdict": "supported",
+   "reason": "Source says common regression approaches impose white point preservation as a constraint.",
+   "checked_page": 2
+  },
+  "B.terms:CIELAB 1976": {
+   "verdict": "supported",
+   "reason": "Source says colorimetric errors are computed via CIELAB 1976.",
+   "checked_page": 5
+  },
+  "B.symbols:L(\\lambda)": {
+   "verdict": "supported",
+   "reason": "Source calls L(\u03bb) the focal plane spectral power distribution.",
+   "checked_page": 1
+  },
+  "B.symbols:\\lambda": {
+   "verdict": "partially_supported",
+   "reason": "Source only refers to integration over all wavelengths; it never explicitly defines \u03bb as wavelength.",
+   "checked_page": 1
+  },
+  "B.symbols:\\bar r(\\lambda)": {
+   "verdict": "supported",
+   "reason": "Source refers to the RGB spectral sensitivity functions, including the red one in Equation 1.",
+   "checked_page": 1
+  },
+  "B.symbols:\\bar g(\\lambda)": {
+   "verdict": "supported",
+   "reason": "Source refers to the RGB spectral sensitivity functions, including the green one in Equation 1.",
+   "checked_page": 1
+  },
+  "B.symbols:\\bar b(\\lambda)": {
+   "verdict": "supported",
+   "reason": "Source refers to the RGB spectral sensitivity functions, including the blue one in Equation 1.",
+   "checked_page": 1
+  },
+  "B.symbols:R_{in}": {
+   "verdict": "supported",
+   "reason": "Equation 1 defines R_in as the projection of L(\u03bb) and the red sensitivity, plus noise.",
+   "checked_page": 1
+  },
+  "B.symbols:G_{in}": {
+   "verdict": "supported",
+   "reason": "Equation 1 defines G_in analogously with the green sensitivity.",
+   "checked_page": 1
+  },
+  "B.symbols:B_{in}": {
+   "verdict": "supported",
+   "reason": "Equation 1 defines B_in analogously with the blue sensitivity.",
+   "checked_page": 1
+  },
+  "B.symbols:n_R": {
+   "verdict": "supported",
+   "reason": "Source says n_R,G,B is signal-dependent electronic noise generated in the photosite wells.",
+   "checked_page": 1
+  },
+  "B.symbols:n_G": {
+   "verdict": "supported",
+   "reason": "Source says n_R,G,B is signal-dependent electronic noise generated in the photosite wells.",
+   "checked_page": 1
+  },
+  "B.symbols:n_B": {
+   "verdict": "supported",
+   "reason": "Source says n_R,G,B is signal-dependent electronic noise generated in the photosite wells.",
+   "checked_page": 1
+  },
+  "B.symbols:R_{out}": {
+   "verdict": "supported",
+   "reason": "Equation 5 defines R_out as a linear combination of R_in, G_in, B_in.",
+   "checked_page": 4
+  },
+  "B.symbols:G_{out}": {
+   "verdict": "supported",
+   "reason": "Equation 5 defines G_out in the same way.",
+   "checked_page": 4
+  },
+  "B.symbols:B_{out}": {
+   "verdict": "supported",
+   "reason": "Equation 5 defines B_out in the same way.",
+   "checked_page": 4
+  },
+  "B.symbols:R_{out}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 defines LUT nodes using R_out(p_i,q_j) divided by \u03a3_in.",
+   "checked_page": 3
+  },
+  "B.symbols:G_{out}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 defines LUT nodes using G_out(p_i,q_j) divided by \u03a3_in.",
+   "checked_page": 3
+  },
+  "B.symbols:B_{out}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 defines LUT nodes using B_out(p_i,q_j) divided by \u03a3_in.",
+   "checked_page": 3
+  },
+  "B.symbols:\\Sigma": {
+   "verdict": "supported",
+   "reason": "Source describes an overall scale factor calculated from the input camera signals; Equation 3 defines it as R_in+G_in+B_in.",
+   "checked_page": 3
+  },
+  "B.symbols:p": {
+   "verdict": "supported",
+   "reason": "Equation 3 defines p as R_in divided by \u03a3.",
+   "checked_page": 3
+  },
+  "B.symbols:q": {
+   "verdict": "supported",
+   "reason": "Equation 3 defines q as G_in divided by \u03a3.",
+   "checked_page": 3
+  },
+  "B.symbols:p_i": {
+   "verdict": "supported",
+   "reason": "Source says (i,j) are LUT node coordinates, so p_i is the first LUT node coordinate.",
+   "checked_page": 3
+  },
+  "B.symbols:q_j": {
+   "verdict": "supported",
+   "reason": "Source says (i,j) are LUT node coordinates, so q_j is the second LUT node coordinate.",
+   "checked_page": 3
+  },
+  "B.symbols:q_i": {
+   "verdict": "supported",
+   "reason": "Equation 6 uses q_i as a second coordinate in the matrix LUT-node expression.",
+   "checked_page": 4
+  },
+  "B.symbols:\\widetilde R_{LUT}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 and the surrounding text describe intermediate unscaled output values stored at LUT nodes.",
+   "checked_page": 3
+  },
+  "B.symbols:\\widetilde G_{LUT}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 and the surrounding text describe intermediate unscaled output values stored at LUT nodes.",
+   "checked_page": 3
+  },
+  "B.symbols:\\widetilde B_{LUT}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 and the surrounding text describe intermediate unscaled output values stored at LUT nodes.",
+   "checked_page": 3
+  },
+  "B.symbols:\\Sigma_{in}(p_i,q_j)": {
+   "verdict": "supported",
+   "reason": "Equation 4 uses \u03a3_in evaluated at the LUT coordinates.",
+   "checked_page": 3
+  },
+  "B.symbols:a_i": {
+   "verdict": "supported",
+   "reason": "Source says the polynomial coefficients a_i are computed via regression.",
+   "checked_page": 2
+  },
+  "B.symbols:c_{ij}": {
+   "verdict": "supported",
+   "reason": "Quote 'where cij are the 3x3 matrix coefficients.' appears verbatim on p.4 near Equation 5; the item only claims the source does not state orientation explicitly, which holds.",
+   "checked_page": 4
+  },
+  "B.symbols:\\Delta E": {
+   "verdict": "supported",
+   "reason": "Quote 'the computed colorimetric errors via CIELAB 1976' appears in the Experimental Results on p.5 (printed 254), matching the convention note.",
+   "checked_page": 5
+  },
+  "B.symbols:a_0": {
+   "verdict": "supported",
+   "reason": "Quote 'where the coefficients ai are computed via regression.' follows Equation 2 on p.2; meaning as root-polynomial coefficients is consistent.",
+   "checked_page": 2
+  },
+  "B.symbols:a_1": {
+   "verdict": "supported",
+   "reason": "Same Equation 2 context on p.2 supports coefficients computed via regression.",
+   "checked_page": 2
+  },
+  "B.symbols:a_2": {
+   "verdict": "supported",
+   "reason": "Same Equation 2 context on p.2 supports coefficients computed via regression.",
+   "checked_page": 2
+  },
+  "B.symbols:a_3": {
+   "verdict": "supported",
+   "reason": "Same Equation 2 context on p.2 supports coefficients computed via regression.",
+   "checked_page": 2
+  },
+  "B.symbols:a_m": {
+   "verdict": "supported",
+   "reason": "Equation 2 on p.2 includes a_m term; the regression statement on p.2 covers the coefficients.",
+   "checked_page": 2
+  },
+  "B.symbols:a_n": {
+   "verdict": "supported",
+   "reason": "Equation 2 on p.2 includes a_n term; the regression statement on p.2 covers the coefficients.",
+   "checked_page": 2
+  },
+  "B.equations:1": {
+   "verdict": "supported",
+   "reason": "Equation 1 on p.1 matches the integrals over all wavelengths with signal-dependent noise n_R,G,B generated in photosite wells.",
+   "checked_page": 1
+  },
+  "B.equations:2": {
+   "verdict": "supported",
+   "reason": "Quote 'the red channel transform model could be represented as follows' precedes Equation 2 on p.2; the root-polynomial form matches.",
+   "checked_page": 2
+  },
+  "B.equations:3": {
+   "verdict": "supported",
+   "reason": "Equation 3 on p.3 defines Sigma, p, q; the source states the pre-processing quantities are assumed to include only the absolute value of the camera signals.",
+   "checked_page": 3
+  },
+  "B.equations:4": {
+   "verdict": "supported",
+   "reason": "Quote 'In order to preserve linear scaling in the system, the nodes of the 2D LUT are populated with the following ratios' is on p.3 and matches Equation 4.",
+   "checked_page": 3
+  },
+  "B.equations:5": {
+   "verdict": "supported",
+   "reason": "Quote 'The matrix equations relating the input and output signals are as follows' precedes Equation 5 on p.4, matching the latex.",
+   "checked_page": 4
+  },
+  "B.equations:6": {
+   "verdict": "supported",
+   "reason": "Quote 'Dividing each of these equations by results in the following expression...' on p.4 precedes Equation 6; the source prints q_i on the right-hand side as noted.",
+   "checked_page": 4
+  },
+  "C.procedures:Compute camera chromaticity-like coordinates and scale factor": {
+   "verdict": "supported",
+   "reason": "Equation 3 on the checked page defines \u03a3 = R_in+G_in+B_in, p = R_in/\u03a3 and q = G_in/\u03a3, consistent with the item's steps.",
+   "checked_page": 3
+  },
+  "C.procedures:Apply the proposed 2D LUT camera color transform": {
+   "verdict": "supported",
+   "reason": "Source describes indexing the 2D LUT for intermediate outputs, a single multiply per channel in post-processing, and \u03a3 providing radiometric scaling; multiplying by \u03a3 is implied by Eq. 4.",
+   "checked_page": 3
+  },
+  "C.procedures:Populate 2D LUT nodes with scale-normalized output ratios": {
+   "verdict": "supported",
+   "reason": "Equation 4 defines the LUT node values as output channel divided by \u03a3_in at each (p_i,q_j) node, to preserve linear scaling.",
+   "checked_page": 3
+  },
+  "C.procedures:Generate LUT surfaces from training data or functional representations": {
+   "verdict": "supported",
+   "reason": "Source states nodes can use training data, functional representations, or both; the challenge of uniform sampling from sparse data and the smoothness constraint are both stated.",
+   "checked_page": 3
+  },
+  "C.procedures:Construct the experimental cinematic-camera comparison": {
+   "verdict": "supported",
+   "reason": "Steps match the cinematic-camera experiment: measured spectral curves, 190-element set at 3200K blackbody, 6000K D-series reference via RICD, manufacturer 3x3 IDT optimized for 3200K, 2D LUT IDT, and CIELAB 1976 errors after ACES-to-XYZ conversion.",
+   "checked_page": 5
+  },
+  "C.procedures:Construct the experimental broadcast-camera comparison": {
+   "verdict": "supported",
+   "reason": "Source describes 190 reflectances with native RGB and reference XYZ, a 3x3 matrix from a separate 772-element set via Finlayson-Drew regression because no manufacturer matrix was available, and two predicted XYZ sets.",
+   "checked_page": 5
+  },
+  "C.procedures:Evaluate saturated-color performance using a natural-reflectance dataset": {
+   "verdict": "supported",
+   "reason": "Source uses a 12,000+ element natural reflectance set, shows Rec709 and Rec2020 boundaries on both plots, and compares error histograms for colors beyond Rec709.",
+   "checked_page": 6
+  },
+  "C.parameters:Matrix transform dimensionality": {
+   "verdict": "partially_supported",
+   "reason": "The value 3x3 is correct as the most common conventional method, but the source describes it as common practice, not as a recommendation, so kind 'recommended' misrepresents it.",
+   "checked_page": 2
+  },
+  "C.parameters:LUT dimensionality": {
+   "verdict": "supported",
+   "reason": "The abstract describes the proposed method as using two-dimensional LUTs, matching value 2D.",
+   "checked_page": 1
+  },
+  "C.parameters:3D LUT size": {
+   "verdict": "partially_supported",
+   "reason": "Source says LUT sizes are 'generally constrained to sizes below 653', which is a constraint, not an observed optimum as the kind field states.",
+   "checked_page": 2
+  },
+  "C.parameters:Proof-of-concept 2D LUT dimensions": {
+   "verdict": "supported",
+   "reason": "Source states 525x525 2D LUTs were constructed as a proof of concept in the initial analysis.",
+   "checked_page": 4
+  },
+  "C.parameters:Cinematic-camera reflectance dataset": {
+   "verdict": "supported",
+   "reason": "Source states a 190-element reflectance dataset was used for the cinematic camera.",
+   "checked_page": 5
+  },
+  "C.parameters:Cinematic-camera input illuminant": {
+   "verdict": "supported",
+   "reason": "Source states native RGB signals were computed assuming a blackbody illuminant at 3200K.",
+   "checked_page": 5
+  },
+  "C.parameters:ACES reference illumination": {
+   "verdict": "supported",
+   "reason": "Source states reference ACES RGB was computed with a 6000K D-series illumination.",
+   "checked_page": 5
+  },
+  "C.parameters:Broadcast-camera test reflectances": {
+   "verdict": "supported",
+   "reason": "Source states a set of 190 reflectances was used for the broadcast test database.",
+   "checked_page": 5
+  },
+  "C.parameters:Broadcast-camera training set": {
+   "verdict": "supported",
+   "reason": "Source states a separate 772-element training set was used to generate the matrix.",
+   "checked_page": 5
+  },
+  "C.parameters:Broadcast-camera input condition": {
+   "verdict": "supported",
+   "reason": "Source states color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera.",
+   "checked_page": 5
+  },
+  "C.parameters:Natural reflectance dataset": {
+   "verdict": "supported",
+   "reason": "Source states a 12,000+ element natural reflectance set was used in the Figure 8 analysis.",
+   "checked_page": 6
+  },
+  "C.normative_requirements:#d53ede6d": {
+   "verdict": "supported",
+   "reason": "Source states the LUT surfaces should be well-behaved in the extrapolation regions outside the (p,q) spectral locus of the camera.",
+   "checked_page": 3
+  },
+  "C.acceptance_criteria:#44d3e76b": {
+   "verdict": "supported",
+   "reason": "Abstract states mean deltaE errors are reduced by more than a factor of three for several cinematic and broadcast cameras as saturation increases.",
+   "checked_page": 1
+  },
+  "D.results:#9a5fbf18": {
+   "verdict": "supported",
+   "reason": "Abstract states modest reduction of mean deltaE for lower-saturation colors across several cinematic and broadcast cameras; value 'modest' matches source wording.",
+   "checked_page": 1
+  },
+  "D.results:#d9a0267c": {
+   "verdict": "supported",
+   "reason": "Abstract states mean deltaE errors reduced by more than a factor of three as saturation increases.",
+   "checked_page": 1
+  },
+  "D.results:#a663932e": {
+   "verdict": "supported",
+   "reason": "Experimental Results on p.4 says 525x525 2D LUTs were constructed as proof of concept; unit 'nodes' is an inference but consistent with LUT dimensions.",
+   "checked_page": 4
+  },
+  "D.results:#96ad592e": {
+   "verdict": "supported",
+   "reason": "p.4 states 525x525 roughly corresponds to memory footprint required for a 653 3D LUT.",
+   "checked_page": 4
+  },
+  "D.results:#58304840": {
+   "verdict": "partially_supported",
+   "reason": "p.5 says average E=5 for the 3x3 IDT, but the 190 reflectances and 3200K blackbody are correct; however the 3x3 IDT is baseline and the item's n/protocol are fine. Mainly the 'reference ACES' baseline is accurate; value is correct.",
+   "checked_page": 5
+  },
+  "D.results:#8b5838d2": {
+   "verdict": "missing_condition",
+   "reason": "p.5 states mean error below E=2 for the 2D LUT, but the source does not state the 2D LUT's illuminant condition as 3200K blackbody for the 2D LUT specifically beyond the shared setup; the reference 6000K D-series detail is present in source. Condition set is a reasonable paraphrase but the 'below E=2' result is only given relative to a 3x3 IDT average of E=5.",
+   "checked_page": 5
+  },
+  "D.results:#bfb0bea1": {
+   "verdict": "supported",
+   "reason": "p.5 states the number of samples with E>5 is greatly reduced when using the 2D LUT.",
+   "checked_page": 5
+  },
+  "D.results:#75985d5d": {
+   "verdict": "supported",
+   "reason": "p.5 broadcast-camera example: 'a set of 190 reflectances were used for the test database'.",
+   "checked_page": 5
+  },
+  "D.results:#1a54c181": {
+   "verdict": "supported",
+   "reason": "p.5: 3x3 matrix generated using a separate 772-element training set with Finlayson-Drew regression.",
+   "checked_page": 5
+  },
+  "D.results:#8a453a60": {
+   "verdict": "supported",
+   "reason": "p.5 reports a modest improvement in average color errors for the 2D LUT in the broadcast example.",
+   "checked_page": 5
+  },
+  "D.results:#5a94e2f3": {
+   "verdict": "supported",
+   "reason": "p.6 Figure 8 discussion mentions a 12,000+ element natural reflectance set.",
+   "checked_page": 6
+  },
+  "D.results:#fb579c8e": {
+   "verdict": "supported",
+   "reason": "p.6: mean error for the 3x3 matrix in excess of E=8 for colors beyond Rec709.",
+   "checked_page": 6
+  },
+  "D.results:#1cec7d04": {
+   "verdict": "supported",
+   "reason": "p.6: 2D LUT transform gives E=2.21 for colors beyond Rec709.",
+   "checked_page": 6
+  },
+  "D.comparisons:#ad83def9": {
+   "verdict": "supported",
+   "reason": "p.4 states 2D LUT approach consistently yielded significantly lower average color errors, particularly for saturated colors.",
+   "checked_page": 4
+  },
+  "D.comparisons:#91c80913": {
+   "verdict": "supported",
+   "reason": "p.5 gives average E=5 for 3x3 matrix and mean below E=2 for 2D LUT in the cinematic example.",
+   "checked_page": 5
+  },
+  "D.comparisons:#2768bb62": {
+   "verdict": "supported",
+   "reason": "p.5 broadcast example reports modest improvement in average color errors for 2D LUT.",
+   "checked_page": 5
+  },
+  "D.comparisons:#636077cc": {
+   "verdict": "supported",
+   "reason": "p.6 Figure 9 discussion: 3x3 mean in excess of E=8; 2D LUT E=2.21.",
+   "checked_page": 6
+  },
+  "D.comparisons:#7dedbdf8": {
+   "verdict": "supported",
+   "reason": "p.6 Figure 8 discussion matches the 3x3 near-white good, large saturation errors, and 2D LUT low errors throughout.",
+   "checked_page": 6
+  },
+  "D.comparisons:#6537cabf": {
+   "verdict": "supported",
+   "reason": "p.2 states higher order polynomial relative to linear 3x3 matrix has been shown to produce much greater accuracy.",
+   "checked_page": 2
+  },
+  "D.comparisons:#06ace84d": {
+   "verdict": "supported",
+   "reason": "p.2 states polynomial methods require considerably more computation at run time.",
+   "checked_page": 2
+  },
+  "D.comparisons:#88788f93": {
+   "verdict": "supported",
+   "reason": "p.3 states 2D LUT approach requires memory footprint comparable to 3D LUT with relatively low pixel-processing complexity.",
+   "checked_page": 3
+  },
+  "D.comparisons:#ed50ffeb": {
+   "verdict": "supported",
+   "reason": "p.6 Conclusions: modest reduction of mean E errors for colors within Rec709 primaries.",
+   "checked_page": 6
+  },
+  "D.comparisons:#759b9ca4": {
+   "verdict": "supported",
+   "reason": "p.6 Conclusions: improvement becomes much more significant for saturated colors.",
+   "checked_page": 6
+  },
+  "E.assumptions:#808b60b5": {
+   "verdict": "supported",
+   "reason": "Page 1 Eq.1 text states the noise term is signal-dependent electronic noise generated in the photosite wells, and the integrals project L(\u03bb) onto spectral sensitivities over all wavelengths.",
+   "checked_page": 1
+  },
+  "E.assumptions:#58bb01c3": {
+   "verdict": "supported",
+   "reason": "Page 3 says the pre-processing quantities are assumed to include only the absolute value of the camera signals.",
+   "checked_page": 3
+  },
+  "E.assumptions:#5b835003": {
+   "verdict": "supported",
+   "reason": "Page 3 says (p,q) are chromaticity-like coordinates from native signals and an overall scale factor is computed from incoming signals for radiometric scaling.",
+   "checked_page": 3
+  },
+  "E.assumptions:#d2d83b01": {
+   "verdict": "supported",
+   "reason": "Page 3 says LUT nodes can be populated using reflectance training data, pure functional representations, or a combination.",
+   "checked_page": 3
+  },
+  "E.assumptions:#cf72866d": {
+   "verdict": "supported",
+   "reason": "Page 3 describes creating a uniformly sampled LUT surface from scattered and often sparse (p,q) data.",
+   "checked_page": 3
+  },
+  "E.assumptions:#0d1d66c8": {
+   "verdict": "overgeneralized",
+   "reason": "Page 3 says imposing a smoothness constraint is of importance because there can be a tendency to over-fit. It does not say a smoothness constraint is required in all cases.",
+   "checked_page": 3
+  },
+  "E.assumptions:#51190026": {
+   "verdict": "supported",
+   "reason": "Page 5 states native RGB signals were computed assuming a blackbody illuminant at 3200K for the cinematic camera example.",
+   "checked_page": 5
+  },
+  "E.assumptions:#34a74af6": {
+   "verdict": "supported",
+   "reason": "Page 5 states reference ACES RGB was computed per the ACES RICD with a 6000K D-series illumination.",
+   "checked_page": 5
+  },
+  "E.assumptions:#38674e5c": {
+   "verdict": "supported",
+   "reason": "Page 5 states a set of 190 reflectances was used for the test database and a separate 772-element training set generated the 3x3 matrix.",
+   "checked_page": 5
+  },
+  "E.assumptions:#82b1f1a9": {
+   "verdict": "supported",
+   "reason": "Page 5 states that after ACES to XYZ conversion, errors are computed via CIELAB 1976.",
+   "checked_page": 5
+  },
+  "E.invariances:#4fb7b075": {
+   "verdict": "partially_supported",
+   "reason": "Page 3 says node ratios preserve linear scaling and post-processing is a single multiply per channel. The specific claim that scaling the scale factor scales output is an inference not stated verbatim.",
+   "checked_page": 3
+  },
+  "E.invariances:#8f16632b": {
+   "verdict": "supported",
+   "reason": "Page 2 states the root-polynomial transform preserves linear scaling with respect to intensity, as doubling inputs doubles outputs.",
+   "checked_page": 2
+  },
+  "E.invariances:#139bc2b2": {
+   "verdict": "supported",
+   "reason": "Page 2 says the most common matrix approaches impose white point preservation as a regression constraint. The proposed method is not described as having it.",
+   "checked_page": 2
+  },
+  "E.limitations:#1b6c4282": {
+   "verdict": "supported",
+   "reason": "Page 2 says undesirable values may be generated for inputs outside the regression training set for polynomial methods.",
+   "checked_page": 2
+  },
+  "E.limitations:#c85e652b": {
+   "verdict": "supported",
+   "reason": "Page 2 says polynomial methods require considerably more run-time computation, particularly if nth roots are needed. The 'resource constraints' framing matches 'standpoint of system resources'.",
+   "checked_page": 2
+  },
+  "E.limitations:#00613e95": {
+   "verdict": "supported",
+   "reason": "Page 2 says 3D LUT design is highly sparse, accuracy between nodes may be compromised, and errors persist in some regions; preshaper 1D LUTs and tetrahedral interpolation are mentioned.",
+   "checked_page": 2
+  },
+  "E.limitations:#3e5edd56": {
+   "verdict": "supported",
+   "reason": "Page 3 states creating a uniformly sampled LUT surface from scattered and sparse (p,q) data is the challenge.",
+   "checked_page": 3
+  },
+  "E.limitations:#b4d5e601": {
+   "verdict": "supported",
+   "reason": "Page 3 says a smoothness constraint is of importance because of a tendency to over-fit the training data.",
+   "checked_page": 3
+  },
+  "E.limitations:#c450a748": {
+   "verdict": "supported",
+   "reason": "Page 3 says LUT surfaces should be well-behaved outside the (p,q) spectral locus because camera noise can produce (p,q) values there.",
+   "checked_page": 3
+  },
+  "E.limitations:#69999657": {
+   "verdict": "supported",
+   "reason": "Page 5 says some large errors cannot fundamentally be avoided due to different metameric behavior between the camera and the RICD.",
+   "checked_page": 5
+  },
+  "E.limitations:#53f10dd2": {
+   "verdict": "supported",
+   "reason": "Page 1 abstract states 3x3 matrix colorimetric errors can become significant for saturated colors, such as those beyond Rec709; the 2D-LUT is presented as the alternative.",
+   "checked_page": 1
+  },
+  "E.limitations:#3c7d66bc": {
+   "verdict": "supported",
+   "reason": "Page 4 says smaller LUTs were not explored and that similar performance is believed achievable with 1D preshaper LUTs, without an experiment.",
+   "checked_page": 4
+  },
+  "E.claims:C-001": {
+   "verdict": "supported",
+   "reason": "Page 3 Equation 3 defines Sigma = Rin+Gin+Bin, p = Rin/Sigma and q = Gin/Sigma. The quoted text is only a partial sentence, but the formula matches.",
+   "checked_page": 3
+  },
+  "E.claims:C-002": {
+   "verdict": "supported",
+   "reason": "Page 3 says the LUT nodes are populated with the ratios (Eq.4) in order to preserve linear scaling.",
+   "checked_page": 3
+  },
+  "E.claims:C-003": {
+   "verdict": "supported",
+   "reason": "Page 4 states Equation 6 indicates the 3x3 matrix can be represented as three planar LUT surfaces.",
+   "checked_page": 4
+  },
+  "E.claims:C-004": {
+   "verdict": "supported",
+   "reason": "Page 3 says (p,q) index the 2D LUT to produce intermediate outputs, and an overall scale factor provides radiometric scaling of the final output.",
+   "checked_page": 3
+  },
+  "E.claims:C-005": {
+   "verdict": "supported",
+   "reason": "Page 3 states either bilinear or bicubic methods will be sufficient for the 2D lookup stage.",
+   "checked_page": 3
+  },
+  "E.claims:C-006": {
+   "verdict": "supported",
+   "reason": "Page 4 states the 2D LUT approach consistently yielded significantly lower average color errors, particularly for saturated colors, across several cinematic and broadcast cameras.",
+   "checked_page": 4
+  },
+  "E.claims:C-007": {
+   "verdict": "supported",
+   "reason": "Page 5 states the 3x3 average E=5 and the 2D LUT mean error below E=2, for the 190-reflectance cinematic example with 3200K native and 6000K reference illumination.",
+   "checked_page": 5
+  },
+  "E.claims:C-008": {
+   "verdict": "unsupported",
+   "reason": "Page 6 Figure 9 discussion gives 3x3 mean error above E=8 and 2D LUT E=2.21 for colors beyond Rec709, but does not state these are broadcast-camera results. The Figure 9 caption also names no camera.",
+   "checked_page": 6
+  },
+  "E.claims:C-009": {
+   "verdict": "supported",
+   "reason": "Page 6 Conclusions state the 2D LUT shows a modest reduction of mean E errors for colors within the Rec709 primaries across several cinematic and broadcast cameras.",
+   "checked_page": 6
+  },
+  "E.claims:C-010": {
+   "verdict": "supported",
+   "reason": "Page 1 abstract says the improvement becomes much more significant as saturation increases, with mean deltaE errors reduced by more than a factor of three.",
+   "checked_page": 1
+  },
+  "E.claims:C-011": {
+   "verdict": "supported",
+   "reason": "Page 6 Figure 8 discussion says the 3x3 matrix performs well near white but has significant errors at higher saturation, while the 2D LUT keeps low errors throughout; the Figure 8 caption identifies a broadcast camera.",
+   "checked_page": 6
+  },
+  "E.claims:C-012": {
+   "verdict": "supported",
+   "reason": "Page 5 states there are a few samples with large errors that cannot fundamentally be avoided in the cinematic example.",
+   "checked_page": 5
+  },
+  "E.claims:C-013": {
+   "verdict": "supported",
+   "reason": "Page 3 says the 2D-LUT approach requires a memory footprint comparable to the 3D LUT with relatively low pixel-processing complexity.",
+   "checked_page": 3
+  },
+  "E.claims:C-014": {
+   "verdict": "supported",
+   "reason": "Page 4 states 525x525 2D LUTs were constructed as a proof of concept, roughly corresponding to the memory footprint for a 653 3D LUT.",
+   "checked_page": 4
+  }
+ },
+ "audited": 151,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.01721412,
+ "dr_name": "dr.repaired.json"
+}

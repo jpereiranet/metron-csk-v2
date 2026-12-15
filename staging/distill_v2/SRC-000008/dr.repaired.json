@@ -1,0 +1,3832 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000008",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Camera-native input transforms based on 3x3 matrices can produce significant colorimetric errors for saturated colors, while alternative polynomial and 3D-LUT methods have computational, stability, sparsity, or memory-related drawbacks.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "However, the associated colorimetric errors can become significant for saturated colors, for example those beyond Rec709.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Existing Methods for Input Color Transforms",
+          "quote": "However, this method suffers from its instability with respect to intensity scaling",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Existing Methods for Input Color Transforms",
+          "quote": "LUT sizes are generally constrained to sizes below 653",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A two-dimensional lookup-table input color transform can achieve more accurate camera colorimetric transformations than a 3x3 matrix while retaining relatively low pixel-processing complexity and a memory footprint comparable to a 3D LUT.",
+      "evidence": [
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Color Transforms Based on 2D LUTs",
+          "quote": "We propose an alternate approach to improved-accuracy camera color transforms, that requires a memory footprint comparable to the 3D LUT but carries a relatively low complexity during pixel processing.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Color Transforms Based on 2D LUTs",
+          "quote": "The importance of the 2D LUT is evident; it provides many degrees of freedom and thus the ability to tailor the LUT surfaces to minimize colorimetric errors",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Input color transforms from native camera RGB signals to defined working-space colorimetry such as ACES, XYZ, or XYZ D65.",
+      "Two-dimensional LUT transforms using chromaticity-like coordinates (p,q), an input scale factor, and post-processing radiometric scaling.",
+      "Cinematic and broadcast camera systems.",
+      "Colorimetric accuracy evaluated for colors within Rec709 primaries and for more saturated colors, including colors beyond Rec709.",
+      "Comparisons between 2D LUT and 3x3 matrix input transforms."
+    ],
+    "scope_out": [
+      "Rendering choices and later rendering stages, including the Reference Rendering Transform, Look Modification Transform, and Output Device Transform.",
+      "The final destination display transformation and output display rendering.",
+      "Exploration of smaller than 525x525 2D LUTs.",
+      "Color correction after the input transform."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Cinematic camera",
+          "details": "A cinematic camera for which the spectral response curves were directly measured; the camera-native signals were transformed to ACES.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "As an example, consider the Input Device Transform (camera native to ACES) for a cinematic camera for which we directly measured the spectral response curves.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Broadcast camera",
+          "details": "A broadcast camera with spectral response curves provided by the authors of reference [4]; camera-native signals were transformed to XYZ D65.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "For another example, color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera, with spectral response curves provided by the authors of [4].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "ACES colorimetry / ACES RGB",
+          "details": "The cinematic-camera input transform target was ACES; reference ACES RGB values were computed according to the ACES Reference Image Capture Device specification.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Introduction",
+              "quote": "the problem reduces to emulating the Reference Image Capture Device (RICD) which assumes a D60 illuminant",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "These same reflectance values were used to compute reference ACES RGB values according to the ACES Reference Image Capture Device (RICD) [5] specification",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "XYZ",
+          "details": "XYZ was used as a destination colorimetry and as the intermediate space for computing colorimetric errors.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "common examples involving transformations into XYZ or the sRGB.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "For another example, color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "XYZ D65",
+          "details": "The broadcast-camera target was XYZ D65.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Rec709 and Rec2020 boundaries",
+          "details": "The boundaries were shown for illustration in the chromaticity-domain comparison; they were not described as measurement targets.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Experimental Results",
+              "quote": "For illustration purposes, the Rec709 and Rec2020 boundaries are shown on both plots.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Blackbody illuminant",
+          "details": "A blackbody illuminant at 3200K was used to compute native RGB signals for the cinematic-camera example.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "native RGB signals were computed assuming a blackbody illuminant at 3200K.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "D-series illumination",
+          "details": "D-series illumination at 6000K was used to compute reference ACES RGB values for the cinematic-camera example.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "with a 6000K D-series illumination.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "3200K camera illumination",
+          "details": "The broadcast-camera example was described as a 3200K camera-native to XYZ D65 transform.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Spectral response measurement",
+          "details": "The cinematic camera spectral response curves were directly measured; no measurement instrument is specified.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "for which we directly measured the spectral response curves.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CIELAB 1976 colorimetric error",
+          "details": "Colorimetric errors were computed via CIELAB 1976 after conversion from ACES to XYZ for the cinematic-camera example.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "Following conversion from ACES to XYZ, Figure 6a shows the computed colorimetric errors via CIELAB 1976",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "2D LUT size",
+          "details": "The initial proof-of-concept 2D LUTs were 525x525.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Experimental Results",
+              "quote": "In our initial analysis, 525x525 2D LUTs were constructed as a proof of concept",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Reflectance dataset for cinematic-camera example",
+          "details": "A 190-element reflectance dataset was used to compute native RGB signals and reference ACES RGB values.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "Using these characteristics in conjunction with a 190-element reflectance dataset",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Reflectance test database for broadcast-camera example",
+          "details": "A set of 190 reflectances was used to generate native RGB and reference XYZ values.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "a set of 190 reflectances were used for the test database",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Training set for broadcast-camera matrix",
+          "details": "A separate 772-element training set was used to generate the 3x3 matrix with Finlayson-Drew white-point-preserving regression.",
+          "evidence": [
+            {
+              "page_printed": "254",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "one was generated using a separate 772-element training set and Finlayson-Drew white-point preserving regression [9].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Natural reflectance set",
+          "details": "A 12,000+ element natural reflectance set was used for the color-error plots as a function of reference chromaticity.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Experimental Results",
+              "quote": "using a 12,000+ element natural reflectance set.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "native raw",
+        "definition_quote": "The digital values produced at this point are typically designated as \u201cnative raw\u201d, to reflect the fact that no color processing has been applied to the RGB signals.",
+        "scope": "Digital values after analog-to-digital conversion",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The digital values produced at this point are typically designated as \u201cnative raw\u201d",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "input color transform",
+        "definition_quote": "the input color transform",
+        "scope": "Transformation from native camera signals to a defined destination colorimetry",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "we focus our attention entirely on the input color transform",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Input Device Transform (IDT)",
+        "definition_quote": "The Input Device Transform (IDT) is responsible for converting the camera signals into the ACES colorimetry.",
+        "scope": "ACES workflow",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The Input Device Transform (IDT) is responsible for converting the camera signals into the ACES colorimetry.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Reference Image Capture Device (RICD)",
+        "definition_quote": "the problem reduces to emulating the Reference Image Capture Device (RICD) which assumes a D60 illuminant",
+        "scope": "ACES workflow",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "the problem reduces to emulating the Reference Image Capture Device (RICD) which assumes a D60 illuminant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "3x3 matrix transform",
+        "definition_quote": "The most common method of input color transforms involves the use of 3x3 matrices",
+        "scope": "Input color transforms",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "The most common method of input color transforms involves the use of 3x3 matrices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "root-polynomial transform",
+        "definition_quote": "An important feature of the root-polynomial transform is the preservation of linear scaling with respect to intensity",
+        "scope": "Polynomial input color transforms",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "An important feature of the root-polynomial transform is the preservation of linear scaling with respect to intensity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "3D lookup table",
+        "definition_quote": "For systems with larger computational and memory resources, 3D lookup tables have also been widely used in this domain.",
+        "scope": "Input color transforms",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "For systems with larger computational and memory resources, 3D lookup tables have also been widely used in this domain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "2D lookup table",
+        "definition_quote": "The architecture is illustrated in Figure 4, and consists of a pre-processing block that precedes a 2D lookup, and finally a post-processing block.",
+        "scope": "Proposed camera color transform",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "a pre-processing block that precedes a 2D lookup, and finally a post-processing block",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "chromaticity-like coordinates",
+        "definition_quote": "chromaticity-like coordinates (p,q) are computed using the native camera signals",
+        "scope": "Pre-processing stage of the proposed transform",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "chromaticity-like coordinates (p,q) are computed using the native camera signals.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "LUT node",
+        "definition_quote": "where (i,j) represent the LUT node coordinates",
+        "scope": "2D LUT representation",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "where (i,j) represent the LUT node coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "white point preservation",
+        "definition_quote": "most common approaches impose white point preservation as a constraint to the regression problem",
+        "scope": "3x3 matrix coefficient regression",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "most common approaches impose white point preservation as a constraint to the regression problem",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "CIELAB 1976",
+        "definition_quote": "the computed colorimetric errors via CIELAB 1976",
+        "scope": "Colorimetric error evaluation",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "the computed colorimetric errors via CIELAB 1976",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "L(\\lambda)",
+        "meaning": "Focal plane spectral power distribution",
+        "dimension": "spectral function of wavelength",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the projection of the focal plane spectral power distribution L(\uf06c)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "Wavelength",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "over all wavelengths",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar r(\\lambda)",
+        "meaning": "Red spectral sensitivity function",
+        "dimension": "spectral function of wavelength",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the RGB spectral sensitivity functions \u074e\u0305\u123a\u07e3\u123b",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar g(\\lambda)",
+        "meaning": "Green spectral sensitivity function",
+        "dimension": "spectral function of wavelength",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the RGB spectral sensitivity functions \u074e\u0305\u123a\u07e3\u123b, \u0743\u0305 \u123a\u07e3\u123b",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar b(\\lambda)",
+        "meaning": "Blue spectral sensitivity function",
+        "dimension": "spectral function of wavelength",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u0743\u0305 \u123a\u07e3\u123b, \u073e\u0d24\u123a\u07e3\u123b over all wavelengths",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_{in}",
+        "meaning": "Native camera red input signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u0734\u0bdc\u0be1\u0d4c\u05ec L\u123a\u07e3\u123b\u074e\u0305\u123a\u07e3\u123b\u0740\u07e3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_{in}",
+        "meaning": "Native camera green input signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u0729\u0bdc\u0be1\u0d4c\u05ec L\u123a\u07e3\u123b\u0743\u0305\u123a\u07e3\u123b\u0740\u07e3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_{in}",
+        "meaning": "Native camera blue input signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u0724\u0bdc\u0be1\u0d4c\u05ec L\u123a\u07e3\u123b\u073e\u0d24\u123a\u07e3\u123b\u0740\u07e3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "n_R",
+        "meaning": "Signal-dependent electronic noise generated in the red photosite well",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the term nR,G,B refers to the signal-dependent electronic noise generated in the photosite wells.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_G",
+        "meaning": "Signal-dependent electronic noise generated in the green photosite well",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the term nR,G,B refers to the signal-dependent electronic noise generated in the photosite wells.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n_B",
+        "meaning": "Signal-dependent electronic noise generated in the blue photosite well",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "the term nR,G,B refers to the signal-dependent electronic noise generated in the photosite wells.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_{out}",
+        "meaning": "Red output signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 5",
+            "quote": "\u0734\u0be2\u0be8\u0be7\u0d4c\u073f\u0b35\u0b35\u0734\u0bdc\u0be1\u0d45\u073f\u0b35\u0b36\u0729\u0bdc\u0be1\u0d45\u073f\u0b35\u0b37\u0724\u0bdc\u0be1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_{out}",
+        "meaning": "Green output signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 5",
+            "quote": "\u0729\u0be2\u0be8\u0be7\u0d4c\u073f\u0b36\u0b35\u0734\u0bdc\u0be1\u0d45\u073f\u0b36\u0b36\u0729\u0bdc\u0be1\u0d45\u073f\u0b36\u0b37\u0724\u0bdc\u0be1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_{out}",
+        "meaning": "Blue output signal",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 5",
+            "quote": "\u0724\u0be2\u0be8\u0be7\u0d4c\u073f\u0b37\u0b35\u0734\u0bdc\u0be1\u0d45\u073f\u0b37\u0b36\u0729\u0bdc\u0be1\u0d45\u073f\u0b37\u0b37\u0724\u0bdc\u0be1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R_{out}(p_i,q_j)",
+        "meaning": "Red output signal evaluated at LUT coordinates (p_i,q_j)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0734\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f\u0d4c\u0734\u0be2\u0be8\u0be7\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_{out}(p_i,q_j)",
+        "meaning": "Green output signal evaluated at LUT coordinates (p_i,q_j)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0729\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f\u0d4c\u0729\u0be2\u0be8\u0be7\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B_{out}(p_i,q_j)",
+        "meaning": "Blue output signal evaluated at LUT coordinates (p_i,q_j)",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0724\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f\u0d4c\u0724\u0be2\u0be8\u0be7\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "Overall input camera signal scale factor",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "An overall scale factor (\uf053) is also calculated from the incoming camera signals",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "First chromaticity-like coordinate, equal to R_in divided by \u03a3",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "\u074c\u0d4c R\u0bdc\u0be1 / \u0b8a",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "Second chromaticity-like coordinate, equal to G_in divided by \u03a3",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "\u074d\u0d4c G\u0bdc\u0be1 / \u0b8a",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "p_i",
+        "meaning": "First coordinate of a 2D LUT node",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "where (i,j) represent the LUT node coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_j",
+        "meaning": "Second coordinate of a 2D LUT node",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "where (i,j) represent the LUT node coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q_i",
+        "meaning": "Second coordinate appearing in the 3x3 matrix LUT-node expression",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 6",
+            "quote": "\u0734\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f\u0d4c\u123a\u073f\u0b35\u0b35\u0d46\u073f\u0b35\u0b37\u123b\u074c\u0bdc\u0d45\u123a\u073f\u0b35\u0b36\u0d46\u073f\u0b35\u0b37\u123b\u074d\u0bdc\u0d45\u073f\u0b35\u0b37",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\widetilde R_{LUT}(p_i,q_j)",
+        "meaning": "Unscaled red output value stored at a 2D LUT node",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0734\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\widetilde G_{LUT}(p_i,q_j)",
+        "meaning": "Unscaled green output value stored at a 2D LUT node",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0729\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\widetilde B_{LUT}(p_i,q_j)",
+        "meaning": "Unscaled blue output value stored at a 2D LUT node",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u0724\u0de8\u0bc5\u0bce\u0bcd\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Sigma_{in}(p_i,q_j)",
+        "meaning": "Input scale factor evaluated at LUT coordinates",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "\u03a3\u0bdc\u0be1\u0d6b\u074c\u0bdc, \u074d\u0bdd\u0d6f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_i",
+        "meaning": "Polynomial transform coefficients computed via regression",
+        "dimension": "scalar coefficient",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c_{ij}",
+        "meaning": "3x3 matrix coefficients",
+        "dimension": "scalar coefficients in a 3x3 matrix",
+        "unit": null,
+        "convention": "The source does not state row/column orientation.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 5",
+            "quote": "where cij are the 3x3 matrix coefficients.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta E",
+        "meaning": "Colorimetric color error metric",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": "Reported using CIELAB 1976 in the cited example.",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "the computed colorimetric errors via CIELAB 1976",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a_0",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_1",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_2",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_3",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_m",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a_n",
+        "meaning": "coefficients of the root-polynomial transform",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where the coefficients ai are computed via regression.",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "R_{in}=\\int_{0}^{\\infty}L(\\lambda)\\bar r(\\lambda)d\\lambda+n_R,\\\\ G_{in}=\\int_{0}^{\\infty}L(\\lambda)\\bar g(\\lambda)d\\lambda+n_G,\\\\ B_{in}=\\int_{0}^{\\infty}L(\\lambda)\\bar b(\\lambda)d\\lambda+n_B",
+        "role": "model",
+        "variables": [
+          "R_{in}",
+          "G_{in}",
+          "B_{in}",
+          "L(\\lambda)",
+          "\\lambda",
+          "\\bar r(\\lambda)",
+          "\\bar g(\\lambda)",
+          "\\bar b(\\lambda)",
+          "n_R",
+          "n_G",
+          "n_B"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The integrations extend over all wavelengths.",
+          "The noise terms are signal-dependent electronic noise generated in the photosite wells."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "\u0734\u0bdc\u0be1\u0d4c\u05ec L\u123a\u07e3\u123b\u074e\u0305\u123a\u07e3\u123b\u0740\u07e3 \u0d45\u074a\u0bcb",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "R_{out}=a_0R_{in}+a_1G_{in}+a_2B_{in}+a_3\\sqrt[3]{R_{in}G_{in}}+\\cdots+a_m\\sqrt[3]{R_{in}G_{in}B_{in}}+\\cdots+a_n\\sqrt[n]{R_{in}^{2}G_{in}}",
+        "role": "model",
+        "variables": [
+          "R_{out}",
+          "R_{in}",
+          "G_{in}",
+          "B_{in}",
+          "a_0",
+          "a_1",
+          "a_2",
+          "a_3",
+          "a_m",
+          "a_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The coefficients a_i are computed via regression."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "the red channel transform model could be represented as follows",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "\\Sigma=R_{in}+G_{in}+B_{in},\\\\ p=\\frac{R_{in}}{\\Sigma},\\\\ q=\\frac{G_{in}}{\\Sigma}",
+        "role": "normalization",
+        "variables": [
+          "\\Sigma",
+          "R_{in}",
+          "G_{in}",
+          "B_{in}",
+          "p",
+          "q"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The pre-processing quantities are assumed to include only the absolute value of the camera signals."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3",
+            "quote": "\u03a3 \u0d4c\u0734\u0bdc\u0be1\u0d45\u0729\u0bdc\u0be1\u0d45\u0724\u0bdc\u0be1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "\\widetilde R_{LUT}(p_i,q_j)=\\frac{R_{out}(p_i,q_j)}{\\Sigma_{in}(p_i,q_j)},\\\\ \\widetilde G_{LUT}(p_i,q_j)=\\frac{G_{out}(p_i,q_j)}{\\Sigma_{in}(p_i,q_j)},\\\\ \\widetilde B_{LUT}(p_i,q_j)=\\frac{B_{out}(p_i,q_j)}{\\Sigma_{in}(p_i,q_j)}",
+        "role": "normalization",
+        "variables": [
+          "\\widetilde R_{LUT}(p_i,q_j)",
+          "\\widetilde G_{LUT}(p_i,q_j)",
+          "\\widetilde B_{LUT}(p_i,q_j)",
+          "R_{out}(p_i,q_j)",
+          "G_{out}(p_i,q_j)",
+          "B_{out}(p_i,q_j)",
+          "\\Sigma_{in}(p_i,q_j)",
+          "p_i",
+          "q_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The ratios populate the 2D LUT nodes.",
+          "The construction is used to preserve linear scaling in the system."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "In order to preserve linear scaling in the system, the nodes of the 2D LUT are populated with the following ratios",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "R_{out}=c_{11}R_{in}+c_{12}G_{in}+c_{13}B_{in},\\\\ G_{out}=c_{21}R_{in}+c_{22}G_{in}+c_{23}B_{in},\\\\ B_{out}=c_{31}R_{in}+c_{32}G_{in}+c_{33}B_{in}",
+        "role": "model",
+        "variables": [
+          "R_{out}",
+          "G_{out}",
+          "B_{out}",
+          "R_{in}",
+          "G_{in}",
+          "B_{in}",
+          "c_{ij}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "The coefficients c_ij are the 3x3 matrix coefficients."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 5",
+            "quote": "The matrix equations relating the input and output signals are as follows",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "\\widetilde R_{LUT}(p_i,q_j)=(c_{11}-c_{13})p_i+(c_{12}-c_{13})q_i+c_{13},\\\\ \\widetilde G_{LUT}(p_i,q_j)=(c_{21}-c_{23})p_i+(c_{22}-c_{23})q_i+c_{23},\\\\ \\widetilde B_{LUT}(p_i,q_j)=(c_{31}-c_{33})p_i+(c_{32}-c_{33})q_i+c_{33}",
+        "role": "derivation_step",
+        "variables": [
+          "\\widetilde R_{LUT}(p_i,q_j)",
+          "\\widetilde G_{LUT}(p_i,q_j)",
+          "\\widetilde B_{LUT}(p_i,q_j)",
+          "c_{ij}",
+          "p_i",
+          "q_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Each matrix equation is divided by \u03a3.",
+          "The source prints q_i in the right-hand sides."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 6",
+            "quote": "Dividing each of these equations by \uf053 results in the following expression for the LUT nodes for a 3x3 matrix",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Compute camera chromaticity-like coordinates and scale factor",
+        "purpose": "Prepare native camera RGB signals for indexing a two-dimensional lookup table and preserve radiometric scaling.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate the incoming scale factor as the sum of the native camera RGB signals.",
+            "inputs": [
+              "R_in",
+              "G_in",
+              "B_in"
+            ],
+            "outputs": [
+              "\u03a3"
+            ],
+            "parameters": [
+              "\u03a3 = R_in + G_in + B_in"
+            ],
+            "preconditions": [
+              "Native camera signals are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 3",
+                "quote": "\u03a3 = R_in + G_in + B_in",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate p as the red native signal divided by the scale factor.",
+            "inputs": [
+              "R_in",
+              "\u03a3"
+            ],
+            "outputs": [
+              "p"
+            ],
+            "parameters": [
+              "p = R_in/\u03a3"
+            ],
+            "preconditions": [
+              "\u03a3 has been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 3",
+                "quote": "p = R_in/\u03a3",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate q as the green native signal divided by the scale factor.",
+            "inputs": [
+              "G_in",
+              "\u03a3"
+            ],
+            "outputs": [
+              "q"
+            ],
+            "parameters": [
+              "q = G_in/\u03a3"
+            ],
+            "preconditions": [
+              "\u03a3 has been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 3",
+                "quote": "q = G_in/\u03a3",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "chromaticity-like coordinates (p,q) are computed using the native camera signals",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-002",
+        "name": "Apply the proposed 2D LUT camera color transform",
+        "purpose": "Transform native camera RGB signals into output color signals using a 2D lookup and scale restoration.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Use p and q to index the 2D LUT and obtain unscaled intermediate output values.",
+            "inputs": [
+              "p",
+              "q"
+            ],
+            "outputs": [
+              "R\u0303",
+              "G\u0303",
+              "B\u0303"
+            ],
+            "parameters": [
+              "2D LUT"
+            ],
+            "preconditions": [
+              "p and q have been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Color Transforms Based on 2D LUTs",
+                "quote": "These are used to index into the 2D LUT and produce intermediate output values",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Multiply each intermediate output channel by the incoming scale factor.",
+            "inputs": [
+              "R\u0303",
+              "G\u0303",
+              "B\u0303",
+              "\u03a3"
+            ],
+            "outputs": [
+              "R_out",
+              "G_out",
+              "B_out"
+            ],
+            "parameters": [
+              "One multiply for each channel"
+            ],
+            "preconditions": [
+              "The 2D LUT has produced intermediate output values and \u03a3 has been calculated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Color Transforms Based on 2D LUTs",
+                "quote": "Finally the post-processing block will require a single multiply for each channel.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "The architecture is illustrated in Figure 4, and consists of a pre-processing block that precedes a 2D lookup, and finally a post-processing block.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-003",
+        "name": "Populate 2D LUT nodes with scale-normalized output ratios",
+        "purpose": "Populate LUT nodes while preserving linear scaling with respect to intensity.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "At each LUT node coordinate (p_i,q_j), calculate the output red ratio by dividing R_out by the input scale factor.",
+            "inputs": [
+              "R_out",
+              "\u03a3_in",
+              "p_i",
+              "q_j"
+            ],
+            "outputs": [
+              "R\u0303_LUT(p_i,q_j)"
+            ],
+            "parameters": [
+              "R\u0303_LUT(p_i,q_j) = R_out(p_i,q_j)/\u03a3_in(p_i,q_j)"
+            ],
+            "preconditions": [
+              "Output and input scale factors are available at the node."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 4",
+                "quote": "R\u0303_LUT(p_i, q_j) = R_out(p_i, q_j) / \u03a3_in(p_i, q_j)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "At each LUT node coordinate (p_i,q_j), calculate the output green ratio by dividing G_out by the input scale factor.",
+            "inputs": [
+              "G_out",
+              "\u03a3_in",
+              "p_i",
+              "q_j"
+            ],
+            "outputs": [
+              "G\u0303_LUT(p_i,q_j)"
+            ],
+            "parameters": [
+              "G\u0303_LUT(p_i,q_j) = G_out(p_i,q_j)/\u03a3_in(p_i,q_j)"
+            ],
+            "preconditions": [
+              "Output and input scale factors are available at the node."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 4",
+                "quote": "G\u0303_LUT(p_i, q_j) = G_out(p_i, q_j) / \u03a3_in(p_i, q_j)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "At each LUT node coordinate (p_i,q_j), calculate the output blue ratio by dividing B_out by the input scale factor.",
+            "inputs": [
+              "B_out",
+              "\u03a3_in",
+              "p_i",
+              "q_j"
+            ],
+            "outputs": [
+              "B\u0303_LUT(p_i,q_j)"
+            ],
+            "parameters": [
+              "B\u0303_LUT(p_i,q_j) = B_out(p_i,q_j)/\u03a3_in(p_i,q_j)"
+            ],
+            "preconditions": [
+              "Output and input scale factors are available at the node."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Equation 4",
+                "quote": "B\u0303_LUT(p_i, q_j) = B_out(p_i, q_j) / \u03a3_in(p_i, q_j)",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4",
+            "quote": "In order to preserve linear scaling in the system, the nodes of the 2D LUT are populated with the following ratios",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-004",
+        "name": "Generate LUT surfaces from training data or functional representations",
+        "purpose": "Construct 2D LUT surfaces for camera color transformation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Populate the 2D LUT nodes using reflectance training data, pure functional representations, or a combination of both.",
+            "inputs": [
+              "Reflectance training data and/or functional representations"
+            ],
+            "outputs": [
+              "2D LUT nodes"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "A camera input (p,q) domain is defined."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Color Transforms Based on 2D LUTs",
+                "quote": "The 2D LUT nodes can be populated using reflectance training data, pure functional representations, or a combination of both.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Create a uniformly sampled LUT surface from scattered and often sparse data in the (p,q) domain.",
+            "inputs": [
+              "Scattered and sparse data in the (p,q) domain"
+            ],
+            "outputs": [
+              "Uniformly sampled LUT surface"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Training data are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Color Transforms Based on 2D LUTs",
+                "quote": "the challenge is to create a uniformly sampled LUT surface from scattered and often sparse data in the (p,q) domain",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Impose a smoothness constraint on the LUT surface.",
+            "inputs": [
+              "LUT surface"
+            ],
+            "outputs": [
+              "Smoothed LUT surface"
+            ],
+            "parameters": [
+              "Smoothness constraint"
+            ],
+            "preconditions": [
+              "A LUT surface has been generated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "252",
+                "page_pdf": 3,
+                "locator": "Color Transforms Based on 2D LUTs",
+                "quote": "Also of importance is the imposition of a smoothness constraint on the surface",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "The 2D LUT nodes can be populated using reflectance training data, pure functional representations, or a combination of both.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-005",
+        "name": "Construct the experimental cinematic-camera comparison",
+        "purpose": "Compare a manufacturer-supplied 3x3 matrix IDT with a 2D LUT IDT for camera-native to ACES transformation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Measure the spectral response curves of a cinematic camera.",
+            "inputs": [
+              "Cinematic camera"
+            ],
+            "outputs": [
+              "Measured spectral response curves"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "A cinematic camera is selected."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "we directly measured the spectral response curves",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Use the measured characteristics and a 190-element reflectance dataset to compute native RGB signals assuming a blackbody illuminant at 3200K.",
+            "inputs": [
+              "Measured spectral response curves",
+              "190-element reflectance dataset"
+            ],
+            "outputs": [
+              "Native RGB signals"
+            ],
+            "parameters": [
+              "190-element reflectance dataset",
+              "Blackbody illuminant at 3200K"
+            ],
+            "preconditions": [
+              "Spectral response curves have been measured."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "Using these characteristics in conjunction with a 190-element reflectance dataset, native RGB signals were computed assuming a blackbody illuminant at 3200K.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute reference ACES RGB values from the same reflectances using the ACES RICD specification with 6000K D-series illumination.",
+            "inputs": [
+              "190-element reflectance dataset",
+              "ACES RICD specification"
+            ],
+            "outputs": [
+              "Reference ACES RGB values"
+            ],
+            "parameters": [
+              "6000K D-series illumination"
+            ],
+            "preconditions": [
+              "The reflectance dataset is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "These same reflectance values were used to compute reference ACES RGB values according to the ACES Reference Image Capture Device (RICD) [5] specification with a 6000K D-series illumination.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Use the manufacturer-supplied 3x3 matrix IDT optimized for 3200K to calculate predicted ACES RGB values.",
+            "inputs": [
+              "Native camera RGB signals",
+              "Manufacturer-supplied 3x3 matrix IDT"
+            ],
+            "outputs": [
+              "Predicted ACES RGB values"
+            ],
+            "parameters": [
+              "3x3 matrix IDT",
+              "3200K"
+            ],
+            "preconditions": [
+              "Native camera RGB signals are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "Using a manufacturer-supplied 3x3 matrix IDT optimized for 3200K",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Process the 190 native camera signals through the 2D LUT IDT to form predicted ACES values.",
+            "inputs": [
+              "190 native camera signals",
+              "2D LUT IDT"
+            ],
+            "outputs": [
+              "Predicted ACES values"
+            ],
+            "parameters": [
+              "190 native camera signals"
+            ],
+            "preconditions": [
+              "The 2D LUT IDT is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "the 190 native camera signals were processed through the 2D LUT IDT to form a new set of predicted ACES values",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Convert predicted ACES values to XYZ and compute CIELAB 1976 colorimetric errors relative to the reference ACES RGB values.",
+            "inputs": [
+              "Predicted ACES RGB values",
+              "Reference ACES RGB values"
+            ],
+            "outputs": [
+              "CIELAB 1976 colorimetric errors"
+            ],
+            "parameters": [
+              "CIELAB 1976"
+            ],
+            "preconditions": [
+              "Predicted and reference ACES values are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "Following conversion from ACES to XYZ, Figure 6a shows the computed colorimetric errors via CIELAB 1976",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "As an example, consider the Input Device Transform (camera native to ACES) for a cinematic camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-006",
+        "name": "Construct the experimental broadcast-camera comparison",
+        "purpose": "Compare a 3x3 matrix and an optimized 2D LUT for transformation from 3200K camera-native signals to XYZ D65.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Generate native RGB and reference XYZ values for a 190-reflectance test database.",
+            "inputs": [
+              "Broadcast camera spectral response curves",
+              "190 reflectances"
+            ],
+            "outputs": [
+              "Native RGB values",
+              "Reference XYZ values"
+            ],
+            "parameters": [
+              "3200K camera native",
+              "XYZ D65",
+              "190 reflectances"
+            ],
+            "preconditions": [
+              "Broadcast-camera spectral response curves are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "a set of 190 reflectances were used for the test database, and native RGB and reference XYZ values were generated for this dataset.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Generate a 3x3 transform matrix using a separate 772-element training set and Finlayson-Drew white-point-preserving regression.",
+            "inputs": [
+              "772-element training set"
+            ],
+            "outputs": [
+              "3x3 transform matrix"
+            ],
+            "parameters": [
+              "772-element training set",
+              "Finlayson-Drew white-point-preserving regression"
+            ],
+            "preconditions": [
+              "A manufacturer-supplied 3x3 transform matrix is unavailable."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "one was generated using a separate 772-element training set and Finlayson-Drew white-point preserving regression [9].",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute two sets of predicted XYZ values, one using the matrix and the other using the optimized 2D LUT.",
+            "inputs": [
+              "Native RGB values",
+              "3x3 transform matrix",
+              "Optimized 2D LUT"
+            ],
+            "outputs": [
+              "Two sets of predicted XYZ values"
+            ],
+            "parameters": [
+              "Optimized 2D LUT"
+            ],
+            "preconditions": [
+              "The matrix and optimized 2D LUT are available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "254",
+                "page_pdf": 5,
+                "locator": "Experimental Results",
+                "quote": "Two sets of predicted XYZ values were computed, one using this matrix, and the other using the optimized 2D LUT.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "PROC-007",
+        "name": "Evaluate saturated-color performance using a natural-reflectance dataset",
+        "purpose": "Compare color errors for 3x3 matrix and 2D LUT transforms as a function of reference chromaticity and for colors outside Rec709.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Use a 12,000+ element natural reflectance set to plot color errors as a function of reference chromaticity.",
+            "inputs": [
+              "12,000+ element natural reflectance set"
+            ],
+            "outputs": [
+              "Color-error plots versus reference chromaticity"
+            ],
+            "parameters": [
+              "12,000+ element natural reflectance set"
+            ],
+            "preconditions": [
+              "A natural reflectance set is available."
+            ],
+            "evidence": [
+              {
+                "page_printed": "255",
+                "page_pdf": 6,
+                "locator": "Figure 8 discussion",
+                "quote": "using a 12,000+ element natural reflectance set",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Show Rec709 and Rec2020 boundaries on both color-error plots.",
+            "inputs": [
+              "Color-error plots"
+            ],
+            "outputs": [
+              "Plots with Rec709 and Rec2020 boundaries"
+            ],
+            "parameters": [
+              "Rec709 boundaries",
+              "Rec2020 boundaries"
+            ],
+            "preconditions": [
+              "Color-error plots have been generated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "255",
+                "page_pdf": 6,
+                "locator": "Figure 8 discussion",
+                "quote": "For illustration purposes, the Rec709 and Rec2020 boundaries are shown on both plots.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute and compare error histograms for colors beyond Rec709 using the 3x3 matrix and 2D LUT methods.",
+            "inputs": [
+              "Colors beyond Rec709",
+              "3x3 matrix transform",
+              "2D LUT transform"
+            ],
+            "outputs": [
+              "Error histograms",
+              "Mean errors"
+            ],
+            "parameters": [
+              "Colors beyond Rec709"
+            ],
+            "preconditions": [
+              "The two transforms have been applied."
+            ],
+            "evidence": [
+              {
+                "page_printed": "255",
+                "page_pdf": 6,
+                "locator": "Figure 9 discussion",
+                "quote": "Figure 9 shows error histograms for colors beyond Rec709, for both the 3x3 and 2D LUT methods.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "255",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "the 2D LUT transform is able to maintain low colorimetric errors throughout the domain of the data set",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Matrix transform dimensionality",
+        "value": "3x3",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Conventional input color transforms"
+          }
+        ],
+        "rationale_quote": "The most common method of input color transforms involves the use of 3x3 matrices",
+        "evidence": [
+          {
+            "page_printed": "251",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "The most common method of input color transforms involves the use of 3x3 matrices",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "LUT dimensionality",
+        "value": "2D",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Proposed input color transformation method"
+          }
+        ],
+        "rationale_quote": "a novel input color transformation method has been developed that involves the use of two-dimensional lookup tables (LUTs)",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a novel input color transformation method has been developed that involves the use of two-dimensional lookup tables (LUTs)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "3D LUT size",
+        "value": "653",
+        "unit": null,
+        "range": "below 653",
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "3D lookup tables discussed in existing methods"
+          }
+        ],
+        "rationale_quote": "LUT sizes are generally constrained to sizes below 653",
+        "evidence": [
+          {
+            "page_printed": "251",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "LUT sizes are generally constrained to sizes below 653",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Proof-of-concept 2D LUT dimensions",
+        "value": "525x525",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Initial analysis"
+          }
+        ],
+        "rationale_quote": "In our initial analysis, 525x525 2D LUTs were constructed as a proof of concept",
+        "evidence": [
+          {
+            "page_printed": "253",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "In our initial analysis, 525x525 2D LUTs were constructed as a proof of concept",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Cinematic-camera reflectance dataset",
+        "value": "190",
+        "unit": "elements",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Cinematic camera native-to-ACES experiment"
+          }
+        ],
+        "rationale_quote": "a 190-element reflectance dataset",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "a 190-element reflectance dataset",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Cinematic-camera input illuminant",
+        "value": "3200K",
+        "unit": "K",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Native RGB signal computation"
+          }
+        ],
+        "rationale_quote": "assuming a blackbody illuminant at 3200K",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "assuming a blackbody illuminant at 3200K",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ACES reference illumination",
+        "value": "6000K",
+        "unit": "K",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Reference ACES RGB computation"
+          }
+        ],
+        "rationale_quote": "with a 6000K D-series illumination",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "with a 6000K D-series illumination",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Broadcast-camera test reflectances",
+        "value": "190",
+        "unit": "reflectances",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Broadcast camera test database"
+          }
+        ],
+        "rationale_quote": "a set of 190 reflectances were used for the test database",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "a set of 190 reflectances were used for the test database",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Broadcast-camera training set",
+        "value": "772",
+        "unit": "elements",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Generation of the 3x3 transform matrix"
+          }
+        ],
+        "rationale_quote": "a separate 772-element training set",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "a separate 772-element training set",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Broadcast-camera input condition",
+        "value": "3200K",
+        "unit": "K",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Camera-native input to XYZ D65 transform"
+          }
+        ],
+        "rationale_quote": "color transforms from 3200K camera native to XYZ D65",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "color transforms from 3200K camera native to XYZ D65 were considered for a broadcast camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Natural reflectance dataset",
+        "value": "12,000+",
+        "unit": "elements",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Color-error evaluation versus reference chromaticity"
+          }
+        ],
+        "rationale_quote": "using a 12,000+ element natural reflectance set",
+        "evidence": [
+          {
+            "page_printed": "255",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "using a 12,000+ element natural reflectance set",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "should",
+        "text_quote": "the LUT surfaces should be well-behaved in the extrapolation regions outside the (p,q) spectral locus of the camera",
+        "applies_when": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "Extrapolation regions outside the camera's (p,q) spectral locus"
+          }
+        ],
+        "test_method": "Inspect the LUT surfaces in extrapolation regions outside the camera spectral locus.",
+        "acceptance_criterion": "LUT surfaces are well-behaved in the stated extrapolation regions.",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "Lastly, the LUT surfaces should be well-behaved in the extrapolation regions outside the (p,q) spectral locus of the camera",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Mean colorimetric error for the cinematic-camera 3x3 matrix IDT",
+        "comparator": "==",
+        "threshold": "5",
+        "unit": "\u0394E",
+        "condition": "Cinematic camera; camera native to ACES; CIELAB 1976 errors relative to reference ACES RGB values.",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "The results indicate an average \u0394E=5",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Mean colorimetric error for the cinematic-camera 2D LUT IDT",
+        "comparator": "<",
+        "threshold": "2",
+        "unit": "\u0394E",
+        "condition": "Cinematic camera; camera native to ACES; CIELAB 1976 errors relative to reference ACES RGB values.",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "The mean error is now below \u0394E=2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Number of samples with colorimetric error above 5",
+        "comparator": "<",
+        "threshold": "baseline 3x3 matrix count",
+        "unit": "samples",
+        "condition": "Cinematic camera; comparison of 2D LUT with 3x3 LUT for the same samples.",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "the number of samples with \u0394E>5 is greatly reduced when using the 2D LUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Mean colorimetric error for colors beyond Rec709 using the 3x3 matrix",
+        "comparator": ">",
+        "threshold": "8",
+        "unit": "\u0394E",
+        "condition": "Broadcast camera; colors outside Rec709.",
+        "evidence": [
+          {
+            "page_printed": "255",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "The mean error for the 3x3 matrix is in excess of \u0394E=8",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Mean colorimetric error for colors beyond Rec709 using the 2D LUT",
+        "comparator": "==",
+        "threshold": "2.21",
+        "unit": "\u0394E",
+        "condition": "Broadcast camera; colors outside Rec709.",
+        "evidence": [
+          {
+            "page_printed": "255",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "the 2D LUT transform results in significantly lower errors (\u0394E=2.21)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Reduction factor of mean \u0394E errors for saturated colors",
+        "comparator": ">",
+        "threshold": "three",
+        "unit": "factor",
+        "condition": "Several cinematic and broadcast cameras tested; saturated colors.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the mean deltaE errors are reduced by more than a factor of three.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "mean \u0394E error reduction",
+        "value": "modest",
+        "unit": null,
+        "condition": "lower-saturation colors; several cinematic and broadcast cameras tested",
+        "dataset_ref": null,
+        "baseline": "3x3 matrix",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "For several cinematic and broadcast cameras tested, this new transformation method consistently shows a modest reduction of mean deltaE errors for lower-saturation colors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean \u0394E error reduction factor",
+        "value": "more than a factor of three",
+        "unit": null,
+        "condition": "as saturation increases; several cinematic and broadcast cameras tested",
+        "dataset_ref": null,
+        "baseline": "3x3 matrix",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The improvement in accuracy becomes much more significant as saturation increases, such that the mean deltaE errors are reduced by more than a factor of three.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "2D LUT size",
+        "value": "525x525",
+        "unit": "nodes",
+        "condition": "proof-of-concept construction",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "In our initial analysis, 525x525 2D LUTs were constructed as a proof of concept",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "equivalent 3D LUT size",
+        "value": "653",
+        "unit": null,
+        "condition": "memory-footprint comparison with the 525x525 2D LUTs",
+        "dataset_ref": null,
+        "baseline": "525x525 2D LUT",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "as this roughly corresponds to the memory footprint required for a 653 3D LUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean colorimetric error",
+        "value": "\uf044E=5",
+        "unit": "\u0394E",
+        "condition": "cinematic camera; camera native to ACES; blackbody illuminant at 3200K; 190-element reflectance dataset; manufacturer-supplied 3x3 matrix IDT optimized for 3200K",
+        "dataset_ref": "190-element reflectance dataset",
+        "baseline": "reference ACES RGB values",
+        "uncertainty": null,
+        "n": 190,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The results indicate an average \uf044E=5,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean colorimetric error",
+        "value": "below \uf044E=2",
+        "unit": "\u0394E",
+        "condition": "cinematic camera; camera native to ACES; 2D LUT IDT; blackbody illuminant at 3200K; 190-element reflectance dataset; reference ACES RGB values computed with 6000K D-series illumination",
+        "dataset_ref": "190-element reflectance dataset",
+        "baseline": "3x3 matrix IDT",
+        "uncertainty": null,
+        "n": 190,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The mean error is now below \uf044E=2,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "samples with colorimetric error above threshold",
+        "value": "greatly reduced",
+        "unit": null,
+        "condition": "cinematic camera; camera native to ACES; threshold \uf044E>5; 190-element reflectance dataset",
+        "dataset_ref": "190-element reflectance dataset",
+        "baseline": "3x3 matrix IDT",
+        "uncertainty": null,
+        "n": 190,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "However the number of samples with \uf044E>5 is greatly reduced when using the 2D LUT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "test database size",
+        "value": 190,
+        "unit": "reflectances",
+        "condition": "broadcast camera; camera native to XYZ D65",
+        "dataset_ref": "test database",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 190,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "a set of 190 reflectances were used for the test database",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "training set size",
+        "value": 772,
+        "unit": "elements",
+        "condition": "broadcast camera; generation of the 3x3 transform using Finlayson-Drew white-point-preserving regression",
+        "dataset_ref": "separate training set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 772,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "one was generated using a separate 772-element training set",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean color error",
+        "value": "modest improvement",
+        "unit": null,
+        "condition": "broadcast camera; camera native to XYZ D65; 190-reflectance test database",
+        "dataset_ref": "test database",
+        "baseline": "3x3 matrix",
+        "uncertainty": null,
+        "n": 190,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "A modest improvement in average color errors can be observed for the 2D LUT",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "natural reflectance dataset size",
+        "value": "12,000+",
+        "unit": "elements",
+        "condition": "broadcast camera; color errors evaluated as a function of reference chromaticity",
+        "dataset_ref": "natural reflectance set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "this time using a 12,000+ element natural reflectance set.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean colorimetric error",
+        "value": "in excess of \uf044E=8",
+        "unit": "\u0394E",
+        "condition": "colors beyond Rec709; broadcast camera; 12,000+ element natural reflectance set",
+        "dataset_ref": "12,000+ element natural reflectance set",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "The mean error for the 3x3 matrix is in excess of \uf044E=8,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean colorimetric error",
+        "value": "\uf044E=2.21",
+        "unit": "\u0394E",
+        "condition": "colors beyond Rec709; broadcast camera; 12,000+ element natural reflectance set",
+        "dataset_ref": "12,000+ element natural reflectance set",
+        "baseline": "3x3 matrix",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "the 2D LUT transform results in significantly lower errors (\uf044E=2.21),",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "average color error",
+        "outcome": "The 2D LUT consistently yielded significantly lower average color errors, particularly for saturated colors.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "the 2D LUT approach consistently yielded significantly lower average color errors, particularly for sample points corresponding to saturated colors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "mean colorimetric error",
+        "outcome": "For the cinematic camera example, the mean error was below \uf044E=2 with the 2D LUT versus an average \uf044E=5 with the 3x3 matrix.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The results indicate an average \uf044E=5,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The mean error is now below \uf044E=2,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "average color error",
+        "outcome": "A modest improvement in average color errors was observed for the 2D LUT in the broadcast-camera example.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "A modest improvement in average color errors can be observed for the 2D LUT",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "colorimetric error outside Rec709",
+        "outcome": "The 2D LUT produced \uf044E=2.21, whereas the 3x3 matrix mean error was in excess of \uf044E=8.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "The mean error for the 3x3 matrix is in excess of \uf044E=8,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "the 2D LUT transform results in significantly lower errors (\uf044E=2.21),",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "colorimetric error across reference-chromaticity domain",
+        "outcome": "The 3x3 matrix performed well near the white point but exhibited significant errors at larger saturation values; the 2D LUT maintained low errors throughout the dataset domain.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "the 3x3 matrix transform performs well near the white point, but begins to exhibit significant errors for larger saturation values.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "the 2D LUT transform is able to maintain low colorimetric errors throughout the domain of the data set",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "higher-order polynomial transforms",
+        "method_b": "3x3 matrix transform",
+        "metric": "colorimetric accuracy",
+        "outcome": "Higher-order polynomial transforms were reported to produce much greater accuracy than the linear 3x3 matrix transform.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "Relative to the linear 3x3 matrix transform, this has been shown to produce much greater levels of accuracy.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "polynomial methods",
+        "method_b": "3x3 matrix transform",
+        "metric": "runtime computational complexity",
+        "outcome": "Polynomial methods were reported to require considerably more computation at run time than the 3x3 matrix approach.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "the polynomial methods require considerably more computation at run time",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3D LUT",
+        "metric": "memory footprint and processing complexity",
+        "outcome": "The proposed 2D LUT approach was described as having a memory footprint comparable to a 3D LUT and relatively low pixel-processing complexity.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "requires a memory footprint comparable to the 3D LUT but carries a relatively low complexity during pixel processing.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "mean \u0394E error for colors within Rec709 primaries",
+        "outcome": "The 2D LUT method consistently showed a modest reduction of mean \u0394E errors.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "this new transformation method consistently shows a modest reduction of mean \uf044E errors for colors within the Rec709 primaries.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "2D LUT",
+        "method_b": "3x3 matrix",
+        "metric": "mean \u0394E error for saturated colors",
+        "outcome": "The improvement in accuracy became much more significant for saturated colors.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "The improvement in accuracy becomes much more significant for saturated colors.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera RGB input signals are modeled as spectral projections over all wavelengths, with signal-dependent electronic noise added in the photosite wells.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1 and explanatory text",
+            "quote": "where the term nR,G,B refers to the signal-dependent electronic noise generated in the photosite wells.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "over all wavelengths",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "The preprocessing quantities for the 2D-LUT transform include only the absolute value of the camera signals.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3 discussion",
+            "quote": "The quantities computed in the pre-processing stage, which are assumed to include only the absolute value of the camera signals",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The 2D-LUT coordinates are computed from the native camera signals as chromaticity-like coordinates, while the summed input signal provides radiometric scaling.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "chromaticity-like coordinates (p,q) are computed using the native camera signals.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3 discussion",
+            "quote": "An overall scale factor (\uf053) is also calculated from the incoming camera signals",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The LUT surfaces may be generated from reflectance training data, pure functional representations, or a combination of both.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "The 2D LUT nodes can be populated using reflectance training data, pure functional representations, or a combination of both.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Training data in the (p,q) domain may be scattered and sparse, requiring construction of a uniformly sampled LUT surface.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "the challenge is to create a uniformly sampled LUT surface from scattered and often sparse data in the (p,q) domain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A smoothness constraint is required when generating LUT surfaces from training data because the surfaces can tend to over-fit the training data.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "there can be a tendency to over-fit to the training data.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The cinematic-camera experiment assumes a blackbody illuminant at 3200K for computing native RGB signals.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results, cinematic-camera example",
+            "quote": "native RGB signals were computed assuming a blackbody illuminant at 3200K.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The cinematic-camera reference ACES RGB values are computed with 6000K D-series illumination according to the ACES RICD specification.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results, cinematic-camera example",
+            "quote": "according to the ACES Reference Image Capture Device (RICD) [5] specification with a 6000K D-series illumination.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The broadcast-camera comparison uses a 190-reflectance test database and a separate 772-element training set for generating the 3x3 matrix.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "a set of 190 reflectances were used for the test database",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Broadcast-camera example",
+            "quote": "one was generated using a separate 772-element training set",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The colorimetric error evaluation for the cinematic-camera example uses CIELAB 1976 after conversion from ACES to XYZ.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Experimental Results, cinematic-camera example",
+            "quote": "Following conversion from ACES to XYZ, Figure 6a shows the computed colorimetric errors via CIELAB 1976",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Linear exposure or intensity scaling",
+        "behavior": "The 2D-LUT construction preserves linear scaling: scaling the input scale factor scales the final output through the post-processing multiplication, while p and q are formed from signal ratios.",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4 discussion",
+            "quote": "In order to preserve linear scaling in the system, the nodes of the 2D LUT are populated with the following ratios",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "Finally the post-processing block will require a single multiply for each channel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Intensity scaling for root-polynomial transforms",
+        "behavior": "The root-polynomial transform is stated to preserve linear scaling with respect to intensity.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms, polynomial-transform paragraph",
+            "quote": "An important feature of the root-polynomial transform is the preservation of linear scaling with respect to intensity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "White point",
+        "behavior": "White point preservation is described as a regression constraint for common 3x3-matrix approaches, not as an invariance of the proposed 2D-LUT method.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms",
+            "quote": "most common approaches impose white point preservation as a constraint to the regression problem",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Polynomial input transforms are applied to input signals outside the training set used for coefficient regression.",
+        "effect": "Undesirable values may be generated.",
+        "detection_signal": "Input signals lie outside the training set.",
+        "mitigation": "Not stated.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms, polynomial-transform paragraph",
+            "quote": "undesirable values may be generated for input signals that lie outside of the training set used for the coefficient regression.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Polynomial input transforms are used in systems with runtime resource constraints, particularly when nth roots must be calculated.",
+        "effect": "They require considerably more computation at run time than the 3x3 matrix approach.",
+        "detection_signal": "Runtime computation or nth-root calculation is required.",
+        "mitigation": "Not stated.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms, polynomial-transform paragraph",
+            "quote": "the polynomial methods require considerably more computation at run time, particularly if there is a need to calculate nth roots.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "3D LUTs use constrained LUT sizes and sparse node placement.",
+        "effect": "Accuracy between nodes may be compromised, and errors persist in some regions of the cube.",
+        "detection_signal": "LUT size is constrained and the design is highly sparse.",
+        "mitigation": "Preshaper 1D LUTs and interpolation are described, but residual errors remain.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms, 3D-LUT paragraph",
+            "quote": "this can result in a highly sparse design where accuracy between nodes may be compromised.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Existing Methods for Input Color Transforms, 3D-LUT paragraph",
+            "quote": "inevitably errors will persist in some regions of the cube.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "2D-LUT training data are scattered or sparse in the (p,q) domain.",
+        "effect": "Creating a uniformly sampled LUT surface is challenging.",
+        "detection_signal": "Scattered and sparse training data in the (p,q) domain.",
+        "mitigation": "Create a uniformly sampled LUT surface.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "the challenge is to create a uniformly sampled LUT surface from scattered and often sparse data in the (p,q) domain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "A LUT surface is generated from training data without sufficient smoothness control.",
+        "effect": "The surface can over-fit the training data.",
+        "detection_signal": "Tendency to over-fit to the training data.",
+        "mitigation": "Impose a smoothness constraint on the surface.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "Also of importance is the imposition of a smoothness constraint on the surface, as there can be a tendency to over-fit to the training data.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera noise produces (p,q) values outside the camera's spectral locus.",
+        "effect": "The transform operates in extrapolation regions requiring well-behaved LUT surfaces.",
+        "detection_signal": "(p,q) values occur outside the camera spectral locus.",
+        "mitigation": "Ensure that LUT surfaces are well-behaved in the extrapolation regions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "camera noise can produce (p,q) values in these regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The camera input and the ACES Reference Image Capture Device have different metameric behavior.",
+        "effect": "Some samples with large colorimetric errors cannot fundamentally be avoided.",
+        "detection_signal": "Samples with large errors remain after the 2D-LUT transform.",
+        "mitigation": "Not stated.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "this fundamentally cannot be avoided due to different metameric behavior between the input camera and the RICD.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Camera-native input transforms use a 3x3 matrix for colors with high saturation.",
+        "effect": "Colorimetric errors become significant, particularly for colors beyond Rec709.",
+        "detection_signal": "Larger saturation values or colors beyond Rec709.",
+        "mitigation": "Use of the proposed 2D-LUT method is evaluated as an alternative.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the associated colorimetric errors can become significant for saturated colors, for example those beyond Rec709.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "The proposed 2D-LUT method is evaluated using the initial 525x525 proof-of-concept LUTs.",
+        "effect": "Smaller LUTs were not explored, so performance for smaller LUTs is not experimentally established in this paper.",
+        "detection_signal": "LUT dimensions smaller than 525x525.",
+        "mitigation": "The authors state that similar performance is believed possible with 1D preshaper LUTs, but do not report an experiment.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "It should be noted that smaller LUTs were not explored",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "mathematical_property",
+        "statement": "The proposed preprocessing computes the input scale factor as \\(\\Sigma=R_{in}+G_{in}+B_{in}\\), with \\(p=R_{in}/\\Sigma\\) and \\(q=G_{in}/\\Sigma\\).",
+        "conditions": [],
+        "payload": {
+          "value": "\\Sigma=R_{in}+G_{in}+B_{in},\\quad p=\\frac{R_{in}}{\\Sigma},\\quad q=\\frac{G_{in}}{\\Sigma}",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 3 discussion",
+            "quote": "An overall scale factor (\uf053) is also calculated from the incoming camera signals",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "compute(Sigma,p,q) from Rin,Gin,Bin"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "Populating the 2D-LUT nodes with output-to-input-scale ratios is stated to preserve linear scaling in the system.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Equation 4 discussion",
+            "quote": "In order to preserve linear scaling in the system, the nodes of the 2D LUT are populated with the following ratios",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "LUT_node(channel,p,q)=output(channel,p,q)/Sigma_in(p,q)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "A conventional 3x3 matrix can be represented as three planar LUT surfaces in the (p,q) domain.",
+        "conditions": [
+          {
+            "variable": "transform",
+            "operator": "=",
+            "value": "3x3 matrix",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "three planar LUT surfaces",
+          "unit": null,
+          "comparator": "="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 6 discussion",
+            "quote": "Equation 6 indicates the 3x3 matrix can be represented as three planar LUT surfaces",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "matrix_transform => planar_surface_R AND planar_surface_G AND planar_surface_B"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "definition",
+        "statement": "The proposed 2D-LUT transform uses the coordinates (p,q) to index the LUT and produces intermediate output values (R\u0303,G\u0303,B\u0303), followed by radiometric scaling.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "These are used to index into the 2D LUT and produce intermediate output values",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "this is used to provide radiometric scaling for the final output signals.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "output=Sigma*LUT(p,q)"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "procedure_hint",
+        "statement": "Either bilinear or bicubic interpolation is stated to be sufficient for the 2D lookup stage.",
+        "conditions": [
+          {
+            "variable": "lookup_stage",
+            "operator": "=",
+            "value": "2D",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "bilinear or bicubic",
+          "unit": null,
+          "comparator": "sufficient"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "either bilinear or bicubic methods will be sufficient.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "interpolation_method in {bilinear,bicubic}"
+      },
+      {
+        "claim_key": "C-006",
+        "claim_type": "empirical_result",
+        "statement": "For the tested cinematic and broadcast cameras, the 2D-LUT method consistently produced lower average color errors than the 3x3 matrix approach, particularly for saturated colors.",
+        "conditions": [
+          {
+            "variable": "camera_type",
+            "operator": "in",
+            "value": "cinematic and broadcast",
+            "free_text": "Several cameras were tested."
+          },
+          {
+            "variable": "color_saturation",
+            "operator": "=",
+            "value": "high",
+            "free_text": "Particularly saturated colors."
+          }
+        ],
+        "payload": {
+          "value": "significantly lower average color errors",
+          "unit": null,
+          "comparator": "2D LUT < 3x3 matrix"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "the 2D LUT approach consistently yielded significantly lower average color errors, particularly for sample points corresponding to saturated colors.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_error(2D_LUT)<mean_error(3x3_matrix)"
+      },
+      {
+        "claim_key": "C-007",
+        "claim_type": "empirical_result",
+        "statement": "In the cinematic-camera ACES example, the 3x3 matrix produced an average error of \u0394E=5, whereas the 2D-LUT mean error was below \u0394E=2.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "190-element reflectance dataset",
+            "free_text": null
+          },
+          {
+            "variable": "camera",
+            "operator": "=",
+            "value": "cinematic",
+            "free_text": "Camera native to ACES."
+          },
+          {
+            "variable": "native_signal_illuminant",
+            "operator": "=",
+            "value": "blackbody illuminant at 3200K",
+            "free_text": null
+          },
+          {
+            "variable": "reference_illuminant",
+            "operator": "=",
+            "value": "6000K D-series illumination",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "3x3: \u0394E=5; 2D LUT: below \u0394E=2",
+          "unit": null,
+          "comparator": "2D LUT < 3x3 matrix"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The results indicate an average \uf044E=5,",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "The mean error is now below \uf044E=2,",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_deltaE_3x3=5 AND mean_deltaE_2D_LUT<2"
+      },
+      {
+        "claim_key": "C-008",
+        "claim_type": "empirical_result",
+        "statement": "For colors beyond Rec709 in the broadcast-camera evaluation, the 3x3 matrix mean error exceeded \u0394E=8, while the 2D-LUT error was \u0394E=2.21.",
+        "conditions": [
+          {
+            "variable": "color_region",
+            "operator": "=",
+            "value": "beyond Rec709",
+            "free_text": null
+          },
+          {
+            "variable": "camera_type",
+            "operator": "=",
+            "value": "broadcast",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "3x3: in excess of \u0394E=8; 2D LUT: \u0394E=2.21",
+          "unit": null,
+          "comparator": "2D LUT < 3x3 matrix"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "The mean error for the 3x3 matrix is in excess of \uf044E=8",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 9 discussion",
+            "quote": "the 2D LUT transform results in significantly lower errors (\uf044E=2.21)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_deltaE_3x3>8 AND mean_deltaE_2D_LUT=2.21"
+      },
+      {
+        "claim_key": "C-009",
+        "claim_type": "empirical_result",
+        "statement": "For colors within the Rec709 primaries, the tested 2D-LUT method consistently showed a modest reduction in mean \u0394E errors relative to the 3x3 matrix.",
+        "conditions": [
+          {
+            "variable": "color_region",
+            "operator": "=",
+            "value": "within the Rec709 primaries",
+            "free_text": null
+          },
+          {
+            "variable": "camera_type",
+            "operator": "in",
+            "value": "cinematic and broadcast",
+            "free_text": "Several cameras were tested."
+          }
+        ],
+        "payload": {
+          "value": "modest reduction",
+          "unit": null,
+          "comparator": "2D LUT < 3x3 matrix"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Conclusions",
+            "quote": "this new transformation method consistently shows a modest reduction of mean \uf044E errors for colors within the Rec709 primaries.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_deltaE_2D_LUT < mean_deltaE_3x3"
+      },
+      {
+        "claim_key": "C-010",
+        "claim_type": "empirical_result",
+        "statement": "The improvement in accuracy becomes much more significant as color saturation increases, with mean deltaE errors reduced by more than a factor of three in the tested cameras.",
+        "conditions": [
+          {
+            "variable": "camera_type",
+            "operator": "in",
+            "value": "cinematic and broadcast",
+            "free_text": "Several cameras were tested."
+          },
+          {
+            "variable": "color_saturation",
+            "operator": "=",
+            "value": "increasing",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "more than a factor of three",
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "multiple_datasets",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the mean deltaE errors are reduced by more than a factor of three.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "reduction_factor(mean_deltaE)>3"
+      },
+      {
+        "claim_key": "C-011",
+        "claim_type": "empirical_result",
+        "statement": "The 2D-LUT method maintained low colorimetric errors throughout the tested reference-chromaticity domain, whereas the 3x3 matrix performed well near the white point but showed significant errors at larger saturation values.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "12,000+ element natural reflectance set",
+            "free_text": null
+          },
+          {
+            "variable": "camera_type",
+            "operator": "=",
+            "value": "broadcast",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "low errors throughout the dataset domain for 2D LUT",
+          "unit": null,
+          "comparator": "2D LUT better at larger saturation"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "the 3x3 matrix transform performs well near the white point, but begins to exhibit significant errors for larger saturation values.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Figure 8 discussion",
+            "quote": "the 2D LUT transform is able to maintain low colorimetric errors throughout the domain of the data set",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "error_2D_LUT(low throughout domain) AND error_3x3(increases with saturation)"
+      },
+      {
+        "claim_key": "C-012",
+        "claim_type": "limitation",
+        "statement": "The proposed 2D-LUT method does not eliminate all large colorimetric errors in the cinematic-camera ACES example.",
+        "conditions": [
+          {
+            "variable": "camera",
+            "operator": "=",
+            "value": "cinematic",
+            "free_text": "Camera native to ACES."
+          },
+          {
+            "variable": "dataset",
+            "operator": "=",
+            "value": "190-element reflectance dataset",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "some samples with large errors remain",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "254",
+            "page_pdf": 5,
+            "locator": "Figure 6 discussion",
+            "quote": "There are a few samples with large errors",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "count(samples where deltaE is large)>0"
+      },
+      {
+        "claim_key": "C-013",
+        "claim_type": "empirical_result",
+        "statement": "The proposed 2D-LUT approach has a memory footprint comparable to a 3D LUT and relatively low pixel-processing complexity.",
+        "conditions": [],
+        "payload": {
+          "value": "comparable memory footprint; relatively low pixel-processing complexity",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "252",
+            "page_pdf": 3,
+            "locator": "Color Transforms Based on 2D LUTs",
+            "quote": "requires a memory footprint comparable to the 3D LUT but carries a relatively low complexity during pixel processing.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-014",
+        "claim_type": "empirical_result",
+        "statement": "The proof-of-concept 2D LUTs were constructed at 525x525, approximately corresponding to the memory footprint of a 653 3D LUT.",
+        "conditions": [
+          {
+            "variable": "experiment_stage",
+            "operator": "=",
+            "value": "initial proof of concept",
+            "free_text": null
+          }
+        ],
+        "payload": {
+          "value": "525x525; 653",
+          "unit": null,
+          "comparator": "approximately corresponding memory footprint"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Experimental Results",
+            "quote": "In our initial analysis, 525x525 2D LUTs were constructed as a proof of concept, as this roughly corresponds to the memory footprint required for a 653 3D LUT.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "LUT_2D_dimensions=525x525 AND memory_footprint approximately LUT_3D_size=653"
+      }
+    ]
+  },
+  "module_f": {
+    "links": [
+      {
+        "claim_key": "C-001",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The claim defines camera-signal preprocessing (Sigma, p, q) that has no counterpart among the listed app-state or capture variables.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-002",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "LUT node population by output-to-input-scale ratios is a transform design property with no matching listed variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-003",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The equivalence of a 3x3 matrix to three planar LUT surfaces is a mathematical property with no matching listed variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-004",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The LUT indexing and radiometric scaling procedure has no matching listed variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-005",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Interpolation method choice is a procedural hint with no matching listed variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-006",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The general comparison of mean color error across tested cameras has no direct vocabulary match, so it is not linked to a listed metric.",
+        "confidence": 0.2
+      },
+      {
+        "claim_key": "C-007",
+        "target_id": "VAR-000052",
+        "relation": "diagnostic_reference",
+        "rationale": "The source reports CIELAB 1976 mean errors (\u0394E76), but VAR-000052 is a maximum \u0394E76, so the metric is only partly aligned and the claim is not a direct match.",
+        "confidence": 0.3
+      },
+      {
+        "claim_key": "C-008",
+        "target_id": "VAR-000052",
+        "relation": "diagnostic_reference",
+        "rationale": "The broadcast mean error beyond Rec709 is a CIELAB-type mean, while VAR-000052 is a maximum, so the match is partial only.",
+        "confidence": 0.25
+      },
+      {
+        "claim_key": "C-009",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The modest reduction within Rec709 has no matching listed metric or variable.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-010",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The reduction factor above three has no matching listed metric in the closed vocabulary.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-011",
+        "target_id": null,
+        "relation": "benchmark_only",
+        "rationale": "The reference-chromaticity error behavior has no matching listed variable.",
+        "confidence": 0.15
+      },
+      {
+        "claim_key": "C-012",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The existence of some large-error samples has no matching listed count or flag; saturated (VAR-000041) is a capture flag, not a color-error outcome.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-013",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "Qualitative memory and complexity comparison has no matching listed variable.",
+        "confidence": 0.1
+      },
+      {
+        "claim_key": "C-014",
+        "target_id": null,
+        "relation": "diagnostic_reference",
+        "rationale": "The 525x525 LUT size is a proof-of-concept dimension with no matching listed variable.",
+        "confidence": 0.1
+      }
+    ],
+    "proposed_rules": [
+      {
+        "claim_keys": [
+          "C-007"
+        ],
+        "rule_sketch": "IF camera = cinematic AND native signal illuminant = blackbody 3200K AND reference illuminant = 6000K D-series AND dataset = 190-element reflectance set THEN reported mean dE76(3x3 IDT) = 5 AND reported mean dE76(2D LUT IDT) < 2",
+        "scope": "Single cinematic-camera ACES experiment reported in SRC-000008",
+        "notes": "Acceptance criteria list 3x3 as '==' 5 and 2D LUT as '<' 2; the '==' is a reported point value, not a true threshold. Metric is CIELAB 1976 relative to reference ACES RGB; the record does not state the evaluation protocol."
+      },
+      {
+        "claim_keys": [
+          "C-008"
+        ],
+        "rule_sketch": "IF camera = broadcast AND color region = beyond Rec709 THEN reported mean dE76(3x3 matrix) > 8 AND reported mean dE76(2D LUT) = 2.21",
+        "scope": "Broadcast-camera evaluation on colors beyond Rec709 using the 12,000+ element natural reflectance set",
+        "notes": "Source text gives 'in excess of' 8 for the 3x3 matrix and E=2.21 for the 2D LUT; the 2.21 is a point value. The record does not state a reference illuminant or evaluation protocol for this figure."
+      }
+    ],
+    "proposed_vocabulary": [
+      {
+        "name": "mean_delta_e76",
+        "kind": "metric",
+        "unit": "delta_e76",
+        "rationale": "The source reports mean CIELAB 1976 color error in several claims, but the closed list only has a maximum \u0394E76 metric."
+      },
+      {
+        "name": "lut_2d_nodes",
+        "kind": "variable",
+        "unit": "nodes",
+        "rationale": "The source specifies 2D LUT dimensions (525x525 proof of concept) as a configuration variable not present in the list."
+      },
+      {
+        "name": "native_illuminant_cct",
+        "kind": "variable",
+        "unit": "K",
+        "rationale": "The source specifies native signal illuminants (3200K blackbody) used in the experiments, which the list does not cover."
+      },
+      {
+        "name": "reference_illuminant_cct",
+        "kind": "variable",
+        "unit": "K",
+        "rationale": "The source specifies reference computation illuminants (6000K D-series) used in the experiments, which the list does not cover."
+      },
+      {
+        "name": "reflectance_dataset_size",
+        "kind": "variable",
+        "unit": "elements",
+        "rationale": "The source reports reflectance dataset sizes (190, 772, 12,000+) that are not represented in the closed list."
+      },
+      {
+        "name": "reference_chromaticity_saturation",
+        "kind": "variable",
+        "unit": null,
+        "rationale": "The source analyzes error as a function of reference chromaticity and saturation, a variable absent from the closed list."
+      }
+    ],
+    "operational_summary": "SRC-000008 is a conference paper proposing a 2D-LUT camera input color transform as an alternative to 3x3 matrices. The method uses chromaticity-like coordinates p and q, a scale factor Sigma, and a post-processing multiply. In a cinematic-camera ACES example on a 190-element reflectance dataset with stated illuminants, the record reports a 3x3 matrix mean error of \u0394E=5 versus a 2D LUT mean below \u0394E=2. For a broadcast camera on colors beyond Rec709, the 3x3 matrix error is reported as above 8 versus 2.21 for the 2D LUT. The abstract reports a more-than-threefold error reduction for saturated colors across several cameras. Stated limitations include overfitting without smoothness constraints, sparse (p,q) training data, extrapolation sensitivity, and unavoidable metameric errors. Smaller-than-525x525 LUTs were not explored. Evaluation protocols are mostly not stated. The record has no source document, and none of the closed vocabulary entries correspond directly to the paper's reported quantities."
+  }
+}

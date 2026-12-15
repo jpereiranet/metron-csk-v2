@@ -93,6 +93,7 @@ class IngestReport:
     chunks: int = 0
     claims: int = 0
     claims_dropped: int = 0
+    claims_excluded: dict[str, int] = field(default_factory=dict)
     gate1_failed_sources: int = 0
 
 
@@ -120,9 +121,43 @@ def split_sections(body: str) -> list[tuple[str, str, str]]:
     return [(a, h, "\n".join(c).strip()) for a, h, c in sections]
 
 
+CLAIM_POLICIES = ("audited", "all")
+
+
+def _claim_audit_status(source_dir: Path, local_key: str) -> str:
+    """Return ``kept`` | ``discarded`` | ``disputed`` | ``unaudited`` | ``rejected`` for a claim.
+
+    ``kept`` = Gate 2 kept it or the independent audit judged it ``supported``.
+    """
+    ref = f"module_e.claims[{local_key}]"
+    summary_p, audit_p = source_dir / "summary.json", source_dir / "audit.json"
+    gate2: Mapping[str, Any] = {}
+    if summary_p.exists():
+        g = json.loads(summary_p.read_text(encoding="utf-8")).get("gate2_summary")
+        gate2 = g if isinstance(g, dict) else {}
+
+    def listed(key: str) -> bool:
+        return any(str(r).startswith(ref) for r in gate2.get(key, []) or [])
+
+    if listed("discarded_refs"):
+        return "discarded"
+    if listed("disputed_refs"):
+        return "disputed"
+    if listed("kept_refs"):
+        return "kept"
+    if audit_p.exists():
+        for v in json.loads(audit_p.read_text(encoding="utf-8")).get("item_verdicts", []):
+            if str(v.get("item_ref", "")).startswith(ref):
+                return "kept" if v.get("verdict") == "supported" else "rejected"
+    return "unaudited"
+
+
 def build_source_rows(
     source_dir: Path,
     registry: ClaimIdRegistry,
+    *,
+    claim_policy: str = "audited",
+    excluded: dict[str, int] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], int]:
     """Build (document, chunks, claims, dropped_claims) for one distilled source directory."""
     src_id = source_dir.name
@@ -191,6 +226,12 @@ def build_source_rows(
         if not statement or not locator or kind not in CLAIM_KINDS:
             dropped += 1
             continue
+        if claim_policy == "audited":
+            status = _claim_audit_status(source_dir, str(raw.get("local_claim_key") or ""))
+            if status != "kept":
+                if excluded is not None:
+                    excluded[status] = excluded.get(status, 0) + 1
+                continue
         claims.append(
             {
                 "claim_id": registry.assign(
@@ -217,8 +258,11 @@ def build_k4_bundle(
     channel: str = "staging",
     only_gate1_passed: bool = False,
     source_ids: Iterable[str] | None = None,
+    claim_policy: str = "audited",
 ) -> tuple[dict[str, Any], IngestReport]:
     """Return ``base_bundle`` extended with documents/chunks/claims from distilled sources."""
+    if claim_policy not in CLAIM_POLICIES:
+        raise ValueError(f"claim_policy must be one of {CLAIM_POLICIES}")
     if channel == "production":
         raise ValueError("Distilled drafts must never be ingested into the production channel")
     report = IngestReport()
@@ -243,7 +287,9 @@ def build_k4_bundle(
             if not summ.get("gate1_passed", False):
                 report.sources_skipped[sid] = "gate1_failed"
                 continue
-        doc, ch, cl, dropped = build_source_rows(sdir, registry)
+        doc, ch, cl, dropped = build_source_rows(
+            sdir, registry, claim_policy=claim_policy, excluded=report.claims_excluded
+        )
         if not doc["frontmatter"]["distillation_gates"]["gate1_passed"]:
             report.gate1_failed_sources += 1
         for c in cl:
