@@ -1,0 +1,2774 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000112",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Traditional edge-based MTF measurement methods are vulnerable to noise and require large image sizes, which makes them susceptible to errors from image distortion.",
+      "evidence": [
+        {
+          "page_printed": "796",
+          "page_pdf": 2,
+          "locator": "Section 1, paragraph 5",
+          "quote": "the edge-based approach is particularly vulnerable to noise, as the MTF relies exclusively on pixel values located near the edges",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "796",
+          "page_pdf": 2,
+          "locator": "Section 1, paragraph 6",
+          "quote": "the size of the image under analysis should be minimized to reduce distortion. As previously noted, MTF calculations utilizing edge-based methods encounter a fundamental challenge",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A sinewave-based MTF estimation method using slanted-sinusoidal fringe charts and nonlinear least-squares estimation (NLSE) can provide robust measurements against noise and distortion in small image regions.",
+      "evidence": [
+        {
+          "page_printed": "796",
+          "page_pdf": 2,
+          "locator": "Section 1, paragraph 8",
+          "quote": "In this study, we introduce a robust method for MTF estimation based on sinewave analysis, specifically designed to mitigate the effects of noise and be calculable within a compact image region",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "MTF measurement for noisy images",
+      "MTF measurement for distorted images",
+      "Small-sized image regions",
+      "Frequencies beyond the Nyquist limit"
+    ],
+    "scope_out": [
+      "Measuring MTF at multiple frequencies simultaneously (requires switching charts)",
+      "Non-sinusoidal or non-stripe patterns (e.g., edge-based methods are excluded from the proposed method's scope)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "SONY alpha 7 R IV",
+          "details": "Mirrorless camera used for empirical experiments.",
+          "evidence": [
+            {
+              "page_printed": "804",
+              "page_pdf": 10,
+              "locator": "Fig. 11 caption",
+              "quote": "The test camera is SONY alpha 7 R IV.",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "SIGMA 105 mm F2.8 DG DN MACRO",
+          "details": "Macro lens attached to the camera.",
+          "evidence": [
+            {
+              "page_printed": "804",
+              "page_pdf": 10,
+              "locator": "Fig. 11 caption",
+              "quote": "The attached lens is SIGMA 105 mm F2.8 DG DN MACRO.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Slanted-sinusoidal fringe chart",
+          "details": "Test object for MTF measurement.",
+          "evidence": [
+            {
+              "page_printed": "795",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "Slanted-sinusoidal fringe charts were utilized as test objects to simplify contrast calculations.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Ronchi Ruling",
+          "details": "Binary pattern used to create slanted-stripe charts.",
+          "evidence": [
+            {
+              "page_printed": "804",
+              "page_pdf": 10,
+              "locator": "Section 4.E, paragraph 1",
+              "quote": "The slanted-stripe chart was produced by tilting a Ronchi Ruling\u2014a binary pattern that alternates between transparent and opaque segments.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "LED backlight panel",
+          "details": "Used to illuminate the test charts.",
+          "evidence": [
+            {
+              "page_printed": "804",
+              "page_pdf": 10,
+              "locator": "Section 4.E, paragraph 1",
+              "quote": "a glass plate featuring slanted-fringe or slanted-edge patterns was positioned over an LED backlight panel",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Nonlinear least-squares estimation (NLSE)",
+          "details": "Method for fitting sinusoidal parameters to pixel data.",
+          "evidence": [
+            {
+              "page_printed": "796",
+              "page_pdf": 2,
+              "locator": "Section 1, paragraph 8",
+              "quote": "We employ nonlinear least-squares estimation (NLSE) to achieve accurate sinusoidal function identification by fitting the pixel data, even in limited image regions.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Zero-padding",
+          "details": "Technique to enhance frequency resolution for initial parameter estimation.",
+          "evidence": [
+            {
+              "page_printed": "799",
+              "page_pdf": 5,
+              "locator": "Section 3.B, paragraph 1",
+              "quote": "A practical and efficient solution to enhance the frequency resolution is zero-padding",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "MATLAB",
+          "details": "Used for implementing the NLSE algorithm.",
+          "evidence": [
+            {
+              "page_printed": "800",
+              "page_pdf": 6,
+              "locator": "Section 3.C, paragraph 2",
+              "quote": "Here, this algorithm is installed using the \u201clsqnonlin\u201d function in MATLAB[29].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "modulation transfer function (MTF)",
+        "definition_quote": "The modulation transfer function (MTF), often referred to as the spatial frequency response (SFR), quantitatively characterizes the frequency response from an object to its corresponding camera image",
+        "scope": "general imaging",
+        "evidence": [
+          {
+            "page_printed": "795",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The modulation transfer function (MTF), often referred to as the spatial frequency response (SFR), quantitatively characterizes the frequency response from an object to its corresponding camera image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "slanted-edge (edge-based) method",
+        "definition_quote": "The edge-based approach, commonly known as the slanted-edge method, involves the analysis of a camera image captured from a test chart characterized by a black-and-white border that creates a tilted straight edge",
+        "scope": "ISO 12233 edge-based measurement",
+        "evidence": [
+          {
+            "page_printed": "795",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The edge-based approach, commonly known as the slanted-edge method, involves the analysis of a camera image captured from a test chart characterized by a black-and-white border that creates a tilted straight edge",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "sinewave-based (contrast) method",
+        "definition_quote": "The sinewave-based method, commonly referred to as the contrast method, measures the attenuation ratio of the sinusoidal amplitude relative to the DC component for each frequency individually",
+        "scope": "ISO 12233 sinewave-based measurement",
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 2 (start)",
+            "quote": "The sinewave-based method, commonly referred to as the contrast method, measures the attenuation ratio of the sinusoidal amplitude relative to the DC component for each frequency individually",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Michelson contrast",
+        "definition_quote": "The Michelson contrast is defined as the ratio of the sinusoidal amplitude to the DC component captured in the camera image",
+        "scope": "contrast metric for sinusoidal patterns",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Section 2.A",
+            "quote": "The Michelson contrast is defined as the ratio of the sinusoidal amplitude to the DC component captured in the camera image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "slanted-sinusoidal fringe chart",
+        "definition_quote": "a slanted-sinusoidal fringe chart is essentially a standard fringe chart that has been tilted at a designated angle",
+        "scope": "proposed test object for MTF",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Section 3.A",
+            "quote": "the slanted-sinusoidal fringe chart introduced in this research is essentially a standard fringe chart that has been tilted at a designated angle",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Cram\u00e9r\u2013Rao bound (CRB)",
+        "definition_quote": "there exists a fundamental lower bound on the accuracy of estimated parameters; specifically, the variance of these estimates cannot fall below a certain threshold, commonly referred to as the CRB",
+        "scope": "estimation lower bound for parameters",
+        "evidence": [
+          {
+            "page_printed": "807",
+            "page_pdf": 13,
+            "locator": "Appendix A",
+            "quote": "there exists a fundamental lower bound on the accuracy of estimated parameters; specifically, the variance of these estimates cannot fall below a certain threshold, commonly referred to as the CRB",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "C(f0)",
+        "meaning": "Michelson contrast at frequency f0",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "C( f0) = Imax( f0) \u2212Imin( f0) / Imax( f0) + Imin( f0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Imax(f0), Imin(f0)",
+        "meaning": "peak and trough values observed in each cycle of the sinusoidal pattern at frequency f0",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (1) and surrounding text",
+            "quote": "Imax( f0) and Imin( f0) refer to the peak and trough values observed in each cycle of the sinusoidal pattern",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "s(x)",
+        "meaning": "reference sinusoidal test-chart intensity distribution",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "s(x) = a0 sin 2\u03c0 f0x + b0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a0",
+        "meaning": "amplitude of the sinusoidal chart (test object)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2) and surrounding text",
+            "quote": "a0 and b0 signify the amplitude and the average (or bias) intensity values of the sinusoidal chart",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "b0",
+        "meaning": "average (bias) intensity of the sinusoidal chart (test object)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2) and surrounding text",
+            "quote": "a0 and b0 signify the amplitude and the average (or bias) intensity values of the sinusoidal chart",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f0",
+        "meaning": "sinusoidal frequency as recorded by the camera",
+        "dimension": "cycles/pixel",
+        "unit": "cycles/pixel",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2) and surrounding text",
+            "quote": "f0 denotes the sinusoidal frequency as recorded by the camera",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "H(f0)",
+        "meaning": "1D optical transfer function of the imaging system at frequency f0",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3) and surrounding text",
+            "quote": "The 1D optical transfer function of the imaging system is denoted as H( f0) at each frequency f0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6(f0)",
+        "meaning": "phase component of H(f0) introduced by the imaging system",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "\u03c6( f0) represents the phase component of H( f0)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g(x)",
+        "meaning": "intensity distribution recorded in the camera image (noise-free model)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "g (x) = a0 |H( f0)| sin{2\u03c0 f0x + \u03c6( f0)} + b0H(0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "MTF(f0)",
+        "meaning": "modulation transfer function normalized by DC component",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (5)",
+            "quote": "MTF( f0) = |H( f0)| / H(0) = b0 C( f0) / a0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "g_n (g0..g_{N-1})",
+        "meaning": "pixelated data sequence g_n = g(n) for n=0..N-1 used in DFT",
+        "dimension": null,
+        "unit": null,
+        "convention": "1D sequence indexing",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (7)",
+            "quote": "For the pixelated data g 0, g 1, \u00b7 \u00b7 \u00b7 , g N\u22121 in the camera image, i.e., g n = g (n), the DFT can be expressed as",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G_N(p)",
+        "meaning": "DFT spectrum value at normalized frequency p/N",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (7)",
+            "quote": "G_N = 1/N \u03a3_{n=0}^{N\u22121} g_n exp(\u2212j2\u03c0 p n / N)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "a, b, \u03c6, f_x, f_y",
+        "meaning": "parameters of slanted-sinusoidal model: amplitude, bias, phase, horizontal and vertical frequencies",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (16) and surrounding text",
+            "quote": "g_{n,m} = a sin 2\u03c0( f_x n + f_y m) + \u03c6 + b, where f_x and f_y represent the horizontal and vertical frequencies",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x_\u03b8",
+        "meaning": "principal direction coordinate of the tilted fringe pattern",
+        "dimension": null,
+        "unit": "pixels (coordinate)",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (18)",
+            "quote": "x_\u03b8 = n cos \u03b8 + m sin \u03b8, f_x = f cos \u03b8, f_y = f sin \u03b8, f = sqrt(f_x^2 + f_y^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d_{n,m}",
+        "meaning": "observed pixel data (possibly noisy/distorted) used in NLSE error function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (21)",
+            "quote": "E(a,b,\u03c6; f_x,f_y) = 1/(MN) \u03a3_{m=0}^{M\u22121} \u03a3_{n=0}^{N\u22121} { d_{n,m} \u2212 a sin 2\u03c0( f_x n + f_y m) + \u03c6 \u2212 b }^2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3^2",
+        "meaning": "variance of Gaussian measurement noise (residual error variance)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "807",
+            "page_pdf": 13,
+            "locator": "Appendix A Eq. (A2)",
+            "quote": "p(d; \u03d1) = 1/(2\u03c0\u03c3^2)^{MN/2} exp{ \u22121/(2\u03c3^2) \u03a3 \u03a3 (d_{n,m} \u2212 g_{n,m}(\u03d1))^2 }",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "Matrix of known parameters used in linear least-squares estimation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (12)",
+            "quote": "E(c; f0) = \u2225d \u2212Ac\u22252",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CRB_a",
+        "meaning": "Cram\u00e9r\u2013Rao bound for the sinusoidal amplitude",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "802",
+            "page_pdf": 8,
+            "locator": "Eq. (23)",
+            "quote": "CRBa = 2\u03c3 2 MN",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CRB_f",
+        "meaning": "Cram\u00e9r\u2013Rao bound for the fringe frequency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "802",
+            "page_pdf": 8,
+            "locator": "Eq. (23)",
+            "quote": "CRB f = CRB fx + CRB fy = 6\u03c3 2 / (\u03c0 2a 2MN) * (1 / (N2 \u22121) + 1 / (M2 \u22121))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CRB_{f_x}",
+        "meaning": "Cram\u00e9r\u2013Rao bound for the horizontal fringe frequency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "802",
+            "page_pdf": 8,
+            "locator": "Eq. (23)",
+            "quote": "CRB f = CRB fx + CRB fy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "CRB_{f_y}",
+        "meaning": "Cram\u00e9r\u2013Rao bound for the vertical fringe frequency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "802",
+            "page_pdf": 8,
+            "locator": "Eq. (23)",
+            "quote": "CRB f = CRB fx + CRB fy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "E",
+        "meaning": "Evaluation function representing the squared error between pixelated data and the sinusoidal model",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (11)",
+            "quote": "The evaluation function can be expressed as follows: E(a, b, \u03c6; f0) = 1 / N * sum {dn \u2212a sin(2\u03c0 f0xn + \u03c6) \u2212b}2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G^{(ext)}(p,q)",
+        "meaning": "2D discrete Fourier transform of the zero-padded image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (20)",
+            "quote": "Then, the 2D DFT can be expressed as G(ext) Next Mext = 1 / NM * sum sum g n,m exp (-j2\u03c0 (p / Next * n + q / Mext * m))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "G_N(p0)",
+        "meaning": "Spectral peak value derived from the DFT",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (9)",
+            "quote": "By utilizing the absolute value of the spectral peak derived from p = p0, we can compute Eq. (6) as follows: MTF( f0) = 4 |G N(p0)| / N (\u00afIH \u2212\u00afIL)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "H(0)",
+        "meaning": "DC component of the imaging system transfer function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (5)",
+            "quote": "MTF( f0) = |H( f0)| / H(0) = b0 / a0 * C( f0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "I",
+        "meaning": "Identity matrix",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (22)",
+            "quote": "I represents an identity matrix of 5 \u00d7 5",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Imax(f0)",
+        "meaning": "Peak value observed in each cycle of the sinusoidal pattern",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "where Imax( f0) and Imin( f0) refer to the peak and trough values observed in each cycle of the sinusoidal pattern displayed in the camera image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Imin(f0)",
+        "meaning": "Trough value observed in each cycle of the sinusoidal pattern",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "where Imax( f0) and Imin( f0) refer to the peak and trough values observed in each cycle of the sinusoidal pattern displayed in the camera image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M",
+        "meaning": "Vertical dimension of the region of interest (ROI) in pixels",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Section 3.A",
+            "quote": "The dimensions of the ROI are M \u00d7 N pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{ext}",
+        "meaning": "Vertical dimension of the zero-padded image",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (19)",
+            "quote": "expanded to Mext \u00d7 Next pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "Horizontal dimension of the region of interest (ROI) in pixels",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Section 3.A",
+            "quote": "The dimensions of the ROI are M \u00d7 N pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N_{ext}",
+        "meaning": "Horizontal dimension of the zero-padded image",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (19)",
+            "quote": "expanded to Mext \u00d7 Next pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\bar I_L",
+        "meaning": "Average brightness of a uniform black chart",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Section 2.A",
+            "quote": "the other is a uniform \u201cblack\u201d chart with minimum brightness b0 \u2212a0. Each camera image can be represented as \u00afIL = (b0 \u2212a0)H(0)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "Kronecker delta function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (8)",
+            "quote": "where \u03b4(p \u2212c) = 1 for p = c and \u03b4(p \u2212c) = 0 for p\u0338 = c.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat a",
+        "meaning": "Estimated sinusoidal amplitude",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (14)",
+            "quote": "the estimates for both the sinusoidal amplitude and phase can be obtained as follows: \u02c6a = sqrt(\u02c6ax^2 + \u02c6ay^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat a_x",
+        "meaning": "estimated parameter representing the x-component of the sinusoidal amplitude",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (12)",
+            "quote": "ax = a sin \u03c6, ay = a cos \u03c6",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (14)",
+            "quote": "From the estimated parameters c^ = [a^x, a^y, b^]T, the estimates for both the sinusoidal amplitude and phase can be obtained as follows: a^ = sqrt(a^x^2 + a^y^2), phi^ = tan^-1(a^x / a^y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat a_y",
+        "meaning": "estimated parameter representing the y-component of the sinusoidal amplitude",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (12)",
+            "quote": "ax = a sin \u03c6, ay = a cos \u03c6",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (14)",
+            "quote": "From the estimated parameters c^ = [a^x, a^y, b^]T, the estimates for both the sinusoidal amplitude and phase can be obtained as follows: a^ = sqrt(a^x^2 + a^y^2), phi^ = tan^-1(a^x / a^y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat c",
+        "meaning": "estimated vector of parameters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (13)",
+            "quote": "The solution for minimizing Eq. (12) can be obtained through linear least-squares estimation (LLSE), articulated as follows: c^ = (AT A) AT d.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\hat\\phi",
+        "meaning": "estimated phase",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (14)",
+            "quote": "the estimates for both the sinusoidal amplitude and phase can be obtained as follows: ... phi^ = tan^-1(a^x / a^y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\nabla e_{n,m}",
+        "meaning": "gradient vector of the error function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (22)",
+            "quote": "\u2207en,m(\u03d1) = [\u2202en,m(\u03d1)/\u2202a, \u2202en,m(\u03d1)/\u2202b, \u2202en,m(\u03d1)/\u2202\u03c6, \u2202en,m(\u03d1)/\u2202fx, \u2202en,m(\u03d1)/\u2202fy]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "phase component",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "where \u03c6(f0) represents the phase component of H(f0)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\phi(f0)",
+        "meaning": "phase component of H(f0)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "where \u03c6(f0) represents the phase component of H(f0)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma^2",
+        "meaning": "variance of the residual error",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "806",
+            "page_pdf": 12,
+            "locator": "Appendix A",
+            "quote": "Assume that the residual error between the observed data dn,m and sinusoidal model gn,m of Eq. (16) follows a Gaussian distribution with variance \u03c32",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "tilt angle of the fringe pattern",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Section 3.A",
+            "quote": "Let x\u03b8 denote the principal direction of the fringe pattern tilted at an angle \u03b8",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\vartheta",
+        "meaning": "parameter vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (22)",
+            "quote": "where \u03d1 = [a, b, \u03c6, fx, fy]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "unknown vector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (12)",
+            "quote": "c = [ax, ay, b]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "c(x,y)",
+        "meaning": "position-dependent fringe frequency function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (27)",
+            "quote": "c(x, y) = (fx x + fy y) \u00b7 (1 + k1r 2 + k2r 4)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "vector of pixelated data",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (12)",
+            "quote": "d = [d0, d1, \u00b7 \u00b7 \u00b7 , dN\u22121]T",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d_n",
+        "meaning": "pixelated data",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (11)",
+            "quote": "between the pixelated data dn obtained from the camera image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "e_{n,m}",
+        "meaning": "error function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (22)",
+            "quote": "en,m(\u03d1) = dn,m \u2212a sin(2\u03c0( fxn + fym) + \u03c6) \u2212b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "sinusoidal frequency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (18)",
+            "quote": "f = sqrt(f_x^2 + f_y^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f'_x",
+        "meaning": "position-dependent fringe frequency in the x direction",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (28)",
+            "quote": "f'_x = \u2202c(x, y) / \u2202x = fx(1 + k1r 2 + k2r 4) + 2x(fx x + fy y)(k1 + 2k2r 2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "f_x",
+        "meaning": "horizontal frequency of the slanted-sinusoidal pattern",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (16)",
+            "quote": "where fx and fy represent the horizontal and vertical frequencies of the slanted-sinusoidal pattern, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f_y",
+        "meaning": "vertical frequency of the slanted-sinusoidal pattern",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (16)",
+            "quote": "where fx and fy represent the horizontal and vertical frequencies of the slanted-sinusoidal pattern, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g_{n,m}",
+        "meaning": "pixel value at each coordinate (n, m) within the ROI",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (16)",
+            "quote": "When capturing the slanted-sinusoidal fringe chart in a camera image, the pixel value at each coordinate (n, m) within the ROI can be expressed as follows: g n,m = a sin 2\u03c0( fxn + fym) + \u03c6 + b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k_1",
+        "meaning": "first radial distortion coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (27)",
+            "quote": "where k1 and k2 represent the first and second radial distortion coefficients, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_2",
+        "meaning": "second radial distortion coefficient",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (27)",
+            "quote": "where k1 and k2 represent the first and second radial distortion coefficients, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "vertical coordinate index",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (16)",
+            "quote": "The pixel data g n,m is a 2D array of 0 \u2264n < N, 0 \u2264m < M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "horizontal coordinate index",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (16)",
+            "quote": "The pixel data g n,m is a 2D array of 0 \u2264n < N, 0 \u2264m < M",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "index for normalized frequency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (7)",
+            "quote": "where N represents a data length in the region of interest (ROI) and p/N (p = 0, 1, \u00b7 \u00b7 \u00b7 , N \u22121) represents the normalized frequency",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p0",
+        "meaning": "positive integer for which the condition f0 = p/N is satisfied",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (8)",
+            "quote": "In the first scenario, we consider the existence of a positive integer p = p0 for which the condition f0 = p/N is satisfied.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "index for vertical frequency component",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (20)",
+            "quote": "where p = 0, 1, \u00b7 \u00b7 \u00b7 , Next \u22121 and q = 0, 1, \u00b7 \u00b7 \u00b7 , Mext \u22121.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r^2",
+        "meaning": "squared radial distance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (27)",
+            "quote": "r 2 = x 2 + y 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "horizontal position within the image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "Here, x represents the horizontal position within the image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6",
+        "meaning": "phase component of H(f0), which accounts for any phase shifts introduced by the imaging system",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "where \u03c6( f0) represents the phase component of H( f0), which accounts for any phase shifts introduced by the imaging system.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "C(f_0)=\\frac{I_{\\max}(f_0)-I_{\\min}(f_0)}{I_{\\max}(f_0)+I_{\\min}(f_0)}",
+        "role": "metric",
+        "variables": [
+          "C(f0)",
+          "Imax(f0)",
+          "Imin(f0)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "C( f0) = Imax( f0) \u2212Imin( f0) / Imax( f0) + Imin( f0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "s(x)=a_0\\sin(2\\pi f_0 x)+b_0",
+        "role": "model",
+        "variables": [
+          "s(x)",
+          "a0",
+          "f0",
+          "b0",
+          "x"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "s(x) = a0 sin 2\u03c0 f0x + b0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "g(x)=a_0\\,|H(f_0)|\\sin\\{2\\pi f_0 x+\\phi(f_0)\\}+b_0 H(0)",
+        "role": "model",
+        "variables": [
+          "g(x)",
+          "a0",
+          "H(f0)",
+          "f0",
+          "x",
+          "\\phi(f0)",
+          "b0",
+          "H(0)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "noise-free image"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "g (x) = a0 |H( f0)| sin{2\u03c0 f0x + \u03c6( f0)} + b0H(0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "C(f_0)=\\frac{a_0\\,|H(f_0)|}{b_0}",
+        "role": "transform",
+        "variables": [
+          "C(f0)",
+          "a0",
+          "H(f0)",
+          "b0"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (4)",
+            "quote": "|H( f0)| C( f0) = a0 / H(0) b0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\mathrm{MTF}(f_0)=\\frac{|H(f_0)|}{H(0)}=\\frac{b_0}{a_0}C(f_0)",
+        "role": "metric",
+        "variables": [
+          "MTF(f0)",
+          "H(f0)",
+          "H(0)",
+          "b0",
+          "a0",
+          "C(f0)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Eq. (5)",
+            "quote": "MTF( f0) = |H( f0)| / H(0) = b0 C( f0) / a0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\mathrm{MTF}(f_0)=\\frac{I_{\\max}(f_0)-I_{\\min}(f_0)}{\\bar I_H-\\bar I_L}",
+        "role": "metric",
+        "variables": [
+          "MTF(f0)",
+          "Imax(f0)",
+          "Imin(f0)",
+          "\\bar I_H",
+          "\\bar I_L"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (6)",
+            "quote": "MTF( f0) = Imax( f0) \u2212Imin( f0) / \u00afIH \u2212\u00afIL",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "G_N(p)=\\frac{1}{N}\\sum_{n=0}^{N-1}g_n\\exp\\left(-j2\\pi\\frac{p}{N}n\\right)",
+        "role": "transform",
+        "variables": [
+          "G_N(p)",
+          "g_n",
+          "N",
+          "p"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (7)",
+            "quote": "G_N = 1/N \u03a3_{n=0}^{N\u22121} g_n exp(\u2212j2\u03c0 p n / N)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "G_N(p)=\\tfrac{1}{2}a_0|H(f_0)|e^{j\\phi(f_0)}\\delta(p-p_0)+\\tfrac{1}{2}a_0|H(f_0)|e^{-j\\phi(f_0)}\\delta(p+p_0-N)+b_0 H(0)\\delta(p)",
+        "role": "derivation_step",
+        "variables": [
+          "G_N(p)",
+          "a0",
+          "H(f0)",
+          "\\phi(f0)",
+          "\\delta",
+          "p0",
+          "b0",
+          "H(0)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "f0 = p/N for some integer p"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (8)",
+            "quote": "= 1/2 a0 |H( f0)| exp j\u03c6( f0) \u03b4(p \u2212p0) + 1/2 a0 |H( f0)| exp{\u2212j\u03c6( f0)} \u03b4(p + p0 \u2212N) + b0 H(0) \u03b4(p)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "\\mathrm{MTF}(f_0)=\\frac{4|G_N(p_0)|}{N(\\bar I_H-\\bar I_L)}",
+        "role": "metric",
+        "variables": [
+          "MTF(f0)",
+          "G_N(p0)",
+          "N",
+          "\\bar I_H",
+          "\\bar I_L"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "f0 = p0/N integer relation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (9)",
+            "quote": "MTF( f0) = 4 |G_{p0}| / N / \u00afIH \u2212\u00afIL",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "G_N(p)=\\tfrac{1}{2}a_0|H(f_0)|\\left[\\frac{\\sin(\\pi f_0 N)}{\\sin(\\pi(f_0-p)/N)}e^{j(\\pi f_0(N-1)/(N) +\\phi(f_0))}+\\frac{\\sin(\\pi f_0 N)}{\\sin(\\pi(f_0+p)/N)}e^{j(\\pi f_0(N-1)/(N) -\\phi(f_0))}\\right]+b_0H(0)\\delta(p)",
+        "role": "derivation_step",
+        "variables": [
+          "G_N(p)",
+          "a0",
+          "H(f0)",
+          "f0",
+          "N",
+          "p",
+          "\\phi(f0)",
+          "b0",
+          "H(0)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "f0 \u2260 p/N for any integer p"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (10)",
+            "quote": "sin \u03c0 f0 N / sin \u03c0(f0 \u2212 p)/N ... + b0 H(0) \u03b4(p)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "E(a,b,\\phi;f_0)=\\frac{1}{N}\\sum_{n=0}^{N-1}\\{d_n - a\\sin(2\\pi f_0 x_n + \\phi)-b\\}^2",
+        "role": "loss",
+        "variables": [
+          "E",
+          "a",
+          "b",
+          "\\phi",
+          "f0",
+          "d_n",
+          "x_n",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "irregularly spaced sampling points"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Eq. (11)",
+            "quote": "E(a, b, \u03c6; f0) = 1/N \u03a3_{n=0}^{N\u22121} {dn \u2212 a sin(2\u03c0 f0 x_n + \u03c6) \u2212 b}^2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "E(c;f_0)=\\|d-Ac\\|^2",
+        "role": "loss",
+        "variables": [
+          "E",
+          "c",
+          "d",
+          "A"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (12)",
+            "quote": "E(c; f0) = \\|d \u2212 A c\\|^2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "\\hat c=(A^T A) A^T d",
+        "role": "estimator",
+        "variables": [
+          "\\hat c",
+          "A",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "LLSE solution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (13)",
+            "quote": "\u02c6c = (AT A)AT d",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "\\hat a=\\sqrt{\\hat a_x^2+\\hat a_y^2},\\quad \\hat\\phi=\\tan^{-1}(\\hat a_x/\\hat a_y)",
+        "role": "transform",
+        "variables": [
+          "\\hat a",
+          "\\hat a_x",
+          "\\hat a_y",
+          "\\hat\\phi"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (14)",
+            "quote": "\u02c6a = sqrt(\u02c6a_x^2 + \u02c6a_y^2), \u02c6\u03c6 = tan^{-1} \u02c6a_x / \u02c6a_y",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "\\mathrm{MTF}(f_0)=\\frac{2\\hat a}{\\bar I_H-\\bar I_L}",
+        "role": "metric",
+        "variables": [
+          "MTF(f0)",
+          "\\hat a",
+          "\\bar I_H",
+          "\\bar I_L"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "799",
+            "page_pdf": 5,
+            "locator": "Eq. (15)",
+            "quote": "MTF( f0) = 2\u02c6a / \u00afIH \u2212\u00afIL",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(16)",
+        "latex": "g_{n,m}=a\\sin\\bigl(2\\pi(f_x n+f_y m)+\\phi\\bigr)+b",
+        "role": "model",
+        "variables": [
+          "g_{n,m}",
+          "a",
+          "f_x",
+          "n",
+          "f_y",
+          "m",
+          "\\phi",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "ideal, no noise or distortion"
+        ],
+        "convention": "2D image indexing (0\u2264n<N,0\u2264m<M)",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (16)",
+            "quote": "g n,m = a sin 2\u03c0( fxn + fym) + \u03c6 + b, where fx and fy represent the horizontal and vertical frequencies",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "g(x_\\theta)=a\\sin(2\\pi f x_\\theta+\\phi)+b",
+        "role": "model",
+        "variables": [
+          "g(x_\u03b8)",
+          "a",
+          "f",
+          "x_\u03b8",
+          "\u03c6",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (17)",
+            "quote": "g (x\u03b8) = a sin(2\u03c0 f x\u03b8 + \u03c6) + b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(18)",
+        "latex": "x_\\theta=n\\cos\\theta+m\\sin\\theta,\\quad f_x=f\\cos\\theta,\\quad f_y=f\\sin\\theta,\\quad f=\\sqrt{f_x^2+f_y^2}",
+        "role": "transform",
+        "variables": [
+          "x_\u03b8",
+          "n",
+          "m",
+          "\\theta",
+          "f_x",
+          "f_y",
+          "f"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (18)",
+            "quote": "x\u03b8 = n cos \u03b8 + m sin \u03b8, fx = f cos \u03b8, fy = f sin \u03b8, f = sqrt(f_x^2 + f_y^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(19)",
+        "latex": "g^{(\\mathrm{ext})}_{n,m}=\\begin{cases}g_{n,m},&0\\le n<N,\\ 0\\le m<M\\\\0,&\\text{other area}\\end{cases}",
+        "role": "transform",
+        "variables": [
+          "g^{(ext)}_{n,m}",
+          "g_{n,m}",
+          "N",
+          "M"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "zero-padding to M_{ext}\\times N_{ext}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (19)",
+            "quote": "g (ext)_{n,m} = g_{n,m}, 0 \u2264 n < N, 0 \u2264 m < M; 0, other area",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(20)",
+        "latex": "G^{(\\mathrm{ext})}(p,q)=\\frac{1}{NM}\\sum_{n=0}^{N-1}\\sum_{m=0}^{M-1}g_{n,m}\\exp\\left(-j2\\pi\\left(\\frac{p}{N_{ext}}n+\\frac{q}{M_{ext}}m\\right)\\right)",
+        "role": "transform",
+        "variables": [
+          "G^{(ext)}(p,q)",
+          "g_{n,m}",
+          "N",
+          "M",
+          "p",
+          "q",
+          "N_{ext}",
+          "M_{ext}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "zero-padded DFT"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (20)",
+            "quote": "G^{(ext)} = 1/(NM) \u03a3_{n=0}^{N\u22121} \u03a3_{m=0}^{M\u22121} g_{n,m} exp(\u2212j2\u03c0 (p/N_{ext} n + q/M_{ext} m))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(21)",
+        "latex": "E(a,b,\\phi;f_x,f_y)=\\frac{1}{MN}\\sum_{m=0}^{M-1}\\sum_{n=0}^{N-1}\\{d_{n,m}-a\\sin(2\\pi(f_x n+f_y m)+\\phi)-b\\}^2",
+        "role": "loss",
+        "variables": [
+          "E",
+          "a",
+          "b",
+          "\\phi",
+          "f_x",
+          "f_y",
+          "d_{n,m}",
+          "M",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "use for NLSE minimization"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (21)",
+            "quote": "E(a, b, \u03c6; fx, fy) = 1/(MN) \u03a3_{m=0}^{M\u22121} \u03a3_{n=0}^{N\u22121} { d_{n,m} \u2212 a sin 2\u03c0( f_x n + f_y m) + \u03c6 \u2212 b }^2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(22)",
+        "latex": "\\vartheta^{(k+1)}=\\vartheta^{(k)}-\\biggl(\\sum_{m,n}\\nabla e_{n,m}(\\vartheta^{(k)})\\nabla e_{n,m}(\\vartheta^{(k)})^T+\\lambda I\\biggr)^{-1}\\sum_{m,n}e_{n,m}(\\vartheta^{(k)})\\nabla e_{n,m}(\\vartheta^{(k)})",
+        "role": "estimator",
+        "variables": [
+          "\\vartheta",
+          "e_{n,m}",
+          "\\nabla e_{n,m}",
+          "\\lambda",
+          "I"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Levenberg\u2013Marquardt iteration"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Eq. (22)",
+            "quote": "\u03d1(k+1) = \u03d1(k) \u2212 [\u03a3 \u03a3 \u2207e_{n,m}(\u03d1(k)) \u2207e_{n,m}(\u03d1(k))^T + \u03bb I]^{-1} \u03a3 \u03a3 e_{n,m}(\u03d1(k)) \u2207e_{n,m}(\u03d1(k))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(23)",
+        "latex": "\\mathrm{CRB}_f=\\mathrm{CRB}_{f_x}+\\mathrm{CRB}_{f_y}=\\frac{6\\sigma^2}{\\pi^2 a^2 M N}\\left(\\frac{1}{N^2-1}+\\frac{1}{M^2-1}\\right),\\quad \\mathrm{CRB}_a=\\frac{2\\sigma^2}{MN}",
+        "role": "constraint",
+        "variables": [
+          "CRB_f",
+          "CRB_{f_x}",
+          "CRB_{f_y}",
+          "\\sigma^2",
+          "a",
+          "M",
+          "N",
+          "CRB_a"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "derived in Appendix A"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Eq. (23)",
+            "quote": "CRB f = CRB fx + CRB fy = 6\u03c3 2 / (\u03c0 2 a 2 M N) (1/(N2 \u22121) + 1/(M2 \u22121)), CRBa = 2\u03c3 2 / MN",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(24)",
+        "latex": "g_{sw}(x_\\theta)=\\sum_{k=-\\infty}^{+\\infty}2a\\,\\mathrm{rect}\\bigl(f x_\\theta+k+\\phi\\bigr)-a+b",
+        "role": "model",
+        "variables": [
+          "g_{sw}",
+          "a",
+          "rect",
+          "f",
+          "x_\u03b8",
+          "k",
+          "\u03c6",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "square wave (stripe) representation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "804",
+            "page_pdf": 10,
+            "locator": "Eq. (24)",
+            "quote": "g sw(x\u03b8) = 2a \u03a3_{k=\u2212\u221e}^{+\u221e} rect(f x\u03b8 + k + \u03c6) \u2212 a + b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(25)",
+        "latex": "g_{sw}(x_\\theta)=\\frac{4a}{\\pi}\\sum_{k=1}^{\\infty}\\frac{1}{2k-1}\\sin\\bigl((2k-1)(2\\pi f x_\\theta+\\phi)\\bigr)",
+        "role": "model",
+        "variables": [
+          "g_{sw}",
+          "a",
+          "k",
+          "f",
+          "x_\u03b8",
+          "\u03c6"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Fourier series expansion of square wave"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "804",
+            "page_pdf": 10,
+            "locator": "Eq. (25)",
+            "quote": "g sw(x\u03b8) = 4a/\u03c0 \u03a3_{k=1}^{\u221e} 1/(2k \u22121) sin( (2k \u22121) (2\u03c0 f x\u03b8 + \u03c6) )",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(26)",
+        "latex": "g^{(dist)}(x,y)=a\\sin\\{2\\pi c(x,y)+\\phi\\}+b",
+        "role": "model",
+        "variables": [
+          "g^{(dist)}",
+          "a",
+          "c(x,y)",
+          "\u03c6",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "distorted image model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (26)",
+            "quote": "g (dist)(x, y) = a sin {2\u03c0c(x, y) + \u03c6} + b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(27)",
+        "latex": "c(x,y)=(f_x x+f_y y)\\cdot\\bigl(1+k_1 r^2 + k_2 r^4\\bigr),\\quad r^2=x^2+y^2",
+        "role": "model",
+        "variables": [
+          "c(x,y)",
+          "f_x",
+          "f_y",
+          "x",
+          "y",
+          "k_1",
+          "k_2",
+          "r^2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "radial distortion model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (27)",
+            "quote": "c(x, y) = ( f x x + f y y) \u00b7 (1 + k1 r 2 + k2 r 4), r 2 = x 2 + y 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(28)",
+        "latex": "f'_x=\\frac{\\partial c}{\\partial x}=f_x(1+k_1 r^2 + k_2 r^4)+2x(f_x x+f_y y)(k_1+2k_2 r^2),\\\\f'_y=\\frac{\\partial c}{\\partial y}=f_y(1+k_1 r^2 + k_2 r^4)+2y(f_x x+f_y y)(k_1+2k_2 r^2)",
+        "role": "derivation_step",
+        "variables": [
+          "f'_x",
+          "f'_y",
+          "c",
+          "f_x",
+          "f_y",
+          "x",
+          "y",
+          "k_1",
+          "k_2",
+          "r^2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "derivatives of distorted phase function"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Eq. (28)",
+            "quote": "f_x = \u2202c(x, y)/\u2202x = fx(1 + k1 r 2 + k2 r 4) + 2x( fx x + fy y)(k1 + 2k2 r 2), f_y = \u2202c/\u2202y = ...",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proposed_sinewave_mtf_measurement",
+        "name": "Proposed sinewave-based MTF measurement",
+        "purpose": "To measure the MTF of an imaging system with robustness against noise and distortion.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture slanted-sinusoidal fringe chart",
+            "inputs": [
+              "slanted-sinusoidal fringe chart"
+            ],
+            "outputs": [
+              "2D pixel data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "In this study, we introduce a robust method for MTF estimation based on sinewave analysis, specifically designed to mitigate the effects of noise",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Project 2D pixel data onto the axis perpendicular to the slope",
+            "inputs": [
+              "2D pixel data"
+            ],
+            "outputs": [
+              "1D format data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "To facilitate processing the two-dimensional (2D) pixel data captured by the camera, we project these data onto the axis perpendicular to the slope",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Apply zero-padding to the image data",
+            "inputs": [
+              "1D format data"
+            ],
+            "outputs": [
+              "Enlarged image data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "Furthermore, the frequency resolution was enhanced by applying zero-padding techniques to the image data.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Detect spectral peaks for initial values",
+            "inputs": [
+              "Enlarged image data"
+            ],
+            "outputs": [
+              "Initial sinusoidal frequencies"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "These initial sinusoidal frequencies are discerned through peak detection from the 2D spectrum of the image.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Apply Nonlinear Least-Squares Estimation (NLSE)",
+            "inputs": [
+              "Initial sinusoidal frequencies",
+              "Pixel data"
+            ],
+            "outputs": [
+              "Sinusoidal parameters"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Initial values must be closely aligned with the global minimum solution"
+            ],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "We employ nonlinear least-squares estimation (NLSE) to achieve accurate sinusoidal function identi\ufb01cation by \ufb01tting the pixel data",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Calculate MTF",
+            "inputs": [
+              "Sinusoidal parameters"
+            ],
+            "outputs": [
+              "MTF"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "796",
+                "page_pdf": 2,
+                "locator": "Section 1",
+                "quote": "In conclusion, the MTF can be derived by calculating the ratio of the amplitude and bias values, which are obtained from the slanted-sinusoidal chart",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "In this study, we introduce a robust method for MTF estimation based on sinewave analysis, specifically designed to mitigate the effects of noise",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Image size (simulation)",
+        "value": "20x20",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": true,
+            "free_text": "Numerical simulations"
+          }
+        ],
+        "rationale_quote": "All generated images had a uniform image size of 20 \u00d7 20 pixels",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Section 4.A",
+            "quote": "All generated images had a uniform image size of 20 \u00d7 20 pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tilt angle",
+        "value": 5,
+        "unit": "degree",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": true,
+            "free_text": "Numerical simulations"
+          }
+        ],
+        "rationale_quote": "maintain a \ufb01xed tilt angle of 5\u25e6",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Section 4.A",
+            "quote": "maintain a \ufb01xed tilt angle of 5\u25e6",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Binning factor",
+        "value": 4,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "slanted-edge method",
+            "operator": "==",
+            "value": "comparison",
+            "free_text": "slanted-edge images were subjected to Gaussian blurring, as outlined in Section 3.B of the previous study, and the binning factor was set to 4."
+          }
+        ],
+        "rationale_quote": "the binning factor was set to 4.",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Section 4.A",
+            "quote": "the binning factor was set to 4.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of iterations (Rp)",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "calculation",
+            "operator": "==",
+            "value": "complexity",
+            "free_text": "number of iterations required for convergence"
+          }
+        ],
+        "rationale_quote": "Rp is the number of iterations required for convergence, in this case about 10",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A",
+            "quote": "Rp is the number of iterations required for convergence, in this case about 10",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Identity matrix size",
+        "value": "5x5",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "NLSE",
+            "operator": "==",
+            "value": "algorithm",
+            "free_text": "Levenberg\u2013Marquardt algorithm"
+          }
+        ],
+        "rationale_quote": "I represents an identity matrix of 5 \u00d7 5",
+        "evidence": [
+          {
+            "page_printed": "800",
+            "page_pdf": 6,
+            "locator": "Section 3.C",
+            "quote": "I represents an identity matrix of 5 \u00d7 5",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "should",
+        "text_quote": "the size of the image under analysis should be minimized to reduce distortion.",
+        "applies_when": [
+          {
+            "variable": "image_analysis",
+            "operator": "==",
+            "value": "distortion_reduction",
+            "free_text": "To reduce distortion"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "Nonetheless, the size of the image under analysis should be minimized to reduce distortion.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "REQ-002",
+        "modality": "shall",
+        "text_quote": "The implementation of the NLSE is contingent on the careful selection of initial values, which must be closely aligned with the global minimum solution.",
+        "applies_when": [
+          {
+            "variable": "NLSE",
+            "operator": "==",
+            "value": "implementation",
+            "free_text": "Implementation of NLSE"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "The implementation of the NLSE is contingent on the careful selection of initial values, which must be closely aligned with the global minimum solution.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Frequency error",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "cycles/pixel",
+        "condition": "fringe frequency >= 0.03 cycles/pixel and image size >= 20x20 pixels",
+        "evidence": [
+          {
+            "page_printed": "803",
+            "page_pdf": 9,
+            "locator": "Section 4.C",
+            "quote": "When the fringe frequency was equal to or greater than 0.03cycles/pixel,andtheimagesizewas20 \u00d7 20pixelsorlarger, the frequency error was 0.001 cycles/pixel or less",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Amplitude error",
+        "comparator": "<=",
+        "threshold": 1,
+        "unit": "%",
+        "condition": "fringe frequency >= 0.03 cycles/pixel and image size >= 20x20 pixels",
+        "evidence": [
+          {
+            "page_printed": "803",
+            "page_pdf": 9,
+            "locator": "Section 4.C",
+            "quote": "while the amplitude error remained at or below 1%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Computational time (slanted-edge method)",
+        "value": 0.3,
+        "unit": "ms",
+        "condition": "MATLAB program on laptop PC (CPU: Intel Core i7 2.8 GHz, memory: 16 GB)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A",
+            "quote": "the slanted-edge method required an average of approximately 0.3 ms to obtain the results shown in Fig. 4",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Computational time (proposed method)",
+        "value": 2,
+        "unit": "s",
+        "condition": "MATLAB program on laptop PC (CPU: Intel Core i7 2.8 GHz, memory: 16 GB)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A",
+            "quote": "while the proposed method required an average of approximately 2 s.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Computational time (spectral peak detection)",
+        "value": 1,
+        "unit": "s",
+        "condition": "MATLAB program on laptop PC (CPU: Intel Core i7 2.8 GHz, memory: 16 GB)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A",
+            "quote": "the proposed method required approximately 1 s to detect a spectral peak after zero-padding.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed method (NLSE)",
+        "method_b": "Slanted-edge method",
+        "metric": "Computational volume",
+        "outcome": "Proposed method requires roughly 2900 times the calculation volume of the slanted-edge method",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A",
+            "quote": "In this estimate, the proposed method requires roughly 2900 times the calculation volume of the slanted-edge method under the aforementioned simulation conditions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The sinusoidal test chart s(x) is assumed to maintain a constant value in the vertical direction.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "797",
+            "page_pdf": 3,
+            "locator": "Section 2.A, paragraph 2",
+            "quote": "for simplicity, s(x) is assumed to maintain a constant value in the vertical direction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The residual error between the observed data and the sinusoidal model follows a Gaussian distribution with variance \u03c3^2.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "806",
+            "page_pdf": 12,
+            "locator": "Appendix A, paragraph 2",
+            "quote": "Assume that the residual error between the observed data dn,m and sinusoidal model gn,m of Eq. (16) follows a Gaussian distribution with variance \u03c3 2",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The distorted image model presumes circular symmetry, aligning with a specific case of the Brown\u2013Conrady distortion model.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "805",
+            "page_pdf": 11,
+            "locator": "Section 4.F, paragraph 1",
+            "quote": "This model presumes circular symmetry, aligning with a speci\ufb01c case of the Brown\u2013Conrady distortion model [31].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Intensity distribution of slanted-sinusoidal fringe chart",
+        "behavior": "maintains uniformity in the orthogonal direction",
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph 8",
+            "quote": "maintaining uniformity in the orthogonal direction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Frequency components in DFT",
+        "behavior": "maintains orthogonality with the others",
+        "evidence": [
+          {
+            "page_printed": "798",
+            "page_pdf": 4,
+            "locator": "Section 2.B, paragraph 2",
+            "quote": "each frequency component maintains orthogonality with the others",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Edge-based method",
+        "effect": "vulnerable to noise",
+        "detection_signal": null,
+        "mitigation": "approximation of edge slopes using quadratic curves, regularization techniques, outlier rejection methods",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "795",
+            "page_pdf": 1,
+            "locator": "Section 1, paragraph 5",
+            "quote": "the edge-based approach is particularly vulnerable to noise",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Differentiation operation (LSF from ESF)",
+        "effect": "amplifies noise at higher frequencies",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "795",
+            "page_pdf": 1,
+            "locator": "Section 1, paragraph 5",
+            "quote": "the differentiation operation required to derive the LSF from the ESF tends to amplify noise at higher frequencies",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Sinewave-based method",
+        "effect": "susceptible to geometric distortions",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "796",
+            "page_pdf": 2,
+            "locator": "Section 1, paragraph 7",
+            "quote": "the sinewave-based method is susceptible to geometric distortions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Sinewave-based approach",
+        "effect": "capacity to measure the MTF at only a single frequency per chart",
+        "detection_signal": null,
+        "mitigation": "employing an LCD to dynamically draw charts",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "806",
+            "page_pdf": 12,
+            "locator": "Section 5, paragraph 2",
+            "quote": "the sole limitation of the sinewave-based approach is its capacity to measure the MTF at only a single frequency per chart.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Frequencies exceeding 0.96 cycles/pixel",
+        "effect": "frequency estimation is unfeasible",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A, paragraph 1",
+            "quote": "the frequency estimation is unfeasible at frequencies exceeding 0.96 cycles/pixel",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The proposed NLSE method demonstrates resilience to noise fluctuations across all frequency ranges.",
+        "conditions": [
+          {
+            "variable": "PSNR",
+            "operator": "==",
+            "value": "30 dB",
+            "free_text": "PSNR 20 dB lower than that of the slanted-edge method"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A, paragraph 1",
+            "quote": "Notably, the NLSE method demonstrated a remarkable resilience to noise \ufb02uctuations across all frequency ranges",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "NLSE_method_noise_resilience"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The proposed method requires roughly 2900 times the calculation volume of the slanted-edge method.",
+        "conditions": [
+          {
+            "variable": "simulation_conditions",
+            "operator": "==",
+            "value": "specified",
+            "free_text": "under the aforementioned simulation conditions"
+          }
+        ],
+        "payload": {
+          "value": 2900,
+          "unit": "times",
+          "comparator": "approx"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "801",
+            "page_pdf": 7,
+            "locator": "Section 4.A, paragraph 2",
+            "quote": "the proposed method requires roughly 2900 times the calculation volume of the slanted-edge method under the aforementioned simulation conditions.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "computational_volume_ratio"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The NLSE method produces results that approach the CRBs over an extensive range of fringe frequencies.",
+        "conditions": [
+          {
+            "variable": "fringe_frequency",
+            "operator": ">",
+            "value": 0.02,
+            "free_text": "with the exception of exceedingly low frequencies below 0.02 cycles/pixel"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "802",
+            "page_pdf": 8,
+            "locator": "Section 4.C, paragraph 1",
+            "quote": "the NLSE employing the Levenberg\u2013Marquardt optimization produces results that approach the CRBs over an extensive range of fringe frequencies",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "NLSE_CRB_convergence"
+      }
+    ]
+  }
+}

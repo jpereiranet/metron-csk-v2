@@ -1,0 +1,1098 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000034",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Radiometric calibration and exposure estimation are difficult for outdoor scenes because illumination changes over time, causing camera exposure to change, and these effects are hard to separate.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1, paragraph 2",
+          "quote": "Radiometric calibration on this type of data is a challenging problem because the illumination for each image is changing causing the exposure of the camera to change.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The radiometric response function and exposure values can be computed by using groups of pixels with constant behaviors towards illumination change and modeling the sun's motion.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "We use groups of pixels with constant behaviors towards the illumination change for the response estimation and introduce a sinusoidal lighting variation model representing the daily motion of the sun",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Static outdoor scenes",
+      "Lambertian surfaces",
+      "Non-Lambertian surfaces (filtered out)",
+      "Images taken at regular intervals"
+    ],
+    "scope_out": [
+      "Scenes with moving objects",
+      "Ambient lighting changes (not fully accounted for)",
+      "Cloud-blocked sunlight"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Sony SNC-RZ30N PTZ camera",
+          "details": "Used for response function estimation experiments.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5, paragraph 1",
+              "quote": "Two cameras used for the experiments are Sony SNC-RZ30N PTZ camera and Point Grey Dragon\ufb02y camera.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Point Grey Dragonfly camera",
+          "details": "Used for response function and exposure estimation experiments.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5, paragraph 1",
+              "quote": "Two cameras used for the experiments are Sony SNC-RZ30N PTZ camera and Point Grey Dragon\ufb02y camera.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [
+        {
+          "name": "Sunlight",
+          "details": "Modeled as a sinusoidal lighting variation representing the daily motion of the sun.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 4.1, paragraph 1",
+              "quote": "According to Eq. (18), the lighting variation at a point due to the sun over time is a sinusoidal function with the scale and the phase being the parameter.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Radiometric response function estimation",
+          "details": "Uses Empirical Model of Response (EMoR) based on PCA.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 3.3, paragraph 1",
+              "quote": "To model the response function g, we use the Empirical Model of Response (EMoR) introduced by Grossberg and Nayar in [5].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Webcam dataset from Jacobs et al. [6]",
+          "details": "Used for evaluating the method on unknown camera data.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 5, paragraph 3",
+              "quote": "As our last experiment, we used one of the webcam datasets introduced in [6] as shown in Fig. 12.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Appearance profile",
+        "definition_quote": "An appearance profile is a vector of measured intensities at a pixel over time",
+        "scope": "radiometric calibration",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "An appearance profile is a vector of measured intensities at a pixel over time and they use the extrema location in the pro\ufb01les to cluster the appearance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Empirical Model of Response (EMoR)",
+        "definition_quote": "The model is a PCA based mth order approximation",
+        "scope": "radiometric response function modeling",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3",
+            "quote": "To model the response function g, we use the Empirical Model of Response (EMoR) introduced by Grossberg and Nayar in [5]. The model is a PCA based mth order approximation",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "I_{it}",
+        "meaning": "image intensity at pixel i and time t",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The indexes i and t denote pixel location and time respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "radiometric response function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The response function f transforms the product of the exposure value k, the illumination M, and the albedo a to the image intensity I.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k_t",
+        "meaning": "exposure value at time t",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The response function f transforms the product of the exposure value k, the illumination M, and the albedo a to the image intensity I.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{it}",
+        "meaning": "illumination at pixel i and time t",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The illumination M is the inner product between the surface normal N and the directional light L which in our case is the sunlight.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a_i",
+        "meaning": "albedo at pixel i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The response function f transforms the product of the exposure value k, the illumination M, and the albedo a to the image intensity I.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N_i",
+        "meaning": "surface normal at pixel i",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The illumination M is the inner product between the surface normal N and the directional light L which in our case is the sunlight.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_t",
+        "meaning": "directional light at time t",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The illumination M is the inner product between the surface normal N and the directional light L which in our case is the sunlight.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_{ambient}",
+        "meaning": "ambient lighting",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "The illumination also includes ambient lighting Lambient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "log of inverse response function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3",
+            "quote": "g(Iit) = Kt + \u03b1i + log(Mit) (4) where g = logf \u22121, K = log(k), and \u03b1 = log(a).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "I_{it} = f(k_t a_i M_{it})",
+        "role": "model",
+        "variables": [
+          "I_{it}",
+          "f",
+          "k_t",
+          "a_i",
+          "M_{it}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "static scene",
+          "Lambertian surface"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 1",
+            "quote": "Iit = f(ktaiMit) (1)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "M_{it} = N_i \\cdot L_t + L_{ambient}",
+        "role": "model",
+        "variables": [
+          "M_{it}",
+          "N_i",
+          "L_t",
+          "L_{ambient}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 2",
+            "quote": "Mit = Ni \u00b7 Lt + Lambient (2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "f^{-1}(I_{it}) = k_t a_i M_{it}",
+        "role": "transform",
+        "variables": [
+          "f^{-1}",
+          "I_{it}",
+          "k_t",
+          "a_i",
+          "M_{it}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 3",
+            "quote": "f \u22121(Iit) = ktaiMit (3)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "g(I_{it}) = K_t + \\alpha_i + \\log(M_{it})",
+        "role": "transform",
+        "variables": [
+          "g",
+          "I_{it}",
+          "K_t",
+          "\\alpha_i",
+          "M_{it}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 4",
+            "quote": "g(Iit) = Kt + \u03b1i + log(Mit) (4)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "g(I_{jt}) - g(I_{it}) = \\alpha_j - \\alpha_i",
+        "role": "model",
+        "variables": [
+          "g",
+          "I_{jt}",
+          "I_{it}",
+          "\\alpha_j",
+          "\\alpha_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "same surface normals",
+          "same lighting conditions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 5",
+            "quote": "g(Ijt) \u2212g(Iit) = \u03b1j \u2212\u03b1i (5)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "g(I) = g_0(I) + \\sum_{s=1}^m c_s h_s(I)",
+        "role": "model",
+        "variables": [
+          "g",
+          "I",
+          "g_0",
+          "c_s",
+          "h_s"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation 7",
+            "quote": "g(I) = g0(I) + m X s=1 cshs(I) (7)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "16",
+        "latex": "L_t = [\\cos \\phi_t \\cos \\theta_t, \\cos \\phi_t \\sin \\theta_t, \\sin \\phi_t]^T",
+        "role": "model",
+        "variables": [
+          "L_t",
+          "\\phi_t",
+          "\\theta_t"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 16",
+            "quote": "Lt = [cos \u03c6t cos \u03b8t, cos \u03c6t sin \u03b8t, sin \u03c6t]T (16)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "latex": "N_i \\cdot L_t = \\cos \\phi_t \\cos \\phi_i \\cos(\\theta_t - \\theta_i) + \\sin \\phi_t \\sin \\phi_i",
+        "role": "model",
+        "variables": [
+          "N_i",
+          "L_t",
+          "\\phi_t",
+          "\\phi_i",
+          "\\theta_t",
+          "\\theta_i"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 17",
+            "quote": "Ni \u00b7 Lt = cos \u03c6t cos \u03c6i cos(\u03b8t \u2212\u03b8i) + sin \u03c6t sin \u03c6i (17)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "latex": "N_i \\cdot L_t = p_i \\cos \\theta_t + q_i \\sin \\theta_t",
+        "role": "model",
+        "variables": [
+          "N_i",
+          "L_t",
+          "p_i",
+          "\\theta_t",
+          "q_i"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "phi_t = 0"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 18",
+            "quote": "Ni \u00b7 Lt = pi cos \u03b8t + qi sin \u03b8t (18)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "latex": "\\frac{1}{k_t} f^{-1}(I_{it}) - p'_i \\cos \\theta_t - q'_i \\sin \\theta_t = 0",
+        "role": "model",
+        "variables": [
+          "k_t",
+          "f^{-1}",
+          "I_{it}",
+          "p'_i",
+          "\\theta_t",
+          "q'_i"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 19",
+            "quote": "1 kt f \u22121(Iit) \u2212p\u2032 i cos \u03b8t \u2212q\u2032 isin\u03b8t = 0. (19)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "radiometric_response_estimation",
+        "name": "Radiometric Response Function Estimation",
+        "purpose": "To compute the radiometric response function of a camera given multiple images of a static scene with illumination change.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Cluster pixels with same lighting conditions",
+            "inputs": [
+              "Sequence of images of a static outdoor scene"
+            ],
+            "outputs": [
+              "Clusters of pixels with same lighting conditions"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Surfaces are Lambertian (or non-Lambertian regions are filtered out)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 3.1",
+                "quote": "With this similarity measure, we use the k-means algorithm to cluster pixels with same lighting conditions over time",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Select pixels from each cluster",
+            "inputs": [
+              "Clusters of pixels"
+            ],
+            "outputs": [
+              "Selected pixels for response function estimation"
+            ],
+            "parameters": [
+              "300 points per cluster"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 3.2",
+                "quote": "First, we randomly pick a number of points (300 points in our experiments) from each cluster.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Filter out outliers from selected pixels",
+            "inputs": [
+              "Selected pixels"
+            ],
+            "outputs": [
+              "Filtered pixels"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.2",
+                "quote": "We iteratively remove pixels with the worst support until all the pixels are in order between frames.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Estimate response function",
+            "inputs": [
+              "Filtered pixels",
+              "Multiple frames"
+            ],
+            "outputs": [
+              "Radiometric response function"
+            ],
+            "parameters": [
+              "m = 5 basis functions"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.3",
+                "quote": "The number of points n is typically bigger than the number of basis functions (m = 5 in this paper)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3",
+            "quote": "In this section, we \ufb01rst introduce a method for computing the response function of a camera given multiple images of a static scene",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "exposure_estimation",
+        "name": "Exposure Estimation",
+        "purpose": "To estimate the exposure values given a sequence of images of an outdoor scene taken over a period of time.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Model illumination variation",
+            "inputs": [
+              "Sequence of images"
+            ],
+            "outputs": [
+              "Illumination model"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Sunlight was not blocked by clouds"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 4",
+                "quote": "We make the assumption that the sunlight was not blocked by clouds when the images were taken.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Solve for exposure values",
+            "inputs": [
+              "Illumination model",
+              "Computed response function"
+            ],
+            "outputs": [
+              "Exposure values (kt)"
+            ],
+            "parameters": [
+              "Sampling interval smin in minutes"
+            ],
+            "preconditions": [
+              "At least two appearance profiles of different surface normals are necessary"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 4.2",
+                "quote": "Note that at least two appearance pro\ufb01les of different surface normals are necessary to compute the exposures kt\u2019s",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4",
+            "quote": "In this section, we introduce a method to estimate the exposure values given a sequence of images of an outdoor scene taken over a period of time.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "m (basis functions)",
+        "value": 5,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "m",
+            "operator": "==",
+            "value": 5,
+            "free_text": "Used for PCA based mth order approximation of response function"
+          }
+        ],
+        "rationale_quote": "The number of points n is typically bigger than the number of basis functions (m = 5 in this paper)",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3",
+            "quote": "The number of points n is typically bigger than the number of basis functions (m = 5 in this paper)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Weighting function standard deviation",
+        "value": null,
+        "unit": null,
+        "range": "0.25 to 2.0",
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "weighting function",
+            "operator": null,
+            "value": null,
+            "free_text": "Gaussian function centered at intensity 128"
+          }
+        ],
+        "rationale_quote": "We used a Gaussian function centered at the intensity of 128 with the standard deviation ranging from 0.25 to 2.0 as the weighting function.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3",
+            "quote": "We used a Gaussian function centered at the intensity of 128 with the standard deviation ranging from 0.25 to 2.0 as the weighting function.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Number of points selected per cluster",
+        "value": 300,
+        "unit": "points",
+        "condition": "experiments",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.2",
+            "quote": "First, we randomly pick a number of points (300 points in our experiments) from each cluster.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Number of basis functions (m)",
+        "value": 5,
+        "unit": null,
+        "condition": null,
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3",
+            "quote": "The number of points n is typically bigger than the number of basis functions (m = 5 in this paper)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Intensity value for weighting function",
+        "value": 128,
+        "unit": "intensity",
+        "condition": "Gaussian function centered at the intensity of 128",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3",
+            "quote": "We used a Gaussian function centered at the intensity of 128 with the standard deviation ranging from 0.25 to 2.0 as the weighting function.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed method",
+        "method_b": "Manders et al. [12]",
+        "metric": "Generality",
+        "outcome": "Proposed method is more general",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Compared to these works, the algorithm proposed in this paper is more general in that the we use natural lighting condition and allow exposure changes compared to the method in [12].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed method",
+        "method_b": "Sha\ufb01que and Shah [18]",
+        "metric": "Computational approach",
+        "outcome": "Proposed method computes response function linearly",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "In addition, we allow for more general model of the response function, do not require information across different color channels, and the response function is computed linearly as compared to the method in [18].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The surfaces of the scene are Lambertian.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 2",
+            "quote": "While the underlying assumption for our method is that the surfaces are Lambertian",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Ambient lighting is the same for all points within a patch at a specific time.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, footnote 1",
+            "quote": "We assume that the ambient lighting is the same for all points within a patch at a speci\ufb01c time",
+            "quote_kind": "footnote"
+          }
+        ]
+      },
+      {
+        "statement": "Sunlight was not blocked by clouds when the images were taken.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4, paragraph 2",
+            "quote": "We make the assumption that the sunlight was not blocked by clouds when the images were taken.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The effect of ambient lighting is constant over time.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.2, paragraph 1",
+            "quote": "Additionally, we assumed that the effect of ambient lighting is constant over time.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Albedo",
+        "behavior": "Constant over time",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3, paragraph 4",
+            "quote": "Since the albedo of a point is constant over time, we can use Eq. (5) to compute the response function g from multiple images with different illumination.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Material properties",
+        "behavior": "Constant",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2, paragraph 3",
+            "quote": "the material properties of the scene should remain constant",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Clustering of pixels",
+        "effect": "Clusters may contain errors due to non-Lambertian regions, motions in the scene, and reflections.",
+        "detection_signal": null,
+        "mitigation": "Divide the image into blocks and filter out regions where all pixels do not fall into the same cluster.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1, paragraph 2",
+            "quote": "The clusters at this point may contain errors due to non-Lambertian regions, motions in the scene, and re\ufb02ections.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Single cluster intensity range",
+        "effect": "Does not provide enough range of intensities for accurate estimation.",
+        "detection_signal": null,
+        "mitigation": "Combine equations from different clusters.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3, paragraph 2",
+            "quote": "Since one cluster typically does not provide enough range of intensities for accurate estimation, we combine equations from different clusters.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Radiometric response function estimation",
+        "effect": "Suffers from exponential (or scale in the log space) ambiguity.",
+        "detection_signal": null,
+        "mitigation": "Arbitrarily fix the scale of the response function at the image value 128.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3, paragraph 3",
+            "quote": "The solution to the problem Ax = b above suffers from the exponential (or scale in the log space) ambiguity",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Ambient lighting change",
+        "effect": "Causes errors in the exposure estimation.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5, paragraph 2",
+            "quote": "Since our method is based on constant ambient lighting, the change in the ambient lighting caused errors in the exposure estimation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "mathematical_property",
+        "statement": "The lighting variation at a point due to the sun over time is a sinusoidal function.",
+        "conditions": [
+          {
+            "variable": "phi_t",
+            "operator": "==",
+            "value": 0,
+            "free_text": "Assuming phi_t = 0"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.1, paragraph 1",
+            "quote": "According to Eq. (18), the lighting variation at a point due to the sun over time is a sinusoidal function with the scale and the phase being the parameter.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "lighting_variation(t) = sinusoidal_function(t)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "precondition",
+        "statement": "At least two appearance profiles of different surface normals are necessary to compute the exposures.",
+        "conditions": [],
+        "payload": {
+          "value": 2,
+          "unit": "profiles",
+          "comparator": ">="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4.2, paragraph 1",
+            "quote": "Note that at least two appearance pro\ufb01les of different surface normals are necessary to compute the exposures kt\u2019s",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "required_profiles >= 2"
+      }
+    ]
+  }
+}

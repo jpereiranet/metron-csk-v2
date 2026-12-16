@@ -1,0 +1,919 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000097",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Uncooled snapshot hyperspectral sensors suffer from sensor-intrinsic dark current artefacts, including baseline offsets, temporal drift, pixel-wise dark signal non-uniformity (DSNU), and persistent hot pixels, which degrade radiometric stability.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Low-cost uncooled snapshot hyperspectral sensors mounted on UAV platforms offer new opportunities for field- scale remote sensing high-throughput phenotyping, but their reliability is constrained by sensor-intrinsic arte\u00ad facts, particularly dark current.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Dark current in the Senop HSC-2 sensor is a structured, reproducible signal with coupled spatial, spectral, and temporal components that can be corrected using a modular framework.",
+      "evidence": [
+        {
+          "page_printed": "8",
+          "page_pdf": 8,
+          "locator": "Section 4",
+          "quote": "This study demonstrates that dark current in the Senop HSC-2 snapshot hyperspectral sensor is not a stochastic nuisance term but a structured, reproducible signal with coupled spatial, spectral, and temporal components.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Senop HSC-2 dual-CMOS Fabry-Perot snapshot hyperspectral camera",
+      "Dark current characterisation and correction",
+      "UAV-based phenotyping",
+      "Laboratory and field validation"
+    ],
+    "scope_out": [
+      "Active thermal control systems",
+      "Shutter-based calibration systems",
+      "Sensors other than Senop HSC-2 (though the framework is designed to generalise)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Senop HSC-2 snapshot hyperspectral camera",
+          "details": "Dual CMOS detector architecture with a tuneable Fabry-Perot interferometer (FPI), 1024 x 1024 pixel global-shutter CMOS sensors, 8.5 mm lens, f/3.28 aperture, 5.5 \u03bcm pixel pitch.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1",
+              "quote": "The instrument em\u00ad ploys a dual CMOS detector architecture coupled with a tuneable Fabry- Perot interferometer (FPI) and a spectral splitting prism",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Workstation",
+          "details": "AMD Ryzen Threadripper 3970X, 256 GB DDR4 ECC RAM, two NVIDIA Titan RTX GPUs with 24 GB VRAM each, 40 TB secondary storage.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.3",
+              "quote": "computation was performed on a custom-built workstation (AMD Ryzen Threadripper 3970X, 256 GB DDR4 ECC RAM, two NVIDIA Titan RTX GPUs with 24 GB VRAM each, and 40 TB secondary storage).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Wheat canopy",
+          "details": "UAV-acquired wheat canopy imagery for field validation.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 2.5",
+              "quote": "External validation was conducted using UAV-acquired hyper\u00ad spectral imagery collected over a wheat experiment conducted in field at Horsham, Victoria, Australia.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Dark enclosure",
+          "details": "Custom-built light-tight enclosure with lens capped.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.2",
+              "quote": "Six experiments (Exp) were conducted indoors using a custom-built light-tight enclosure at the Smartsense laboratory, Agriculture Victoria (Horsham, Australia).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Dark current experiments",
+          "details": "Six experiments (Exp1-Exp6) with varying spectral sampling and integration times.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 1",
+              "quote": "Acquisition parameters for six dark current experiments with the Senop HSC-2 snapshot hyperspectral camera.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Laboratory dark datasets",
+          "details": "Approximately 7300 image cubes across six experiments.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "Six controlled dark experiments (~7300 image cubes) revealed that dark current in the sensor is highly structured and reproducible",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Senop HSI-2 control software",
+          "details": "Used for camera operation and script-based acquisition.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section 2.1",
+              "quote": "Acquisition parameters can be defined through JSON scripts in the manufacturer's HSI-2 control software.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Python 3.10",
+          "details": "Used for data preprocessing and analysis.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 2.3",
+              "quote": "All preprocessing and analyses were implemented in Python 3.10",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Dark current",
+        "definition_quote": "Dark current is the thermally generated electronic signal that arises within an imaging detector even in the absence of incident light",
+        "scope": "imaging detector",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "Dark current is the thermally generated electronic signal that arises within an imaging detector even in the absence of incident light",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Dark signal non-uniformity (DSNU)",
+        "definition_quote": "DSNU was defined as the pixel-to-pixel SD of the dark signal across the detector array",
+        "scope": "imaging detector",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "DSNU was defined as the pixel-to-pixel SD of the dark signal across the detector array",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Seam Index",
+        "definition_quote": "This normalised metric provides a relative, wavelength-resolved measure of inter-CMOS baseline discontinuity independent of absolute signal magnitude.",
+        "scope": "dual-CMOS architecture",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.1",
+            "quote": "This normalised metric provides a relative, wavelength-resolved measure of inter-CMOS baseline discontinuity independent of absolute signal magnitude.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Hot pixels",
+        "definition_quote": "pixels were classified as hot if their dark signal exceeded a robust threshold",
+        "scope": "imaging detector",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "For each wavelength \u03bb, pixels were classified as hot if their dark signal exceeded a robust threshold defined as",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\mu_{\\text{left}}",
+        "meaning": "mean dark signal of the left half of the sensor",
+        "dimension": "signal intensity",
+        "unit": "DN",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.1",
+            "quote": "where \u03bcleft and \u03bcright denote the mean dark signals of the left and right halves of the sensor, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_{\\text{right}}",
+        "meaning": "mean dark signal of the right half of the sensor",
+        "dimension": "signal intensity",
+        "unit": "DN",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.1",
+            "quote": "where \u03bcleft and \u03bcright denote the mean dark signals of the left and right halves of the sensor, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_{\\text{global}}",
+        "meaning": "mean signal across the full detector",
+        "dimension": "signal intensity",
+        "unit": "DN",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.1",
+            "quote": "and \u03bcglobal is the mean signal across the full detector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "Theil-Sen estimator slope",
+        "dimension": "signal intensity per time",
+        "unit": "DN s^-1",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.2",
+            "quote": "\u03b2 = median (Dj \u2212Di / tj \u2212ti), i < j",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "threshold factor",
+        "dimension": "dimensionless",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "A conservative threshold factor of k = 6 was adopted",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Seam Index",
+        "latex": "\\text{Seam Index} = \\frac{\\mu_{\\text{left}} - \\mu_{\\text{right}}}{\\mu_{\\text{global}}}",
+        "role": "metric",
+        "variables": [
+          "\\mu_{\\text{left}}",
+          "\\mu_{\\text{right}}",
+          "\\mu_{\\text{global}}"
+        ],
+        "dimensions": "dimensionless",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.1",
+            "quote": "Seam Index = \u03bcleft \u2212\u03bcright / \u03bcglobal",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Theil-Sen estimator",
+        "latex": "\\beta = \\text{median} \\left( \\frac{D_j - D_i}{t_j - t_i} \\right), i < j",
+        "role": "estimator",
+        "variables": [
+          "\\beta",
+          "D_j",
+          "D_i",
+          "t_j",
+          "t_i"
+        ],
+        "dimensions": "DN s^-1",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.2",
+            "quote": "\u03b2 = median (Dj \u2212Di / tj \u2212ti), i < j",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "DSNU",
+        "latex": "\\text{DSNU}(\\lambda) = \\sqrt{\\frac{1}{N - 1} \\sum_{i=1}^{N} (D_i(\\lambda) - \\bar{D}(\\lambda))^2}",
+        "role": "metric",
+        "variables": [
+          "\\text{DSNU}(\\lambda)",
+          "N",
+          "D_i(\\lambda)",
+          "\\bar{D}(\\lambda)"
+        ],
+        "dimensions": "DN",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "DSNU(\u03bb) = sqrt(1 / N \u2212 1 * sum(Di(\u03bb) \u2212 D(\u03bb))^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Hot pixel threshold",
+        "latex": "D(p, \\lambda) > \\text{median}_p[D(\\lambda)] + k \\cdot \\text{MAD}_p[D(\\lambda)]",
+        "role": "constraint",
+        "variables": [
+          "D(p, \\lambda)",
+          "\\text{median}_p[D(\\lambda)]",
+          "k",
+          "\\text{MAD}_p[D(\\lambda)]"
+        ],
+        "dimensions": "DN",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "D(p, \u03bb) > medianp[D(\u03bb)] + k\u22c5MADp[D(\u03bb)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "NDVI",
+        "latex": "\\text{NDVI} = \\frac{\\text{NIR} - \\text{RED}}{\\text{NIR} + \\text{RED}}",
+        "role": "metric",
+        "variables": [
+          "\\text{NDVI}",
+          "\\text{NIR}",
+          "\\text{RED}"
+        ],
+        "dimensions": "dimensionless",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.5",
+            "quote": "NDVI = (NIR \u2212RED) / (NIR + RED)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "dark_current_correction_framework",
+        "name": "Modular dark current correction framework",
+        "purpose": "To stabilise the dark signal across spatial, spectral, and temporal domains in the Senop HSC-2 snapshot hyperspectral sensor.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Baseline offset correction",
+            "inputs": [
+              "Raw dark signal cubes"
+            ],
+            "outputs": [
+              "Baseline-corrected cubes"
+            ],
+            "parameters": [
+              "Calibration windows: 510-640 nm (CMOS-1), 650-900 nm (CMOS-2)"
+            ],
+            "preconditions": [
+              "Median dark signals computed within calibration windows flanking the seam"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.4",
+                "quote": "Median dark signals were computed within two calibration windows flanking the seam (510-640 nm for CMOS-1 and 650-900 nm for CMOS-2).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Temporal drift compensation",
+            "inputs": [
+              "Baseline-corrected cubes"
+            ],
+            "outputs": [
+              "Drift-corrected cubes"
+            ],
+            "parameters": [
+              "Theil-Sen estimator"
+            ],
+            "preconditions": [
+              "Linear drift profile anchored to the first-cube baseline"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.4",
+                "quote": "For each wavelength, a Theil-Sen slope was estimated across the full acquisition sequence. A linear drift profile anchored to the first-cube baseline was reconstructed and subtracted",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Exposure harmonisation",
+            "inputs": [
+              "Drift-corrected cubes"
+            ],
+            "outputs": [
+              "Exposure-harmonised cubes"
+            ],
+            "parameters": [
+              "CMOS-wise additive alignment"
+            ],
+            "preconditions": [
+              "Band-independent offsets estimated per CMOS half"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.4",
+                "quote": "exposure-dependent baseline offsets using a CMOS-wise additive alignment strategy, band-independent offsets were estimated per CMOS half from mean dark signal differences and subtracted",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "DSNU normalisation",
+            "inputs": [
+              "Exposure-harmonised cubes"
+            ],
+            "outputs": [
+              "DSNU-normalised cubes"
+            ],
+            "parameters": [
+              "Global per-band mean"
+            ],
+            "preconditions": [
+              "Pixel values adjusted relative to the global per-band mean"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.4",
+                "quote": "For each wavelength, pixel values were adjusted relative to the global per-band mean, suppressing fixed-pattern noise while preserving baseline level and spectral shape.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Hot-pixel mitigation",
+            "inputs": [
+              "DSNU-normalised cubes"
+            ],
+            "outputs": [
+              "Corrected hyperspectral cubes"
+            ],
+            "parameters": [
+              "k = 6 (threshold factor)"
+            ],
+            "preconditions": [
+              "Binary mask generated using robust detection criteria"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.4",
+                "quote": "A binary mask was generated using the robust detection criteria defined in Section 2.3, and flagged pixels were replaced by the local spatial median across all bands",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.4",
+            "quote": "A multistage dark current correction framework was implemented to address spatial, spectral, and temporal artefacts.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k (hot-pixel threshold factor)",
+        "value": 6,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "hot_pixel_detection",
+            "operator": "==",
+            "value": "true",
+            "free_text": "When classifying pixels as hot"
+          }
+        ],
+        "rationale_quote": "A conservative threshold factor of k = 6 was adopted to restrict detection to extreme outliers and to target persistent detector defects rather than stochastic noise.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.3.3",
+            "quote": "A conservative threshold factor of k = 6 was adopted to restrict detection to extreme outliers and to target persistent detector defects rather than stochastic noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Integration time",
+        "value": null,
+        "unit": "ms",
+        "range": "1-5",
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "experiment_setup",
+            "operator": "==",
+            "value": "dark_current_characterisation",
+            "free_text": "For dark current experiments"
+          }
+        ],
+        "rationale_quote": "Multiple integration times were tested to assess exposure dependence, while avoiding longer exposures that are rarely used in full-sun phenotyping",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "Multiple integration times were tested to assess exposure dependence, while avoiding longer exposures that are rarely used in full-sun phenotyping (Table 1).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Hot-pixel prevalence",
+        "comparator": "<=",
+        "threshold": 0.0005,
+        "unit": "fraction",
+        "condition": "After correction (Exp5 and Exp6)",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.4.2",
+            "quote": "In contrast, Exp5 and Exp6 showed consistently low and uniform fractions (<0.05% of pixels), with only a few isolated spikes approaching 0.6% in rare bands.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Temporal drift reduction",
+        "value": "70-85",
+        "unit": "%",
+        "condition": "Laboratory datasets",
+        "dataset_ref": "Laboratory experiments",
+        "baseline": "Uncorrected temporal drift",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Across laboratory datasets, the framework reduced temporal drift by 70-85%, DSNU variance by approximately 37.5%, and suppressed >99.9% of persistent hot pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU variance reduction",
+        "value": "37.5",
+        "unit": "%",
+        "condition": "Laboratory datasets",
+        "dataset_ref": "Laboratory experiments",
+        "baseline": "Uncorrected DSNU variance",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Across laboratory datasets, the framework reduced temporal drift by 70-85%, DSNU variance by approximately 37.5%, and suppressed >99.9% of persistent hot pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Persistent hot pixels suppression",
+        "value": ">99.9",
+        "unit": "%",
+        "condition": "Laboratory datasets",
+        "dataset_ref": "Laboratory experiments",
+        "baseline": "Uncorrected hot pixels",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Across laboratory datasets, the framework reduced temporal drift by 70-85%, DSNU variance by approximately 37.5%, and suppressed >99.9% of persistent hot pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU reduction (Exp2)",
+        "value": "37.5",
+        "unit": "%",
+        "condition": "Laboratory environment correction",
+        "dataset_ref": "Exp2",
+        "baseline": "Uncorrected DSNU",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.6",
+            "quote": "After application of the Exp3-derived correction, median DSNU was reduced to approximately 180 DN, corresponding to a 37.5% reduction",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Dark current in the Senop HSC-2 sensor is a structured, reproducible signal rather than a stochastic nuisance term.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 4",
+            "quote": "This study demonstrates that dark current in the Senop HSC-2 snapshot hyperspectral sensor is not a stochastic nuisance term but a structured, reproducible signal",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Theil-Sen-based correction model assumes a monotonic increase in dark signal drift over time.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "The current Theil-Sen-based correction model assumes a monotonic increase in drift resulting from continuous sensor warming.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Dark current behaviour in the HSC-2 is governed primarily by stable architectural and electronic factors rather than short-term sensor ageing.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "This reproducibility suggests that, over the timescales examined, dark current behaviour in the HSC-2 is governed primarily by stable architectural and electronic factors",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Spectral shape",
+        "behavior": "Highly consistent between experiments despite absolute dark level variations.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.1",
+            "quote": "Spectral shapes were highly consistent between experiments, while absolute dark levels varied across acquisition configurations.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Thermally variable deployments",
+        "effect": "The Theil-Sen drift model's monotonicity assumption may not hold, leading to residual correction error.",
+        "detection_signal": "Non-monotonic thermal conditions",
+        "mitigation": "Acquiring a short bracketing dark sequence before and after the mission.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4",
+            "quote": "For thermally variable deployments, acquiring a short bracketing dark sequence before and after the mission provides a simple means to confirm drift behaviour",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Uncooled snapshot hyperspectral sensors",
+        "effect": "Conventional single-frame dark subtraction is insufficient for quantitative analysis.",
+        "detection_signal": null,
+        "mitigation": "Modular correction framework",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "These results confirm that conventional single- frame dark subtraction is insufficient for quantitative analysis in uncooled snapshot hyperspectral sensors.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The modular correction framework reduced temporal drift by 70-85% across laboratory datasets.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "laboratory",
+            "free_text": "Across laboratory datasets"
+          }
+        ],
+        "payload": {
+          "value": 70,
+          "unit": "%",
+          "comparator": ">="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Across laboratory datasets, the framework reduced temporal drift by 70-85%",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "framework_reduces_drift(70-85%)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The modular correction framework reduced DSNU variance by approximately 37.5% across laboratory datasets.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "laboratory",
+            "free_text": "Across laboratory datasets"
+          }
+        ],
+        "payload": {
+          "value": 37.5,
+          "unit": "%",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "DSNU variance by approximately 37.5%",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "framework_reduces_dsnu_variance(37.5%)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The modular correction framework suppressed >99.9% of persistent hot pixels across laboratory datasets.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "laboratory",
+            "free_text": "Across laboratory datasets"
+          }
+        ],
+        "payload": {
+          "value": 99.9,
+          "unit": "%",
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "suppressed >99.9% of persistent hot pixels",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "framework_suppresses_hot_pixels(>99.9%)"
+      }
+    ]
+  }
+}

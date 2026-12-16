@@ -1,0 +1,1031 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000120",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Existing visual noise estimation algorithms are primarily developed for SDR images, limiting their accuracy for HDR content, and are significantly affected by non-uniformities like gradients.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Currently available visual noise estimation algorithms are primarily developed and calibrated using SDR images, which limits their accuracy in representing the actual noise perceived by humans in HDR content.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "A prominent issue is the presence of gradients in the final image, which significantly affect algorithmic measurements but have minimal impact on human perception",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The further the displayed luminances are from the adaptation point, the harder it is to discriminate noise.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Observation 2: Observer adaptation is not taken into account by existing Visual Noise metrics",
+          "quote": "Our initial hypothesis following anecdotal observations is that the further the displayed luminances are from the adaptation point (to a first approximation: close to the same luminance as the background), the harder it is to discriminate noise.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Visual noise assessment for HDR imaging",
+      "Gradient correction for visual noise metrics",
+      "Evaluation of color spaces for visual noise metrics"
+    ],
+    "scope_out": [
+      "Impact of observer adaptation on noise perception (conclusive evidence not found)",
+      "Impact of chroma variance on noise perception (conclusive evidence not found)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Apple Pro Display XDR",
+          "details": "Display used for the psychovisual experiment.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 2",
+              "quote": "Display model Apple Pro Display XDR",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "Gossen Maxolux",
+          "details": "Luminance-meter used to measure background luminance.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 2",
+              "quote": "Measured using a Gossen Maxolux luminance-meter placed in front of the display",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "Gossel Mavolux",
+          "details": "Illuminance-meter used to measure bias light.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Table 2",
+              "quote": "Measured using a Gossel Mavolux illuminance-meter placed on the forehead of a participant",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Visual Noise chart",
+          "details": "Lab setup target for extracting patches.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Figure 5",
+              "quote": "Autofocus HDR setup (left), Visual Noise chart (right)",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Autofocus HDR setup",
+          "details": "Lab setup target for extracting patches.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Figure 5",
+              "quote": "Autofocus HDR setup (left), Visual Noise chart (right)",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "2AFC (2 alternatives forced choice)",
+          "details": "Pairwise comparison method for psychovisual experiment.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Experimental procedure",
+              "quote": "The main psychovisual experiment described in this paper takes the form of a 2 alternatives forced choice (2AFC) pairwise comparison.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "2021 dataset",
+          "details": "Dataset from [1] with 93 patches, peak display luminance approx 100-150 cd/m2.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Table 1",
+              "quote": "Peak display luminance [cd/m2] \u2248100\u2212150",
+              "quote_kind": "table_cell"
+            }
+          ]
+        },
+        {
+          "name": "2025 dataset",
+          "details": "New dataset created in this paper with 102 patches, peak display luminance 1000 cd/m2.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Table 1",
+              "quote": "Peak display luminance [cd/m2] 1000",
+              "quote_kind": "table_cell"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "PySR",
+          "details": "Symbolic regression package used to discover mathematical expressions.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Formula exploration",
+              "quote": "each combination is fitted to the JOD ruler using a symbolic regression package, PySR [11]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SciPy",
+          "details": "Least-squares regression module used for optimization.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Formula selection",
+              "quote": "From this exploration, simpler final formulae were selected and further optimized using the least-squares regression module from SciPy [12].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "ASAP",
+          "details": "Algorithm used to reduce the number of comparisons.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "ASAP",
+              "quote": "Instead of doing random comparison between patches, we will use the ASAP algorithm [10]",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Visual noise metrics",
+        "definition_quote": "Visual noise metrics aim to predict the reaction of a human observer evaluating the presence of noise in a uniform region of an image (a \u201dpatch\u201d, in synthetic lab scenes) with a single scalar metric representing how much noise they see, or \u201dnoisiness\u201d.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Visual noise metrics aim to predict the reaction of a human observer evaluating the presence of noise in a uniform region of an image (a \u201dpatch\u201d, in synthetic lab scenes) with a single scalar metric representing how much noise they see, or \u201dnoisiness\u201d.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "JND",
+        "definition_quote": "Just Noticeable Difference (JND)",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a patch may register a Just Noticeable Difference (JND) of 6 compared to a perfectly clean patch with zero noise",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "JOD",
+        "definition_quote": "Just Objectionable Difference (JOD) units, representing the average perceptual judgment across observers.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Construction of a JOD scale",
+            "quote": "Paired comparison results are converted into Just Objectionable Difference (JOD) units, representing the average perceptual judgment across observers.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Y",
+        "meaning": "Y channel",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Algorithm 1",
+            "quote": "Y \u2190image[:,:,1] \u25b7Use Y channel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I*",
+        "meaning": "I* channel in ICTCP colorspace",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "I\u2217= 720 \u00b7 I",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "symbol": "I*T*P*",
+        "meaning": "I*T*P* variance sum",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "I\u2217T \u2217P\u2217= Var[720\u00b7I]2 +Var[360\u00b7CT ]2 +Var[720\u00b7CP]2.",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "\\ln\\left(\\frac{\\text{Var}_A}{\\text{Mean}_A + b} + e\\right) + C",
+        "role": "model",
+        "variables": [
+          "VarA",
+          "MeanA",
+          "b",
+          "e",
+          "C"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "(1) ln(VarA / (MeanA + b) + e) + C",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "\\ln(\\text{Var}_I + e) + C",
+        "role": "model",
+        "variables": [
+          "VarI",
+          "e",
+          "C"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "(2) ln(VarI + e) + C",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "\\ln((\\text{Var}_I + \\text{Var}_T + \\text{Var}_P) + e) + C",
+        "role": "model",
+        "variables": [
+          "VarI",
+          "VarT",
+          "VarP",
+          "e",
+          "C"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "(3) ln(VarI + VarT + VarP + e) + C",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "CORRECTGRADIENT",
+        "name": "Gradient estimation and non-uniformity correction",
+        "purpose": "To fit a 2D plane on the Y channel in the linear XYZD65 color space, invert it, and apply the correction to the image.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Extract Y channel from image",
+            "inputs": [
+              "image"
+            ],
+            "outputs": [
+              "Y"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, line 3",
+                "quote": "Y \u2190image[:,:,1] \u25b7Use Y channel",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Generate meshgrid coordinates",
+            "inputs": [
+              "W",
+              "H"
+            ],
+            "outputs": [
+              "xv",
+              "yv"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, lines 4-6",
+                "quote": "x \u2190linspace(\u22120.5,0.5,W) y \u2190linspace(\u22120.5,0.5,H) (xv,yv) \u2190meshgrid(x,y)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Fit 2D plane using Least Squares",
+            "inputs": [
+              "xv",
+              "yv",
+              "Y"
+            ],
+            "outputs": [
+              "coef"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, lines 7-9",
+                "quote": "X \u2190[xv.flatten,yv.flatten,ones(H \u00d7W)] y vals \u2190Y.flatten coef \u2190LeastSquares(X,y vals)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Calculate gradient map and apply correction",
+            "inputs": [
+              "coef",
+              "xv",
+              "yv",
+              "image"
+            ],
+            "outputs": [
+              "corrected"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, lines 10-13",
+                "quote": "plane \u2190coef[0]\u00b7xv+coef[1]\u00b7yv+coef[2] mean plane \u2190mean(plane) gradient \u2190plane/mean plane corrected \u2190image/gradient[:,:,newaxis]",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Algorithm 1",
+            "quote": "Algorithm 1 Algorithm used for gradient estimation and non-uniformity correction in DXOMARK2025 metrics.",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Target patch size",
+        "value": 300,
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "patch size",
+            "operator": ">",
+            "value": 100,
+            "free_text": "extracted patches were rescaled to a common resolution"
+          }
+        ],
+        "rationale_quote": "The target size was chosen to be 300 pixels, as it lies between the two original patch sizes",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section: Patch size",
+            "quote": "The target size was chosen to be 300 pixels, as it lies between the two original patch sizes",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Viewing distance",
+        "value": 650,
+        "unit": "mm",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "pairwise comparison study",
+            "free_text": "Viewing distance for the pairwise comparison study"
+          }
+        ],
+        "rationale_quote": "Viewing distance 650 mm from the screen",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Viewing distance 650 mm from the screen",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Visual Noise metric output for zero noise patches",
+        "comparator": "==",
+        "threshold": 0,
+        "unit": null,
+        "condition": "for patches with zero noise",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section: Final selection",
+            "quote": "a well-behaved Visual Noise metric is expected to be zero for them.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "RMSE",
+        "value": 0.95,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (1), CSF, no HPF, gradient correction enabled",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] Yes 0.95 1.11 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.11,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (2), CSF, no HPF, gradient correction enabled",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] Yes 0.95 1.11 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.26,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (3), CSF, no HPF, gradient correction enabled",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] Yes 0.95 1.11 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.31,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (1), CSF, no HPF, no gradient correction",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] No 1.31 1.41 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.41,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (2), CSF, no HPF, no gradient correction",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] No 1.31 1.41 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.26,
+        "unit": null,
+        "condition": "DXOMARK2025 candidate model (3), CSF, no HPF, no gradient correction",
+        "dataset_ref": "2025 dataset",
+        "baseline": "ISO2023",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "ISO ISO [3] No 1.31 1.41 1.26",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.49,
+        "unit": null,
+        "condition": "DXOMARK2021 metric on 2025 JOD ruler",
+        "dataset_ref": "2025 dataset",
+        "baseline": "DXOMARK2025",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Figure 7 legend",
+            "quote": "DXOMARK2021 (RMSE with 1.38*VN2025-5.47 = 1.49)",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "metric": "RMSE",
+        "value": 1.66,
+        "unit": null,
+        "condition": "ISO2023 metric on 2025 JOD ruler",
+        "dataset_ref": "2025 dataset",
+        "baseline": "DXOMARK2025",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Figure 7 legend",
+            "quote": "ISO2023 (RMSE with 1.36*VN2025-5.93 = 1.66)",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "DXOMARK2025 (1)",
+        "method_b": "DXOMARK2021 and ISO2023",
+        "metric": "ranking performance",
+        "outcome": "similar performance",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "Our best new candidate Visual Noise metric, DXOMARK2025 (1), has similar performance as DXOMARK2021 and ISO2023 for ranking patches on the 2021 dataset",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "DXOMARK2025 (1)",
+        "method_b": "DXOMARK2021 and ISO2023",
+        "metric": "ranking performance",
+        "outcome": "significantly better",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "It performs significantly better than both of them on the 2025 dataset, especially for patches with low amounts of noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "SDR displays with a limited range are typically assumed to reproduce printed media, and as such adopt a 'white' color emitted by the display at its peak intensity as the CIELAB normalization white point.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Observation 2: Observer adaptation is not taken into account by existing Visual Noise metrics",
+            "quote": "SDR displays with a limited range are typically assumed to reproduce printed media, and as such adopt a \u201dwhite\u201d color emitted by the display at its peak intensity as the CIELAB normalization white point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A well-behaved Visual Noise metric is expected to be zero for patches with zero noise.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section: Final selection",
+            "quote": "2 additional patches with zero noise were added... a well-behaved Visual Noise metric is expected to be zero for them.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The further the displayed luminances are from the adaptation point (to a first approximation: close to the same luminance as the background), the harder it is to discriminate noise.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Observation 2: Observer adaptation is not taken into account by existing Visual Noise metrics",
+            "quote": "Our initial hypothesis following anecdotal observations is that the further the displayed luminances are from the adaptation point... the harder it is to discriminate noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Relative comparisons",
+        "behavior": "Apply equally to all patches regardless of viewing distance.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section: Experiment setup and annotations",
+            "quote": "Viewing distance was not fixed, since relative comparisons apply equally to all patches.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "Noisiness ordering",
+        "behavior": "Preserved under affine transformation.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Note on JOD and JND scales",
+            "quote": "It is however interesting to note that only an affine relationship is required to match scales: noisiness ordering and approximate perceptual linearity is preserved.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Existing algorithms tuned on SDR luminance ranges",
+        "effect": "Make evaluating HDR media more difficult.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "the existing algorithms were tuned on SDR luminance ranges and colorspaces which make evaluating HDR media more difficult.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Presence of non-uniformities (gradients)",
+        "effect": "Makes ISO and CPIQ standards unusable on a large number of real camera images.",
+        "detection_signal": null,
+        "mitigation": "Gradient correction",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Observation 1: Non-uniformities affect existing Visual Noise metrics",
+            "quote": "the prevalence of this issue makes them unusable on a large number of real camera images nowadays.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Available datasets",
+        "effect": "Not able to produce conclusive evidence of the impact of observer adaptation.",
+        "detection_signal": null,
+        "mitigation": "Construction of an extended dataset with a larger patch and background luminance range",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Future work",
+            "quote": "The available datasets were also not able to produce conclusive evidence of the impact of observer adaptation on the luminance range they cover",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Available datasets",
+        "effect": "Not able to produce conclusive evidence of the impact of chroma variance.",
+        "detection_signal": null,
+        "mitigation": "Future studies will incorporate a larger selection of chroma noise",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Future work",
+            "quote": "chroma variance is obviously an important aspect... but the available datasets were not able to produce conclusive evidence either.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Gradient correction provides a more reliable explanation of the data in all models.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Formula exploration",
+            "quote": "Gradient correction provides a more reliable explanation of the data in all models.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "gradient_correction_improves_model_reliability"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The choice of high-pass filter does not appear to have a significant impact for this dataset.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Formula exploration",
+            "quote": "The choice of high-pass filter, however, does not appear to have a significant impact for this dataset, as all variants are represented equally.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "hpf_choice_insignificant"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "Background luminance seems to have very little effect on this dataset.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Formula exploration",
+            "quote": "the background luminance (which we hoped to relate to the adaptation state of the observer) seems to have very little effect on this dataset.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "background_luminance_effect_negligible"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "The luminance of the patch does influence the perceived noisiness to a large extent.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Conclusion",
+            "quote": "The luminance of the patch does influence the perceived noisiness to a large extent",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "patch_luminance_influences_noisiness"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "DXOMARK2025 (1) performs significantly better than DXOMARK2021 and ISO2023 on the 2025 dataset.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "2025 dataset",
+            "free_text": "on the 2025 dataset"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "better"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Comparison with the already available Visual Noise metrics",
+            "quote": "It performs significantly better than both of them on the 2025 dataset, especially for patches with low amounts of noise.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "dxomark2025_better_than_existing"
+      }
+    ]
+  }
+}

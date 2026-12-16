@@ -1,0 +1,1270 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000103",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Traditional methods for estimating the optical transfer function (OTF) of imaging devices are designed for continuous images and do not account for the fixed sampling grids of digital devices, leading to inaccurate estimates due to insufficient and anisotropic sampling.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Section 1. Introduction",
+          "quote": "Traditional techniques do not provide accurate OTF estimates for typical digital image acquisition devices because they do not account for the fixed sampling grids of digital devices",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The traditional knife-edge technique can be extended to accurately estimate the OTF of digital image acquisition devices by using scan-line averaging to generate a superresolution scan with sufficient sampling density.",
+      "evidence": [
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Section 3. Knife-edge method for digital devices",
+          "quote": "By averaging many registered scans, the extended method generates a superresolution scan with sufficient sampling density and high SNR from which the OTF can be accurately estimated.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Digital image acquisition devices",
+      "One-dimensional OTF estimation",
+      "Two-dimensional OTF estimation"
+    ],
+    "scope_out": [
+      "Continuous image acquisition devices (e.g., film cameras)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Photometrics 183S slow-scan, three-stage, thermoelectric-cooled CCD camera system",
+          "details": "Equipped with a Texas Instruments 4849 array sensor and a Pentax 1.8 50 mm lens.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5. Experimental results",
+              "quote": "The extended knife-edge procedure was used to estimate the OTF of a Photometrics 183S slow-scan, three-stage, thermoelectric-cooled CCD camera system with a Texas Instruments 4849 array sensor",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Knife-edge target",
+          "details": "A target with a straight-edged, sharp discontinuity (step function).",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1. Introduction",
+              "quote": "The knife-edge technique computes the OTF estimate from an image of a knife edge (a target with a straight-edged, sharp discontinuity, i.e. , a step function).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Commercial test target",
+          "details": "Black square printed on white Mylar.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 5. Experimental results",
+              "quote": "A commercial test target with a black square printed on white Mylar was placed as close to the camera as could be focused (45 cm).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [
+        {
+          "name": "Simulated digital scenes",
+          "details": "Three 1024 x 1024 digital scenes (vertical bar, horizontal bar, diagonal bar).",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 4. Simulations",
+              "quote": "Three 1024 x 1024 digital scenes were used: one with a vertical bar, one with a horizontal bar, and one with a diagonal bar.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Optical transfer function (OTF)",
+        "definition_quote": "The Fourier transform of the LSF is a one-dimensional slice through the center of the two-dimensional OTF.",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The Fourier transform of the LSF is a one-dimensional slice through the center of the two-dimensional OTF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Point spread function (PSF)",
+        "definition_quote": "The PSF is the inverse Fourier transform of the OTF.",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2.2",
+            "quote": "The PSF is the inverse Fourier transform of the OTF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Edge spread function (ESF)",
+        "definition_quote": "The sampled data are a measure of the device's edge spread function (ESF).",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The sampled data are a measure of the device's edge spread function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Line spread function (LSF)",
+        "definition_quote": "The derivative of the ESF with respect to the scan direction is the line spread function (LSF).",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The derivative of the ESF with respect to the scan direction is the line spread function (LSF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Sample/scene phase",
+        "definition_quote": "Sample/scene phase (the location of the edge relative to the sample points) is a source of variability in the edge scans.",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.2",
+            "quote": "Sample/scene phase (the location of the edge relative to the sample points) is a source of variability in the edge scans.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Aliasing",
+        "definition_quote": "Undersampling causes aliasing\u2014the folding of spatial-frequency components above the Nyquist frequency into frequencies below the Nyquist frequency.",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "Undersampling causes aliasing\u2014the folding of spatial-frequency components above the Nyquist frequency into frequencies below the Nyquist frequency.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "u",
+        "meaning": "spatial frequency",
+        "dimension": "frequency",
+        "unit": "cycles/mm",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2.2",
+            "quote": "where u is the spatial frequency (normalized to the sampling rate)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a",
+        "meaning": "resampling resolution (or superresolution ratio)",
+        "dimension": "dimensionless",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.1",
+            "quote": "If the resampling resolution is a and the width of the averaging interval is 1/a",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h(u)",
+        "meaning": "OTF",
+        "dimension": "dimensionless",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation 1",
+            "quote": "h(u) = exp(-u^2/P_c^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "P_c",
+        "meaning": "a parameter of the Gaussian (presampling) OTF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. 1",
+            "quote": "h(u) = exp(-u^2/P_c^2), where u is the spatial frequency (normalized to the sampling rate) and Pc = 0.55.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta_x",
+        "meaning": "distance between wells in the horizontal direction",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 11",
+            "quote": "hd(U,V) = sinc(u \\Delta_x) sinc(v \\Delta_y), where \\Delta_x and \\Delta_y are the distances between wells.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\Delta_y",
+        "meaning": "distance between wells in the vertical direction",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 11",
+            "quote": "hd(U,V) = sinc(u \\Delta_x) sinc(v \\Delta_y), where \\Delta_x and \\Delta_y are the distances between wells.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "e",
+        "meaning": "noise",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 2",
+            "quote": "pn(m) = \\int s(m - x_n - x')h(x')dx' + e(m) ... where s is the knife-edge target with the step edge located at x_n in scan n, h is the (unknown) PSF, and e is the noise.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "point spread function (PSF)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 2",
+            "quote": "pn(m) = \\int s(m - x_n - x')h(x')dx' + e(m) ... where s is the knife-edge target with the step edge located at x_n in scan n, h is the (unknown) PSF",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h_0",
+        "meaning": "two-dimensional Gaussian OTF of camera optics",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 10",
+            "quote": "h0(u,v) = exp[-(u^2+v^2)/P_c^2]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "h_d",
+        "meaning": "sensor array OTF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. 11",
+            "quote": "The sensor array OTF is hd(U,V) = sinc(u \\Delta_x) sinc(v \\Delta_y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "pixel index",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "Modeled mathematically, the value of pixel m in scan n of image p is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p_n",
+        "meaning": "value of pixel m in scan n of image p",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 2",
+            "quote": "pn(m) = \\int s(m - x_n - x')h(x')dx' + e(m)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "combined scan",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. 3",
+            "quote": "the combined scan q is q(x) = \\int s(x - x')h(x')dx'",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "averaged and resampled scan",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1",
+            "quote": "Assuming the sample/scene phase is uniformly distributed over all scans, in the continuum limit, the averaged and resampled scan r is",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "h(u) = \\exp(-u^2/P_c^2)",
+        "role": "model",
+        "variables": [
+          "h",
+          "u",
+          "P_c"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Gaussian OTF"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "equation 1",
+            "quote": "h(u) = exp(-u^2/P_c^2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "p_n(m) = \\int s(m - x_n - x')h(x')dx' + e(m)",
+        "role": "model",
+        "variables": [
+          "p_n",
+          "m",
+          "s",
+          "x_n",
+          "x'",
+          "h",
+          "e"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "linear shift-invariant model"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 2",
+            "quote": "p_n(m) = \\int s(m - x_n - x')h(x')dx' + e(m)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "q(x) = \\int s(x - x')h(x')dx'",
+        "role": "model",
+        "variables": [
+          "q",
+          "x",
+          "s",
+          "x'",
+          "h"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "continuum limit",
+          "noise-free",
+          "perfect registration"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation 3",
+            "quote": "q(x) = \\int s(x - x')h(x')dx'",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "\\hat{r}(u) = \\text{sinc}(u/a)\\hat{s}(u)\\hat{h}(u)",
+        "role": "model",
+        "variables": [
+          "r",
+          "u",
+          "a",
+          "s",
+          "h"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "continuum limit"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation 6",
+            "quote": "\\hat{r}(u) = \\text{sinc}(u/a)\\hat{s}(u)\\hat{h}(u)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "latex": "h_0(u,v) = \\exp[-(u^2+v^2)/P_c^2]",
+        "role": "model",
+        "variables": [
+          "h_0",
+          "u",
+          "v",
+          "P_c"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Gaussian OTF"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 10",
+            "quote": "h_0(u,v) = \\exp[-(u^2+v^2)/P_c^2]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "latex": "h_d(u,v) = \\text{sinc}(u \\Delta_x) \\text{sinc}(v \\Delta_y)",
+        "role": "model",
+        "variables": [
+          "h_d",
+          "u",
+          "v",
+          "\\Delta_x",
+          "\\Delta_y"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "rectangular potential wells"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "equation 11",
+            "quote": "h_d(u,v) = \\text{sinc}(u \\Delta_x) \\text{sinc}(v \\Delta_y)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_knife_edge_extended",
+        "name": "Extended knife-edge OTF estimation",
+        "purpose": "Generate a superresolution edge scan from multiple registered scans and compute an OTF slice for a digital image acquisition device.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Generate many scan lines across a knife edge oriented nearly perpendicular to the scan direction",
+            "inputs": [
+              "knife-edge target",
+              "digital image acquisition device",
+              "number of scan lines"
+            ],
+            "outputs": [
+              "set of scan lines across the edge"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "knife edge slanted relative to scan direction"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (1)",
+                "quote": "Generate many scan lines across a knife edge that is on-ented nearly perpendicular to the scan direction.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Register the scans according to their estimated edge locations",
+            "inputs": [
+              "set of scan lines"
+            ],
+            "outputs": [
+              "registered scans"
+            ],
+            "parameters": [
+              "edge location estimates to subpixel accuracy"
+            ],
+            "preconditions": [
+              "methods for subpixel edge location estimation available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (2)",
+                "quote": "Register the scans according to their estimated edge locations.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 3.1 paragraph",
+                "quote": "Correctly registering scans requires estimating the edge lo- cation in each scan line to subpixel accuracy.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Choose a superresolution (resampling) ratio a",
+            "inputs": [
+              "registered scans"
+            ],
+            "outputs": [
+              "chosen superresolution ratio a"
+            ],
+            "parameters": [
+              "a"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (3)",
+                "quote": "Choose a superresolution (or resampling) ratio a.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 paragraph",
+                "quote": "For typical digital image acquisition devices, twofold (or slightly higher) superresolution is usually sufficient.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Average the registered scan values within subpixel intervals of width 1/a about the resampling points",
+            "inputs": [
+              "registered scans",
+              "superresolution ratio a"
+            ],
+            "outputs": [
+              "averaged and resampled scan r"
+            ],
+            "parameters": [
+              "averaging interval width 1/a"
+            ],
+            "preconditions": [
+              "scans registered into correct averaging intervals"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (4)",
+                "quote": "Average the registered scan values that fall within sub- pixel intervals of width 1/a about the resampling points.",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Eq. (4) and surrounding text",
+                "quote": "If the resampling resolution is a and the width of the averaging interval is 1/a, then each of the original samples contributes to exactly one resampled value.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compute R, the DFT of the resampled scan r",
+            "inputs": [
+              "resampled scan r"
+            ],
+            "outputs": [
+              "DFT R"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "resampled scan available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (5)",
+                "quote": "Compute ,, the DFT of the resampled scan.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Compute h_hat, the estimate of the OTF slice from R using the knife-edge spectrum inverse, up to the superresolution Nyquist frequency a/2",
+            "inputs": [
+              "DFT R",
+              "superresolution ratio a"
+            ],
+            "outputs": [
+              "OTF slice estimate h_hat"
+            ],
+            "parameters": [
+              "frequency limit a/2"
+            ],
+            "preconditions": [
+              "DFT of resampled scan computed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.1 step (6)",
+                "quote": "Compute h , the estimate of the OTF slice [as in Eq. (9)1, to the superresolution Nyquist frequency ( a/2).",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Eq. (9) reference",
+                "quote": "ITU is the spectrum of the knife-edge target s, sinc(u) = sin(iru)/ (ir u)",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 summary",
+            "quote": "To summarize, the extended knife-edge technique is as fol- lows:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "a (superresolution ratio)",
+        "value": "2",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": "For typical digital image acquisition devices, twofold (or slightly higher) superresolution is usually sufficient.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "For typical digital image acquisition devices, twofold (or slightly higher) superresolution is usually sufficient.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "averaging interval width",
+        "value": "1/a",
+        "unit": "sample interval",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "If the resampling resolution is a and the width of the averaging interval is 1/a, then each of the original samples contributes to exactly one resampled value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "required slant across scans",
+        "value": "at least one pixel",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "(A slant of at least one pixel across all scans is required to produce a uniform distribution of sample/scene phase.)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "resampling resolution relative to OTF cutoff",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "The resampling resolution should be at least as great as the OTF cutoff, and the smoothing filter should be matched to the resampling resolution.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "image SNR test values",
+        "value": "16, 32, 64, 128, 256",
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4 simulations",
+            "quote": "The simulation was run for SNR values of 16, 32, 64, 128, and 256 as well as no noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "number of scan lines tested",
+        "value": "2, 4, 8, 16, 32, 64, 128, 256, 512",
+        "unit": "lines",
+        "range": null,
+        "kind": "example",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4 simulations",
+            "quote": "For each noise level, the OTF was estimated from 2, 4, 8, 16, 32, 64, 128, 256, and 512 scan lines.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "image SNR definition variables",
+        "value": null,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4 equation (13) and following text",
+            "quote": "where o is the brightness value of the object (i.e. , the bar) and b is the brightness value of the background.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "nr_resampling_resolution",
+        "modality": "should",
+        "text_quote": "The resampling resolution should be at least as great as the OTF cutoff, and the smoothing filter should be matched to the resampling resolution.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "The resampling resolution should be at least as great as the OTF cutoff, and the smoothing filter should be matched to the resampling resolution.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "nr_slant_requirement",
+        "modality": "shall",
+        "text_quote": "A slant of at least one pixel across all scans is required to produce a uniform distribution of sample/scene phase.",
+        "applies_when": [],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1 paragraph",
+            "quote": "(A slant of at least one pixel across all scans is required to produce a uniform distribution of sample/scene phase.)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Relative MSE",
+        "value": 0.6,
+        "unit": null,
+        "condition": "SNR = 64, 64 scan lines",
+        "dataset_ref": "Simulated system",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 64,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "For the estimate based on 64 scan lines, the relative MSE (within the band of frequencies estimated) is approximately 6 X 10^-1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Relative MSE",
+        "value": 0.08,
+        "unit": null,
+        "condition": "SNR = 64, 512 scan lines",
+        "dataset_ref": "Simulated system",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 512,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "For 512 scan lines the MSE is about 8 x 10^-2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "OTF magnitude at Nyquist limit",
+        "value": 0.3,
+        "unit": null,
+        "condition": "Photometrics 183S CCD camera",
+        "dataset_ref": "Real camera",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "The magnitude of the OTF at the Nyquist limit is slightly greater than 0.3.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Vertical OTF estimate",
+        "method_b": "Horizontal OTF estimate",
+        "metric": "Symmetry",
+        "outcome": "not very much different",
+        "significance": "indicative (but not conclusive) evidence that the system is symmetric",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "The vertical, horizontal, and diagonal responses are not very much different from one another. This is evidence that the OTF is nearly circularly symmetric.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Product of horizontal and vertical OTF estimates",
+        "method_b": "Diagonal OTF estimate",
+        "metric": "Separability",
+        "outcome": "poor estimate",
+        "significance": "indicates that the system function is not separable",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "The product of the vertical and horizontal transfer function estimates is a poor estimate of the diagonal response at the appropriate frequency. This indicates that the system function is not separable.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The OTF estimate is conditioned on a linear, shift-invariant model of the acquisition device.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 1. Introduction",
+            "quote": "Nearly all restoration algorithms (e.g., the inverse filter, the Wiener filter, and the constrained-least-squares filter) are conditioned on a linear, shift-invariant model of the acquisition device",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The use of the DFT assumes the periodic extension of a finite-length, discrete scan.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.1",
+            "quote": "The use of the DFT assumes the periodic extension of a finite-length, discrete scan.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sensor array model assumes rectangular potential wells with unit brightness response within wells and linear falloff between wells.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4. Simulations",
+            "quote": "The sensor array model assumes rectangular potential wells with unit bnihtness response within wells and linear falloff between wells.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Undersampling",
+        "effect": "aliasing\u2014the folding of spatial-frequency components above the Nyquist frequency into frequencies below the Nyquist frequency.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "Undersampling causes aliasing\u2014the folding of spatial-frequency components above the Nyquist frequency into frequencies below the Nyquist frequency.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Applying traditional knife-edge technique to insufficiently sampled edge scans",
+        "effect": "the OTF estimate varies with sample/scene phase.",
+        "detection_signal": null,
+        "mitigation": "extended knife-edge technique",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.2",
+            "quote": "If the traditional knife-edge technique is applied to insufficiently sampled edge scans, the OTF estimate varies with sample/scene phase.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Using a discrete-difference approximation of the derivative to invert Eq. (5)",
+        "effect": "attenuates high frequencies of the OTF estimate.",
+        "detection_signal": null,
+        "mitigation": "Accurate inversion is simpler in the frequency domain.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1",
+            "quote": "Therefore, using a discrete-difference approximation of the derivative to invert Eq. (5) attenuates high frequencies of the OTF estimate.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Noise in ESF",
+        "effect": "Differentiation of the noisy scans to estimate the LSF amplifies the high-frequency components of the scans",
+        "detection_signal": null,
+        "mitigation": "Scan-line averaging",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1",
+            "quote": "Differentiation of the noisy scans to estimate the LSF amplifies the high-frequency components of the scans, where the signal-to-noise ratio (SNR) is typically lowest.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "For a fixed number of scan lines, the MSE varies inversely with the square of SNR.",
+        "conditions": [
+          {
+            "variable": "number of scan lines",
+            "operator": "fixed",
+            "value": null,
+            "free_text": "fixed number of scan lines"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "inversely proportional to square of SNR"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "For a fixed number of scan lines, the MSE varies inversely with the square of SNR (e.g. , doubling SNR cuts MSE by a factor of 4).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "MSE ~ 1/SNR^2"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "For fixed SNR, the MSE varies as the inverse of the number of lines.",
+        "conditions": [
+          {
+            "variable": "SNR",
+            "operator": "fixed",
+            "value": null,
+            "free_text": "fixed SNR"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "inversely proportional to number of lines"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 5",
+            "quote": "For fixed SNR, the MSE varies as the inverse of the number of lines (e.g. , doubling the number of lines halves the MSE).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "MSE ~ 1/N"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "recommendation",
+        "statement": "The resampling resolution should be at least as great as the OTF cutoff.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": ">="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1",
+            "quote": "The resampling resolution should be at least as great as the OTF cutoff, and the smoothing filter should be matched to the resampling resolution.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "resampling_resolution >= OTF_cutoff"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "procedure_hint",
+        "statement": "A slant of at least one pixel across all scans is required to produce a uniform distribution of sample/scene phase.",
+        "conditions": [],
+        "payload": {
+          "value": 1,
+          "unit": "pixel",
+          "comparator": ">="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.1",
+            "quote": "(A slant of at least one pixel across all scans is required to produce a uniform distribution of sample/scene phase.)",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "slant >= 1 pixel"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1393 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000122",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Edge localization errors in the ISO 12233 e-SFR framework propagate through the pipeline, affecting SFR, noise estimation, and derived metrics such as information capacity.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Errors in this step propagate through the pipeline, affecting the SFR, noise estimation, and derived metrics such as information capacity.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Centroid-based localization introduces noise-dependent bias, whereas low-pass filtering (LPF) and matched filtering provide more robust accuracy.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Findings show that centroid fitting introduces angular bias under noise, leading to a degraded effective response, while low-pass filtering and matched filtering both maintain robust accuracy.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "ISO 12233 e-SFR algorithm",
+      "Centroid-based localization",
+      "Low-pass filter (LPF) localization",
+      "Matched filter-based localization",
+      "Information capacity metrics"
+    ],
+    "scope_out": [
+      "Real imaging systems",
+      "Sharpening",
+      "Compression",
+      "Nonlinear ISP processing"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [
+        {
+          "name": "Synthetic slanted edge dataset",
+          "details": "A synthetic slanted edge dataset (N=1000) was simulated to evaluate edge localization accuracy under controlled imaging conditions.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Methods",
+              "quote": "A synthetic slanted edge dataset (N=1000) was simulated to evaluate edge localization accuracy under controlled imaging conditions.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "ISO 12233 e-SFR algorithm",
+          "details": "The ISO 12233 e-SFR algorithm, defined in Annex D of reference [1], describes the process of measuring the system SFR from an ROI containing a slanted edge.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Background",
+              "quote": "The ISO 12233 e-SFR algorithm, defined in Annex D of reference [1], describes the process of measuring the system SFR from an ROI containing a slanted edge.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Synthetic slanted edge dataset",
+          "details": "The final ROIs used to evaluate edge localization error were 16-bit single channel luminance.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Methods",
+              "quote": "The final ROIs used to evaluate edge localization error were 16-bit single channel luminance.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "edge localization",
+        "definition_quote": "Edge localization, a critical precursor to the projection step in the e-SFR algorithm, can be viewed as a parameter estimation problem",
+        "scope": "Background, Edge Localization as an Estimation Problem",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 1,
+            "locator": "Background, Edge Localization as an Estimation Problem",
+            "quote": "Edge localization, a critical precursor to the projection step in the e-SFR algorithm, can be viewed as a parameter estimation problem where the goal is to estimate the position of a step edge in noisy data.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "edge spread function (ESF)",
+        "definition_quote": "projecting pixel rows onto a common axis to form an oversampled edge spread function (ESF)",
+        "scope": "Background, e-SFR processing",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Background, Edge Localization as an Estimation Problem",
+            "quote": "projecting pixel rows onto a common axis to form an oversampled edge spread function (ESF)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "line spread function (LSF)",
+        "definition_quote": "The ESF is differentiated to obtain the line spread function (LSF) and transformed to yield the SFR",
+        "scope": "Background, e-SFR processing",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Background, Edge Localization as an Estimation Problem",
+            "quote": "The ESF is differentiated to obtain the line spread function (LSF) and transformed to yield the SFR",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "spatial frequency response (SFR)",
+        "definition_quote": "the edge-based SFR (e-SFR) algorithm for measuring resolution has been widely adopted",
+        "scope": "Introduction and SFR computation",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "the edge-based SFR (e-SFR) algorithm for measuring resolution has been widely adopted",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "noise power spectrum (NPS)",
+        "definition_quote": "To compute the noise power spectrum (NPS), a noise-reduced edge image was reconstructed by back projecting the ESF edge model",
+        "scope": "SFR and Information Metric Computation",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "SFR and Information Metric Computation",
+            "quote": "To compute the noise power spectrum (NPS), a noise-reduced edge image was reconstructed by back projecting the ESF edge model",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "information capacity (C4)",
+        "definition_quote": "Information capacity, \ud835\udc364, and related metrics were then computed using the measured SFR and NPS",
+        "scope": "SFR and Information Metric Computation",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "SFR and Information Metric Computation",
+            "quote": "Information capacity, \ud835\udc364, and related metrics were then computed using the measured SFR and NPS",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "centroid localization (ISO 12233 centroid)",
+        "definition_quote": "Edge localization in the ISO 12233 e-SFR algorithm is performed using a centroid-based method",
+        "scope": "Edge Localization Methods, ISO 12233",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Edge Localization Methods",
+            "quote": "Edge localization in the ISO 12233 e-SFR algorithm is performed using a centroid-based method",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "low-pass filter (LPF) localization",
+        "definition_quote": "apply an LPF to the signal profile of each row prior to differentiation and localization",
+        "scope": "Edge Localization Methods",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Edge Localization Methods",
+            "quote": "apply an LPF to the signal profile of each row prior to differentiation and localization",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "matched filter localization",
+        "definition_quote": "localization is based on correlation with an expected edge profile",
+        "scope": "Edge Localization Methods, Matched filter description",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Edge Localization Methods",
+            "quote": "localization is based on correlation with an expected edge profile, rather than on generic smoothing or centroid estimation",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\ud835\udc36c( r )",
+        "meaning": "estimated edge position from centroid method",
+        "dimension": null,
+        "unit": null,
+        "convention": "row coordinate r, column coordinate p as used in equation (1)",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) and Edge Localization Methods",
+            "quote": "where \ud835\udc36 is the estimated edge position from centroid method, \ud835\udc5f is the row or y pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "row or y pixel coordinate of the slanted edge ROI",
+        "dimension": "length (pixels)",
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) description",
+            "quote": "\ud835\udc5f is the row or y pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "column or x pixel coordinate of the slanted edge ROI",
+        "dimension": "length (pixels)",
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) description",
+            "quote": "\ud835\udc5d is the column or x pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "total number of pixels per row in the slanted edge ROI",
+        "dimension": null,
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) description",
+            "quote": "\ud835\udc43 is the total number of pixels per row in the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03d5 (phi)",
+        "meaning": "the slanted edge ROI image (signal profile)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) description",
+            "quote": "\ud835\udf19 is the slanted edge ROI image [1]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\ud835\udc36l( r )",
+        "meaning": "estimated edge position from LPF method",
+        "dimension": null,
+        "unit": null,
+        "convention": "applied after convolution along p-dimension with kernel h",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2) and LPF method description",
+            "quote": "where \ud835\udc36\ud835\udc59 is the estimated edge position from LPF method, \ud835\udc5f is the row or y pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "circular averaging disk kernel used for low-pass filtering",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "LPF method description",
+            "quote": "\u210e is a circular averaging disk kernel. The radius of the disk kernel was selected empirically",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u2217 (convolution)",
+        "meaning": "convolution performed along the p-dimension for each row r",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "LPF method description, equation (2)",
+            "quote": "The low-pass filter is applied as a convolution performed along the \ud835\udc5d-dimension for each row, \ud835\udc5f.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R_t(p)",
+        "meaning": "low noise template ESF formed by averaging aligned, smoothed rows",
+        "dimension": null,
+        "unit": null,
+        "convention": "p is column/x coordinate",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3) and matched filter description",
+            "quote": "where \ud835\udc61 is the low noise template ESF, \ud835\udc5d is the column or x pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "total number of rows in the slanted edge ROI",
+        "dimension": null,
+        "unit": "rows",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3) description",
+            "quote": "\ud835\udc45 is the total number of rows in the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\ud835\udc36m( r )",
+        "meaning": "estimated edge position from matched filter method",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4) description",
+            "quote": "where \ud835\udc36\ud835\udc5a is the estimated edge position from matched filter method, \ud835\udc5f is the row or y pixel coordinate of the slanted edge ROI",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d_p (\u00b7)",
+        "meaning": "derivative with respect to p (column coordinate) used to form LSF from ESF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2)-(4) uses d_p",
+            "quote": "The template ESF was differentiated and used to form a matched filter.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u0394\u03b8",
+        "meaning": "angle between the localized edge and the ground truth edge (angular localization error)",
+        "dimension": "angle",
+        "unit": "degrees",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Localization accuracy description",
+            "quote": "Localization error was evaluated in terms of \u0394\ud835\udf03 , the angle between the localized edge and the ground truth edge",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "SFR-area",
+        "meaning": "integrated area under SFR curve from 0 to 0.5 cycles/pixel",
+        "dimension": "cycles/pixel",
+        "unit": "(integrated units)",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "SFR-area and NPS-area definition",
+            "quote": "SFR-area and NPS-area, the integrated area under each respective curve from 0 to 0.5 cycles/pixel, were evaluated",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "NPS-area",
+        "meaning": "integrated area under NPS curve from 0 to 0.5 cycles/pixel",
+        "dimension": "DN2/pixel2 (per text examples)",
+        "unit": "DN2/pixel2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Impact on NPS",
+            "quote": "In Fig. 3(c) the LPF and matched filter methods reduce the NPS-area error centers to 1692 and 1596 DN2/pixel2, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\ud835\udc364",
+        "meaning": "information capacity metric computed from measured SFR and NPS",
+        "dimension": "bits/pixel (per reported error units)",
+        "unit": "bits/pixel",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Impact on Information Capacity",
+            "quote": "The centroid method has an information capacity error center of 0.01 bits/pixel with a spread of 0.03 bits/pixel",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "\\text{(1) } C_c(r) =",
+        "role": "estimator",
+        "variables": [
+          "C_c(r)",
+          "r",
+          "p",
+          "P",
+          "\\phi"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "centroid-based localization as in ISO 12233"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1) and surrounding description",
+            "quote": "Edge localization in the ISO 12233 e-SFR algorithm is performed using a centroid-based method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "C_l(r) = \\operatorname{max}_p\\big[ d_p\\big((\\phi(\\cdot, r)\\ast h)(p)\\big)\\big]",
+        "role": "estimator",
+        "variables": [
+          "C_l(r)",
+          "p",
+          "\\phi",
+          "h"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "low-pass disk filter applied along p-dimension for each row r"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2) and LPF method description",
+            "quote": "The low-pass filter is applied as a convolution performed along the \ud835\udc5d-dimension for each row, \ud835\udc5f.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "R_t(p) = \\frac{1}{R}\\sum_{r=1}^{R} (\\phi(\\cdot, r)\\ast h)(p - C_l(r))",
+        "role": "transform",
+        "variables": [
+          "R_t(p)",
+          "R",
+          "r",
+          "\\phi",
+          "h",
+          "C_l(r)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "rows aligned using LPF coarse estimates"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3) and matched filter description",
+            "quote": "Averaging over the aligned rows provided a low noise template ESF, as shown in formula (3).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "C_m(r) = \\operatorname{max}_p\\big[ (d_p\\phi(\\cdot,r)\\star d_p t)(p)\\big]",
+        "role": "estimator",
+        "variables": [
+          "C_m(r)",
+          "p",
+          "\\phi",
+          "t"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "matched filter formed from differentiated template ESF"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (4) and matched filter description",
+            "quote": "The template ESF was differentiated and used to form a matched filter.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "centroid_localization",
+        "name": "Centroid-based edge localization",
+        "purpose": "Estimate edge position for each row of the slanted edge ROI.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate edge position using the center of mass of the derivative of the signal profile for each row.",
+            "inputs": [
+              "slanted edge ROI image (phi)"
+            ],
+            "outputs": [
+              "estimated edge position (Cc)"
+            ],
+            "parameters": [
+              "row coordinate (r)",
+              "column coordinate (p)",
+              "total pixels per row (P)"
+            ],
+            "preconditions": [
+              "slanted edge ROI"
+            ],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "formula (1)",
+                "quote": "In this approach, the edge position for each row is estimated from the center of mass of the derivative of the signal profile for each row as shown in formula (1).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Edge Localization Methods",
+            "quote": "Edge localization in the ISO 12233 e-SFR algorithm is performed using a centroid-based method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "lpf_localization",
+        "name": "Low-pass filter (LPF) edge localization",
+        "purpose": "Estimate edge position with reduced high-frequency noise.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Apply a low-pass disk filter to each row of the slanted edge ROI.",
+            "inputs": [
+              "slanted edge ROI image (phi)",
+              "circular averaging disk kernel (h)"
+            ],
+            "outputs": [
+              "smoothed ESF"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Edge Localization",
+                "quote": "For the LPF method, a low-pass disk filter was applied to each row of the slanted edge ROI prior to differentiation to suppress high-frequency noise.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Estimate edge position from the peak of the derivative of the smoothed ESF.",
+            "inputs": [
+              "smoothed ESF"
+            ],
+            "outputs": [
+              "estimated edge position (Cl)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "formula (2)",
+                "quote": "The edge position was then estimated from the peak of the derivative of the smoothed ESF.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Edge Localization Methods",
+            "quote": "An alternative approach is to apply an LPF to the signal profile of each row prior to differentiation and localization.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "matched_filter_localization",
+        "name": "Matched filter-based edge localization",
+        "purpose": "Estimate edge position using correlation with an expected edge profile.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Obtain coarse estimate of edge position using LPF method.",
+            "inputs": [
+              "slanted edge ROI image (phi)"
+            ],
+            "outputs": [
+              "coarse edge position (Cl)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Edge Localization",
+                "quote": "First, a coarse estimate of the edge position for each row was obtained using the LPF method as described by formula (2).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Align rows and average to provide a low noise template ESF.",
+            "inputs": [
+              "slanted edge ROI image (phi)",
+              "coarse edge position (Cl)"
+            ],
+            "outputs": [
+              "template ESF (t)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "formula (3)",
+                "quote": "Averaging over the aligned rows provided a low noise template ESF, as shown in formula (3).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Estimate edge location by maximizing correlation between derivative of row signal profile and template.",
+            "inputs": [
+              "slanted edge ROI image (phi)",
+              "template ESF (t)"
+            ],
+            "outputs": [
+              "estimated edge position (Cm)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "formula (4)",
+                "quote": "The edge location in each row was estimated by maximizing the correlation applied along the p-dimension between the derivative of each row\u2019s signal profile and the template.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Edge Localization Methods",
+            "quote": "A more general approach is to perform edge localization using matched filtering.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "ROI dimensions",
+        "value": "128 x 256",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "For each sample, an ideal slanted edge was generated on a 4x oversampled grid and then down sampled to the final ROI resolution"
+          }
+        ],
+        "rationale_quote": "The final ROI dimensions were 128 x 256 pixels.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "The final ROI dimensions were 128 x 256 pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Edge angle",
+        "value": null,
+        "unit": "degrees",
+        "range": "82 to 88",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "The edge angle was sampled uniformly over a near-vertical range"
+          }
+        ],
+        "rationale_quote": "The edge angle was sampled uniformly over a near-vertical range of 82\u00b0 to 88\u00b0, defined relative to the horizontal image axis.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "The edge angle was sampled uniformly over a near-vertical range of 82\u00b0 to 88\u00b0, defined relative to the horizontal image axis.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Edge position offset",
+        "value": null,
+        "unit": "pixels",
+        "range": "-8 to 8",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "The edge position was randomized by sampling a \u00b1 8 pixel offset orthogonal to the edge orientation."
+          }
+        ],
+        "rationale_quote": "The edge position was randomized by sampling a \u00b1 8 pixel offset orthogonal to the edge orientation.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "The edge position was randomized by sampling a \u00b1 8 pixel offset orthogonal to the edge orientation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Dark side signal level",
+        "value": null,
+        "unit": null,
+        "range": "0.02 to 0.23",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "The dark side signal level was sampled uniformly in the range [0.02, 0.23]"
+          }
+        ],
+        "rationale_quote": "The dark side signal level was sampled uniformly in the range [0.02, 0.23] and the bright side level was defined by a fixed contrast ratio of 4:1.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "The dark side signal level was sampled uniformly in the range [0.02, 0.23] and the bright side level was defined by a fixed contrast ratio of 4:1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Contrast ratio",
+        "value": 4,
+        "unit": ":1",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "the bright side level was defined by a fixed contrast ratio of 4:1"
+          }
+        ],
+        "rationale_quote": "the bright side level was defined by a fixed contrast ratio of 4:1.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "the bright side level was defined by a fixed contrast ratio of 4:1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "ISO value",
+        "value": null,
+        "unit": null,
+        "range": "100 to 124000",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "An ISO value was determined through logarithmic uniform sampling over the range 100 to 124000"
+          }
+        ],
+        "rationale_quote": "An ISO value was determined through logarithmic uniform sampling over the range 100 to 124000",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "An ISO value was determined through logarithmic uniform sampling over the range 100 to 124000",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "RMS read noise",
+        "value": null,
+        "unit": "electrons",
+        "range": "1.5 to 8",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "simulation",
+            "operator": "==",
+            "value": "synthetic slanted-edge dataset",
+            "free_text": "read noise was simulated by using zero-mean additive Gaussian noise. The RMS value sampled from 1.5 to 8 electrons."
+          }
+        ],
+        "rationale_quote": "The RMS value sampled from 1.5 to 8 electrons.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulation of Slanted-Edge ROIs",
+            "quote": "The RMS value sampled from 1.5 to 8 electrons.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Integration range for SFR-area and NPS-area",
+        "value": null,
+        "unit": "cycles/pixel",
+        "range": "0 to 0.5",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "metric_computation",
+            "operator": "==",
+            "value": "SFR-area and NPS-area",
+            "free_text": "the integrated area under each respective curve from 0 to 0.5 cycles/pixel"
+          }
+        ],
+        "rationale_quote": "SFR-area and NPS-area, the integrated area under each respective curve from 0 to 0.5 cycles/pixel, were evaluated for each localization method",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "SFR and Information Metric Computation",
+            "quote": "SFR-area and NPS-area, the integrated area under each respective curve from 0 to 0.5 cycles/pixel, were evaluated for each localization method",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Angular error center",
+        "value": 0.07,
+        "unit": "degrees",
+        "condition": "Centroid method, N=983",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 0.18,
+        "n": 983,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Localization Accuracy paragraph",
+            "quote": "the centroid method has an angular-error center of 0.07\u00b0 with a spread of 0.18\u00b0 (N=983)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Angular error center",
+        "value": 0.01,
+        "unit": "degrees",
+        "condition": "LPF method, N=999",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 0.02,
+        "n": 999,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Localization Accuracy paragraph",
+            "quote": "compared with centers of 0.01\u00b0 and spreads of 0.02\u00b0 for both the LPF (N=999) and matched filter (N=1000) methods.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Angular error center",
+        "value": 0.01,
+        "unit": "degrees",
+        "condition": "Matched filter method, N=1000",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 0.02,
+        "n": 1000,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Localization Accuracy paragraph",
+            "quote": "compared with centers of 0.01\u00b0 and spreads of 0.02\u00b0 for both the LPF (N=999) and matched filter (N=1000) methods.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "NPS-area error center",
+        "value": 8890,
+        "unit": "DN^2/pixel^2",
+        "condition": "Centroid method, N=983",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 63800,
+        "n": 983,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Impact on NPS paragraph",
+            "quote": "the centroid method has an NPS-area error center of 8890 DN2/pixel2 and a spread of 63800 DN2/pixel2 (N=983).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "NPS-area error center",
+        "value": 1692,
+        "unit": "DN^2/pixel^2",
+        "condition": "LPF method, N=999",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 10351,
+        "n": 999,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Impact on NPS paragraph",
+            "quote": "In Fig. 3(c) the LPF and matched filter methods reduce the NPS-area error centers to 1692 and 1596 DN2/pixel2, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "NPS-area error center",
+        "value": 1596,
+        "unit": "DN^2/pixel^2",
+        "condition": "Matched filter method, N=1000",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 9971,
+        "n": 1000,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Impact on NPS paragraph",
+            "quote": "In Fig. 3(c) the LPF and matched filter methods reduce the NPS-area error centers to 1692 and 1596 DN2/pixel2, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Information capacity error center",
+        "value": 0.01,
+        "unit": "bits/pixel",
+        "condition": "Centroid method, N=983",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 0.03,
+        "n": 983,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Impact on Information Capacity paragraph",
+            "quote": "In Fig. 3(d), the centroid method has an information capacity error center of 0.01 bits/pixel with a spread of 0.03 bits/pixel (N=983).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Information capacity error center",
+        "value": 0.0,
+        "unit": "bits/pixel",
+        "condition": "LPF method, N=999",
+        "dataset_ref": "synthetic slanted edge dataset",
+        "baseline": "ground truth",
+        "uncertainty": 0.0,
+        "n": 999,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Impact on Information Capacity paragraph",
+            "quote": "In Fig. 3(d), both LPF and matched filter methods reduced the information capacity error center to 0.00 bits/pixel with spreads of 0.00 bits/pixel at the reported precision (N=999, 1000).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Centroid",
+        "method_b": "LPF and matched filter",
+        "metric": "Localization error",
+        "outcome": "Centroid method exhibits larger angular bias and row-wise scatter",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Figure 1 caption",
+            "quote": "The centroid method exhibits larger angular bias and row-wise scatter, whereas LPF and matched filtering track the ground-truth edge more closely.",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "method_a": "LPF",
+        "method_b": "Matched filter",
+        "metric": "Aggregate performance",
+        "outcome": "Similar aggregate performance",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results section, Localization Accuracy paragraph",
+            "quote": "Across all simulated conditions, both LPF and matched filtering produce substantially lower localization error than the centroid method, with similar aggregate performance at the precision reported here.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The NPS-area error center for the matched filter method is reported as 1596 DN^2/pixel^2 in the text, but as 1593 DN^2/pixel^2 in the Figure 3 caption.",
+        "evidence_a": {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Results section, Impact on NPS paragraph",
+          "quote": "In Fig. 3(c) the LPF and matched filter methods reduce the NPS-area error centers to 1692 and 1596 DN2/pixel2, respectively.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Figure 3 caption",
+          "quote": "the NPS-area error center decreases from 8890 for centroid to 1692 for LPF and 1593 for matched filtering.",
+          "quote_kind": "caption"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The ISO 12233 e-SFR algorithm assumes accurate knowledge of the edge position in each row.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Background, Edge Localization as an Estimation Problem",
+            "quote": "This approach assumes accurate knowledge of the edge position in each row.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The observed signal is the convolution of the ideal edge with the system point spread function (PSF) corrupted by noise.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Background, Edge Localization as an Estimation Problem",
+            "quote": "The observed signal is the convolution of the ideal edge with the system point spread function (PSF) corrupted by noise.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Exposure is modeled as inversely proportional to ISO to maintain constant mean brightness.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Methods, Simulation of Slanted-Edge ROIs",
+            "quote": "exposure was then modeled as inversely proportional to ISO to maintain constant mean brightness.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Mean brightness",
+        "behavior": "Maintained constant across varying ISO values by adjusting exposure.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Methods, Simulation of Slanted-Edge ROIs",
+            "quote": "exposure was then modeled as inversely proportional to ISO to maintain constant mean brightness.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Centroid-based localization",
+        "effect": "Sensitive to noise, leading to angular bias and degraded effective response.",
+        "detection_signal": "Angular bias under noise",
+        "mitigation": "Use LPF or matched filtering",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Findings show that centroid fitting introduces angular bias under noise, leading to a degraded effective response",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Real imaging systems",
+        "effect": "Study results may not capture all interactions present in real-world imaging pipelines.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Discussion",
+            "quote": "this study is based on simulated data and does not include validation on real imaging systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Sharpening, compression, and nonlinear ISP processing",
+        "effect": "Not modeled, may influence localization behavior in practical systems.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Discussion",
+            "quote": "Effects such as sharpening, compression, and nonlinear ISP processing were not modeled and may influence localization behavior in practical systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Matched filter approach",
+        "effect": "Computationally costly.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Discussion",
+            "quote": "The matched filter approach requires a correlation calculation between the template ESF and each row of the slanted edge ROI. This is much more computationally costly",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Centroid localization introduces angular bias under noise.",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "centroid",
+            "free_text": "Centroid-based localization"
+          }
+        ],
+        "payload": {
+          "value": 0.07,
+          "unit": "degrees",
+          "comparator": "center"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, Localization Accuracy",
+            "quote": "the centroid method has an angular-error center of 0.07\u00b0 with a spread of 0.18\u00b0",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "centroid_angular_error > 0"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "NPS estimation is especially sensitive to edge-localization accuracy.",
+        "conditions": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "NPS-area",
+            "free_text": "NPS estimation"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "sensitive"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, Impact on NPS",
+            "quote": "Among the downstream metrics considered here, NPS-area error showed the largest absolute numerical separation between methods, indicating that NPS estimation is especially sensitive to edge-localization accuracy.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  }
+}

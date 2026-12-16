@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000118",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "The edge-based Spatial Frequency Response (e-SFR) method, when applied to low-exposure (noisy) images or small analysis regions, suffers from measurement error, bias, and variation due to image noise and defects like target wear and dust.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "We address the mitigation of measurement error that is introduced when the analysis is applied to low-exposure (and therefore, noisy) applications, and those with small analysis regions.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Other sources include test-target wear and dust. We consider the origins of bias errors in the resulting SFR measurement and present a practical way to reduce them.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Screening outlier edge-location values (using a statistical threshold) during the edge-fitting process reduces measurement bias in the resulting e-SFR without introducing bias or variation when no defects are present.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "We describe the screening of outlier edge-location values as a method for improved edge detection. This, in turn, is related to a reduction in negative bias in the resulting SFR.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Rejection in the Absence of Outliers",
+          "quote": "the introduction of the outlier-rejection step does not introduce any additional measurement bias, when compared to the result without this step.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Edge-based Spatial Frequency Response (e-SFR) measurement",
+      "ISO 12233 standard edge-based method",
+      "Outlier rejection for edge location values",
+      "Low-exposure (noisy) images",
+      "Small analysis regions (ROI)",
+      "Test-target wear and dust defects"
+    ],
+    "scope_out": [
+      "Non-edge-based SFR methods",
+      "Position-varying rejection criteria (not implemented)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "High-volume large-document scanner",
+          "details": "Linear (one-dimensional) detector.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Measurement variation and e-SFR",
+              "quote": "The edge on the left is from a high-volume large-document scanner with a linear (one-dimensional) detector.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Photographic film scanner",
+          "details": "Used for test image acquisition.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Measurement variation and e-SFR",
+              "quote": "The middle edge is from a photographic film scanner, where a large defect in the lower right is seen.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "ISO 12233 e-SFR analysis",
+          "details": "Standard edge-based SFR measurement method.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "ISO 12233 Edge-SFR",
+              "quote": "The ISO 12233 standard for digital camera resolution includes several methods for the evaluation of camera performance. One is based on the analysis high quality edge features",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simulation dataset",
+          "details": "Ideal computed edge corrupted with image noise (SNR 12.3) and a 4-pixel translation defect.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Outlier Identification and Exclusion",
+              "quote": "First, image noise was added where the signal-to-noise ratio (signal difference/noise standard deviation) was 12.3, quite visible. For a second image, a single translation of about 4 pixels was introduced",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Stochastic noise dataset",
+          "details": "Computed edge with spatially uncorrelated (white) and correlated noise (2x2 convolution).",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Rejection in the Absence of Outliers",
+              "quote": "Two types of noise fields were used, spatially uncorrelated (white), and correlated. The correlation between neighboring pixels was introduced by a 2x2 convolution operation",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Reference e-SFR implementation",
+          "details": "ISO 12233 reference implementation modified with masking and exclusion operations.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Outlier Identification and Exclusion",
+              "quote": "Masking and exclusion operations were implemented as part of the reference e-SFR implementation from ISO 12233.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Spatial Frequency Response (SFR)",
+        "definition_quote": "The edge-based Spatial Frequency Response (e-SFR) method was first developed for evaluating camera image resolution and image sharpness.",
+        "scope": "camera image resolution and image sharpness evaluation",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The edge-based Spatial Frequency Response (e-SFR) method was first developed for evaluating camera image resolution and image sharpness.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Modulation Transfer Function (MTF)",
+        "definition_quote": "The Modulation Transfer Function is a well-known imaging performance measure, which can be measured in several ways.",
+        "scope": "imaging performance measure",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "ISO 12233 Edge-SFR",
+            "quote": "The Modulation Transfer Function is a well-known imaging performance measure, which can be measured in several ways.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Edge Spread Function (ESF)",
+        "definition_quote": "binning (accumulating) the values in a (4x) super-sampled function, interpreted as the Edge Spread Function (ESF).",
+        "scope": "edge-based SFR measurement",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "ISO 12233 Edge-SFR",
+            "quote": "binning (accumulating) the values in a (4x) super-sampled function, interpreted as the Edge Spread Function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "SFR50 (MTF50)",
+        "definition_quote": "SFR50 (also known as MTF50) is the lowest spatial frequency where the e-SFR has a value of 0.5 (50%).",
+        "scope": "spatial frequency response summary measure",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "SFR50 (also known as MTF50) is the lowest spatial frequency where the e-SFR has a value of 0.5 (50%).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Bias",
+        "definition_quote": "Bias is often thought of as a predictable measurement error, from measurement to measurement, such as a \u2018noise-floor\u2019.",
+        "scope": "measurement error",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "ISO 12233 Edge-SFR",
+            "quote": "Bias is often thought of as a predictable measurement error, from measurement to measurement, such as a \u2018noise-floor\u2019.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Measurement variation",
+        "definition_quote": "Measurement variation is sometimes called noise, which varies with each observation.",
+        "scope": "measurement error",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "ISO 12233 Edge-SFR",
+            "quote": "Measurement variation is sometimes called noise, which varies with each observation.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u03c3",
+        "meaning": "standard deviation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Outlier Identification and Exclusion",
+            "quote": "The \u03c3 value was computed once from the entire edge location vector",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "outlier_rejection_method",
+        "name": "Outlier rejection for e-SFR edge detection",
+        "purpose": "To improve edge fitting and reduce measurement bias in e-SFR by identifying and excluding outlier edge-location values.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Compute residual difference between computed edge location for each row and the fitting equation.",
+            "inputs": [
+              "computed edge location",
+              "fitting equation"
+            ],
+            "outputs": [
+              "residual difference"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section: Outlier Identification and Exclusion",
+                "quote": "we can display the residual difference between the computed edge location for each row and the fitting equation.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Identify locations whose residual error exceeds the threshold.",
+            "inputs": [
+              "residual difference"
+            ],
+            "outputs": [
+              "identified outliers"
+            ],
+            "parameters": [
+              "2\u03c3"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section: Outlier Identification and Exclusion",
+                "quote": "the locations whose residual error exceeds 2\u03c3 are identified by the red asterisks (*).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Exclude identified outlier rows from edge fitting and super-sampled edge profile computation.",
+            "inputs": [
+              "identified outliers",
+              "image data"
+            ],
+            "outputs": [
+              "masked edge data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "section: Outlier Identification and Exclusion",
+                "quote": "A simple method was used to exclude the identified values from the fitting of the edge, and computing of the super-sampled edge profile.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: Outlier Identification and Exclusion",
+            "quote": "Based on this type of result, a simple outlier-rejection step was added.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "outlier_rejection_threshold",
+        "value": 2,
+        "unit": "sigma",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "outlier_identification",
+            "operator": "==",
+            "value": "active",
+            "free_text": "when identifying outliers in edge location vector"
+          }
+        ],
+        "rationale_quote": "The \u03c3 value was computed once from the entire edge location vector (i.e., a two-pass estimation did not seem needed).",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: Outlier Identification and Exclusion",
+            "quote": "The \u03c3 value was computed once from the entire edge location vector (i.e., a two-pass estimation did not seem needed).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "alarm_level",
+        "value": 0.05,
+        "unit": "percentage",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "outlier_rejection",
+            "operator": "==",
+            "value": "active",
+            "free_text": "when excluding outliers"
+          }
+        ],
+        "rationale_quote": "Omitting the outliers in the edge-fitting is a simple operation, and an alarm level of 5% was added.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: Outlier Identification and Exclusion",
+            "quote": "Omitting the outliers in the edge-fitting is a simple operation, and an alarm level of 5% was added.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "super_sampling_interval",
+        "value": 0.25,
+        "unit": "image pixel distance",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "edge_profile_projection",
+            "operator": "==",
+            "value": "active",
+            "free_text": "when projecting and accumulating pixel values"
+          }
+        ],
+        "rationale_quote": "Project and accumulate the pixel values along the edge using the edge fit function at intervals of 0.25 the image pixel distance.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "section: ISO 12233 Edge-SFR",
+            "quote": "Project and accumulate the pixel values along the edge using the edge fit function at intervals of 0.25 the image pixel distance.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "SFR50 difference",
+        "comparator": "==",
+        "threshold": -3.2,
+        "unit": "percent",
+        "condition": "high-volume document scanner test image with defects",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section: Further Testing",
+            "quote": "The corresponding difference in the summary measure, SFR50, was -3.2%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "SFR50 difference",
+        "value": -3.2,
+        "unit": "%",
+        "condition": "high-volume document scanner test image with defects",
+        "dataset_ref": null,
+        "baseline": "full image without outlier rejection",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The corresponding difference in the summary measure, SFR50, was -3.2%.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "SFR50 difference",
+        "value": -5,
+        "unit": "%",
+        "condition": "100x200 ROI",
+        "dataset_ref": null,
+        "baseline": "full image without outlier rejection",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "For a smaller (100x200) ROI the difference was -5%, as we might expect.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "e-SFR with outlier rejection",
+        "method_b": "e-SFR without outlier rejection",
+        "metric": "SFR at 0.25 cy/pixel",
+        "outcome": "30% reduction in measurement error due to image defects",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "Comparing the full image (orig) results with those with outlier rejection, at 0.25 cy/pixel we see a 30% reduction due to the image defects.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The standard deviation (\u03c3) value for outlier detection is computed once from the entire edge location vector.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section: Outlier Identification and Exclusion",
+            "quote": "The \u03c3 value was computed once from the entire edge location vector (i.e., a two-pass estimation did not seem needed).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The distribution of ordinary edge locations is not assumed.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section: Rejection in the Absence of Outliers",
+            "quote": "the distribution of ordinary edge locations was not assumed here.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The ISO 12233 e-SFR analysis is based on a rectangular region.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section: Conclusions",
+            "quote": "In the current ISO 12233 method, the analysis is based on a rectangular region.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Analysis near the ends of the edge feature",
+        "effect": "Increased variation (noise) due to fewer pixel values being accumulated",
+        "detection_signal": "No account was taken of the increased variation",
+        "mitigation": "computing a position-varying rejection criterion may improve the results",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section: Conclusions",
+            "quote": "No account was taken of the increased variation that occurs near the ends of the edge feature.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "High-volume and multi-edge analysis",
+        "effect": "Manual selection of analysis region (ROI) is not practical",
+        "detection_signal": "not practical",
+        "mitigation": "outlier-rejection method",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section: Further Testing",
+            "quote": "This manual selection is not practical for high-volume and multi-edge analysis",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The outlier-rejection step does not introduce additional measurement bias when no local edge defect is present.",
+        "conditions": [
+          {
+            "variable": "local_edge_defect",
+            "operator": "==",
+            "value": false,
+            "free_text": "when no local edge defect is present"
+          }
+        ],
+        "payload": {
+          "value": "no additional",
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section: Rejection in the Absence of Outliers",
+            "quote": "the introduction of the outlier-rejection step does not introduce any additional measurement bias, when compared to the result without this step.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "bias(with_rejection) == bias(without_rejection)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Image noise introduces a positive bias at high frequencies.",
+        "conditions": [
+          {
+            "variable": "frequency",
+            "operator": ">",
+            "value": "high",
+            "free_text": "at high frequencies"
+          }
+        ],
+        "payload": {
+          "value": "positive",
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section: Rejection in the Absence of Outliers",
+            "quote": "We can conclude that the image noise does introduce a positive bias, as expected, at high frequencies.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "bias > 0"
+      }
+    ]
+  }
+}

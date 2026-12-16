@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000102",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Demosaicing algorithms applied to CFA images generate artifacts, characterized mostly by blurring and false color, which reduce the spatial resolution and color accuracy of the reconstructed image.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "I. INTRODUCTION",
+          "quote": "However, demosaicing algorithms applied to CFA images generate artifacts, characterized mostly by blurring and false color, which reduce the spatial resolution and color accuracy of the reconstructed image.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A single-color per pixel image can be interpreted as an image representation where luminance and chrominance have different locations in the Fourier domain, allowing for demosaicing by frequency selection.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "I. INTRODUCTION",
+          "quote": "We found that a single-color per pixel image could be interpreted as an image representation where luminance and chrominance have different locations in the Fourier domain [3, 4].",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Bayer CFA",
+      "Linear demosaicing",
+      "Fourier domain analysis"
+    ],
+    "scope_out": [
+      "Hexagonal grid CFA",
+      "Non-linear demosaicing"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Bayer CFA",
+          "details": "Color filter array consisting of alternating red and green pixels on odd lines and green and blue pixels on even lines.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "I. INTRODUCTION",
+              "quote": "As shown in Figure 1, it consists of alternating red and green pixels on odd lines and green and blue pixels on even lines.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Kodak database images",
+          "details": "Four images of size 384x256 pixels.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "V. RESULT AND COMPARISON",
+              "quote": "We found that our method performed well for four images of size 384x256 pixels taken from the Kodak database.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "CPSNR",
+          "details": "Color-peak-signal-to-noise-ratio used for evaluating reconstruction quality.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "IV. LUMINANCE AND CHROMINANCE FILTERS",
+              "quote": "The CPSNR was calculated as follows:",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Kodak database",
+          "details": "Four images of size 384x256 pixels.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "V. RESULT AND COMPARISON",
+              "quote": "We found that our method performed well for four images of size 384x256 pixels taken from the Kodak database.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "CFA (Color Filter Array)",
+        "definition_quote": "most digital cameras only have a single sensor with a color filter array (CFA) placed in front of it.",
+        "scope": "digital cameras",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "most digital cameras only have a single sensor with a color filter array (CFA) placed in front of it.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Luminance",
+        "definition_quote": "Luminance is defined with full spatial resolution while chrominance contains sub-sampled opponent colors.",
+        "scope": "CFA image model",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "Luminance is defined with full spatial resolution while chrominance contains sub-sampled opponent colors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Demosaicing",
+        "definition_quote": "a color demosaicing (also called demosaicking) algorithm is used to reconstruct three wavelength measurements per spatial position.",
+        "scope": "CFA image processing",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section I",
+            "quote": "a color demosaicing (also called demosaicking) algorithm is used to reconstruct three wavelength measurements per spatial position.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Bayer CFA",
+        "definition_quote": "The most commonly used CFA is called Bayer CFA after the name of its inventor [11].",
+        "scope": "CFA arrangement",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "The most commonly used CFA is called Bayer CFA after the name of its inventor [11].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "I",
+        "meaning": "color image",
+        "dimension": "3D vector per pixel",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "i",
+            "page_pdf": 5,
+            "locator": "Section III-B, Eq. 3",
+            "quote": "A color image I can be defined by three color components iC at each discrete spatial location (x, y).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a6",
+        "meaning": "luminance",
+        "dimension": "scalar",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "i",
+            "page_pdf": 5,
+            "locator": "Section III-B",
+            "quote": "The scalar part \u03a6 is composed of the weighted positive sum of each color channel iC(x, y)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03a8",
+        "meaning": "chrominance",
+        "dimension": "3D vector",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "i",
+            "page_pdf": 5,
+            "locator": "Section III-B",
+            "quote": "the chrominance is a vector composed of three opponent color components i\u03a8.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "R_{22} = (R_{11} + R_{13} + R_{31} + R_{33}) / 4",
+        "role": "model",
+        "variables": [
+          "R_{22}",
+          "R_{11}",
+          "R_{13}",
+          "R_{31}",
+          "R_{33}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "bilinear interpolation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II, Eq. 1",
+            "quote": "R_{22} = (R_{11} + R_{13} + R_{31} + R_{33}) / 4",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "\\Phi = \\sum_{i} p_i C_i(x, y)",
+        "role": "model",
+        "variables": [
+          "\\Phi",
+          "p_i",
+          "C_i(x, y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "luminance definition"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "i",
+            "page_pdf": 5,
+            "locator": "Section III-B, Eq. 5",
+            "quote": "\\Phi = \\sum_{i} p_i C_i(x, y)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "latex": "CPSNR = 10 \\log_{10} (255^2 / CMSE)",
+        "role": "metric",
+        "variables": [
+          "CPSNR",
+          "CMSE"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "images of height H and width W, expressed in integer values between 0 and 255"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV, Eq. 15",
+            "quote": "CPSNR = 10 \\log_{10} (255^2 / CMSE)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "demosaicing_by_frequency_selection",
+        "name": "Demosaicing by frequency selection",
+        "purpose": "To reconstruct three color components per pixel from a CFA image.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Estimate the luminance signal from the spatially multiplexed image by low-pass filtering.",
+            "inputs": [
+              "CFA image"
+            ],
+            "outputs": [
+              "Luminance signal"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-D",
+                "quote": "First, we estimate the luminance signal from the spatially multiplexed image by low-pass filtering, for example with the filter proposed in Figure 4-b.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Estimate chrominance by high-pass filtering.",
+            "inputs": [
+              "CFA image",
+              "Estimated luminance"
+            ],
+            "outputs": [
+              "Chrominance signal"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-D",
+                "quote": "Second, we estimate chrominance by high-pass filtering. This high-pass filter can be designed to be orthogonal to the luminance filter.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "De-multiplex the chrominance by multiplying it with the modulation functions.",
+            "inputs": [
+              "Chrominance signal"
+            ],
+            "outputs": [
+              "Three opponent chromatic and sub-sampled signals"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-D",
+                "quote": "Third, we de-multiplex the chrominance by multiplying it with the modulation functions given in eq. 7, which results in three opponent chromatic and sub-sampled signals",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Interpolate the opponent chromatic signals.",
+            "inputs": [
+              "Three opponent chromatic and sub-sampled signals"
+            ],
+            "outputs": [
+              "Interpolated opponent chromatic signals"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-D",
+                "quote": "Fourth, we interpolate the opponent chromatic signals, using for example filters similar to the ones defined in eq. 2.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Reconstruct the original image as a sum of luminance and interpolated opponent chromatic signals.",
+            "inputs": [
+              "Luminance signal",
+              "Interpolated opponent chromatic signals"
+            ],
+            "outputs": [
+              "Reconstructed color image"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section IV-D",
+                "quote": "Fifth, we reconstruct the original image as a sum of luminance and interpolated opponent chromatic signals to provide three color components per pixel.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-D",
+            "quote": "In summary, the new algorithm we propose is composed of five steps [3, 4].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Luminance estimation filter size",
+        "value": "11x11",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "procedure",
+            "operator": "==",
+            "value": "luminance estimation",
+            "free_text": "For good estimation, a filter of size 11x11 is usually required."
+          }
+        ],
+        "rationale_quote": "For good estimation, a filter of size 11x11 is usually required.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-D",
+            "quote": "For good estimation, a filter of size 11x11 is usually required.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Computational complexity of luminance estimation",
+        "value": 69,
+        "unit": "operations per pixel",
+        "range": null,
+        "kind": "observed_optimum",
+        "applies_when": [
+          {
+            "variable": "filter_size",
+            "operator": "==",
+            "value": "11x11",
+            "free_text": "For our proposed filter (Fig. 4-b), this results in 69 operations per pixels."
+          }
+        ],
+        "rationale_quote": "For our proposed filter (Fig. 4-b), this results in 69 operations per pixels.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-D",
+            "quote": "For our proposed filter (Fig. 4-b), this results in 69 operations per pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Bayer CFA sampling period",
+        "value": 2,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "sampling_direction",
+            "operator": "==",
+            "value": "horizontal, vertical, diagonal",
+            "free_text": "The sampling period of each color in the CFA is two in the horizontal, vertical and diagonal direction"
+          }
+        ],
+        "rationale_quote": "The sampling period of each color in the CFA is two in the horizontal, vertical and diagonal direction",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-C",
+            "quote": "The sampling period of each color in the CFA is two in the horizontal, vertical and diagonal direction",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "should",
+        "text_quote": "To prevent this, the Fourier spectrum of each color layer should be limited to 1/2 of the sampling frequency.",
+        "applies_when": [
+          {
+            "variable": "sampling_operation",
+            "operator": "==",
+            "value": "CFA sub-sampling",
+            "free_text": "To prevent aliasing in the Fourier spectrum of each color layer."
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II",
+            "quote": "To prevent this, the Fourier spectrum of each color layer should be limited to 1/2 of the sampling frequency.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "CPSNR (Color-Peak-Signal-to-Noise-Ratio)",
+        "comparator": ">=",
+        "threshold": "higher values indicate better reconstruction",
+        "unit": "dB",
+        "condition": "Calculated as 10log10(255^2 / CMSE)",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section IV-D",
+            "quote": "The CPSNR was calculated as follows: CPSNR = 10log10(255^2 / CMSE)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Computational complexity",
+        "value": 69,
+        "unit": "operations per pixel",
+        "condition": "For our proposed filter (Fig. 4-b)",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV",
+            "quote": "For our proposed filter (Fig. 4-b), this results in 69 operations per pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Bayer CFA",
+        "method_b": "R\u00f3G CFA",
+        "metric": "CPSNR",
+        "outcome": "R\u00f3G CFA provides higher CPSNR",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Table 1",
+            "quote": "TABLE 1: Comparison of CPSNR obtained with the Bayer CFA, a modified Bayer CFA where the red and green pixels are exchanged",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "method_a": "Bilinear",
+        "method_b": "Frequency Selection",
+        "metric": "CPSNR",
+        "outcome": "Frequency Selection provides higher CPSNR",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 2",
+            "quote": "TABLE 2: Comparison of CPSNR (eq. 15) and computation time between different demosaicing algorithms.",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "method_a": "Frequency Selection",
+        "method_b": "Alternating projection 1",
+        "metric": "Computation time",
+        "outcome": "Frequency Selection is faster",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 2",
+            "quote": "TABLE 2: Comparison of CPSNR (eq. 15) and computation time between different demosaicing algorithms.",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "According to the Whittaker-Shannon sampling theorem, when the sampling frequency is at least twice the maximum frequency of the continuous signal, there will be no aliasing.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "According to the Whittaker-Shannon sampling theorem, when the sampling frequency is at least twice the maximum frequency of the continuous signal, there will be no aliasing",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Bayer CFA is the most optimal spatial arrangement of three color filters in terms of avoiding aliasing.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section I",
+            "quote": "In Section III-C, we will show that the Bayer CFA is the most optimal spatial arrangement of three color filters in terms of avoiding aliasing.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Assuming that hue does not change over the surface of an object, it is more reliable to interpolate color ratios instead of R, G, and B separately.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section V-A",
+            "quote": "Assuming that hue does not change over the surface of an object, it is more reliable to interpolate color ratios instead of R, G, and B separately",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Weights of R, G and B in luminance and chrominance signals",
+        "behavior": "The weights of R, G and B that compose these signals depend on the proportion of their corresponding filter occurrence in the CFA.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III-B",
+            "quote": "Also, the weights of R, G and B that compose these signals depend on the proportion of their corresponding filter occurrence in the CFA.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Bilinear interpolation demosaicing",
+        "effect": "The interpolated image shows two artifacts inherent to demosaicing: blurring and the generation of false color, also called color aliasing.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "The interpolated image (Fig. 2-b) shows two artifacts inherent to demosaicing: blurring and the generation of false color, also called color aliasing.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Frequency selection demosaicing with spatially wider band filter",
+        "effect": "Choosing a filter with a spatially wider band can result in a grid effect especially visible in flat (homogeneous) regions of the image.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-C",
+            "quote": "Choosing a filter with a spatially wider band can result in a grid effect especially visible in flat (homogeneous) regions of the image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Frequency selection demosaicing with spatially narrow band filter",
+        "effect": "When the spatial filter band is too narrow, a \u201cwatercolor\u201d effect might appear as colors spread beyond the edges of an object.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-C",
+            "quote": "When the spatial filter band is too narrow, a \u201cwatercolor\u201d effect might appear as colors spread beyond the edges of an object.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "Luminance is defined with full spatial resolution while chrominance contains sub-sampled opponent colors.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "CFA image model"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "Luminance is defined with full spatial resolution while chrominance contains sub-sampled opponent colors.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Visual artifacts after demosaicing are due to aliasing between luminance and chrominance.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "CFA demosaicing"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Abstract",
+            "quote": "This model shows that visual artifacts after demosaicing are due to aliasing between luminance and chrominance and could be solved using a pre-processing filter.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "The sampling period of each color in the Bayer CFA is two in the horizontal, vertical and diagonal direction.",
+        "conditions": [
+          {
+            "variable": "sampling_period",
+            "operator": "==",
+            "value": 2,
+            "free_text": "Bayer CFA"
+          }
+        ],
+        "payload": {
+          "value": 2,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section IV-C",
+            "quote": "The sampling period of each color in the CFA is two in the horizontal, vertical and diagonal direction",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "sampling_period == 2"
+      }
+    ]
+  }
+}

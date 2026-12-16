@@ -1,5 +1,6 @@
 """FastAPI HTTP service exposing Metron CSK v2 authentication and the 16 csk_* tools (M6)."""
 
+import os
 from collections.abc import Callable
 from typing import Annotated, Any
 
@@ -14,7 +15,10 @@ from metron_csk.engine.service import MetronEngine
 class LoginRequest(BaseModel):
     username: str
     password: str
-    client_id: str
+    # Desktop clients send only username and password; the deployment supplies the client id.
+    client_id: str = Field(
+        default_factory=lambda: os.environ.get("METRON_CSK_DEFAULT_CLIENT_ID", "camera_calibration-mcp")
+    )
     channel: str = "production"
 
 
@@ -109,6 +113,7 @@ def create_http_app(
             "client_id": ident.client_id,
             "role": ident.role,
             "channel": ident.channel,
+            "default_channel": ident.channel,
             "allowed_visibilities": list(ident.allowed_visibilities),
             "allowed_modules": list(ident.allowed_modules),
         }
@@ -135,6 +140,11 @@ def create_http_app(
     ) -> dict[str, Any]:
         ctx = ident.to_exposure_context()
         try:
+            if tool_name != "csk_open_session":
+                owner = engine.backend.get_session(str(payload["session_id"]))
+                if (owner.user_id, owner.client_id) != (ident.user_id, ident.client_id):
+                    # Same answer as an unknown id: do not reveal that the session exists.
+                    raise KeyError("Unknown session_id")
             if tool_name == "csk_open_session":
                 return engine.open_session(
                     user_subject=ident.user_subject,
@@ -321,15 +331,32 @@ def create_http_app(
         ident: Annotated[AuthenticatedIdentity, Depends(require_identity)],
         lang: str = Query("en"),
     ) -> dict[str, Any]:
-        try:
-            return _with_ephemeral_session(
-                ident,
-                "camera_calibration",
-                lambda sid: engine.get(sid, document_id, lang=lang),
-                lang=lang,
+        if not document_id.startswith("DOC-"):  # older clients address entities through this route
+            try:
+                return _with_ephemeral_session(
+                    ident,
+                    "camera_calibration",
+                    lambda sid: engine.get(sid, document_id, lang=lang),
+                    lang=lang,
+                )
+            except LookupError as exc:
+                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        doc = engine.backend.get_document(ident.to_exposure_context(), document_id)
+        section = next(
+            (s for s in (doc or {}).get("sections", []) if s["anchor_id"] == anchor_id), None
+        )
+        if doc is None or section is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Section {document_id}#{anchor_id} not found or not accessible",
             )
-        except LookupError as exc:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        return {
+            "document_id": document_id,
+            "version": doc["version"],
+            "citation": doc["citation"],
+            "verification_level": doc["verification_level"],
+            **section,
+        }
 
     @app.get("/v1/ui-help")
     def compat_ui_help(

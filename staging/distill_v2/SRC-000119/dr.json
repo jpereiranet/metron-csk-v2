@@ -1,0 +1,1130 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000119",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Legacy procedures for signal and noise characterization are optimized for SDR mode and are difficult or impractical to implement with image sensors in HDR mode.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "While legacy procedures for signal and noise characterization, such as the ones detailed in the EMVA 1288 standard [1], are easy to implement with image sensors in SDR mode, they can be difficult or impractical to implement with image sensors in HDR mode.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The IEEE P2020 Noise Standard defines test procedures optimized for automotive image sensors, including considerations for HDR modes.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "The IEEE P2020 Noise Standard aims to define test procedures that are optimized for present day automotive image sensors, including considerations for HDR modes.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Automotive image sensors",
+      "High Dynamic Range (HDR) mode",
+      "Photon-transfer curve (PTC) test",
+      "Signal and noise metrics"
+    ],
+    "scope_out": [
+      "Evaluation of the contribution of illumination gradients to \u03c3FPN"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Demo camera",
+          "details": "Automotive image sensor",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Figure 1 caption",
+              "quote": "Figure 1. Photo of a HDR scene as captured with a demo camera that included an automotive image sensor which was activated in HDR mode.",
+              "quote_kind": "caption"
+            }
+          ]
+        },
+        {
+          "name": "Integrating sphere",
+          "details": "Used for PTC measurements",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Legacy PTC Test Procedure",
+              "quote": "a camera kit with the camera lens removed is placed in front of an output port of an integrating sphere.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "ITUHDR 36-patch back illuminated chart",
+          "details": "Used for PTC test setup",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Setup Optimization",
+              "quote": "Figure 10 presents images of an ITUHDR 36-patch back illuminated chart [9] when (a) light could pass through the entire chart area",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Variable neutral density filter",
+          "details": "Glass substrate with metallic coating with varied optical density",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Figure 13 caption",
+              "quote": "Figure 13. Linearity in HDR mode: (a) An image of a back-illuminated variable neutral density filter",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "LED panel",
+          "details": "Used behind the chart for exposure variation",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Example Results",
+              "quote": "Exposure was varied by changing the power of the LED panel behind the chart.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Green light",
+          "details": "Central wavelength of 543 nm and 35 nm full-width half-maximum (FWHM)",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Linearity",
+              "quote": "Green light in a setup like the one in Figure 7 had a central wavelength of 543 nm and 35 nm full-width half-maximum (FWHM).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Photon-transfer curve (PTC) test",
+          "details": "Derivation of image sensor parameters through analysis of signal and noise properties",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Photon-Transfer Curve",
+              "quote": "The photon-transfer curve (PTC) test allows for derivation of important image sensor parameters through analysis of signal and noise properties from image sets in raw data format",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Linearity test",
+          "details": "Evaluation of linearity of a light detector",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Linearity",
+              "quote": "The straightforward approach for evaluation of linearity of a light detector is based on a linear regression of its mean photo signal as a function of the irradiance",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Raw image data",
+          "details": "Captured in the dark and under uniform illumination with varied exposures",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "PTC Test Block Diagram",
+              "quote": "Input data are sets of images that are captured in the dark and under uniform illumination with varied exposures.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Sensor dynamic range (DR)",
+        "definition_quote": "Sensor dynamic range (DR) is defined as the ratio between its saturation signal and its noise equivalent signal.",
+        "scope": "imaging sensors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Sensor dynamic range (DR) is defined as the ratio between its saturation signal and its noise equivalent signal.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Temporal noise",
+        "definition_quote": "Temporal noise, \u03c3temp, represents signal fluctuations over time under constant illumination",
+        "scope": "electronic imaging",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "Temporal noise, \u03c3temp, represents signal fluctuations over time under constant illumination",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Fixed-pattern noise (FPN)",
+        "definition_quote": "fixed-pattern noise (FPN), \u03c3FPN, represents mean signal variations in a uniformly illuminated pixel region.",
+        "scope": "electronic imaging",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "fixed-pattern noise (FPN), \u03c3FPN, represents mean signal variations in a uniformly illuminated pixel region.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "System gain (SG)",
+        "definition_quote": "total pixel signal, S, is converted from charge into digital numbers (DN) with a conversion factor that is called the system gain (SG).",
+        "scope": "CMOS image sensors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "total pixel signal, S, is converted from charge into digital numbers (DN) with a conversion factor that is called the system gain (SG).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Photon-transfer curve (PTC)",
+        "definition_quote": "The \u03c32temp versus \u00b5pix\u02cdph curve is called the photon-transfer curve.",
+        "scope": "image sensor characterization",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Simulated and Measured PTC Plots",
+            "quote": "The \u03c32temp versus \u00b5pix\u02cdph curve is called the photon-transfer curve.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u03c3temp",
+        "meaning": "Temporal noise",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "Temporal noise, \u03c3temp, represents signal fluctuations over time under constant illumination",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3FPN",
+        "meaning": "Fixed-pattern noise",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "fixed-pattern noise (FPN), \u03c3FPN, represents mean signal variations in a uniformly illuminated pixel region.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "SG",
+        "meaning": "System gain",
+        "dimension": null,
+        "unit": "DN/e-",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Therefore, SG = 0.066 DN/ e-",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "SNRtot",
+        "meaning": "Total signal-to-noise ratio",
+        "dimension": null,
+        "unit": "dB",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table 2",
+            "quote": "SNRtot 20\u00b7log10(\u00b5ph/\u03c3tot)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "\\sigma_{ph\\_SN}^2 [(e^-)^2] = \\mu_{ph\\_SN} [e^-]",
+        "role": "model",
+        "variables": [
+          "\\sigma_{ph\\_SN}",
+          "\\mu_{ph\\_SN}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Poisson distribution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 1",
+            "quote": "2 [(e\u2212)2] = \ud835\udf07\ud835\udf07ph\u02cdSN [e\u2212], (1)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "\\sigma_{ph\\_SN}^2 [DN^2] = SG \\cdot \\mu_{ph\\_SN} [DN]",
+        "role": "model",
+        "variables": [
+          "\\sigma_{ph\\_SN}",
+          "SG",
+          "\\mu_{ph\\_SN}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "2 [DN2] = SG \u22c5\ud835\udf07\ud835\udf07ph\u02cdSN [DN]. (2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "\\sigma_{temp\\_2f}^2 = \\frac{1}{2IJ} \\sum_{j=1}^{J} \\sum_{i=1}^{I} [S(i, j, 1) - S(i, j, 2)]^2 - \\frac{1}{2} (\\mu(0) - \\mu(1))^2",
+        "role": "estimator",
+        "variables": [
+          "\\sigma_{temp\\_2f}",
+          "I",
+          "J",
+          "S",
+          "\\mu"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 3",
+            "quote": "2 = 1 \ud835\udc3d\ud835\udc3d \ud835\udc3c\ud835\udc3c 2\ud835\udc3c\ud835\udc3c\ud835\udc3c\ud835\udc3c\u0dcd\u0dcd[\ud835\udc46\ud835\udc46(\ud835\udc56\ud835\udc56, \ud835\udc57\ud835\udc57, 1) \u2212\ud835\udc46\ud835\udc46(\ud835\udc56\ud835\udc56, \ud835\udc57\ud835\udc57, 2)]2 \ud835\udf0e\ud835\udf0etemp\u02cd2f \ud835\udc57\ud835\udc57=1 \ud835\udc56\ud835\udc56=1 \u22121 2 \u0d6b\ud835\udf07\ud835\udf07(0) \u2212\ud835\udf07\ud835\udf07(1)\u0d6f 2, (3)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "\\frac{\\log_{10}(\\mu_{ph\\_1}(n + 1)) - \\log_{10}(\\mu_{ph\\_1}(n))}{\\log_{10}(\\mu_{ph\\_2}(n + 1)) - \\log_{10}(\\mu_{ph\\_2}(n))} = 1",
+        "role": "metric",
+        "variables": [
+          "\\mu_{ph\\_1}",
+          "\\mu_{ph\\_2}",
+          "n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "linear response"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation 7",
+            "quote": "log10\u0d6b\ud835\udf07\ud835\udf07ph\u02cd1(n + 1)\u0d6f\u2212log10\u0d6b\ud835\udf07\ud835\udf07ph\u02cd1(n)\u0d6f log10\u0d6b\ud835\udf07\ud835\udf07ph\u02cd2(n + 1)\u0d6f\u2212log10\u0d6b\ud835\udf07\ud835\udf07ph\u02cd2(n)\u0d6f= 1. (7)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PTC_test_workflow",
+        "name": "Photon-Transfer Curve (PTC) Test",
+        "purpose": "Derivation of important image sensor parameters through analysis of signal and noise properties from image sets in raw data format captured under varied exposure conditions.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture image sets in the dark and under uniform illumination with varied exposures.",
+            "inputs": [
+              "image sets"
+            ],
+            "outputs": [
+              "raw image data"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "raw data format"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "PTC Test Block Diagram",
+                "quote": "Input data are sets of images that are captured in the dark and under uniform illumination with varied exposures.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Process image data to calculate raw parameters (mean signal and noise).",
+            "inputs": [
+              "raw image data"
+            ],
+            "outputs": [
+              "mean signal",
+              "noise"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "PTC Test Block Diagram",
+                "quote": "Image data are processed to calculate raw parameters, i.e., mean signal and noise.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Produce PTC and SNR plots.",
+            "inputs": [
+              "mean signal",
+              "noise"
+            ],
+            "outputs": [
+              "PTC plots",
+              "SNR plots"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "PTC Test Block Diagram",
+                "quote": "Raw parameters are then used to produce PTC and SNR plots",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Analyze plots to derive image sensor metrics.",
+            "inputs": [
+              "PTC plots",
+              "SNR plots"
+            ],
+            "outputs": [
+              "SNR1",
+              "saturation level",
+              "DR",
+              "raw parameters in charge units"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "PTC Test Block Diagram",
+                "quote": "these plots can be analyzed to derive image sensor metrics, such as SNR1, saturation level, and DR, and to convert raw parameters from DN to charge units",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Photon-Transfer Curve",
+            "quote": "The photon-transfer curve (PTC) test allows for derivation of important image sensor parameters through analysis of signal and noise properties from image sets in raw data format",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "SDR mode typical DR",
+        "value": 70,
+        "unit": "dB",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "mode",
+            "operator": "==",
+            "value": "SDR",
+            "free_text": "In SDR mode, a typical DR is 70 dB."
+          }
+        ],
+        "rationale_quote": "In SDR mode, a typical DR is 70 dB.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In SDR mode, a typical DR is 70 dB.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "HDR mode typical DR",
+        "value": 120,
+        "unit": "dB",
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "mode",
+            "operator": "==",
+            "value": "HDR",
+            "free_text": "In HDR mode, a typical DR is 120 dB"
+          }
+        ],
+        "rationale_quote": "In HDR mode, a typical DR is 120 dB",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In HDR mode, a typical DR is 120 dB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "SNRtot at SNR1",
+        "value": 0,
+        "unit": "dB",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "signal level",
+            "operator": "==",
+            "value": "SNR1",
+            "free_text": "SNRtot = 1 = 0 dB at SNR1."
+          }
+        ],
+        "rationale_quote": "The total signal-to-noise ratio (SNR), SNRtot, which is calculated as SNRtot = 20\u00b7log10(\u00b5ph/\u03c3tot) equals 1 = 0 dB at SNR1.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "PTC in High Dynamic Range Mode",
+            "quote": "The total signal-to-noise ratio (SNR), SNRtot, which is calculated as SNRtot = 20\u00b7log10(\u00b5ph/\u03c3tot) equals 1 = 0 dB at SNR1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "IEEE_P2020_slope_verification",
+        "modality": "shall",
+        "text_quote": "Verification is required by the IEEE P2020 Noise standard because there can be situations in which the PTC exhibits high linearity in the proper signal range although shot noise is not the dominant source of temporal noise.",
+        "applies_when": [
+          {
+            "variable": "PTC slope calculation",
+            "operator": "==",
+            "value": "SG derivation",
+            "free_text": "when using the slope of the curve in mean signal range of 15-85% saturation level to calculate the SG"
+          }
+        ],
+        "test_method": "Verification that the region is shot noise limited.",
+        "acceptance_criterion": "The slope of the linear fit of the curve is the SG only if the region is shot noise limited.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Verification is required by the IEEE P2020 Noise standard because there can be situations in which the PTC exhibits high linearity in the proper signal range although shot noise is not the dominant source of temporal noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "SNRtemp slope in shot-noise limited region",
+        "comparator": "==",
+        "threshold": 10,
+        "unit": "dB/decade",
+        "condition": "shot-noise limited region",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "If a signal range is shot-noise limited, the slope of the linear fit of the SNRtemp versus log10(\u00b5ph) curve is, ideally, 10 dB/decade.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Typical dynamic range (DR) in SDR mode",
+        "value": 70,
+        "unit": "dB",
+        "condition": "SDR mode",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In SDR mode, a typical DR is 70 dB.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Typical dynamic range (DR) in HDR mode",
+        "value": 120,
+        "unit": "dB",
+        "condition": "HDR mode",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In HDR mode, a typical DR is 120 dB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Full-well capacity (FWC)",
+        "value": 380.2,
+        "unit": "DN",
+        "condition": "SDR mode, 1 \u00b5m pixel size, 10-bit raw, Tj = 35 \u00b0C",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Signal level at the peak of the PTC, which corresponds to full-well capacity [5], is 380.2 DN.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "System gain (SG)",
+        "value": 0.066,
+        "unit": "DN/e-",
+        "condition": "SDR mode, 1 \u00b5m pixel size, 10-bit raw, Tj = 35 \u00b0C",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Therefore, SG = 0.066 DN/ e-, and the FWC is 380.2 [DN] / 0.066 [DN/e-] = 5.8 ke-.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Full-well capacity (FWC)",
+        "value": 5.8,
+        "unit": "ke-",
+        "condition": "SDR mode, 1 \u00b5m pixel size, 10-bit raw, Tj = 35 \u00b0C",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Therefore, SG = 0.066 DN/ e-, and the FWC is 380.2 [DN] / 0.066 [DN/e-] = 5.8 ke-.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Slope of SNRtemp versus log10(\u00b5ph) fit line",
+        "value": 10.2,
+        "unit": "dB/decade",
+        "condition": "SDR mode, 1 \u00b5m pixel size, 10-bit raw, Tj = 35 \u00b0C",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "The slope of the fit line in Figure 9 (b) is 10.2 dB/decade, which is sufficiently close.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Ssat/min(\u00b5ph) ratio (without mask)",
+        "value": 57,
+        "unit": "dB",
+        "condition": "HDR mode, 3-exposure",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Setup Optimization",
+            "quote": "Without a mask, minimum \u00b5ph is \u2248 1E3 DN, and the calculated Ssat/min(\u00b5ph) ratio is 57 dB.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Ssat/min(\u00b5ph) ratio (with mask)",
+        "value": 84,
+        "unit": "dB",
+        "condition": "HDR mode, 3-exposure",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Setup Optimization",
+            "quote": "With a mask, minimum \u00b5ph is \u2248 60 DN, and the calculated Ssat/min(\u00b5ph) ratio is 84 dB.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Improvement in Ssat/min(\u00b5ph) ratio",
+        "value": 27,
+        "unit": "dB",
+        "condition": "HDR mode, 3-exposure",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Setup Optimization",
+            "quote": "Although this value is smaller than the sensor DR, the 27 dB improvement is significant.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Two-Frame method",
+        "method_b": "Per-Pixel calculation",
+        "metric": "Temporal noise (\u03c3temp)",
+        "outcome": "negligible difference",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Results show that the difference between the two approaches is negligible.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Without mask",
+        "method_b": "With mask",
+        "metric": "Ssat/min(\u00b5ph) ratio",
+        "outcome": "27 dB improvement",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Setup Optimization",
+            "quote": "Although this value is smaller than the sensor DR, the 27 dB improvement is significant.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The pixel signal is linear.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "The \u201cTwo-Frame\u201d method and the \u201cPer-Pixel\u201d calculation are common approaches to calculate \u03c3temp. Both rely on the assumptions that: (a) the pixel signal is linear,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Most pixels are rather similar.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Both rely on the assumptions that: (a) the pixel signal is linear, (b) most pixels are rather similar,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Temporal noise (\u03c3pix_temp) is uncorrelated in time and space.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "Both rely on the assumptions that: (a) the pixel signal is linear, (b) most pixels are rather similar, and (c) \u03c3pix\u02cdtemp is uncorrelated in time and space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Dark-current shot noise has Poisson statistics.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "The first is the dark-current shot noise, \u03c3d\u02cdSN. This noise is associated with the thermal generation process in the photodetector, which produces the dark current, Id, and it has Poisson statistics.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Photon shot noise has Poisson statistics.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Noise in CMOS Image Sensors",
+            "quote": "The second is the photon shot noise, \u03c3ph\u02cdSN. This noise, which also has Poisson statistics, is associated with the photo generation process in the photodetector.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Ratio between \u00b5ph of one color-channel and \u00b5ph of another",
+        "behavior": "Constant in the entire signal range (excluding dark and saturation regions) in the ideal case of perfectly linear response.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Linearity",
+            "quote": "In the ideal case, when the response of all color channels is perfectly linear, the ratio between \u00b5ph of one color-channel, \u00b5ph\u02cd1, and \u00b5ph of another one, \u00b5ph\u02cd2, must be constant",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Legacy procedures for signal and noise characterization (e.g., EMVA 1288)",
+        "effect": "Difficult or impractical to implement with image sensors in HDR mode.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "While legacy procedures for signal and noise characterization, such as the ones detailed in the EMVA 1288 standard [1], are easy to implement with image sensors in SDR mode, they can be difficult or impractical to implement with image sensors in HDR mode.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Transmissive test chart setups",
+        "effect": "Veiling glare and reflection artifacts are more pronounced when some portions of the scene are very bright.",
+        "detection_signal": null,
+        "mitigation": "Use of an opaque mask to cover chart area excluding patches.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in High Dynamic Range Mode",
+            "quote": "However, it also has challenges since veiling glare and reflection artifacts are more pronounced when some portions of the scene are very bright.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Illumination gradient at the edge of the image",
+        "effect": "Increases non-uniformity and adds to \u03c3FPN, causing a drop in SNRtot.",
+        "detection_signal": "Sudden drop in SNRtot in the data point",
+        "mitigation": "None defined in current standards.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Example Results",
+            "quote": "The drop in SNRtot in the last four data points of the curve is a measurement artifact that is caused by strong illumination gradient at the edge of the image",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "In SDR mode, a typical dynamic range is 70 dB.",
+        "conditions": [
+          {
+            "variable": "mode",
+            "operator": "==",
+            "value": "SDR",
+            "free_text": "SDR mode"
+          }
+        ],
+        "payload": {
+          "value": 70,
+          "unit": "dB",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In SDR mode, a typical DR is 70 dB.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "DR_SDR == 70 dB"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "In HDR mode, a typical dynamic range is 120 dB.",
+        "conditions": [
+          {
+            "variable": "mode",
+            "operator": "==",
+            "value": "HDR",
+            "free_text": "HDR mode"
+          }
+        ],
+        "payload": {
+          "value": 120,
+          "unit": "dB",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "In HDR mode, a typical DR is 120 dB",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "DR_HDR == 120 dB"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "definition",
+        "statement": "The total signal-to-noise ratio (SNRtot) equals 0 dB at the noise-equivalent signal level (SNR1).",
+        "conditions": [
+          {
+            "variable": "signal level",
+            "operator": "==",
+            "value": "SNR1",
+            "free_text": "at SNR1"
+          }
+        ],
+        "payload": {
+          "value": 0,
+          "unit": "dB",
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "PTC in High Dynamic Range Mode",
+            "quote": "The total signal-to-noise ratio (SNR), SNRtot, which is calculated as SNRtot = 20\u00b7log10(\u00b5ph/\u03c3tot) equals 1 = 0 dB at SNR1.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "SNRtot(SNR1) == 0 dB"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "In a shot-noise limited region, the slope of the linear fit of the SNRtemp versus log10(\u00b5ph) curve is ideally 10 dB/decade.",
+        "conditions": [
+          {
+            "variable": "region",
+            "operator": "==",
+            "value": "shot-noise limited",
+            "free_text": "shot-noise limited region"
+          }
+        ],
+        "payload": {
+          "value": 10,
+          "unit": "dB/decade",
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "PTC in SDR Mode Example",
+            "quote": "If a signal range is shot-noise limited, the slope of the linear fit of the SNRtemp versus log10(\u00b5ph) curve is, ideally, 10 dB/decade.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "slope(SNRtemp_vs_log10_muph) == 10 dB/decade"
+      }
+    ]
+  }
+}

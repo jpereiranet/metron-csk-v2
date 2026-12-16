@@ -1,0 +1,986 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000047",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Color-managed systems utilizing device profiles often produce disruptive artifacts such as contours and banding in smoothly shaded color ramps.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Smoothly shaded color ramps, important for presentation graphics and computer imaging, are difficult for color managed systems utilizing device profiles. The causes for disruptive artifacts such as contours and banding",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Visual limits for color ramps can be established to avoid artifacts, and these limits dictate specific numerical requirements for ICC device profiles, such as precision and table indexing resolution.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "a set of visual limits are established that, if met will avoid them. Based on these visual thresholds, an analysis of the numeric representation and processing of color data",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "ICC profile-based color management systems",
+      "Color ramps (smoothly varying ramps between two colors)",
+      "Visual artifacts (contours and banding)",
+      "Luminance channel sensitivity",
+      "CIELAB color space"
+    ],
+    "scope_out": [
+      "Absolute color measurements and errors",
+      "Non-profile-based color conversion systems",
+      "Complex images with limited dynamic range or added noise"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Color copiers",
+          "details": "Used for assessing uniformity and repeatability.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section: Uniformity",
+              "quote": "Our own experiences with color copiers show that uniformity across the page and repeatability between pages is at least this bad.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Printer",
+          "details": "Used as the output device for color ramp rendering.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section: Definitions",
+              "quote": "A sample task is to take a ramp specified in RGB and convert it to the CMYK space of a printer.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Color-measuring instrument",
+          "details": "Used for measuring color patches for profile construction.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section: Uniformity",
+              "quote": "A good color-measuring instrument causes only about a 0.1 delta-E uncertainty.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "8-bit software tools",
+          "details": "Identified as having insufficient codes for smooth gradients.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section: What causes contours?",
+              "quote": "This explains the difficulties experienced by users of 8-bit software tools in creating visually smooth gradients; there are not enough codes available for the number of steps required.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Color ramp",
+        "definition_quote": "A color ramp is defined by its endpoints. Two distinct colors are placed, and the colors between them are uniformly distributed along their connecting line.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Definitions",
+            "quote": "A color ramp is defined by its endpoints. Two distinct colors are placed, and the colors between them are uniformly distributed along their connecting line.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Smooth ramp",
+        "definition_quote": "A smooth ramp is one that contains no steps.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Definitions",
+            "quote": "A smooth ramp is one that contains no steps.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Uniform ramp",
+        "definition_quote": "A uniform ramp properly (linearly) interpolates its endpoints.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Definitions",
+            "quote": "A uniform ramp properly (linearly) interpolates its endpoints.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Step sensitivity",
+        "definition_quote": "the amplification factor between the clut index and the device output.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Smoothness \u2013 device control",
+            "quote": "We can quantify the requirement by defining a \u201cstep sensitivity\u201d function S, the amplification factor between the clut index and the device output.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "S",
+        "meaning": "step sensitivity function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Smoothness \u2013 device control",
+            "quote": "We can quantify the requirement by defining a \u201cstep sensitivity\u201d function S",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A",
+        "meaning": "amplitude of the threshold at 1 cycle per degree",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "What causes banding?",
+            "quote": "where A is the amplitude of the threshold at 1 cycle per degree.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "constant in the threshold formula",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "What causes banding?",
+            "quote": "For our L* and cyc/deg units, the value for k is 1.7.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of gridpoints along an axis in the clut",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Smoothness \u2013 device control",
+            "quote": "N+1 is the total number of gridpoints along an axis in the clut.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "c",
+        "meaning": "clut index",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Smoothness \u2013 device control",
+            "quote": "index of the clut, c",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "printer control code",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Smoothness \u2013 device control",
+            "quote": "pinterp is the printer control code obtained by interpolating the clut.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "amelioration_of_banding_artifacts",
+        "name": "Amelioration of banding artifacts in color profiles",
+        "purpose": "To reduce banding artifacts caused by uncorrelated noise content in original measurements combined with possible nonlinearity and grid sampling effects.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Average several patch measurements",
+            "inputs": [
+              "patch measurements"
+            ],
+            "outputs": [
+              "averaged measurements"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section: What causes banding?",
+                "quote": "As proposed in [GHR97], average several patch measurements to reduce the space and time varying component of the noise.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Process measurements with weighted averaging or constrained curve fitting",
+            "inputs": [
+              "measurements"
+            ],
+            "outputs": [
+              "processed measurements"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section: What causes banding?",
+                "quote": "Process the measurements in such a way that the random noise is removed by weighted averaging with neighbors, or constrained curve fitting.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Sample color space more densely",
+            "inputs": [
+              "color space"
+            ],
+            "outputs": [
+              "additional samples"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section: What causes banding?",
+                "quote": "Sample the color space more densely, use the additional samples to allow improved filtering.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Filter the resulting profile clut contents",
+            "inputs": [
+              "profile clut contents"
+            ],
+            "outputs": [
+              "filtered clut contents"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section: What causes banding?",
+                "quote": "Filter the resulting profile clut contents. By processing the end product of the profile generation process, we trade off color accuracy for smoothness.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Generate data set from a model",
+            "inputs": [
+              "measurements"
+            ],
+            "outputs": [
+              "data set"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section: What causes banding?",
+                "quote": "Generate a data set from a model, which takes as parameters the information extracted from the measurements.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section: What causes banding?",
+            "quote": "While this problem has not been solved to our satisfaction, we believe the following are reasonable approaches for its amelioration:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Maximum step size for smoothness",
+        "value": 0.25,
+        "unit": "delta-L*",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "application",
+            "operator": "==",
+            "value": "smoothness requirement",
+            "free_text": "when attempting to find the limiting case where masking effects are not present"
+          }
+        ],
+        "rationale_quote": "Since we are attempting to find the limiting case where such masking effects are not present, we do not consider it excessive (and perhaps not aggressive enough) to take as our smoothness requirement a maximum step size of \u2206L*of 0.25.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section: What causes contours?",
+            "quote": "Since we are attempting to find the limiting case where such masking effects are not present, we do not consider it excessive (and perhaps not aggressive enough) to take as our smoothness requirement a maximum step size of \u2206L*of 0.25.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Threshold amplitude for banding (A)",
+        "value": 1.5,
+        "unit": "delta-L*pp",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "signal",
+            "operator": "==",
+            "value": "triangle wave",
+            "free_text": "peak-to-peak amplitude of a 1 cyc/deg triangle wave at the threshold of visibility"
+          }
+        ],
+        "rationale_quote": "Our final value for A is 1.5 \u2206L*pp, the peak-to-peak amplitude of a 1 cyc/deg triangle wave at the threshold of visibility.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section: What causes banding?",
+            "quote": "Our final value for A is 1.5 \u2206L*pp, the peak-to-peak amplitude of a 1 cyc/deg triangle wave at the threshold of visibility.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Constant k",
+        "value": 1.7,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "units",
+            "operator": "==",
+            "value": "L* and cyc/deg",
+            "free_text": "For our L* and cyc/deg units, the value for k is 1.7."
+          }
+        ],
+        "rationale_quote": "For our L* and cyc/deg units, the value for k is 1.7.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section: What causes banding?",
+            "quote": "For our L* and cyc/deg units, the value for k is 1.7.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "shall",
+        "text_quote": "Sixteen-bit precision is necessary, and the 1D luts must have more than 256 entries.",
+        "applies_when": [
+          {
+            "variable": "system",
+            "operator": "==",
+            "value": "ICC profiles",
+            "free_text": "for generating smooth ramps"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": "16-bit precision and > 256 entries in 1D LUTs",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section: Conclusions",
+            "quote": "Sixteen-bit precision is necessary, and the 1D luts must have more than 256 entries.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Step size",
+        "comparator": "<=",
+        "threshold": 0.25,
+        "unit": "delta-L*",
+        "condition": "To guarantee that you will never see them (artifacts in smooth shading and digital ramps)",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section: Conclusions",
+            "quote": "To guarantee that you will never see them, the step size should be limited to delta-L* <= 0.25.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Visual smoothness threshold",
+        "value": 400,
+        "unit": "steps",
+        "condition": "low noise, high dynamic range image",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "earlier studies suggest that in a low noise, high dynamic range image no fewer than 400 steps are required in order to guarantee visual smoothness",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Maximum step size",
+        "value": 0.25,
+        "unit": "delta-L*",
+        "condition": "smoothness requirement",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "take as our smoothness requirement a maximum step size of \u2206L*of 0.25.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Threshold amplitude",
+        "value": 1.5,
+        "unit": "delta-L*pp",
+        "condition": "1 cyc/deg triangle wave at the threshold of visibility",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "Our final value for A is 1.5 \u2206L*pp, the peak-to-peak amplitude of a 1 cyc/deg triangle wave at the threshold of visibility.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Constant k",
+        "value": 1.7,
+        "unit": null,
+        "condition": "L* and cyc/deg units",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "For our L* and cyc/deg units, the value for k is 1.7.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "1D LUT entries (CIELAB)",
+        "value": 800,
+        "unit": "entries",
+        "condition": "PCS is CIELAB",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "If the PCS is CIELAB, this means that the lut must have at least 800 entries",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "1D LUT entries (XYZ)",
+        "value": 7200,
+        "unit": "entries",
+        "condition": "PCS is XYZ",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "If the PCS is XYZ, we find that 7,200 entries are required!",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Printer repeatability",
+        "value": 5,
+        "unit": "delta-E",
+        "condition": "variations in attempting to create a specific color",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "The variations in attempting to create a specific color from the printer control codes have been found to be in the range of 5 \u2206E",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Instrument uncertainty",
+        "value": 0.1,
+        "unit": "delta-E",
+        "condition": "good color-measuring instrument",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "A good color-measuring instrument causes only about a 0.1 delta-E uncertainty.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "simplistic RGB to CMYK conversion",
+        "method_b": "profile-based conversion",
+        "metric": "Visual smoothness",
+        "outcome": "The color-managed ramp may be more hue-accurate, but the other is smooth and uniform.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "text",
+            "quote": "The color-managed ramp may be more hue-accurate, but the other is smooth and uniform.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Distances in CIELAB are used as a metric for color differences, assuming local uniformity.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section: Definitions",
+            "quote": "take as our metric, distances in CIELAB, which while globally not uniform, is locally uniform and widely used for expressing color differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Front-end 1D LUTs convert the PCS to CIELAB without error.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section: Smoothness \u2013 device control",
+            "quote": "In the following, we consider the case where it actually is so, and that the front-end 1D luts successfully convert the PCS to CIELAB without error.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The device has continuous, infinite precision control.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section: Smoothness \u2013 device control",
+            "quote": "At this stage of the analysis we pretend that the device has a continuous, infinite precision control",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "8-bit precision and table indexing resolution",
+        "effect": "contour artifacts",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Specifically, we find that 8-bit precision and inadequate table indexing resolution cause contour artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Inversion of noisy and nonlinear printer color data",
+        "effect": "Banding",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Banding is caused indirectly from the inversion of noisy and nonlinear printer color data when the profile was created.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "ICC profile LUT size",
+        "effect": "Largest possible is 4096",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section: Smoothness \u2013 PCS quantization",
+            "quote": "Most ICC profiles do not utilize luts this large, in fact the largest possible is 4096",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Adding gridpoints in clut",
+        "effect": "Does not always reduce peak step sensitivity",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section: Smoothness \u2013 device control",
+            "quote": "Note that adding more gridpoints does not always reduce the peak step sensitivity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Printer control code variations",
+        "effect": "5 delta-E range",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section: Uniformity",
+            "quote": "The variations in attempting to create a specific color from the printer control codes have been found to be in the range of 5 \u2206E",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "threshold",
+        "statement": "To guarantee that you will never see artifacts in smooth shading and digital ramps, the step size should be limited to delta-L* <= 0.25.",
+        "conditions": [
+          {
+            "variable": "application",
+            "operator": "==",
+            "value": "smooth shading and digital ramps",
+            "free_text": "To guarantee that you will never see them"
+          }
+        ],
+        "payload": {
+          "value": 0.25,
+          "unit": "delta-L*",
+          "comparator": "<="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section: Conclusions",
+            "quote": "To guarantee that you will never see them, the step size should be limited to delta-L* <= 0.25.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "step_size <= 0.25"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "recommendation",
+        "statement": "Sixteen-bit precision is necessary, and the 1D luts must have more than 256 entries.",
+        "conditions": [
+          {
+            "variable": "system",
+            "operator": "==",
+            "value": "ICC profiles",
+            "free_text": "for generating smooth ramps"
+          }
+        ],
+        "payload": {
+          "value": 256,
+          "unit": "entries",
+          "comparator": ">"
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section: Conclusions",
+            "quote": "Sixteen-bit precision is necessary, and the 1D luts must have more than 256 entries.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "lut_entries > 256"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "definition",
+        "statement": "If the PCS is CIELAB, the lut must have at least 800 entries.",
+        "conditions": [
+          {
+            "variable": "PCS",
+            "operator": "==",
+            "value": "CIELAB",
+            "free_text": "If the PCS is CIELAB"
+          }
+        ],
+        "payload": {
+          "value": 800,
+          "unit": "entries",
+          "comparator": ">="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section: Smoothness \u2013 PCS quantization",
+            "quote": "If the PCS is CIELAB, this means that the lut must have at least 800 entries",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "lut_entries >= 800"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "definition",
+        "statement": "If the PCS is XYZ, 7,200 entries are required.",
+        "conditions": [
+          {
+            "variable": "PCS",
+            "operator": "==",
+            "value": "XYZ",
+            "free_text": "If the PCS is XYZ"
+          }
+        ],
+        "payload": {
+          "value": 7200,
+          "unit": "entries",
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section: Smoothness \u2013 PCS quantization",
+            "quote": "If the PCS is XYZ, we find that 7,200 entries are required!",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "lut_entries == 7200"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "mathematical_property",
+        "statement": "For L* and cyc/deg units, the value for k is 1.7.",
+        "conditions": [
+          {
+            "variable": "units",
+            "operator": "==",
+            "value": "L* and cyc/deg",
+            "free_text": "For our L* and cyc/deg units"
+          }
+        ],
+        "payload": {
+          "value": 1.7,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section: What causes banding?",
+            "quote": "For our L* and cyc/deg units, the value for k is 1.7.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "k == 1.7"
+      }
+    ]
+  }
+}

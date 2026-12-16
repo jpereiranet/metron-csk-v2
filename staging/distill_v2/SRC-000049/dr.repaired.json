@@ -1,0 +1,1205 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000049",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Existing ICC profiles with look-up tables (LUTs) suffer from structural artifacts and color inaccuracies due to gamut mapping and the non-injective nature of printer models, particularly for multi-colorant printers.",
+      "evidence": [
+        {
+          "page_printed": "403",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "It can be shown that optimizing the smoothness of the LUTs comes at the expense of color accuracy and requires gamut reduction because of internal tonal edges.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "403",
+          "page_pdf": 1,
+          "locator": "I. INTRODUCTION",
+          "quote": "Smoothing the CLUT minimizes such artifacts but comes at the expense of reducing color accuracy.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "An iterative optimization method based on a perceptual difference metric (iCID) can improve the smoothness and color accuracy of backwards LUTs in ICC profiles for full-color 3D printers.",
+      "evidence": [
+        {
+          "page_printed": "404",
+          "page_pdf": 2,
+          "locator": "I. INTRODUCTION",
+          "quote": "In this paper we present two main contributions: An image difference metric based optimization of backwards LUTs of color profiles for full-color 3D printers.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "B2A-CLUTs in ICC-printer-profiles",
+      "Full-color 3D printers",
+      "Joint color and translucency backward LUTs"
+    ],
+    "scope_out": [
+      "Gamut mapping algorithms that do not correct gamut-mapping-induced discontinuities",
+      "Optimization of CLUTs w.r.t. single criteria only"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Stratasys J750",
+          "details": "Multi-material-jetting 3D printer with five color inks (CMYKW), a transparent material, and a support material.",
+          "evidence": [
+            {
+              "page_printed": "408",
+              "page_pdf": 6,
+              "locator": "V. RESULTS",
+              "quote": "We applied the presented optimization on color profiles for two multi-material-jetting 3D printers, the Stratasys J750 and the Mimaki 3DUJ-553.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Mimaki 3DUJ-553",
+          "details": "Multi-material-jetting 3D printer with five color inks (CMYKW), a transparent material, and a support material.",
+          "evidence": [
+            {
+              "page_printed": "408",
+              "page_pdf": 6,
+              "locator": "V. RESULTS",
+              "quote": "We applied the presented optimization on color profiles for two multi-material-jetting 3D printers, the Stratasys J750 and the Mimaki 3DUJ-553.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Intel Core i7 9700K",
+          "details": "Processor used for running experiments.",
+          "evidence": [
+            {
+              "page_printed": "410",
+              "page_pdf": 8,
+              "locator": "V. RESULTS",
+              "quote": "All experiments were run on a Windows 10 computer with an Intel Core i7 9700K, 64GB of RAM and a NVIDIA Geforce RTX 2080 Ti graphics card.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA Geforce RTX 2080 Ti",
+          "details": "Graphics card used for running experiments.",
+          "evidence": [
+            {
+              "page_printed": "410",
+              "page_pdf": 8,
+              "locator": "V. RESULTS",
+              "quote": "All experiments were run on a Windows 10 computer with an Intel Core i7 9700K, 64GB of RAM and a NVIDIA Geforce RTX 2080 Ti graphics card.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [],
+      "software": [
+        {
+          "name": "LCMS2",
+          "details": "Color engine used to evaluate B and p transforms and modify tonal values.",
+          "evidence": [
+            {
+              "page_printed": "410",
+              "page_pdf": 8,
+              "locator": "V. RESULTS",
+              "quote": "The LCMS2 color engine [25] was used to evaluate the B and p transforms embedded in the profiles and to modify the tonal values in the corresponding lookup tables.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "CLUT",
+        "definition_quote": "CLUTs approximate and encode non-linear transformations between device-independent (e.g. CIELAB) and device-dependent (e.g. CMYK) spaces.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "403",
+            "page_pdf": 1,
+            "locator": "Abstract / Introduction",
+            "quote": "CLUTs approximate and encode non-linear transformations between device-independent (e.g. CIELAB) and device-dependent (e.g. CMYK) spaces.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "B2A-CLUT",
+        "definition_quote": "A CLUT encodes (in B2A tags of ICC profiles) a transformation B : CIELAB 7\u2192  , where  is the tonal value space (e.g. CMYK).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "404",
+            "page_pdf": 2,
+            "locator": "II. OVERVIEW",
+            "quote": "A CLUT encodes (in B2A tags of ICC profiles) a transformation B : CIELAB 7\u2192 , where  is the tonal value space (e.g. CMYK).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "iCID",
+        "definition_quote": "As an extension of the SSIM on color images it is also computed on windows; given two color images A and B of equal size, iCID(A, B) computes internally for each pixel a dissimilarity score by evaluating a window W centered on the pixel.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "404",
+            "page_pdf": 2,
+            "locator": "II. OVERVIEW",
+            "quote": "As an extension of the SSIM on color images it is also computed on windows; given two color images A and B of equal size, iCID(A, B) computes internally for each pixel a dissimilarity score by evaluating a window W centered on the pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\u03a4",
+        "meaning": "Tonal value space.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "\\u03a4 Tonal value space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "Optical printer forward model:  -> CIELAB.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "p Optical printer forward model:  ->CIELAB.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B",
+        "meaning": "Transform of B2A backward CLUT: CIELAB 7\u2192 .",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "B Transform of B2A backward CLUT: CIELAB 7\u2192 .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "LAB",
+        "meaning": "Discrete sampled CIELAB color space.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "LAB Discrete sampled CIELAB color space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "GLAB",
+        "meaning": "B2A CLUT grid points\u0019 position in CIELAB space.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "GLAB B2A CLUT grid points\u0019 position in CIELAB space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "G\\u03a4",
+        "meaning": "Tonal values at the grid points.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "G\\u03a4 Tonal values at the grid points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B[x, z]",
+        "meaning": "B with tonal value at position x \\u2208 GLAB replaced by z \\u2208 .",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "B[x, z] B with tonal value at position x \\u2208GLAB replaced by z \\u2208 .",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "B*",
+        "meaning": "Optimized Transform.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "B* Optimized Transform.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "iCID",
+        "meaning": "iCID image difference metric.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "iCID iCID image difference metric.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CIELCh",
+        "meaning": "Cylindrical coordinate representation of CIELAB with lightness L*, chroma C*, and hue h predictors.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "CIELCh Cylindrical coordinate representation of CIELAB with lightness L*, chroma C*, and hue h predictors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q, q^{-1}",
+        "meaning": "Color space transformation CIELAB 7\u2192 CIELCh, its inverse.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "q, q^{-1} Color space transformation CIELAB 7\u2192CIELCh, its inverse.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r, r^{-1}",
+        "meaning": "Hue linearized mapping CIELAB 7\u2192 CIELAB, its inverse.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "r, r^{-1} Hue linearized mapping CIELAB 7\u2192CIELAB, its inverse.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "Set of reference images.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW / SYMBOLS",
+            "quote": "R Set of reference images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "1_{P[x]_{L^{*}}}(T)",
+        "meaning": "Laplacian tonal term evaluated on the partition P[x]L* for a transformation T",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (5)",
+            "quote": "where 1P[x]L*(T) = 1 |P[x]L*| \u2211 p\u2208P[x]L* \u2016\u22072(T)(p)\u20161 dim(\u007f)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "B^{*}(x)",
+        "meaning": "Optimized transformation for a grid point x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (7)",
+            "quote": "B*(x) = argmin M(B, x)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M(B,x)",
+        "meaning": "Combined metric including the iCID color term and the weighted Laplacian tonal term",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (6)",
+            "quote": "M(B, x) = MiCID(B, x) + wM1(B, x)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{1}(B,x)",
+        "meaning": "Tonal value space metric",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (4)",
+            "quote": "M1(B, x) = 1 |L(x)| \u2211 L*\u2208L(x) 1P[x]L*(B(LABL*))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{\\mathrm{iCID}}(B,x)",
+        "meaning": "iCID based metric for a grid point position x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (3)",
+            "quote": "MiCID(B, x) = \u2211 L*\u2208L(x) iCIDP[x]L*(p(B(LABL*)), RL*) |L(x)|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\nabla^{2}(T)(p)",
+        "meaning": "Second partial derivative of T evaluated at p",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Equation (5)",
+            "quote": "with dim(\u007f) being the dimension of \u007f and \u22072(T)(p) being the second partial derivative of T evaluated at p.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "Weight for the Laplacian tonal term",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Section IV-A",
+            "quote": "with the weight w chosen such that the the Laplace term does not dominate the iCID term",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "Grid point position",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "Section III",
+            "quote": "We denote by GLAB \u2282LAB the grid point positions of the B2A-CLUT",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "B^{*}=\\operatorname{arg\\,min}_{B}\\n\\sum_{L^{*}}\\mathrm{iCID}(p(B(\\mathrm{LAB}_{L^{*}})),\\mathrm{LAB}_{L^{*}})",
+        "role": "estimator",
+        "variables": [
+          "B^{*}",
+          "B",
+          "L^{*}",
+          "iCID",
+          "p",
+          "LAB_{L^{*}}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "LAB \\text{ is a voxel grid discretizing the CIELAB color space}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "II. OVERVIEW",
+            "quote": "B*= argmin X iCID(p(B(LABL*)), LABL*) (1)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "B^{*}=\\operatorname{arg\\,min}_{B}\\n\\sum_{L^{*}}\\mathrm{iCID}(p(B(\\mathrm{LAB}_{L^{*}})),R_{L^{*}})",
+        "role": "estimator",
+        "variables": [
+          "B^{*}",
+          "B",
+          "L^{*}",
+          "iCID",
+          "p",
+          "LAB_{L^{*}}",
+          "R_{L^{*}}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "406",
+            "page_pdf": 4,
+            "locator": "III. A. Reference Generation",
+            "quote": "B*= argmin X iCID(p(B(LABL*)), RL*) (2)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "M_{\\mathrm{iCID}}(B,x)=\\n\\sum_{L^{*}\\in L(x)}\\n\\mathrm{iCID}_{P[x]_{L^{*}}}(p(B(\\mathrm{LAB}_{L^{*}})),R_{L^{*}})",
+        "role": "metric",
+        "variables": [
+          "M_{\\mathrm{iCID}}(B,x)",
+          "B",
+          "x",
+          "L(x)",
+          "iCID_{P[x]_{L^{*}}}",
+          "p",
+          "LAB_{L^{*}}",
+          "R_{L^{*}}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 6,
+            "locator": "IV. A. Metric Definition",
+            "quote": "MiCID(B, x) = X iCIDP[x]L*(p(B(LABL*)), RL*) (3)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "M_{1}(B,x)=\\frac{1}{|L(x)|}\\n\\sum_{L^{*}\\in L(x)}\\n\\frac{1}{|P[x]_{L^{*}}|}\\n\\sum_{p\\in P[x]_{L^{*}}}\\frac{\\|\\nabla^{2}(B)(p)\\|_{1}}{\\mathrm{dim}(\\u03a4)}",
+        "role": "normalization",
+        "variables": [
+          "M_{1}(B,x)",
+          "B",
+          "x",
+          "L(x)",
+          "P[x]_{L^{*}}",
+          "\\nabla^{2}(B)(p)",
+          "dim(\\u03a4)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Approximation by finite differences on transformed reference images B(LAB_{L^{*}})"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "IV. A. Metric Definition",
+            "quote": "M1(B, x) = 1 |L(x)| X 1P[x]L*(B(LABL*)) (4)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "1_{P[x]_{L^{*}}}(T)=\\frac{1}{|P[x]_{L^{*}}|}\\n\\sum_{p\\in P[x]_{L^{*}}}\\frac{\\|\\nabla^{2}(T)(p)\\|_{1}}{\\mathrm{dim}(\\u03a4)}",
+        "role": "transform",
+        "variables": [
+          "1_{P[x]_{L^{*}}}(T)",
+          "P[x]_{L^{*}}",
+          "T",
+          "\\nabla^{2}(T)(p)",
+          "dim(\\u03a4)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "dim(\\u03a4) being the dimension of the tonal space"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "IV. A. Metric Definition",
+            "quote": "1P[x]L*(T) = 1 |P[x]L*| X dim( ) p\\inP[x]L* ||\\nabla2(T)(p)||1 (5)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "M(B,x)=M_{\\mathrm{iCID}}(B,x)+w\\,M_{1}(B,x)",
+        "role": "metric",
+        "variables": [
+          "M(B,x)",
+          "M_{\\mathrm{iCID}}(B,x)",
+          "w",
+          "M_{1}(B,x)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "w chosen such that the Laplace term does not dominate the iCID term"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "IV. A. Metric Definition",
+            "quote": "M(B, x) = MiCID(B, x) + wM1(B, x) (6)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "B^{*}(x)=\\operatorname{arg\\,min}_{B}M(B,x)",
+        "role": "estimator",
+        "variables": [
+          "B^{*}(x)",
+          "B",
+          "M(B,x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "IV. A. Metric Definition",
+            "quote": "B*(x) = argmin M(B, x) (7)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "reference_generation",
+        "name": "Reference Generation",
+        "purpose": "Construct reference images that do not contain far out-of-gamut colors while representing the optimal output of the transformation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Grid Point Filtering",
+            "inputs": [
+              "GLAB",
+              "G\u007f"
+            ],
+            "outputs": [
+              "Gref"
+            ],
+            "parameters": [
+              "n=10"
+            ],
+            "preconditions": [
+              "White point is preserved"
+            ],
+            "evidence": [
+              {
+                "page_printed": "406",
+                "page_pdf": 4,
+                "locator": "Section III-A.1",
+                "quote": "These steps are repeated alternating a fixed number of times, until the desired smoothness is achieved, we chose in this case 10 times.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Reference Image Generation",
+            "inputs": [
+              "Gref"
+            ],
+            "outputs": [
+              "R"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "406",
+                "page_pdf": 4,
+                "locator": "Section III-A.2",
+                "quote": "Each reference image RL\u2217\u2208CIELABm\u00d7m of R is constructed from the filtered grid points Gref by trilinear interpolation.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "406",
+            "page_pdf": 4,
+            "locator": "Section III-A",
+            "quote": "The references R are derived such that they do not contain far out-of-gamut colors, yet they should represent the optimal output of the transformation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "iterative_optimization",
+        "name": "Iterative Optimization",
+        "purpose": "Iteratively modify the B2A CLUT to minimize the difference between desired colors and colors reproduced by the printer.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Optimize grid points",
+            "inputs": [
+              "B",
+              "GLAB",
+              "G\u007f"
+            ],
+            "outputs": [
+              "B*"
+            ],
+            "parameters": [
+              "step sizes"
+            ],
+            "preconditions": [
+              "White point fixed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "408",
+                "page_pdf": 6,
+                "locator": "Algorithm 1",
+                "quote": "Then the iterative optimization to update each grid point\u2019s tonal values B(x) \u2208G\u007f for all x \u2208GLAB of the B2A CLUT is performed by repeated execution of Algorithm 1.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "405",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "The main idea is to use the iCID metric to quantify the difference between the desired colors and the colors reproduced by the printer",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Filtering iterations (n)",
+        "value": 10,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "process",
+            "operator": "==",
+            "value": "Grid Point Filtering",
+            "free_text": "For lightness and chroma filtering"
+          }
+        ],
+        "rationale_quote": "These steps are repeated alternating a fixed number of times, until the desired smoothness is achieved, we chose in this case 10 times.",
+        "evidence": [
+          {
+            "page_printed": "406",
+            "page_pdf": 4,
+            "locator": "Section III-A.1",
+            "quote": "These steps are repeated alternating a fixed number of times, until the desired smoothness is achieved, we chose in this case 10 times.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Laplacian weight (w)",
+        "value": 0.005,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "M",
+            "free_text": "Combined metric calculation"
+          }
+        ],
+        "rationale_quote": "we chose this value empirically such that the iCID color term MiCID has a higher influence on the overall metric M than M1.",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "Section V",
+            "quote": "The weight for the Laplacian tonal term M1 in the metric was w = 0.005",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Kernel size (k)",
+        "value": 7,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "optimization",
+            "operator": "==",
+            "value": "parameters",
+            "free_text": "For iCID window and Laplacian kernel"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "Section V",
+            "quote": "For the parameters of the optimization we use a kernel size of k = 7 for both the iCID window and Laplacian kernel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Reference image size (m)",
+        "value": 256,
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "reference_generation",
+            "operator": "==",
+            "value": "image_size",
+            "free_text": "For reference images"
+          }
+        ],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "Section V",
+            "quote": "The image size m for the reference images is 256 pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "shall_not",
+        "text_quote": "One important constraint for this optimization is that the white point w \u2208GLAB must not be changed.",
+        "applies_when": [
+          {
+            "variable": "optimization",
+            "operator": "==",
+            "value": "white_point",
+            "free_text": "During optimization of the transformation B"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Section IV",
+            "quote": "One important constraint for this optimization is that the white point w \u2208GLAB must not be changed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "CIEDE2000 color difference",
+        "comparator": ">",
+        "threshold": 2.0,
+        "unit": null,
+        "condition": "out-of-gamut",
+        "evidence": [
+          {
+            "page_printed": "406",
+            "page_pdf": 4,
+            "locator": "Section III-A",
+            "quote": "any color x \u2208CIELAB with a CIEDE2000 color difference of 1E00(x, p(B(x)) > 2.0 is considered out-of-gamut.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Average iCID metric",
+        "value": "0.0150 to 0.0067",
+        "unit": null,
+        "condition": "Mimaki 3DUJ-553 3D printer, all colors, after 16 iterations",
+        "dataset_ref": "Mimaki 3DUJ-553",
+        "baseline": "Initial profile",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "410",
+            "page_pdf": 8,
+            "locator": "Section V-A.1",
+            "quote": "The left graph in Fig. 8 shows that the average metric for all colors is significantly reduced from 0.0150 to about 0.0067 after only 16 iterations",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Average CIEDE2000 color difference",
+        "value": "1.35 to 1.04",
+        "unit": null,
+        "condition": "Mimaki 3DUJ-553 3D printer",
+        "dataset_ref": "Mimaki 3DUJ-553",
+        "baseline": "Initial profile",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "411",
+            "page_pdf": 9,
+            "locator": "Section V-A.3",
+            "quote": "the overall average drops from 1.35 to around 1.04 and remains at this level for the remaining iterations.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Optimization iteration time",
+        "value": 80,
+        "unit": "seconds",
+        "condition": "Color-only optimization",
+        "dataset_ref": "Mimaki 3DUJ-553",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "411",
+            "page_pdf": 9,
+            "locator": "Section V-A.4",
+            "quote": "Each optimization iteration takes about 80 seconds",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Optimization iteration time",
+        "value": 114,
+        "unit": "seconds",
+        "condition": "Color and translucency optimization",
+        "dataset_ref": "Stratasys J750",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "412",
+            "page_pdf": 10,
+            "locator": "Section V-B",
+            "quote": "Computing a single iteration step required on average 114 seconds",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proprietary software",
+        "method_b": "iCID optimized profile",
+        "metric": "iCID metric",
+        "outcome": "The metric is generally smaller for the iCID optimized profile.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "412",
+            "page_pdf": 10,
+            "locator": "Section V-B",
+            "quote": "As apparent from the graph in the lower left, that shows the difference between both results, the metric is generally smaller for the iCID optimized profile.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The iCID metric is evaluated on a*-b*-planes with constant L*, i.e. pixels in W might be outside P[x] only w.r.t. their a*-b*-coordinates but never with their L*-coordinates.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "407",
+            "page_pdf": 5,
+            "locator": "Section III-B",
+            "quote": "Note that the iCID metric is evaluated on a*-b*-planes with constant L*, i.e. pixels in W might be outside P[x] only w.r.t. their a*-b*-coordinates but never with their L*-coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The weight w is chosen such that the Laplace term does not dominate the iCID term which is limited to [0, 1].",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "Section IV-A",
+            "quote": "with the weight w chosen such that the the Laplace term does not dominate the iCID term which is limited to [0, 1].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "White point",
+        "behavior": "The profile\u2019s white point is preserved by keeping it fixed.",
+        "evidence": [
+          {
+            "page_printed": "406",
+            "page_pdf": 4,
+            "locator": "Section III-A.1",
+            "quote": "The profile\u2019s white point is preserved by keeping it fixed at p(B(xwp)), xwp = (100, 0, 0) \u2208LAB.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Creating the backwards transform B of a color profile from scratch",
+        "effect": "It is not possible to create the backwards transform B of a color profile from scratch just using a forward model.",
+        "detection_signal": null,
+        "mitigation": "It is necessary to have already a reasonable starting point for the B2A CLUT to compute the references of the optimization.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "413",
+            "page_pdf": 11,
+            "locator": "Section VI-A",
+            "quote": "It is not possible to create the backwards transform B of a color profile from scratch just using a forward model, it is necessary to have already a reasonable starting point",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Initial profiles backward model\u2019s gamut mapping contains lightness inversion artifacts",
+        "effect": "The references will also encode this, and the optimization will also produce a backward model with the same lightness inversion.",
+        "detection_signal": null,
+        "mitigation": "Adjusting the references, either by clipping the L* value to the darkest color of the gray axis or by using the ideal L* values in some regions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "413",
+            "page_pdf": 11,
+            "locator": "Section VI-A",
+            "quote": "If the initial profiles backward model\u2019s gamut mapping contains lightness inversion artifacts the references will also encode this, we can see this for the Mimaki profile",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Forward model is not smooth",
+        "effect": "The optimization can produce smooth output in the color space that might not be smooth in the tonal space and lead to artifacts.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "413",
+            "page_pdf": 11,
+            "locator": "Section VI-A",
+            "quote": "If the forward model is not smooth the optimization can produce smooth output in the color space that might not be smooth in the tonal space",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Smoothing the CLUT minimizes artifacts but comes at the expense of reducing color accuracy.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "403",
+            "page_pdf": 1,
+            "locator": "I. INTRODUCTION",
+            "quote": "Smoothing the CLUT minimizes such artifacts but comes at the expense of reducing color accuracy.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The optimization can get stuck in local minima.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "408",
+            "page_pdf": 6,
+            "locator": "Section IV-B",
+            "quote": "Results using a fixed step size of 1 for variation of B(x) have shown that the optimization can get stuck in local minima.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  }
+}

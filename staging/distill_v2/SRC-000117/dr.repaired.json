@@ -1,0 +1,871 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000117",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "The original ISO 12233 e-SFR method was restricted to near-vertical and near-horizontal edges and assumed straight, undistorted edges, which limits its application in practical scenarios where distortion occurs.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Updated ISO 12233",
+          "quote": "The original e-SFR method was aimed at, and restricted to, evaluating near-vertical and near-horizontal edge features.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Advanced Edge-Fitting",
+          "quote": "Straight edges were required in the test object and assumed in the captured test images. However, in several practical applications, the image edge-feature will be subject to distortion.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The proposed updates to the ISO 12233 standard, including polynomial edge fitting, angle-based corrections, and non-uniformity compensation, will improve the accuracy and robustness of the e-SFR measurement method.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Updated ISO 12233",
+          "quote": "We now describe these and other changes, addressing improved accuracy, robustness, and additional measures.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "e-SFR measurement method",
+      "ISO 12233 4th edition updates",
+      "polynomial edge fitting",
+      "edge-angle correction",
+      "non-uniformity compensation",
+      "acutance computation",
+      "window function selection"
+    ],
+    "scope_out": [
+      "sinewave (s-SFR) resolution evaluation",
+      "visual resolution evaluation"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Nikon D7500",
+          "details": "Camera used for e-SFR evaluation with an ISO setting of 10,000.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Window Carpentry",
+              "quote": "As a second example, consider the results for a Nikon D7500 camera with an ISO setting of 10,000, for a 5-degree edge",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "New preferred test chart",
+          "details": "Test chart documented in the new 4th edition of ISO 12233.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Advanced Edge-Fitting",
+              "quote": "The test chart used here is the new preferred test chart for measuring e-SFR, documented in the new 4th edition of ISO 12233.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "e-SFR (edge-based Spatial Frequency Response)",
+          "details": "Method for camera resolution evaluation.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "The edge-based Spatial Frequency Response (e-SFR) method is well established and has been included in the ISO 12233 standard",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simulated edge-image arrays",
+          "details": "Computed edges with known edge profile (SFR) and added stochastic noise.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Window Carpentry",
+              "quote": "To evaluate the influence in the presence of noise, edge-image arrays were computed, following the method described in Ref. 16.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Matlab code",
+          "details": "Code for e-SFR analysis available from the ISO.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Conclusions",
+              "quote": "Matlab code for e-SFR analysis is available from the ISO, and directly at http://burnsdigitalimaging.com/iso12233-sfrmat5/",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "edge-based Spatial Frequency Response (e-SFR)",
+        "definition_quote": "The edge-based Spatial Frequency Response (e-SFR) method is well established and has been included in the ISO 12233 standard since the first version in 2000.",
+        "scope": "camera resolution evaluation",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The edge-based Spatial Frequency Response (e-SFR) method is well established and has been included in the ISO 12233 standard since the first version in 2000.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Edge Spread Function (ESF)",
+        "definition_quote": "This edge profile is interpreted as the Edge Spread Function (ESF).",
+        "scope": "e-SFR analysis",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "e-SFR Method",
+            "quote": "This edge profile is interpreted as the Edge Spread Function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "acutance",
+        "definition_quote": "This is a well-established measure, intended to be an indication of the image sharpness that an imaging system can deliver.",
+        "scope": "image sharpness measure",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Acutance",
+            "quote": "This is a well-established measure, intended to be an indication of the image sharpness that an imaging system can deliver.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "u",
+        "meaning": "spatial frequency",
+        "dimension": "frequency",
+        "unit": "cy/pixel",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where u and \u03b4 are the spatial frequency and data sampling interval, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b4",
+        "meaning": "data sampling interval",
+        "dimension": "length",
+        "unit": "pixel",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "where u and \u03b4 are the spatial frequency and data sampling interval, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b1",
+        "meaning": "Tukey window shape parameter",
+        "dimension": "dimensionless",
+        "unit": null,
+        "convention": "[0-1]",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Window Carpentry",
+            "quote": "Here we investigate the use of the parameter, \u03b1 [0-1] illustrated in Fig. 6.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "y_n = 0.5(x_{n+1} - x_{n-1})",
+        "role": "estimator",
+        "variables": [
+          "y_n",
+          "x_n"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "three-point digital filter",
+          "central difference"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation 1",
+            "quote": "y_n= 0.5(x_{n+1} -x_{n-1}).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "T_{diff}(u) = \\frac{2\\pi\\delta u}{\\sin(2\\pi\\delta u)}",
+        "role": "normalization",
+        "variables": [
+          "T_{diff}",
+          "u",
+          "\\delta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "T_{diff}(u) = 2\\pi\\delta u / \\sin(2\\pi\\delta u)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "ESF_{corr}(x) = ESF(x/\\cos \\theta)",
+        "role": "transform",
+        "variables": [
+          "ESF_{corr}",
+          "x",
+          "\\theta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "ESF_{corr}(x) = ESF(x/\\cos \\theta).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "\\delta_{corr} = \\delta \\cos \\theta",
+        "role": "transform",
+        "variables": [
+          "\\delta_{corr}",
+          "\\delta",
+          "\\theta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 4",
+            "quote": "\\delta_{corr}= \\delta \\cos \\theta.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "SFR_{corr}(u) = SFR(u \\cos \\theta)",
+        "role": "transform",
+        "variables": [
+          "SFR_{corr}",
+          "u",
+          "\\theta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 5",
+            "quote": "SFR_{corr}(u) = SFR(u \\cos \\theta).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "x = a_0 + a_1y + a_2y^2 + a_3y^3 \\dots",
+        "role": "model",
+        "variables": [
+          "x",
+          "y",
+          "a_0",
+          "a_1",
+          "a_2",
+          "a_3"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "polynomial model for edge location"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 6",
+            "quote": "x= a_0 + a_1y+ a_2y^2 + a_3y^3 \\dots",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "e-SFR_analysis",
+        "name": "e-SFR analysis",
+        "purpose": "To compute the edge-spatial frequency response (e-SFR) of a system.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Acquire edge image",
+            "inputs": [
+              "image data"
+            ],
+            "outputs": [
+              "edge-feature array"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "Figure 1",
+                "quote": "Acquire edge",
+                "quote_kind": "caption"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute edge profile",
+            "inputs": [
+              "edge-feature array"
+            ],
+            "outputs": [
+              "edge profile vector"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "section e-SFR Method",
+                "quote": "This involves detection of location and slope of the edge, and projection of the image pixel values along the edge to form the edge profile vector.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compute derivative",
+            "inputs": [
+              "edge profile vector"
+            ],
+            "outputs": [
+              "line-spread function vector"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "section e-SFR Method",
+                "quote": "This edge profile is used to compute an equivalent line-spread function via a derivative operation",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply window function",
+            "inputs": [
+              "line-spread function vector"
+            ],
+            "outputs": [
+              "windowed array"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "section e-SFR Method",
+                "quote": "A window function is then applied to this vector. This has the effect of smoothing the resulting e-SFR.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Compute Discrete Fourier Transform",
+            "inputs": [
+              "windowed array"
+            ],
+            "outputs": [
+              "e-SFR"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "section e-SFR Method",
+                "quote": "The final operation is the computing of the Discrete Fourier Transform (DFT) of this windowed array.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Figure 1",
+            "quote": "Major steps for e-SFR analysis",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "procedure_id": "non_uniformity_correction",
+        "name": "Non-uniformity correction",
+        "purpose": "To mitigate the confounding effect of optical vignetting and other types of non-uniform illumination.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Fit light region of edge profile",
+            "inputs": [
+              "edge profile"
+            ],
+            "outputs": [
+              "polynomial function"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "section Uniformity Correction",
+                "quote": "Their method fits the light region of the computed edge profile with a polynomial (usually linear) function and subtracts this function.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section Uniformity Correction",
+            "quote": "Koren and Koren17 suggest an approximate correction.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Edge profile binning interval",
+        "value": 0.25,
+        "unit": "pixel",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "edge profile generation",
+            "operator": "==",
+            "value": "super-sampled",
+            "free_text": "When the image data are accumulated at locations, i.e., sampled, at intervals of 0.25 pixel"
+          }
+        ],
+        "rationale_quote": "When the image data are accumulated at locations, i.e., sampled, at intervals of 0.25 pixel, this also defines the spatial frequency values for the resultant e-SFR.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section SFR Correction for Edge Angle",
+            "quote": "When the image data are accumulated at locations, i.e., sampled, at intervals of 0.25 pixel, this also defines the spatial frequency values for the resultant e-SFR.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Polynomial order for edge fitting",
+        "value": 5,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "edge fitting",
+            "operator": "==",
+            "value": "standard",
+            "free_text": "For the new 4th edition of ISO 12233 the use of a 5th order polynomial is recommended"
+          }
+        ],
+        "rationale_quote": "For the new 4th edition of ISO 12233 the use of a 5th order polynomial is recommended, with lower-order fitting being acceptable, but noted when reporting e-SFR results.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section Advanced Edge-Fitting",
+            "quote": "For the new 4th edition of ISO 12233 the use of a 5th order polynomial is recommended, with lower-order fitting being acceptable, but noted when reporting e-SFR results.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tukey window shape parameter alpha",
+        "value": 1.0,
+        "unit": null,
+        "range": "0-1",
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "window selection",
+            "operator": "==",
+            "value": "Tukey window",
+            "free_text": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard."
+          }
+        ],
+        "rationale_quote": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard. This is a special case of the Tukey window, called a Hann window.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section Window Carpentry",
+            "quote": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Tukey window shape parameter alpha",
+        "value": 1.0,
+        "unit": null,
+        "condition": "selected for the updated standard",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Hamming window",
+        "method_b": "Tukey window",
+        "metric": "e-SFR smoothing",
+        "outcome": "The choice of window function was found to have little effect on the resulting e-SFR.",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "The choice of window function was found to have little effect on the resulting e-SFR.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The edge profile is interpreted as the Edge Spread Function (ESF).",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "e-SFR Method",
+            "quote": "This edge profile is interpreted as the Edge Spread Function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Straight edges were required in the test object and assumed in the captured test images.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "Straight edges were required in the test object and assumed in the captured test images.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Original e-SFR method",
+        "effect": "Restricted to evaluating near-vertical and near-horizontal edge features.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Updated ISO 12233",
+            "quote": "The original e-SFR method was aimed at, and restricted to, evaluating near-vertical and near-horizontal edge features.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Curved edges due to distortion",
+        "effect": "Reduction in the e-SFR due to an effective widening of the estimated edge profile.",
+        "detection_signal": null,
+        "mitigation": "Reducing the size (height for a vertical edge) of the analysis region of interest (ROI).",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "This causes a reduction in the e-SFR due to an effective widening of the estimated edge profile.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "In some cases, this situation can be mitigated by reducing the size (height for a vertical edge) of the analysis region of interest (ROI).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Reducing ROI size to mitigate distortion",
+        "effect": "Increased variation error due to image noise since fewer data are being accumulated (averaged) along the edge.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "However, this can lead to increased variation error due to image noise since fewer data are being accumulated (averaged) along the edge.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Higher-order edge fitting",
+        "effect": "Image noise can introduce error in the form of over-fitting.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "One concern with higher-order edge fitting was that image noise can introduce error in the form of over-fitting.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Non-uniform illumination",
+        "effect": "Can increase the computed e-SFR by effectively sharpening the edge, or reduce the e-SFR if the fall-off appears to reduce the edge contrast.",
+        "detection_signal": null,
+        "mitigation": "Uniformity correction",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Uniformity Correction",
+            "quote": "non-uniform illumination from a lens can increase the computed e-SFR by effectively sharpening the edge, if light fall-off is away from the edge.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "recommendation",
+        "statement": "For the new 4th edition of ISO 12233 the use of a 5th order polynomial is recommended.",
+        "conditions": [
+          {
+            "variable": "ISO 12233 edition",
+            "operator": "==",
+            "value": "4th",
+            "free_text": "For the new 4th edition of ISO 12233"
+          }
+        ],
+        "payload": {
+          "value": 5,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Advanced Edge-Fitting",
+            "quote": "For the new 4th edition of ISO 12233 the use of a 5th order polynomial is recommended",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "polynomial_order == 5"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "procedure_hint",
+        "statement": "A value of alpha = 1.0 was selected for the updated standard.",
+        "conditions": [
+          {
+            "variable": "Tukey window parameter alpha",
+            "operator": "==",
+            "value": 1.0,
+            "free_text": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard."
+          }
+        ],
+        "payload": {
+          "value": 1.0,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Window Carpentry",
+            "quote": "Following these and other results, a value of \ud835\udefc\ud835\udefc= 1.0 was selected for the updated standard.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "tukey_alpha == 1.0"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The choice of window function was found to have little effect on the resulting e-SFR.",
+        "conditions": [],
+        "payload": {
+          "value": "little effect",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Window Carpentry",
+            "quote": "The choice of window function was found to have little effect on the resulting e-SFR.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  }
+}

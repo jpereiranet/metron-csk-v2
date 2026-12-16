@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
 from collections.abc import Sequence
 
 import psycopg
 from dotenv import load_dotenv
+
+from metron_csk.api.auth import hash_password
 
 
 def provision_user_and_client(
@@ -20,6 +23,7 @@ def provision_user_and_client(
     client_description: str,
     visibilities: Sequence[str],
     modules: Sequence[str],
+    password: str | None = None,
 ) -> None:
     """Upsert user, client, and product_module entitlements in ``csk_gov``."""
     with psycopg.connect(dsn) as conn, conn.transaction(), conn.cursor() as cur:
@@ -34,6 +38,11 @@ def provision_user_and_client(
             """,
             (subject, display_name, role),
         )
+        if password:
+            cur.execute(
+                "UPDATE csk_gov.users SET password_hash = %s WHERE subject = %s",
+                (hash_password(password), subject),
+            )
         cur.execute(
             """
             INSERT INTO csk_gov.clients (client_id, description, allowed_visibility, active)
@@ -70,7 +79,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--modules", default="core_science,pro_calibration,heritage_compliance_kaas,imageqa_pro"
     )
+    parser.add_argument(
+        "--set-password", action="store_true", help="Prompt for the user's login password"
+    )
     args = parser.parse_args(argv)
+    password: str | None = None
+    if args.set_password:
+        password = getpass.getpass("Password: ")
+        if len(password) < 10 or password != getpass.getpass("Repeat: "):
+            raise SystemExit("Passwords must match and have at least 10 characters")
 
     dsn = os.environ.get("DATABASE_URL", "").strip()
     if not dsn:
@@ -86,6 +103,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         client_description=args.client_description,
         visibilities=vis,
         modules=mods,
+        password=password,
     )
     print(f"Provisioned user={args.subject!r} client={args.client_id!r} modules={mods}")
     return 0

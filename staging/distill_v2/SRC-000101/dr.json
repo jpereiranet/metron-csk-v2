@@ -1,0 +1,988 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000101",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "benchmark"
+    ],
+    "problem": {
+      "statement": "Existing CFA demosaicking methods often fail to perform satisfactorily around sharp edges and fine details, and there is a lack of effective image measures to quantify the performance of these methods.",
+      "evidence": [
+        {
+          "page_printed": "1194",
+          "page_pdf": 1,
+          "locator": "Section I. INTRODUCTION",
+          "quote": "However, these methods normally do not perform satisfactorily around sharp edges and fine details, where the assumed spectral correlation does not necessarily hold.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1200",
+          "page_pdf": 7,
+          "locator": "Section IV. IMAGE MEASURES FOR DEMOSAICKING PERFORMANCE",
+          "quote": "While a large number of demosaicking methods have been proposed in the literature, there is, however, a lack of image measures which can effectively quantify the performance of these methods.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A hybrid demosaicking method consisting of an interpolation step exploiting spatial/spectral correlations and a post-processing step using adaptive median filtering can produce high-quality images, and performance can be better quantified using measures that evaluate edge and smooth regions separately and account for the zipper effect.",
+      "evidence": [
+        {
+          "page_printed": "1194",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The proposed demosaicking method consists of two successive steps: an interpolation step that estimates missing color values by exploiting spatial and spectral correlations among neighboring pixels, and a post-processing step",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1200",
+          "page_pdf": 7,
+          "locator": "Section IV. IMAGE MEASURES FOR DEMOSAICKING PERFORMANCE",
+          "quote": "Therefore, we propose to quantify the performance of a demosaicking method from two aspects: 1) to measure the image fidelity of its demosaicked results and 2) to measure the amount of artifacts",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Bayer CFA pattern",
+      "Single-sensor digital cameras"
+    ],
+    "scope_out": [
+      "Other CFA patterns (limited discussion)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Single-chip CCD or CMOS sensor",
+          "details": "Digital camera sensor covered with a color filter array.",
+          "evidence": [
+            {
+              "page_printed": "1194",
+              "page_pdf": 1,
+              "locator": "Section I. INTRODUCTION",
+              "quote": "most digital cameras acquire imagery using a single-chip CCD (Charge Coupled Device) or CMOS (Complementary Metal Oxide Semiconductor) sensor whose surface is covered with a color filter array (CFA).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Test Set I",
+          "details": "Includes Barbara, Bike, Lighthouse, Window, Sails, Brickhouse, and Starburst.",
+          "evidence": [
+            {
+              "page_printed": "1205",
+              "page_pdf": 12,
+              "locator": "Section V. EXPERIMENTAL RESULTS",
+              "quote": "Test Set I includes two standard test images (Barbara and Bike), four natural images from Kodak PhotoCD (Lighthouse, Window, Sails, and Brickhouse), and one synthetic images (Starburst).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Test Set II",
+          "details": "Down-sampled versions of Lighthouse, Window, and Sails (SmallLighthouse, SmallWindow, SmallSails).",
+          "evidence": [
+            {
+              "page_printed": "1206",
+              "page_pdf": 13,
+              "locator": "Section V. EXPERIMENTAL RESULTS",
+              "quote": "Test Set II comprises the down-sampled versions of the Lighthouse, Window, and Sails test images, which are used by Kimmel in [13] and will be referred to hereafter as the SmallLighthouse, SmallWindow, and SmallSails images.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "PSNR",
+          "details": "Peak signal-to-noise ratio computed for edge and smooth regions separately.",
+          "evidence": [
+            {
+              "page_printed": "1201",
+              "page_pdf": 8,
+              "locator": "Section IV-A. Measures for Image Fidelity",
+              "quote": "To evaluate the fidelity of demosaicked images of different methods, we compute the PSNR and CIELAB for edge and smooth regions separately.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CIELAB",
+          "details": "Color difference measure computed for edge and smooth regions separately.",
+          "evidence": [
+            {
+              "page_printed": "1201",
+              "page_pdf": 8,
+              "locator": "Section IV-A. Measures for Image Fidelity",
+              "quote": "The CIELAB, which measures the Euclidean distance between the original and the reconstructed images in CIELAB color space",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Zipper effect measure",
+          "details": "Percentage of pixels for which the change in color difference exceeds a threshold.",
+          "evidence": [
+            {
+              "page_printed": "1203",
+              "page_pdf": 10,
+              "locator": "Section IV-B. Measure for Zipper Effect",
+              "quote": "The proposed measure that quantifies the zipper effect residing in a demosaicked image is the percentage of pixels for which",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "MATLAB 6.5",
+          "details": "Used for edge detection and dilation functions.",
+          "evidence": [
+            {
+              "page_printed": "1202",
+              "page_pdf": 9,
+              "locator": "Section IV-A. Measures for Image Fidelity",
+              "quote": "Note that in our implementation, we have used the edge detection function (with the Sobel method and the default threshold) and the dilation function from MATLAB 6.5 [26].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "CFA demosaicking",
+        "definition_quote": "an interpolation process, commonly referred to as CFA demosaicking, is required to estimate the other two missing color values at each pixel.",
+        "scope": "digital camera image reconstruction",
+        "evidence": [
+          {
+            "page_printed": "1194",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "an interpolation process, commonly referred to as CFA demosaicking, is required to estimate the other two missing color values at each pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "zipper effect",
+        "definition_quote": "The zipper effect refers to abrupt or unnatural changes of color differences between neighboring pixels, manifesting as an \u201con-off\u201d pattern.",
+        "scope": "demosaicking artifacts",
+        "evidence": [
+          {
+            "page_printed": "1198",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "The zipper effect refers to abrupt or unnatural changes of color differences between neighboring pixels, manifesting as an \u201con-off\u201d pattern.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "false colors",
+        "definition_quote": "False colors are those artifacts corresponding to noticeable color errors as compared to the original, nonmosaicked image.",
+        "scope": "demosaicking artifacts",
+        "evidence": [
+          {
+            "page_printed": "1198",
+            "page_pdf": 5,
+            "locator": "Section III",
+            "quote": "False colors are those artifacts corresponding to noticeable color errors as compared to the original, nonmosaicked image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "spectral correlation",
+        "definition_quote": "The spectral correlation refers to the assumption that the differences between the green and red/blue values within a local neighborhood are well correlated with constant offsets",
+        "scope": "interpolation",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "The spectral correlation refers to the assumption that the differences between the green and red/blue values within a local neighborhood are well correlated with constant offsets",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "PSNR",
+        "meaning": "Peak signal-to-noise ratio",
+        "dimension": "decibels",
+        "unit": "dB",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "The PSNR in decibels (dB) for a color plane of a processed image computes the mean squared difference between the processed image and its original image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "CIELAB \\Delta E_{ab}^*",
+        "meaning": "Euclidean distance between the original and the reconstructed images in CIELAB color space",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "The CIELAB, which measures the Euclidean distance between the original and the reconstructed images in CIELAB color space",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "\\hat{G}_{i,j} = \\frac{\\sum_{k=1}^{4} w_k \\tilde{G}_{i,j}^{(k)}}{\\sum_{k=1}^{4} w_k}",
+        "role": "model",
+        "variables": [
+          "\\hat{G}_{i,j}",
+          "w_k",
+          "\\tilde{G}_{i,j}^{(k)}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "spectral correlation",
+          "spatial correlation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "The missing green value is estimated by (1) where is a color-adjusted green value at pixel and is its associated weight.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "latex": "PSNR = 10 \\log_{10} \\left( \\frac{255^2}{\\frac{1}{N} \\sum_{i,j} (C_{i,j} - \\hat{C}_{i,j})^2} \\right)",
+        "role": "metric",
+        "variables": [
+          "N",
+          "C_{i,j}",
+          "\\hat{C}_{i,j}"
+        ],
+        "dimensions": "dB",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Equation (17)",
+            "quote": "The PSNR in decibels (dB) for a color plane of a processed image computes the mean squared difference between the processed image and its original image, given by (17)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "latex": "\\Delta E_{ab}^* = \\sqrt{(\\Delta L^*)^2 + (\\Delta a^*)^2 + (\\Delta b^*)^2}",
+        "role": "metric",
+        "variables": [
+          "\\Delta L^*",
+          "\\Delta a^*",
+          "\\Delta b^*"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Equation (18)",
+            "quote": "The CIELAB is given by (18)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "interpolation_step",
+        "name": "Interpolation Step",
+        "purpose": "To render a full-color image from CFA samples by progressively filling in missing color values.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Interpolate the green plane using a 7x7 window of CFA samples.",
+            "inputs": [
+              "CFA samples"
+            ],
+            "outputs": [
+              "fully populated green plane"
+            ],
+            "parameters": [
+              "7x7 window"
+            ],
+            "preconditions": [
+              "Green plane contains twice as many samples as red or blue plane"
+            ],
+            "evidence": [
+              {
+                "page_printed": "1196",
+                "page_pdf": 3,
+                "locator": "Section II-A",
+                "quote": "Fig. 3 shows a 7x7 window of CFA samples, where the indices and of each color value denote its row and column locations, respectively.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Interpolate red and blue planes using a 5x5 window.",
+            "inputs": [
+              "fully populated green plane",
+              "CFA samples"
+            ],
+            "outputs": [
+              "full-color image"
+            ],
+            "parameters": [
+              "5x5 window"
+            ],
+            "preconditions": [
+              "Green plane is fully populated"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section II-B",
+                "quote": "Referring to Fig. 5, the red value of the pixel at the center of a 5x5 window is to be estimated.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section II",
+            "quote": "The interpolation step of our proposed method fills in missing color values progressively; the green plane is the first to be fully populated",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "post_processing_step",
+        "name": "Post-processing Step",
+        "purpose": "To suppress visible demosaicking artifacts such as false colors and zipper effect.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Detect artifact-prone regions using a discrete Laplacian operator and thresholding.",
+            "inputs": [
+              "initial demosaicked image"
+            ],
+            "outputs": [
+              "binary edge map"
+            ],
+            "parameters": [
+              "threshold = 15"
+            ],
+            "preconditions": [
+              "Initial demosaicked image available"
+            ],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 7,
+                "locator": "Section III",
+                "quote": "In our implementation, we found that setting equal to 15 gives satisfactory identification of artifact-prone regions.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Apply median filtering selectively to artifact-prone regions.",
+            "inputs": [
+              "initial demosaicked image",
+              "binary edge map"
+            ],
+            "outputs": [
+              "post-processed image"
+            ],
+            "parameters": [
+              "5x5 window"
+            ],
+            "preconditions": [
+              "Artifact-prone regions identified"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section III",
+                "quote": "denotes the support of the median filter, which covers 5x5 pixels in our implementation.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section III",
+            "quote": "The proposed post-processing step is designed to suppress visible artifacts residing in the demosaicked images obtained from the interpolation step.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Green interpolation window size",
+        "value": "7x7",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "step",
+            "operator": "==",
+            "value": "green plane interpolation",
+            "free_text": "Green plane interpolation"
+          }
+        ],
+        "rationale_quote": "Fig. 3 shows a 7x7 window of CFA samples",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Section II-A",
+            "quote": "Fig. 3 shows a 7x7 window of CFA samples",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Red/Blue interpolation window size",
+        "value": "5x5",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "step",
+            "operator": "==",
+            "value": "red/blue plane interpolation",
+            "free_text": "Red and blue plane interpolation"
+          }
+        ],
+        "rationale_quote": "Referring to Fig. 5, the red value of the pixel at the center of a 5x5 window is to be estimated.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section II-B",
+            "quote": "Referring to Fig. 5, the red value of the pixel at the center of a 5x5 window is to be estimated.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Median filter window size",
+        "value": "5x5",
+        "unit": "pixels",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "step",
+            "operator": "==",
+            "value": "post-processing",
+            "free_text": "Post-processing step"
+          }
+        ],
+        "rationale_quote": "denotes the support of the median filter, which covers 5x5 pixels in our implementation.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section III",
+            "quote": "denotes the support of the median filter, which covers 5x5 pixels in our implementation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Artifact detection threshold",
+        "value": 15,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "step",
+            "operator": "==",
+            "value": "artifact detection",
+            "free_text": "Artifact detection"
+          }
+        ],
+        "rationale_quote": "In our implementation, we found that setting equal to 15 gives satisfactory identification of artifact-prone regions.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 7,
+            "locator": "Section III",
+            "quote": "In our implementation, we found that setting equal to 15 gives satisfactory identification of artifact-prone regions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Visible color difference threshold",
+        "value": 2.3,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "CIELAB Delta E",
+            "free_text": "CIELAB Delta E evaluation"
+          }
+        ],
+        "rationale_quote": "According to [25], the greater than 2.3 indicates the color difference is visible.",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "According to [25], the greater than 2.3 indicates the color difference is visible.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "CIELAB Delta E",
+        "comparator": ">",
+        "threshold": 2.3,
+        "unit": null,
+        "condition": "Visible color difference",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "According to [25], the greater than 2.3 indicates the color difference is visible.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "CIELAB Delta E",
+        "comparator": ">",
+        "threshold": 10,
+        "unit": null,
+        "condition": "Color comparison not worthwhile",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "When the is greater than 10, the reconstructed image is so different from the original that color comparison is not worthwhile.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "PSNR",
+        "value": 29.58,
+        "unit": "dB",
+        "condition": "Global, left-hand image in Fig. 10",
+        "dataset_ref": "Fig. 10",
+        "baseline": "nonmosaicked original",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "text",
+            "quote": "29.58 dB (PSNR) and 2.48 \u0394E for the left-hand image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E",
+        "value": 2.48,
+        "unit": null,
+        "condition": "Global, left-hand image in Fig. 10",
+        "dataset_ref": "Fig. 10",
+        "baseline": "nonmosaicked original",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "text",
+            "quote": "29.58 dB (PSNR) and 2.48 \u0394E for the left-hand image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 30.32,
+        "unit": "dB",
+        "condition": "Global, right-hand image in Fig. 10",
+        "dataset_ref": "Fig. 10",
+        "baseline": "nonmosaicked original",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "text",
+            "quote": "30.32 dB (PSNR) and 2.78 \u0394E for the right-hand image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "\u0394E",
+        "value": 2.78,
+        "unit": null,
+        "condition": "Global, right-hand image in Fig. 10",
+        "dataset_ref": "Fig. 10",
+        "baseline": "nonmosaicked original",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "text",
+            "quote": "30.32 dB (PSNR) and 2.78 \u0394E for the right-hand image",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Zipper Effect",
+        "value": 11.22,
+        "unit": "%",
+        "condition": "Threshold-based variable gradient demosaicking method",
+        "dataset_ref": "Fig. 13",
+        "baseline": "nonmosaicked original",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1203",
+            "page_pdf": 10,
+            "locator": "text",
+            "quote": "only 11.22% pixels suffer from the zipper effect",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed post-processing step",
+        "method_b": "Freeman's method",
+        "metric": "Visual quality",
+        "outcome": "Proposed method performs noticeably better",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1200",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "It is clear that our proposed post-processing step can perform noticeably better than Freeman\u2019s method.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed method",
+        "method_b": "Gunturk's method",
+        "metric": "Zipper effect",
+        "outcome": "Gunturk's method results in more severe zipper effect",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1209",
+            "page_pdf": 16,
+            "locator": "text",
+            "quote": "it results in more severe zipper effect along sharp edges, which can be seen around the fruits in the Bike image",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The differences between the green and red/blue values within a local neighborhood are well correlated with constant offsets.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "The spectral correlation refers to the assumption that the differences between the green and red/blue values within a local neighborhood are well correlated with constant offsets",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The rate of change of neighboring pixel values along an interpolation direction is a constant.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "we further assume that the rate of change of neighboring pixel values along an interpolation direction is also a constant.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The higher the spatial correlation among pixels along an interpolation direction, the more accurate the estimate of a missing color value can be obtained from that direction.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "1196",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "Intuitively, the higher the spatial correlation among pixels along an interpolation direction, the more accurate the estimate of a missing color value can be obtained from that direction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "When noise is independent in different vector components, vector-based median filtering cannot outperform component-wise median filtering in suppressing noise.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1198",
+            "page_pdf": 6,
+            "locator": "Section III",
+            "quote": "It has been shown in [19] that when the noise is independent in different vector components, the vector-based median filtering cannot outperform the component-wise median filtering in suppressing noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Presence of sharp edges and fine details",
+        "effect": "Spectral correlation assumption fails, leading to unsatisfactory performance.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1194",
+            "page_pdf": 1,
+            "locator": "Section I",
+            "quote": "these methods normally do not perform satisfactorily around sharp edges and fine details, where the assumed spectral correlation does not necessarily hold.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Indiscriminate application of median filtering",
+        "effect": "De-saturation of color in demosaicked images.",
+        "detection_signal": null,
+        "mitigation": "Selectively apply post-processing to artifact-prone regions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1200",
+            "page_pdf": 7,
+            "locator": "Section III",
+            "quote": "the proposed post-processing method, like many other median filtering schemes, may de-saturate the color of demosaicked images if applied indiscriminately.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "CIELAB Delta E > 10",
+        "effect": "Reconstructed image is so different from the original that color comparison is not worthwhile.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "When the is greater than 10, the reconstructed image is so different from the original that color comparison is not worthwhile.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Kimmel's method (second step)",
+        "effect": "Oversmooths fine image details.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1207",
+            "page_pdf": 14,
+            "locator": "Section V-A",
+            "quote": "Moreover, the second step of Kimmel\u2019s method oversmooths fine image details, such as the lighthouse\u2019s texture",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "procedure_hint",
+        "statement": "The green plane is the first to be fully populated in the interpolation process.",
+        "conditions": [
+          {
+            "variable": "interpolation_step",
+            "operator": "==",
+            "value": "start",
+            "free_text": "At the start of the interpolation step"
+          }
+        ],
+        "payload": {
+          "value": "green plane",
+          "unit": null,
+          "comparator": "first"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1195",
+            "page_pdf": 2,
+            "locator": "Section II",
+            "quote": "the green plane is the first to be fully populated, and then it is used to assist the red and blue plane interpolation.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "is_first_populated(green_plane)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "threshold",
+        "statement": "A CIELAB Delta E value greater than 2.3 indicates a visible color difference.",
+        "conditions": [
+          {
+            "variable": "CIELAB_Delta_E",
+            "operator": ">",
+            "value": 2.3,
+            "free_text": "CIELAB Delta E value"
+          }
+        ],
+        "payload": {
+          "value": 2.3,
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "cited_work",
+        "origin": "cited_from_other_work",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "According to [25], the greater than 2.3 indicates the color difference is visible.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "is_visible(color_difference) if Delta_E > 2.3"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "limitation",
+        "statement": "PSNR computed in RGB color space does not equate with human perception of color difference.",
+        "conditions": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "PSNR",
+            "free_text": "PSNR in RGB color space"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "!="
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1201",
+            "page_pdf": 8,
+            "locator": "Section IV-A",
+            "quote": "Note that the PSNR computed in RGB color space does not equate with human perception of color difference.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "PSNR_RGB != human_perception"
+      }
+    ]
+  }
+}

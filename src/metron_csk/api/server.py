@@ -53,6 +53,7 @@ def create_app_from_env() -> FastAPI:
         secret_key=os.environ.get("METRON_CSK_AUTH_SECRET"),
         secret_keys=secret_keys,
         database_url=dsn or None,
+        channel=channel,
     )
     max_req = int(os.environ.get("METRON_CSK_RATE_LIMIT", "120"))
     limiter = RateLimiter(max_requests=max_req, window_seconds=60.0)

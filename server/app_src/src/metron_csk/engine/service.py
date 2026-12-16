@@ -864,6 +864,10 @@ class MetronEngine:
                     "channels": list(hit.channels),
                 }
             )
+        passages: list[dict[str, Any]] = []
+        if kind in (None, "passage"):
+            passages = self.backend.search_passages(rec.exposure_ctx, query, limit=min(limit, 5))
+            eids.extend(p["chunk_id"] for p in passages)
         self.backend.log_access(
             user_id=rec.user_id,
             client_id=rec.client_id,
@@ -874,8 +878,8 @@ class MetronEngine:
         )
         return self._envelope(
             rec,
-            {"query": query, "results": items},
-            text=f"Found {len(items)} entity/ies matching {query!r}.",
+            {"query": query, "results": items, "passages": passages},
+            text=f"Found {len(items)} entity/ies and {len(passages)} literature passage(s) matching {query!r}.",
         )
 
     # 13. csk_get
@@ -889,6 +893,23 @@ class MetronEngine:
     ) -> dict[str, Any]:
         rec = self.backend.get_session(session_id)
         target_lang = lang or rec.lang
+        if entity_id.startswith("DOC-"):
+            doc = self.backend.get_document(rec.exposure_ctx, entity_id)
+            if doc is None:
+                raise LookupError(f"Document {entity_id!r} not found or not accessible")
+            self.backend.log_access(
+                user_id=rec.user_id,
+                client_id=rec.client_id,
+                session_id=session_id,
+                tool_name="csk_get",
+                entity_ids=[entity_id],
+                exposure_applied="bounded",
+            )
+            return self._envelope(
+                rec,
+                {"document": doc},
+                text=f"{entity_id}: {len(doc['sections'])} section(s). {doc['citation']}".strip(),
+            )
         ent = self.backend.get_entity(rec.exposure_ctx, entity_id)
         if ent is None:
             raise LookupError(f"Entity {entity_id!r} not found or not accessible")

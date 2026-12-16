@@ -1,0 +1,1820 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000135",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Defective pixels (hot, dead, stuck) in CMOS image sensors degrade image quality and interfere with subsequent image processing or machine vision algorithms.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Images produced by CMOS sensors may contain defective pixels due to noise, manufactur- ing errors, or device malfunction, which must be detected and corrected at early processing stages",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Implementing defective pixel detection and correction using analog circuits integrated at the pixel and column levels (Smart Image Sensor) provides higher performance, lower power consumption, and increased parallelism compared to digital-only implementations.",
+      "evidence": [
+        {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Section 2",
+          "quote": "This approach greatly increases the parallelism of the implementation, though at the cost of increasing the pixel size or decreasing the area available for photodetectors.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "CMOS image sensors",
+      "Defective pixel detection and correction",
+      "Analog circuits",
+      "Pixel-level and column-level processing"
+    ],
+    "scope_out": [
+      "Multi-frame algorithms",
+      "Digital-only solutions"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "128x128-pixel imager",
+          "details": "0.35 \u00b5m CMOS process",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "To validate our approach, we designed a 128 \u00d7 128-pixel imager in a 0.35 \u00b5m CMOS process",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "0.18 \u00b5m CMOS processor",
+          "details": "Used for scalability evaluation",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 5.1",
+              "quote": "we additionally evaluated the scaleability of our circuits by porting the 0.35 \u00b5m physical design to a standard 0.18 \u00b5m CMOS processor",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Linnaeus 5 dataset",
+          "details": "Used for evaluation and parameter selection",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Section 1",
+              "quote": "Using 500 images from the Linnaeus 5 dataset [32] with randomly added defective pixels",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Incident light",
+          "details": "Converted to photocurrent",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Section 1",
+              "quote": "Image sensors are devices that convert incident light into electrical signals using photosensitive elements",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "PSNR",
+          "details": "Peak Signal to Noise Ratio",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Section 5.4",
+              "quote": "The PSNR metric compares a reference image I0 without defective pixels to an image IR which results from applying a correction algorithm to a noisy version of I0.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "IEF",
+          "details": "Image Enhancement Factor",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Section 5.4",
+              "quote": "IEF is computed as the ratio between the MSE of the noisy image and the MSE of the corrected image",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Detection performance metrics",
+          "details": "Sensitivity, Specificity, PPV, Phi coefficient",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Section 5.2",
+              "quote": "We evaluated the performance of the algorithm using four metrics: Sensitivity (Se), Speci\ufb01city (Sp), precision or Positive Predictive Value (PPV), and Phi coef\ufb01cient (\u03c6)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Linnaeus 5 dataset",
+          "details": "500 images used for evaluation",
+          "evidence": [
+            {
+              "page_printed": "13",
+              "page_pdf": 13,
+              "locator": "Section 5.3",
+              "quote": "We randomly selected 500 images with different levels of brightness, contrast, and dynamic range from the Linnaeus 5 dataset [32] to create the images used to evaluate",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Spice",
+          "details": "Used for post-layout simulation",
+          "evidence": [
+            {
+              "page_printed": "15",
+              "page_pdf": 15,
+              "locator": "Section 5.4",
+              "quote": "Then, we ran a post-layout Spice simulation of the circuits described in Section 4 to produce the output pixel values",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "defective pixels",
+        "definition_quote": "Defective pixels are grouped into three classes: hot, dead, and stuck [16].",
+        "scope": "1. Introduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "1. Introduction",
+            "quote": "Defective pixels are grouped into three classes: hot, dead, and stuck [16].",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "dead pixel",
+        "definition_quote": "Dead pixels generate a zero or near-zero value regardless of the incident light intensity.",
+        "scope": "1. Introduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "1. Introduction",
+            "quote": "Dead pixels generate a zero or near-zero value regardless of the incident light intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "hot pixel",
+        "definition_quote": "a hot pixel responds to all illumination levels with a high output value.",
+        "scope": "1. Introduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "1. Introduction",
+            "quote": "a hot pixel responds to all illumination levels with a high output value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "stuck pixel",
+        "definition_quote": "the third is used in multi-color sensors where one or more sub-pixels (e.g., red, blue, or green) are hot or dead.",
+        "scope": "1. Introduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "1. Introduction",
+            "quote": "the third is used in multi-color sensors where one or more sub-pixels (e.g., red, blue, or green) are hot or dead.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Smart Image Sensors (SIS)",
+        "definition_quote": "Smart Image Sensors (SIS) [29], which integrate image capture and processing on the same die.",
+        "scope": "2. Related Works",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "2. Related Works",
+            "quote": "Smart Image Sensors (SIS) [29], which integrate image capture and processing on the same die.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Capacitive Transimpedance Amplifier (CTIA)",
+        "definition_quote": "The circuit is based on a Capacitive Transimpedance Ampli\ufb01er (CTIA), which integrates a photodetector current and produces a voltage that represents the intensity of the incident light at the pixel during the integration time.",
+        "scope": "4. Defective Pixel Detection and Correction Circuits",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "4. Defective Pixel Detection and Correction Circuits",
+            "quote": "The circuit is based on a Capacitive Transimpedance Ampli\ufb01er (CTIA), which integrates a photodetector current and produces a voltage that represents the intensity of the incident light at the pixel during the integration time.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "fill factor",
+        "definition_quote": "fill factor of the imager (i.e., the ratio between the die area occupied by the photodetector and the area of the entire pixel circuit)",
+        "scope": "4. Defective Pixel Detection and Correction Circuits",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "4. Defective Pixel Detection and Correction Circuits",
+            "quote": "fill factor of the imager (i.e., the ratio between the die area occupied by the photodetector and the area of the entire pixel circuit)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Pest",
+        "meaning": "estimated value for P0 (estimated pixel value)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (1) and following text",
+            "quote": "where Pest is the estimated value for P0 and P1 \u2212P8 are its neighboring pixels in the 3 \u00d7 3-pixel window.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P1...P8",
+        "meaning": "neighboring pixels in the 3 \u00d7 3-pixel window",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Figure 1 and Equation (1) text",
+            "quote": "where Pest is the estimated value for P0 and P1 \u2212P8 are its neighboring pixels in the 3 \u00d7 3-pixel window.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Pavg",
+        "meaning": "average between Pest and P0 (used in threshold comparisons)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equations (1)\u2013(3) text",
+            "quote": "Pavg = Pest + P0 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Pdiff",
+        "meaning": "absolute difference between Pest and P0",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equations (1)\u2013(3)",
+            "quote": "Pdiff = |Pest \u2212P0|.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Pmax",
+        "meaning": "maximum possible value of any pixel in the image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (1) text",
+            "quote": "where Pmax is the maximum possible value of any pixel in the image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "PL",
+        "meaning": "lower limit used to mark P0 as possibly dead, PL = 0.05Pmax",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Modifications list item 2",
+            "quote": "we mark P0 as possibly dead when P0 < PL and possibly hot when P0 > PH, with PL = 0.05Pmax and PH = 0.95Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "PH",
+        "meaning": "upper limit used to mark P0 as possibly hot, PH = 0.95Pmax",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Modifications list item 2",
+            "quote": "we mark P0 as possibly dead when P0 < PL and possibly hot when P0 > PH, with PL = 0.05Pmax and PH = 0.95Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "PTL",
+        "meaning": "adjustable threshold offset introduced to compensate analog-circuit offset for dead-pixel detection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Modifications list item 5",
+            "quote": "To compensate for any offset in the analog-circuit implementation ... we introduce two adjustable thresholds, PTL and PTH.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "PTH",
+        "meaning": "adjustable threshold offset introduced to compensate analog-circuit offset for hot-pixel detection",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Modifications list item 5",
+            "quote": "To compensate for any offset in the analog-circuit implementation ... we introduce two adjustable thresholds, PTL and PTH.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P0",
+        "meaning": "pixel under test (center of 3 \u00d7 3 window)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Figure 1 caption",
+            "quote": "3 \u00d7 3-pixel window used by the defective pixel detection algorithm; P0 is the pixel under test and P1\u2013P8 are its neighbors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "VC",
+        "meaning": "output voltage at the end of Phase 1 of the CTIA (represents integrated pixel value)",
+        "dimension": "voltage",
+        "unit": "V",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (13) and following sentence",
+            "quote": "where Cint1 is the integration capacitor value, I0 is the PD0 photodetector current, and VC is the output voltage at the end of Phase 1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Cint1",
+        "meaning": "integration capacitor value in the CTIA",
+        "dimension": "capacitance",
+        "unit": "F",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (13) text",
+            "quote": "where Cint1 is the integration capacitor value, I0 is the PD0 photodetector current, and VC is the output voltage at the end of Phase 1.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I0, I2, I4, I5, I7",
+        "meaning": "photodetector currents of pixels PD0, PD2, PD4, PD5, PD7 respectively",
+        "dimension": "current",
+        "unit": "A",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (14) and preceding text",
+            "quote": "where I2, I5, I7, and I4 are the output currents of the photodetectors PD2, PD5, PD7, and PD4, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "Eq(1)",
+        "latex": "P_{est} = \\frac{1}{8}\\sum_{i=1}^{8} P_i",
+        "role": "model",
+        "variables": [
+          "Pest",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (1)",
+            "quote": "Pest = 1/8 \\sum_{i=1}^8 Pi",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(2)",
+        "latex": "P_{avg} = \\frac{P_{est} + P_0}{2}",
+        "role": "transform",
+        "variables": [
+          "Pavg",
+          "Pest",
+          "P0"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (2)",
+            "quote": "Pavg = Pest + P0 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(3)",
+        "latex": "P_{diff} = |P_{est} - P_0|",
+        "role": "transform",
+        "variables": [
+          "Pdiff",
+          "Pest",
+          "P0"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (3)",
+            "quote": "Pdiff = |Pest - P0|.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(4)",
+        "latex": "P_{diff} > P_{avg}",
+        "role": "constraint",
+        "variables": [
+          "Pdiff",
+          "Pavg"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (4)",
+            "quote": "Pdiff > Pavg",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(5)",
+        "latex": "P_{diff} > P_{max} - P_{avg}",
+        "role": "constraint",
+        "variables": [
+          "Pdiff",
+          "Pmax",
+          "Pavg"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (5)",
+            "quote": "Pdiff > Pmax - Pavg,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(6)",
+        "latex": "P_0 < \\tfrac{1}{3} P_{est}",
+        "role": "constraint",
+        "variables": [
+          "P0",
+          "Pest"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Assuming that P0 < Pest"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (6)",
+            "quote": "P0 < 1/3 Pest",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(7)",
+        "latex": "P_0 < 3\\left(P_{est} - \\tfrac{2}{3} P_{max}\\right)",
+        "role": "constraint",
+        "variables": [
+          "P0",
+          "Pest",
+          "Pmax"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Assuming that P0 < Pest"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (7)",
+            "quote": "P0 < 3(Pest - 2/3 Pmax).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(8)",
+        "latex": "P_0 > 3 P_{est}",
+        "role": "constraint",
+        "variables": [
+          "P0",
+          "Pest"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "When P0 \\ge Pest"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "P0 > 3Pest",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(9)",
+        "latex": "P_0 > \\tfrac{1}{3} \\left(P_{est} + 2 P_{max}\\right)",
+        "role": "constraint",
+        "variables": [
+          "P0",
+          "Pest",
+          "Pmax"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "When P0 \\ge Pest"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (9)",
+            "quote": "P0 > 1/3(Pest + 2Pmax).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(10)",
+        "latex": "P_{est} = \\frac{P_2 + P_5 + P_7 + P_4}{4}",
+        "role": "transform",
+        "variables": [
+          "Pest",
+          "P2",
+          "P4",
+          "P5",
+          "P7"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Using only four pixels in the 3 \u00d7 3 neighborhood"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (10)",
+            "quote": "Pest = (P2 + P5 + P7 + P4)/4.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(11)",
+        "latex": "P_0 - \\tfrac{1}{3}P_{est} < PTL",
+        "role": "constraint",
+        "variables": [
+          "P0",
+          "Pest",
+          "PTL"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (11)",
+            "quote": "P0 - 1/3 Pest < PTL",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(12)",
+        "latex": "\\tfrac{3}{ }P_{est} - \\tfrac{2}{3} P_{max} > PTH",
+        "role": "constraint",
+        "variables": [
+          "Pest",
+          "Pmax",
+          "PTH"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (12)",
+            "quote": "3 Pest - 2/3 Pmax > PTH.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(13)",
+        "latex": "V_C = \\frac{T_1}{C_{int1}} I_0 + V_{REF}",
+        "role": "transform",
+        "variables": [
+          "VC",
+          "T1",
+          "Cint1",
+          "I0",
+          "VREF"
+        ],
+        "dimensions": "voltage",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (13)",
+            "quote": "VC = T1/Cint1 I0 + VREF,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(14)",
+        "latex": "V_C = \\frac{T_2}{4 C_{int1}}(I_2 + I_5 + I_7 + I_4) - \\frac{T_1}{C_{int1}} I_0 + V_{REF}",
+        "role": "transform",
+        "variables": [
+          "VC",
+          "T2",
+          "Cint1",
+          "I2",
+          "I5",
+          "I7",
+          "I4",
+          "T1",
+          "I0",
+          "VREF"
+        ],
+        "dimensions": "voltage",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (14)",
+            "quote": "VC = T2/(4Cint1) (I2+I5+I7+I4) - T1/Cint1 I0 + VREF",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(15)",
+        "latex": "\\tfrac{1}{3}P_{est} - P_0 > -PTL",
+        "role": "constraint",
+        "variables": [
+          "Pest",
+          "P0",
+          "PTL"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (15)",
+            "quote": "1/3 Pest - P0 > -PTL",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(16)",
+        "latex": "\\tfrac{1}{3}P_{est} - P_0 < -(PTH + \\tfrac{2}{3} P_{max})",
+        "role": "constraint",
+        "variables": [
+          "Pest",
+          "P0",
+          "PTH",
+          "Pmax"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (16)",
+            "quote": "1/3 Pest - P0 < - (PTH + 2/3 Pmax) ,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(17)",
+        "latex": "V_{out} = \\frac{V_A + V_B}{2}",
+        "role": "transform",
+        "variables": [
+          "Vout",
+          "VA",
+          "VB"
+        ],
+        "dimensions": "voltage",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (17)",
+            "quote": "Vout = VA + VB 2 ,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(18)",
+        "latex": "V_A = \\min\\{\\max(V_2,V_5),\\max(V_7,V_4)\\}",
+        "role": "transform",
+        "variables": [
+          "VA",
+          "V2",
+          "V5",
+          "V7",
+          "V4"
+        ],
+        "dimensions": "voltage",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (18)",
+            "quote": "VA = min[max(V2, V5), max(V7, V4)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(19)",
+        "latex": "V_B = \\max\\{\\min(V_2,V_5),\\min(V_7,V_4)\\}",
+        "role": "transform",
+        "variables": [
+          "VB",
+          "V2",
+          "V5",
+          "V7",
+          "V4"
+        ],
+        "dimensions": "voltage",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (19)",
+            "quote": "VB = max[min(V2, V5), min(V7, V4)].",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(20)",
+        "latex": "Se = \\frac{TP}{TP + FN}",
+        "role": "metric",
+        "variables": [
+          "Se",
+          "TP",
+          "FN"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Equations (20)\u2013(23)",
+            "quote": "Se = TP / (TP + FN)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(21)",
+        "latex": "Sp = \\frac{TN}{TN + FP}",
+        "role": "metric",
+        "variables": [
+          "Sp",
+          "TN",
+          "FP"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Equations (20)\u2013(23)",
+            "quote": "Sp = TN / (TN + FP)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(22)",
+        "latex": "PPV = \\frac{TP}{TP + FP}",
+        "role": "metric",
+        "variables": [
+          "PPV",
+          "TP",
+          "FP"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Equations (20)\u2013(23)",
+            "quote": "PPV = TP / (TP + FP)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(23)",
+        "latex": "\\phi = \\frac{TP\\cdot TN - FP\\cdot FN}{\\sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}}",
+        "role": "metric",
+        "variables": [
+          "phi",
+          "TP",
+          "TN",
+          "FP",
+          "FN"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Equations (20)\u2013(23)",
+            "quote": "phi = (TP \\cdot TN - FP \\cdot FN) / sqrt((TP+FP)(TP+FN)(TN+FP)(TN+FN))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(24)",
+        "latex": "PSNR = 10\\times \\log_{10}\\left(\\frac{P_{max}^2}{MSE}\\right)",
+        "role": "metric",
+        "variables": [
+          "PSNR",
+          "Pmax",
+          "MSE"
+        ],
+        "dimensions": "decibels",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Equation (24)",
+            "quote": "PSNR = 10 \u00d7 log (Pmax^2 / MSE),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(25)",
+        "latex": "MSE = \\frac{1}{M\\times N} \\sum_{i=1}^{M} \\sum_{j=1}^{N} (I_0(i,j) - I_R(i,j))^2",
+        "role": "metric",
+        "variables": [
+          "MSE",
+          "M",
+          "N",
+          "I0",
+          "IR"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "M and N are the image dimensions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Equation (25)",
+            "quote": "MSE = 1/(M \\times N) \\sum_{i=1}^M \\sum_{j=1}^N (I0(i,j) - IR(i,j))^2,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "Eq(26)",
+        "latex": "IEF = \\frac{\\sum_{i,j} (I_N(i,j) - I_0(i,j))^2}{\\sum_{i,j} (I_R(i,j) - I_0(i,j))^2}",
+        "role": "metric",
+        "variables": [
+          "IEF",
+          "IN",
+          "I0",
+          "IR"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Equation (26)",
+            "quote": "IEF = (\\sum (IN - I0)^2) / (\\sum (IR - I0)^2).",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "proc_001",
+        "name": "Defective Pixel Detection Algorithm",
+        "purpose": "To detect defective pixels in an image sensor using pixel-level analog processing.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Check if the pixel value P0 is within the range [PL, PH].",
+            "inputs": [
+              "P0",
+              "PL",
+              "PH"
+            ],
+            "outputs": [
+              "Boolean"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, Line 4",
+                "quote": "if PL < P0 < PH then",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate the estimated value Pest as the average of four neighbors.",
+            "inputs": [
+              "P2",
+              "P4",
+              "P5",
+              "P7"
+            ],
+            "outputs": [
+              "Pest"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, Line 7",
+                "quote": "Pest \u2190(P2 + P4 + P5 + P7)/4;",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Compare the difference between P0 and Pest against thresholds PTL and PTH.",
+            "inputs": [
+              "P0",
+              "Pest",
+              "PTL",
+              "PTH",
+              "Pmax"
+            ],
+            "outputs": [
+              "Boolean"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Algorithm 1, Line 8",
+                "quote": "if PTL < P0 \u22121 3 Pest < PTH + 2 3 Pmax then",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Algorithm 1",
+            "quote": "Algorithm 1: Proposed detection method.",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "PL",
+        "value": 0.05,
+        "unit": "Pmax",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "we mark P0 as possibly dead when P0 < PL",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, item 2",
+            "quote": "PL = 0.05Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PH",
+        "value": 0.95,
+        "unit": "Pmax",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "possibly hot when P0 > PH",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3, item 2",
+            "quote": "PH = 0.95Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PTL",
+        "value": 0.012,
+        "unit": "Pmax",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "To compensate for any offset in the analog-circuit implementation",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 5.2",
+            "quote": "we chose PTL = 0.012Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "PTH",
+        "value": 0.015,
+        "unit": "Pmax",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": "To compensate for any offset in the analog-circuit implementation",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 5.2",
+            "quote": "PTH = 0.015Pmax",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Integration time",
+        "value": 16,
+        "unit": "\u00b5s",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "Assuming an integration time T = 16 \u00b5s",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Maximum photodetector current",
+        "value": 14,
+        "unit": "nA",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "maximum photodetector current of 14 nA",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Frame rate",
+        "value": 694,
+        "unit": "fps",
+        "range": null,
+        "kind": "required",
+        "applies_when": [],
+        "rationale_quote": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "processes images at 694 frames per second",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "PSNR",
+        "comparator": "==",
+        "threshold": 45,
+        "unit": "dB",
+        "condition": "0.5% random defective pixels",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IEF",
+        "comparator": "==",
+        "threshold": 198.4,
+        "unit": null,
+        "condition": "0.5% random defective pixels",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "comparator": "==",
+        "threshold": 44.4,
+        "unit": "dB",
+        "condition": "1.0% random defective pixels",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IEF",
+        "comparator": "==",
+        "threshold": 194.2,
+        "unit": null,
+        "condition": "1.0% random defective pixels",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Frame rate",
+        "value": 694,
+        "unit": "fps",
+        "condition": "post-layout simulations, 128 x 128-pixel imager, 0.35 \u00b5m CMOS process",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "we designed a 128 \u00d7 128-pixel imager in a 0.35 \u00b5m CMOS process, which integrates our defective-pixel detection/correction circuits and processes images at 694 frames per second",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 45,
+        "unit": "dB",
+        "condition": "0.5% random defective pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IEF",
+        "value": 198.4,
+        "unit": null,
+        "condition": "0.5% random defective pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 44.4,
+        "unit": "dB",
+        "condition": "1.0% random defective pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IEF",
+        "value": 194.2,
+        "unit": null,
+        "condition": "1.0% random defective pixels",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed algorithm",
+        "method_b": "Tchendjou1 and Tchendjou3",
+        "metric": "PSNR",
+        "outcome": "Proposed algorithm is 11\u201315% higher",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 5.4",
+            "quote": "Our PSNR results are 11\u201315% higher than Tchendjou1 and Tchendjou3, and are more than 42% higher than the other three methods.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed algorithm",
+        "method_b": "Tchendjou1 and Tchendjou3",
+        "metric": "IEF",
+        "outcome": "Proposed algorithm is more than 79% higher",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 5.4",
+            "quote": "In addition, the IEF achieved by our algorithm is more than 79% higher than the value achieved by Tchendjou1 and Tchendjou3",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Dead pixels generate a zero or near-zero value regardless of the incident light intensity.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "Dead pixels generate a zero or near-zero value regardless of the incident light intensity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A hot pixel responds to all illumination levels with a high output value.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "a hot pixel responds to all illumination levels with a high output value.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The dead pixel and hot pixel ranges are the lowest and highest 5%, respectively, of the full dynamic range.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Section 5.3",
+            "quote": "we impose the requirement that the dead pixel and hot pixel ranges be the lowest and highest 5%, respectively, of the full dynamic range.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The integration time is 16 \u00b5s.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "Assuming an integration time T = 16 \u00b5s",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Occurrence of two or more defective pixels within a small window.",
+        "effect": "The estimations computed by the algorithms may be biased by neighboring defective pixels.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 6",
+            "quote": "Similar to other detection/correction algorithms based on local statistics, our algorithm is sensitive to the occurrence of two or more defective pixels within a small window.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Analog hardware implementation.",
+        "effect": "The PSNR of the analog hardware implementation is 1\u20133.7% worse than the algorithm, and the IEF is 12\u201317% lower.",
+        "detection_signal": "charge injection, nonlinearities and offsets",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 5.4",
+            "quote": "the PSNR of the analog hardware implementation is 1\u20133.7% worse than the algorithm, and the IEF is 12\u201317% lower. This is mainly due to charge injection",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Pixel-level processing integration.",
+        "effect": "Increasing the pixel size or decreasing the area available for photodetectors.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2",
+            "quote": "This approach greatly increases the parallelism of the implementation, though at the cost of increasing the pixel size or decreasing the area available for photodetectors.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm achieves a PSNR of 45 dB in images with 0.5% random defective pixels.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "==",
+            "value": "0.5% random defective pixels",
+            "free_text": "0.5% random defective pixels"
+          }
+        ],
+        "payload": {
+          "value": 45,
+          "unit": "dB",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PSNR(0.5% noise) = 45 dB"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm achieves an IEF of 198.4 in images with 0.5% random defective pixels.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "==",
+            "value": "0.5% random defective pixels",
+            "free_text": "0.5% random defective pixels"
+          }
+        ],
+        "payload": {
+          "value": 198.4,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "it achieves a Peak Signal to Noise Ratio (PSNR) and Image Enhancement Factor (IEF) of 45 dB and 198.4, respectively, in images with 0.5% random defective pixels",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "IEF(0.5% noise) = 198.4"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm achieves a PSNR of 44.4 dB in images with 1.0% random defective pixels.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "==",
+            "value": "1.0% random defective pixels",
+            "free_text": "1.0% random defective pixels"
+          }
+        ],
+        "payload": {
+          "value": 44.4,
+          "unit": "dB",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "PSNR(1.0% noise) = 44.4 dB"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm achieves an IEF of 194.2 in images with 1.0% random defective pixels.",
+        "conditions": [
+          {
+            "variable": "noise",
+            "operator": "==",
+            "value": "1.0% random defective pixels",
+            "free_text": "1.0% random defective pixels"
+          }
+        ],
+        "payload": {
+          "value": 194.2,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a PSNR of 44.4 dB and IEF of 194.2, respectively, in images with 1.0% random defective pixels.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "IEF(1.0% noise) = 194.2"
+      },
+      {
+        "claim_key": "C-005",
+        "claim_type": "empirical_result",
+        "statement": "The proposed imager processes images at 694 frames per second.",
+        "conditions": [
+          {
+            "variable": "resolution",
+            "operator": "==",
+            "value": "128x128",
+            "free_text": "128x128-pixel imager"
+          }
+        ],
+        "payload": {
+          "value": 694,
+          "unit": "fps",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "processes images at 694 frames per second, according to post-layout simulations.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "FrameRate = 694 fps"
+      }
+    ]
+  }
+}

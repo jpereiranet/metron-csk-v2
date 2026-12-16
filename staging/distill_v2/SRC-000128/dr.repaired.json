@@ -1,0 +1,1010 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000128",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The current ISO 15739 visual noise measurement method suffers from issues including negative XYZ values due to CSF peaks, unstable division in CIELUV space, and a linear combination formula for rms values that does not align with statistical variance summation.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Some issues concerning the visual noise measurement were questioned recently, and a revision of ISO 15739 was requested in ISO/TC42/WG18.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Revision concept",
+          "quote": "Several issues raised were as follows: it is possible that negative XYZ values, introduced during the calculation procedure by the large CSF peak in the achromatic channel",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Revision concept",
+          "quote": "involving a division calculation in the u*v* derivation potentially makes the visual noise calculation unstable in darker cases",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Revision concept",
+          "quote": "using a linear combination of rms values for visual noise formula is different from a statistically general way of combining rms values as sum of variances.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Proposed revisions, including CSF normalization, switching to CIELAB space, and using a square root of weighted sum of variances, will improve calculation stability and HVS correspondence.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The improvement of calculation stability and HVS correspondence was verified using simulation and real camera images under various conditions.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Visual noise measurement",
+      "ISO 15739 revision",
+      "HVS sensitivity to noise"
+    ],
+    "scope_out": [],
+    "setup": {
+      "devices": [
+        {
+          "name": "Cameras",
+          "details": "Four cameras with different sensor sizes, including a smartphone",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Subjective experiment using real camera images",
+              "quote": "Four cameras with different sensor sizes, including a smartphone, were used to capture 72 raw formatted images in total.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "OECF chart",
+          "details": "Gray patches",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "Visual noise is measured for gray patches in images of an OECF chart [6]",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Illuminants A and D65",
+          "details": "Two illuminants (A, D65) were used for shooting with each camera.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Subjective experiment using real camera images",
+              "quote": "two illuminants (A, D65) were used for shooting with each camera.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Subjective experimental tool",
+          "details": "A tool where observers adjust a slider to match noise levels between a luminance noise patch and a color noise patch.",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Experiments",
+              "quote": "A subjective experimental tool was prepared to investigate the HVS response to noise between different color channels.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simulated noise images",
+          "details": "400 x 400 pixels, average levels L*=50, white noise",
+          "evidence": [
+            {
+              "page_printed": "2",
+              "page_pdf": 2,
+              "locator": "Experiments",
+              "quote": "Here, simulated noise images were used for both the luminance noise patch and the color noise patch (400 \u00d7 400 pixels), whose average levels were L*=50",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Real camera images",
+          "details": "72 raw formatted images, 36 selected for subjective experiments",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Subjective experiment using real camera images",
+              "quote": "From the 72 images, 36 images that covered the distribution range in visual noise values well were selected to be used in the subjective experiments.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "PC development software",
+          "details": "Simple settings: no noise reduction, no edge enhancement, bilinear interpolation for demosaicking, and white balance adjusted to gray",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Subjective experiment using real camera images",
+              "quote": "These were developed using PC development software with simple settings (no noise reduction, no edge enhancement, bilinear interpolation for demosaicking, and white balance adjusted to gray)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Visual noise",
+        "definition_quote": "Visual noise is a metric for measuring the amount of noise perception in images taking into account the properties of the human visual system (HVS).",
+        "scope": "ISO 15739",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Visual noise is a metric for measuring the amount of noise perception in images taking into account the properties of the human visual system (HVS).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "VN_tentative",
+        "definition_quote": "the revised metric with Eqs. (1) and the coefficients in (2)",
+        "scope": "ISO 15739 revision",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Results",
+            "quote": "Hereafter, we refer to the revised metric with Eqs. (1) and the coefficients in (2) as VN_tentative",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "VN_ed3",
+        "definition_quote": "the currently specified metric in the third edition",
+        "scope": "ISO 15739",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Results",
+            "quote": "and the currently specified metric in the third edition as VN_ed3.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u03c3L*",
+        "meaning": "rms value of L*",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Experiments",
+            "quote": "For the luminance noise patch, rms value of L* can be adjusted between 0 to 16",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c9a*",
+        "meaning": "color noise weighting coefficient for a*",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "\ud835\udf14\ud835\udf14\ud835\udc4e\ud835\udc4e\u2217= 0.222",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c9b*",
+        "meaning": "color noise weighting coefficient for b*",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "\ud835\udf14\ud835\udf14\ud835\udc4f\ud835\udc4f\u2217= 0.266",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "VN = \\sqrt{(\\sigma_{L^*})^2 + (\\omega_{a^*}\\sigma_{a^*})^2 + (\\omega_{b^*}\\sigma_{b^*})^2}",
+        "role": "metric",
+        "variables": [
+          "VN",
+          "sigma_{L^*}",
+          "omega_{a^*}",
+          "sigma_{a^*}",
+          "omega_{b^*}",
+          "sigma_{b^*}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "\ud835\udc49\ud835\udc49\ud835\udc49\ud835\udc49= \u0da5(\ud835\udf0e\ud835\udf0e\ud835\udc3f\ud835\udc3f\u2217)2 + (\ud835\udf14\ud835\udf14\ud835\udc4e\ud835\udc4e\u2217\ud835\udf0e\ud835\udf0e\ud835\udc4e\ud835\udc4e\u2217)2 + (\ud835\udf14\ud835\udf14\ud835\udc4f\ud835\udc4f\u2217\ud835\udf0e\ud835\udf0e\ud835\udc4f\ud835\udc4f\u2217)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "\\omega_{a^*}= 0.222, \\omega_{b^*}= 0.266",
+        "role": "metric",
+        "variables": [
+          "omega_{a^*}",
+          "omega_{b^*}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "\ud835\udf14\ud835\udf14\ud835\udc4e\ud835\udc4e\u2217= 0.222,\ud835\udf14\ud835\udf14\ud835\udc4f\ud835\udc4f\u2217= 0.266",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\omega_{a^*}= 0.338, \\omega_{b^*}= 0.395",
+        "role": "metric",
+        "variables": [
+          "omega_{a^*}",
+          "omega_{b^*}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results",
+            "quote": "\ud835\udf14\ud835\udf14\ud835\udc4e\ud835\udc4e\u2217= 0.338,\ud835\udf14\ud835\udf14\ud835\udc4f\ud835\udc4f\u2217= 0.395",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "VN_calculation_revised",
+        "name": "Revised Visual Noise Calculation",
+        "purpose": "To calculate visual noise while addressing issues like negative XYZ values and instability in darker cases.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Normalize CSF peak in the achromatic channel",
+            "inputs": [
+              "achromatic channel CSF"
+            ],
+            "outputs": [
+              "normalized CSF"
+            ],
+            "parameters": [
+              "CSF peak = 1"
+            ],
+            "preconditions": [
+              "Reduce the CSF peak in the achromatic channel from three to one by normalization to avoid negative XYZ value occurrences."
+            ],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "Revision concept, point 1",
+                "quote": "Reduce the CSF peak in the achromatic channel from three to one by normalization to avoid negative XYZ value occurrences.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Measure rms noise in CIELAB space",
+            "inputs": [
+              "image data"
+            ],
+            "outputs": [
+              "rms noise values"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Change rms measurement space from CIELUV space to CIELAB space"
+            ],
+            "evidence": [
+              {
+                "page_printed": "1",
+                "page_pdf": 1,
+                "locator": "Revision concept, point 2",
+                "quote": "Change rms measurement space from CIELUV space to CIELAB space, a color space that is more commonly used in the imaging industry.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate visual noise using the updated formula",
+            "inputs": [
+              "rms values (L*, a*, b*)",
+              "color noise weighting coefficients"
+            ],
+            "outputs": [
+              "visual noise value"
+            ],
+            "parameters": [
+              "omega_a* = 0.338",
+              "omega_b* = 0.395"
+            ],
+            "preconditions": [
+              "Use the updated formula with color noise weighting coefficients derived by regression"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Results, paragraph 3",
+                "quote": "The derived color noise weighting coefficients were: \u03c9a*= 0.338, \u03c9b*= 0.395 (3) with r2=0.95.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Revision concept",
+            "quote": "To address these issues, the following was proposed for incorporation, shown in the lower path in Figure 1:",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "omega_a*",
+        "value": 0.338,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "formula",
+            "operator": "==",
+            "value": "updated",
+            "free_text": "updated formula for practical measurement cases"
+          }
+        ],
+        "rationale_quote": "This shows that the updated formula gives better matching to visual perception in practical measurement cases.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, paragraph 3",
+            "quote": "The derived color noise weighting coefficients were: \u03c9a*= 0.338, \u03c9b*= 0.395",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "omega_b*",
+        "value": 0.395,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "formula",
+            "operator": "==",
+            "value": "updated",
+            "free_text": "updated formula for practical measurement cases"
+          }
+        ],
+        "rationale_quote": "This shows that the updated formula gives better matching to visual perception in practical measurement cases.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, paragraph 3",
+            "quote": "The derived color noise weighting coefficients were: \u03c9a*= 0.338, \u03c9b*= 0.395",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "omega_a*",
+        "value": 0.222,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "formula",
+            "operator": "==",
+            "value": "tentative",
+            "free_text": "VN_tentative metric based on simulated images"
+          }
+        ],
+        "rationale_quote": "the derived coefficients were as follows: \u03c9a*= 0.222, \u03c9b*= 0.266",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results, paragraph 2",
+            "quote": "\u03c9a*= 0.222, \u03c9b*= 0.266",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "omega_b*",
+        "value": 0.266,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "formula",
+            "operator": "==",
+            "value": "tentative",
+            "free_text": "VN_tentative metric based on simulated images"
+          }
+        ],
+        "rationale_quote": "the derived coefficients were as follows: \u03c9a*= 0.222, \u03c9b*= 0.266",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results, paragraph 2",
+            "quote": "\u03c9a*= 0.222, \u03c9b*= 0.266",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "r2 (coefficient of determination)",
+        "comparator": "==",
+        "threshold": 0.95,
+        "unit": null,
+        "condition": "updated formula regression",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, paragraph 3",
+            "quote": "The derived color noise weighting coefficients were: \u03c9a*= 0.338, \u03c9b*= 0.395 (3) with r2=0.95.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "r2 (coefficient of determination)",
+        "comparator": "==",
+        "threshold": 0.83,
+        "unit": null,
+        "condition": "VN_tentative squared sum formulation",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results, paragraph 2",
+            "quote": "with the coefficient of determination r2=0.83.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "color noise weighting coefficient omega_a*",
+        "value": 0.222,
+        "unit": null,
+        "condition": "VN_tentative, normal cases, simulated images",
+        "dataset_ref": null,
+        "baseline": "VN_ed3",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (2)",
+            "quote": "\u03c9a*= 0.222,\u03c9b*= 0.266",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "color noise weighting coefficient omega_b*",
+        "value": 0.266,
+        "unit": null,
+        "condition": "VN_tentative, normal cases, simulated images",
+        "dataset_ref": null,
+        "baseline": "VN_ed3",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "equation (2)",
+            "quote": "\u03c9a*= 0.222,\u03c9b*= 0.266",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "coefficient of determination r^2",
+        "value": 0.83,
+        "unit": null,
+        "condition": "VN_tentative, normal cases, simulated images",
+        "dataset_ref": null,
+        "baseline": "VN_ed3",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "with the coefficient of determination r2=0.83.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "coefficient of determination r^2",
+        "value": 0.49,
+        "unit": null,
+        "condition": "linear sum formulation, normal cases, simulated images",
+        "dataset_ref": null,
+        "baseline": "VN_ed3",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "For the linear sum formulation, linear regression was similarly performed with r2=0.49.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean relative error",
+        "value": 0.487,
+        "unit": null,
+        "condition": "VN_ed3, real camera images",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The mean over the images, of relative error ... was 0.487 for VN_ed3 and 0.136 for VN_tentative",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean relative error",
+        "value": 0.136,
+        "unit": null,
+        "condition": "VN_tentative, real camera images",
+        "dataset_ref": null,
+        "baseline": "VN_ed3",
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The mean over the images, of relative error ... was 0.487 for VN_ed3 and 0.136 for VN_tentative",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "color noise weighting coefficient omega_a*",
+        "value": 0.338,
+        "unit": null,
+        "condition": "updated formula, real camera images",
+        "dataset_ref": null,
+        "baseline": "VN_tentative",
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "\u03c9a*= 0.338,\u03c9b*= 0.395",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "color noise weighting coefficient omega_b*",
+        "value": 0.395,
+        "unit": null,
+        "condition": "updated formula, real camera images",
+        "dataset_ref": null,
+        "baseline": "VN_tentative",
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "equation (3)",
+            "quote": "\u03c9a*= 0.338,\u03c9b*= 0.395",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "metric": "coefficient of determination r^2",
+        "value": 0.95,
+        "unit": null,
+        "condition": "updated formula, real camera images",
+        "dataset_ref": null,
+        "baseline": "VN_tentative",
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "with r2=0.95.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "mean relative error",
+        "value": 0.06,
+        "unit": null,
+        "condition": "updated formula, real camera images",
+        "dataset_ref": null,
+        "baseline": "VN_tentative",
+        "uncertainty": null,
+        "n": 36,
+        "evaluation_protocol": "training_fit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The mean of the relative error for these plots is 0.060.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "VN_tentative",
+        "method_b": "VN_ed3",
+        "metric": "HVS correspondence",
+        "outcome": "VN_tentative reflects HVS property better",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The VN_tentative plots are confirmed to be closer to the diagonal line, which means the metric represents HVS property better than VN_ed3.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The square sum formulation models the results of the experiments better than the linear sum formulation.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "The square sum formulation was selected for the revised method because the formulation models the results of the experiments better.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Normalization of the CSF peak in the achromatic channel from three to one avoids negative XYZ value occurrences.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Revision concept",
+            "quote": "Reduce the CSF peak in the achromatic channel from three to one by normalization to avoid negative XYZ value occurrences.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Observers can adjust a slider to make noise levels of two patches perceptually similar.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Experiments",
+            "quote": "each observer adjusts the slider in such a way that the noise levels of the two patches are perceptually similar.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Linear regression for deriving color noise coefficients is performed with the intercept forced to zero.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "An unweighted linear regression was performed for the difference between the variances of the luminance noise factor ... with the intercept forced to zero.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Gain in noise rms value due to CSF differences",
+        "behavior": "Cancelled by normalizing the data with the luminance noise value corresponding to condition #1.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Results",
+            "quote": "For ease of comparison the gain in noise rms value, due to differences in the CSF, was cancelled by normalizing the data with the luminance noise value corresponding to condition #1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "VN_ed3 calculation procedure for dark and noisy patches",
+        "effect": "Negative XYZ values are introduced.",
+        "detection_signal": "negative XYZ values",
+        "mitigation": "Reduce the CSF peak in the achromatic channel from three to one by normalization.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Revision concept",
+            "quote": "it is possible that negative XYZ values, introduced during the calculation procedure by the large CSF peak in the achromatic channel, may influence the visual noise calculation accuracy",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "CIELUV space in darker cases",
+        "effect": "Visual noise calculation becomes unstable.",
+        "detection_signal": "unstable division",
+        "mitigation": "Change rms measurement space from CIELUV space to CIELAB space.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Revision concept",
+            "quote": "involving a division calculation in the u*v* derivation potentially makes the visual noise calculation unstable in darker cases",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Luminance CSF peak normalized at one",
+        "effect": "Does not ensure occurrences of negative XYZ values are fully eliminated.",
+        "detection_signal": "negative XYZ values",
+        "mitigation": "its probability can be suppressed very close to zero",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Results",
+            "quote": "Luminance CSF peak being normalized at one does not necessarily ensure that occurrences of negative XYZ values are fully eliminated, but its probability can be suppressed very close to zero.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The square sum formulation models the results of the experiments better than the linear sum formulation.",
+        "conditions": [
+          {
+            "variable": "formulation",
+            "operator": "==",
+            "value": "square sum",
+            "free_text": "VN_tentative"
+          }
+        ],
+        "payload": {
+          "value": 0.83,
+          "unit": null,
+          "comparator": "r^2"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Results",
+            "quote": "The square sum formulation was selected for the revised method because the formulation models the results of the experiments better.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "r^2(square_sum) > r^2(linear_sum)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "VN_tentative represents HVS property better than VN_ed3.",
+        "conditions": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "VN_tentative",
+            "free_text": "compared to VN_ed3"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "better"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results",
+            "quote": "The VN_tentative plots are confirmed to be closer to the diagonal line, which means the metric represents HVS property better than VN_ed3.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "VN_tentative_HVS_correspondence > VN_ed3_HVS_correspondence"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The updated formula gives better matching to visual perception in practical measurement cases.",
+        "conditions": [
+          {
+            "variable": "formula",
+            "operator": "==",
+            "value": "updated",
+            "free_text": "practical measurement cases"
+          }
+        ],
+        "payload": {
+          "value": 0.06,
+          "unit": null,
+          "comparator": "mean_relative_error"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results",
+            "quote": "This shows that the updated formula gives better matching to visual perception in practical measurement cases.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "mean_relative_error(updated) = 0.06"
+      }
+    ]
+  }
+}

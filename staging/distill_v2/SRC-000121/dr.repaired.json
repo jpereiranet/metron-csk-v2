@@ -1,0 +1,930 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000121",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Traditional ISO 12233 slanted-edge methodology suffers from measurement uncertainties and operational constraints in wide-angle imaging systems due to geometric warping, directional anisotropy, and sampling phase instabilities.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Traditional spatial frequency response (SFR) measurement, as defined by the ISO 12233 slanted-edge methodology, encounters significant measurement uncertainties and operational constraints when applied to wide-angle imaging systems.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A Circular-Edge SFR framework, utilizing sub-pixel centroiding and tangent-aligned sector projection, provides a robust, alignment-independent solution for wide-angle and fisheye camera systems by leveraging rotational invariance.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "This paper proposes a robust Circular-Edge SFR framework that synthesizes the broadband spectral coverage of the slanted-edge with the rotational invariance of the Siemens star.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "wide-angle camera systems",
+      "fisheye camera systems",
+      "equidistant projection models"
+    ],
+    "scope_out": [
+      "pre-distorted test targets"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "wide-angle and fisheye camera systems",
+          "details": "Imaging systems characterized by extreme radial distortion.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "These systems frequently employ wide-angle or fisheye optics characterized by extreme radial distortion.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Circular-Edge target",
+          "details": "Target used for the proposed SFR framework.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "This paper proposes a robust Circular-Edge SFR framework that synthesizes the broadband spectral coverage of the slanted-edge with the rotational invariance of the Siemens star.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "slanted-edge target",
+          "details": "Target used as a reference for comparison.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "For over two decades, the ISO 12233 slanted-edge methodology has been the industry benchmark",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "sub-pixel centroiding algorithm",
+          "details": "Used to estimate the center of the circular target.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "By employing a sub-pixel centroiding algorithm and a 60\u00b0 tangent-aligned sector projection, the proposed method achieves continuous sampling phase integration",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "polynomial edge-fitting",
+          "details": "Used to describe the radius of the edge as a function of the polar angle.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Phase 2: Geometric Manifold Fitting",
+              "quote": "Using the detected edge coordinates and the estimated center, a polynomial fit R(\u03b8) is performed.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "synthetic equidistant projection models",
+          "details": "Used for validation at a 100\u00b0 field angle.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "Validation using synthetic equidistant projection models at a 100\u00b0 field angle demonstrates that the circular-edge maintains high-fidelity measurements",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Spatial Frequency Response (SFR)",
+        "definition_quote": "The assessment of Spatial Frequency Response (SFR)\u2014serving as the measurable proxy for the Modulation Transfer Function (MTF)\u2014is the cornerstone of modern camera metrology.",
+        "scope": "camera metrology",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The assessment of Spatial Frequency Response (SFR)\u2014serving as the measurable proxy for the Modulation Transfer Function (MTF)\u2014is the cornerstone of modern camera metrology.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Modulation Transfer Function (MTF)",
+        "definition_quote": "The assessment of Spatial Frequency Response (SFR)\u2014serving as the measurable proxy for the Modulation Transfer Function (MTF)\u2014is the cornerstone of modern camera metrology.",
+        "scope": "camera metrology",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The assessment of Spatial Frequency Response (SFR)\u2014serving as the measurable proxy for the Modulation Transfer Function (MTF)\u2014is the cornerstone of modern camera metrology.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Edge Spread Function (ESF)",
+        "definition_quote": "The algorithm successfully constructs an oversampled Edge Spread Function (ESF) by sorting pixels into sub-pixel bins based on their perpendicular distance to the edge.",
+        "scope": "ISO 12233 slanted-edge methodology",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Theoretical Analysis of Slanted-Edge Failure",
+            "quote": "The algorithm successfully constructs an oversampled Edge Spread Function (ESF) by sorting pixels into sub-pixel bins based on their perpendicular distance to the edge.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Line Spread Function (LSF)",
+        "definition_quote": "The Line Spread Function (LSF) is computed via the first-order derivative of the ESF.",
+        "scope": "Circular-Edge SFR Pipeline",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Phase 4: SFR Computation",
+            "quote": "The Line Spread Function (LSF) is computed via the first-order derivative of the ESF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Point Spread Function (PSF)",
+        "definition_quote": "In an aberration-free, diffraction-limited system, the Point Spread Function (PSF) is determined by the diffraction of a circular exit pupil, resulting in the characteristic Airy pattern.",
+        "scope": "aberration-free, diffraction-limited system",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "In an aberration-free, diffraction-limited system, the Point Spread Function (PSF) is determined by the diffraction of a circular exit pupil, resulting in the characteristic Airy pattern.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "R(\u03b8)",
+        "meaning": "radius of the edge as a function of the polar angle \u03b8",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Phase 2: Geometric Manifold Fitting",
+            "quote": "This function describes the radius of the edge as a function of the polar angle \u03b8.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d_i",
+        "meaning": "geometrical distance from the fitted manifold",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Phase 3: Radial Coordinate Mapping",
+            "quote": "For every pixel Pi at (xi, yi) within the sector, the algorithm calculates its exact geometrical distance di from the fitted manifold",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I(r)",
+        "meaning": "normalized Airy intensity distribution",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "The normalized Airy intensity distribution I(r) as a function of the radial distance r from the optical axis is given by:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03bb",
+        "meaning": "wavelength",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "where J1 is the first-order Bessel function of the first kind, \u03bb is the wavelength, and N is the f-number of the lens.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "f-number of the lens",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "where J1 is the first-order Bessel function of the first kind, \u03bb is the wavelength, and N is the f-number of the lens.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h(x, y)",
+        "meaning": "spatial response (Pixel Geometry PSF)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "The spatial response h(x,y) is defined as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "width of square pixels",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "We model the sensor using square pixels of width w.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "d_i= \\sqrt{(x_i-x_0)^2 + (y_i-y_0)^2} - R(\\theta_i)",
+        "role": "transform",
+        "variables": [
+          "d_i",
+          "x_i",
+          "y_i",
+          "x_0",
+          "y_0",
+          "R",
+          "\\theta_i"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "\ud835\udc51\ud835\udc56= \u221a(\ud835\udc65\ud835\udc56\u2212\ud835\udc650)2 + (\ud835\udc66\ud835\udc56\u2212\ud835\udc660)2 \u2212\ud835\udc45(\ud835\udf03\ud835\udc56)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "I(r) = \\left[ \\frac{2J_1(\\pi r \\lambda N)}{\\pi r \\lambda N} \\right]^2",
+        "role": "model",
+        "variables": [
+          "I",
+          "r",
+          "J_1",
+          "\\lambda",
+          "N"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "aberration-free",
+          "diffraction-limited system"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "\ud835\udc3c(\ud835\udc5f) = [ 2\ud835\udc3d1(\ud835\udf0b\ud835\udc5f\ud835\udf06\ud835\udc41\u2044) \ud835\udf0b\ud835\udc5f\ud835\udf06\ud835\udc41\u2044 ] 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "h(x, y) = \\text{rect}\\left(\\frac{x}{w}\\right) \\text{rect}\\left(\\frac{y}{w}\\right)",
+        "role": "model",
+        "variables": [
+          "h",
+          "x",
+          "y",
+          "w"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "square pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "\u210e(\ud835\udc65, \ud835\udc66) = \ud835\udc5f\ud835\udc52\ud835\udc50\ud835\udc61(\ud835\udc65 \ud835\udc64) \ud835\udc5f\ud835\udc52\ud835\udc50\ud835\udc61(\ud835\udc66 \ud835\udc64)",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "circular_edge_sfr_pipeline",
+        "name": "Circular-Edge SFR Pipeline",
+        "purpose": "To compute the Spatial Frequency Response (SFR) using a radial framework that remains invariant to the rotational effects of radial distortion.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "ROI Selection and Linearization",
+            "inputs": [
+              "Raw sensor data"
+            ],
+            "outputs": [
+              "Linearized grayscale image"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "User specifies a Region of Interest (ROI) containing the circular test target."
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Step 1: ROI Selection and Linearization",
+                "quote": "The user specifies a Region of Interest (ROI) containing the circular test target. If the source is a color image, it is converted to a grayscale image",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Center Localization and Sector Specification",
+            "inputs": [
+              "Linearized grayscale image"
+            ],
+            "outputs": [
+              "Angular orientation and span of circular sectors"
+            ],
+            "parameters": [
+              "\u0394\u03b8 = 60\u00b0"
+            ],
+            "preconditions": [
+              "Initial sub-pixel center (x0, y0) is estimated."
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 2: Center Localization and Sector Specification",
+                "quote": "Following this, the user manually defines the angular orientation and span (\u0394\u03b8 = 60\u00b0 in this paper) of the circular sectors.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Edge Detection",
+            "inputs": [
+              "ROI"
+            ],
+            "outputs": [
+              "Coordinates of the arc manifold"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 3: Edge Detection",
+                "quote": "An edge detector is applied within the ROI to extract the coordinates of the arc manifold.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Polynomial Edge Fitting",
+            "inputs": [
+              "Detected edge coordinates",
+              "Estimated center"
+            ],
+            "outputs": [
+              "Polynomial fit R(\u03b8)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 4: Polynomial Edge Fitting",
+                "quote": "Using the detected edge coordinates and the estimated center, a polynomial fit R(\u03b8) is performed.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Geometrical Distance Calculation",
+            "inputs": [
+              "Pixel Pi at (xi, yi)",
+              "Fitted manifold R(\u03b8i)"
+            ],
+            "outputs": [
+              "1D distance vector"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 5: Geometrical Distance Calculation",
+                "quote": "For every pixel Pi at (xi, yi) within the sector, the algorithm calculates its exact geometrical distance di from the fitted manifold",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Super-sampled ESF Construction",
+            "inputs": [
+              "Distance di"
+            ],
+            "outputs": [
+              "High-density ESF"
+            ],
+            "parameters": [
+              "0.25-pixel bins"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 6: Super-sampled ESF Construction",
+                "quote": "Pixels are sorted by their distance di into 0.25-pixel bins. This creates a high-density ESF.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "LSF Derivation",
+            "inputs": [
+              "ESF"
+            ],
+            "outputs": [
+              "LSF"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 7: LSF Derivation",
+                "quote": "The Line Spread Function (LSF) is computed via the first-order derivative of the ESF.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Conditioning",
+            "inputs": [
+              "LSF"
+            ],
+            "outputs": [
+              "Conditioned LSF"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 8: Conditioning (Hamming and Apodization)",
+                "quote": "A Hamming window is applied to the LSF to truncate the signal gracefully.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "action": "DFT and SFR Calculation",
+            "inputs": [
+              "Conditioned LSF"
+            ],
+            "outputs": [
+              "Spatial Frequency Response (SFR)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Step 9: DFT and SFR Calculation",
+                "quote": "A Discrete Fourier Transform (DFT) is applied to the conditioned LSF. The resulting magnitude spectrum is normalized to DC (zero frequency), yielding the final Spatial Frequency Response (SFR).",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "The Circular-Edge SFR Pipeline",
+            "quote": "The proposed pipeline replaces the linear projection of the ISO 12233 standard with a radial framework (see Fig. 3).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Sector span (\u0394\u03b8)",
+        "value": 60,
+        "unit": "degrees",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Circular-Edge SFR Pipeline",
+            "operator": "==",
+            "value": "Step 2",
+            "free_text": "Sector specification"
+          }
+        ],
+        "rationale_quote": "This allows the researcher to isolate specific radial zones\u2014such as tangential or sagittal regions\u2014to characterize asymmetric optical performance.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Step 2: Center Localization and Sector Specification",
+            "quote": "the user manually defines the angular orientation and span (\u0394\u03b8 = 60\u00b0 in this paper) of the circular sectors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Bin size",
+        "value": 0.25,
+        "unit": "pixel",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Circular-Edge SFR Pipeline",
+            "operator": "==",
+            "value": "Step 6",
+            "free_text": "Super-sampled ESF Construction"
+          }
+        ],
+        "rationale_quote": "Pixels are sorted by their distance di into 0.25-pixel bins. This creates a high-density ESF.",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Step 6: Super-sampled ESF Construction",
+            "quote": "Pixels are sorted by their distance di into 0.25-pixel bins.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Oversampling rate",
+        "value": 10,
+        "unit": "x",
+        "condition": "intended",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Theoretical Analysis of Slanted-Edge Failure",
+            "quote": "This rotation fundamentally shifts the oversampling rate from the intended 10\u00d7 to approximately 2.5\u00d7",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Oversampling rate",
+        "value": 2.5,
+        "unit": "x",
+        "condition": "effectively 22\u00b0 edge",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Theoretical Analysis of Slanted-Edge Failure",
+            "quote": "This rotation fundamentally shifts the oversampling rate from the intended 10\u00d7 to approximately 2.5\u00d7",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Slanted-edge",
+        "method_b": "Circular-edge",
+        "metric": "SFR",
+        "outcome": "both methods yielded nearly identical results",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, Discussion and Conclusion",
+            "quote": "The first stage of validation compared the slanted-edge and circular-edge SFRs in a zero-distortion (rectilinear) environment. As can been seen from Fig. 5, both methods yielded nearly identical results",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Slanted-edge",
+        "method_b": "Circular-edge",
+        "metric": "SFR",
+        "outcome": "circular-edge SFR remained remarkably consistent with the undistorted reference",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Results, Discussion and Conclusion",
+            "quote": "the circular-edge SFR remained remarkably consistent with the undistorted reference.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The mathematical integrity of the ISO 12233 slanted-edge methodology is predicated on the assumption that the edge within a selected Region of Interest (ROI) is perfectly linear.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Theoretical Analysis of Slanted-Edge Failure",
+            "quote": "The mathematical integrity of the ISO 12233 slanted-edge method is predicated on the assumption that the edge within a selected Region of Interest (ROI) is perfectly linear.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "In an aberration-free, diffraction-limited system, the Point Spread Function (PSF) is determined by the diffraction of a circular exit pupil, resulting in the characteristic Airy pattern.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "In an aberration-free, diffraction-limited system, the Point Spread Function (PSF) is determined by the diffraction of a circular exit pupil, resulting in the characteristic Airy pattern.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The sensor is modeled using square pixels of width w.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Isolation of Geometric Variables",
+            "quote": "We model the sensor using square pixels of width w.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Circular-Edge SFR Pipeline",
+        "behavior": "The algorithm remains invariant to the rotational effects of radial distortion.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "The Circular-Edge SFR Pipeline",
+            "quote": "the algorithm remains invariant to the rotational effects of radial distortion",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Wide-angle imaging systems",
+        "effect": "Measurement uncertainties and operational constraints",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Traditional spatial frequency response (SFR) measurement, as defined by the ISO 12233 slanted-edge methodology, encounters significant measurement uncertainties and operational constraints when applied to wide-angle imaging systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Critical field angles",
+        "effect": "Directional anisotropy and sampling phase instabilities",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the underlying linear-edge model remains inherently limited by directional anisotropy and sampling phase instabilities at critical field angles.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Critical 0\u00b0, 45\u00b0 or 90\u00b0 slant angles",
+        "effect": "Fails to resolve sampling phase instabilities",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "polynomial fitting... fails to resolve sampling phase instabilities at critical 0\u00b0, 45\u00b0 or 90\u00b0 slant angles",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "procedure_hint",
+        "statement": "A slant angle of approximately 5.7\u00b0 ensures that the edge drifts across the pixel grid at a rate of one-tenth of a pixel per row, providing a uniform sampling distribution.",
+        "conditions": [
+          {
+            "variable": "slant angle",
+            "operator": "==",
+            "value": 5.7,
+            "free_text": "degrees"
+          }
+        ],
+        "payload": {
+          "value": 0.1,
+          "unit": "pixel/row",
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Theoretical Analysis of Slanted-Edge Failure",
+            "quote": "a slant angle of approximately 5.7\u00b0 ensures that the edge \"drifts\" across the pixel grid at a rate of one-tenth of a pixel per row",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "slant_angle == 5.7 -> drift_rate == 0.1"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The circular-edge maintains high-fidelity measurements where traditional slanted edges collapse due to localized geometric stress.",
+        "conditions": [
+          {
+            "variable": "geometric stress",
+            "operator": "is",
+            "value": "localized",
+            "free_text": "in wide-angle systems"
+          }
+        ],
+        "payload": {
+          "value": "high-fidelity",
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the circular-edge maintains high-fidelity measurements where traditional slanted edges collapse due to localized geometric stress.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": null
+      }
+    ]
+  }
+}

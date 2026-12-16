@@ -1,0 +1,1739 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000110",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Slanted-edge implementations suffer from angle-dependent errors due to non-uniform sample spacing in the edge spread function (ESF), particularly at certain edge orientations.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "These angle-dependent phenomena are demonstrated to stem from a lack of uniformity in supersample spacing in the edge spread function (ESF).",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Two robust slanted-edge implementation variants (kernel-based and local polynomial interpolation) can minimize edge orientation dependent errors and yield accurate measurements regardless of edge orientation.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Two well-known slanted-edge implementation variants are adapted to minimize edge orientation dependent errors. These robust slanted-edge implementations are demonstrated yield accurate measurements, regardless of edge orientation angle",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Slanted-edge method for SFR measurement",
+      "Edge orientation angles in the range [0, 45] degrees",
+      "Synthetic images",
+      "Kernel-based interpolation",
+      "Local polynomial interpolation"
+    ],
+    "scope_out": [
+      "The paper focuses on the second stage of the slanted-edge method (construction of the oversampled regularly-spaced ESF)."
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Simulated sensor",
+          "details": "Ideal aberration-free lens, focused perfectly, attached to a sensor with a perfectly square 100% fill-factor photosite apertures.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 5.1",
+              "quote": "The synthetic images simulate an ideal aberration-free lens, focused perfectly, attached to a sensor with a perfectly square 100% \ufb01ll-factor photosite apertures.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Synthetic images",
+          "details": "Synthetic images generated to match a system with a photosite pitch of 5 \u00b5m, monochromatic light at a wavelength of 550 nm, and relative apertures of f/4, f/11 and f/16.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 5.1",
+              "quote": "The simulated images were generated to match a system with a photosite pitch of 5 \u00b5m, monochromatic light at a wavelength of 550 nm, and relative apertures of f/4, f/11 and f/16",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Monochromatic light",
+          "details": "Wavelength of 550 nm.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 5.1",
+              "quote": "monochromatic light at a wavelength of 550 nm",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Slanted-edge method",
+          "details": "Algorithm for measuring the spatial frequency response (SFR) of digital imaging systems.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "The slanted-edge method describes an algorithm for measuring the spatial frequency response (SFR) of digital imaging systems.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Synthetic image set",
+          "details": "Simulated image data set including expected analytical SFR at each edge orientation.",
+          "evidence": [
+            {
+              "page_printed": "12",
+              "page_pdf": 12,
+              "locator": "Section 5.1",
+              "quote": "The entire simulated image data set, including the expected analytical SFR at each edge orientation, is available for download from https://sourceforge.net/projects/mtfmapper/files/misc/critical_edge_simulation.zip/download.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MTF Mapper",
+          "details": "Open source software package for full-field SFR measurements.",
+          "evidence": [
+            {
+              "page_printed": "17",
+              "page_pdf": 17,
+              "locator": "Section 7",
+              "quote": "as demonstrated in the MTF Mapper open source software package",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Region Of Interest (ROI)",
+        "definition_quote": "The slanted-edge algorithm operates on a subset of pixels surrounding the edge, referred to as the Region Of Interest (ROI), denoted by the symbol R.",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The slanted-edge algorithm operates on a subset of pixels surrounding the edge, referred to as the Region Of Interest (ROI), denoted by the symbol R.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "edge spread function (ESF)",
+        "definition_quote": "An irregularly-spaced ESF can be obtained by forming a set of tuples combining the distance-from-edge and intensity of each pixel, to yield the set ESFi:",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "An irregularly-spaced ESF can be obtained by forming a set of tuples combining the distance-from-edge and intensity of each pixel, to yield the set ESFi:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "line spread function (LSF)",
+        "definition_quote": "The ESF can be differentiated to yield the line spread function (LSF); from the projection slice theorem we know that the Fourier Transform (FT) of the LSF will yield a radial transect",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The ESF can be differentiated to yield the line spread function (LSF); from the projection slice theorem we know that the Fourier Transform (FT) of the LSF will yield a radial transect",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "spatial frequency response (SFR)",
+        "definition_quote": "The slanted-edge method can be used to measure the spatial frequency response (SFR) of the system; if the modulation of the test object is known, it can be used to derive the system MTF",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The slanted-edge method can be used to measure the spatial frequency response (SFR) of the system; if the modulation of the test object is known, it can be used to derive the system MTF",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "optical transfer function (OTF)",
+        "definition_quote": "the Fourier Transform (FT) of the LSF will yield a radial transect through the system Optical Transfer Function (OTF) along the angle \u03b8.",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "the Fourier Transform (FT) of the LSF will yield a radial transect through the system Optical Transfer Function (OTF) along the angle \u03b8.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "modulation transfer function (MTF)",
+        "definition_quote": "The modulus of the OTF is called the modulation transfer function (MTF).",
+        "scope": "section 2",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The modulus of the OTF is called the modulation transfer function (MTF).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\\mathbf{p}_k",
+        "meaning": "coordinates of the centre of pixel k",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "(xk, yk) represents the coordinates of the centre of pixel k, and the vector \u00aepk \u225c(xk, yk).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "I_k",
+        "meaning": "intensity of pixel k",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "The intensity of pixel k is denoted by Ik, or equivalently, I(xk, yk).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mathbf{c}",
+        "meaning": "a point falling on the edge",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "Let the vector \u00aec denote a point falling on the edge, and let \u00aen = (\u2212sin \u03b8, cos \u03b8) denote a unit vector normal to an edge at an angle of \u03b8 (Figure 1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mathbf{n}",
+        "meaning": "unit vector normal to an edge at angle \u03b8",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 2",
+            "quote": "let \u00aen = (\u2212sin \u03b8, cos \u03b8) denote a unit vector normal to an edge at an angle of \u03b8 (Figure 1).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "d(\\mathbf{p}_k) \\equiv d_k",
+        "meaning": "signed distance of pixel p_k from the edge",
+        "dimension": "pixels",
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "dk = d( \u00aepk) \u225c( \u00aepk \u2212\u00aec) \u00b7 \u00aen",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "ESF_i",
+        "meaning": "irregularly-sampled edge spread function as set of (d_k, I_k) tuples",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (2)",
+            "quote": "ESFi \u225c{(dk, Ik)} \u2200k| \u00aepk \u2208R.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x_j",
+        "meaning": "desired positions at which the regular ESF is to be sampled",
+        "dimension": "pixels",
+        "unit": "pixels",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "xj = j 4, for j \u2208Z.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "reciprocal bin width (e.g., w = 8 for 8\u00d7 oversampling)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "section 3.4",
+            "quote": "where ESFr, j represents bin j of the regularly sampled ESFr, and w represents the reciprocal bin width, e.g. w = 8 for 8\u00d7 oversampling.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h(x)",
+        "meaning": "compact kernel function used for kernel-based interpolation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (8)",
+            "quote": "k h(dk \u2212xj)Ik \u00cd \u00cd ESFr, j = k h(dk \u2212xj)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "parameter controlling effective width of kernel or weighting in implementations",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "section 4.2",
+            "quote": "An acceptable value for \u03b1 is 26, obtained through optimization in Section 5.2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "parameter in weighting function for local polynomial interpolation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "section 4.3",
+            "quote": "with \u03b2 = 0.125 when |xj| <= 0.5dT and \u03b2 = 0.250 for 0.5dt < |xj| < dT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "C",
+        "meaning": "A constant related to the edge position, defined as the dot product of the edge point vector and the normal vector.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 4",
+            "quote": "where C = \u00aec \u00b7 \u00aen.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "ESF_{r,j}",
+        "meaning": "The regularly-sampled edge spread function at bin j.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation 7",
+            "quote": "where ESFr, j represents bin j of the regularly sampled ESFr",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "R",
+        "meaning": "The Region Of Interest (ROI), a subset of pixels surrounding the edge.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "The slanted-edge algorithm operates on a subset of pixels surrounding the edge, referred to as the Region Of Interest (ROI), denoted by the symbol R.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mathrm{MTF}(f)",
+        "meaning": "The modulation transfer function.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 3",
+            "quote": "The modulus of the OTF is called the modulation transfer function (MTF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "The angle of the edge.",
+        "dimension": null,
+        "unit": "degrees",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "let \u00aen = (\u2212sin \u03b8, cos \u03b8) denote a unit vector normal to an edge at an angle of \u03b8",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f",
+        "meaning": "Normalized frequency.",
+        "dimension": null,
+        "unit": "cycles/pixel",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "where 0 \u2264f \u22641 represents normalized frequency",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "A compact kernel function.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.4",
+            "quote": "where h represents any suitable compact kernel function.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "j",
+        "meaning": "The index for the desired positions at which the regular ESF is to be sampled.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "xj denote the desired positions at which the regular ESF is to be sampled.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "The number of rows in the edge slope.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "a slope of p rows over q columns",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "q",
+        "meaning": "The number of columns in the edge slope.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "a slope of p rows over q columns",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "w(x)",
+        "meaning": "The weighting function used in the local polynomial regression.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Equation 11",
+            "quote": "w(x) = (1, if |x| <= beta; e^-alpha|x|, otherwise)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "The variable representing distance from the bin midpoint.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Equation 10",
+            "quote": "h(x) = (e^-alpha x^2, if |x| <= 2; 0, otherwise)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "x_k",
+        "meaning": "The x-coordinate of the centre of pixel k.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "(xk, yk) represents the coordinates of the centre of pixel k",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "y_k",
+        "meaning": "The y-coordinate of the centre of pixel k.",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "(xk, yk) represents the coordinates of the centre of pixel k",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "d_k = d(\\mathbf{p}_k) \\equiv (\\mathbf{p}_k - \\mathbf{c}) \\cdot \\mathbf{n}",
+        "role": "transform",
+        "variables": [
+          "d_k",
+          "\\mathbf{p}_k",
+          "\\mathbf{c}",
+          "\\mathbf{n}"
+        ],
+        "dimensions": "pixels",
+        "assumptions": [
+          "\\mathbf{n} is a unit normal to the edge"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "dk = d( \u00aepk) \u225c( \u00aepk \u2212\u00aec) \u00b7 \u00aen",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "ESF_i \\equiv \\{(d_k, I_k)\\}\\;\\forall k\\,|\\,\\mathbf{p}_k \\in R",
+        "role": "model",
+        "variables": [
+          "ESF_i",
+          "d_k",
+          "I_k",
+          "\\mathbf{p}_k",
+          "R"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (2)",
+            "quote": "ESFi \u225c{(dk, Ik)} \u2200k| \u00aepk \u2208R.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "x_j = j/4, \\;\\text{for } j \\in \\mathbb{Z}",
+        "role": "transform",
+        "variables": [
+          "x_j",
+          "j"
+        ],
+        "dimensions": "pixels",
+        "assumptions": [
+          "example for 4\u00d7 oversampling"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "xj = j 4, for j \u2208Z.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "\\frac{x_{j-1}+x_j}{2} \\le d_k < \\frac{x_j + x_{j+1}}{2}",
+        "role": "transform",
+        "variables": [
+          "x_{j-1}",
+          "x_j",
+          "x_{j+1}",
+          "d_k"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "allocation of pixel k to bin j"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "xj\u22121 + xj 2 \\ledk < xj + xj+1 3.1.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\mathbf{n} = \\frac{1}{\\sqrt{p^2+q^2}}(-p, q)",
+        "role": "transform",
+        "variables": [
+          "\\mathbf{n}",
+          "p",
+          "q"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "slope of p rows over q columns, gcd(p,q)=1"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (5)",
+            "quote": "\\mathbf{n} = 1 p p2 + q2 (\u2212p, q).",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "d_k = \\frac{y_k q - x_k p}{\\sqrt{p^2+q^2}} + C",
+        "role": "transform",
+        "variables": [
+          "d_k",
+          "x_k",
+          "y_k",
+          "p",
+          "q",
+          "C"
+        ],
+        "dimensions": "pixels",
+        "assumptions": [
+          "C = \\mathbf{c} \\cdot \\mathbf{n}"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (6)",
+            "quote": "dk = (ykq \u2212xkp) p p2 + q2 + C,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "ESF_{r,j} = \\frac{\\sum_k \\mathrm{rect}(w d_k - w x_j) I_k}{\\sum_k \\mathrm{rect}(w d_k - w x_j)}",
+        "role": "transform",
+        "variables": [
+          "ESF_{r,j}",
+          "w",
+          "d_k",
+          "x_j",
+          "I_k"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "rect represents box convolution, w reciprocal bin width"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (7)",
+            "quote": "where ESFr, j represents bin j of the regularly sampled ESFr, and w represents the reciprocal bin width, e.g. w = 8 for 8\u00d7 oversampling.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "ESF_{r,j} = \\frac{\\sum_k h(d_k - x_j) I_k}{\\sum_k h(d_k - x_j)}",
+        "role": "transform",
+        "variables": [
+          "ESF_{r,j}",
+          "h",
+          "d_k",
+          "x_j",
+          "I_k"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "h is a suitable compact kernel function"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (8)",
+            "quote": "k h(dk \u2212xj)Ik \u00cd \u00cd ESFr, j = k h(dk \u2212xj)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "h(x)=\\begin{cases}e^{-\\alpha x^2}, & |x|\\le 2\\\\0,&\\text{otherwise}\\end{cases}",
+        "role": "model",
+        "variables": [
+          "h(x)",
+          "\\alpha",
+          "x"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "used for kernel-based interpolation, |x| in pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Equation (10)",
+            "quote": "e\u2212\u03b1x2, if |x| \u22642 0, otherwise h(x) =",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "w(x)=\\begin{cases}1, & |x|\\le \\beta\\\\ e^{-\\alpha |x|}, & \\text{otherwise}\\end{cases}",
+        "role": "transform",
+        "variables": [
+          "w(x)",
+          "\\beta",
+          "\\alpha",
+          "x"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "weighting function for polynomial regression"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Equation (11)",
+            "quote": "( 1, if |x| \u2264\u03b2 e\u2212\u03b1|x|, otherwise w(x) =",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "\\mathrm{MTF}(f)=\\frac{2}{\\pi}\\left|\\mathrm{sinc}(f\\cos\\theta)\\mathrm{sinc}(f\\sin\\theta)\\right|\\left[\\arccos(f)-f\\sqrt{1-f^2}\\right],",
+        "role": "model",
+        "variables": [
+          "\\mathrm{MTF}(f)",
+          "f",
+          "\\theta"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "0 \\le f \\le 1, sinc(x)=\\sin(\\pi x)/(\\pi x)"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Equation (12)",
+            "quote": "MTF( f ) = 2 \u03c0 |sinc( f cos \u03b8)sinc( f sin \u03b8)| 1 \u2212f 2 q arccos( f ) \u2212f",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "robust_kernel_based_interpolation",
+        "name": "Robust kernel-based interpolation method",
+        "purpose": "To construct a regularly-sampled ESF that is insensitive to edge orientation.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Determine the start of the ESF tails (dT).",
+            "inputs": [
+              "ESFr"
+            ],
+            "outputs": [
+              "dT"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "ESFr is 8x oversampled"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.2",
+                "quote": "The kernel-based interpolation algorithm determines the start of the ESF tails, dT, described in Section 4.1",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Estimate ESFr,j for bins where |xj| < dT using kernel-based interpolation.",
+            "inputs": [
+              "ESFi",
+              "dT"
+            ],
+            "outputs": [
+              "ESFr,j"
+            ],
+            "parameters": [
+              "alpha = 26"
+            ],
+            "preconditions": [
+              "|xj| < dT"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.2",
+                "quote": "applies Equation 8 with the kernel ... to all bins where |xj| < dT. ... An acceptable value for \u03b1 is 26",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Estimate ESFr,j for bins where |xj| >= dT using simple averaging.",
+            "inputs": [
+              "ESFi",
+              "dT"
+            ],
+            "outputs": [
+              "ESFr,j"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "|xj| >= dT"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.2",
+                "quote": "In the remaining bins, with |xj| \u2265dT, a simple average over the interval [xj \u22120.5, xj + 0.5] is used to estimate ESFr,j.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4.2",
+            "quote": "The kernel-based interpolation algorithm determines the start of the ESF tails, dT, described in Section 4.1, and applies Equation 8 with the kernel",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "robust_local_polynomial_interpolation",
+        "name": "Robust local polynomial interpolation method",
+        "purpose": "To construct a regularly-sampled ESF using local polynomial fitting.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Determine the start of the ESF tails (dT).",
+            "inputs": [
+              "ESFr"
+            ],
+            "outputs": [
+              "dT"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.3",
+                "quote": "The local polynomial interpolation algorithm first determines the start of the ESF tails, denoted by the parameter dT, described in Section 4.1.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Construct the central part of the ESF using 6th order orthogonal Chebyshev polynomials.",
+            "inputs": [
+              "ESFi",
+              "dT"
+            ],
+            "outputs": [
+              "ESFr"
+            ],
+            "parameters": [
+              "polynomial order = 6",
+              "window width = 4.5 pixels"
+            ],
+            "preconditions": [
+              "|xj| < dT"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.3",
+                "quote": "The strategy is to use 6th order orthogonal Chebyshev polynomials of the \ufb01rst kind to construct the central part of the ESF where |xj| < dT",
+                "quote_kind": "text"
+              },
+              {
+                "page_printed": "11",
+                "page_pdf": 11,
+                "locator": "Section 4.3",
+                "quote": "the local polynomial \ufb01t is performed over a sliding window with a width of 4.5 pixels",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Perform simple averaging for the remaining bins.",
+            "inputs": [
+              "ESFi",
+              "dT"
+            ],
+            "outputs": [
+              "ESFr"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "|xj| >= dT"
+            ],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 4.3",
+                "quote": "dropping down to simple averaging over the window [xj \u22120.5, xj + 0.5] for the remaining bins with |xj| \u2265dT.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4.3",
+            "quote": "The local polynomial interpolation algorithm first determines the start of the ESF tails, denoted by the parameter dT, described in Section 4.1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "alpha (kernel-based)",
+        "value": 26.0,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "kernel-based interpolation",
+            "free_text": "Optimization of kernel parameter"
+          }
+        ],
+        "rationale_quote": "An acceptable value for \u03b1 is 26, obtained through optimization in Section 5.2.",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 4.2",
+            "quote": "An acceptable value for \u03b1 is 26, obtained through optimization in Section 5.2.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "alpha (polynomial-based)",
+        "value": 5.5,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "local polynomial interpolation",
+            "free_text": "Optimization of weighting parameter"
+          }
+        ],
+        "rationale_quote": "Through the optimization process described in Section 5.2 the value \u03b1 = 5.5 is found to o\ufb00er good performance in the passband [0, 1] cycles per pixel.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.3",
+            "quote": "Through the optimization process described in Section 5.2 the value \u03b1 = 5.5 is found to o\ufb00er good performance in the passband [0, 1] cycles per pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "beta",
+        "value": 0.125,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "|xj|",
+            "operator": "<=",
+            "value": "0.5dT",
+            "free_text": "Weighting function parameter"
+          }
+        ],
+        "rationale_quote": "with \u03b2 = 0.125 when |xj| <= 0.5dT and \u03b2 = 0.250 for 0.5dt < |xj| < dT.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.3",
+            "quote": "with \u03b2 = 0.125 when |xj| <= 0.5dT and \u03b2 = 0.250 for 0.5dt < |xj| < dT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "beta",
+        "value": 0.25,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "|xj|",
+            "operator": "between",
+            "value": "0.5dT and dT",
+            "free_text": "Weighting function parameter"
+          }
+        ],
+        "rationale_quote": "with \u03b2 = 0.125 when |xj| <= 0.5dT and \u03b2 = 0.250 for 0.5dt < |xj| < dT.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.3",
+            "quote": "with \u03b2 = 0.125 when |xj| <= 0.5dT and \u03b2 = 0.250 for 0.5dt < |xj| < dT.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tikhonov ridge regression parameter",
+        "value": 5e-07,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "local polynomial interpolation",
+            "free_text": "Computing design matrix solution"
+          }
+        ],
+        "rationale_quote": "provided that a Tikhonov ridge regression parameter of approximately 5 \u00d7 10\u22127 is used when computing the solution using double-precision \ufb02oating point numbers.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.3",
+            "quote": "provided that a Tikhonov ridge regression parameter of approximately 5 \u00d7 10\u22127 is used when computing the solution using double-precision \ufb02oating point numbers.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Mean RMSE (f/4, noise-free)",
+        "value": "4.34e-04",
+        "unit": null,
+        "condition": "poly implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "6.75e-05",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/4 4.34e-04 \u00b1 6.75e-05",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/4, noise-free)",
+        "value": "6.10e-03",
+        "unit": null,
+        "condition": "masaoka implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "2.36e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/4 6.10e-03 \u00b1 2.36e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/4, noise-free)",
+        "value": "5.98e-04",
+        "unit": null,
+        "condition": "kernel implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "9.33e-05",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/4 5.98e-04 \u00b1 9.33e-05",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, noise-free)",
+        "value": "7.55e-04",
+        "unit": null,
+        "condition": "poly implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "8.33e-05",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/11 7.55e-04 \u00b1 8.33e-05",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, noise-free)",
+        "value": "3.97e-03",
+        "unit": null,
+        "condition": "masaoka implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.80e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/11 3.97e-03 \u00b1 1.80e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, noise-free)",
+        "value": "5.90e-04",
+        "unit": null,
+        "condition": "kernel implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "3.36e-05",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/11 5.90e-04 \u00b1 3.36e-05",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, noise-free)",
+        "value": "1.22e-03",
+        "unit": null,
+        "condition": "poly implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "1.46e-04",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/16 1.22e-03 \u00b1 1.46e-04",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, noise-free)",
+        "value": "3.40e-03",
+        "unit": null,
+        "condition": "masaoka implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.17e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/16 3.40e-03 \u00b1 1.17e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, noise-free)",
+        "value": "6.83e-04",
+        "unit": null,
+        "condition": "kernel implementation, noise-free images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "4.51e-05",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 1",
+            "quote": "f/16 6.83e-04 \u00b1 4.51e-05",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/4, CNR=35 dB)",
+        "value": "3.85e-03",
+        "unit": null,
+        "condition": "poly implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "1.36e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/4 3.85e-03 \u00b1 1.36e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/4, CNR=35 dB)",
+        "value": "7.43e-03",
+        "unit": null,
+        "condition": "masaoka implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "2.81e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/4 7.43e-03 \u00b1 2.81e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/4, CNR=35 dB)",
+        "value": "4.36e-03",
+        "unit": null,
+        "condition": "kernel implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.47e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/4 4.36e-03 \u00b1 1.47e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, CNR=35 dB)",
+        "value": "4.07e-03",
+        "unit": null,
+        "condition": "poly implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "1.36e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/11 4.07e-03 \u00b1 1.36e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, CNR=35 dB)",
+        "value": "5.89e-03",
+        "unit": null,
+        "condition": "masaoka implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "2.26e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/11 5.89e-03 \u00b1 2.26e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/11, CNR=35 dB)",
+        "value": "4.49e-03",
+        "unit": null,
+        "condition": "kernel implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.49e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/11 4.49e-03 \u00b1 1.49e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, CNR=35 dB)",
+        "value": "4.36e-03",
+        "unit": null,
+        "condition": "poly implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "masaoka",
+        "uncertainty": "1.41e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/16 4.36e-03 \u00b1 1.41e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, CNR=35 dB)",
+        "value": "5.51e-03",
+        "unit": null,
+        "condition": "masaoka implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.91e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/16 5.51e-03 \u00b1 1.91e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Mean RMSE (f/16, CNR=35 dB)",
+        "value": "4.68e-03",
+        "unit": null,
+        "condition": "kernel implementation, CNR=35 dB images, all 14 angles",
+        "dataset_ref": "synthetic image set",
+        "baseline": "poly",
+        "uncertainty": "1.49e-03",
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table 2",
+            "quote": "f/16 4.68e-03 \u00b1 1.49e-03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Masaoka's method",
+        "method_b": "poly and kernel-based methods",
+        "metric": "Standard deviation of RMSE",
+        "outcome": "Masaoka's method standard deviation is at least an order of magnitude greater",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5.4",
+            "quote": "The standard deviation of Masaoka\u2019s method is at least an order of magnitude greater than the other two methods",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The slanted-edge algorithm relies on the tilt in the knife-edge for oversampling.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section 2",
+            "quote": "Central to the idea of the slanted-edge algorithm is that the tilt in the knife-edge is responsible for the oversampling on which the method relies.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The Fourier Transform of the LSF yields a radial transect through the system Optical Transfer Function (OTF) along the angle \u03b8.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2",
+            "quote": "from the projection slice theorem [5] we know that the Fourier Transform (FT) of the LSF will yield a radial transect through the system Optical Transfer Function (OTF) along the angle \u03b8.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The synthetic images simulate an ideal aberration-free lens, focused perfectly, attached to a sensor with a perfectly square 100% fill-factor photosite apertures.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "The synthetic images simulate an ideal aberration-free lens, focused perfectly, attached to a sensor with a perfectly square 100% \ufb01ll-factor photosite apertures.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Robust slanted-edge implementation accuracy",
+        "behavior": "Yields accurate measurements regardless of edge orientation angle.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "These robust slanted-edge implementations are demonstrated yield accurate measurements, regardless of edge orientation angle or moderate image noise.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Simplistic implementations of the slanted-edge algorithm",
+        "effect": "Fail or produce inaccurate measurements at certain edge angles.",
+        "detection_signal": null,
+        "mitigation": "Use robust slanted-edge implementations.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The method can be applied to edges oriented at nearly any angle, but there are some angles that cause simplistic implementations of the algorithm to fail, or produce inaccurate measurements.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Edge orientation of 45 degrees",
+        "effect": "Aliasing will result if the system MTF is not bandlimited to below 0.71 cycles/pixel.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 7",
+            "quote": "These implementations even work on edge orientations of 45\u25e6, but aliasing will result if the system MTF is not bandlimited to below 0.71 cycles/pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The standard deviation of Masaoka\u2019s method is at least an order of magnitude greater than the robust polynomial and kernel-based methods.",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "Masaoka's method",
+            "free_text": "Comparison of standard deviation of RMSE"
+          }
+        ],
+        "payload": {
+          "value": 10.0,
+          "unit": "factor",
+          "comparator": ">="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5.4",
+            "quote": "The standard deviation of Masaoka\u2019s method is at least an order of magnitude greater than the other two methods",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "std_dev(Masaoka) >= 10 * std_dev(robust_methods)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+"""Command line of metron-studio: ``python -m metron_csk.studio <command>``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+import httpx
+import psycopg
+import yaml
+from dotenv import load_dotenv
+
+from metron_csk.capabilities.manifest import ingest_manifest
+from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
+from metron_csk.distill.ingest import ClaimIdRegistry
+from metron_csk.distill.publishable import build_bundle
+from metron_csk.mining import mine_candidate_method
+from metron_csk.store import apply_migrations, publish_release
+from metron_csk.store.validator import validate_release_bundle
+from metron_csk.studio import docs as docs_mod
+
+ROOT = Path(__file__).resolve().parents[3]
+STAGING = ROOT / "staging"
+CORPUS = STAGING / "distill_corpus.yaml"
+DISTILL_ROOT = STAGING / "distill_v2"
+MINING_DIR = STAGING / "mining"
+DOCS_MANIFEST = STAGING / "studio" / "docs_manifest.json"
+BASE_BUNDLE = ROOT / "knowledge" / "releases" / "m9_multiapp_bundle.json"
+CLAIM_REGISTRY = ROOT / "knowledge" / "registries" / "claim_ids.json"
+VOCAB = ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
+APP_MANIFEST = STAGING / "manifests" / "camera_calibration.manifest.json"
+
+
+def _config() -> dict[str, Any]:
+    return dict(yaml.safe_load((ROOT / "config" / "studio.yaml").read_text(encoding="utf-8")))
+
+
+def _corpus() -> list[dict[str, Any]]:
+    return list(yaml.safe_load(CORPUS.read_text(encoding="utf-8"))["sources"])
+
+
+def _dsn() -> str:
+    dsn = os.environ.get("DATABASE_URL", "").strip()
+    if not dsn:
+        raise SystemExit("DATABASE_URL is required (.env or environment)")
+    return dsn
+
+
+def cmd_status(_: argparse.Namespace) -> int:
+    sources = _corpus()
+    have = lambda name: sum((DISTILL_ROOT / s["src_id"] / name).exists() for s in sources)  # noqa: E731
+    print(f"corpus        {len(sources)} sources")
+    print(f"  extracted   {have('dr.json')}")
+    print(f"  audited     {have('audit_items.json')}")
+    print(f"  verified    {have('items.json')}")
+    changes = docs_mod.scan(ROOT, _config()["watch"], docs_mod.load_manifest(DOCS_MANIFEST))
+    pending = [c for c in changes if c.state != "unchanged"]
+    print(f"documentation {len(changes)} watched, {len(pending)} with unpublished changes")
+    print(f"mined methods {len(list(MINING_DIR.glob('MTH-*.json')))} candidates")
+    with psycopg.connect(_dsn(), connect_timeout=10) as conn:
+        conn.read_only = True
+        for channel, release in conn.execute(
+            "SELECT channel, release_id FROM csk_core.channel_pointers ORDER BY channel"
+        ).fetchall():
+            print(f"channel {channel:<11} -> {release}")
+        row = conn.execute(
+            "SELECT (SELECT count(*) FROM csk_core.documents), (SELECT count(*) FROM csk_core.chunks), "
+            "(SELECT count(*) FROM csk_core.claims)"
+        ).fetchone()
+        assert row is not None
+        print(f"postgres      {row[0]} documents, {row[1]} chunks, {row[2]} claims")
+    return 0
+
+
+def cmd_docs(_: argparse.Namespace) -> int:
+    changes = docs_mod.scan(ROOT, _config()["watch"], docs_mod.load_manifest(DOCS_MANIFEST))
+    for c in changes:
+        if c.state != "unchanged":
+            print(f"{c.state:<8} {c.document_id} (revision {c.revision})")
+    n = sum(c.state == "unchanged" for c in changes)
+    print(f"{len(changes) - n} change(s), {n} unchanged. `publish` sends new and changed documents.")
+    return 0
+
+
+def cmd_biblio(_: argparse.Namespace) -> int:
+    cfg = _config()["zotero"]
+    known = {str(s.get("zotero_key")) for s in _corpus()}
+    found: list[dict[str, Any]] = []
+    start = 0
+    try:
+        while True:
+            resp = httpx.get(
+                f"{cfg['api_url']}/items/top",
+                params={"tag": cfg["tag"], "format": "json", "limit": 100, "start": start},
+                headers={"Zotero-API-Version": "3"},
+                timeout=15,
+            )
+            resp.raise_for_status()
+            page = resp.json()
+            found.extend(page)
+            if len(page) < 100:
+                break
+            start += 100
+    except httpx.HTTPError as exc:
+        print(f"Cannot read Zotero ({type(exc).__name__}). Open Zotero and enable its local API.")
+        return 1
+    new = [i for i in found if i["key"] not in known]
+    for item in new:
+        print(f"{item['key']}  {item['data'].get('date', '')[:4]:<4}  {item['data'].get('title', '')}")
+    print(f"{len(found)} item(s) tagged {cfg['tag']}, {len(new)} not in the distillation corpus.")
+    missing = [s["src_id"] for s in _corpus() if s.get("status") != "ready"]
+    print(f"{len(missing)} corpus source(s) are blocked (missing PDF or oversize).")
+    return 0
+
+
+def cmd_distill(args: argparse.Namespace) -> int:
+    steps = [
+        ["distill_remaining.py", "--budget", str(args.budget)],
+        ["repair_symbols.py"],
+        ["audit_items.py"],
+        ["regate_staging.py", "--dr-name", "dr.repaired.json", "--write-items"],
+    ]
+    for step in steps:
+        print(f"== {step[0]}", flush=True)
+        code = subprocess.call([sys.executable, str(ROOT / "scripts" / step[0]), *step[1:]], cwd=ROOT)
+        if code:
+            return code
+    return 0
+
+
+def cmd_mine(args: argparse.Namespace) -> int:
+    vocab, _ = load_vocabulary_yaml(VOCAB)
+    entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    cap_by_tool = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
+    traces: list[Path] = []
+    for raw in args.paths:
+        p = Path(raw)
+        traces.extend(sorted(p.rglob("events.jsonl")) if p.is_dir() else [p])
+    if not traces:
+        print("No events.jsonl found.")
+        return 1
+    MINING_DIR.mkdir(parents=True, exist_ok=True)
+    existing = {
+        tuple(s["step_id"] for s in json.loads(f.read_text(encoding="utf-8"))["body"]["steps"]): f.stem
+        for f in MINING_DIR.glob("MTH-*.json")
+    }
+    number = max([900000, *(int(n.split("-")[1]) for n in existing.values())])
+    for trace in traces:
+        method_id = f"MTH-{number + 1:06d}"
+        method, verdict = mine_candidate_method(
+            trace,
+            cap_by_tool=cap_by_tool,
+            vocab=vocab,
+            method_id=method_id,
+            slug=f"mined_calibration_{number + 1}",
+            label_en=f"Mined calibration method {number + 1}",
+        )
+        steps = tuple(s["step_id"] for s in method["body"]["steps"])
+        if not verdict.passed:
+            print(f"REJECTED  {trace}: {'; '.join(verdict.reasons)}")
+        elif steps in existing:
+            print(f"DUPLICATE {trace}: same steps as {existing[steps]}")
+        else:
+            out = MINING_DIR / f"{method_id}.json"
+            out.write_text(json.dumps(method, indent=2) + "\n", encoding="utf-8")
+            existing[steps] = method_id
+            number += 1
+            print(f"MINED     {method_id}: {len(steps)} steps from {trace}")
+    return 0
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    registry = ClaimIdRegistry.load(CLAIM_REGISTRY)
+    base = json.loads(BASE_BUNDLE.read_text(encoding="utf-8"))
+    bundle, rep = build_bundle(base, DISTILL_ROOT, registry, _corpus(), release_id=args.release_id)
+
+    changes = docs_mod.scan(ROOT, _config()["watch"], docs_mod.load_manifest(DOCS_MANIFEST))
+    n_docs = 0
+    for change in changes:
+        if change.state == "removed":
+            continue
+        document, chunks = docs_mod.to_rows(change)
+        bundle["documents"].append(document)
+        bundle["chunks"].extend(chunks)
+        n_docs += 1
+
+    n_methods = 0
+    for path in sorted(MINING_DIR.glob("MTH-*.json")):
+        method = json.loads(path.read_text(encoding="utf-8"))
+        method["status"] = "reviewed"
+        bundle["entities"].append(method)
+        n_methods += 1
+
+    print(
+        f"release {args.release_id} -> channel staging\n"
+        f"  literature: {rep.documents} documents, {rep.claims} claims, "
+        f"{rep.accepted_items}/{rep.total_items} items accepted, {len(rep.skipped)} sources skipped\n"
+        f"  playbooks:  {n_docs} documents\n"
+        f"  methods:    {n_methods} mined\n"
+        f"  total:      {len(bundle['documents'])} documents, {len(bundle['chunks'])} chunks"
+    )
+    issues = validate_release_bundle(bundle, schemas_dir=ROOT / "schemas")
+    if issues:
+        for issue in issues[:20]:
+            print(f"  ISSUE {issue.code} {issue.path}: {issue.message}")
+        print(f"{len(issues)} validation issue(s); nothing published.")
+        return 1
+    if args.dry_run:
+        print("dry-run: nothing written.")
+        return 0
+    with psycopg.connect(_dsn(), autocommit=True) as conn:
+        apply_migrations(conn)
+        publish_release(conn, bundle, schemas_dir=ROOT / "schemas")
+    registry.save(CLAIM_REGISTRY)
+    DOCS_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    DOCS_MANIFEST.write_text(json.dumps(docs_mod.manifest_after(changes), indent=2) + "\n", encoding="utf-8")
+    print("published. The production channel was not modified.")
+    return 0
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    load_dotenv(ROOT / ".env")
+    ap = argparse.ArgumentParser(prog="metron-studio", description=__doc__)
+    sub = ap.add_subparsers(dest="command", required=True)
+    sub.add_parser("status", help="Corpus, documentation and database state").set_defaults(fn=cmd_status)
+    sub.add_parser("docs", help="Show new or changed watched documentation").set_defaults(fn=cmd_docs)
+    sub.add_parser("biblio", help="List Zotero items not yet in the corpus").set_defaults(fn=cmd_biblio)
+    p = sub.add_parser("distill", help="Extract, repair, audit and verify pending sources (spends money)")
+    p.add_argument("--budget", type=float, required=True, help="Extraction budget in USD")
+    p.set_defaults(fn=cmd_distill)
+    p = sub.add_parser("mine", help="Mine candidate methods from trace files or folders")
+    p.add_argument("paths", nargs="+")
+    p.set_defaults(fn=cmd_mine)
+    p = sub.add_parser("publish", help="Publish everything verified to the staging channel")
+    p.add_argument("--release-id", required=True)
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(fn=cmd_publish)
+    args = ap.parse_args(argv)
+    return int(args.fn(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

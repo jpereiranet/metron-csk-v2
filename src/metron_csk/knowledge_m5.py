@@ -22,6 +22,8 @@ DEFAULT_VOCAB_PATH = Path("knowledge/vocabularies/camera_calibration.state_vars.
 DEFAULT_OUT_BUNDLE = Path("knowledge/releases/m5_reference_case.json")
 
 _GLOSSARY_VERSION = "1.0.0"
+# Entities whose content changed after first publication (published versions are immutable).
+_VERSION_OVERRIDES = {"RUL-000001": "1.0.1"}
 _REVIEWER = "jose"
 _REVIEWED_AT = "2026-12-13T20:00:00Z"
 
@@ -450,7 +452,7 @@ def _rules_and_translations() -> tuple[list[dict[str, Any]], list[dict[str, Any]
                 "entity_id": eid,
                 "kind": "rule",
                 "slug": slug,
-                "version": "1.0.0",
+                "version": _VERSION_OVERRIDES.get(eid, "1.0.0"),
                 "canonical_lang": "en",
                 "status": "reviewed",
                 "visibility": "licensed",
@@ -476,9 +478,9 @@ def _rules_and_translations() -> tuple[list[dict[str, Any]], list[dict[str, Any]
                 "ip_clearance": "proprietary_formalization",
             }
         )
-        translations.append(_human_tr(eid, "1.0.0", "label", label_es, label_en))
-        translations.append(_human_tr(eid, "1.0.0", "summary", sum_es, sum_en))
-        translations.append(_human_tr(eid, "1.0.0", "message_template", msg_es, msg_en))
+        translations.append(_human_tr(eid, _VERSION_OVERRIDES.get(eid, "1.0.0"), "label", label_es, label_en))
+        translations.append(_human_tr(eid, _VERSION_OVERRIDES.get(eid, "1.0.0"), "summary", sum_es, sum_en))
+        translations.append(_human_tr(eid, _VERSION_OVERRIDES.get(eid, "1.0.0"), "message_template", msg_es, msg_en))
     return entities, translations
 
 

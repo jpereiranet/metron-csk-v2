@@ -1,0 +1,1399 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000096",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "benchmark",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Sensor aging, specifically hot-pixel accumulation, causes gradual perception instability that is not captured by conventional accuracy metrics in early stages.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The results show that both confidence and localization variance increase with simulated sensor age, while mean detection accuracy remains largely unchanged in early stages of degradation.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1",
+          "quote": "This creates a methodological need for measurable indicators that connect physical sensor degradation to perception-level behavior.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Variance-based uncertainty metrics (confidence variance and localization variance) can serve as early indicators of sensor degradation before conventional accuracy metrics degrade.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "These results confirm that uncertainty-based metrics provide an early indicator of sensor degradation before conventional accuracy metrics degrade",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1",
+          "quote": "Rather than waiting for detection accuracy to decline, we investigate whether variance-based uncertainty metrics can reveal increasing perception instability at earlier degradation stages.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Hot-pixel accumulation in solid-state image sensors",
+      "Automotive perception systems",
+      "Object detection architectures (YOLO, FCOS, Faster R-CNN, DETR)",
+      "Simulation of sensor degradation"
+    ],
+    "scope_out": [
+      "Lens degradation",
+      "Cover-glass degradation",
+      "Contamination",
+      "Defocus",
+      "Corrosion",
+      "Gain drift",
+      "Sensitivity loss"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Bumblebee XB3 stereo camera",
+          "details": "Global-shutter CCD sensor, pixel pitch 3.75 \u03bcm, active area 17.3 mm2.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4",
+              "quote": "The Bumblebee XB3 uses a CCD sensor with a pixel pitch of S= 3.75 \u03bcm and an active area of approximately As\u224817.3 mm2.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Basler acA1600-60gc",
+          "details": "Global-shutter CMOS sensor (e2v EV76C570), pixel pitch 4.5 \u03bcm, active area 29.2 mm2.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4",
+              "quote": "Each camera is a Basler acA1600-60gc unit equipped with an e2v EV76C570 global-shutter CMOS sensor.",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4",
+              "quote": "The sensor features a pixel pitch of S= 4.5 \u03bcm and a native resolution of approximately 1600 \u00d7 1200 pixels.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Confidence variance",
+          "details": "Quantifies sensitivity of detector's semantic belief to stochastic sensor defects.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.3",
+              "quote": "It quantifies the sensitivity of the detector\u2019s semantic belief to stochastic sensor defects. An increase in confidence variance indicates growing instability of the detector output",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Localization (IoU) variance",
+          "details": "Measures spatial inconsistency of object localization under sensor aging.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.3",
+              "quote": "This metric measures how stable object localization remains under sensor aging. Higher IoU variance indicates increasing spatial inconsistency.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Oxford RobotCar Dataset",
+          "details": "Automotive benchmark with raw Bayer images, 1280 x 960 resolution.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4",
+              "quote": "We first conduct controlled experiments on raw Bayer images from the Oxford RobotCar Dataset [29]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "nuScenes dataset",
+          "details": "Large-scale multi-camera benchmark with ground-truth annotations.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 4",
+              "quote": "To complement the controlled raw-image experiments and enable evaluation against ground-truth annotations, we extend the analysis to the nuScenes dataset [30].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "YOLO",
+          "details": "Object detection architecture.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.2",
+              "quote": "the experiments are conducted using multiple pretrained object detectors representing anchor-based, anchor-free, and transformer-based architectures, namely YOLO, FCOS, Faster R-CNN, and DETR",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "FCOS",
+          "details": "Object detection architecture.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.2",
+              "quote": "the experiments are conducted using multiple pretrained object detectors representing anchor-based, anchor-free, and transformer-based architectures, namely YOLO, FCOS, Faster R-CNN, and DETR",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Faster R-CNN",
+          "details": "Object detection architecture.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.2",
+              "quote": "the experiments are conducted using multiple pretrained object detectors representing anchor-based, anchor-free, and transformer-based architectures, namely YOLO, FCOS, Faster R-CNN, and DETR",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "DETR",
+          "details": "Object detection architecture.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.2",
+              "quote": "the experiments are conducted using multiple pretrained object detectors representing anchor-based, anchor-free, and transformer-based architectures, namely YOLO, FCOS, Faster R-CNN, and DETR",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Sensor aging",
+        "definition_quote": "Camera imaging systems inevitably undergo aging during operation. Degradation can occur both in optical and in electrical components of visual systems.",
+        "scope": "imaging systems",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Camera imaging systems inevitably undergo aging during operation. Degradation can occur both in optical and in electrical components of visual systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Hot-pixel",
+        "definition_quote": "The expected number of hot-pixels N(t) after the operational time period t increases linearly as N(t) = D A_s t",
+        "scope": "solid-state image sensors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "The expected number of hot-pixels N(t) after the operational time period t increases linearly as N(t) = D A_s t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "term": "Dark current",
+        "definition_quote": "Dark current, dark pixels, and fixed-pattern noise are permanent effects in image sensors. They create unwanted signal even when no light is present",
+        "scope": "image sensors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Dark current, dark pixels, and fixed-pattern noise are permanent effects in image sensors. They create unwanted signal even when no light is present",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Confidence variance",
+        "definition_quote": "It quantifies the sensitivity of the detector\u2019s semantic belief to stochastic sensor defects.",
+        "scope": "perception uncertainty",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 4.3",
+            "quote": "It quantifies the sensitivity of the detector\u2019s semantic belief to stochastic sensor defects.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Localization (IoU) variance",
+        "definition_quote": "This metric measures how stable object localization remains under sensor aging.",
+        "scope": "perception uncertainty",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 4.3",
+            "quote": "This metric measures how stable object localization remains under sensor aging.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Defect-pixel correction (DPC)",
+        "definition_quote": "Manufacturer documentation describes static DPC, where known defect locations are corrected using stored defect-pixel maps, as well as dynamic DPC, where defective or hot pixels are detected and corrected",
+        "scope": "image signal processing",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.2",
+            "quote": "Manufacturer documentation describes static DPC, where known defect locations are corrected using stored defect-pixel maps, as well as dynamic DPC, where defective or hot pixels are detected and corrected",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "N(t)",
+        "meaning": "expected number of hot-pixels",
+        "dimension": "count",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "The expected number of hot-pixels N(t) after the operational time period t increases linearly as N(t) = D A_s t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "hot-pixel defect density",
+        "dimension": "defects per area per time",
+        "unit": "defects \u22c5 mm^-2 \u22c5 year^-1",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "D is the hot-pixel defect density (defects \u22c5mm\u22122 \u22c5year\u22121)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A_s",
+        "meaning": "sensor area",
+        "dimension": "area",
+        "unit": "mm^2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "A_s is the sensor area (mm2)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "operational time",
+        "dimension": "time",
+        "unit": "years",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "t is the operational time in years.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S",
+        "meaning": "pixel pitch",
+        "dimension": "length",
+        "unit": "micrometers",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "S denotes the pixel pitch in micrometers",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "effective image-level footprint of a single hot-pixel defect",
+        "dimension": "area",
+        "unit": "pixels per defect",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1",
+            "quote": "K denotes the effective image-level footprint of a single hot-pixel defect after ISP processing, measured in number of affected RGB pixels per defect.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "N(t) = D A_s t",
+        "role": "model",
+        "variables": [
+          "N(t)",
+          "D",
+          "A_s",
+          "t"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "linear growth of permanent hot pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "N(t) = D A_s t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "D_{CCD} = 10^{-1.849} \\cdot S^{-2.25} \\cdot ISO^{0.687}",
+        "role": "model",
+        "variables": [
+          "D_{CCD}",
+          "S",
+          "ISO"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CCD sensor"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "DCCD = 10\u22121.849 \u22c5S\u22122.25 \u22c5\ud835\udc3c\ud835\udc46\ud835\udc420.687",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "D_{CMOS} = 10^{-1.16} \\cdot S^{-3.03} \\cdot ISO^{0.506}",
+        "role": "model",
+        "variables": [
+          "D_{CMOS}",
+          "S",
+          "ISO"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "CMOS sensor"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "DCMOS = 10\u22121.16 \u22c5S\u22123.03 \u22c5\ud835\udc3c\ud835\udc46\ud835\udc420.506",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "E[A_{img}(t)] \\approx N(t) A_{hot}",
+        "role": "model",
+        "variables": [
+          "E[A_{img}(t)]",
+          "N(t)",
+          "A_{hot}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "sparse-defect assumption"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (4)",
+            "quote": "E[Aimg(t)] \u2248N(t) Ahot",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "E[A_{img}(t)] \\approx D A_s K t",
+        "role": "model",
+        "variables": [
+          "E[A_{img}(t)]",
+          "D",
+          "A_s",
+          "K",
+          "t"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "sparse-defect assumption"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (6)",
+            "quote": "E[Aimg(t)] \u2248\ud835\udc37\ud835\udc34\ud835\udc60\ud835\udc3e\ud835\udc61",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "\\sigma^2_{conf} = \\text{Var}(c(o)_1, \\dots, c(o)_{N_{MC}})",
+        "role": "metric",
+        "variables": [
+          "\\sigma^2_{conf}",
+          "c(o)",
+          "N_{MC}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (7)",
+            "quote": "\ud835\udf0e2 conf = Var(\ud835\udc50(\ud835\udc5c) 1 , \u2026 , \ud835\udc50(\ud835\udc5c) \ud835\udc41MC)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "latex": "\\sigma^2_{IoU} = \\text{Var}(\\text{IoU}(o)_1, \\dots, \\text{IoU}(o)_{N_{MC}})",
+        "role": "metric",
+        "variables": [
+          "\\sigma^2_{IoU}",
+          "\\text{IoU}(o)",
+          "N_{MC}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (8)",
+            "quote": "\ud835\udf0e2 IoU = Var(IoU(\ud835\udc5c) 1 , \u2026 , IoU(\ud835\udc5c) \ud835\udc41MC)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "latex": "\\bar{c}(o) = \\frac{1}{N_{MC}} \\sum_{n=1}^{N_{MC}} c(o)_n",
+        "role": "metric",
+        "variables": [
+          "\\bar{c}(o)",
+          "N_{MC}",
+          "c(o)_n"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (9)",
+            "quote": "\ud835\udc50(\ud835\udc5c) = 1 \ud835\udc41MC \u2211 \ud835\udc41MC \ud835\udc5b=1 \ud835\udc50(\ud835\udc5c) \ud835\udc5b",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "latex": "G_{\\sigma^2} = \\frac{\\text{median}(\\sigma^2(t_2))}{\\text{median}(\\sigma^2(t_1))}",
+        "role": "metric",
+        "variables": [
+          "G_{\\sigma^2}",
+          "\\sigma^2(t_2)",
+          "\\sigma^2(t_1)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (10)",
+            "quote": "\ud835\udc3a\ud835\udf0e2 = median(\ud835\udf0e2(\ud835\udc612)) median(\ud835\udf0e2(\ud835\udc611))",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Monte Carlo Evaluation of Sensor Aging Effects on Perception",
+        "purpose": "To evaluate perception instability under physically motivated aging processes.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Construct reference image at t=0 and run detector to obtain reference objects",
+            "inputs": [
+              "Input image I(m)0"
+            ],
+            "outputs": [
+              "Reference objects {o}"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Input image I(m)0 provided"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Procedure 1",
+                "quote": "Construct reference image at t= 0 and run detector \ue23c once to obtain reference objects {\ud835\udc5c}",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Compute defect count N(t) according to Eq. (1)",
+            "inputs": [
+              "Operational time t"
+            ],
+            "outputs": [
+              "Defect count N(t)"
+            ],
+            "parameters": [
+              "D (defect density)",
+              "As (sensor area)",
+              "t (operational time)"
+            ],
+            "preconditions": [
+              "Operational time t defined"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Procedure 1",
+                "quote": "Compute defect count \ud835\udc41(\ud835\udc61) according to Eq. (1)",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Inject hot-pixel defects into a copy of I(m)0",
+            "inputs": [
+              "Input image I(m)0",
+              "Defect count N(t)"
+            ],
+            "outputs": [
+              "Aged image"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Cumulative defect growth across ages ensured"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Procedure 1",
+                "quote": "Inject hot-pixel defects into a copy of \ud835\udc3c(\ud835\udc5a) 0, ensuring cumulative defect growth across ages",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Run detector",
+            "inputs": [
+              "Aged image"
+            ],
+            "outputs": [
+              "Detections"
+            ],
+            "parameters": [],
+            "preconditions": [
+              "Detector model defined"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Procedure 1",
+                "quote": "Run detector \ue23c",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Match detections using IoU threshold",
+            "inputs": [
+              "Detections",
+              "Reference objects {o}"
+            ],
+            "outputs": [
+              "Matched detections"
+            ],
+            "parameters": [
+              "IoU threshold"
+            ],
+            "preconditions": [
+              "Reference objects defined"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Procedure 1",
+                "quote": "Match detections using IoU threshold \ud835\udf0f",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Procedure 1",
+            "quote": "Procedure 1: Monte Carlo Evaluation of Sensor Aging Effects on Perception",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "CCD defect density (D_CCD)",
+        "value": "10^-1.849 * S^-2.25 * ISO^0.687",
+        "unit": "defects * mm^-2 * year^-1",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor_type",
+            "operator": "==",
+            "value": "CCD",
+            "free_text": "For CCD sensors"
+          }
+        ],
+        "rationale_quote": "For CCD sensors, Chapman et al. report DCCD = 10^-1.849 * S^-2.25 * ISO^0.687",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "\ud835\udc37CCD = 10\u22121.849 \u22c5\ud835\udc46\u22122.25 \u22c5\ud835\udc3c\ud835\udc46\ud835\udc420.687",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "CMOS defect density (D_CMOS)",
+        "value": "10^-1.16 * S^-3.03 * ISO^0.506",
+        "unit": "defects * mm^-2 * year^-1",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor_type",
+            "operator": "==",
+            "value": "CMOS",
+            "free_text": "For active-pixel CMOS/APS sensors"
+          }
+        ],
+        "rationale_quote": "while for active-pixel CMOS/APS sensors they report DCMOS = 10^-1.16 * S^-3.03 * ISO^0.506",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "\ud835\udc37CMOS = 10\u22121.16 \u22c5\ud835\udc46\u22123.03 \u22c5\ud835\udc3c\ud835\udc46\ud835\udc420.506",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "name": "Oxford RobotCar CCD defect density",
+        "value": 0.02,
+        "unit": "defects * mm^-2 * year^-1",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "Oxford RobotCar",
+            "free_text": "For the CCD experiments"
+          }
+        ],
+        "rationale_quote": "For the CCD experiments, the defect density is set to DCCD = 0.02 defects * mm^-2 * year^-1",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 4",
+            "quote": "\ud835\udc37CCD = 0.02 defects \u22c5mm\u22122 \u22c5year\u22121",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "nuScenes CMOS defect density",
+        "value": 0.02,
+        "unit": "defects * mm^-2 * year^-1",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "nuScenes",
+            "free_text": "For consistency with the CCD-based experiments"
+          }
+        ],
+        "rationale_quote": "For consistency with the CCD-based experiments, we use DCMOS = 0.02 defects * mm^-2 * year^-1",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 4",
+            "quote": "\ud835\udc37CMOS = 0.02 defects \u22c5mm\u22122 \u22c5year\u22121",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "IoU threshold (raw data)",
+        "value": 0.3,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "raw sensor data",
+            "free_text": "For experiments without ground-truth annotations"
+          }
+        ],
+        "rationale_quote": "For experiments without ground-truth annotations (raw sensor data), a relaxed matching threshold of \u03c4IoU = 0.3 is used",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.2",
+            "quote": "a relaxed matching threshold of \ud835\udf0f\ud835\udc3c\ud835\udc5c\ud835\udc48 = 0.3 is used",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "IoU threshold (nuScenes)",
+        "value": 0.5,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "nuScenes",
+            "free_text": "For the nuScenes dataset"
+          }
+        ],
+        "rationale_quote": "For the nuScenes dataset [30], where ground-truth annotations are available, a standard threshold of \u03c4IoU = 0.5 is used",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 4.2",
+            "quote": "a standard threshold of \ud835\udf0f\ud835\udc3c\ud835\udc5c\ud835\udc48= 0.5 is used",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "UN_REG_157_SELF_CHECKS",
+        "modality": "shall",
+        "text_quote": "The same regulation requires continuous self-checks of system failures and sensing-system detection range",
+        "applies_when": [
+          {
+            "variable": "system",
+            "operator": "==",
+            "value": "Automated Lane Keeping Systems (ALKS)",
+            "free_text": "For Automated Lane Keeping Systems (ALKS)"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "The same regulation requires continuous self-checks of system failures and sensing-system detection range",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "UN_REG_157_PERFORMANCE_EVIDENCE",
+        "modality": "shall",
+        "text_quote": "requires the vehicle manufacturer to provide evidence that wear and aging do not reduce sensing-system performance below the minimum required values over the lifetime of the system",
+        "applies_when": [
+          {
+            "variable": "system",
+            "operator": "==",
+            "value": "Automated Lane Keeping Systems (ALKS)",
+            "free_text": "For Automated Lane Keeping Systems (ALKS)"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": "performance not reduced below minimum required values",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "requires the vehicle manufacturer to provide evidence that wear and aging do not reduce sensing-system performance below the minimum required values over the lifetime of the system",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "SFR@60",
+        "comparator": ">=",
+        "threshold": 0.5,
+        "unit": null,
+        "condition": "acceptance threshold for optical sharpness",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 2.1",
+            "quote": "all cameras remained above the \ud835\udc46\ud835\udc39\ud835\udc45@60 \u22650.5 acceptance threshold",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Baseline mAP0.50:0.95 (YOLOv8)",
+        "value": 0.239,
+        "unit": null,
+        "condition": "t=0, nuScenes dataset",
+        "dataset_ref": "nuScenes",
+        "baseline": "t=0",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Table 1",
+            "quote": "YOLOv8 0.239 0.300 0.567",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Baseline mAP0.50:0.95 (FCOS)",
+        "value": 0.265,
+        "unit": null,
+        "condition": "t=0, nuScenes dataset",
+        "dataset_ref": "nuScenes",
+        "baseline": "t=0",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Table 1",
+            "quote": "FCOS 0.265 0.377 0.496",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Baseline mAP0.50:0.95 (Faster R-CNN)",
+        "value": 0.306,
+        "unit": null,
+        "condition": "t=0, nuScenes dataset",
+        "dataset_ref": "nuScenes",
+        "baseline": "t=0",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Table 1",
+            "quote": "Faster R-CNN 0.306 0.468 0.311",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Baseline mAP0.50:0.95 (DETR)",
+        "value": 0.315,
+        "unit": null,
+        "condition": "t=0, nuScenes dataset",
+        "dataset_ref": "nuScenes",
+        "baseline": "t=0",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Table 1",
+            "quote": "DETR 0.315 0.495 0.180",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Confidence variance growth factor (5 to 20 years)",
+        "value": "6x-7x",
+        "unit": null,
+        "condition": "nuScenes dataset",
+        "dataset_ref": "nuScenes",
+        "baseline": "t=5 years",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "confidence variance grows by approximately 6\u00d7\u20137\u00d7 between 5 and 20 simulated years",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IoU variance (DETR, 5 years)",
+        "value": 1.9e-05,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.1",
+            "quote": "the IoU variance of DETR increases from 1.9 \u00d7 10\u22125 at 5 years to 5.7 \u00d7 10\u22125 at 20 years",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IoU variance (DETR, 20 years)",
+        "value": 5.7e-05,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": "t=5 years",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.1",
+            "quote": "the IoU variance of DETR increases from 1.9 \u00d7 10\u22125 at 5 years to 5.7 \u00d7 10\u22125 at 20 years",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IoU variance (YOLOv8, 5 years)",
+        "value": 2.2e-07,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.1",
+            "quote": "while YOLOv8 increases from 2.2 \u00d7 10\u22127 to 1.2 \u00d7 10\u22126",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "IoU variance (YOLOv8, 20 years)",
+        "value": 1.2e-06,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": "t=5 years",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 5.1",
+            "quote": "while YOLOv8 increases from 2.2 \u00d7 10\u22127 to 1.2 \u00d7 10\u22126",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Confidence variance (Raw Bayer, 20 years, no DPC)",
+        "value": 8e-06,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 5.5",
+            "quote": "confidence variance decreases from approximately 8 \u00d7 10\u22126 without DPC to about 10\u22127 with idealized DPC",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Confidence variance (Raw Bayer, 20 years, with idealized DPC)",
+        "value": 1e-07,
+        "unit": null,
+        "condition": "Oxford RobotCar dataset",
+        "dataset_ref": "Oxford RobotCar",
+        "baseline": "no DPC",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 5.5",
+            "quote": "confidence variance decreases from approximately 8 \u00d7 10\u22126 without DPC to about 10\u22127 with idealized DPC",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Hot-pixel aging",
+        "method_b": "Gaussian noise",
+        "metric": "Confidence variance",
+        "outcome": "Hot-pixel variance is approximately two orders of magnitude larger",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 5.3",
+            "quote": "hot-pixel variance is approximately two orders of magnitude larger than the Gaussian-noise baseline across all ages",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The expected number of hot-pixels N(t) after the operational time period t increases linearly as N(t) = D A_s t",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "The expected number of hot-pixels N(t) after the operational time period t increases linearly as N(t) = D A_s t",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "statement": "The formulation assumes linear superposition at the image level under sparse-defect conditions.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "The formulation therefore assumes linear superposition at the image level under sparse-defect conditions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Once a hot pixel appears in the sensor, it is assumed to be permanent over the operational lifetime",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 3.1",
+            "quote": "Once a hot pixel appears in the sensor, it is assumed to be permanent over the operational lifetime",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "mean detection accuracy",
+        "behavior": "remains largely unchanged in early stages of degradation",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "mean detection accuracy remains largely unchanged in early stages of degradation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "property": "mean recall",
+        "behavior": "remains stable within \u00b11%",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "mean recall at a common confidence threshold remains stable within \u00b11%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "higher defect densities",
+        "effect": "footprint overlap and nonlinear ISP effects would invalidate the linear approximation",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.1",
+            "quote": "at higher densities, footprint overlap and nonlinear ISP effects would invalidate the linear approximation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "DPC correction",
+        "effect": "DPC does not remove the broader sensor-aging problem: residual defects, clustered defects, row or column artifacts, and DPC correction artifacts may still accumulate",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 6",
+            "quote": "DPC does not remove the broader sensor-aging problem: residual defects, clustered defects, row or column artifacts, and DPC correction artifacts may still accumulate",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Confidence variance grows by approximately 6\u00d7\u20137\u00d7 between 5 and 20 simulated years",
+        "conditions": [
+          {
+            "variable": "time",
+            "operator": "between",
+            "value": "5 and 20 years",
+            "free_text": "between 5 and 20 simulated years"
+          }
+        ],
+        "payload": {
+          "value": 6.5,
+          "unit": "x",
+          "comparator": "approx"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "confidence variance grows by approximately 6\u00d7\u20137\u00d7 between 5 and 20 simulated years",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "confidence_variance(t=20) / confidence_variance(t=5) approx 6-7"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Uncertainty-based metrics provide an early indicator of sensor degradation before conventional accuracy metrics degrade",
+        "conditions": [
+          {
+            "variable": "degradation_stage",
+            "operator": "==",
+            "value": "early",
+            "free_text": "early stages of degradation"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "uncertainty-based metrics provide an early indicator of sensor degradation before conventional accuracy metrics degrade",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "uncertainty_metrics_degrade_before_accuracy_metrics"
+      }
+    ]
+  }
+}

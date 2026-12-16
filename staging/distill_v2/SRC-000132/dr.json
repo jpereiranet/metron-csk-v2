@@ -1,0 +1,1139 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000132",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Existing distortion models (polynomial/parametric) are fixed and struggle with irregular/non-stationary distortion. Generic deep learning requires large datasets. Standard GPs use global smoothness, which is restrictive.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "We address distortion correction for cameras with highly irregular or non-stationary distortion fields, where fixed polynomial models and generic learning-based rectification methods can struggle.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "Introduction",
+          "quote": "A limitation of conventional GP-based distortion correction is that a single GP with a stationary kernel uses one global notion of smoothness across the image plane.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Deep Gaussian Processes (DGPs) can model non-linear, non-stationary distortion mappings while preserving per-pixel predictive uncertainty, and can be trained on limited structured calibration data.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "We propose a framework based on Deep Gaussian Processes (DGPs) to model the non-linear mapping required for undistortion.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "4",
+          "page_pdf": 4,
+          "locator": "Introduction",
+          "quote": "DGPs are expected to mitigate this limitation by composing multiple GP layers. The intermediate latent mappings can non-linearly transform the input space before the final regression",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Cameras with highly irregular or non-stationary distortion fields",
+      "Device-specific calibration",
+      "Low-data settings (limited structured calibration images)",
+      "Fisheye and wide-angle lenses",
+      "Endoscopic cameras"
+    ],
+    "scope_out": [
+      "Generic deep learning methods requiring large datasets",
+      "State-of-the-art performance against generic deep rectification networks",
+      "Full metric calibration benchmark with independent ground truth"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Raspberry Pi with ZeroCam FishEye lens",
+          "details": "Field of view 170\u00b0, resolution 2048 \u00d7 1536.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.1",
+              "quote": "A Raspberry Pi with a ZeroCam FishEye lens (Raspberry Pi Ltd., Cambridge, UK) (field of view 170\u00b0) and a resolution of 2048 \u00d7 1536.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Theta Z1 360\u00b0 camera",
+          "details": "Resolution 1920 \u00d7 1920.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.1",
+              "quote": "A Theta Z1 360\u00b0 camera (Ricoh Company, Tokyo, Japan) (we only used one of the two 180\u00b0 camera images) with a 1920 \u00d7 1920 resolution.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "PillCam Crohn\u2019s Capsule camera",
+          "details": "Field of view 172\u00b0, resolution 886 \u00d7 886.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.1",
+              "quote": "A PillCamTM Crohn\u2019s Capsule camera (field of view 172\u00b0) used in endoscopy. We cropped its images from the recorded video to a resolution of 886 \u00d7 886",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Structured calibration acquisition",
+          "details": "2N black images with one white column/row of pixels, systematically shifted.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 3.1",
+              "quote": "We present the camera we wish to calibrate with 2N black images in which one column of pixels is made white. The white column is systematically shifted",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Built-in lights",
+          "details": "Built-in lights for PillCam.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Figure 5 caption",
+              "quote": "central overexposure from the built-in lights.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Intersection correspondences",
+          "details": "Intersection of horizontal and vertical lines.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Section 3.1",
+              "quote": "This yields a blob of the brightest pixels in the overlapping curved lines. We determine the uv-coordinates of that blob.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "RPI, Theta, Pillcam",
+          "details": "Three camera datasets with increasing distortion complexity.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "We evaluate the method on three real camera datasets with increasing distortion complexity.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "GPyTorch",
+          "details": "Version 1.15, built on PyTorch.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 4.1",
+              "quote": "The (Deep) Gaussian Process models are implemented in GPyTorch version 1.15 by [30], a software platform for scalable GPs built on PyTorch.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Camera Calibration Toolbox of MATLAB",
+          "details": "MATLAB R2024b implementation.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 4.1",
+              "quote": "In this work, we used the Camera Calibration Toolbox of MATLAB R2024b implementation.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Deep Gaussian Processes",
+        "definition_quote": "Deep Gaussian Processes (DGPs) [17], which are probabilistic machine learning techniques that extend the capabilities of traditional Gaussian Processes (GPs) by introducing a hierarchical, layered structure.",
+        "scope": "probabilistic machine learning",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1",
+            "quote": "Deep Gaussian Processes (DGPs) [17], which are probabilistic machine learning techniques that extend the capabilities of traditional Gaussian Processes (GPs) by introducing a hierarchical, layered structure.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Automatic Relevance Determination",
+        "definition_quote": "Alternatively, a different lengthscale parameter for each input dimension can be implemented. This technique is called automatic relevance determination (ARD) and allows for functions that behave differently in each input dimension.",
+        "scope": "Gaussian process kernel parameterization",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "Alternatively, a different lengthscale parameter for each input dimension can be implemented. This technique is called automatic relevance determination (ARD) and allows for functions that behave differently in each input dimension.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Evidence Lower Bound",
+        "definition_quote": "The training process involves maximizing the Evidence Lower Bound (ELBO), which is equivalent to minimizing the Kullback\u2013Leibler (KL) divergence between the approximate and true posterior.",
+        "scope": "variational inference",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3.2",
+            "quote": "The training process involves maximizing the Evidence Lower Bound (ELBO), which is equivalent to minimizing the Kullback\u2013Leibler (KL) divergence between the approximate and true posterior.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Inducing points",
+        "definition_quote": "They act as a small set of pseudo-observations that summarise the large dataset.",
+        "scope": "computational complexity reduction",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3.2",
+            "quote": "To address the cubic computational complexity (O(N3)), inducing points are introduced. They act as a small set of pseudo-observations that summarise the large dataset.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "\u03b8",
+        "meaning": "vector of hyperparameters",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.2",
+            "quote": "Typically, the covariance function, or kernel, is parametrised by \u03b8, a vector of hyperparameters.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c3\u00b2_f",
+        "meaning": "outputscale factor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "f is the outputscale factor and l the lengthscale that determines the radius of influence of the training points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "l",
+        "meaning": "lengthscale",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "f is the outputscale factor and l the lengthscale that determines the radius of influence of the training points.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "lj",
+        "meaning": "separate lengthscale parameter for each of the d input dimensions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "in which lj is a separate lengthscale parameter for each of the d input dimensions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "y = f(x) + \\epsilon, \\epsilon \\sim \\mathcal{N}(0, \\sigma^2_\\epsilon)",
+        "role": "model",
+        "variables": [
+          "y",
+          "f(x)",
+          "\\epsilon",
+          "\\sigma^2_\\epsilon"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Gaussian noise"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (1)",
+            "quote": "y = f (x) + \u03f5, \u03f5 \u223cN (0, \u03c32 \u03f5 ),",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "k_{SE}(x, x') = \\sigma^2_f \\exp \\left( \\frac{-|x - x'|^2}{2l^2} \\right)",
+        "role": "model",
+        "variables": [
+          "k_{SE}",
+          "x",
+          "x'",
+          "\\sigma^2_f",
+          "l"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "squared exponential kernel"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (6)",
+            "quote": "kSE(x, x\u2032) = \u03c32 f exp \u2212|x \u2212x\u2032|2 2l2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "k_{SEARD}(x, x') = \\sigma^2_f \\exp \\left( -\\frac{1}{2} \\sum_{j=1}^d \\frac{(x_j - x'_j)^2}{l_j^2} \\right)",
+        "role": "model",
+        "variables": [
+          "k_{SEARD}",
+          "x",
+          "x'",
+          "\\sigma^2_f",
+          "d",
+          "x_j",
+          "x'_j",
+          "l_j"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "squared exponential kernel with ARD"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (7)",
+            "quote": "kSEARD(x, x\u2032) = \u03c32 f exp \u22121 2 d \u2211 j=1 (xj \u2212x\u2032 j)2 lj 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "latex": "\\log p(y|\\theta, X) \\propto -\\frac{1}{2} y^T [K_{X,X} + \\sigma^2_\\epsilon I]^{-1} y - \\frac{1}{2} \\log |K_{X,X} + \\sigma^2_\\epsilon I|",
+        "role": "model",
+        "variables": [
+          "y",
+          "\\theta",
+          "X",
+          "K_{X,X}",
+          "\\sigma^2_\\epsilon",
+          "I"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Gaussian likelihood"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (8)",
+            "quote": "log p(y|\u03b8, X) \u221d \u22121 2 yT [KX,X + \u03c32 \u03f5 I]\u22121 y \u2212 1 2 log |KX,X + \u03c32 \u03f5 I|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "latex": "f(x) = f_n(f_{n-1}(...f_2(f_1(x))...))",
+        "role": "model",
+        "variables": [
+          "f(x)",
+          "f_n",
+          "x"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Deep Gaussian Process"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Equation (9)",
+            "quote": "f (x) = fn( fn\u22121(...f2( f1(x))...))",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "DGP_calibration_acquisition",
+        "name": "Structured calibration acquisition for DGP-based distortion removal",
+        "purpose": "To generate training data for a Deep Gaussian Process (DGP) model to learn the mapping from distorted image pixel coordinates (u, v) to virtual grid coordinates (x, y).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Display a sequence of images on a screen, where each image contains a single white line (column or row) systematically shifted.",
+            "inputs": [
+              "2N black images with one white column",
+              "2N black images with one white row"
+            ],
+            "outputs": [
+              "2 * 2N images"
+            ],
+            "parameters": [
+              "2N = 512"
+            ],
+            "preconditions": [
+              "The camera is presented with a sequence of images on a screen."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 3.1",
+                "quote": "We define a grid of 2N rows and 2N columns in the virtual (x, y) reference system. We present the camera we wish to calibrate with 2N black images",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Filter pixels darker than 90 percent of the maximum intensity to identify the brightest pixels in the overlapping curved lines.",
+            "inputs": [
+              "Average image of row and column images"
+            ],
+            "outputs": [
+              "Blob of brightest pixels (uv-coordinates)"
+            ],
+            "parameters": [
+              "90 percent threshold"
+            ],
+            "preconditions": [
+              "Images of white lines recorded."
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 3.1",
+                "quote": "For every combination of images of a row and a column, we take the average image and filter out the pixels that are darker than 90 percent of the maximum.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.1",
+            "quote": "We define a grid of 2N rows and 2N columns in the virtual (x, y) reference system. We present the camera we wish to calibrate with 2N black images",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Number of horizontal and vertical lines",
+        "value": 512,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "dataset",
+            "operator": "==",
+            "value": "full",
+            "free_text": "For the full datasets, total number of columns and rows is 2^9 = 512."
+          }
+        ],
+        "rationale_quote": "In our experiments, the total number of columns and rows is 2^9 = 512.",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.1",
+            "quote": "In our experiments, the total number of columns and rows is 2^9 = 512.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Intensity threshold for line detection",
+        "value": 0.9,
+        "unit": "percent",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "line_detection",
+            "operator": "==",
+            "value": "filtering",
+            "free_text": "Filtering out pixels darker than 90 percent of the maximum."
+          }
+        ],
+        "rationale_quote": "For every combination of images of a row and a column, we take the average image and filter out the pixels that are darker than 90 percent of the maximum.",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.1",
+            "quote": "For every combination of images of a row and a column, we take the average image and filter out the pixels that are darker than 90 percent of the maximum.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Normalised collinearity error",
+        "comparator": "<",
+        "threshold": 0.1,
+        "unit": null,
+        "condition": "The colour scale is capped at a normalised error of 0.1 to preserve contrast among the relevant low-error regions.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 4.5",
+            "quote": "The colour scale is capped at a normalised error of 0.1 to preserve contrast among the relevant low-error regions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Total training time",
+        "value": 7123.75,
+        "unit": "s",
+        "condition": "RPI dataset, DGP 512 model",
+        "dataset_ref": "RPI",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "RPI DGP 512 7123.75 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 4046.5,
+        "unit": "s",
+        "condition": "RPI dataset, DGP2 512 model",
+        "dataset_ref": "RPI",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "RPI DGP2 512 4046.50 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 0.3,
+        "unit": "s",
+        "condition": "RPI dataset, MLP 512 model",
+        "dataset_ref": "RPI",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "RPI MLP 512 0.30 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 339.05,
+        "unit": "s",
+        "condition": "Theta dataset, GP 512 model",
+        "dataset_ref": "Theta",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Theta GP 512 339.05 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 2383.5,
+        "unit": "s",
+        "condition": "Theta dataset, DGP 512 model",
+        "dataset_ref": "Theta",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Theta DGP 512 2383.50 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 2480.0,
+        "unit": "s",
+        "condition": "Theta dataset, DGP2 512 model",
+        "dataset_ref": "Theta",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Theta DGP2 512 2480.00 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 2.8,
+        "unit": "s",
+        "condition": "Theta dataset, MLP 512 model",
+        "dataset_ref": "Theta",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Theta MLP 512 2.80 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 7023.96,
+        "unit": "s",
+        "condition": "Pillcam dataset, DGP 512 model",
+        "dataset_ref": "Pillcam",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Pillcam DGP 512 7023.96 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 10092.5,
+        "unit": "s",
+        "condition": "Pillcam dataset, DGP2 512 model",
+        "dataset_ref": "Pillcam",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Pillcam DGP2 512 10,092.50 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Total training time",
+        "value": 0.35,
+        "unit": "s",
+        "condition": "Pillcam dataset, MLP 512 model",
+        "dataset_ref": "Pillcam",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Table 1",
+            "quote": "Pillcam MLP 512 0.35 s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Detected intersection correspondences",
+        "value": 29532,
+        "unit": "count",
+        "condition": "RPI dataset",
+        "dataset_ref": "RPI",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "they yield up to 29,532, 11,311, and 31,686 detected intersection correspondences for the RPI, Theta, and Pillcam datasets, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Detected intersection correspondences",
+        "value": 11311,
+        "unit": "count",
+        "condition": "Theta dataset",
+        "dataset_ref": "Theta",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "they yield up to 29,532, 11,311, and 31,686 detected intersection correspondences for the RPI, Theta, and Pillcam datasets, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Detected intersection correspondences",
+        "value": 31686,
+        "unit": "count",
+        "condition": "Pillcam dataset",
+        "dataset_ref": "Pillcam",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "they yield up to 29,532, 11,311, and 31,686 detected intersection correspondences for the RPI, Theta, and Pillcam datasets, respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Polynomial calibration",
+        "method_b": "DGP/DGP2",
+        "metric": "Normalised collinearity-error distributions",
+        "outcome": "Polynomial calibration remains strongest for the regular radial RPI distortion",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Polynomial calibration remains strongest for the regular radial RPI distortion",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "DGP/DGP2",
+        "method_b": "standard GP and lightweight MLP",
+        "metric": "Normalised collinearity-error distributions",
+        "outcome": "DGP and DGP2 models show lower normalised collinearity-error distributions than the standard GP and lightweight MLP baselines on the more distorted Theta and Pillcam datasets",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "DGP and DGP2 models show lower normalised collinearity-error distributions than the standard GP and lightweight MLP baselines on the more distorted Theta and Pillcam datasets.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The squared exponential kernel is infinitely differentiable, ensuring smooth function outputs, which aligns with the continuous nature of lens distortions.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 3.2",
+            "quote": "The squared exponential kernel, a popular choice in kernel-based machine learning, is infinitely differentiable, ensuring smooth function outputs. This assumption aligns well with the continuous nature of the lens distortions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "A deeper DGP is not automatically preferable to a shallower one.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 3.2",
+            "quote": "For this reason, we did not assume that a deeper DGP is automatically preferable.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Stationary data covariance",
+        "behavior": "The covariance between two data points depends solely on the distance between them, not on their specific location in the input space.",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 4.2",
+            "quote": "Stationary data is characterized by the property that the covariance between two data points is described satisfactorily as depending solely on the distance between them, not on their specific location",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Conventional GP-based distortion correction",
+        "effect": "A single GP with a stationary kernel uses one global notion of smoothness across the image plane, which is restrictive for complex lens distortion fields.",
+        "detection_signal": null,
+        "mitigation": "Use of DGPs by composing multiple GP layers.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Introduction",
+            "quote": "A limitation of conventional GP-based distortion correction is that a single GP with a stationary kernel uses one global notion of smoothness across the image plane.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Real-camera experimental setting",
+        "effect": "Absence of an external ground-truth undistorted image.",
+        "detection_signal": null,
+        "mitigation": "Use of normalised collinearity error as a practical proxy for distortion-correction error.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 4.3",
+            "quote": "The absence of an external ground-truth undistorted image is therefore a limitation of the real-camera experimental setting.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Initial detection of straight horizontal and vertical lines",
+        "effect": "Overall accuracy is highly dependent on this detection.",
+        "detection_signal": "Detection is most difficult in the severely distorted, narrow outer regions.",
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Section 5",
+            "quote": "the overall accuracy is highly dependent on the initial detection of straight horizontal and vertical lines within the distorted image.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Data-driven Gaussian-process models",
+        "effect": "Do not extrapolate well beyond regions where lines were detected.",
+        "detection_signal": "Missing pixels, duplicate mappings, or unstable geometric corrections near image boundaries.",
+        "mitigation": "Posterior uncertainty helps identify such unreliable regions.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "25",
+            "page_pdf": 25,
+            "locator": "Section 5",
+            "quote": "The data-driven Gaussian-process models also do not extrapolate well beyond regions where lines were detected.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Polynomial calibration remains strongest for regular radial distortion.",
+        "conditions": [
+          {
+            "variable": "distortion_type",
+            "operator": "==",
+            "value": "regular radial",
+            "free_text": "For the regular radial RPI distortion."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Polynomial calibration remains strongest for the regular radial RPI distortion",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "Polynomial_Calibration_Performance(RPI) > DGP_Performance(RPI)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "DGP and DGP2 models show lower normalised collinearity-error distributions than standard GP and lightweight MLP baselines on distorted datasets.",
+        "conditions": [
+          {
+            "variable": "dataset",
+            "operator": "in",
+            "value": "Theta, Pillcam",
+            "free_text": "On the more distorted Theta and Pillcam datasets."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "DGP and DGP2 models show lower normalised collinearity-error distributions than the standard GP and lightweight MLP baselines on the more distorted Theta and Pillcam datasets.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "DGP_Collinearity_Error < GP_Collinearity_Error"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The MLP models exhibit the fastest total training time across all datasets.",
+        "conditions": [
+          {
+            "variable": "model_type",
+            "operator": "==",
+            "value": "MLP",
+            "free_text": "Across all datasets (RPI, Theta, and Pillcam)."
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Section 4.6",
+            "quote": "The MLP models exhibit the fastest total training time across all datasets (RPI, Theta, and Pillcam).",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "MLP_Training_Time < GP_Training_Time"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "mathematical_property",
+        "statement": "Ordinary Gaussian Process (GP) models suffer from cubic computational cost in the amount of data points.",
+        "conditions": [
+          {
+            "variable": "model_type",
+            "operator": "==",
+            "value": "GP",
+            "free_text": "Ordinary Gaussian Process (GP) models."
+          }
+        ],
+        "payload": {
+          "value": 3,
+          "unit": "power",
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "23",
+            "page_pdf": 23,
+            "locator": "Section 4.6",
+            "quote": "The ordinary Gaussian Process (GP) models, while providing uncertainty, suffer from cubic computational cost in the amount of data points.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "GP_Complexity = O(N^3)"
+      }
+    ]
+  }
+}

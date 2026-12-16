@@ -232,3 +232,62 @@ def test_distilled_k4_bundle_publishes_to_staging_and_stays_out_of_production(pg
         chans = dict(conn.execute("SELECT channel, release_id FROM csk_core.channel_pointers").fetchall())
         assert chans["production"] == "2026.12.13-m5-reference"
         assert chans["staging"] == "2026.12.15-k4-test"
+
+
+def test_literature_passages_are_served_on_staging_and_hidden_from_production(pg_dsn: str) -> None:
+    """Auto-approved documents are searchable and readable on staging only, on both backends."""
+    base = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+    bundle = {
+        **base,
+        "release_id": "2026.12.16-passages-test",
+        "channel": "staging",
+        "documents": [
+            *base.get("documents", []),
+            {
+                "document_id": "DOC-SRC-999999",
+                "version": "0.2.0",
+                "layer": "L4",
+                "doc_type": "literature_distillation",
+                "canonical_lang": "en",
+                "status": "reviewed",
+                "visibility": "licensed",
+                "product_modules": ["core_science"],
+                "source_id": "SRC-999999",
+                "verification_level": "pending_visual_check",
+                "frontmatter": {
+                    "approval": {"mode": "auto_dev"},
+                    "upstream_origin": {"citation": "Test et al. (2026)"},
+                },
+            }
+        ],
+        "chunks": [
+            *base.get("chunks", []),
+            {
+                "chunk_id": "CHK-SRC-999999-problem_and_scope-en",
+                "document_id": "DOC-SRC-999999",
+                "doc_version": "0.2.0",
+                "anchor_id": "problem_and_scope",
+                "language": "en",
+                "heading": "Problem and scope",
+                "ordinal": 1,
+                "content": "Veiling glare limits the dynamic range of a camera.",
+            }
+        ],
+    }
+    with psycopg.connect(pg_dsn, autocommit=True) as conn:
+        publish_release(conn, bundle)
+    staging = ExposureContext(
+        channel="staging", allowed_visibilities=CTX.allowed_visibilities, allowed_modules=CTX.allowed_modules
+    )
+    pg = PostgresBackend(pg_dsn, VOCAB_PATH, channel="staging")
+    try:
+        for backend in (pg, InMemoryBundleBackend(bundle)):
+            hits = backend.search_passages(staging, "veiling glare")
+            assert [h["document_id"] for h in hits] == ["DOC-SRC-999999"]
+            assert hits[0]["citation"] == "Test et al. (2026)"
+            doc = backend.get_document(staging, "DOC-SRC-999999")
+            assert doc is not None and doc["sections"][0]["anchor_id"] == "problem_and_scope"
+            assert backend.search_passages(CTX, "veiling glare") == []
+            assert backend.get_document(CTX, "DOC-SRC-999999") is None
+    finally:
+        pg.close()

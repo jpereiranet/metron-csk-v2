@@ -1,0 +1,1421 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000114",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "benchmark",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Existing IQA methods measure overall image quality and are unable to distinguish specific error types like color artifacts, which are critical for visual assessment of CFA demosaicking.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Most Image Quality Assessment (IQA) methods measure the overall image quality including all visible and non-visible errors. They often do not correlate well with visual assessment",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Section I",
+          "quote": "Common image quality assessment methods... will measure the overall errors in a processed image, but are incapable of distinguishing different types of errors such as interpolation errors, color artifacts",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The proposed Normalized Color Variation (NCV) method, which formalizes color artifacts as distinct visual color variations, can specifically quantify color artifacts independently of other image errors.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "By formalizing the perception that color artifacts manifest as distinct visual color variation from their original and surrounding colors, a novel IQA method, namely Normalized Color Variation (NCV), is proposed",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "CFA demosaicking algorithms",
+      "Color artifacts (false color, zipper effect, color bleeding)"
+    ],
+    "scope_out": [
+      "Blurring (as a source of error)",
+      "Compression (as a source of error)"
+    ],
+    "setup": {
+      "devices": [],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "NCV index",
+          "details": "Proposed metric for quantifying color artifacts",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section II",
+              "quote": "The proposed Normalized Color Variation (NCV) index is defined by the following: NCV = 1/NM * sum(sigma_alpha(i,j))",
+              "quote_kind": "equation"
+            }
+          ]
+        },
+        {
+          "name": "CPSNR",
+          "details": "Color Peak Signal-to-Noise Ratio",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section III",
+              "quote": "Color Peak Signal-to-Noise Ratio (CPSNR) [1], Gradient Magnitude Similarity Deviation (GMSD) [2] and Zipper Effect (ZE) [8] were used",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "GMSD",
+          "details": "Gradient Magnitude Similarity Deviation",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section III",
+              "quote": "Gradient Magnitude Similarity Deviation (GMSD) [2] and Zipper Effect (ZE) [8] were used",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "ZE",
+          "details": "Zipper Effect",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section III",
+              "quote": "ZE is a measure of one form of color artifacts consisting of on\u2013off patterns created in saturated color regions.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Kodak dataset",
+          "details": "24 images",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section III",
+              "quote": "all the 24 images from the Kodak dataset [41]",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "IMAX dataset",
+          "details": "18 images",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "Section III",
+              "quote": "all the 18 images from the IMAX dataset [17].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "color artifacts",
+        "definition_quote": "pixels with distinct visual color variation from their original and neighboring color values.",
+        "scope": "general in-paper definition",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "pixels with distinct visual color variation from their original and neighboring color values.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Normalized Color Variation (NCV)",
+        "definition_quote": "a novel Normalized Color Variation (NCV) method with a NCV index for image quality assessment to identify and measure errors due to color artifacts specifically.",
+        "scope": "IQA metric proposed by authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a novel Normalized Color Variation (NCV) method with a NCV index for image quality assessment to identify and measure errors due to color artifacts specifically.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "hue assumption",
+        "definition_quote": "the difference between the color values of two adjacent pixels is a constant",
+        "scope": "assumption used for CFA demosaicking and hue change quantification",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "II. PROPOSED NCV METHOD",
+            "quote": "the difference between the color values of two adjacent pixels is a constant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "shell (S)",
+        "definition_quote": "S be the shell which is a set of color pixels surrounding it in the original image",
+        "scope": "local neighborhood used to determine reference color variation",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "II. PROPOSED NCV METHOD",
+            "quote": "S be the shell which is a set of color pixels surrounding it in the original image",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "GP, RP, GO, RO",
+        "meaning": "green and red pixels in the processed and original images respectively",
+        "dimension": null,
+        "unit": null,
+        "convention": "pixel color component at location (i,j)",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Eq. (1)",
+            "quote": "GP, RP , and GO, RO, are the green and red pixels in the processed and original images respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha_{R_{j,i}}, \\alpha_{G_{j,i}}, \\alpha_{B_{j,i}}",
+        "meaning": "absolute difference of a color value between the processed and the original pixels for red, green and blue respectively",
+        "dimension": "scalar per pixel per color plane",
+        "unit": "normalized intensity (range [0,1])",
+        "convention": "per-pixel scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (4) and surrounding text",
+            "quote": "Let \\alpha_{i,j} be the absolute difference of a color value between the processed and the original pixels",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (4)",
+            "quote": "B_{j,i} - B_{j,i}^{P} = \\alpha_{j,i}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma_{\\alpha_{j,i}}",
+        "meaning": "standard deviation among the three color differences (color variation) at pixel (i,j)",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "per-pixel scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (6)",
+            "quote": "the color variation, \\alpha\\sigma_{j,i}, as the standard deviation among these three color differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_{\\alpha_{j,i}}",
+        "meaning": "mean of the three color absolute differences at pixel (i,j)",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "per-pixel scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (7)",
+            "quote": "\\alpha\\mu_{j,i} = (\\alpha_{R_{j,i}} + \\alpha_{G_{j,i}} + \\alpha_{B_{j,i}})/3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\beta_{m,n}^{R}, \\beta_{m,n}^{G}, \\beta_{m,n}^{B}",
+        "meaning": "absolute differences between the pixel at (i,j) and each of the eight pixels in the shell for R,G,B planes in the original image",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "per-shell neighbor differences",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (11)",
+            "quote": "\\beta = R_{j,i}^{O} - R_{n,m}^{O} ; G_{j,i}^{O} - G_{n,m}^{O} ; B_{j,i}^{O} - B_{n,m}^{O}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\sigma_{\\beta_{n,m}}",
+        "meaning": "color variation (standard deviation) among the three beta absolute differences for a given neighbor (m,n)",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "per-neighbor scalar",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (12)",
+            "quote": "the color variation, \\beta\\sigma_{n,m}, in the original image is given as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T",
+        "meaning": "threshold value for classification of color artifacts (maximum of eight color variations plus tolerance)",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "scalar threshold",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (14)",
+            "quote": "T = max{\\sigma_{\\beta_{n,m}}} + \\delta",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "tolerance to guarantee discrete quantized values are distinct; equal to two quantization steps",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "scalar tolerance",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (15)",
+            "quote": "the tolerance ... is therefore equal to two quantization steps",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (15)",
+            "quote": "\\delta = 2 \\times q = 2 \\times 1/256 \\approx 7.81\\times10^{-3}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "set containing the locations of color artifact pixels in the processed image",
+        "dimension": "set of pixel indices",
+        "unit": null,
+        "convention": "set",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (16)",
+            "quote": "L = { (i,j) : \\sigma_{\\alpha_{j,i}} > T }",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "percentage of total area which contains color artifact pixels in the processed image",
+        "dimension": "percentage",
+        "unit": "%",
+        "convention": "percentage of image area",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (17)",
+            "quote": "p = 100 \\times |L| / (N M)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "NCV",
+        "meaning": "Normalized Color Variation index: total color variation of all color artifact pixels normalized by image size",
+        "dimension": "scalar",
+        "unit": "normalized intensity",
+        "convention": "global scalar metric",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (18)",
+            "quote": "NCV = (1/(N M)) \\times \\sum_{(i,j) \\in L} \\sigma_{\\alpha_{j,i}}",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "G^{P}_{j,i} - R^{P}_{j,i} \\approx G^{O}_{j,i} - R^{O}_{j,i}",
+        "role": "derivation_step",
+        "variables": [
+          "G^{P}_{j,i}",
+          "R^{P}_{j,i}",
+          "G^{O}_{j,i}",
+          "R^{O}_{j,i}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hue assumption"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Eq. (1)",
+            "quote": "GP, RP , and GO, RO, are the green and red pixels in the processed and original images respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "R^{O}_{j,i} - R^{P}_{j,i} \\approx G^{O}_{j,i} - G^{P}_{j,i}",
+        "role": "derivation_step",
+        "variables": [
+          "R^{O}_{j,i}",
+          "R^{P}_{j,i}",
+          "G^{O}_{j,i}",
+          "G^{P}_{j,i}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hue assumption"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Eq. (2)",
+            "quote": "As a result, the following equation is implied:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\alpha_{R_{j,i}} \\approx \\alpha_{G_{j,i}}",
+        "role": "derivation_step",
+        "variables": [
+          "\\alpha_{R_{j,i}}",
+          "\\alpha_{G_{j,i}}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hue assumption"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (3)",
+            "quote": "Let \\alpha_{i,j} be the absolute difference of a color value between the processed and the original pixels",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "B^{O}_{j,i} - B^{P}_{j,i} = \\alpha_{B_{j,i}}",
+        "role": "derivation_step",
+        "variables": [
+          "B^{O}_{j,i}",
+          "B^{P}_{j,i}",
+          "\\alpha_{B_{j,i}}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "definition of alpha for blue channel"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (4)",
+            "quote": "For the blue pixels, we define: B_{j,i}^{O} - B_{j,i}^{P} = \\alpha_{j,i}^{B}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\alpha_{B_{j,i}} \\approx \\alpha_{G_{j,i}} \\approx \\alpha_{R_{j,i}}",
+        "role": "derivation_step",
+        "variables": [
+          "\\alpha_{B_{j,i}}",
+          "\\alpha_{G_{j,i}}",
+          "\\alpha_{R_{j,i}}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hue assumption; constant hue implies approximately equal alphas"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (5)",
+            "quote": "For the same reason, \\alpha_{B_{j,i}} \\approx \\alpha_{G_{j,i}} \\approx \\alpha_{R_{j,i}}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "\\sigma_{\\alpha_{j,i}} = \\sqrt{\\nobreak\\tfrac{(\\alpha_{R_{j,i}}-\\mu_{\\alpha_{j,i}})^{2} + (\\alpha_{G_{j,i}}-\\mu_{\\alpha_{j,i}})^{2} + (\\alpha_{B_{j,i}}-\\mu_{\\alpha_{j,i}})^{2}}{3}}",
+        "role": "model",
+        "variables": [
+          "\\sigma_{\\alpha_{j,i}}",
+          "\\alpha_{R_{j,i}}",
+          "\\alpha_{G_{j,i}}",
+          "\\alpha_{B_{j,i}}",
+          "\\mu_{\\alpha_{j,i}}"
+        ],
+        "dimensions": "scalar (per-pixel)",
+        "assumptions": [
+          "standard deviation of three color differences measures hue fluctuation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (6)",
+            "quote": "we define the color variation, \\alpha\\sigma_{j,i}, as the standard deviation among these three color differences",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "\\mu_{\\alpha_{j,i}} = (\\alpha_{R_{j,i}} + \\alpha_{G_{j,i}} + \\alpha_{B_{j,i}})/3",
+        "role": "derivation_step",
+        "variables": [
+          "\\mu_{\\alpha_{j,i}}",
+          "\\alpha_{R_{j,i}}",
+          "\\alpha_{G_{j,i}}",
+          "\\alpha_{B_{j,i}}"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (7)",
+            "quote": "\\alpha\\mu_{j,i} = (\\alpha_{R_{j,i}} + \\alpha_{G_{j,i}} + \\alpha_{B_{j,i}})/3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "\\beta^{R}_{n,m} = |R^{O}_{j,i} - R^{O}_{n,m}|, \\quad \\beta^{G}_{n,m} = |G^{O}_{j,i} - G^{O}_{n,m}|, \\quad \\beta^{B}_{n,m} = |B^{O}_{j,i} - B^{O}_{n,m}|",
+        "role": "derivation_step",
+        "variables": [
+          "\\beta^{R}_{n,m}",
+          "\\beta^{G}_{n,m}",
+          "\\beta^{B}_{n,m}",
+          "R^{O}_{j,i}",
+          "R^{O}_{n,m}",
+          "G^{O}_{j,i}",
+          "G^{O}_{n,m}",
+          "B^{O}_{j,i}",
+          "B^{O}_{n,m}"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": "neighbors (m,n) in 8-connected shell",
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (11)",
+            "quote": "For each of the three shells ... eight absolute differences, \\beta_{m,n}, are determined",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "\\sigma_{\\beta_{n,m}} = \\sqrt{\\tfrac{(\\beta^{R}_{n,m}-\\mu_{\\beta_{n,m}})^{2} + (\\beta^{G}_{n,m}-\\mu_{\\beta_{n,m}})^{2} + (\\beta^{B}_{n,m}-\\mu_{\\beta_{n,m}})^{2}}{3}}",
+        "role": "derivation_step",
+        "variables": [
+          "\\sigma_{\\beta_{n,m}}",
+          "\\beta^{R}_{n,m}",
+          "\\beta^{G}_{n,m}",
+          "\\beta^{B}_{n,m}",
+          "\\mu_{\\beta_{n,m}}"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (12)",
+            "quote": "the color variation, \\beta\\sigma_{n,m}, in the original image is given as follows:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "\\mu_{\\beta_{n,m}} = (\\beta^{R}_{n,m} + \\beta^{G}_{n,m} + \\beta^{B}_{n,m})/3",
+        "role": "derivation_step",
+        "variables": [
+          "\\mu_{\\beta_{n,m}}",
+          "\\beta^{R}_{n,m}",
+          "\\beta^{G}_{n,m}",
+          "\\beta^{B}_{n,m}"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (13)",
+            "quote": "\\beta\\mu_{n,m} = (\\beta^{R}_{n,m} + \\beta^{G}_{n,m} + \\beta^{B}_{n,m})/3",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "T = \\max_{(n,m)\\in S}\\{\\sigma_{\\beta_{n,m}}\\} + \\delta",
+        "role": "derivation_step",
+        "variables": [
+          "T",
+          "\\sigma_{\\beta_{n,m}}",
+          "\\delta"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "threshold is relative based on maximum color variation in region"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (14)",
+            "quote": "The threshold value (T) is therefore defined as the maximum of these eight color variations plus a determined tolerance (\\delta)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "q = 1/256, \\quad \\delta = 2q = 2/256 \\approx 7.81\\times10^{-3}",
+        "role": "derivation_step",
+        "variables": [
+          "q",
+          "\\delta"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "24-bit RGB, intensity normalized to [0,1], 8-bit per channel"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Eq. (15)",
+            "quote": "For 24-bit RGB color images, each color is quantized to 8-bit or 256 levels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(16)",
+        "latex": "L = \\{(i,j) : \\sigma_{\\alpha_{j,i}} > T\\}",
+        "role": "derivation_step",
+        "variables": [
+          "L",
+          "\\sigma_{\\alpha_{j,i}}",
+          "T"
+        ],
+        "dimensions": "set",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (16)",
+            "quote": "L = { (i,j) : T < \\sigma_{\\alpha_{j,i}} }",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "p(\\%) = 100 \\times |L| / (N M)",
+        "role": "metric",
+        "variables": [
+          "p",
+          "|L|",
+          "N",
+          "M"
+        ],
+        "dimensions": "percentage",
+        "assumptions": [
+          "M and N are image dimensions"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (17)",
+            "quote": "The percentage, p, of the total area which contains color artifact pixels in the processed image is given by:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(18)",
+        "latex": "NCV = \\frac{1}{N M} \\times \\sum_{(i,j) \\in L} \\sigma_{\\alpha_{j,i}}",
+        "role": "metric",
+        "variables": [
+          "NCV",
+          "\\sigma_{\\alpha_{j,i}}",
+          "N",
+          "M",
+          "L"
+        ],
+        "dimensions": "scalar",
+        "assumptions": [
+          "sum over identified color artifact pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Eq. (18)",
+            "quote": "The NCV index is the total color variation of all color artifact pixels identified in the whole processed image and normalized by the image size.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "NCV_Method",
+        "name": "Normalized Color Variation (NCV) Method",
+        "purpose": "Locating and quantifying color artifacts in CFA demosaicking.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate color differences for red, green, and blue pixels at location (i,j).",
+            "inputs": [
+              "Processed image pixels",
+              "Original image pixels"
+            ],
+            "outputs": [
+              "Color differences alpha_R, alpha_G, alpha_B"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Equations (3) and (4)",
+                "quote": "Let \u03b1i,j be the absolute difference of a color value between the processed and the original pixels in (2), therefore \u03b1R,i,j \u2248 \u03b1G,i,j ... Similarly, for the blue pixels, we define: \u03b1B,i,j = |BP,i,j - BO,i,j|",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Calculate the color variation sigma_i,j as the standard deviation among the three color differences.",
+            "inputs": [
+              "alpha_R, alpha_G, alpha_B"
+            ],
+            "outputs": [
+              "sigma_i,j"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Equation (6)",
+                "quote": "As a result, we define the color variation, \u03c3i,j, as the standard deviation among these three color differences as follows: \u03c3i,j = sqrt(((\u03b1R,i,j - \u03bc\u03b1,i,j)^2 + (\u03b1G,i,j - \u03bc\u03b1,i,j)^2 + (\u03b1B,i,j - \u03bc\u03b1,i,j)^2)/3)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Define the shell S of surrounding pixels in the original image.",
+            "inputs": [
+              "Original image"
+            ],
+            "outputs": [
+              "Shell S"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Section II",
+                "quote": "To determine the threshold value for the classification of color artifacts for the pixel at (i,j), let S be the shell which is a set of color pixels surrounding it",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Calculate the color variation beta_sigma_m,n in the original image for the shell.",
+            "inputs": [
+              "Shell S"
+            ],
+            "outputs": [
+              "beta_sigma_m,n"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Equation (12)",
+                "quote": "Similar to (6), the color variation, \u03c3\u03b2,m,n, in the original image is given as follows: \u03c3\u03b2,m,n = sqrt(((\u03b2R,m,n - \u03bc\u03b2,m,n)^2 + (\u03b2G,m,n - \u03bc\u03b2,m,n)^2 + (\u03b2B,m,n - \u03bc\u03b2,m,n)^2)/3)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Determine the threshold value T.",
+            "inputs": [
+              "beta_sigma_m,n",
+              "tolerance delta"
+            ],
+            "outputs": [
+              "T"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Equation (14)",
+                "quote": "The threshold value (T) is therefore defined as the maximum of these eight color variations plus a determined tolerance (\u03b4) as follows: T = max{\u03c3\u03b2,m,n} + \u03b4",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Identify color artifact pixels L.",
+            "inputs": [
+              "sigma_i,j",
+              "T"
+            ],
+            "outputs": [
+              "L"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Equation (16)",
+                "quote": "Let L be a set which contains the locations of color artifact pixels in the processed image, L = {(i,j) : \u03c3i,j > T}",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Calculate the NCV index.",
+            "inputs": [
+              "sigma_i,j",
+              "L",
+              "M",
+              "N"
+            ],
+            "outputs": [
+              "NCV index"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Equation (18)",
+                "quote": "The proposed Normalized Color Variation (NCV) index is defined by the following: NCV = (1/(M*N)) * \u03a3(i,j)\u2208L \u03c3i,j",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "a novel IQA method, namely Normalized Color Variation (NCV), is proposed specifically for locating and quantifying color artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Quantization step size (q)",
+        "value": 0.00390625,
+        "unit": "1/256",
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Image bit depth",
+            "operator": "==",
+            "value": "24-bit RGB",
+            "free_text": "For 24-bit RGB color images, each color is quantized to 8-bit or 256 levels."
+          }
+        ],
+        "rationale_quote": "As the intensity range is normalized to [0, 1], each quantization step size, q, is equal to 1/256.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section II",
+            "quote": "For 24-bit RGB color images, each color is quantized to 8-bit or 256 levels. As the intensity range is normalized to [0, 1], each quantization step size, q, is equal to 1/256.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Tolerance (delta)",
+        "value": 0.00781,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Image bit depth",
+            "operator": "==",
+            "value": "24-bit RGB",
+            "free_text": "To accommodate for the maximum possible quantization errors of the difference between two quantized intensity values"
+          }
+        ],
+        "rationale_quote": "To accommodate for the maximum possible quantization errors of the difference between two quantized intensity values, the tolerance to guarantee these two discrete values are distinct is therefore equal to two quantization steps",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (15)",
+            "quote": "\u03b4 = 2q \u2248 7.81 \u00d7 10\u22123",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "CPSNR",
+        "value": 29.52,
+        "unit": "dB",
+        "condition": "Kodak dataset, Gaussian blur",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "29.52",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 28.89,
+        "unit": "dB",
+        "condition": "Kodak dataset, Motion blur",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "28.89",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 40.37,
+        "unit": "dB",
+        "condition": "Kodak dataset, EIG demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "40.37",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 39.35,
+        "unit": "dB",
+        "condition": "Kodak dataset, WM-HOI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "39.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 38.99,
+        "unit": "dB",
+        "condition": "Kodak dataset, RI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "38.99",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 37.04,
+        "unit": "dB",
+        "condition": "Kodak dataset, MDWI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "37.04",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CPSNR",
+        "value": 30.25,
+        "unit": "dB",
+        "condition": "Kodak dataset, Bilinear demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "30.25",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NCV",
+        "value": "0.281",
+        "unit": "\u00d710\u22123",
+        "condition": "Kodak dataset, EIG demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "0.281",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NCV",
+        "value": "0.845",
+        "unit": "\u00d710\u22123",
+        "condition": "Kodak dataset, WM-HOI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "0.845",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NCV",
+        "value": "0.981",
+        "unit": "\u00d710\u22123",
+        "condition": "Kodak dataset, RI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "0.981",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NCV",
+        "value": "1.606",
+        "unit": "\u00d710\u22123",
+        "condition": "Kodak dataset, MDWI demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "1.606",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "NCV",
+        "value": "10.362",
+        "unit": "\u00d710\u22123",
+        "condition": "Kodak dataset, Bilinear demosaicking",
+        "dataset_ref": "Kodak dataset",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 24,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Table I",
+            "quote": "10.362",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "NCV",
+        "method_b": "CPSNR, GMSD, ZE",
+        "metric": "correlation with visual perception of color artifacts",
+        "outcome": "NCV correlates better",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section III",
+            "quote": "From Tables I and II, it has been shown that our proposed NCV method is able to produce a better correlated index in quantifying color artifacts than the other IQA methods.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The difference between the color values of two adjacent pixels is a constant.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section II",
+            "quote": "the difference between the color values of two adjacent pixels is a constant",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For 24-bit RGB color images, each color is quantized to 8-bit or 256 levels.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section II",
+            "quote": "For 24-bit RGB color images, each color is quantized to 8-bit or 256 levels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Color artifacts are pixels with distinct visual color variation from their original and neighboring color values.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section I",
+            "quote": "pixels with distinct visual color variation from their original and neighboring color values.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "NCV index independence",
+        "behavior": "The NCV index is virtually independent of other errors.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Its NCV index has proven to be a good indicator of the degree of color artifacts and is virtually independent of other errors.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "General literature",
+        "effect": "There is no formal definition of color artifacts.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Section I",
+            "quote": "While there has not been any formal definition of color artifacts [3]-[31]",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Comparison of NCV index and p value",
+        "effect": "In some cases, the NCV index increases as the p value decreases and vice versa.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section III",
+            "quote": "there are cases when the NCV index increases as the p value decreases and vice versa",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The NCV index correlates well with visual perception.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "None stated"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "correlates well"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "It has been shown that our proposed NCV method based on the formalization of the perception of color artifacts correlated well with our visual perception.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "NCV_index_correlation(visual_perception) == True"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "threshold",
+        "statement": "A zero NCV value implies no color artifacts detected.",
+        "conditions": [
+          {
+            "variable": "NCV",
+            "operator": "==",
+            "value": 0,
+            "free_text": "NCV index value"
+          }
+        ],
+        "payload": {
+          "value": 0,
+          "unit": null,
+          "comparator": "=="
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section II",
+            "quote": "a zero NCV value implies no color artifacts detected.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "NCV == 0 -> no_color_artifacts"
+      }
+    ]
+  }
+}

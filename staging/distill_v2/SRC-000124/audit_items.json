@@ -1,0 +1,201 @@
+{
+ "source_id": "SRC-000124",
+ "verdicts": {
+  "A.hypothesis:#81ba1456": {
+   "verdict": "overgeneralized",
+   "reason": "The abstract and text claim the mechanisms are robust, detail-preserving, and easy to tune, but the source states the solution is designed for these properties, and the paper's own conclusions say it 'will be improved' in high-frequency regions where detection is weaker; the hypothesis as a general claim is an overreach from the design claims and quotes given. The quotes support only the design intent, not a demonstrated general result.",
+   "checked_page": 1
+  },
+  "A.setup.devices:low-cost 8 megapixel (MP) sensor": {
+   "verdict": "supported",
+   "reason": "Source says figure (1) illustrates hot defect rates for a certain low-cost 8 MP sensor; details match.",
+   "checked_page": 1
+  },
+  "A.setup.devices:13MP sensor": {
+   "verdict": "supported",
+   "reason": "Source states test images are 3122x4208 (13MP) and real-defect image was captured by the same 13MP sensor; the cited quote is on p.4 and matches.",
+   "checked_page": 4
+  },
+  "A.setup.illumination:20 lux": {
+   "verdict": "supported",
+   "reason": "Source p.5: real-defect image taken under 20 lux, unity analog gain and 690 msec exposure.",
+   "checked_page": 5
+  },
+  "A.setup.measurement:dark-frame calibration": {
+   "verdict": "supported",
+   "reason": "Source p.1 states dark-frame calibration is used to identify hot pixels.",
+   "checked_page": 1
+  },
+  "A.setup.measurement:Light-field calibration": {
+   "verdict": "supported",
+   "reason": "Source p.1 states light-field calibration identifies cold pixels.",
+   "checked_page": 1
+  },
+  "A.setup.datasets:10 test images with simulated defects": {
+   "verdict": "supported",
+   "reason": "Source p.4 says a set of 10 test images with simulated defects, each 3122(H)x4208(W) 13MP, are used for quantitative analysis.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:image with real defects": {
+   "verdict": "supported",
+   "reason": "Source p.5 describes an image with real defects captured by the same 13MP sensor under 20 lux; figure 6 shows results for it.",
+   "checked_page": 5
+  },
+  "B.terms:hot pixels": {
+   "verdict": "supported",
+   "reason": "The quote appears verbatim on p.1 in the Introduction, describing hot pixels as permanently saturated or more strongly responding to illumination.",
+   "checked_page": 1
+  },
+  "B.terms:cold pixels": {
+   "verdict": "supported",
+   "reason": "The quote appears verbatim on p.1 in the Introduction, describing cold pixels as permanently black or less sensitive to illumination.",
+   "checked_page": 1
+  },
+  "B.terms:defect pixel detection": {
+   "verdict": "supported",
+   "reason": "The definition quote appears verbatim in the Abstract on p.1 about identifying singlets and couplets of hot, cold, or mixed defects.",
+   "checked_page": 1
+  },
+  "B.terms:defect pixel correction": {
+   "verdict": "supported",
+   "reason": "The quote appears verbatim in the Introduction on p.1: DPC is performed on raw sensor data at an early pipeline stage.",
+   "checked_page": 1
+  },
+  "B.symbols:M1": {
+   "verdict": "supported",
+   "reason": "p.2 states M1 is an algorithm parameter denoting detection strength, with range (0.0,1.0); the quote matches.",
+   "checked_page": 2
+  },
+  "B.symbols:M2": {
+   "verdict": "supported",
+   "reason": "p.2 states M2 is an algorithm parameter denoting false positives control, M2 in [1.0, U]; the quote matches.",
+   "checked_page": 2
+  },
+  "B.symbols:M3": {
+   "verdict": "supported",
+   "reason": "p.4 (Correction Mechanism) states M3 balances directional and non-directional corrections with range (0.0,1.0); the quote matches and the locator is correct.",
+   "checked_page": 4
+  },
+  "B.symbols:dlb(k,l)": {
+   "verdict": "supported",
+   "reason": "p.2 defines dlb(k,l) as the local brightness difference at (k,l), equal to I(k,l)-Iavg(k,l); the quote matches.",
+   "checked_page": 2
+  },
+  "C.procedures:Defect Pixel Detection": {
+   "verdict": "partially_supported",
+   "reason": "Purpose, Condition (A) and the start of Condition (B) quotes are verbatim on p.2. However, step 1 lists S=5 and alpha=2 as preconditions, but the source gives these only as an example choice ('For \u03b1 = 2 and S = 5, Iavg could then be calculated'), not as requirements.",
+   "checked_page": 2
+  },
+  "C.procedures:Defect Pixel Correction": {
+   "verdict": "supported",
+   "reason": "Steps 1\u20135 match the correction mechanism: directional filter responses, feature direction by max/min response, directional estimate (14)-(17), non-directional estimate (18)-(19), and the M3 selection rule (20)-(21). The step-4 equation spans p.3 and p.4, which the locator tolerates.",
+   "checked_page": 3
+  },
+  "C.parameters:M1": {
+   "verdict": "supported",
+   "reason": "Source states M1 denotes detection strength and M1 in (0.0,1.0); value null is consistent with no fixed value.",
+   "checked_page": 2
+  },
+  "C.parameters:M2": {
+   "verdict": "supported",
+   "reason": "Source states M2 denotes false-positive control and M2 in [1.0, U], with U an upper bound.",
+   "checked_page": 2
+  },
+  "C.parameters:M3": {
+   "verdict": "supported",
+   "reason": "Source states M3 balances directional vs non-directional correction and M3 in (0.0,1.0).",
+   "checked_page": 4
+  },
+  "C.parameters:S": {
+   "verdict": "overgeneralized",
+   "reason": "S=5 appears only as the example choice used for the \u03b1-trimmed-mean illustration and the cost assumption; the source does not recommend it as a parameter value.",
+   "checked_page": 2
+  },
+  "C.parameters:alpha": {
+   "verdict": "overgeneralized",
+   "reason": "alpha=2 appears only as the example choice in the \u03b1-trimmed-mean illustration and cost assumption, not as a recommended value.",
+   "checked_page": 2
+  },
+  "C.normative_requirements:#7ef837c4": {
+   "verdict": "supported",
+   "reason": "Quote 'M3 should be tuned to be the same as (or close to) the value selected for M1.' is verbatim in the Tunable Parameters section.",
+   "checked_page": 4
+  },
+  "D.results:#14bc83ba": {
+   "verdict": "supported",
+   "reason": "Table 2 row 1, first column (0.8,1.0,1.0) gives DR 92.9306; the value and condition match.",
+   "checked_page": 5
+  },
+  "D.results:#a38c25cb": {
+   "verdict": "supported",
+   "reason": "Table 2 row 1, first column (0.8,1.0,1.0) gives FPR 0.0036; the value and condition match.",
+   "checked_page": 5
+  },
+  "D.results:#479d3522": {
+   "verdict": "supported",
+   "reason": "Table 3 image 1, proposed at (0.4,10.0,1.0) gives Ec 0.3793, which matches.",
+   "checked_page": 5
+  },
+  "D.results:#22e64a5a": {
+   "verdict": "supported",
+   "reason": "Table 3 image 1, averaging-based column gives 0.3852, which matches.",
+   "checked_page": 5
+  },
+  "D.results:#062c5893": {
+   "verdict": "supported",
+   "reason": "Table 3 image 1, median-based column gives 0.3854, which matches.",
+   "checked_page": 5
+  },
+  "D.results:#cb7e7548": {
+   "verdict": "supported",
+   "reason": "Table 4 image 1, proposed at (0.4,10.0,1.0) gives Ef 0.0498, which matches.",
+   "checked_page": 5
+  },
+  "D.results:#2e12f065": {
+   "verdict": "supported",
+   "reason": "Table 4 image 1, averaging-based column gives Ef 0.1145, which matches.",
+   "checked_page": 5
+  },
+  "D.results:#4406b1ae": {
+   "verdict": "supported",
+   "reason": "Table 4 image 1, median-based column gives Ef 0.1125, which matches.",
+   "checked_page": 5
+  },
+  "D.comparisons:#10c0516f": {
+   "verdict": "partially_supported",
+   "reason": "The quote is verbatim and the claim that the proposed method gives lower Ec and Ef than both baselines is stated in the source. However method_b lists only the averaging-based correction, while the outcome also covers median-based correction.",
+   "checked_page": 5
+  },
+  "E.assumptions:#ee5a19bc": {
+   "verdict": "supported",
+   "reason": "The quote is verbatim on p.1 and states that defect pixels are caused by a random process.",
+   "checked_page": 1
+  },
+  "E.invariances:#10bc0b4d": {
+   "verdict": "supported",
+   "reason": "The quote is verbatim on p.2 and states the solution needs no multi-image processing, no pre-knowledge of defect parameters, and no pre-calibration.",
+   "checked_page": 2
+  },
+  "E.claims:C-001": {
+   "verdict": "supported",
+   "reason": "p.1 states that the rates of those defects increase as the pixel size decreases, citing [2-3].",
+   "checked_page": 1
+  },
+  "E.claims:C-002": {
+   "verdict": "supported",
+   "reason": "p.1 states that the rates and visibility of hot defects increase as ISO/exposure time increases, citing [2-5] and [2-7].",
+   "checked_page": 1
+  },
+  "E.claims:C-003": {
+   "verdict": "missing_condition",
+   "reason": "p.5 states the claim, and Tables 3-4 support it. However, the comparison is reported only at (M1,M2)=(0.4,10.0) with M3 of 1.0 or 0.4, and the item's conditions omit these parameter settings.",
+   "checked_page": 5
+  }
+ },
+ "audited": 38,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.00838602,
+ "dr_name": "dr.repaired.json"
+}

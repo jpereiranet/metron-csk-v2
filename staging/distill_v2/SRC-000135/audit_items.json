@@ -1,0 +1,531 @@
+{
+ "source_id": "SRC-000135",
+ "verdicts": {
+  "A.problem:#9759df86": {
+   "verdict": "overgeneralized",
+   "reason": "Abstract says defective pixels arise from noise, manufacturing errors, or malfunction and must be corrected; the source does not state they degrade quality as stated, and the 'stuck' class is mentioned only for multi-color sensors (p.2). Quote is verbatim-ish but the statement's claims about degradation and interference are paraphrased beyond the quoted text; the statement is broadly consistent with p.2 though, so the cited quote only supports the need for detection.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#aebd5883": {
+   "verdict": "unsupported",
+   "reason": "The quoted sentence on p.4 concerns that pixel/column-level SIS analog approaches increase parallelism at the cost of pixel size or photodetector area; it does not claim higher performance, lower power, or superiority over digital-only implementations as a hypothesis.",
+   "checked_page": 4
+  },
+  "A.setup.devices:128x128-pixel imager": {
+   "verdict": "supported",
+   "reason": "Abstract states a 128 \u00d7 128-pixel imager designed in a 0.35 \u00b5m CMOS process.",
+   "checked_page": 1
+  },
+  "A.setup.devices:0.18 \u00b5m CMOS processor": {
+   "verdict": "wrong_locator",
+   "reason": "The quote appears on p.11 in Section 4.3 (General Readout Circuit) text, not Section 5.1 (Physical Layout), which is where the locator points.",
+   "checked_page": 11
+  },
+  "A.setup.targets:Linnaeus 5 dataset": {
+   "verdict": "partially_supported",
+   "reason": "Linnaeus 5 is used for 500 test images and 250 training images for parameter selection; the quote is in Section 1 on p.2 and supports only the 500-image evaluation use, though the parameter-selection use is also in source (p.11).",
+   "checked_page": 2
+  },
+  "A.setup.illumination:Incident light": {
+   "verdict": "supported",
+   "reason": "Introduction states image sensors convert incident light into electrical signals using photosensitive elements; the photocurrent conversion detail is also in the source.",
+   "checked_page": 1
+  },
+  "A.setup.measurement:PSNR": {
+   "verdict": "supported",
+   "reason": "Section 5.4 defines PSNR as comparing a reference image without defective pixels to a corrected image from a noisy version.",
+   "checked_page": 17
+  },
+  "A.setup.measurement:IEF": {
+   "verdict": "partially_supported",
+   "reason": "Quote is verbatim and the ratio is correct, but the source definition uses the noiseless image as reference (the quoted sentence omits this condition).",
+   "checked_page": 17
+  },
+  "A.setup.measurement:Detection performance metrics": {
+   "verdict": "supported",
+   "reason": "Section 5.2 defines Sensitivity, Specificity, PPV and Phi coefficient as the four metrics.",
+   "checked_page": 12
+  },
+  "A.setup.datasets:Linnaeus 5 dataset": {
+   "verdict": "supported",
+   "reason": "Section 5.3 states 500 images were randomly selected from Linnaeus 5 for evaluation.",
+   "checked_page": 13
+  },
+  "A.setup.software:Spice": {
+   "verdict": "supported",
+   "reason": "Section 5.4 states a post-layout Spice simulation of the circuits was run to produce output pixel values.",
+   "checked_page": 15
+  },
+  "B.terms:defective pixels": {
+   "verdict": "supported",
+   "reason": "Source p.2 states defective pixels are grouped into three classes: hot, dead, and stuck [16]; quote verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:dead pixel": {
+   "verdict": "supported",
+   "reason": "Source p.2 says dead pixels generate a zero or near-zero value regardless of incident light; quote verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:hot pixel": {
+   "verdict": "supported",
+   "reason": "Source p.2 says a hot pixel responds to all illumination levels with a high output value; quote verbatim.",
+   "checked_page": 2
+  },
+  "B.terms:stuck pixel": {
+   "verdict": "wrong_origin",
+   "reason": "Source p.2 does not define 'stuck pixel'; the quoted sentence describes the third class used in multi-color sensors, with sub-pixels hot or dead, not a definition of stuck pixel.",
+   "checked_page": 2
+  },
+  "B.terms:fill factor": {
+   "verdict": "supported",
+   "reason": "Source p.7 defines fill factor as the ratio between die area occupied by the photodetector and the area of the entire pixel circuit; quote verbatim.",
+   "checked_page": 7
+  },
+  "B.symbols:Pest": {
+   "verdict": "supported",
+   "reason": "Source p.5 states Pest is the estimated value for P0.",
+   "checked_page": 5
+  },
+  "B.symbols:P1...P8": {
+   "verdict": "supported",
+   "reason": "Source p.5 says P1-P8 are neighboring pixels in the 3x3 window.",
+   "checked_page": 5
+  },
+  "B.symbols:Pavg": {
+   "verdict": "supported",
+   "reason": "Equation (2) on p.5 gives Pavg = (Pest + P0)/2, the average between Pest and P0.",
+   "checked_page": 5
+  },
+  "B.symbols:Pdiff": {
+   "verdict": "supported",
+   "reason": "Equation (3) on p.5: Pdiff = |Pest - P0|.",
+   "checked_page": 5
+  },
+  "B.symbols:Pmax": {
+   "verdict": "supported",
+   "reason": "Source p.5 says Pmax is the maximum possible value of any pixel in the image.",
+   "checked_page": 5
+  },
+  "B.symbols:PL": {
+   "verdict": "supported",
+   "reason": "Source p.6 gives PL = 0.05Pmax for marking possibly dead pixels.",
+   "checked_page": 6
+  },
+  "B.symbols:PH": {
+   "verdict": "supported",
+   "reason": "Source p.6 gives PH = 0.95Pmax for marking possibly hot pixels.",
+   "checked_page": 6
+  },
+  "B.symbols:P0": {
+   "verdict": "supported",
+   "reason": "Source p.5 Figure 1 caption: P0 is the pixel under test.",
+   "checked_page": 5
+  },
+  "B.symbols:VC": {
+   "verdict": "supported",
+   "reason": "Source p.7 says VC is the output voltage at the end of Phase 1; unit V is consistent with it being a voltage (VREF = Vdd/2, Vdd 3.3 V).",
+   "checked_page": 7
+  },
+  "B.symbols:Cint1": {
+   "verdict": "supported",
+   "reason": "Source p.7 calls Cint1 the integration capacitor value; farad unit is standard for a capacitor, and p.11 gives a 100 fF capacitor.",
+   "checked_page": 7
+  },
+  "B.symbols:I0, I2, I4, I5, I7": {
+   "verdict": "partially_supported",
+   "reason": "Source p.7-8 identifies I0 as PD0 current and I2, I5, I7, I4 as currents of PD2, PD5, PD7, PD4; the unit 'A' is not stated in the source, so the unit is unsupported by the text.",
+   "checked_page": 8
+  },
+  "B.symbols:FN": {
+   "verdict": "supported",
+   "reason": "Source p.12 says FN is the number of false negatives.",
+   "checked_page": 12
+  },
+  "B.symbols:FP": {
+   "verdict": "supported",
+   "reason": "Source p.12 says FP is the number of false positives.",
+   "checked_page": 12
+  },
+  "B.symbols:I0": {
+   "verdict": "partially_supported",
+   "reason": "Source p.7 defines I0 as PD0 photodetector current, and p.15 gives input currents 0 to 14 nA; the nA unit is supported by p.15 but the equation locator is fine. Symbol definition matches.",
+   "checked_page": 15
+  },
+  "B.symbols:I2": {
+   "verdict": "supported",
+   "reason": "Source p.8 Equation (14) text: I2 is the output current of photodetector PD2.",
+   "checked_page": 8
+  },
+  "B.symbols:I4": {
+   "verdict": "supported",
+   "reason": "Source p.8: I4 is the output current of photodetector PD4.",
+   "checked_page": 8
+  },
+  "B.symbols:I5": {
+   "verdict": "supported",
+   "reason": "Source p.8: I5 is the output current of photodetector PD5.",
+   "checked_page": 8
+  },
+  "B.symbols:I7": {
+   "verdict": "supported",
+   "reason": "Source p.8: I7 is the output current of photodetector PD7.",
+   "checked_page": 8
+  },
+  "B.symbols:IEF": {
+   "verdict": "supported",
+   "reason": "Source p.17 defines IEF as the ratio of noisy-image MSE to corrected-image MSE, per Equation (26).",
+   "checked_page": 17
+  },
+  "B.symbols:IN": {
+   "verdict": "supported",
+   "reason": "Source p.17 says IN is the noisy image.",
+   "checked_page": 17
+  },
+  "B.symbols:IR": {
+   "verdict": "supported",
+   "reason": "Source p.17 says IR is the corrected image.",
+   "checked_page": 17
+  },
+  "B.symbols:M": {
+   "verdict": "supported",
+   "reason": "Source p.17 says M and N are the dimensions of the images.",
+   "checked_page": 17
+  },
+  "B.symbols:MSE": {
+   "verdict": "supported",
+   "reason": "Source p.17 Equation (25) defines MSE as the mean square error over M x N.",
+   "checked_page": 17
+  },
+  "B.symbols:N": {
+   "verdict": "supported",
+   "reason": "Source p.17 says M and N are the dimensions of the images.",
+   "checked_page": 17
+  },
+  "B.symbols:P8": {
+   "verdict": "supported",
+   "reason": "Source p.5 says P1-P8 are neighboring pixels in the 3x3 window.",
+   "checked_page": 5
+  },
+  "B.symbols:Se": {
+   "verdict": "supported",
+   "reason": "Source p.12 defines Sensitivity (Se) in Section 5.2 with Equation (20).",
+   "checked_page": 12
+  },
+  "B.symbols:Sp": {
+   "verdict": "supported",
+   "reason": "Source p.12 defines Specificity (Sp) in Section 5.2 with Equation (21).",
+   "checked_page": 12
+  },
+  "B.symbols:T1": {
+   "verdict": "supported",
+   "reason": "Source p.7 gives T1 = 3T/4 as Phase 1 duration.",
+   "checked_page": 7
+  },
+  "B.symbols:T2": {
+   "verdict": "supported",
+   "reason": "Source p.7 gives T2 = T/4 as Phase 2 duration.",
+   "checked_page": 7
+  },
+  "B.symbols:TN": {
+   "verdict": "supported",
+   "reason": "Source p.12 says TN is the number of true negatives.",
+   "checked_page": 12
+  },
+  "B.symbols:TP": {
+   "verdict": "supported",
+   "reason": "Source p.12 says TP is the number of true positive defective pixels.",
+   "checked_page": 12
+  },
+  "B.symbols:V2": {
+   "verdict": "supported",
+   "reason": "Source p.9 says V2, V5, V7, V4 are output voltages Vc of the CTIA stage of the neighboring pixels.",
+   "checked_page": 9
+  },
+  "B.symbols:V4": {
+   "verdict": "supported",
+   "reason": "Source p.9 says V4 is among the output voltages Vc of the CTIA stage of neighboring pixels.",
+   "checked_page": 9
+  },
+  "B.symbols:V5": {
+   "verdict": "supported",
+   "reason": "Source p.9 says V5 is among the output voltages Vc of the CTIA stage of neighboring pixels.",
+   "checked_page": 9
+  },
+  "B.symbols:V7": {
+   "verdict": "supported",
+   "reason": "Source p.9 says V7 is among the output voltages Vc of the CTIA stage of neighboring pixels.",
+   "checked_page": 9
+  },
+  "B.symbols:VA": {
+   "verdict": "supported",
+   "reason": "Equation (18) on p.9 reads VA = min[max(V2, V5), max(V7, V4)], matching the item's quote, unit and meaning.",
+   "checked_page": 9
+  },
+  "B.symbols:VB": {
+   "verdict": "supported",
+   "reason": "Equation (19) on p.9 reads VB = max[min(V2, V5), min(V7, V4)], matching the item.",
+   "checked_page": 9
+  },
+  "B.symbols:VREF": {
+   "verdict": "supported",
+   "reason": "Section 4.1 on p.7 states VREF = Vdd/2 guarantees a symmetrical OTA output with maximum dynamic range; the quote is verbatim.",
+   "checked_page": 7
+  },
+  "B.symbols:Vout": {
+   "verdict": "supported",
+   "reason": "Equation (17) on p.9 gives Vout = (VA+VB)/2 as the corrected pixel value; the quote is the flattened form of the same equation.",
+   "checked_page": 9
+  },
+  "B.symbols:phi": {
+   "verdict": "supported",
+   "reason": "Section 5.2 on p.12 defines the Phi coefficient (\u03c6) as one of the performance metrics.",
+   "checked_page": 12
+  },
+  "B.equations:Eq(2)": {
+   "verdict": "supported",
+   "reason": "Equation (2) on p.5: Pavg = (Pest + P0)/2.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(3)": {
+   "verdict": "supported",
+   "reason": "Equation (3) on p.5: Pdiff = |Pest \u2212 P0|.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(4)": {
+   "verdict": "supported",
+   "reason": "Equation (4) on p.5: Pdiff > Pavg, matching the item.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(5)": {
+   "verdict": "supported",
+   "reason": "Equation (5) on p.5: Pdiff > Pmax \u2212 Pavg, matching the item.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(6)": {
+   "verdict": "supported",
+   "reason": "Equation (6) on p.5 is P0 < 1/3 Pest, under the stated assumption P0 < Pest.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(7)": {
+   "verdict": "supported",
+   "reason": "Equation (7) on p.5 is P0 < 3(Pest \u2212 2/3 Pmax), under the assumption P0 < Pest.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(8)": {
+   "verdict": "supported",
+   "reason": "Equation (8) on p.5 is P0 > 3Pest, in the P0 \u2265 Pest case; the quote matches the source text.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(9)": {
+   "verdict": "supported",
+   "reason": "Equation (9) on p.5 is P0 > 1/3(Pest + 2Pmax), in the P0 \u2265 Pest case.",
+   "checked_page": 5
+  },
+  "B.equations:Eq(13)": {
+   "verdict": "supported",
+   "reason": "Equation (13) on p.7: VC = T1/Cint1 \u00b7 I0 + VREF, matching the item.",
+   "checked_page": 7
+  },
+  "B.equations:Eq(14)": {
+   "verdict": "supported",
+   "reason": "Equation (14) on p.8: VC = T2/(4Cint1)(I2+I5+I7+I4) \u2212 T1/Cint1 \u00b7 I0 + VREF, matching the item.",
+   "checked_page": 8
+  },
+  "B.equations:Eq(17)": {
+   "verdict": "supported",
+   "reason": "Equation (17) on p.9: Vout = (VA+VB)/2, matching the item.",
+   "checked_page": 9
+  },
+  "B.equations:Eq(18)": {
+   "verdict": "supported",
+   "reason": "Equation (18) on p.8/9 matches the item's min/max expression for VA.",
+   "checked_page": 8
+  },
+  "B.equations:Eq(19)": {
+   "verdict": "supported",
+   "reason": "Equation (19) on p.8/9 matches the item's max/min expression for VB.",
+   "checked_page": 8
+  },
+  "B.equations:Eq(20)": {
+   "verdict": "supported",
+   "reason": "Equation (20) on p.12: Se = TP/(TP+FN).",
+   "checked_page": 12
+  },
+  "B.equations:Eq(21)": {
+   "verdict": "supported",
+   "reason": "Equation (21) on p.12: Sp = TN/(TN+FP).",
+   "checked_page": 12
+  },
+  "B.equations:Eq(23)": {
+   "verdict": "supported",
+   "reason": "Equation (23) on p.12 gives the phi coefficient formula matching the item.",
+   "checked_page": 12
+  },
+  "B.equations:Eq(25)": {
+   "verdict": "supported",
+   "reason": "Equation (25) on p.17: MSE = 1/(M\u00d7N) \u03a3\u03a3 (I0 \u2212 IR)^2, matching the item.",
+   "checked_page": 17
+  },
+  "B.equations:Eq(26)": {
+   "verdict": "supported",
+   "reason": "Equation (26) on p.17: IEF = \u03a3\u03a3(IN \u2212 I0)^2 / \u03a3\u03a3(IR \u2212 I0)^2, matching the item.",
+   "checked_page": 17
+  },
+  "C.procedures:Defective Pixel Detection Algorithm": {
+   "verdict": "supported",
+   "reason": "Procedure purpose and three steps match Algorithm 1 lines 4, 7 and 8 on p.6; the line 8 quote is the source text, with extraction garbling of the fraction markup.",
+   "checked_page": 6
+  },
+  "C.parameters:PL": {
+   "verdict": "supported",
+   "reason": "Section 3 item 2 states PL = 0.05Pmax, with the 'possibly dead when P0 < PL' rationale.",
+   "checked_page": 6
+  },
+  "C.parameters:PH": {
+   "verdict": "supported",
+   "reason": "Section 3 item 2 states PH = 0.95Pmax, with the 'possibly hot when P0 > PH' rationale.",
+   "checked_page": 6
+  },
+  "C.parameters:PTL": {
+   "verdict": "supported",
+   "reason": "Section 5.2 states 'we chose PTL = 0.012Pmax' on p.12.",
+   "checked_page": 12
+  },
+  "C.parameters:PTH": {
+   "verdict": "supported",
+   "reason": "Section 5.2 states 'PTH = 0.015Pmax' on p.12.",
+   "checked_page": 12
+  },
+  "C.parameters:Integration time": {
+   "verdict": "wrong_locator",
+   "reason": "The value 16 \u00b5s is on p.11 ('Assuming an integration time T = 16 \u00b5s (Section 4.1)'), but it sits in the general readout / pre-Results text, not in Section 5.1 (Physical Layout), which starts later on the same page.",
+   "checked_page": 11
+  },
+  "C.parameters:Maximum photodetector current": {
+   "verdict": "wrong_locator",
+   "reason": "The 14 nA value is correct on p.11, but the quoted text is in the pre-Results readout discussion, not in Section 5.1 as the locator says.",
+   "checked_page": 11
+  },
+  "C.parameters:Frame rate": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 states processing at 694 frames per second.",
+   "checked_page": 1
+  },
+  "C.acceptance_criteria:#b827e84f": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 gives PSNR of 45 dB for 0.5% random defective pixels.",
+   "checked_page": 1
+  },
+  "C.acceptance_criteria:#00e5e4cd": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 gives IEF of 198.4 for 0.5% random defective pixels.",
+   "checked_page": 1
+  },
+  "C.acceptance_criteria:#2baa780f": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 gives PSNR of 44.4 dB for 1.0% random defective pixels.",
+   "checked_page": 1
+  },
+  "C.acceptance_criteria:#31c19ce7": {
+   "verdict": "supported",
+   "reason": "Abstract on p.1 gives IEF of 194.2 for 1.0% random defective pixels.",
+   "checked_page": 1
+  },
+  "D.results:#4c73739c": {
+   "verdict": "supported",
+   "reason": "Abstract states 694 frames per second for 128x128 imager in 0.35 \u00b5m CMOS, according to post-layout simulations; matches.",
+   "checked_page": 1
+  },
+  "D.results:#af2490f3": {
+   "verdict": "supported",
+   "reason": "Abstract states PSNR of 45 dB for 0.5% random defective pixels; matches.",
+   "checked_page": 1
+  },
+  "D.results:#3e46a0b9": {
+   "verdict": "supported",
+   "reason": "Abstract states IEF of 198.4 for 0.5% random defective pixels; unit null is acceptable since IEF is a dimensionless ratio in the source.",
+   "checked_page": 1
+  },
+  "D.results:#c0492a7b": {
+   "verdict": "supported",
+   "reason": "Abstract states PSNR of 44.4 dB for 1.0% random defective pixels; matches.",
+   "checked_page": 1
+  },
+  "D.results:#f0b3bd30": {
+   "verdict": "supported",
+   "reason": "Abstract states IEF of 194.2 for 1.0% random defective pixels; matches.",
+   "checked_page": 1
+  },
+  "D.comparisons:#f5e56328": {
+   "verdict": "partially_supported",
+   "reason": "Source says IEF is more than 79% higher than Tchendjou1 and Tchendjou3 (quote matches), but the item's wording is a comparison outcome; the quote is verbatim and the claim matches. Partial because the source attributes the 79% to the IEF comparison only in a sentence also containing other comparisons, and significance is null, which is acceptable.",
+   "checked_page": 18
+  },
+  "E.assumptions:#7ea2d020": {
+   "verdict": "supported",
+   "reason": "Source states dead pixels generate a zero or near-zero value regardless of incident light intensity.",
+   "checked_page": 2
+  },
+  "E.assumptions:#dfa4858f": {
+   "verdict": "supported",
+   "reason": "Source states a hot pixel responds to all illumination levels with a high output value; quote is verbatim.",
+   "checked_page": 2
+  },
+  "E.assumptions:#a6f406ac": {
+   "verdict": "wrong_locator",
+   "reason": "Statement and quote match the source (5% lowest/highest ranges), but the passage appears in Section 5.2 (Algorithm Parameters), before the 5.3 heading, not Section 5.3.",
+   "checked_page": 13
+  },
+  "E.assumptions:#afc4a6ea": {
+   "verdict": "wrong_locator",
+   "reason": "Integration time T = 16 \u00b5s is stated in Section 4.3/4.1 discussion, before the 5.1 Physical Layout heading, not Section 5.1.",
+   "checked_page": 11
+  },
+  "E.limitations:#600ac43e": {
+   "verdict": "supported",
+   "reason": "Conclusions state the algorithm is sensitive to two or more defective pixels in a small window, with biased estimates; authors' statement.",
+   "checked_page": 18
+  },
+  "E.limitations:#ad33891c": {
+   "verdict": "supported",
+   "reason": "Source states hardware PSNR is 1\u20133.7% worse and IEF 12\u201317% lower, mainly due to charge injection, nonlinearities and offsets, in Section 5.4.",
+   "checked_page": 18
+  },
+  "E.limitations:#f0dda66e": {
+   "verdict": "supported",
+   "reason": "Source in Section 2 states pixel-level processing greatly increases parallelism at the cost of increasing pixel size or decreasing photodetector area.",
+   "checked_page": 4
+  },
+  "E.claims:C-001": {
+   "verdict": "supported",
+   "reason": "Abstract reports PSNR of 45 dB for 0.5% random defective pixels.",
+   "checked_page": 1
+  },
+  "E.claims:C-002": {
+   "verdict": "supported",
+   "reason": "Abstract reports IEF of 198.4 for 0.5% random defective pixels.",
+   "checked_page": 1
+  },
+  "E.claims:C-003": {
+   "verdict": "supported",
+   "reason": "Abstract reports PSNR of 44.4 dB for 1.0% random defective pixels.",
+   "checked_page": 1
+  },
+  "E.claims:C-004": {
+   "verdict": "supported",
+   "reason": "Abstract reports IEF of 194.2 for 1.0% random defective pixels.",
+   "checked_page": 1
+  },
+  "E.claims:C-005": {
+   "verdict": "supported",
+   "reason": "Abstract states the 128x128-pixel imager processes images at 694 frames per second per post-layout simulations.",
+   "checked_page": 1
+  }
+ },
+ "audited": 104,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.012988399999999999,
+ "dr_name": "dr.repaired.json"
+}

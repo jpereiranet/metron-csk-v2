@@ -1,0 +1,949 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000055",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Existing gamut boundary calculation methods are often limited by being tied to specific characterization models, assuming convexity, or lacking support for both colour reproduction media and images.",
+      "evidence": [
+        {
+          "page_printed": "394",
+          "page_pdf": 1,
+          "locator": "INTRODUCTION",
+          "quote": "To make the algorithms suitable for both colour reproduction media and colour images it is necessary to use approaches that are not fundamentally linked with characterization models",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "REVIEW OF PREVIOUS GAMUT CALCULATION SOLUTIONS",
+          "quote": "the article in the last subgroup is of limited use, because it imposes convexity on the gamut boundary descriptors it calculates and because convexity is often not a property",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The Segment Maxima Method (SMGBD) provides a unified, non-convexity-limited approach for calculating gamut boundaries for both colour reproduction media and images, suitable for gamut mapping.",
+      "evidence": [
+        {
+          "page_printed": "396",
+          "page_pdf": 3,
+          "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+          "quote": "the Segment Maxima GBD method was developed to allow for the use of a single method for the colour reproduction medium and colour-image gamut-boundary calculation",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Colour reproduction media",
+      "Colour images",
+      "Gamut mapping applications"
+    ],
+    "scope_out": [
+      "Methods fundamentally linked with characterization models",
+      "Methods that impose convexity on gamut boundary descriptors"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "CRT monitor",
+          "details": "Barco Reference Calibrator CRT used for gamut boundary calculation examples.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "FIG. 6",
+              "quote": "gamut boundary of Barco Reference Calibrator CRT obtained using Segment Maxima method",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [],
+      "datasets": [
+        {
+          "name": "Musicians image",
+          "details": "Image used to demonstrate gamut calculation.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "FIG. 4",
+              "quote": "Musicians image and (b) its gamut (solid) as displayed on a CRT having gamut shown as mesh.",
+              "quote_kind": "caption"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Image",
+        "definition_quote": "Two-dimensional stimulus containing pictorial or graphical information whereby the original image is the image to which its reproductions are compared in terms of some characteristic (e.g., accuracy).",
+        "scope": "colour reproduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "TERMINOLOGY",
+            "quote": "Image: Two-dimensional stimulus containing pictorial or graphical information whereby the original image is the image to which its reproductions are compared in terms of some characteristic (e.g., accuracy).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Colour reproduction medium",
+        "definition_quote": "A medium for displaying or capturing colour information, e.g., a CRT monitor, a digital camera, or a scanner.",
+        "scope": "colour reproduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "TERMINOLOGY",
+            "quote": "Colour reproduction medium: A medium for displaying or capturing colour information, e.g., a CRT monitor, a digital camera, or a scanner.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Colour gamut",
+        "definition_quote": "A range of colours achievable on a given colour reproduction medium (or present in an image on that medium) under a given set of viewing conditions \u2014 it is a volume in colour space.",
+        "scope": "colour reproduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "TERMINOLOGY",
+            "quote": "Colour gamut: A range of colours achievable on a given colour reproduction medium (or present in an image on that medium) under a given set of viewing conditions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Colour gamut boundary",
+        "definition_quote": "A surface determined by a colour gamut\u2019s extremes.",
+        "scope": "colour reproduction",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "TERMINOLOGY",
+            "quote": "Colour gamut boundary: A surface determined by a colour gamut\u2019s extremes.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Gamut boundary descriptor (GBD)",
+        "definition_quote": "some overall way of approximately describing a gamut",
+        "scope": "gamut calculation",
+        "evidence": [
+          {
+            "page_printed": "394",
+            "page_pdf": 1,
+            "locator": "INTRODUCTION",
+            "quote": "First is the calculation of a gamut boundary descriptor (GBD), i.e., some overall way of approximately describing a gamut",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Line gamut boundaries (LGB)",
+        "definition_quote": "These points of intersection are referred to as line gamut boundaries (LGB).",
+        "scope": "gamut calculation",
+        "evidence": [
+          {
+            "page_printed": "394",
+            "page_pdf": 1,
+            "locator": "INTRODUCTION",
+            "quote": "Second is the calculation of intersections between the gamut boundary (as described by a GBD) and a given line along which mapping is to be carried out",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "P",
+        "meaning": "point of a given line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "BASIC GEOMETRY",
+            "quote": "For each point (P) of a given line, the following equation describes the coordinates of its points in n-dimensions: P 5 A 1 t*u,",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "t",
+        "meaning": "position of the intersection point on the line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "BASIC GEOMETRY",
+            "quote": "The value of t then gives the position of the intersection point on the line:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance of a colour from the center",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "r is the distance of a colour from the center",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "a",
+        "meaning": "hue angle",
+        "dimension": null,
+        "unit": "degrees",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "a is the hue angle having a range of 360\u00b0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "u",
+        "meaning": "angle in a plane of constant a",
+        "dimension": null,
+        "unit": "degrees",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "u is the angle in a plane of constant a having a range of 180\u00b0",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "P = A + t \\cdot u",
+        "role": "model",
+        "variables": [
+          "P",
+          "A",
+          "t",
+          "u"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (1)",
+            "quote": "P 5 A 1 t*u,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "Q = B + r \\cdot v + s \\cdot w",
+        "role": "model",
+        "variables": [
+          "Q",
+          "B",
+          "r",
+          "v",
+          "s",
+          "w"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (2)",
+            "quote": "Q 5 B 1 r*v 1 s*w,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "A + t \\cdot u = B + r \\cdot v + s \\cdot w",
+        "role": "model",
+        "variables": [
+          "A",
+          "t",
+          "u",
+          "B",
+          "r",
+          "v",
+          "s",
+          "w"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (3)",
+            "quote": "A 1 t*u 5 B 1 r*v 1 s*w,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "\\frac{|AB \\times AC|}{2}",
+        "role": "model",
+        "variables": [
+          "AB",
+          "AC"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (4)",
+            "quote": "iAB 3 ACi / 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "r = [(L^* - L^*_E)^2 + (a^* - a^*_E)^2 + (b^* - b^*_E)^2]^{1/2}",
+        "role": "model",
+        "variables": [
+          "r",
+          "L^*",
+          "L^*_E",
+          "a^*",
+          "a^*_E",
+          "b^*",
+          "b^*_E"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (5)",
+            "quote": "r 5 @~L* 2 L*E!2 1 ~a* 2 a*E!2 1 ~b* 2 b*E!2#1/ 2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "latex": "a = \\tan^{-1}((b^* - b^*_E)/(a^* - a^*_E))",
+        "role": "model",
+        "variables": [
+          "a",
+          "b^*",
+          "b^*_E",
+          "a^*",
+          "a^*_E"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (6)",
+            "quote": "a 5 tan21~~b* 2 b*E!/~a* 2 a*E!!",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "u = \\tan^{-1}[(L^* - L^*_E)/((a^* - a^*_E)^2 + (b^* - b^*_E)^2)^{1/2}]",
+        "role": "model",
+        "variables": [
+          "u",
+          "L^*",
+          "L^*_E",
+          "a^*",
+          "a^*_E",
+          "b^*",
+          "b^*_E"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "Eq. (7)",
+            "quote": "u 5 tan21@~L* 2 L*E!/~~a* 2 a*E!2 1 ~b* 2 b*E!2!1/ 2#.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "latex": "A_l + t_1 \\cdot u_l = A_{gb} + t_2 \\cdot u_{gb}",
+        "role": "model",
+        "variables": [
+          "A_l",
+          "t_1",
+          "u_l",
+          "A_{gb}",
+          "t_2",
+          "u_{gb}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Eq. (8)",
+            "quote": "Al 1 t1*ul 5 Agb 1 t2*ugb,",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "SMGBD_calculation",
+        "name": "Segment Maxima GBD (SMGBD) Method",
+        "purpose": "To describe the gamut boundary of a colour reproduction medium or an image by a matrix containing the most extreme colours for each segment of colour space.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Divide colour space into n x n segments according to either a and u or L* and hab.",
+            "inputs": [
+              "colour space"
+            ],
+            "outputs": [
+              "n x n segments"
+            ],
+            "parameters": [
+              "n"
+            ],
+            "preconditions": [
+              "Sufficient number of samples available from the gamut"
+            ],
+            "evidence": [
+              {
+                "page_printed": "397",
+                "page_pdf": 4,
+                "locator": "text",
+                "quote": "The GBD matrix is calculated by first dividing colour space into n3n segments (e.g., n 5 16 was used in a previous study16) according to either a and u",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Transform device-dependent colour descriptions into XYZ tristimulus values using the appropriate characterization model.",
+            "inputs": [
+              "device-dependent colour descriptions"
+            ],
+            "outputs": [
+              "XYZ tristimulus values"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "397",
+                "page_pdf": 4,
+                "locator": "text",
+                "quote": "Each of the device-dependent colour descriptions is then transformed into XYZ tristimulus values using the appropriate characterization model.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate L*a*b* values and transform into spherical coordinates.",
+            "inputs": [
+              "XYZ tristimulus values"
+            ],
+            "outputs": [
+              "spherical coordinates"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "397",
+                "page_pdf": 4,
+                "locator": "text",
+                "quote": "L*a*b* values are subsequently calculated and transformed into spherical coordinates using Eqs. (5)\u2013(7).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Store the colour with the largest r for each of the n x n segments.",
+            "inputs": [
+              "spherical coordinates"
+            ],
+            "outputs": [
+              "GBD matrix"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "397",
+                "page_pdf": 4,
+                "locator": "text",
+                "quote": "From these, the colour with the largest r is stored for each of the n 3 n segments.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "the Segment Maxima GBD method was developed to allow for the use of a single method for the colour reproduction medium and colour-image gamut-boundary calculation",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "CLGB_calculation",
+        "name": "Constrained LGB (CLGB) Method",
+        "purpose": "To calculate LGBs along lines having constant spherical angles (a and u).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate the equation of the line (l) from the center (L*a*b* = [50,0,0]) along which the gamut boundary is to be found.",
+            "inputs": [
+              "center point"
+            ],
+            "outputs": [
+              "line l"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "398",
+                "page_pdf": 5,
+                "locator": "text",
+                "quote": "The first step in CLGB is to calculate the equation of the line (l) from the center (L*a*b* 5 [50,0,0]) along which the gamut boundary is to be found.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Find three colours a, b, and c from the gamut boundary matrix that comply with conditions regarding plane intersection and neighboring segments.",
+            "inputs": [
+              "GBD matrix"
+            ],
+            "outputs": [
+              "points a, b, c"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "398",
+                "page_pdf": 5,
+                "locator": "text",
+                "quote": "The next task is to find those three colours a, b, and c from the gamut boundary matrix that comply with the following conditions",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "398",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "This section describes the calculation of LGBs along lines having constant spherical angles (a and u)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "value": 16,
+        "unit": null,
+        "range": null,
+        "kind": "example",
+        "applies_when": [
+          {
+            "variable": "segmentation",
+            "operator": "==",
+            "value": "n x n",
+            "free_text": "used in a previous study"
+          }
+        ],
+        "rationale_quote": "The GBD matrix is calculated by first dividing colour space into n3n segments (e.g., n 5 16 was used in a previous study16)",
+        "evidence": [
+          {
+            "page_printed": "397",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The GBD matrix is calculated by first dividing colour space into n3n segments (e.g., n 5 16 was used in a previous study16)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Center of gamut (E)",
+        "value": "50,0,0",
+        "unit": "L*a*b*",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "center_determination",
+            "operator": "==",
+            "value": "default",
+            "free_text": "can be used in most cases"
+          }
+        ],
+        "rationale_quote": "alternatively, the point having L*a*b* coordinates of [50,0,0] can be used in most cases, because it is a good approximation of the center",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "alternatively, the point having L*a*b* coordinates of [50,0,0] can be used in most cases, because it is a good approximation of the center",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "t2",
+        "comparator": "between",
+        "threshold": "0 and 1",
+        "unit": null,
+        "condition": "intersection point is on the gamut boundary",
+        "evidence": [
+          {
+            "page_printed": "400",
+            "page_pdf": 7,
+            "locator": "text",
+            "quote": "If and only if t2 is between zero and one, then the intersection point is on the gamut boundary.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [],
+    "comparisons": [
+      {
+        "method_a": "SMGBD (unevenly distributed points)",
+        "method_b": "evenly distributed set",
+        "metric": "accuracy of gamut extremes",
+        "outcome": "SMGBD stores extremes accurately; evenly distributed set does so only accidentally",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "The advantage of using unevenly distributed points in colour space is that the extremes of the gamut (including the colours of its colorants) are always stored accurately",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Previous methods (last subgroup)",
+        "method_b": "SMGBD",
+        "metric": "convexity",
+        "outcome": "Previous methods impose convexity; SMGBD does not",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "text",
+            "quote": "the article in the last subgroup is of limited use, because it imposes convexity on the gamut boundary descriptors it calculates and because convexity is often not a property",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The text states that generating colours from within the entire gamut gives the same results as generating them from the surface for the majority of media, but then notes they can give different results for some media.",
+        "evidence_a": {
+          "page_printed": "398",
+          "page_pdf": 5,
+          "locator": "text",
+          "quote": "For the majority of media, generating colours from within the entire gamut in device coordinate space gives the same results as generating them only from the surface.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "398",
+          "page_pdf": 5,
+          "locator": "text",
+          "quote": "The boundaries obtained using these two approaches are called natural and physical, respectively,10 and for some media they can give different results.",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The point having L*a*b* coordinates of [50,0,0] is a good approximation of the center of the gamut.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "alternatively, the point having L*a*b* coordinates of [50,0,0] can be used in most cases, because it is a good approximation of the center",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "For the majority of media, generating colours from within the entire gamut in device coordinate space gives the same results as generating them only from the surface.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "398",
+            "page_pdf": 5,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "For the majority of media, generating colours from within the entire gamut in device coordinate space gives the same results as generating them only from the surface.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The 5x5 sub-matrix is sufficient to find the intersection triangle for the Constrained LGB method.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "398",
+            "page_pdf": 5,
+            "locator": "CONSTRAINED LGB (CLGB) METHOD",
+            "quote": "it is possible to speed up this process by only checking the triangles from the 535 sub-matrix centered around the segment into which C belongs.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Previous gamut calculation methods (last subgroup)",
+        "effect": "Imposes convexity on the gamut boundary descriptors, which is often not a property of medium or image gamuts.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "REVIEW OF PREVIOUS GAMUT CALCULATION SOLUTIONS",
+            "quote": "the article in the last subgroup is of limited use, because it imposes convexity on the gamut boundary descriptors it calculates and because convexity is often not a property",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Small number of samples available from the gamut",
+        "effect": "Increasing the number of segments (n) does not increase accuracy and can result in artifacts.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "397",
+            "page_pdf": 4,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "If only smaller numbers of samples are available, increasing n does not increase accuracy and can in fact result in artifacts.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Finite precision of computation in CLGB method",
+        "effect": "It is possible that no intersection is found which satisfies Condition 1.",
+        "detection_signal": null,
+        "mitigation": "The triangle to which the intersection point between f and l is closest is found and the gamut boundary point is the point on l, which is closest to this triangle.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "399",
+            "page_pdf": 6,
+            "locator": "CONSTRAINED LGB (CLGB) METHOD",
+            "quote": "Due to the \ufb01nite precision of computation, it is possible that no intersection is found, which satis\ufb01es Condition 1",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The Segment Maxima GBD method allows for the use of a single method for the colour reproduction medium and colour-image gamut-boundary calculation.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "None stated"
+          }
+        ],
+        "payload": {
+          "value": "single method",
+          "unit": null,
+          "comparator": "equal to"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "the Segment Maxima GBD method was developed to allow for the use of a single method for the colour reproduction medium and colour-image gamut-boundary calculation",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "SMGBD(medium) == SMGBD(image)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The Segment Maxima GBD method does not have a convexity limitation.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "None stated"
+          }
+        ],
+        "payload": {
+          "value": "no convexity limitation",
+          "unit": null,
+          "comparator": "equal to"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "396",
+            "page_pdf": 3,
+            "locator": "SEGMENT MAXIMA GBD (SMGBD) METHOD",
+            "quote": "the Segment Maxima GBD method was developed to allow for the use of a single method for the colour reproduction medium and colour-image gamut-boundary calculation, which does not have a convexity limitation",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "convexity_limitation(SMGBD) == false"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "threshold",
+        "statement": "The intersection point is on the gamut boundary if and only if t2 is between zero and one.",
+        "conditions": [
+          {
+            "variable": "t2",
+            "operator": "between",
+            "value": "0 and 1",
+            "free_text": "intersection point is on the gamut boundary"
+          }
+        ],
+        "payload": {
+          "value": "0 <= t2 <= 1",
+          "unit": null,
+          "comparator": "equal to"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "400",
+            "page_pdf": 7,
+            "locator": "APPENDIX",
+            "quote": "If and only if t2 is between zero and one, then the intersection point is on the gamut boundary.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "is_on_boundary(intersection) iff (0 <= t2 <= 1)"
+      }
+    ]
+  }
+}

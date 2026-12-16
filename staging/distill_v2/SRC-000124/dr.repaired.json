@@ -1,0 +1,1270 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000124",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method"
+    ],
+    "problem": {
+      "statement": "Defective pixels degrade image quality in digital imagers, and if not corrected early in the pipeline, they spread during demosaicing and filtering.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "If those pixels are not corrected early in the image processing pipeline, demosaicing and filtering operations will cause them to spread and appear as colored clusters that are detrimental to image quality.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A robust defect pixel detection and correction solution for Bayer imaging systems can be designed to be computationally cheap, easy to tune, detail-preserving, and robust to false positives.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The detection mechanism is designed to robustly identify singlets and couplets of hot pixel, cold pixels or mixture of both types, and results in high defect detection rates.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "The correction mechanism is designed to be detail-preserving and robust to false positives, and results in high image quality.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Bayer imaging systems",
+      "singlets and couplets of hot pixels",
+      "singlets and couplets of cold pixels",
+      "real-time imaging systems"
+    ],
+    "scope_out": [
+      "triplets of defects",
+      "clusters of defects",
+      "multi-image processing",
+      "pre-calibration"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "low-cost 8 megapixel (MP) sensor",
+          "details": "Used for hot defect rate illustration.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "as illustrated in figure (1) for a certain low-cost 8 megapixel (MP) sensor.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "13MP sensor",
+          "details": "Used for test images and real defect capture.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Experimental Results",
+              "quote": "each has a resolution of 3122(H)\u00d74208(W); 13MP.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [
+        {
+          "name": "20 lux",
+          "details": "Illumination condition for real defect capture.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "The image was taken under 20 lux, unity analog gain and 690 msec exposure time",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "dark-frame calibration",
+          "details": "Used to identify hot pixels.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "Dark-frame calibration is typically performed to identify the hot pixels-Permanently saturated ones, or those that respond more strongly to illumination.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Light-field calibration",
+          "details": "Used to identify cold pixels.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Introduction",
+              "quote": "Light-field calibration is performed to identify the cold pixels-Permanently black ones, or those that are less sensitive to illumination.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "10 test images with simulated defects",
+          "details": "Images with resolution 3122(H)x4208(W) (13MP) used for quantitative analysis.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Experimental Results",
+              "quote": "detection and correction results for a set of 10 test images with simulated defects are first presented and discussed.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "image with real defects",
+          "details": "Captured by 13MP sensor under 20 lux.",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "Experimental Results",
+              "quote": "Figure (6) depicts example correction results for the proposed solution at M3 = 0.4, and the averaging-based and median-based corrections for an image with real defects",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "hot pixels",
+        "definition_quote": "Permanently saturated ones, or those that respond more strongly to illumination.",
+        "scope": "defect pixel identification",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Permanently saturated ones, or those that respond more strongly to illumination.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "cold pixels",
+        "definition_quote": "Permanently black ones, or those that are less sensitive to illumination.",
+        "scope": "defect pixel identification",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Permanently black ones, or those that are less sensitive to illumination.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "defect pixel detection",
+        "definition_quote": "The detection mechanism is designed to robustly identify singlets and couplets of hot pixel, cold pixels or mixture of both types",
+        "scope": "Bayer imaging systems",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "The detection mechanism is designed to robustly identify singlets and couplets of hot pixel, cold pixels or mixture of both types",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "defect pixel correction",
+        "definition_quote": "Defect pixel correction (DPC) is typically performed on the raw data coming from the sensor at an early stage in the image processing pipeline",
+        "scope": "Bayer imaging systems",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Defect pixel correction (DPC) is typically performed on the raw data coming from the sensor at an early stage in the image processing pipeline",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "I(i,j)",
+        "meaning": "pixel at the position (i,j) in the input raw Bayer image I",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "Let I(i,j) denote the pixel at the position (i,j) in the input raw Bayer image I",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "O(i,j)",
+        "meaning": "pixel at the position (i,j) after DPC",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "Let O(i,j) denote the pixel at the position (i,j) after DPC.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Iavg(i,j)",
+        "meaning": "robust local average estimate of the same-color neighbors in an S\u00d7S window centered at (i,j)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "Let Iavg(i,j) denote the robust local average estimate of the same-color neighbors in an S\u00d7S window centered at (i,j).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M1",
+        "meaning": "algorithm parameter denoting the detection strength",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "M1 is an algorithm parameter, which by design denotes the detection strength, and M1\uf0ce(0.0,1.0).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M2",
+        "meaning": "algorithm parameter denoting false positives control",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "M2 is an algorithm parameter, which by design denotes false positives control, and M2\uf0ce[1.0, U], where U is an upper bound.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M3",
+        "meaning": "algorithm parameter balancing the selection between the directional and non-directional corrections",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "The Correction Mechanism",
+            "quote": "M3 is an algorithm parameter, which by design balances the selection between the directional and non-directional corrections, and M3\uf0ce(0.0,1.0).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "dlb(k,l)",
+        "meaning": "local brightness difference at (k,l)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "dlb(k,l) is the local brightness difference at (k,l), which is calculated as dlb(k,l) = I(k,l)-Iavg(k,l).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "I(i,j) > (1+M1) \\times I_{avg}(i,j)",
+        "role": "model",
+        "variables": [
+          "I(i,j)",
+          "M1",
+          "I_{avg}(i,j)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hot pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 1",
+            "quote": "For hot pixels: I(i,j) > (1+M1)\u00d7Iavg(i,j)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "I(i,j) < (1-M1) \\times I_{avg}(i,j)",
+        "role": "model",
+        "variables": [
+          "I(i,j)",
+          "M1",
+          "I_{avg}(i,j)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "cold pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 2",
+            "quote": "For cold pixels: I(i,j) < (1-M1)\u00d7Iavg(i,j)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "latex": "\\Omega (i,j) = \\{I(i-2,j-2), I(i-2,j), I(i-2,j+2), I(i,j-2), I(i,j+2), I(i+2,j-2), I(i+2,j), I(i+2,j+2)\\}",
+        "role": "model",
+        "variables": [
+          "\\Omega (i,j)",
+          "I(i,j)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 3",
+            "quote": "\uf057 (i,j) = {I(i-2,j-2), I(i-2,j), I(i-2,j+2), I(i,j-2),  \n                        I(i,j+2), I(i+2,j-2), I(i+2,j), I(i+2,j+2)}",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "d_{lb} (i,j) > M2 \\times \\min(d_{lb} (i,j-1), d_{lb} (i,j+1))",
+        "role": "model",
+        "variables": [
+          "d_{lb} (i,j)",
+          "M2"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hot pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation 4",
+            "quote": "dlb (i,j) > M2\u00d7min(dlb (i,j-1), dlb (i,j+1))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "latex": "R_h(i,j) = I(i,j) \\otimes F_h",
+        "role": "model",
+        "variables": [
+          "R_h(i,j)",
+          "I(i,j)",
+          "F_h"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 10",
+            "quote": "Rh(i,j) = I(i,j)\uf0c4Fh",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "latex": "I_D(i,j) = I_h(i,j) = 0.5 \\times (I(i,j-2)+ I(i,j+2))",
+        "role": "model",
+        "variables": [
+          "I_D(i,j)",
+          "I_h(i,j)",
+          "I(i,j)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 14",
+            "quote": "Horizontal:  ID(i,j) = Ih(i,j) = 0.5\u00d7(I(i,j-2)+ I(i,j+2))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "latex": "I_{ND}(i,j) = I_{2max}(i,j)",
+        "role": "model",
+        "variables": [
+          "I_{ND}(i,j)",
+          "I_{2max}(i,j)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "hot pixels"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 18",
+            "quote": "For hot pixels: IND(i,j) = I2max(i,j)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "latex": "E_c = (1/N_i) \\sum |I_o(k,l)- I_c(k,l)| \\forall (k,l) \\in \\Psi",
+        "role": "metric",
+        "variables": [
+          "E_c",
+          "N_i",
+          "I_o(k,l)",
+          "I_c(k,l)",
+          "\\Psi"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation 22",
+            "quote": "Ec = (1/Ni) \uf053|Io(k,l)- Ic(k,l)| \uf022 (k,l) \uf0ce \uf059",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "detection_mechanism",
+        "name": "Defect Pixel Detection",
+        "purpose": "To robustly identify singlets and couplets of hot pixels, cold pixels or mixture of both types.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate robust local average estimate (Iavg) of same-color neighbors in an S\u00d7S window.",
+            "inputs": [
+              "I(i,j)"
+            ],
+            "outputs": [
+              "Iavg(i,j)"
+            ],
+            "parameters": [
+              "S",
+              "alpha"
+            ],
+            "preconditions": [
+              "S=5",
+              "alpha=2"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Algorithm Description",
+                "quote": "Let Iavg(i,j) denote the robust local average estimate of the same-color neighbors in an S\u00d7S window centered at (i,j).",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Evaluate Condition (A) for hot or cold pixels.",
+            "inputs": [
+              "I(i,j)",
+              "Iavg(i,j)",
+              "M1"
+            ],
+            "outputs": [
+              "Condition (A) result"
+            ],
+            "parameters": [
+              "M1"
+            ],
+            "preconditions": [
+              "M1 in (0.0, 1.0)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Condition (A)",
+                "quote": "For hot pixels: I(i,j) > (1+M1)\u00d7Iavg(i,j) For cold pixels: I(i,j) < (1-M1)\u00d7Iavg(i,j)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Evaluate Condition (B) for hot or cold pixels.",
+            "inputs": [
+              "dlb(i,j)",
+              "M2"
+            ],
+            "outputs": [
+              "Condition (B) result"
+            ],
+            "parameters": [
+              "M2"
+            ],
+            "preconditions": [
+              "M2 in [1.0, U]"
+            ],
+            "evidence": [
+              {
+                "page_printed": "2",
+                "page_pdf": 2,
+                "locator": "Condition (B)",
+                "quote": "Condition (B): In the 3\u00d73 Bayer window centered at the pixel, the local brightness difference at the pixel is significantly higher than the smallest local brightness difference",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "A pixel I(i,j) is identified as a defect if two conditions are met.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "correction_mechanism",
+        "name": "Defect Pixel Correction",
+        "purpose": "To replace the detected defect pixel with a robust, detail-preserving estimate.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Calculate responses of the identified defect to a set of directional filters.",
+            "inputs": [
+              "I(i,j)"
+            ],
+            "outputs": [
+              "Rh(i,j)",
+              "Rv(i,j)",
+              "R45(i,j)",
+              "R135(i,j)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Correction Mechanism",
+                "quote": "The responses of the identified defect pixel I(i,j) to the filters can be calculated via 2D convolution.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Determine image feature direction.",
+            "inputs": [
+              "Rh(i,j)",
+              "Rv(i,j)",
+              "R45(i,j)",
+              "R135(i,j)"
+            ],
+            "outputs": [
+              "Feature direction"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Correction Mechanism",
+                "quote": "the image feature direction at the identified defect pixel I(i,j) is found as the one whose filter response is the maximum for hot pixels",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Calculate directional estimate (ID).",
+            "inputs": [
+              "I(i,j)"
+            ],
+            "outputs": [
+              "ID(i,j)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Correction Mechanism",
+                "quote": "The directional estimate, ID(i,j), along the image feature direction can be calculated as follows",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Calculate non-directional estimate (IND).",
+            "inputs": [
+              "I(i,j)"
+            ],
+            "outputs": [
+              "IND(i,j)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Correction Mechanism",
+                "quote": "For hot pixels: IND(i,j) = I2max(i,j) For cold pixels: IND(i,j) = I2min(i,j)",
+                "quote_kind": "equation"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Select correction (directional or non-directional) based on M3.",
+            "inputs": [
+              "ID(i,j)",
+              "Iavg(i,j)",
+              "M3"
+            ],
+            "outputs": [
+              "O(i,j)"
+            ],
+            "parameters": [
+              "M3"
+            ],
+            "preconditions": [
+              "M3 in (0.0, 1.0)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Correction Mechanism",
+                "quote": "If ID(i,j) > (1+M3)\u00d7Iavg(i,j), then O(i,j) = IND(i,j) Else O(i,j) = ID(i,j)",
+                "quote_kind": "equation"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Correction Mechanism",
+            "quote": "In the proposed solution, the correction mechanism aims to replace the detected defect pixel with a robust, detail-preserving estimate.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "M1",
+        "value": null,
+        "unit": null,
+        "range": "(0.0, 1.0)",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Detection strength",
+            "operator": null,
+            "value": null,
+            "free_text": "Controls the detection strength"
+          }
+        ],
+        "rationale_quote": "M1 is an algorithm parameter, which by design denotes the detection strength",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Condition (A)",
+            "quote": "M1 is an algorithm parameter, which by design denotes the detection strength, and M1\uf0ce(0.0,1.0).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "M2",
+        "value": null,
+        "unit": null,
+        "range": "[1.0, U]",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "False positives control",
+            "operator": null,
+            "value": null,
+            "free_text": "Controls the amount of false positives"
+          }
+        ],
+        "rationale_quote": "M2 is an algorithm parameter, which by design denotes false positives control",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Condition (B)",
+            "quote": "M2 is an algorithm parameter, which by design denotes false positives control, and M2\uf0ce[1.0, U], where U is an upper bound.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "M3",
+        "value": null,
+        "unit": null,
+        "range": "(0.0, 1.0)",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Correction selection",
+            "operator": null,
+            "value": null,
+            "free_text": "Balances the selection between the directional and non-directional corrections"
+          }
+        ],
+        "rationale_quote": "M3 is an algorithm parameter, which by design balances the selection between the directional and non-directional corrections",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Correction Mechanism",
+            "quote": "M3 is an algorithm parameter, which by design balances the selection between the directional and non-directional corrections, and M3\uf0ce(0.0,1.0).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "S",
+        "value": 5,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Window size",
+            "operator": null,
+            "value": null,
+            "free_text": "Used for calculating Iavg"
+          }
+        ],
+        "rationale_quote": "For \ud835\udefc = 2 and S = 5, Iavg(i,j) could then be calculated as follows",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Condition (A)",
+            "quote": "For \ud835\udefc = 2 and S = 5, Iavg(i,j) could then be calculated as follows",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "alpha",
+        "value": 2,
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Trimmed mean parameter",
+            "operator": null,
+            "value": null,
+            "free_text": "Used for calculating Iavg"
+          }
+        ],
+        "rationale_quote": "For \ud835\udefc = 2 and S = 5, Iavg(i,j) could then be calculated as follows",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Condition (A)",
+            "quote": "For \ud835\udefc = 2 and S = 5, Iavg(i,j) could then be calculated as follows",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "should",
+        "text_quote": "M3 should be tuned to be the same as (or close to) the value selected for M1.",
+        "applies_when": [
+          {
+            "variable": "Tuning",
+            "operator": null,
+            "value": null,
+            "free_text": "Tuning M3"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "The Tunable Parameters and Tuning Strategy",
+            "quote": "M3 should be tuned to be the same as (or close to) the value selected for M1.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Detection Rate (DR%)",
+        "value": 92.9306,
+        "unit": "%",
+        "condition": "Image 1, (M1, M2, M3) = (0.8, 1.0, 1.0)",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2",
+            "quote": "1 92.9306 0.0036",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "False Positive Rate (FPR%)",
+        "value": 0.0036,
+        "unit": "%",
+        "condition": "Image 1, (M1, M2, M3) = (0.8, 1.0, 1.0)",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 2",
+            "quote": "1 92.9306 0.0036",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute correction error (Ec)",
+        "value": 0.3793,
+        "unit": null,
+        "condition": "Image 1, Proposed (0.4, 10.0, 1.0)",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3",
+            "quote": "1 0.3793 0.3796 0.3852 0.3854",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute correction error (Ec)",
+        "value": 0.3852,
+        "unit": null,
+        "condition": "Image 1, Averaging-based correction",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": "Proposed (0.4, 10.0, 1.0)",
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3",
+            "quote": "1 0.3793 0.3796 0.3852 0.3854",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute correction error (Ec)",
+        "value": 0.3854,
+        "unit": null,
+        "condition": "Image 1, Median-based correction",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": "Proposed (0.4, 10.0, 1.0)",
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 3",
+            "quote": "1 0.3793 0.3796 0.3852 0.3854",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute false positive error (Ef)",
+        "value": 0.0498,
+        "unit": null,
+        "condition": "Image 1, Proposed (0.4, 10.0, 1.0)",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "1 0.0498 0.0547 0.1145 0.1125",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute false positive error (Ef)",
+        "value": 0.1145,
+        "unit": null,
+        "condition": "Image 1, Averaging-based correction",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": "Proposed (0.4, 10.0, 1.0)",
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "1 0.0498 0.0547 0.1145 0.1125",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Average absolute false positive error (Ef)",
+        "value": 0.1125,
+        "unit": null,
+        "condition": "Image 1, Median-based correction",
+        "dataset_ref": "10 test images with simulated defects",
+        "baseline": "Proposed (0.4, 10.0, 1.0)",
+        "uncertainty": null,
+        "n": 10,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Table 4",
+            "quote": "1 0.0498 0.0547 0.1145 0.1125",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Proposed solution",
+        "method_b": "Averaging-based correction",
+        "metric": "Average absolute correction error (Ec) and Average absolute false positive error (Ef)",
+        "outcome": "The proposed solution results in less Ec and Ef values compared to the averaging-based and median-based corrections",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "text",
+            "quote": "The proposed solution results in less Ec and Ef values compared to the averaging-based and median-based corrections, due to its robust, detail-preserving correction strategy.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Normalized intensities within the range [0.0,1.0] are assumed for both I and O.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Algorithm Description",
+            "quote": "Normalized intensities within the range [0.0,1.0] are assumed for both I and O.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Defect pixels are caused by a random process.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Because the defect pixels are caused by a random process [4-6], they can appear as singlets, couplets, triplets or even clusters",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Sensor defect parameters and pre-calibration",
+        "behavior": "The proposed solution does not require multi-image processing, nor pre-knowledge of the sensor defect parameters nor pre-calibration to identify the defect positions.",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Introduction",
+            "quote": "In addition, the proposed solution does not require multi-image processing, nor pre-knowledge of the sensor defect parameters nor pre-calibration to identify the defect positions.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "High-frequency textured regions",
+        "effect": "Defects trapped in high-frequency textured regions were not picked up by the detection mechanism.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "That image contained high-frequency textured regions in which the defects were trapped. Since the detection mechanism strives not to detect very small features as defects, those trapped defects were not picked up.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Correction performed late in the image processing pipeline",
+        "effect": "Demosaicing and filtering operations will cause them to spread and appear as colored clusters that degrade the image quality.",
+        "detection_signal": null,
+        "mitigation": "Correction early in the image processing pipeline",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "If defect pixels are not corrected early in the image processing pipeline, demosaicing and filtering operations will cause them to spread and appear as colored clusters that degrade the image quality",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The rates of those defects increase as the pixel size decreases.",
+        "conditions": [
+          {
+            "variable": "pixel size",
+            "operator": "decreases",
+            "value": null,
+            "free_text": "pixel size decreases"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "increases"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "The rates of those defects increase as the pixel size decreases [2-3].",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "defect_rate(pixel_size) is inversely proportional"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The rates and visibility of the hot defects increase as the ISO/exposure time increases.",
+        "conditions": [
+          {
+            "variable": "ISO/exposure time",
+            "operator": "increases",
+            "value": null,
+            "free_text": "ISO/exposure time increases"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "increases"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "the rates and visibility of the hot defects, the dominant defect type [2-7], increase as the ISO/exposure time increases [2-5]",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "hot_defect_rate(ISO) is proportional"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The proposed solution results in less Ec and Ef values compared to the averaging-based and median-based corrections.",
+        "conditions": [
+          {
+            "variable": "correction method",
+            "operator": null,
+            "value": "proposed",
+            "free_text": "proposed solution vs averaging-based and median-based"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "less"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Experimental Results",
+            "quote": "The proposed solution results in less Ec and Ef values compared to the averaging-based and median-based corrections, due to its robust, detail-preserving correction strategy.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Ec_proposed < Ec_averaging AND Ec_proposed < Ec_median"
+      }
+    ]
+  }
+}

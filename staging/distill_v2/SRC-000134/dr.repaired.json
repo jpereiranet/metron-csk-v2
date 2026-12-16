@@ -1,0 +1,2175 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000134",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "Traditional slanted-edge methods for MTF measurement are inaccurate under conditions of noise and blur, and edge detection accuracy is limited.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "To solve the problem of inaccurate edge detection by traditional methods under the conditions of noise and blur, this paper proposes a new method of MTF measurement",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Using Zernike moments combined with the Otsu algorithm for automatic threshold determination improves edge detection accuracy and MTF measurement reliability under noise and blur.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1",
+          "quote": "Combined with the Otsu algorithm, the threshold value in the Zernike moment is automatically determined, so that the sub-pixel position of the edge point is accurately located",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "MTF measurement of optical imaging systems",
+      "Slanted-edge method",
+      "Photogrammetry",
+      "Remote sensing"
+    ],
+    "scope_out": [
+      "Image motion compensation"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "DJI Phantom 4 Advanced UAV",
+          "details": "Used for obtaining aerial photos in the outdoor calibration field experiment.",
+          "evidence": [
+            {
+              "page_printed": "13",
+              "page_pdf": 13,
+              "locator": "Section 3.2",
+              "quote": "The DJI Phantom 4 Advanced UAV was used to obtain aerial photos, with a \ufb02ight height of 50 m, a lens focal length of 8.8 mm",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Ground radiation target",
+          "details": "Designed with 10 black and white target bars, each with a central angle of 5 degrees, a total central angle of 100 degrees and a radius of 3.5 m.",
+          "evidence": [
+            {
+              "page_printed": "13",
+              "page_pdf": 13,
+              "locator": "Section 3.2",
+              "quote": "The radiation targets are designed with 10 black and white target bars, each with a central angle of 5\u25e6, a total central angle of 100\u25e6and a radius of 3.5 m.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "Slanted-edge method",
+          "details": "MTF measurement method based on improved Zernike moments.",
+          "evidence": [
+            {
+              "page_printed": "1",
+              "page_pdf": 1,
+              "locator": "Abstract",
+              "quote": "this paper proposes a new method of MTF measurement with a slanted-edge method based on improved Zernike moments",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simulation dataset",
+          "details": "165 sets of simulated images with different levels of Gaussian noise and blur.",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 3.1.1",
+              "quote": "A total of 165 sets of pictures are used.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB 2020a",
+          "details": "Used for simulation experiments.",
+          "evidence": [
+            {
+              "page_printed": "10",
+              "page_pdf": 10,
+              "locator": "Section 3.1",
+              "quote": "the simulation experiment was carried out through MATLAB 2020a software produced by MathWorks Company in Natick, MA, USA.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Modulation Transfer Function (MTF)",
+        "definition_quote": "The modulation transfer function (MTF) is one of the important indicators for evaluating camera performance and imaging quality",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract / Introduction",
+            "quote": "The modulation transfer function (MTF) is one of the important indicators for evaluating camera performance and imaging quality",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Edge Spread Function (ESF)",
+        "definition_quote": "When imaging with an edge, the two-dimensional image distribution function obtained is the edge spread function (ESF).",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "When imaging with an edge, the two-dimensional image distribution function obtained is the edge spread function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Line Spread Function (LSF)",
+        "definition_quote": "The line light sources can be regarded as a collection of point light sources along a certain direction. ... the two-dimensional image distribution function obtained by imaging is the line spread function (LSF); therefore, the integration of PSF along a certain direction is LSF",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "the two-dimensional image distribution function obtained by imaging is the line spread function (LSF); therefore, the integration of PSF along a certain direction is LSF",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Point Spread Function (PSF)",
+        "definition_quote": "When the detector samples the point light sources, the two-dimensional image distribution function obtained by imaging is the point spread function (PSF)",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "When the detector samples the point light sources, the two-dimensional image distribution function obtained by imaging is the point spread function (PSF)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Region of Interest (ROI)",
+        "definition_quote": "Firstly, ROI is selected on the original image to obtain the target edge.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2 / ISO 12233 steps",
+            "quote": "Firstly, ROI is selected on the original image to obtain the target edge.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Opto-Electronic Conversion Function (OECF)",
+        "definition_quote": "The opto-electronic conversion function (OECF) is used to transform the image data of the region of interest to compensate the photometric response of the digital camera;",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "ISO 12233 steps",
+            "quote": "The opto-electronic conversion function (OECF) is used to transform the image data of the region of interest to compensate the photometric response of the digital camera;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Zernike moment",
+        "definition_quote": "Fritz Zernike (1888\u20131966) introduced a group of complex polynomials defined on the unit circle in 1934, which has completeness and orthogonality, so it can represent any square integrable function defined in the unit circle. The Zernike moment was born.",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3",
+            "quote": "Fritz Zernike (1888\u20131966) introduced a group of complex polynomials defined on the unit circle in 1934, which has completeness and orthogonality, so it can represent any square integrable function defined in the unit circle. The Zernike moment was born.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Otsu algorithm",
+        "definition_quote": "The Otsu algorithm was proposed by OTSU N in 1979. It is mainly applied to digital image segmentation, and its main idea is to divide the image into foreground and background parts by using a threshold",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.3",
+            "quote": "The Otsu algorithm was proposed by OTSU N in 1979. It is mainly applied to digital image segmentation, and its main idea is to divide the image into foreground and background parts by using a threshold",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "OMNI-sine method",
+        "definition_quote": "Kenichiro proposed a new projection method based on ISO 12233 method, called OMNI-sine method. This method projects the pixels in ROI onto the row coordinate axis perpendicular to the edge line, and adjusts the projection interval according to the edge angle",
+        "scope": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.4",
+            "quote": "called OMNI-sine method. This method projects the pixels in ROI onto the row coordinate axis perpendicular to the edge line, and adjusts the projection interval according to the edge angle",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "M",
+        "meaning": "image modulation (in modulation definition)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "M = Amax \u2212Amin",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Amax, Amin",
+        "meaning": "the maximum and minimum sine wave strength respectively",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Following Equation (1)",
+            "quote": "where, Amax, Amin are the maximum and minimum sine wave strength respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "MTF(f)",
+        "meaning": "modulation transfer function at frequency f",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (2)",
+            "quote": "MTF( f ) = Mimage",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "PSF(u,v)",
+        "meaning": "point spread function as function of spatial coordinates",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "MTF(u, v) =|F[PSF(u, v)]|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "LSF(x)",
+        "meaning": "line spread function as function of x",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "LSF(x) = \\int_{-\\infty}^{\\infty} PSF(x, y)dy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "MTF(u,0)",
+        "meaning": "MTF perpendicular to the line direction (frequency domain at v=0)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "MTF(u, 0) =|F[LSF(x)]|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "LSF(x) = d/dx[ESF(x)]",
+        "meaning": "LSF is the derivative of ESF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (6)",
+            "quote": "LSF(x) = d",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (6) continued",
+            "quote": "dx[ESF(x)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c1, \u03b1, x, y",
+        "meaning": "parameters in Hough transform relation: \u03c1 is polar diameter, \u03b1 is polar angle, (x,y) pixel coordinates",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "\u03c1 = x \u00b7 cos \u03b1 + y \u00b7 sin \u03b1",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Hough transform description",
+            "quote": "where \u03c1 is the polar diameter, \u03b1 is the polar angle, and (x, y) is the pixel coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g, \u03c90, \u03c91, \u00b50, \u00b51, \u00b5",
+        "meaning": "variables in Otsu between-class variance formula",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (20)",
+            "quote": "g = \u03c90\u03c91(\u00b50\u00b51)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "V, \u03b8, \u03b8sym, n",
+        "meaning": "projection interval V defined in OMNI-sine method where \u03b8 is edge angle and \u03b8sym is symmetric slant angle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (21)",
+            "quote": "V = n \u00d7 2[log 2(sin \u03b8sym)]\u2212log 2(sin \u03b8sym)",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (21) definition",
+            "quote": "where \u03b8 is the edge angle and \u03b8sym is a symmetric slant angle.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A_{max}",
+        "meaning": "maximum sine wave strength",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "where, Amax, Amin are the maximum and minimum sine wave strength respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "A_{min}",
+        "meaning": "minimum sine wave strength",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "where, Amax, Amin are the maximum and minimum sine wave strength respectively.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ESF(x)",
+        "meaning": "edge spread function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "When imaging with an edge, the two-dimensional image distribution function obtained is the edge spread function (ESF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L_1",
+        "meaning": "demarcation line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22)",
+            "quote": "Each demarcation line is shown in Formula (22): L1 : y = -7000x + 42",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "L_2",
+        "meaning": "demarcation line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22)",
+            "quote": "L2 : y = -2000x + 22",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "L_3",
+        "meaning": "demarcation line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22)",
+            "quote": "L3 : y = -2000x + 44",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "L_4",
+        "meaning": "demarcation line",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22)",
+            "quote": "L4 : y = -500x + 46",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "MTF(u,v)",
+        "meaning": "modulation transfer function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "MTF(u, v) =|F[PSF(u, v)]|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{image}",
+        "meaning": "image modulation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "That is the ratio of image modulation to target modulation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "M_{object}",
+        "meaning": "target modulation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2",
+            "quote": "That is the ratio of image modulation to target modulation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "image size",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.2",
+            "quote": "where, M, N is the image size",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "QNFA",
+        "meaning": "number of false alarms",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.2",
+            "quote": "when the number of false alarms QNFA meets a threshold, then the linear support region is judged to be extractable as a straight line.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "V",
+        "meaning": "projection interval",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.4",
+            "quote": "the projection interval V can be de\ufb01ned by Equation (21)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "V^{*}_{nm}",
+        "meaning": "conjugate complex of Vnm(\u03c1, \u03b8)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.1",
+            "quote": "nm(\u03c1, \u03b8) is the Vnm(\u03c1, \u03b8) conjugate complex",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z'_{nm}",
+        "meaning": "Zernike moment after rotation by angle phi",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (12)",
+            "quote": "Z'nm = Znme(\u2212im\u03d5)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{00}",
+        "meaning": "Zernike moment of order (0,0)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "Only three Znm (Z00, Z11, Z20) of different orders are needed to calculate four positioning parameters",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{11}",
+        "meaning": "Zernike moment of order (1,1)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "Only three Znm (Z00, Z11, Z20) of different orders are needed to calculate four positioning parameters",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{20}",
+        "meaning": "Zernike moment of order (2,0)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "Only three Znm (Z00, Z11, Z20) of different orders are needed to calculate four positioning parameters",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{n1}",
+        "meaning": "Zernike moment of order (n,1)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "When n = 1, 3, Zn1 is a complex number.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Z_{nm}",
+        "meaning": "Zernike moment",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (9)",
+            "quote": "Znm = n + 1 / pi * integral integral f(x,y)V*nm(rho,theta)dxdy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "polar angle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1.2",
+            "quote": "where \u03c1 is the polar diameter, \u03b1 is the polar angle, and (x, y) is the pixel coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "precision",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.2",
+            "quote": "and \u03b4 is a certain precision.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_0",
+        "meaning": "average gray level of foreground pixels",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.3.3",
+            "quote": "the proportion of foreground pixels is \u03c90, the average gray level is \u00b50",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\mu_1",
+        "meaning": "average gray level of background pixels",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.3.3",
+            "quote": "the proportion of background pixels is \u03c91, the average gray level is \u00b51",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\omega_0",
+        "meaning": "proportion of foreground pixels",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.3.3",
+            "quote": "the proportion of foreground pixels is \u03c90",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\omega_1",
+        "meaning": "proportion of background pixels",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.3.3",
+            "quote": "the proportion of background pixels is \u03c91",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "polar diameter",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1.2",
+            "quote": "where \u03c1 is the polar diameter",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "polar coordinate angle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.1",
+            "quote": "Vnm(\u03c1, \u03b8) is the orthogonal complex polynomial under the de\ufb01nition of polar coordinates",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\theta_{sym}",
+        "meaning": "symmetric slant angle",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.4",
+            "quote": "where \u03b8 is the edge angle and \u03b8sym is a symmetric slant angle.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\varphi",
+        "meaning": "angle of rotation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "after rotating the image by \u03d5, the rotated Zernike moment Z\u2032n0 = Zn0",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\\varphi_{n1}",
+        "meaning": "angle of rotation for Zernike moment of order (n,1)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (14)",
+            "quote": "\u03d5n1 = arctan(Im[Zn1] / Re[Zn1] )",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "d",
+        "meaning": "vertical distance from the origin to the line L",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.2",
+            "quote": "d is the vertical distance from the origin to the line L",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f(x,y)",
+        "meaning": "image function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.1",
+            "quote": "The Zernike moments for an image f (x, y) in the unit circle are de\ufb01ned as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "g",
+        "meaning": "variance between-cluster",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 2.3.3",
+            "quote": "the variance between-cluster is g",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "h",
+        "meaning": "gray value",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.2",
+            "quote": "The gray values on both sides of L are h and h + k, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "k",
+        "meaning": "gray value",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.2",
+            "quote": "The gray values on both sides of L are h and h + k, respectively",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "a positive or negative integer",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.1",
+            "quote": "where n is a positive integer or zero, m is a positive or negative integer, n \u2212|m| is an even number, and n \u2265|m|.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "a positive integer or zero",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.1",
+            "quote": "where n is a positive integer or zero, m is a positive or negative integer, n \u2212|m| is an even number, and n \u2265|m|.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "pixel coordinate",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1.2",
+            "quote": "where \u03c1 is the polar diameter, \u03b1 is the polar angle, and (x, y) is the pixel coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "y",
+        "meaning": "pixel coordinate",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1.2",
+            "quote": "where \u03c1 is the polar diameter, \u03b1 is the polar angle, and (x, y) is the pixel coordinates.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "M = \\frac{A_{max} - A_{min}}{A_{max} + A_{min}}",
+        "role": "model",
+        "variables": [
+          "M",
+          "A_{max}",
+          "A_{min}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "M = Amax \u2212Amin",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "MTF(f) = \\frac{M_{image}}{M_{object}}",
+        "role": "model",
+        "variables": [
+          "MTF(f)",
+          "M_{image}",
+          "M_{object}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (2)",
+            "quote": "MTF( f ) = Mimage",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "MTF(u,v) = |\\mathcal{F}[PSF(u,v)]|",
+        "role": "model",
+        "variables": [
+          "MTF(u,v)",
+          "PSF(u,v)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "MTF(u, v) =|F[PSF(u, v)]|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "LSF(x) = \\int_{-\\infty}^{\\infty} PSF(x,y)\\,dy",
+        "role": "transform",
+        "variables": [
+          "LSF(x)",
+          "PSF(x,y)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "integration along y yields LSF"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "LSF(x) =",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (4) continued",
+            "quote": "PSF(x, y)dy",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "MTF(u,0) = |\\mathcal{F}[LSF(x)]|",
+        "role": "model",
+        "variables": [
+          "MTF(u,0)",
+          "LSF(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "MTF perpendicular to the line direction"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "MTF(u, 0) =|F[LSF(x)]|",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "LSF(x) = \\frac{d}{dx}[ESF(x)]",
+        "role": "transform",
+        "variables": [
+          "LSF(x)",
+          "ESF(x)"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (6)",
+            "quote": "LSF(x) = d",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation (6) continued",
+            "quote": "dx[ESF(x)]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "\\rho = x\\cos\\alpha + y\\sin\\alpha",
+        "role": "transform",
+        "variables": [
+          "\\rho",
+          "x",
+          "y",
+          "\\alpha"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Hough transform line parameterization"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "\u03c1 = x \u00b7 cos \u03b1 + y \u00b7 sin \u03b1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "QNFA = (MN)^{5/2} B(n,k,\\delta)",
+        "role": "metric",
+        "variables": [
+          "QNFA",
+          "M",
+          "N",
+          "B(n,k,\\delta)",
+          "n",
+          "k",
+          "\\delta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Equation (8)",
+            "quote": "QNFA = (MN)5/2B(n, k, \u03b4)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(9)",
+        "latex": "Z_{nm} = \\frac{n+1}{\\pi} \\int\\int_{x^2+y^2\\le 1} f(x,y) V^{*}_{nm}(\\rho,\\theta)\\,dx\\,dy",
+        "role": "transform",
+        "variables": [
+          "Z_{nm}",
+          "f(x,y)",
+          "V^{*}_{nm}(\\rho,\\theta)"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "image mapped into unit circle"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (9)",
+            "quote": "Znm = n + 1",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(10)",
+        "latex": "V_{nm}(\\rho,\\theta) = R_{n}^{|m|}(\\rho) e^{im\\theta}",
+        "role": "model",
+        "variables": [
+          "V_{nm}(\\rho,\\theta)",
+          "R_{n}^{|m|}(\\rho)",
+          "m",
+          "n",
+          "\\theta"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "polar coordinate polynomial definition"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (10)",
+            "quote": "Vnm(\u03c1, \u03b8) = eim\u03b8",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(11)",
+        "latex": "Z_{nm} = \\sum_{x}\\sum_{y} f(x,y) V^{*}_{nm}(\\rho,\\theta)",
+        "role": "transform",
+        "variables": [
+          "Z_{nm}",
+          "f(x,y)",
+          "V^{*}_{nm}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "discrete image summation in unit circle"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Equation (11)",
+            "quote": "Znm = \\sum f (x, y)V*",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(12)",
+        "latex": "Z'_{nm} = Z_{nm} e^{-im\\varphi}",
+        "role": "transform",
+        "variables": [
+          "Z'_{nm}",
+          "Z_{nm}",
+          "\\varphi",
+          "m"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "rotation property of Zernike moments"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (12)",
+            "quote": "Z\u2032 nm = Znme(\u2212im\u03d5)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(13)",
+        "latex": "\\operatorname{Im}[Z'_{n1}] = \\sin(\\varphi_{n1})\\operatorname{Re}[Z_{n1}] - \\cos(\\varphi_{n1})\\operatorname{Im}[Z_{n1}] = 0",
+        "role": "derivation_step",
+        "variables": [
+          "Z'_{n1}",
+          "Z_{n1}",
+          "\\varphi_{n1}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "symmetry about x axis after rotation"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (13)",
+            "quote": "Im[Z\u2032 n1] = sin(\u03d5n1)Re[Zn1] \u2212cos(\u03d5n1)Im[Zn1] = 0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(14)",
+        "latex": "\\varphi_{n1} = \\arctan\\left(\\frac{\\operatorname{Im}[Z_{n1}]}{\\operatorname{Re}[Z_{n1}]}\\right)",
+        "role": "derivation_step",
+        "variables": [
+          "\\varphi_{n1}",
+          "Z_{n1}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (14)",
+            "quote": "\u03d5n1 = arctan(Im[Zn1]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(15)",
+        "latex": "d = \\frac{Z_{20}}{Z_{11}} = \\frac{Z_{20}}{Z_{11} e^{-j\\varphi}}",
+        "role": "derivation_step",
+        "variables": [
+          "d",
+          "Z_{20}",
+          "Z_{11}",
+          "\\varphi"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (15)",
+            "quote": "d = Z20",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(17)",
+        "latex": "h = \\frac{Z_{00} - k\\pi \\sqrt{1-d^2}}{\\pi}",
+        "role": "derivation_step",
+        "variables": [
+          "h",
+          "Z_{00}",
+          "k",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (17)",
+            "quote": "h = (Z00 \u2212k\u03c0",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(20)",
+        "latex": "g = \\omega_0 \\omega_1 (\\mu_0 - \\mu_1)^2",
+        "role": "metric",
+        "variables": [
+          "g",
+          "\\omega_0",
+          "\\omega_1",
+          "\\mu_0",
+          "\\mu_1"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Otsu between-class variance formula"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Equation (20)",
+            "quote": "g = \u03c90\u03c91(\u00b50\u00b51)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(21)",
+        "latex": "V = n \\times 2^{[\\log_2(\\sin\\theta_{sym})]-\\log_2(\\sin\\theta_{sym})}",
+        "role": "transform",
+        "variables": [
+          "V",
+          "n",
+          "\\theta_{sym}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "OMNI-sine projection interval definition"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Equation (21)",
+            "quote": "V = n \u00d7 2[log 2(sin \u03b8sym)]\u2212log 2(sin \u03b8sym)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(22)",
+        "latex": "L_1: y = -7000x + 42;\\quad L_2: y = -2000x + 22;\\quad L_3: y = -2000x + 44;\\quad L_4: y = -500x + 46",
+        "role": "model",
+        "variables": [
+          "x",
+          "y",
+          "L_1",
+          "L_2",
+          "L_3",
+          "L_4"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "demarcation line equations for detection tolerance"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22)",
+            "quote": "L1 : y = \u22127000x + 42",
+            "quote_kind": "equation"
+          },
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Equation (22) continued",
+            "quote": "L4 : y = \u2212500x + 46",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "slanted_edge_improved_zernike",
+        "name": "Slanted-Edge Method Based on Improved Zernike Moments",
+        "purpose": "To calculate MTF by using the Zernike moment, automatically determining the threshold via Otsu algorithm, and smoothing ESF samples.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Select ROI",
+            "inputs": [
+              "original image"
+            ],
+            "outputs": [
+              "ROI"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section 2",
+                "quote": "Firstly, ROI is selected on the original image to obtain the target edge.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Determine threshold and detect edge points",
+            "inputs": [
+              "ROI"
+            ],
+            "outputs": [
+              "edge points"
+            ],
+            "parameters": [
+              "kt (threshold)"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 2.3.3",
+                "quote": "In this paper, the Otsu algorithm is used to automatically determine kt.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Fit edge straight line",
+            "inputs": [
+              "edge points"
+            ],
+            "outputs": [
+              "edge straight line"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 2.3.3",
+                "quote": "After the edge points are accurately extracted, the accurate edge lines can be obtained by least square \ufb01tting.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Project pixels to obtain ESF",
+            "inputs": [
+              "ROI",
+              "edge straight line"
+            ],
+            "outputs": [
+              "ESF sample points"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "8",
+                "page_pdf": 8,
+                "locator": "Section 2.4",
+                "quote": "After the edge line is obtained based on the above method, each pixel of the image is projected along the edge direction to obtain ESF sample points",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "action": "Smooth ESF sample points",
+            "inputs": [
+              "ESF sample points"
+            ],
+            "outputs": [
+              "smoothed ESF"
+            ],
+            "parameters": [
+              "window size = 5"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.4",
+                "quote": "this paper uses the \ufb01ve point \ufb01ltering method to smooth the ESF sample points; that is, slide a window with a step of 5",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "action": "Fit ESF curve",
+            "inputs": [
+              "smoothed ESF"
+            ],
+            "outputs": [
+              "ESF curve"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.4",
+                "quote": "use a Fermi function to \ufb01t the smoothed ESF sample points into a smooth ESF curve",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "action": "Obtain LSF",
+            "inputs": [
+              "ESF curve"
+            ],
+            "outputs": [
+              "LSF curve"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.4",
+                "quote": "derive the differential of the ESF curve, and use Gaussian function to \ufb01t. The LSF curve is then obtained",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "action": "Calculate MTF",
+            "inputs": [
+              "LSF curve"
+            ],
+            "outputs": [
+              "MTF curve"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "10",
+                "page_pdf": 10,
+                "locator": "Section 2.4",
+                "quote": "after Fourier transformation of LSF, take modulus normalization to obtain the MTF curve.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "this paper proposes a new method of MTF measurement with a slanted-edge method based on improved Zernike moments",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Zernike template size",
+        "value": "7x7",
+        "unit": "pixels",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Zernike moment sub-pixel edge detection",
+            "operator": "==",
+            "value": "true",
+            "free_text": "In this paper, a 7 \u00d7 7 template is used"
+          }
+        ],
+        "rationale_quote": "The larger the template size, the higher the solution accuracy.",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "In this paper, a 7 \u00d7 7 template is used [39], and the template is shown in Figure 4.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Edge angle",
+        "value": "2-10",
+        "unit": "degrees",
+        "range": "2-10",
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "MTF calculation",
+            "operator": "==",
+            "value": "true",
+            "free_text": "the edge angle is taken as 2\u25e6\u201310\u25e6"
+          }
+        ],
+        "rationale_quote": "Li [24] con\ufb01rmed through extensive experiments that the best results are obtained when the edge angle is taken as 2.5\u25e6\u20136\u25e6.",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 3.2",
+            "quote": "The edge angle has some in\ufb02uence on the calculation of MTF, and in general, the edge angle is taken as 2\u25e6\u201310\u25e6.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Mean angle deviation",
+        "value": 0.032,
+        "unit": "degree",
+        "condition": "Simulation experiment",
+        "dataset_ref": "165 sets of simulated images",
+        "baseline": "Theoretical edge angle",
+        "uncertainty": null,
+        "n": 165,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 3.1.1",
+            "quote": "the mean angle deviation by the algorithm proposed in this paper is the smallest, only 0.032\u25e6",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Angle deviation variance",
+        "value": 0.056,
+        "unit": "degree",
+        "condition": "Simulation experiment",
+        "dataset_ref": "165 sets of simulated images",
+        "baseline": "Theoretical edge angle",
+        "uncertainty": null,
+        "n": 165,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Table 1",
+            "quote": "0.056",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "MTF deviation from system value",
+        "value": 0.0392,
+        "unit": null,
+        "condition": "Nyquist frequency",
+        "dataset_ref": "Simulation experiment",
+        "baseline": "System MTF value",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 2",
+            "quote": "0.0392",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Overall average MTF",
+        "value": 0.1225,
+        "unit": "cy/pix",
+        "condition": "Outdoor calibration field experiment",
+        "dataset_ref": "Radiation target images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 3.2",
+            "quote": "the overall average MTF is 0.1225 (cy/pix).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Overall MSE of MTF",
+        "value": 0.0121,
+        "unit": null,
+        "condition": "Outdoor calibration field experiment",
+        "dataset_ref": "Radiation target images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 3.2",
+            "quote": "the overall MSE is 0.0121",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "Algorithm in This Paper",
+        "method_b": "ISO 12233",
+        "metric": "Edge angle detection accuracy",
+        "outcome": "Algorithm in This Paper has higher accuracy",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 5",
+            "quote": "the average value of the algorithm in this paper is the smallest, only 0.032\u25e6, and the detection accuracy is the highest.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Algorithm in This Paper",
+        "method_b": "LSD",
+        "metric": "Running time",
+        "outcome": "Algorithm in This Paper is faster",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 4.1",
+            "quote": "the LSD method needs to search pixel by pixel to generate a line support area, so the running time is the longest",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Zernike moments are defined on the unit circle.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3",
+            "quote": "Fritz Zernike (1888\u20131966) introduced a group of complex polynomials defined on the unit circle in 1934",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "An ideal step grayscale model is used for sub-pixel edge detection.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 2.3.2",
+            "quote": "Firstly, an ideal model for subpixel edge detection is established",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The edge angle is taken as 2-10 degrees for MTF calculation.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 3.2",
+            "quote": "the edge angle is taken as 2\u25e6\u201310\u25e6.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Zernike moments",
+        "behavior": "Rotational invariance",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 2.3.2",
+            "quote": "Zernike moments have rotational invariance",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Zernike moment template size",
+        "effect": "Detection accuracy and computational complexity",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 4.2",
+            "quote": "the detection accuracy is affected by the Zernike moment template. The larger the template, the higher the detection accuracy and the more complicated the calculation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Algorithm execution",
+        "effect": "Increased running time",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 4.2",
+            "quote": "the running time of the algorithm in this paper increased by 19.4%.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "LSF derivation from ESF",
+        "effect": "Amplification of small errors to MTF",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 4.2",
+            "quote": "since LSF is obtained by derivation of ESF, some small errors of ESF will also be amplified to MTF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Image motion",
+        "effect": "Decline in image quality and MTF measurement accuracy",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 4.2",
+            "quote": "This study did not consider the impact of image motion on MTF.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm has the highest edge detection accuracy compared to ISO 12233, OMNI-sine, Hough transform, and LSD methods.",
+        "conditions": [
+          {
+            "variable": "method",
+            "operator": "==",
+            "value": "proposed algorithm",
+            "free_text": "compared with ISO 12233, OMNI-sine method, Hough transform method and LSD method"
+          }
+        ],
+        "payload": {
+          "value": "highest",
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "this algorithm has the highest edge detection accuracy",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "accuracy(proposed) > accuracy(others)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm has the maximum tolerance of noise and ambiguity.",
+        "conditions": [
+          {
+            "variable": "condition",
+            "operator": "==",
+            "value": "noise and ambiguity",
+            "free_text": "tolerance of noise and ambiguity"
+          }
+        ],
+        "payload": {
+          "value": "maximum",
+          "unit": null,
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "the maximum tolerance of noise and ambiguity",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "tolerance(proposed) > tolerance(others)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "The proposed algorithm has the smallest deviation from the system MTF value at Nyquist frequency.",
+        "conditions": [
+          {
+            "variable": "frequency",
+            "operator": "==",
+            "value": "Nyquist",
+            "free_text": "at Nyquist frequency"
+          }
+        ],
+        "payload": {
+          "value": 0.0392,
+          "unit": null,
+          "comparator": "<"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "13",
+            "page_pdf": 13,
+            "locator": "Table 2",
+            "quote": "0.0392",
+            "quote_kind": "table_cell"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "deviation(proposed) < deviation(others)"
+      }
+    ]
+  }
+}

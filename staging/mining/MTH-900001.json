@@ -1,0 +1,170 @@
+{
+  "entity_id": "MTH-900001",
+  "kind": "method",
+  "slug": "mined_calibration_900001",
+  "version": "1.0.0",
+  "canonical_lang": "en",
+  "status": "draft",
+  "visibility": "licensed",
+  "exposure": "full",
+  "app_ids": [
+    "camera_calibration"
+  ],
+  "product_modules": [
+    "core_science",
+    "pro_calibration"
+  ],
+  "domains": [
+    "colorimetry",
+    "device_characterization"
+  ],
+  "label": "Mined calibration method 900001",
+  "summary": "Candidate method mined from 126 trace events (6 steps).",
+  "body": {
+    "goal_entity": "GOL-000001",
+    "applicability": {
+      "op": "eq",
+      "var": "workflow_mode",
+      "value": "RAW_TO_DCP"
+    },
+    "exclusions": [],
+    "origin": "mined",
+    "min_autonomy": "reversible",
+    "steps": [
+      {
+        "step_id": "m_01_load_stage_01_image",
+        "step_kind": "capability",
+        "intent": "Execute load_stage_01_image",
+        "capability_any_of": [
+          "CAP-000018"
+        ],
+        "effects": [
+          {
+            "var": "raw_loaded",
+            "set": true
+          },
+          {
+            "var": "workflow_mode",
+            "set": "RAW_TO_DCP"
+          }
+        ]
+      },
+      {
+        "step_id": "m_02_run_stage_04_sampling",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_04_sampling",
+        "capability_any_of": [
+          "CAP-000027"
+        ],
+        "effects": [
+          {
+            "var": "measurements_sampled",
+            "set": true
+          }
+        ]
+      },
+      {
+        "step_id": "m_03_run_stage_05_uniformity",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_05_uniformity",
+        "capability_any_of": [
+          "CAP-000028"
+        ],
+        "effects": [
+          {
+            "var": "uniformity_checked",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "measurements_sampled",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_04_fit_and_compare_stage_07_models",
+        "step_kind": "capability",
+        "intent": "Execute fit_and_compare_stage_07_models",
+        "capability_any_of": [
+          "CAP-000009"
+        ],
+        "effects": [
+          {
+            "var": "fitted_model_count",
+            "set": 1
+          }
+        ]
+      },
+      {
+        "step_id": "m_05_run_stage_08_validation",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_08_validation",
+        "capability_any_of": [
+          "CAP-000029"
+        ],
+        "effects": [],
+        "guard": {
+          "op": "ge",
+          "var": "fitted_model_count",
+          "value": 1
+        }
+      },
+      {
+        "step_id": "m_06_export_stage_09_profile",
+        "step_kind": "capability",
+        "intent": "Execute export_stage_09_profile",
+        "capability_any_of": [
+          "CAP-000008"
+        ],
+        "effects": [
+          {
+            "var": "profile_exported",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "ge",
+          "var": "fitted_model_count",
+          "value": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "src_step": "m_01_load_stage_01_image",
+        "dst_step": "m_02_run_stage_04_sampling",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_02_run_stage_04_sampling",
+        "dst_step": "m_03_run_stage_05_uniformity",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_03_run_stage_05_uniformity",
+        "dst_step": "m_04_fit_and_compare_stage_07_models",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_04_fit_and_compare_stage_07_models",
+        "dst_step": "m_05_run_stage_08_validation",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_05_run_stage_08_validation",
+        "dst_step": "m_06_export_stage_09_profile",
+        "condition": null,
+        "edge_kind": "seq"
+      }
+    ]
+  },
+  "review": {
+    "verification_level": "pending_visual_check"
+  },
+  "ip_clearance": "proprietary_formalization"
+}

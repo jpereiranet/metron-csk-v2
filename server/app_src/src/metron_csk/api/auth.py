@@ -60,6 +60,31 @@ class LocalClientRecord:
     active: bool = True
 
 
+_SCRYPT_N, _SCRYPT_R, _SCRYPT_P = 2**14, 8, 1
+
+
+def hash_password(password: str) -> str:
+    """Return a salted scrypt hash suitable for ``csk_gov.users.password_hash``."""
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=_SCRYPT_N, r=_SCRYPT_R, p=_SCRYPT_P)
+    return f"scrypt${salt.hex()}${digest.hex()}"
+
+
+def verify_password(password: str, stored: str | None) -> bool:
+    """Constant-time check of ``password`` against a stored hash; a missing hash never matches."""
+    if not stored:
+        return False
+    try:
+        scheme, salt_hex, digest_hex = stored.split("$")
+        salt, expected = bytes.fromhex(salt_hex), bytes.fromhex(digest_hex)
+    except ValueError:
+        return False
+    if scheme != "scrypt":
+        return False
+    actual = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=_SCRYPT_N, r=_SCRYPT_R, p=_SCRYPT_P)
+    return hmac.compare_digest(actual, expected)
+
+
 class AuthManager:
     """Issues and verifies HMAC-SHA256 tokens and resolves real user/client entitlements."""
 
@@ -70,6 +95,7 @@ class AuthManager:
         secret_keys: Sequence[str] | None = None,
         database_url: str | None = None,
         token_ttl_seconds: int = 3600,
+        channel: str | None = None,
         users: dict[str, LocalUserRecord] | None = None,
         clients: dict[str, LocalClientRecord] | None = None,
     ) -> None:
@@ -83,6 +109,8 @@ class AuthManager:
             )
             self._keys = [primary.encode("utf-8")]
         self._dsn = database_url
+        # When set, the deployment decides the channel; a client cannot choose another one.
+        self._channel = channel
         self._ttl = token_ttl_seconds
         self._users = dict(users or {})
         self._clients = dict(clients or {})
@@ -145,7 +173,7 @@ class AuthManager:
             user_subject=user_subject,
             password=password,
             client_id=client_id,
-            channel=channel,
+            channel=self._channel or channel,
         )
         token = self.issue_token(identity)
         return token, identity
@@ -180,15 +208,15 @@ class AuthManager:
         if self._dsn:
             with psycopg.connect(self._dsn) as conn, conn.cursor() as cur:
                 u_row = cur.execute(
-                    "SELECT user_id::text, role, active FROM csk_gov.users WHERE subject = %s",
+                    "SELECT user_id::text, role, active, password_hash FROM csk_gov.users WHERE subject = %s",
                     (user_subject,),
                 ).fetchone()
                 c_row = cur.execute(
                     "SELECT allowed_visibility, active FROM csk_gov.clients WHERE client_id = %s",
                     (client_id,),
                 ).fetchone()
-                if u_row is None or not u_row[2]:
-                    raise AuthenticationError("Unknown or inactive user")
+                if u_row is None or not u_row[2] or not verify_password(password, u_row[3]):
+                    raise AuthenticationError("Invalid user credentials")
                 if c_row is None or not c_row[1]:
                     raise AuthenticationError("Unknown or inactive client")
                 mods = [
@@ -253,5 +281,5 @@ class AuthManager:
             role=str(payload["role"]),
             allowed_visibilities=tuple(str(v) for v in payload.get("vis", [])),
             allowed_modules=tuple(str(m) for m in payload.get("mods", [])),
-            channel=str(payload.get("ch", "production")),
+            channel=self._channel or str(payload.get("ch", "production")),
         )

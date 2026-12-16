@@ -1,0 +1,1151 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000141",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The research addresses the colorimetric uncertainty in crowdsourced images of cultural heritage, where unknown cameras and variable lighting conditions lead to inconsistent color representation.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "Section 1",
+          "quote": "The level of visual uncertainty of this research is big, and resides here. In order to deal with this issue, either one fixed camera must be used exclusively",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A differentiable, multidimensional, adaptive transfer curve, refined by a neural network, can achieve minimum color calibration error for crowdsourced images while maintaining structural content.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "a differentiable, multidimensional, adaptive transfer curve that offers the best trade-off between calibration error (staying in minimum perceivable colour differences for tangible materials) and calculation requirements is refined.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "sRGB color space",
+      "Cultural heritage preservation",
+      "Crowdsourced images",
+      "Thin Plate Spline (TPS) calibration",
+      "Neural network-based calibration tuning"
+    ],
+    "scope_out": [
+      "Modification of lighting and shading effects",
+      "Non-sRGB color spaces (as primary focus)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Conventional cellphone camera",
+          "details": "Used for image acquisition in simulated scenarios and field tests.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "All sets were acquired with a conventional cellphone camera in sRGB.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80 GHz processor",
+          "details": "Used for computational processing.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.2",
+              "quote": "A 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80 GHz processor has been used.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Self-designed colour chart",
+          "details": "Custom chart with 9 rows and 11 columns, spanning the sRGB cube.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "Section 3.1",
+              "quote": "The self-designed chart spans the whole RGB cube, acquired under optimal conditions",
+              "quote_kind": "text"
+            },
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.1.1",
+              "quote": "The physical charts show an anchor colour arrangement pattern of 9 rows and 11 columns.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Dummy dosimeters",
+          "details": "Textured and uniform patches used for evaluating calibration performance.",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 4.1.1",
+              "quote": "In testing scenarios where no material needs to be monitored, and only the calibration performance needs to be tested, the materials are substituted by \u2018\u2018dummy\u2019\u2019 dosimeters",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Tungsten light bulb",
+          "details": "Low-luminance yellow-orange light.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "Set 1 consists in photo acquisition under a common tungsten light bulb (low-luminance yellow-orange light).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Direct sunlight",
+          "details": "High-luminance white light.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "Set 2 was taken in an interior under direct sunlight at noon (high-luminance white light similar to the white reference point of the colour space).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Fluorescent illuminants",
+          "details": "High temperature (blue light), high and low luminance.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "Sets 3 and 4 represent acquisition under common fluorescent illuminants of high temperature (blue light), of high and low luminance respectively.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "CIEDE2000",
+          "details": "Objective distance metric for projection quality.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "Therefore, the objective distance CIEDE2000 metric (Eq. (10)) is again taken as representative cue of the success of the experiments",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Mean Squared Error (MSE)",
+          "details": "Error metric for neural network training.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.2",
+              "quote": "the error formula to be minimized in this step will be Mean Squared Error (MSE).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Simulation scenario dataset",
+          "details": "16 images of four different illumination temperatures, two anchor colour elections and two kinds of dosimeters.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "Simulation scenario: Real luminic conditions and variable temperatures and intensities to assess the capability of the algorithms to overcome real disparities. 16 images",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Alpha scenario dataset",
+          "details": "4 field images of uncertain conditions.",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 4.1.2",
+              "quote": "\u2018\u2018Advanced\u2019\u2019 scenario or Alpha: Analogue to the real case of use, where pictures are crowdsourced and no previous information of the ambient is known. 4 field images",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "CUDA",
+          "details": "Used for neural network training.",
+          "evidence": [
+            {
+              "page_printed": "9",
+              "page_pdf": 9,
+              "locator": "Section 4.2",
+              "quote": "a training of 200 iterations with such the designed model, and performed on CUDA, does only last a couple of seconds.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Digital colour spaces",
+        "definition_quote": "These are the multidimensional algebraic spaces in which digital colours are encoded.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "Digital colour spaces: These are the multidimensional algebraic spaces in which digital colours are encoded.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Reference or target colour space",
+        "definition_quote": "these standardized spaces \u2013 which are the mathematically ideal colour distribution the calibration will try to achieve \u2013 will be called reference or target colour space.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "these standardized spaces \u2013 which are the mathematically ideal colour distribution the calibration will try to achieve \u2013 will be called reference or target colour space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Operational space",
+        "definition_quote": "the space defined by the gamut to be found in real images will be called operational space.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "the space defined by the gamut to be found in real images will be called operational space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Calibrated space",
+        "definition_quote": "Images undergoing a calibration process, that manages to approximate the operational to the reference space, will be represented in the calibrated space.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "Images undergoing a calibration process, that manages to approximate the operational to the reference space, will be represented in the calibrated space.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Colour chart",
+        "definition_quote": "The colour chart acts as a reference for the colour transfer within the calibration.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 3.1",
+            "quote": "The colour chart acts as a reference for the colour transfer within the calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Colour transfer function",
+        "definition_quote": "This function acts as the mathematical ground for performing the calibration operation.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.1",
+            "quote": "This function acts as the mathematical ground for performing the calibration operation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Linear calibration",
+        "definition_quote": "Self-designed colour transfer function that defines three piecewise linear curves that perform the calibration for each RGB channel of the processed images independently.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.1",
+            "quote": "Self-designed colour transfer function that defines three piecewise linear curves that perform the calibration for each RGB channel of the processed images independently.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Multidimensional calibration",
+        "definition_quote": "An improvement to the linear calibration, but in \ud835\udc5b algebraic dimensions.",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.1",
+            "quote": "An improvement to the linear calibration, but in \ud835\udc5b algebraic dimensions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Thin Plate Spline (TPS)",
+        "definition_quote": "A spatial implementation of spline theory that also performs an automatic curvature of the function depending on the position of the anchor points in space",
+        "scope": "imaging",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3",
+            "quote": "A spatial implementation of spline theory that also performs an automatic curvature of the function depending on the position of the anchor points in space is the Thin Plate Spline",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "A",
+        "meaning": "affine factor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3.1",
+            "quote": "The spline-based mapping expression is defined by the affine factor \ud835\udc34(which models the linear distortion in space)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "W",
+        "meaning": "weighting factor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3.1",
+            "quote": "and the weighting factor \ud835\udc4a(for the non-linear distortion).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "V",
+        "meaning": "matrix of reference values of the anchor points",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3.1",
+            "quote": "which are defined by matrices \ud835\udc49(reference values of the anchor points - Eq. (3))",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "P",
+        "meaning": "matrix of anchor values in the operational space",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3.1",
+            "quote": "and \ud835\udc43(anchor values in the operational space transformed into homogeneous coordinates - Eq. (2)).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "K",
+        "meaning": "radial basis function matrix",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 3.3.1",
+            "quote": "The process involves a radial basis function \ud835\udc3e(Eq. (4))",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "cardinality of the anchor set",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "section 3.3.1",
+            "quote": "\ud835\udc41is the cardinality of the anchor set.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "r_{ij}",
+        "meaning": "L2 norm distance",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (6)",
+            "quote": "\ud835\udc5f\ud835\udc56\ud835\udc57= \u221a (\ud835\udc45\ud835\udc57\u2212\ud835\udc45\ud835\udc56)2 + (\ud835\udc3a\ud835\udc57\u2212\ud835\udc3a\ud835\udc56)2 + (\ud835\udc35\ud835\udc57\u2212\ud835\udc35\ud835\udc56)2",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "y",
+        "meaning": "output matrix of data",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (8)",
+            "quote": "\ud835\udc66= \ud835\udc64\u2217\ud835\udc65+ \ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "w",
+        "meaning": "weight tensor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (8)",
+            "quote": "\ud835\udc66= \ud835\udc64\u2217\ud835\udc65+ \ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "b",
+        "meaning": "bias tensor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (8)",
+            "quote": "\ud835\udc66= \ud835\udc64\u2217\ud835\udc65+ \ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "\\begin{pmatrix} W \\\\ A \\end{pmatrix} = \\begin{pmatrix} K & P \\\\ P^T & O(4, 4) \\end{pmatrix}^{-1} \\begin{pmatrix} V \\\\ O(4, 3) \\end{pmatrix}",
+        "role": "model",
+        "variables": [
+          "W",
+          "A",
+          "K",
+          "P",
+          "V"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Eq. (1)",
+            "quote": "(W A) = (K P P^T O(4, 4))^-1 (V O(4, 3))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "latex": "K = \\begin{pmatrix} 0 & U(r_{1N}) \\\\ U(r_{N1}) & 0 \\end{pmatrix}",
+        "role": "model",
+        "variables": [
+          "K",
+          "U"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (4)",
+            "quote": "K = (0 U(r1N) U(rN1) 0)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "latex": "U(r_{ij}) = 2r_{ij}^2 log(r_{ij} + 1E-20)",
+        "role": "model",
+        "variables": [
+          "U",
+          "r_{ij}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Eq. (5)",
+            "quote": "\ud835\udc48(\ud835\udc5f\ud835\udc56\ud835\udc57) = 2\ud835\udc5f2 \ud835\udc56\ud835\udc57\ud835\udc59\ud835\udc5c\ud835\udc54(\ud835\udc5f\ud835\udc56\ud835\udc57+ 1\ud835\udc38\u221220)",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "latex": "Ax = b",
+        "role": "model",
+        "variables": [
+          "A",
+          "x",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (7)",
+            "quote": "\ud835\udc34\ud835\udc65= \ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "latex": "y = w * x + b",
+        "role": "model",
+        "variables": [
+          "y",
+          "w",
+          "x",
+          "b"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Eq. (8)",
+            "quote": "\ud835\udc66= \ud835\udc64\u2217\ud835\udc65+ \ud835\udc4f",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "latex": "\\Delta E_{00} = \\sqrt{(\\frac{\\Delta L'}{k_L S_L})^2 + (\\frac{\\Delta C'}{k_C S_C})^2 + (\\frac{\\Delta H'}{k_H S_H})^2 + R_T \\frac{\\Delta C'}{k_C S_C} \\frac{\\Delta H'}{k_H S_H}}",
+        "role": "metric",
+        "variables": [
+          "\\Delta E_{00}",
+          "\\Delta L'",
+          "\\Delta C'",
+          "\\Delta H'"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (10)",
+            "quote": "\ud835\udee5\ud835\udc3800 = \u221a((\ud835\udee5\ud835\udc3f\u2032 / \ud835\udc58\ud835\udc3f\ud835\udc46\ud835\udc3f)2 + (\ud835\udee5\ud835\udc36\u2032 / \ud835\udc58\ud835\udc36\ud835\udc46\ud835\udc36)2 + (\ud835\udee5\ud835\udc3b\u2032 / \ud835\udc58\ud835\udc3b\ud835\udc46\ud835\udc3b)2 + \ud835\udc45\ud835\udc47 (\ud835\udee5\ud835\udc36\u2032 / \ud835\udc58\ud835\udc36\ud835\udc46\ud835\udc36) (\ud835\udee5\ud835\udc3b\u2032 / \ud835\udc58\ud835\udc3b\ud835\udc46\ud835\udc3b))",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "latex": "MSE = \\frac{1}{N} \\sum_{t=1}^{N} (y_t - x_t)^2",
+        "role": "loss",
+        "variables": [
+          "MSE",
+          "N",
+          "y_t",
+          "x_t"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Eq. (11)",
+            "quote": "\ud835\udc40\ud835\udc46\ud835\udc38= 1/\ud835\udc41 \u2211 (\ud835\udc66\ud835\udc61\u2212\ud835\udc65\ud835\udc61)2, \ud835\udc61\u2208[0, \ud835\udc41]",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "TPS_calibration",
+        "name": "TPS-based calibration",
+        "purpose": "To perform a differentiable, multidimensional, adaptive transfer curve calibration for colorimetric uncertainty.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Project R, G, and B coordinates into the reference space using affine factor A and weighting factor W.",
+            "inputs": [
+              "R, G, B coordinates",
+              "Reference values of anchor points (V)",
+              "Anchor values in operational space (P)"
+            ],
+            "outputs": [
+              "Calibrated RGB coordinates"
+            ],
+            "parameters": [
+              "Affine factor A",
+              "Weighting factor W",
+              "Radial basis function K"
+            ],
+            "preconditions": [
+              "Anchor points must be given"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 3.3.1",
+                "quote": "The R, G and B coordinates are projected into the reference space when building the transfer function. The spline-based mapping expression is defined by the affine factor A",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.3.1",
+            "quote": "A spatial implementation of spline theory that also performs an automatic curvature of the function depending on the position of the anchor points in space is the Thin Plate Spline",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "NN_calibration",
+        "name": "Neural network-based calibration",
+        "purpose": "To perform final tuning of the calibration functions and minimize the parameter error.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Train the neural network from scratch using anchor colours as training data.",
+            "inputs": [
+              "Anchor colours",
+              "Spatial distributions shifted to target positions"
+            ],
+            "outputs": [
+              "Calibrated RGB coordinates"
+            ],
+            "parameters": [
+              "Learning rate",
+              "Number of layers",
+              "Number of neurons per layer",
+              "Activation function"
+            ],
+            "preconditions": [
+              "Training database extracted from every image to be processed"
+            ],
+            "evidence": [
+              {
+                "page_printed": "9",
+                "page_pdf": 9,
+                "locator": "Section 4.2",
+                "quote": "As a solution found in this research, the neural network is trained from scratch with the colours from the anchors as the training data",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 3.3.2",
+            "quote": "Artificial intelligence models like artificial neural networks are tools that have been proved to offer excellent results in this type of task",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Learning rate",
+        "value": "0.1, 0.01, 0.001",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Neural network training",
+            "operator": "==",
+            "value": "training",
+            "free_text": "When training the neural network model."
+          }
+        ],
+        "rationale_quote": "A battery of experiments varying the parameters of the branches has been designed: Learning rate: 0.1, 0.01, 0.001",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.2",
+            "quote": "A battery of experiments varying the parameters of the branches has been designed: Learning rate: 0.1, 0.01, 0.001",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of neurons per layer",
+        "value": "2, 4, 8, 10, 16, 24, 32",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "Neural network training",
+            "operator": "==",
+            "value": "training",
+            "free_text": "When training the neural network model."
+          }
+        ],
+        "rationale_quote": "A battery of experiments varying the parameters of the branches has been designed: Amount of neurons per layer: 2, 4, 8, 10, 16, 24, 32",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 4.2",
+            "quote": "A battery of experiments varying the parameters of the branches has been designed: Amount of neurons per layer: 2, 4, 8, 10, 16, 24, 32",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "CIEDE2000",
+        "comparator": "<",
+        "threshold": 3.0,
+        "unit": null,
+        "condition": "Minimum perceptuability threshold",
+        "evidence": [
+          {
+            "page_printed": "17",
+            "page_pdf": 17,
+            "locator": "Section 5.3",
+            "quote": "Our system, while admitting information from unknown cameras, is able to reach average results of better quality, mostly within the minimum perceivability threshold (inferior to 3.0)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "CIEDE2000 mean accuracy on anchor colours",
+        "value": 0.41,
+        "unit": "deltaE",
+        "condition": "Multidimensional calibration, patch 0",
+        "dataset_ref": "self-made colour chart",
+        "baseline": "not_stated",
+        "uncertainty": 0.15,
+        "n": 64,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 1",
+            "quote": "0 0.41 0.15",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 mean accuracy on anchor colours",
+        "value": 14.089,
+        "unit": "deltaE",
+        "condition": "Linear calibration, patch 0",
+        "dataset_ref": "self-made colour chart",
+        "baseline": "not_stated",
+        "uncertainty": 3.059,
+        "n": 64,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 1",
+            "quote": "0 14.089 3.059",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 mean accuracy on anchor colours",
+        "value": 3.264,
+        "unit": "deltaE",
+        "condition": "TPS calibration, patch 0",
+        "dataset_ref": "self-made colour chart",
+        "baseline": "not_stated",
+        "uncertainty": 3.285,
+        "n": 64,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 1",
+            "quote": "0 3.264 3.285",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 mean accuracy on dummy dosimeter 0 (uniform)",
+        "value": 12.82,
+        "unit": "deltaE",
+        "condition": "Multidimensional calibration, Set 1",
+        "dataset_ref": "Simulation scenario",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 7,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 2",
+            "quote": "0 12.82 6.75",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 mean accuracy on dummy dosimeter 0 (uniform)",
+        "value": 21.61,
+        "unit": "deltaE",
+        "condition": "Linear calibration, Set 1",
+        "dataset_ref": "Simulation scenario",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 7,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 2",
+            "quote": "0 12.82 6.75 21.61 3.190 13.26 7.584",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "CIEDE2000 mean accuracy on dummy dosimeter 0 (uniform)",
+        "value": 13.26,
+        "unit": "deltaE",
+        "condition": "TPS calibration, Set 1",
+        "dataset_ref": "Simulation scenario",
+        "baseline": "not_stated",
+        "uncertainty": null,
+        "n": 7,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Table 2",
+            "quote": "0 12.82 6.75 21.61 3.190 13.26 7.584",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "TPS calibration",
+        "method_b": "Multidimensional calibration",
+        "metric": "CIEDE2000 accuracy on anchor colours",
+        "outcome": "TPS stands on par with the multi-dimensional calibration",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 5.1.1",
+            "quote": "In all cases the TPS stands on par with the multi-dimensional calibration showing a mean representative value between 0 and 1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Proposed system",
+        "method_b": "Gurbuz et al. (2010)",
+        "metric": "CIEDE2000",
+        "outcome": "Proposed system reaches average results of better quality",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5.3",
+            "quote": "Our system, while admitting information from unknown cameras, is able to reach average results of better quality, mostly within the minimum perceivability threshold",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The working space for the calibration is standard RGB (sRGB).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1",
+            "quote": "The working space is standard RGB (sRGB), since it is the most widely used in commercial cameras and mobile self phones.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The setting of the deployed systems are exhibition rooms, such as in museums.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.2",
+            "quote": "It is reasonable to understand that the setting of the deployed systems are exhibition rooms, such as in museums.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Lighting conditions for the same content",
+        "behavior": "The lighting never changes for the same acquired content in different time points.",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 3.2",
+            "quote": "the lighting never changes for the same acquired content in different time points \u2014 it will retain luminosity and physical shading properties",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Neural network parameter selection",
+        "effect": "There is no fixed pattern for parameter optimization.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5.2",
+            "quote": "There exists no fixed pattern of which combination of parameters improves the results on a general basis.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Calibration of green dosimeters",
+        "effect": "Green dosimeters are the most affected by calibration error.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "10",
+            "page_pdf": 10,
+            "locator": "Section 5.1.2",
+            "quote": "The green dosimeter is again the most affected one, which is even perceivable in the TPS-based calibration.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "definition",
+        "statement": "The multidimensional calibration approach calculates each RGB layer using distribution information from the three original channels at the same time.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "None stated"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 5.1",
+            "quote": "the multidimensional approach, as it calculates each RGB layer using distribution information from the three original channels at the same time",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "multidimensional_calibration(RGB_layer) -> uses(RGB_channels_info)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The TPS scheme respects the original distributions.",
+        "conditions": [
+          {
+            "variable": null,
+            "operator": null,
+            "value": null,
+            "free_text": "None stated"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "9",
+            "page_pdf": 9,
+            "locator": "Section 5.1",
+            "quote": "However, the TPS scheme respects the original distributions.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "TPS_scheme(distribution) -> respects(original_distribution)"
+      }
+    ]
+  }
+}

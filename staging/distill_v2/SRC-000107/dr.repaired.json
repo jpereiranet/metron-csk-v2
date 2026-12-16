@@ -1,0 +1,1712 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000107",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "tool"
+    ],
+    "problem": {
+      "statement": "Analyzing individual camera components in isolation provides a limited view of overall system performance.",
+      "evidence": [
+        {
+          "page_printed": "80",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Consequently, analyzing components singly, without reference to the characteristics of the other components, provides only a limited view of the system performance.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A controlled simulation environment can provide useful guidance for understanding system performance and informing design considerations for individual components and algorithms.",
+      "evidence": [
+        {
+          "page_printed": "80",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "In multidevice systems, a controlled simulation environment can provide the engineer with useful guidance that improves the understanding of the system and guides design considerations for individual parts and algorithms.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "radiometric properties of scenes and illuminants",
+      "optical properties of lenses",
+      "sensitivity and noise of sensors",
+      "image processing algorithms",
+      "radiometric representation of displayed images"
+    ],
+    "scope_out": [
+      "autoexposure algorithms",
+      "demosaicking algorithms",
+      "color balancing algorithms"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "5 megapixel CMOS digital camera",
+          "details": "Calibrated device used for validation.",
+          "evidence": [
+            {
+              "page_printed": "84",
+              "page_pdf": 5,
+              "locator": "Section 3",
+              "quote": "In the next section, we use ISET to model the scene, optics, and sensor of a calibrated 5 megapixel CMOS digital camera and compare the simulated and measured sensor performance.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "Macbeth ColorChecker",
+          "details": "Synthetic scene used for evaluation.",
+          "evidence": [
+            {
+              "page_printed": "81",
+              "page_pdf": 2,
+              "locator": "Section 2.A",
+              "quote": "The simplest are synthetic scenes, such as the Macbeth ColorChecker, spatial frequency sweep patterns, intensity ramps, and uniform fields.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "tungsten light",
+          "details": "Used for illuminating the Macbeth ColorChecker during measurement.",
+          "evidence": [
+            {
+              "page_printed": "85",
+              "page_pdf": 6,
+              "locator": "Section 3.B",
+              "quote": "To evaluate the quality of the simulation, we first measured the radiance image of a Macbeth ColorChecker illuminated by a tungsten light using the methods described in Subsection 2.A.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "narrowband lights",
+          "details": "Used for measuring channel spectral efficiency.",
+          "evidence": [
+            {
+              "page_printed": "88",
+              "page_pdf": 9,
+              "locator": "Appendix B",
+              "quote": "To measure the channel spectral efficiency, we record the channel response to a series of narrowband lights.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "spectrophotometer",
+          "details": "Used to measure spectral radiance of narrowband lights.",
+          "evidence": [
+            {
+              "page_printed": "88",
+              "page_pdf": 9,
+              "locator": "Appendix B",
+              "quote": "Using a spectrophotometer, we measure the spectral radiance of each of the narrowband lights [Fig. 7(a)].",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "monochromator",
+          "details": "Used to create narrowband lights.",
+          "evidence": [
+            {
+              "page_printed": "88",
+              "page_pdf": 9,
+              "locator": "Appendix B",
+              "quote": "One method of creating such lights is to use a monochromator that separates broadband light into monochromatic wavelength components.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [],
+      "software": [
+        {
+          "name": "Image Systems Evaluation Toolbox (ISET)",
+          "details": "Integrated suite of MATLAB software tools for digital camera simulation.",
+          "evidence": [
+            {
+              "page_printed": "81",
+              "page_pdf": 2,
+              "locator": "Section 1",
+              "quote": "The digital camera simulations are comprised of an integrated suite of MATLAB software tools referred to as the Image Systems Evaluation Toolbox (ISET) [26].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "scene",
+        "definition_quote": "We represent a scene as a multidimensional array describing the spectral radiance (photons\u2215s\u2215nm\u2215sr\u2215m2) at each pixel in the sampled scene.",
+        "scope": "Scene module",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 2,
+            "locator": "Section 2.A Scene",
+            "quote": "We represent a scene as a multidimensional array describing the spectral radiance (photons\u2215s\u2215nm\u2215sr\u2215m2) at each pixel in the sampled scene.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "optical irradiance",
+        "definition_quote": "We call the irradiance image at the sensor surface, just prior to capture, the optical irradiance.",
+        "scope": "Optics module",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 2,
+            "locator": "Section 2.B Optics",
+            "quote": "We call the irradiance image at the sensor surface, just prior to capture, the optical irradiance.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "relative illumination (lens shading)",
+        "definition_quote": "The fall-off in illumination from the principal axis is called the relative illumination or lens shading, R(x; y; \u03bb).",
+        "scope": "Optics module",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.2 Relative Illumination",
+            "quote": "The fall-off in illumination from the principal axis is called the relative illumination or lens shading, R(x; y; \u03bb).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "point spread function (PSF)",
+        "definition_quote": "A diffraction-limited system can be modeled as having a wavelength-dependent, shift-invariant point spread function (PSF).",
+        "scope": "Optics module; diffraction-limited optics",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3 Diffraction-limited optics",
+            "quote": "A diffraction-limited system can be modeled as having a wavelength-dependent, shift-invariant point spread function (PSF).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "optical transfer function (OTF)",
+        "definition_quote": "The formula for the diffraction-limited OTF is ... where \u03c1 is normalized frequency.",
+        "scope": "Optics module; diffraction-limited optics",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "The formula for the diffraction-limited OTF is",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "isoplanatic (shift-invariant)",
+        "definition_quote": "An isoplanatic patch in an optical system is a region in which the aberrations are constant; experimentally, a patch is isoplanatic if translation of a point in the object plane causes no change in the irradiance distribution of the PSF except its location in the image plane.",
+        "scope": "Optics module; shift-invariant image formation",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3 Shift-invariant image formation",
+            "quote": "An isoplanatic patch in an optical system is a region in which the aberrations are constant; experimentally, a patch is isoplanatic if translation of a point in the object plane causes no change in the irradiance distribution of the PSF except its location in the image plane.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "dark voltage (dark current)",
+        "definition_quote": "Dark voltage or dark current is thermally generated electron noise in the absence of light.",
+        "scope": "Sensor noise (Appendix A)",
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Dark voltage or dark current is thermally generated electron noise in the absence of light.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "read noise",
+        "definition_quote": "Read noise is the variance in digital values from repeated reads of the same pixel.",
+        "scope": "Sensor noise (Appendix A)",
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Read noise is the variance in digital values from repeated reads of the same pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "dark signal nonuniformity (DSNU)",
+        "definition_quote": "Dark signal nonuniformity (DSNU) is the variability across pixels in dark voltage.",
+        "scope": "Sensor noise (Appendix A)",
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Dark signal nonuniformity (DSNU) is the variability across pixels in dark voltage.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "photoresponse nonuniformity (PRNU)",
+        "definition_quote": "Photoresponse nonuniformity (PRNU) is the standard deviation in sensitivity across pixels.",
+        "scope": "Sensor noise (Appendix A)",
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Photoresponse nonuniformity (PRNU) is the standard deviation in sensitivity across pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "fill factor",
+        "definition_quote": "The fill factor is the percentage of the pixel that is occupied by the photodetector.",
+        "scope": "Sensor module",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.3 Incorporating Sensor Noise",
+            "quote": "The fill factor is the percentage of the pixel that is occupied by the photodetector.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "voltage swing",
+        "definition_quote": "The maximum deviation from the baseline voltage is called the voltage swing.",
+        "scope": "Sensor module; ADC",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.4 Analog-to-Digital Conversion",
+            "quote": "The maximum deviation from the baseline voltage is called the voltage swing.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "well capacity",
+        "definition_quote": "The maximum number of electrons that can be stored in a pixel is called the well capacity.",
+        "scope": "Sensor module; ADC",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.4 Analog-to-Digital Conversion",
+            "quote": "The maximum number of electrons that can be stored in a pixel is called the well capacity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "conversion gain",
+        "definition_quote": "The relationship between the number electrons and the voltage is called conversion gain (volts\u2215e\u22121).",
+        "scope": "Sensor module; ADC",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.4 Analog-to-Digital Conversion",
+            "quote": "The relationship between the number electrons and the voltage is called conversion gain (volts\u2215e\u22121).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "photon shot noise",
+        "definition_quote": "Photon shot noise refers to the random (Poisson) fluctuation in the number of electrons captured within the pixel even in response to a nominally identical light stimulus.",
+        "scope": "Sensor noise",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.3 Incorporating Sensor Noise",
+            "quote": "Photon shot noise refers to the random (Poisson) fluctuation in the number of electrons captured within the pixel even in response to a nominally identical light stimulus.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "sensor spectral quantum efficiency S(\u03bb)",
+        "definition_quote": "the mean response of the photodetector ... is determined by the sensor spectral quantum efficiency (S(\u03bb), the e\u2212\u2215photon)",
+        "scope": "Sensor module; signal computation",
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Section 2.C",
+            "quote": "the mean response of the photodetector to an irradiance image (I(\u03bb; x), photons\u2215s\u2215nm\u2215m2) is determined by the sensor spectral quantum efficiency (S(\u03bb), the e\u2212\u2215photon)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Iimage(x,y,\u03bb)",
+        "meaning": "optical irradiance image at the sensor surface",
+        "dimension": "photons\u2215s\u2215nm\u2215m2",
+        "unit": "photons\u2215s\u2215nm\u2215m2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 2,
+            "locator": "Equation (1) and surrounding text",
+            "quote": "The camera equation defines a simple model for converting the scene radiance function, Lscene, to the optical irradiance field at the sensor, Iimage.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Lscene",
+        "meaning": "scene radiance function",
+        "dimension": "photons\u2215s\u2215nm\u2215sr\u2215m2",
+        "unit": "photons\u2215s\u2215nm\u2215sr\u2215m2",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 2,
+            "locator": "Section 2.B; Equation (1)",
+            "quote": "converting the scene radiance function, Lscene, to the optical irradiance field at the sensor, Iimage.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "f\u2215#",
+        "meaning": "effective f-number of the lens (focal length divided by effective aperture)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (1) explanation",
+            "quote": "The term f \u2215# is the effective f -number of the lens (focal length divided by effective aperture)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "m",
+        "meaning": "lens magnification",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (1) explanation",
+            "quote": "m is the lens magnification",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "T(\u03bb)",
+        "meaning": "lens transmissivity (transmissivity as function of wavelength)",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (1)",
+            "quote": "T(\u03bb) is the lens transmissivity.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "R(x,y,\u03bb)",
+        "meaning": "relative illumination (lens shading) as a function of position and wavelength",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.2 Relative Illumination",
+            "quote": "The fall-off in illumination from the principal axis is called the relative illumination or lens shading, R(x; y; \u03bb).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "PSF(x,y,\u03bb)",
+        "meaning": "point spread function (wavelength-dependent)",
+        "dimension": "unitless spatial spread; integrates to 1",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3",
+            "quote": "The PSF of a diffraction-limited lens is quite simple, depending only on the f -number of the lens and the wavelength of the light.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "OTF(fx,fy,\u03bb)",
+        "meaning": "optical transfer function, Fourier transform of PSF",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (5) and surrounding text",
+            "quote": "FT{PSF(x,y,\u03bb)} ... the OTF is the Fourier transform of the PSF.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "ei",
+        "meaning": "number of electrons for the ith photodetector accumulated over exposure",
+        "dimension": "electrons",
+        "unit": "e\u2212",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "ei = T \u222c Si(\u03bb) Ai(x) I(\u03bb; x) d\u03bb dx.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "Ai(x)",
+        "meaning": "aperture function across space for the ith photodetector",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Equation (7) and surrounding text",
+            "quote": "the mean response ... is determined by the sensor spectral quantum efficiency (S(\u03bb)), aperture function across space Ai(x), and exposure time (T; s).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S(\u03bb)",
+        "meaning": "sensor spectral quantum efficiency (e\u2212 per photon) for a channel",
+        "dimension": "e\u2212\u2215photon (dimensionless ratio)",
+        "unit": "e\u2212\u2215photon",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Section 2.C",
+            "quote": "sensor spectral quantum efficiency (S(\u03bb), the e\u2212\u2215photon)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "OTF",
+        "meaning": "optical transfer function",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "the OTF is the Fourier transform of the PSF",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S",
+        "meaning": "image field height",
+        "dimension": "length",
+        "unit": "meters",
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "The term S is the image field height (distance from on-axis)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "(1)",
+        "latex": "I_{image}(x,y,\\lambda) \\simeq {\\pi T(\\lambda) \\over 4 (f/\\#)^2} L_{scene}\\left({x\\over m},{y\\over m},\\lambda\\right)",
+        "role": "model",
+        "variables": [
+          "Iimage(x,y,\u03bb)",
+          "T(\u03bb)",
+          "f\u2215#",
+          "Lscene",
+          "m"
+        ],
+        "dimensions": "photons\u2215s\u2215nm\u2215m2",
+        "assumptions": [
+          "The camera equation holds with good precision for the center of the image (on-axis)."
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "81",
+            "page_pdf": 2,
+            "locator": "Equation (1)",
+            "quote": "The camera equation is",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(2)",
+        "latex": "R(x,y,\\lambda) \\propto \\cos^4\\theta \\approx \\left({d \\over S}\\right)^4",
+        "role": "model",
+        "variables": [
+          "R(x,y,\u03bb)",
+          "\u03b8",
+          "d",
+          "S"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Thin lens without vignetting or geometric distortion; cosine-fourth law"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (2)",
+            "quote": "In that case, the fall-off is proportional to cos4 \u03b8",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(3)",
+        "latex": "\\mathrm{OTF}(\\rho)=\\begin{cases} {2\\over\\pi} \\left(\\cos^{-1}\\rho - \\rho\\sqrt{1-\\rho^2} \\right), & \\rho<1 \\\\\\ 0, & \\rho\\ge 1 \\end{cases}",
+        "role": "model",
+        "variables": [
+          "OTF",
+          "\\rho",
+          "f",
+          "A",
+          "\\lambda",
+          "d"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Diffraction-limited optics; normalized frequency \u03c1 = f (A/(\u03bb d))"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (3)",
+            "quote": "The formula for the diffraction-limited OTF is",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(4)",
+        "latex": "\\mathcal{F}\\{I_{image}(x,y,\\lambda)\\} = \\mathcal{F}\\{\\mathrm{PSF}(x,y,\\lambda)\\} \\cdot \\mathcal{F}\\{I_{ideal}(x,y,\\lambda)\\}",
+        "role": "transform",
+        "variables": [
+          "FT{Iimage}",
+          "FT{PSF}",
+          "FT{Iideal}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Shift-invariant linear system per-wavelength"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (4)",
+            "quote": "Specifically, we can convert the image formation and PSF into the spatial frequency domain.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "id": "(5)",
+        "latex": "\\mathcal{F}\\{I_{image}\\} = \\mathrm{OTF}(f_x,f_y,\\lambda) \\cdot \\mathcal{F}\\{I_{ideal}\\}",
+        "role": "transform",
+        "variables": [
+          "OTF(fx,fy,\u03bb)",
+          "FT{Iideal}"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Shift-invariant per-wavelength; area under PSF is 1 so OTF(0,0,\u03bb)=1"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (5)",
+            "quote": "FT{Iimage} = OTF\u00b7FT{Iideal};",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(6)",
+        "latex": "I_{image}(x,y,\\lambda) = \\mathcal{F}^{-1}\\{\\mathrm{OTF}\\cdot\\mathcal{F}\\{I_{ideal}(x,y,\\lambda)\\}\\}",
+        "role": "transform",
+        "variables": [
+          "Iimage",
+          "OTF",
+          "Iideal"
+        ],
+        "dimensions": null,
+        "assumptions": [
+          "Shift-invariant convolution implemented via Fourier domain"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Equation (6)",
+            "quote": "Iimage(x; y; \u03bb) = FT^{-1}{OTF \u00b7 FT{Iideal(x; y; \u03bb)}};",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(7)",
+        "latex": "e_i = T \\iint S_i(\\lambda)\\,A_i(x)\\,I(\\lambda; x)\\,d\\lambda\\,dx",
+        "role": "estimator",
+        "variables": [
+          "ei",
+          "T",
+          "Si(\u03bb)",
+          "Ai(x)",
+          "I(\u03bb;x)"
+        ],
+        "dimensions": "electrons",
+        "assumptions": [
+          "Linear photodetector response; summation across wavelength and aperture"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Equation (7)",
+            "quote": "ei = T \u222c Si(\u03bb) Ai(x) I(\u03bb; x) d\u03bb dx.",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "(8)",
+        "latex": "X_p(x,y,\\lambda) = \\sum_i g_i(v) s_i(x,y) w_i(\\lambda)",
+        "role": "model",
+        "variables": [
+          "X_p(x,y,\u03bb)",
+          "g_i(v)",
+          "s_i(x,y)",
+          "w_i(\u03bb)"
+        ],
+        "dimensions": "spectral radiance (per pixel)",
+        "assumptions": [
+          "Linear displays with independent pixels; gi is display gamma, si subpixel PSF, wi spectral power distribution"
+        ],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Equation (8)",
+            "quote": "X_p(x; y; \u03bb) = \\sum_i g_i(v) s_i(x; y) w_i(\u03bb);",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "characterize_dark_voltage",
+        "name": "Characterizing dark voltage",
+        "purpose": "To characterize dark voltage (thermally generated electron noise in the absence of light).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture images in the dark at a set of different exposure durations.",
+            "inputs": [],
+            "outputs": [
+              "digital values (DVs)"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix A",
+                "quote": "To characterize dark voltage, capture many images in the dark at a set of different exposure durations.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Dark voltage or dark current is thermally generated electron noise in the absence of light. To characterize dark voltage, capture many images in the dark at a set of different exposure durations.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "characterize_read_noise",
+        "name": "Characterizing read noise",
+        "purpose": "To measure read noise.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture many images in the dark with the same very short exposure duration.",
+            "inputs": [],
+            "outputs": [
+              "digital values"
+            ],
+            "parameters": [
+              "exposure duration"
+            ],
+            "preconditions": [
+              "exposure duration should be as short as possible"
+            ],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix A",
+                "quote": "To measure read noise, capture many images in the darsk with the same very short exposure duration. The exposure duration should be as short as possible",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "Read noise is the variance in digital values from repeated reads of the same pixel. To measure read noise, capture many images in the darsk with the same very short exposure duration.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "characterize_dsnu",
+        "name": "Characterizing DSNU",
+        "purpose": "To estimate DSNU (variability across pixels in dark voltage).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture multiple measurements in the dark with constant exposure duration.",
+            "inputs": [],
+            "outputs": [],
+            "parameters": [
+              "exposure duration"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix A",
+                "quote": "DSNU can be estimated by averaging multiple measurements in the dark with constant exposure duration and then calculating the standard deviation of the mean pixel value across the array of pixels.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "DSNU can be estimated by averaging multiple measurements in the dark with constant exposure duration and then calculating the standard deviation of the mean pixel value across the array of pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "characterize_prnu",
+        "name": "Characterizing PRNU",
+        "purpose": "To estimate PRNU (standard deviation in sensitivity across pixels).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Analyze raw sensor images of a uniform light field captured at a series of exposure durations.",
+            "inputs": [
+              "raw sensor images"
+            ],
+            "outputs": [],
+            "parameters": [
+              "exposure durations"
+            ],
+            "preconditions": [
+              "Do not include sensor images that are dominated by noise at short durations or saturated at long exposure durations."
+            ],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix A",
+                "quote": "PRNU can be estimated by analyzing raw sensor images of a uniform light field captured at a series of exposure durations. Do not include sensor images that are dominated by noise",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix A",
+            "quote": "PRNU can be estimated by analyzing raw sensor images of a uniform light field captured at a series of exposure durations.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "characterize_spectral_efficiency",
+        "name": "Characterizing channel spectral efficiency",
+        "purpose": "To measure the combined effect of photodetector spectral quantum efficiency and spectral transmittance of optical elements.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Illuminate a Lambertian surface with narrowband light from a monochromator.",
+            "inputs": [
+              "narrowband light"
+            ],
+            "outputs": [],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix B",
+                "quote": "We illuminate a surface with a Lambertian reflectance, such as a flat piece of magnesium\u2013oxide chalk, with narrowband light from a monochromator.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Measure the spectral radiance of each of the narrowband lights using a spectrophotometer.",
+            "inputs": [
+              "narrowband lights"
+            ],
+            "outputs": [
+              "spectral radiance"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix B",
+                "quote": "Using a spectrophotometer, we measure the spectral radiance of each of the narrowband lights [Fig. 7(a)].",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Capture an image of each of the narrowband lights with the camera.",
+            "inputs": [
+              "narrowband lights"
+            ],
+            "outputs": [
+              "camera image"
+            ],
+            "parameters": [
+              "exposure duration"
+            ],
+            "preconditions": [
+              "Place the camera at the same location used for the spectrophotometer measurement"
+            ],
+            "evidence": [
+              {
+                "page_printed": "88",
+                "page_pdf": 9,
+                "locator": "Appendix B",
+                "quote": "Second, place the camera at the same location used for the spectrophotometer measurement [Fig. 7(b)]; capture an image of each of the narrowband lights.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "88",
+            "page_pdf": 9,
+            "locator": "Appendix B",
+            "quote": "Figure 7 illustrates a procedure for measuring the spectral efficiency of the RGB color channels in a digital camera.",
+            "quote_kind": "caption"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Pixel width",
+        "value": 2.2,
+        "unit": "\u03bcm",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Pixel width (\u03bcm) 2.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Pixel height",
+        "value": 2.2,
+        "unit": "\u03bcm",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Pixel height (\u03bcm) 2.2",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "CFA pattern",
+        "value": "gbrg",
+        "unit": null,
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "CFA pattern gbrg",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Dark voltage",
+        "value": 4.68,
+        "unit": "mV\u2215s",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Dark voltage (V) 4.68 mV\u2215s",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Read noise",
+        "value": 0.89,
+        "unit": "mV",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Read noise (mV) 0.89",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "DSNU",
+        "value": 0.83,
+        "unit": "mV",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "DSNU (mV) 0.83",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "PRNU",
+        "value": 0.736,
+        "unit": "%",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "PRNU (%) 0.736",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Fill factor",
+        "value": 45,
+        "unit": "%",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Fill factor 45%",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Well capacity",
+        "value": 9000,
+        "unit": "electrons",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Well capacity (electrons) 9000",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Voltage swing",
+        "value": 1.8,
+        "unit": "V",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Voltage swing (V) 1.8",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "name": "Conversion gain",
+        "value": 0.0002,
+        "unit": "\u03bcV\u2215e",
+        "range": null,
+        "kind": "recommended",
+        "applies_when": [
+          {
+            "variable": "sensor",
+            "operator": "==",
+            "value": "calibrated 5 megapixel CMOS digital camera",
+            "free_text": "Table 1 sensor parameters"
+          }
+        ],
+        "rationale_quote": "Table 1. Sensor Parameters for ISET Simulations",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Conversion gain (\u03bcV\u2215e) 2.0000e \u2212004",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Dark voltage",
+        "value": "4.68",
+        "unit": "mV/s",
+        "condition": "measured",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Dark voltage (V) 4.68 mV\u2215s measured (see Appendix A)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Read noise",
+        "value": "0.89",
+        "unit": "mV",
+        "condition": "measured",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Read noise (mV) 0.89 measured (see Appendix A)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU",
+        "value": "0.83",
+        "unit": "mV",
+        "condition": "measured",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "DSNU (mV) 0.83 measured (see Appendix A)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PRNU",
+        "value": "0.736",
+        "unit": "%",
+        "condition": "measured",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "PRNU (%) 0.736 measured (see Appendix A)",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Fill factor",
+        "value": "45",
+        "unit": "%",
+        "condition": "manufacturer",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Fill factor 45% manufacturer",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Well capacity",
+        "value": "9000",
+        "unit": "electrons",
+        "condition": "manufacturer",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Well capacity (electrons) 9000 manufacturer",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Voltage swing",
+        "value": "1.8",
+        "unit": "V",
+        "condition": "manufacturer",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Voltage swing (V) 1.8 manufacturer",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Conversion gain",
+        "value": "2.0000e -004",
+        "unit": "\u03bcV/e",
+        "condition": "manufacturer",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "85",
+            "page_pdf": 6,
+            "locator": "Table 1",
+            "quote": "Conversion gain (\u03bcV\u2215e) 2.0000e \u2212004 manufacturer",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "simulated sensor",
+        "method_b": "measured sensor",
+        "metric": "MTF",
+        "outcome": "MTF for the simulated sensor was slightly higher than the MTF for the measured sensor",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "86",
+            "page_pdf": 7,
+            "locator": "Section 4",
+            "quote": "They report that the MTF for the simulated sensor was slightly higher than the MTF for the measured sensor.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The camera equation holds with good precision for the center of the image (i.e., on the optical axis).",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.1",
+            "quote": "The camera equation holds with good precision for the center of the image (i.e., on the optical axis).",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The fall-off in illumination from the principal axis is proportional to cos4 \u03b8 in the case of a thin lens without vignetting or geometric distortion.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.2",
+            "quote": "There is a simple formula to describe the shading in the case of a thin lens without vignetting or (geometric) distortion. In that case, the fall-off is proportional to cos4 \u03b8",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "In the shift-invariant model, the point spread is shift-invariant for each wavelength.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3",
+            "quote": "In this shift-invariant model, we assume that the point spread is shift-invariant for each wavelength, but the PSF may differ across wavelengths.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The photodetector response (either CCD or CMOS) increases linearly with the number of incident photons.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "83",
+            "page_pdf": 4,
+            "locator": "Section 2.C",
+            "quote": "In most digital image sensors, the transduction of photons to electrons is linear: specifically, the photodetector response (either CCD or CMOS) increases linearly with the number of incident photons.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The light emitted from a display pixel is independent of the values at adjacent pixels.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.E",
+            "quote": "This calculation assumes that the light emitted from a pixel is independent of the values at adjacent pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Aberrations in an isoplanatic patch",
+        "behavior": "Constant",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3",
+            "quote": "an isoplanatic patch in an optical system is a region in which the aberrations are constant",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Digital imaging pipeline complexity and image quality metrics",
+        "effect": "Limits ability to offer closed-form mathematical solutions to design questions.",
+        "detection_signal": null,
+        "mitigation": "Simulation technology",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "86",
+            "page_pdf": 7,
+            "locator": "Section 4",
+            "quote": "The complexity of the digital imaging pipeline, coupled with a moderate array of image quality metrics, limits our ability to offer closed-form mathematical solutions to design questions.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Off-axis image locations",
+        "effect": "Camera equation precision drops",
+        "detection_signal": null,
+        "mitigation": "Apply an off-axis (relative illumination) correction",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.1",
+            "quote": "For all other image locations, we apply an off-axis (relative illumination) correction.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Some displays",
+        "effect": "Assumptions of pixel independence may not be sufficient",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.E",
+            "quote": "These assumptions are a practical starting point for display simulation, although they may not be sufficient for some displays [55].",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "mathematical_property",
+        "statement": "The PSF of a diffraction-limited lens depends only on the f-number of the lens and the wavelength of the light.",
+        "conditions": [
+          {
+            "variable": "optics",
+            "operator": "==",
+            "value": "diffraction-limited",
+            "free_text": "diffraction-limited lens"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3",
+            "quote": "The PSF of a diffraction-limited lens is quite simple, depending only on the f -number of the lens and the wavelength of the light.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "PSF = f(f/#, lambda)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "mathematical_property",
+        "statement": "The shift-invariant convolution in the space domain is a pointwise product in the spatial frequency domain.",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "82",
+            "page_pdf": 3,
+            "locator": "Section 2.B.3",
+            "quote": "The shift-invariant convolution in the space domain is a pointwise product in the spatial frequency domain.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "FT(I_image) = FT(PSF) * FT(I_ideal)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "Correlated double sampling does not remove, and may even increase, other types of noise (e.g., shot noise or PRNU variations).",
+        "conditions": [],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": null
+        },
+        "evidence_strength": "expert_statement",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "84",
+            "page_pdf": 5,
+            "locator": "Section 2.C.3",
+            "quote": "Correlated double sampling does not remove, and may even increase, other types of noise (e.g., shot noise or PRNU variations) [53,54]",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "CDS_noise_reduction != total_noise_reduction"
+      }
+    ]
+  }
+}

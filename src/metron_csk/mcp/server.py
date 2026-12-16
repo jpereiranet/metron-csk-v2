@@ -193,7 +193,7 @@ def create_mcp_server(
         lang: str | None = None,
         limit: int = 10,
     ) -> dict[str, Any]:
-        """Search entities across the active release using hybrid RRF retrieval."""
+        """Search entities and distilled literature passages in the active release."""
         return engine.lookup(
             session_id, query, kind=kind, lang=lang, limit=limit
         )
@@ -205,7 +205,7 @@ def create_mcp_server(
         detail_level: str = "standard",
         lang: str | None = None,
     ) -> dict[str, Any]:
-        """Retrieve a single entity by ID respecting exposure tier and localization."""
+        """Retrieve an entity by ID, or a distilled literature document by its DOC-* id."""
         return engine.get(
             session_id, entity_id, detail_level=detail_level, lang=lang
         )

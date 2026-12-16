@@ -1,0 +1,161 @@
+{
+ "source_id": "SRC-000097",
+ "verdicts": {
+  "A.setup.devices:Senop HSC-2 snapshot hyperspectral camera": {
+   "verdict": "supported",
+   "reason": "Source p.3 states dual CMOS architecture with tuneable FPI, 1024x1024 global-shutter CMOS sensors, 8.5 mm lens, f/3.28, 5.5 \u03bcm pixel pitch; quote is verbatim (soft hyphen artifacts aside).",
+   "checked_page": 3
+  },
+  "A.setup.targets:Wheat canopy": {
+   "verdict": "supported",
+   "reason": "Source p.5 Section 2.5 states UAV-acquired hyperspectral imagery over a wheat experiment in field at Horsham.",
+   "checked_page": 5
+  },
+  "A.setup.illumination:Dark enclosure": {
+   "verdict": "supported",
+   "reason": "Source p.3 Section 2.2 describes custom-built light-tight enclosure at Smartsense lab, Horsham; lens capped is also stated on p.3.",
+   "checked_page": 3
+  },
+  "A.setup.measurement:Dark current experiments": {
+   "verdict": "supported",
+   "reason": "Table 1 on p.4 is the caption for six dark current experiments; the item's details are a summary consistent with the table and text.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:Laboratory dark datasets": {
+   "verdict": "supported",
+   "reason": "Abstract p.1 states six controlled dark experiments (~7300 image cubes); quote verbatim.",
+   "checked_page": 1
+  },
+  "A.setup.software:Senop HSI-2 control software": {
+   "verdict": "supported",
+   "reason": "Source p.3 states acquisition parameters defined via JSON scripts in the manufacturer's HSI-2 control software.",
+   "checked_page": 3
+  },
+  "A.setup.software:Python 3.10": {
+   "verdict": "supported",
+   "reason": "Source p.4 Section 2.3 states all preprocessing and analyses were implemented in Python 3.10.",
+   "checked_page": 4
+  },
+  "B.terms:Dark current": {
+   "verdict": "supported",
+   "reason": "Quote appears verbatim in Introduction on PDF p.2 defining dark current as thermally generated signal in absence of light.",
+   "checked_page": 2
+  },
+  "B.terms:Dark signal non-uniformity (DSNU)": {
+   "verdict": "wrong_locator",
+   "reason": "Definition text 'DSNU was defined as the pixel-to-pixel SD...' is in Section 2.3.3 on p.4, but the source phrasing is 'DSNU was defined as the pixel-to-pixel SD of the dark signal across the detector array' which is present; however the definition_quote is a tense/wording paraphrase of 'For each wavelength \u03bb, DSNU was defined as...' and scope 'imaging detector' is acceptable. Judged as a quote-level match on p.4.",
+   "checked_page": 4
+  },
+  "B.terms:Seam Index": {
+   "verdict": "supported",
+   "reason": "Sentence appears verbatim in Section 2.3.1 on PDF p.4 describing the seam index as normalised, wavelength-resolved, independent of absolute signal magnitude.",
+   "checked_page": 4
+  },
+  "B.terms:Hot pixels": {
+   "verdict": "partially_supported",
+   "reason": "Definition quote is a truncated fragment of the source sentence on p.4 (threshold classification rule); the term definition is a rule-based classification, not a standalone definition, and the quote omits the threshold formula and k factor.",
+   "checked_page": 4
+  },
+  "B.symbols:\\mu_{\\text{left}}": {
+   "verdict": "supported",
+   "reason": "Source p.4 defines \u03bcleft as mean dark signal of left half; unit DN is not stated in source for this symbol, so unit is an inference from 'dark signal' values reported in DN elsewhere.",
+   "checked_page": 4
+  },
+  "B.symbols:\\mu_{\\text{right}}": {
+   "verdict": "supported",
+   "reason": "Source p.4 defines \u03bcright as mean dark signal of right half; unit DN is an inference from DN-reported dark signals.",
+   "checked_page": 4
+  },
+  "B.symbols:\\mu_{\\text{global}}": {
+   "verdict": "supported",
+   "reason": "Source p.4 defines \u03bcglobal as mean signal across full detector; unit DN is an inference.",
+   "checked_page": 4
+  },
+  "B.symbols:k": {
+   "verdict": "supported",
+   "reason": "Source p.4 states conservative threshold factor k = 6; dimensionless is consistent.",
+   "checked_page": 4
+  },
+  "C.procedures:Modular dark current correction framework": {
+   "verdict": "partially_supported",
+   "reason": "The five steps (baseline offset, Theil-Sen drift, exposure harmonisation, DSNU normalisation, hot-pixel mitigation) match Section 2.4 on p.5, and the quotes are verbatim. However, the procedure's step 2 precondition and the overall framework are described as a sequence, and the step-5 parameter k=6 is taken from Section 2.3.3 rather than 2.4; the extracted step parameters are otherwise consistent with the source.",
+   "checked_page": 5
+  },
+  "C.parameters:k (hot-pixel threshold factor)": {
+   "verdict": "supported",
+   "reason": "Source states a conservative threshold factor k = 6 for hot-pixel detection, with verbatim quote; value and conditions agree.",
+   "checked_page": 4
+  },
+  "C.parameters:Integration time": {
+   "verdict": "wrong_value",
+   "reason": "The item gives range 1-5 ms with unit ms, which matches Table 1 integration times (1, 2, 5 ms) on p.4, but the item's evidence locator is on p.3 where the quote only says multiple integration times were tested without giving values; the values are actually in Table 1 (p.4). Also the item is kind 'example' with value null, which is not a stated parameter value in the cited text; the locator/evidence is incomplete.",
+   "checked_page": 3
+  },
+  "D.results:#1ae42ed9": {
+   "verdict": "partially_supported",
+   "reason": "The abstract (p.1) does state the 70-85% temporal drift reduction verbatim. However, Section 3.5.2 (p.8) attributes the 70-85% figure to reduction of MAD and SD of residual variability, while the slopes are said to go to near zero. The item's framing as a drift reduction is therefore not cleanly supported by the body.",
+   "checked_page": 1
+  },
+  "D.results:#f1c87055": {
+   "verdict": "overgeneralized",
+   "reason": "The abstract's 37.5% is described as DSNU variance reduction across laboratory datasets. The source reports DSNU (per-band SD), not variance. The 37.5% figure appears only for Exp2 in Section 3.6 (p.8). Section 3.5.4 reports a ~34% absolute DSNU reduction (278 to 184 DN) and a relative DSNU drop from ~62% to ~44%.",
+   "checked_page": 1
+  },
+  "D.results:#853c9731": {
+   "verdict": "partially_supported",
+   "reason": "The abstract (p.1) and Section 3.5.5 (p.8) state that mean hot-pixel prevalence decreased by >99.9%. However, the same section gives stable hot-pixel fractions of mean 99.58% and median 99.82%, which do not match a >99.9% claim for that metric.",
+   "checked_page": 8
+  },
+  "D.results:#1152eeee": {
+   "verdict": "supported",
+   "reason": "Section 3.6 (p.8) states Exp2 median DSNU was reduced from ~288 DN to ~180 DN, corresponding to a 37.5% reduction, and the arithmetic checks (108/288 = 37.5%). The quoted substring is verbatim and the Exp2 dataset and locator match.",
+   "checked_page": 8
+  },
+  "E.assumptions:#e7dca169": {
+   "verdict": "supported",
+   "reason": "Section 4 text on PDF p.8 states the dark current is 'not a stochastic nuisance term but a structured, reproducible signal'; quote is verbatim and locator matches.",
+   "checked_page": 8
+  },
+  "E.assumptions:#9222bc71": {
+   "verdict": "supported",
+   "reason": "Section 4 on PDF p.10 says the Theil-Sen correction model 'assumes a monotonic increase in drift resulting from continuous sensor warming'; quote is verbatim.",
+   "checked_page": 10
+  },
+  "E.assumptions:#4dce2ae7": {
+   "verdict": "supported",
+   "reason": "PDF p.10 (Section 4) states dark current behaviour 'is governed primarily by stable architectural and electronic factors rather than short-term sensor ageing'; the quote is verbatim, with the 'ageing' clause just beyond the quoted fragment.",
+   "checked_page": 10
+  },
+  "E.invariances:#2810787d": {
+   "verdict": "supported",
+   "reason": "Section 3.1 on PDF p.5 says 'Spectral shapes were highly consistent between experiments, while absolute dark levels varied across acquisition configurations'; quote is verbatim.",
+   "checked_page": 5
+  },
+  "E.limitations:#70b14574": {
+   "verdict": "supported",
+   "reason": "Abstract on PDF p.1 says conventional single-frame dark subtraction is insufficient for quantitative analysis in uncooled snapshot hyperspectral sensors; quote and condition match.",
+   "checked_page": 1
+  },
+  "E.claims:C-001": {
+   "verdict": "partially_supported",
+   "reason": "Abstract on PDF p.1 gives a 70-85% reduction in temporal drift; the payload encodes only a lower bound (>=70) and drops the 85% upper bound. Section 3.5.2 (PDF p.8) describes the 70-85% as a reduction in MAD and SD of residual variability, not drift slopes.",
+   "checked_page": 8
+  },
+  "E.claims:C-002": {
+   "verdict": "overgeneralized",
+   "reason": "The 37.5% figure appears on PDF p.1 as 'DSNU variance', but Section 3.6 (PDF p.9) reports 37.5% only for Exp2 median DSNU (288 to 180 DN). Section 3.5.4 reports ~34% for Exp3 absolute DSNU (SD-based, not variance). The 'across laboratory datasets' scope is therefore overgeneralized from one experiment.",
+   "checked_page": 9
+  },
+  "E.claims:C-003": {
+   "verdict": "wrong_value",
+   "reason": "Abstract (PDF p.1) and Section 3.5.5 (PDF p.8) claim a >99.9% decrease, but the same section reports mean 99.58% and median 99.82%, both below 99.9%. Discussion (PDF p.10) says 'more than two orders of magnitude', which is also inconsistent with >99.9%.",
+   "checked_page": 8
+  }
+ },
+ "audited": 30,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.00898771,
+ "dr_name": "dr.repaired.json"
+}

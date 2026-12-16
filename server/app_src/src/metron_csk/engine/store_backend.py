@@ -16,7 +16,7 @@ from typing import Any, Protocol
 from psycopg_pool import ConnectionPool
 
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
-from metron_csk.engine.retrieval import RetrievalHit, hybrid_search_entities
+from metron_csk.engine.retrieval import RetrievalHit, hybrid_search_entities, tokenize
 from metron_csk.logic import StateVar, StateVocabulary, ValueType, VarScope, VarSource
 from metron_csk.store.exposure import (
     ExposureContext,
@@ -124,6 +124,12 @@ class KnowledgeBackend(Protocol):
 
     def get_claim(self, claim_id: str) -> dict[str, Any] | None: ...
 
+    def search_passages(
+        self, ctx: ExposureContext, query: str, *, limit: int = 5
+    ) -> list[dict[str, Any]]: ...
+
+    def get_document(self, ctx: ExposureContext, document_id: str) -> dict[str, Any] | None: ...
+
     def search_entities(
         self,
         ctx: ExposureContext,
@@ -133,6 +139,40 @@ class KnowledgeBackend(Protocol):
         lang: str = "en",
         limit: int = 10,
     ) -> list[tuple[dict[str, Any], RetrievalHit]]: ...
+
+
+def _is_auto_approved(frontmatter: Any) -> bool:
+    approval = frontmatter.get("approval") if isinstance(frontmatter, Mapping) else None
+    return isinstance(approval, Mapping) and approval.get("mode") == "auto_dev"
+
+
+def _passage(chunk: Mapping[str, Any], doc: Mapping[str, Any], score: float) -> dict[str, Any]:
+    fm = doc.get("frontmatter") or {}
+    return {
+        "chunk_id": str(chunk["chunk_id"]),
+        "document_id": str(chunk["document_id"]),
+        "anchor_id": str(chunk["anchor_id"]),
+        "heading": chunk.get("heading"),
+        "excerpt": str(chunk["content"])[:900],
+        "citation": str((fm.get("upstream_origin") or {}).get("citation") or ""),
+        "verification_level": str(doc.get("verification_level") or ""),
+        "score": round(score, 4),
+    }
+
+
+def _document_view(doc: Mapping[str, Any], chunks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    fm = doc.get("frontmatter") or {}
+    return {
+        "document_id": str(doc["document_id"]),
+        "version": str(doc["version"]),
+        "verification_level": str(doc.get("verification_level") or ""),
+        "citation": str((fm.get("upstream_origin") or {}).get("citation") or ""),
+        "approval": fm.get("approval"),
+        "sections": [
+            {"anchor_id": str(c["anchor_id"]), "heading": c.get("heading"), "content": str(c["content"])}
+            for c in chunks
+        ],
+    }
 
 
 class InMemoryBundleBackend:
@@ -348,6 +388,52 @@ class InMemoryBundleBackend:
         self, entity_id: str, version: str, field_name: str, lang: str
     ) -> str | None:
         return self._translations.get((entity_id, version, field_name, lang))
+
+    def _visible_documents(self, ctx: ExposureContext) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for doc in self._bundle.get("documents", []):
+            if str(doc["status"]) not in {"reviewed", "published"} and not ctx.include_drafts:
+                continue
+            if str(doc["visibility"]) not in ctx.allowed_visibilities:
+                continue
+            modules = set(doc.get("product_modules") or [])
+            if modules and not modules & set(ctx.allowed_modules):
+                continue
+            if ctx.channel == "production" and _is_auto_approved(doc.get("frontmatter")):
+                continue
+            out[str(doc["document_id"])] = dict(doc)
+        return out
+
+    def search_passages(
+        self, ctx: ExposureContext, query: str, *, limit: int = 5
+    ) -> list[dict[str, Any]]:
+        docs = self._visible_documents(ctx)
+        q_tokens = set(tokenize(query))
+        scored: list[tuple[float, str, dict[str, Any]]] = []
+        for ch in self._bundle.get("chunks", []):
+            doc = docs.get(str(ch["document_id"]))
+            if doc is None or str(doc["version"]) != str(ch["doc_version"]) or not q_tokens:
+                continue
+            found = q_tokens & set(tokenize(f"{ch.get('heading') or ''} {ch['content']}"))
+            if found:
+                score = len(found) / len(q_tokens)
+                scored.append((score, str(ch["chunk_id"]), _passage(ch, doc, score)))
+        scored.sort(key=lambda t: (-t[0], t[1]))
+        return [p for _, _, p in scored[:limit]]
+
+    def get_document(self, ctx: ExposureContext, document_id: str) -> dict[str, Any] | None:
+        doc = self._visible_documents(ctx).get(document_id)
+        if doc is None:
+            return None
+        chunks = sorted(
+            (
+                c
+                for c in self._bundle.get("chunks", [])
+                if str(c["document_id"]) == document_id and str(c["doc_version"]) == str(doc["version"])
+            ),
+            key=lambda c: int(c["ordinal"]),
+        )
+        return _document_view(doc, chunks)
 
     def get_claim(self, claim_id: str) -> dict[str, Any] | None:
         clm = self._claims_by_id.get(claim_id)
@@ -680,6 +766,81 @@ class PostgresBackend:
                 (entity_id, version, field_name, lang),
             ).fetchone()
             return str(row[0]) if row is not None else None
+
+    def search_passages(
+        self, ctx: ExposureContext, query: str, *, limit: int = 5
+    ) -> list[dict[str, Any]]:
+        sql = """
+            WITH q AS (
+              SELECT NULLIF(
+                replace(plainto_tsquery('english', %(query)s)::text, '&', '|'), ''
+              )::tsquery AS tsq
+            )
+            SELECT c.chunk_id, c.document_id, c.anchor_id, c.heading, c.content,
+                   d.verification_level, d.frontmatter, ts_rank(c.fts, q.tsq) AS score
+            FROM csk_core.chunks c
+            JOIN csk_core.documents d
+              ON d.document_id = c.document_id AND d.version = c.doc_version
+            CROSS JOIN q
+            WHERE q.tsq IS NOT NULL AND c.fts @@ q.tsq
+              AND NOT EXISTS (
+                SELECT 1 FROM csk_core.documents newer
+                WHERE newer.document_id = d.document_id
+                  AND string_to_array(newer.version, '.')::int[] > string_to_array(d.version, '.')::int[]
+              )
+              AND (%(channel)s <> 'production'
+                   OR COALESCE(d.frontmatter->'approval'->>'mode', '') <> 'auto_dev')
+            ORDER BY score DESC, c.chunk_id
+            LIMIT %(limit)s
+        """
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, ctx)
+            try:
+                rows = cur.execute(
+                    sql, {"query": query, "channel": ctx.channel, "limit": limit}
+                ).fetchall()
+            finally:
+                cur.execute("RESET ROLE")
+        return [
+            _passage(
+                {"chunk_id": r[0], "document_id": r[1], "anchor_id": r[2], "heading": r[3], "content": r[4]},
+                {"verification_level": r[5], "frontmatter": r[6]},
+                float(r[7]),
+            )
+            for r in rows
+        ]
+
+    def get_document(self, ctx: ExposureContext, document_id: str) -> dict[str, Any] | None:
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, ctx)
+            try:
+                row = cur.execute(
+                    """
+                    SELECT document_id, version, verification_level, frontmatter
+                    FROM csk_core.documents
+                    WHERE document_id = %(id)s
+                      AND (%(channel)s <> 'production'
+                           OR COALESCE(frontmatter->'approval'->>'mode', '') <> 'auto_dev')
+                    ORDER BY string_to_array(version, '.')::int[] DESC
+                    LIMIT 1
+                    """,
+                    {"id": document_id, "channel": ctx.channel},
+                ).fetchone()
+                if row is None:
+                    return None
+                chunks = cur.execute(
+                    """
+                    SELECT anchor_id, heading, content FROM csk_core.chunks
+                    WHERE document_id = %s AND doc_version = %s ORDER BY ordinal
+                    """,
+                    (row[0], row[1]),
+                ).fetchall()
+            finally:
+                cur.execute("RESET ROLE")
+        return _document_view(
+            {"document_id": row[0], "version": row[1], "verification_level": row[2], "frontmatter": row[3]},
+            [{"anchor_id": c[0], "heading": c[1], "content": c[2]} for c in chunks],
+        )
 
     def get_claim(self, claim_id: str) -> dict[str, Any] | None:
         with self._pool.connection() as conn, conn.cursor() as cur:

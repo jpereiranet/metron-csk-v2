@@ -1,0 +1,1231 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000129",
+  "module_a": {
+    "document_kind": "conference_paper",
+    "contribution_type": [
+      "method",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "Regular sampling in digital single sensor cameras leads to aliasing, requiring optical lowpass filters (OLPF) and complex demosaicing, which limits effective resolution.",
+      "evidence": [
+        {
+          "page_printed": "91",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Image capture by means of a regular pattern is prone to aliasing. Due to subsampling by the CFA the highest reproducible frequency is even lower",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "91",
+          "page_pdf": 1,
+          "locator": "Introduction",
+          "quote": "Camera manufacturers rely on limiting the incoming signal by an optical lowpass filter (OLPF) and highly optimized demosaicing algorithms to avoid aliasing.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "Non-regular sampling patterns can avoid aliasing without an OLPF, achieving image quality comparable to filtered regular-sampled counterparts when using a universal demosaicing algorithm based on frequency selective reconstruction.",
+      "evidence": [
+        {
+          "page_printed": "91",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "By simulating such sensors it is shown that images acquired with non-regular CFAs and no OLPF can lead to a similar image quality compared to their filtered and regular sampled counterparts.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Non-regular sampling patterns",
+      "Universal demosaicing based on frequency selective reconstruction (FSR)",
+      "Sensor simulation of arbitrary sampling structures",
+      "Linear, pseudo-logarithmic, and display-referred gamma-corrected image data"
+    ],
+    "scope_out": [
+      "Sensor characteristics such as fill factor and micro-lenses",
+      "Commercial demosaicing algorithms for Bayer CFAs (except for comparison)"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Canon D30",
+          "details": "Low resolution camera (3.2 MP) used for verification.",
+          "evidence": [
+            {
+              "page_printed": "92",
+              "page_pdf": 2,
+              "locator": "Veri\ufb01cation",
+              "quote": "a low resolution camera (Canon D30, 3.2 MP) with and without OLPF was mounted on a tripod",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Canon 77D",
+          "details": "High resolution camera (24 MP) used for verification and sensor simulation experiments.",
+          "evidence": [
+            {
+              "page_printed": "92",
+              "page_pdf": 2,
+              "locator": "Veri\ufb01cation",
+              "quote": "the reference camera was replaced with a high resolution camera (Canon 77D, 24MP) of same sensor size and optic.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Dolby PRM-4200",
+          "details": "Professional reference monitor used for the user study.",
+          "evidence": [
+            {
+              "page_printed": "94",
+              "page_pdf": 4,
+              "locator": "Demosaicing vs. Bayer-Demosaicing",
+              "quote": "The images and versions were displayed in random order on a Dolby PRM-4200 monitor [24].",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [],
+      "measurement": [
+        {
+          "name": "PSNR",
+          "details": "Peak-Signal-to-Noise ratio based on mean squared error.",
+          "evidence": [
+            {
+              "page_printed": "93",
+              "page_pdf": 3,
+              "locator": "Results",
+              "quote": "four metrics are used to measure the reconstruction or demosaicing performance, the Peak-Signal-to-Noise ratio PSNR, a value based on the mean squared error",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "SSIM",
+          "details": "Structural similarity measure.",
+          "evidence": [
+            {
+              "page_printed": "93",
+              "page_pdf": 3,
+              "locator": "Results",
+              "quote": "the structural similarity measure SSIM [19] as a more perceptual based quality index.",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "FSIMc",
+          "details": "Feature similarity index based on phase congruency and gradient magnitude.",
+          "evidence": [
+            {
+              "page_printed": "93",
+              "page_pdf": 3,
+              "locator": "Results",
+              "quote": "Additionally the images are assessed with FSIMc [20], a metric based on features such as the phase congruency and gradient magnitude",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "HDR-VDP-2.2",
+          "details": "Visual difference predictor.",
+          "evidence": [
+            {
+              "page_printed": "93",
+              "page_pdf": 3,
+              "locator": "Results",
+              "quote": "and the HDR-VDP-2.2 [21], a visual difference predictor.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "ARRI-ImageSet",
+          "details": "Set of twelve high-quality raw 16-bit sensor data sequences.",
+          "evidence": [
+            {
+              "page_printed": "91",
+              "page_pdf": 1,
+              "locator": "Related Work",
+              "quote": "The ARRI-ImageSet [7] introduced a new set consisting of twelve high-quality raw 16-bit sensor data sequences.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "MATLAB",
+          "details": "Used for sensor simulation and dFSR implementation.",
+          "evidence": [
+            {
+              "page_printed": "93",
+              "page_pdf": 3,
+              "locator": "Results",
+              "quote": "The sensor simulation and dFSR is implemented in MATLAB (2019b).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "demosaicing",
+        "definition_quote": "Colour is represented by at least three values, therefore the missing values must be interpolated in the subsequent image processing steps. This process is called demosaicing",
+        "scope": "image processing",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Colour is represented by at least three values, therefore the missing values must be interpolated in the subsequent image processing steps. This process is called demosaicing",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Frequency Selective Reconstruction (FSR)",
+        "definition_quote": "The basic idea behind the FSR is to iteratively generate a model g[m,n] = \u2211 (k,l)\u2208K \u02c6ck,l\u03c6k,l[m,n] of the unknown signal (size M \u00d7N) by superimposing weighted basis functions on the known samples.",
+        "scope": "image reconstruction",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Frequency Selective Reconstruction",
+            "quote": "The basic idea behind the FSR is to iteratively generate a model g[m,n] = \u2211 (k,l)\u2208K \u02c6ck,l\u03c6k,l[m,n] of the unknown signal (size M \u00d7N) by superimposing weighted basis functions on the known samples.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "g[m,n]",
+        "meaning": "model of the unknown signal",
+        "dimension": "M x N",
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Equation 1",
+            "quote": "g[m,n] = \u2211 (k,l)\u2208K \u02c6ck,l\u03c6k,l[m,n]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03c6k,l[m,n]",
+        "meaning": "two-dimensional Fourier basis functions",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Frequency Selective Reconstruction",
+            "quote": "With \u03c6k,l[m,n] being two-dimensional Fourier basis functions",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u02c6ck,l",
+        "meaning": "expansion coefficients",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Frequency Selective Reconstruction",
+            "quote": "and \u02c6ck,l the expansion coef\ufb01cients to be determined.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u02c6\u03c1",
+        "meaning": "decay factor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Frequency Selective Reconstruction",
+            "quote": "The characteristic of the local weighting is determined by the decay factor \u02c6\u03c1",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b3",
+        "meaning": "orthogonality deficiency factor",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Frequency Selective Reconstruction",
+            "quote": "the coef\ufb01cient update is controlled by the orthogonality de\ufb01ciency factor \u03b3",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "Ilog",
+        "meaning": "logarithmic-like transformed intensity",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "Ilog = { 99.0256\u00d7Ilin, Ilin < 0.0039 log2((65535\u00d7Ilin+4))\u22123 13 , Ilin >= 0.0039",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "g[m,n] = \\sum_{(k,l)\\in K} \\hat{c}_{k,l}\\phi_{k,l}[m,n]",
+        "role": "model",
+        "variables": [
+          "g[m,n]",
+          "\\hat{c}_{k,l}",
+          "\\phi_{k,l}[m,n]"
+        ],
+        "dimensions": "M x N",
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Equation 1",
+            "quote": "g[m,n] = \u2211 (k,l)\u2208K \u02c6ck,l\u03c6k,l[m,n]",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "I_{log} = \\begin{cases} 99.0256 \\times I_{lin}, & I_{lin} < 0.0039 \\\\ \\frac{\\log_2((65535 \\times I_{lin} + 4)) - 3}{13}, & I_{lin} \\ge 0.0039 \\end{cases}",
+        "role": "transform",
+        "variables": [
+          "I_{log}",
+          "I_{lin}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Equation 2",
+            "quote": "Ilog = { 99.0256\u00d7Ilin, Ilin < 0.0039 log2((65535\u00d7Ilin+4))\u22123 13 , Ilin >= 0.0039",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "sensor_simulation",
+        "name": "Sensor Simulation",
+        "purpose": "To simulate an ideal single sensor capturing full RGB samples at every pixel by resampling high resolution raw sensor data to a smaller grid.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Filter input image",
+            "inputs": [
+              "high resolution raw sensor data"
+            ],
+            "outputs": [
+              "filtered image"
+            ],
+            "parameters": [
+              "Gaussian-blur filter"
+            ],
+            "preconditions": [
+              "Input image is demosaiced before resampling"
+            ],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 2,
+                "locator": "Section: Sensor Simulation",
+                "quote": "A simple Gaussian-blur filter is used to limit the spatial frequencies of the input image... In order to further improve the simulation the input image is demosaiced before resampling.",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Resample image",
+            "inputs": [
+              "filtered image"
+            ],
+            "outputs": [
+              "low resolution raw sensor data"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 2,
+                "locator": "Section: Sensor Simulation",
+                "quote": "the raw sensor data of a high resolution camera is resampled to a smaller grid of pixels with full RGB values.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Section: Sensor Simulation",
+            "quote": "a method is proposed to simulate an ideal single sensor capturing full RGB samples at every pixel.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "dFSR_demosaicing",
+        "name": "dFSR Demosaicing",
+        "purpose": "To demosaic images using Frequency Selective Reconstruction (FSR).",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Reconstruct green channel",
+            "inputs": [
+              "raw sensor data"
+            ],
+            "outputs": [
+              "reconstructed green channel"
+            ],
+            "parameters": [
+              "Reconstruction Size: 2x2",
+              "Block Size: 8x8",
+              "FFT Size: 32x32",
+              "iMin: 32",
+              "iMax: 512",
+              "decay factor: 0.5",
+              "orthogonality deficiency compensation: 0.25"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "92",
+                "page_pdf": 2,
+                "locator": "Table 1",
+                "quote": "Table 1. FSR parameters",
+                "quote_kind": "caption"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Interpolate colour difference",
+            "inputs": [
+              "reconstructed green channel"
+            ],
+            "outputs": [
+              "full RGB image"
+            ],
+            "parameters": [
+              "Reconstruction Size: 4x4",
+              "Block Size: 28x28",
+              "decay factor: 0.6"
+            ],
+            "preconditions": [
+              "diffLowC version"
+            ],
+            "evidence": [
+              {
+                "page_printed": "3",
+                "page_pdf": 3,
+                "locator": "Section: Demosaicing with FSR - dFSR",
+                "quote": "The reconstruction and block size are enlarged to 4x4 px and 28x28 px, the decay factor is slightly higher with 0.6",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Section: Demosaicing with FSR - dFSR",
+            "quote": "The FSR has not been primarily used to demosaic images and nore has been tested on linear encoded image data. Therefore a few changes have been made",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Gaussian-blur standard deviation",
+        "value": 1.6,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "Veri\ufb01cation",
+            "free_text": "input for the OLPF-simulated images"
+          }
+        ],
+        "rationale_quote": "The input for the OLPF-simulated images were \ufb01ltered by a Gaussian-blur with a standard-deviation of 1.6.",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Section: Veri\ufb01cation",
+            "quote": "The input for the OLPF-simulated images were \ufb01ltered by a Gaussian-blur with a standard-deviation of 1.6.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Gaussian-blur standard deviation",
+        "value": 1.0,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "experiment",
+            "operator": "==",
+            "value": "Evaluation of CFAs and Demosaicing",
+            "free_text": "image set creation"
+          }
+        ],
+        "rationale_quote": "The image set is created with (Gaussian-blur, std. = 1) and without OLPF.",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Section: Evaluation of CFAs and Demosaicing",
+            "quote": "The image set is created with (Gaussian-blur, std. = 1) and without OLPF.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": []
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "PSNR",
+        "value": 37.77,
+        "unit": "dB",
+        "condition": "Domain: Logarithmic, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Logarithmic Condat 37.77 0.983 0.986 68.57",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "SSIM",
+        "value": 0.983,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Logarithmic Condat 37.77 0.983 0.986 68.57",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "FSIMc",
+        "value": 0.986,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Logarithmic Condat 37.77 0.983 0.986 68.57",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "HDR-VDP Q",
+        "value": 68.57,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Logarithmic Condat 37.77 0.983 0.986 68.57",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 37.67,
+        "unit": "dB",
+        "condition": "Domain: Logarithmic, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 37.67 0.981 0.987 70.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "SSIM",
+        "value": 0.981,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 37.67 0.981 0.987 70.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "FSIMc",
+        "value": 0.987,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 37.67 0.981 0.987 70.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "HDR-VDP Q",
+        "value": 70.35,
+        "unit": null,
+        "condition": "Domain: Logarithmic, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 37.67 0.981 0.987 70.35",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 38.43,
+        "unit": "dB",
+        "condition": "Domain: Rec. 709, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Rec. 709 Condat 38.43 0.985 0.986 68.85",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "SSIM",
+        "value": 0.985,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Rec. 709 Condat 38.43 0.985 0.986 68.85",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "FSIMc",
+        "value": 0.986,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Rec. 709 Condat 38.43 0.985 0.986 68.85",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "HDR-VDP Q",
+        "value": 68.85,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Condat",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Rec. 709 Condat 38.43 0.985 0.986 68.85",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 38.35,
+        "unit": "dB",
+        "condition": "Domain: Rec. 709, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 38.35 0.984 0.987 70.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "SSIM",
+        "value": 0.984,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 38.35 0.984 0.987 70.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "FSIMc",
+        "value": 0.987,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 38.35 0.984 0.987 70.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "HDR-VDP Q",
+        "value": 70.4,
+        "unit": null,
+        "condition": "Domain: Rec. 709, CFA: Gauss50",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 2",
+            "quote": "Gauss50 38.35 0.984 0.987 70.40",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 34.91,
+        "unit": "dB",
+        "condition": "Algorithm: independent, CFA: gauss50, encoding domain: Rec. 709",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "independent 34.91 0.964 0.981 69.06",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 38.35,
+        "unit": "dB",
+        "condition": "Algorithm: diff, CFA: gauss50, encoding domain: Rec. 709",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "diff 38.35 0.983 0.987 70.41",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "PSNR",
+        "value": 38.61,
+        "unit": "dB",
+        "condition": "Algorithm: diffLowC, CFA: gauss50, encoding domain: Rec. 709",
+        "dataset_ref": "15 images",
+        "baseline": null,
+        "uncertainty": null,
+        "n": 15,
+        "evaluation_protocol": "independent_test",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "Table 3",
+            "quote": "diffLowC 38.61 0.984 0.987 70.49",
+            "quote_kind": "table_cell"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "independent dFSR",
+        "method_b": "difference-based variants (diff, diffLowC)",
+        "metric": "performance",
+        "outcome": "difference-based variants are an improvement",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "text",
+            "quote": "A clear advantage of using inter-channel correlation can be observed, thus both difference-based variants are clearly an improvement to the independent dFSR.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "method_a": "Bayer CFA",
+        "method_b": "non-regular sampling patterns",
+        "metric": "all metrics",
+        "outcome": "Bayer CFA is superior",
+        "significance": "noticeable margin",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 3,
+            "locator": "text",
+            "quote": "The Bayer CFA seems to be superior by a noticeable margin in all metrics",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The SSIM and HDR-VDP Q values for Gauss50 in Rec. 709 domain differ between Table 2 and Table 3.",
+        "evidence_a": {
+          "page_printed": "94",
+          "page_pdf": 4,
+          "locator": "Table 2",
+          "quote": "Gauss50 38.35 0.984 0.987 70.40",
+          "quote_kind": "table_cell"
+        },
+        "evidence_b": {
+          "page_printed": "94",
+          "page_pdf": 4,
+          "locator": "Table 3",
+          "quote": "diff 38.35 0.983 0.987 70.41",
+          "quote_kind": "table_cell"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Colour is represented by at least three values.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Introduction",
+            "quote": "Colour is represented by at least three values, therefore the missing values must be interpolated in the subsequent image processing steps.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Colour hue of natural images changes very slowly.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Demosaicing with FSR - dFSR",
+            "quote": "The last solution presented is based on the assumption that colour hue of natural images changes very slowly and therefore can be interpolated much more smoothly",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "Random sampling avoids aliasing and uniform sampling yields location-invariant reconstruction.",
+        "kind": "mathematical",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "CFA Design and Universal Demosaicing",
+            "quote": "Random to avoid aliasing and uniform to yield a good location-invariant reconstruction",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "reconstruction",
+        "behavior": "location-invariant",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "CFA Design and Universal Demosaicing",
+            "quote": "Random to avoid aliasing and uniform to yield a good location-invariant reconstruction",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "Sensor simulation",
+        "effect": "Sensor characteristics such as fill factor and micro-lenses are left aside.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "Methods",
+            "quote": "To reduce complexity, sensor characteristics such as \ufb01ll factor and micro-lenses are left aside in this basic version of the sensor simulation.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Linear encoded image data",
+        "effect": "FSR overestimates values on either side of small highlights and sharp edges, resulting in clipped holes.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 3,
+            "locator": "Pattern and dFSR Domain",
+            "quote": "The FSR overestimates the values on either side of small highlights and sharp edges. As the image processing proceeds this results in holes without information",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Regular sampling",
+        "effect": "Vulnerable to aliasing and colour moir\u00e9.",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "92",
+            "page_pdf": 2,
+            "locator": "CFA Design and Universal Demosaicing",
+            "quote": "regular sampling is vulnerable to aliasing and colour moir\u00b4e",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "Bayer CFA is superior to non-regular sampling patterns in all metrics.",
+        "conditions": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "all",
+            "free_text": "all metrics"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "superior"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 3,
+            "locator": "Pattern and dFSR Domain",
+            "quote": "The Bayer CFA seems to be superior by a noticeable margin in all metrics",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "Bayer_CFA_performance > non_regular_sampling_performance"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Non-regular sampling patterns lead to fewer visible impairments in aliasing-compromised areas.",
+        "conditions": [
+          {
+            "variable": "area",
+            "operator": "==",
+            "value": "aliasing_compromised",
+            "free_text": "image areas compromised by aliasing"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "less_visible_impairments"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 3,
+            "locator": "Pattern and dFSR Domain",
+            "quote": "Particularly in image areas compromised by aliasing, the non-regular sampling patterns lead to far less visible impairments.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "non_regular_impairments < regular_impairments"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "empirical_result",
+        "statement": "Difference-based variants of dFSR are an improvement over independent dFSR.",
+        "conditions": [
+          {
+            "variable": "algorithm",
+            "operator": "==",
+            "value": "difference_based",
+            "free_text": "difference-based variants"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "improvement"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "94",
+            "page_pdf": 4,
+            "locator": "dFSR-Versions",
+            "quote": "A clear advantage of using inter-channel correlation can be observed, thus both difference-based variants are clearly an improvement to the independent dFSR.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "difference_based_dFSR_performance > independent_dFSR_performance"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "Logarithmic domain leads to better PSNR results, particularly at low sampling densities.",
+        "conditions": [
+          {
+            "variable": "metric",
+            "operator": "==",
+            "value": "PSNR",
+            "free_text": "PSNR metric"
+          },
+          {
+            "variable": "sampling_density",
+            "operator": "<",
+            "value": null,
+            "free_text": "low sampling densities"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "better"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "93",
+            "page_pdf": 3,
+            "locator": "Pattern and dFSR Domain",
+            "quote": "It seems that a log- arithmic domain leads to better results with the PSNR metric in particular and low sampling densities overall.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "logarithmic_domain_PSNR > linear_domain_PSNR"
+      }
+    ]
+  }
+}

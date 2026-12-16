@@ -46,6 +46,27 @@ _OP_TO_TOOL: dict[str, str] = {
     "export_stage_09_profile": "export_stage_09_profile",
 }
 
+# Operation ids emitted by the camera-calibrations trace recorder. ``None`` marks operations that are
+# traced but are not a workflow step; they must not fall back to the module-level mapping.
+_APP_OPERATION_TO_TOOL: dict[str, str | None] = {
+    "camera_calibration.raw.load": "load_stage_01_image",
+    "camera_calibration.target.detect": "detect_stage_02_target",
+    "camera_calibration.target.confirm": "confirm_stage_02_target",
+    "camera_calibration.cgats.load": "load_stage_03_cgats",
+    "camera_calibration.cfa.sample": "run_stage_04_sampling",
+    "camera_calibration.uniformity.diagnose": "run_stage_05_uniformity",
+    "camera_calibration.dataset.prepare": "prepare_stage_05_06_dataset",
+    "camera_calibration.models.evaluate": "fit_and_compare_stage_07_models",
+    "camera_calibration.model.fit": "fit_and_compare_stage_07_models",
+    "camera_calibration.validation.compare": "run_stage_08_validation",
+    "camera_calibration.tone_curve.configure": "configure_stage_08b_tone_curve",
+    "camera_calibration.profile.export": "export_stage_09_profile",
+    "camera_calibration.metadata.override": None,
+    "camera_calibration.advisor.plan": None,
+    "camera_calibration.decision.select_model": None,
+    "camera_calibration.profile.audit": None,
+}
+
 _DEFAULT_TOOL_EFFECTS: dict[str, list[dict[str, Any]]] = {
     "load_stage_01_image": [
         {"var": "raw_loaded", "set": True},
@@ -146,6 +167,8 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
 
 
 def _resolve_tool(ev: TraceStepEvent) -> str | None:
+    if ev.operation_id in _APP_OPERATION_TO_TOOL:
+        return _APP_OPERATION_TO_TOOL[ev.operation_id]
     if ev.tool_name and ev.tool_name in _OP_TO_TOOL:
         return _OP_TO_TOOL[ev.tool_name]
     if ev.operation_id:

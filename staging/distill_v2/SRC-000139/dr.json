@@ -1,0 +1,988 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000139",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol",
+      "dataset"
+    ],
+    "problem": {
+      "statement": "The difficulty of deriving perceptual fidelity from physical fidelity in automated quality control systems for digital images of cultural heritage, as current simplistic models based on isolated physical metrics and fixed acceptance ranges fail to emulate human expert judgment.",
+      "evidence": [
+        {
+          "page_printed": "2",
+          "page_pdf": 2,
+          "locator": "section 1. INTRODUCCI\u00d3N",
+          "quote": "El problema reside en que no es sencillo poder derivar directamente la fidelidad perceptual a partir de la fidelidad f\u00edsica.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "section 1. INTRODUCCI\u00d3N",
+          "quote": "La mayor\u00eda de ellos se ha encaminado a la identificaci\u00f3n y propuestas de m\u00e9tricas de medida de atributos exclusivamente f\u00edsicos, pero sin profundizar en un modelo perceptual de calidad global",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "A machine-learning-based rule system using CIE 1976 or CIEDE 2000 metrics combined with HSL perceptual attributes can emulate human expert image quality assessments with high efficacy (above 85%).",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Resumen",
+          "quote": "Nuestra investigaci\u00f3n demuestra que un modelo basado en un sistema de reglas obtenidas por aprendizaje autom\u00e1tico que emplee las m\u00e9tricas CIE 1976 o CIEDE 2000, junto con los atributos perceptuales",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "3",
+          "page_pdf": 3,
+          "locator": "section 1. INTRODUCCI\u00d3N",
+          "quote": "Tratamos de demostrar que es posible modelar los juicios perceptuales de valor de un experto o de un conjunto de expertos evaluadores humanos",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Digitalization of graphical heritage documents",
+      "Color quality estimation",
+      "Machine learning-based image quality measure (MLIQM)",
+      "CIE 1976 and CIEDE 2000 metrics",
+      "HSL perceptual attributes (Hue, Saturation, Lightness)"
+    ],
+    "scope_out": [
+      "Physical image quality attributes other than color (e.g., resolution, noise, geometric distortion)",
+      "Generalization of the model to all evaluators without prior training/consensus"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Digital SLR camera",
+          "details": "Used for digitizing original images along with a color checker chart.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "digitalizando directamente las im\u00e1genes originales junto a una carta de color colorchecker con una c\u00e1mara fotogr\u00e1fica digital r\u00e9flex",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Monitor",
+          "details": "Used for displaying digital images to human experts, calibrated and profiled with ICC.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "la calibraci\u00f3n y perfilado ICC del monitor; la conversi\u00f3n desde el espacio de color de la imagen al espacio de color del monitor",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "name": "ColorChecker",
+          "details": "Used as a reference chart during digitization and evaluation.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "digitalizando directamente las im\u00e1genes originales junto a una carta de color colorchecker",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "illumination": [
+        {
+          "name": "Viewing booth",
+          "details": "Used for viewing physical originals, controlled according to ISO standards.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "la calidad de la cabina de visualizaci\u00f3n de los originales f\u00edsicos y de sus condiciones de visualizaci\u00f3n.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "CIE 1976 L*a*b* (CIE76)",
+          "details": "Color difference metric used for image evaluation.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "CIE 1976 L*a*b* colour-difference formula -CIE76- (ISO, 2007).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "CIEDE 2000 (CIE00)",
+          "details": "Color difference metric used for image evaluation.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "CIEDE 2000 -CIE00- (Luo y otros, 2001)",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "HSL",
+          "details": "Perceptual color attributes (Hue, Saturation, Lightness) used for image degradation and evaluation.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "mediante la edici\u00f3n de sus valores perceptuales HSL: Matiz/Hue (H), Saturaci\u00f3n (S) y Luminosidad (L).",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "Photographic images",
+          "details": "Three photographic images on paper: modern color positive materials (glossy and matte) and old photographic materials with hand-tinted illumination.",
+          "evidence": [
+            {
+              "page_printed": "3",
+              "page_pdf": 3,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "Se han usado tres im\u00e1genes fotogr\u00e1ficas sobre papel representativas del tipo de documentos que est\u00e1 presente en muchos fondos fotogr\u00e1ficos",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": [
+        {
+          "name": "Adobe Bridge",
+          "details": "Used for the screen interface during the evaluation process.",
+          "evidence": [
+            {
+              "page_printed": "4",
+              "page_pdf": 4,
+              "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+              "quote": "El interfaz de pantalla fue dise\u00f1ado con el programa Adobe Bridge",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Weka",
+          "details": "Machine learning software used for rule induction (C4.5 algorithm).",
+          "evidence": [
+            {
+              "page_printed": "5",
+              "page_pdf": 5,
+              "locator": "section 2.3. Fase III. Aplicaci\u00f3n de un m\u00e9todo de aprendizaje autom\u00e1tico",
+              "quote": "Hemos aplicado el algoritmo de inducci\u00f3n de reglas C4.5 (Quinlan, 1993) a trav\u00e9s del software de aprendizaje autom\u00e1tico Weka (Witten y Frank, 2005)",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "algoritmo visual",
+        "definition_quote": "Se emplea usualmente el t\u00e9rmino algoritmo visual para denominar este tipo de modelos matem\u00e1ticos.",
+        "scope": "digital image quality control",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 1. INTRODUCCI\u00d3N",
+            "quote": "Se emplea usualmente el t\u00e9rmino algoritmo visual para denominar este tipo de modelos matem\u00e1ticos.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Machine Learning-based Image Quality Measure (MLIQM)",
+        "definition_quote": "En esta l\u00ednea se han propuesto varios m\u00e9todos dentro de lo que se suele denominar como Machine Learning-based Image Quality Measure (MLIQM)",
+        "scope": "image quality assessment",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 1. INTRODUCCI\u00d3N",
+            "quote": "En esta l\u00ednea se han propuesto varios m\u00e9todos dentro de lo que se suele denominar como Machine Learning-based Image Quality Measure (MLIQM)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "OECF (Opto-Electronic Conversion Function)",
+        "definition_quote": "el rango din\u00e1mico, la OECF (Opto-Electronic Conversion Function), etc.",
+        "scope": "physical image quality attributes",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "section 1. INTRODUCCI\u00d3N",
+            "quote": "el rango din\u00e1mico, la OECF (Opto-Electronic Conversion Function), etc.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "C",
+        "meaning": "Quality",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Ecuaci\u00f3n I",
+            "quote": "Calidad (C) entendida como distancia euclidiana entre una imagen digital (x) y su imagen referente ideal (y), a partir de sus atributos (i), ponderados mediante sus coeficientes de ponderaci\u00f3n (p).",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "symbol": "x",
+        "meaning": "Digital image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Ecuaci\u00f3n I",
+            "quote": "Calidad (C) entendida como distancia euclidiana entre una imagen digital (x) y su imagen referente ideal (y), a partir de sus atributos (i), ponderados mediante sus coeficientes de ponderaci\u00f3n (p).",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "symbol": "y",
+        "meaning": "Ideal reference image",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Ecuaci\u00f3n I",
+            "quote": "Calidad (C) entendida como distancia euclidiana entre una imagen digital (x) y su imagen referente ideal (y), a partir de sus atributos (i), ponderados mediante sus coeficientes de ponderaci\u00f3n (p).",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "symbol": "i",
+        "meaning": "Attributes",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Ecuaci\u00f3n I",
+            "quote": "Calidad (C) entendida como distancia euclidiana entre una imagen digital (x) y su imagen referente ideal (y), a partir de sus atributos (i), ponderados mediante sus coeficientes de ponderaci\u00f3n (p).",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "symbol": "p",
+        "meaning": "Weighting coefficients",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Ecuaci\u00f3n I",
+            "quote": "Calidad (C) entendida como distancia euclidiana entre una imagen digital (x) y su imagen referente ideal (y), a partir de sus atributos (i), ponderados mediante sus coeficientes de ponderaci\u00f3n (p).",
+            "quote_kind": "caption"
+          }
+        ]
+      },
+      {
+        "symbol": "H",
+        "meaning": "Hue",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+            "quote": "Matiz/Hue (H)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "S",
+        "meaning": "Saturation",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+            "quote": "Saturaci\u00f3n (S)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "L",
+        "meaning": "Lightness",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+            "quote": "Luminosidad (L)",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": []
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "PROC-001",
+        "name": "Psychometric evaluation of digital image quality",
+        "purpose": "To emulate a real quality evaluation process with human experts to model chromatic quality perception.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Digitize original photographic images along with a colorchecker chart using a digital SLR camera and custom ICC profiles.",
+            "inputs": [
+              "Original photographic images",
+              "Colorchecker chart"
+            ],
+            "outputs": [
+              "Master digital images"
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2.1",
+                "quote": "Hemos creado a continuaci\u00f3n los m\u00e1steres, digitalizando directamente las im\u00e1genes originales junto a una carta de color colorchecker con una c\u00e1mara fotogr\u00e1fica digital r\u00e9flex",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "action": "Generate degraded images from masters by editing HSL values.",
+            "inputs": [
+              "Master digital images"
+            ],
+            "outputs": [
+              "Degraded images"
+            ],
+            "parameters": [
+              "Hue range: -20 to 19",
+              "Saturation range: -39 to 39",
+              "Lightness range: -20 to 20"
+            ],
+            "preconditions": [],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2.1",
+                "quote": "A partir de los m\u00e1steres se cre\u00f3 una serie de entre 303 y 300 im\u00e1genes degradadas por cada original f\u00edsico, mediante la edici\u00f3n de sus valores perceptuales HSL",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "action": "Evaluate image quality by human experts using a 3-value scale.",
+            "inputs": [
+              "Degraded images"
+            ],
+            "outputs": [
+              "Quality score (1, 2, or 3)"
+            ],
+            "parameters": [
+              "Scale: 1 (invalid), 2 (valid, non-rigorous), 3 (valid, rigorous)"
+            ],
+            "preconditions": [
+              "Controlled viewing conditions (ISO 3664, 12646, 20462)"
+            ],
+            "evidence": [
+              {
+                "page_printed": "4",
+                "page_pdf": 4,
+                "locator": "Section 2.1",
+                "quote": "Los expertos pudieron asignar a cada imagen, seg\u00fan la calidad detectada, una puntuaci\u00f3n basada en una escala de 3 valores",
+                "quote_kind": "text"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "action": "Apply machine learning (C4.5 algorithm) to induce rules for quality classification.",
+            "inputs": [
+              "CIE76 metric",
+              "HSL attributes",
+              "Expert evaluation data"
+            ],
+            "outputs": [
+              "Visual algorithm (rule-based model)"
+            ],
+            "parameters": [
+              "Confidence threshold: 0.25",
+              "Minimum cases per leaf: 2"
+            ],
+            "preconditions": [
+              "10-fold stratified cross-validation"
+            ],
+            "evidence": [
+              {
+                "page_printed": "5",
+                "page_pdf": 5,
+                "locator": "Section 2.3",
+                "quote": "Hemos aplicado el algoritmo de inducci\u00f3n de reglas C4.5 (Quinlan, 1993) a trav\u00e9s del software de aprendizaje autom\u00e1tico Weka (Witten y Frank, 2005), usando como umbral de confianza para la poda 0,25",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 2.1",
+            "quote": "La prueba ha consistido en la emulaci\u00f3n de un proceso real de evaluaci\u00f3n de calidad con expertos humanos",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Hue degradation range",
+        "value": "-20 to 19",
+        "unit": null,
+        "range": "-100 to 100",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Image degradation process",
+            "operator": "==",
+            "value": "HSL editing",
+            "free_text": "During the creation of degraded image series."
+          }
+        ],
+        "rationale_quote": "las im\u00e1genes han sido transformadas al sistema de color HSL y degradadas progresivamente en estas tres variables",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "desde -20 a 19 para Matiz (en una escala que va desde -100 a +100)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Saturation degradation range",
+        "value": "-39 to 39",
+        "unit": null,
+        "range": "-100 to 100",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Image degradation process",
+            "operator": "==",
+            "value": "HSL editing",
+            "free_text": "During the creation of degraded image series."
+          }
+        ],
+        "rationale_quote": "las im\u00e1genes han sido transformadas al sistema de color HSL y degradadas progresivamente en estas tres variables",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "desde -39 a +39 para Saturaci\u00f3n (en una escala que va desde -100 a +100)",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Lightness degradation range",
+        "value": "-20 to 20",
+        "unit": null,
+        "range": "-100 to 99",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Image degradation process",
+            "operator": "==",
+            "value": "HSL editing",
+            "free_text": "During the creation of degraded image series."
+          }
+        ],
+        "rationale_quote": "las im\u00e1genes han sido transformadas al sistema de color HSL y degradadas progresivamente en estas tres variables",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Section 2.1",
+            "quote": "desde -20 a 20 valores para Luminosidad en una escala que va desde -100 a 99",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "C4.5 pruning confidence threshold",
+        "value": 0.25,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Machine learning",
+            "operator": "==",
+            "value": "C4.5 algorithm",
+            "free_text": "During the induction of rules."
+          }
+        ],
+        "rationale_quote": "usando como umbral de confianza para la poda 0,25",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "usando como umbral de confianza para la poda 0,25",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "C4.5 minimum cases per leaf",
+        "value": 2,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "Machine learning",
+            "operator": "==",
+            "value": "C4.5 algorithm",
+            "free_text": "During the induction of rules."
+          }
+        ],
+        "rationale_quote": "y como n\u00famero m\u00ednimo de casos por hoja 2",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "y como n\u00famero m\u00ednimo de casos por hoja 2",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [],
+    "acceptance_criteria": [
+      {
+        "metric": "Machine learning model efficacy",
+        "comparator": ">",
+        "threshold": 85,
+        "unit": "%",
+        "condition": "Model based on rule-based machine learning system employing CIE 1976 or CIEDE 2000 metrics and HSL attributes.",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Resumen",
+            "quote": "emula a los expertos humanos en calidad de imagen con un alto grado de eficacia, por encima del 85%.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 86.38,
+        "unit": "%",
+        "condition": "Expert 1, Image 448",
+        "dataset_ref": "Image 448",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XI",
+            "quote": "Experto 1 Correctamente clasificadas 406 86.38",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 92.03,
+        "unit": "%",
+        "condition": "Expert 4, Image 448",
+        "dataset_ref": "Image 448",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XI",
+            "quote": "Experto 4 Correctamente clasificadas 670 92.03",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 91.8,
+        "unit": "%",
+        "condition": "Expert 1, Image 449",
+        "dataset_ref": "Image 449",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XII",
+            "quote": "Experto 1 Correctamente clasificadas 482 91.80",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 91.65,
+        "unit": "%",
+        "condition": "Expert 4, Image 449",
+        "dataset_ref": "Image 449",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XII",
+            "quote": "Experto 4 Correctamente clasificadas 472 91.65",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 93.44,
+        "unit": "%",
+        "condition": "Expert 1, Image 550",
+        "dataset_ref": "Image 550",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XIII",
+            "quote": "Experto 1 Correctamente clasificadas 470 93.44",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (system of rules)",
+        "value": 91.98,
+        "unit": "%",
+        "condition": "Expert 4, Image 550",
+        "dataset_ref": "Image 550",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "cross_validation",
+        "evidence": [
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "Table XIII",
+            "quote": "Experto 4 Correctamente clasificadas 436 91.98",
+            "quote_kind": "table_cell"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (CIE76 isolated)",
+        "value": 66.4,
+        "unit": "%",
+        "condition": "Expert 4, Image 448",
+        "dataset_ref": "Image 448",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 3.3",
+            "quote": "el porcentaje de acierto es muy bajo, 66,4% para CIE76 y 61,5% para CIE00",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "Accuracy (CIEDE2000 isolated)",
+        "value": 61.5,
+        "unit": "%",
+        "condition": "Expert 4, Image 448",
+        "dataset_ref": "Image 448",
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 3.3",
+            "quote": "el porcentaje de acierto es muy bajo, 66,4% para CIE76 y 61,5% para CIE00",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "System of rules (CIE76 + HSL)",
+        "method_b": "CIE76 isolated",
+        "metric": "Accuracy",
+        "outcome": "System of rules (CIE76 + HSL) outperforms CIE76 isolated",
+        "significance": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 3.3",
+            "quote": "Los resultados obtenidos de inferir las reglas s\u00f3lo con las m\u00e9tricas CIE aisladas no son aceptables, pues el porcentaje de acierto es muy bajo, 66,4% para CIE76",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": []
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "Human expert evaluation is considered the ground truth for modeling perceptual quality.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 1. INTRODUCCI\u00d3N",
+            "quote": "Tratamos de demostrar que es posible modelar los juicios perceptuales de valor de un experto o de un conjunto de expertos evaluadores humanos",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The selected photographic images are representative of the types of documents found in photographic heritage collections.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+            "quote": "Se han usado tres im\u00e1genes fotogr\u00e1ficas sobre papel representativas del tipo de documentos que est\u00e1 presente en muchos fondos fotogr\u00e1ficos",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The HSL degradation process covers a sufficient range of perceptible changes for the study.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "section 2.1. Fase I. Prueba de evaluaci\u00f3n con expertos humanos",
+            "quote": "As\u00ed se ha creado una secuencia de degradaci\u00f3n que contempla una escala suficientemente amplia de cambios perceptibles en estas tres variables descriptivas de color.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [],
+    "limitations": [
+      {
+        "condition": "Use of simplistic models based on isolated physical metrics (CIE76/CIEDE2000) with continuous acceptance ranges.",
+        "effect": "Failure to emulate human expert judgment with good performance.",
+        "detection_signal": null,
+        "mitigation": "Use of a rule-based machine learning system employing CIE metrics combined with HSL perceptual attributes.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Resumen",
+            "quote": "no es posible utilizar con un buen rendimiento los modelos simplistas de uso com\u00fan basados en rangos de aceptaci\u00f3n continuos sobre mediciones de color tomadas de forma aislada.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "Human expert evaluation process.",
+        "effect": "Inconsistency in judgments (inter- and intra-evaluator), limiting the potential performance of any model trained on these judgments.",
+        "detection_signal": "5% to 10% variability in consistency.",
+        "mitigation": "Improve training of experts to increase consistency before generating a model.",
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "section 3.1. Consistencia de la respuesta de los expertos",
+            "quote": "Hay errores de consistencia en todos los expertos con una variabilidad de entre un 5 y un 10%.",
+            "quote_kind": "text"
+          },
+          {
+            "page_printed": "15",
+            "page_pdf": 15,
+            "locator": "section 3.3. Rendimiento de un algoritmo de aprendizaje autom\u00e1tico",
+            "quote": "Las tasas de inconsistencia que hemos comprobado que tienen todos los expertos impedir\u00edan obtener un sistema de reglas directamente del an\u00e1lisis de su comportamiento que tenga un rendimiento del 100%",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "A rule-based machine learning model using CIE 1976 or CIEDE 2000 metrics combined with HSL perceptual attributes emulates human expert image quality assessments with efficacy above 85%.",
+        "conditions": [
+          {
+            "variable": "Model type",
+            "operator": "==",
+            "value": "rule-based machine learning",
+            "free_text": "Using CIE 1976 or CIEDE 2000 metrics and HSL attributes."
+          }
+        ],
+        "payload": {
+          "value": 85,
+          "unit": "%",
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Resumen",
+            "quote": "emula a los expertos humanos en calidad de imagen con un alto grado de eficacia, por encima del 85%.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "efficacy > 85%"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "Isolated use of CIE76 or CIEDE2000 metrics results in low accuracy for image quality classification.",
+        "conditions": [
+          {
+            "variable": "Metric",
+            "operator": "==",
+            "value": "CIE76",
+            "free_text": "Isolated use."
+          },
+          {
+            "variable": "Metric",
+            "operator": "==",
+            "value": "CIEDE00",
+            "free_text": "Isolated use."
+          }
+        ],
+        "payload": {
+          "value": 66.4,
+          "unit": "%",
+          "comparator": "=="
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "section 3.3. Rendimiento de un algoritmo de aprendizaje autom\u00e1tico",
+            "quote": "el porcentaje de acierto es muy bajo, 66,4% para CIE76 y 61,5% para CIEDE00",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "accuracy_CIE76 = 66.4%, accuracy_CIEDE00 = 61.5%"
+      }
+    ]
+  }
+}

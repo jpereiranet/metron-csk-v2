@@ -1,0 +1,985 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-000150",
+  "module_a": {
+    "document_kind": "journal_article",
+    "contribution_type": [
+      "method",
+      "measurement_protocol"
+    ],
+    "problem": {
+      "statement": "CMOS image sensors suffer from fixed-pattern noise (FPN), specifically dark signal nonuniformity (DSNU) and photoresponse nonuniformity (PRNU), which are temperature and analog gain dependent, degrading image quality for machine vision applications.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "Image sensor nonuniformity and lens system characteristics have been known to be temperature-dependent.",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "This paper characterizes the temperature and analog gain dependence of the dark signal nonuniformity (DSNU) and photoresponse nonuniformity (PRNU) of two contemporary global shutter CMOS image sensors",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "hypothesis": {
+      "statement": "The DSNU and PRNU of CMOS image sensors can be effectively compensated using an optimized hardware architecture that accounts for temperature and analog gain dependencies, potentially using multiple calibration images.",
+      "evidence": [
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "An optimized hardware architecture is proposed to compensate for nonuniformities, with optional parametric lens shading correction (LSC).",
+          "quote_kind": "text"
+        },
+        {
+          "page_printed": "1",
+          "page_pdf": 1,
+          "locator": "Abstract",
+          "quote": "For both DSNU and PRNU, compensation with one or multiple calibration images, captured at different gain and temperature settings are considered.",
+          "quote_kind": "text"
+        }
+      ]
+    },
+    "scope_in": [
+      "Global shutter CMOS image sensors (Sony IMX265LLR-C and IMX273LLR-C)",
+      "Dark signal nonuniformity (DSNU) analysis",
+      "Photoresponse nonuniformity (PRNU) analysis",
+      "Temperature dependence (0 to 60 Celsius degrees)",
+      "Analog gain dependence (0.0 to 24.0 dB)",
+      "Flat-field correction (FFC) hardware architecture"
+    ],
+    "scope_out": [
+      "Temporal noise suppression",
+      "Long-term aging effects of image sensors"
+    ],
+    "setup": {
+      "devices": [
+        {
+          "name": "Sony IMX265LLR-C",
+          "details": "2nd generation, global shutter, monochrome, machine vision sensor",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1",
+              "quote": "For two 2nd generation, global shutter, monochrome, Sony Pregius machine vision sensor candidates, the IMX265LLR-C and the IMX273LLR-C",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Sony IMX273LLR-C",
+          "details": "2nd generation, global shutter, monochrome, machine vision sensor",
+          "evidence": [
+            {
+              "page_printed": "6",
+              "page_pdf": 6,
+              "locator": "Section 3.1",
+              "quote": "For two 2nd generation, global shutter, monochrome, Sony Pregius machine vision sensor candidates, the IMX265LLR-C and the IMX273LLR-C",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Keysight E3634A",
+          "details": "USB controllable power supply for heating film",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 3.2",
+              "quote": "the sensor module was mounted on a 24 V 30 W \ufb02exible polyimide heating \ufb01lm, connected to a USB controllable power supply (Keysight E3634A).",
+              "quote_kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "Universal Robot UR5e",
+          "details": "Collaborative robot arm for moving sensor assembly",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 3.2",
+              "quote": "attached the sensor assembly to a \ufb02exible, collaborative robot arm (Universal Robot UR5e), programmed to move the sensor assembly on a closed, circular trajectory",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "targets": [],
+      "illumination": [
+        {
+          "name": "Imaging Tech Innovation ITLB-ST-V1-100K",
+          "details": "LED panel used as flat-field light source",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 3.2",
+              "quote": "As a FF light source, an LED panel, Imaging Tech Innovation model ITLB-ST-V1-100K, was used.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "measurement": [
+        {
+          "name": "Temperature chamber",
+          "details": "No Door \u03b1 LST365W-PF",
+          "evidence": [
+            {
+              "page_printed": "7",
+              "page_pdf": 7,
+              "locator": "Section 3.2",
+              "quote": "Data collection took place in a temperature chamber (No Door \u03b1 LST365W-PF), which could cool the sensor down to 0 \u25e6C.",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "name": "DSNU dataset",
+          "details": "Captured at 0.5 ms and 2 ms exposure times, various temperatures and gains",
+          "evidence": [
+            {
+              "page_printed": "11",
+              "page_pdf": 11,
+              "locator": "Section 5.2.1",
+              "quote": "In the \ufb01rst dataset DSNU images for the IMX265LLR-C and IMX273LLR-C sensors were captured at 0.5 ms and 2 ms exposure times",
+              "quote_kind": "text"
+            }
+          ]
+        }
+      ],
+      "software": []
+    }
+  },
+  "module_b": {
+    "terms": [
+      {
+        "term": "Flat-field correction (FFC)",
+        "definition_quote": "Flat-\ufb01eld correction (FFC) is commonly used in image signal processing (ISP) to improve the uniformity of image sensor pixels.",
+        "scope": "image signal processing",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Abstract",
+            "quote": "Flat-\ufb01eld correction (FFC) is commonly used in image signal processing (ISP) to improve the uniformity of image sensor pixels.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Dark signal nonuniformity (DSNU)",
+        "definition_quote": "the time-invariant pixel-to-pixel nonuniformity dx,y, referred to as dark signal nonuniformity (DSNU), with variance \u03c3d.",
+        "scope": "CMOS image sensors",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "the time-invariant pixel-to-pixel nonuniformity dx,y, referred to as dark signal nonuniformity (DSNU), with variance \u03c3d.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "term": "Photoresponse nonuniformity (PRNU)",
+        "definition_quote": "the \ufb01rst term of which is referred to as the photoresponse nonuniformity (PRNU).",
+        "scope": "CMOS image sensors",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1.1",
+            "quote": "the \ufb01rst term of which is referred to as the photoresponse nonuniformity (PRNU).",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "Tint",
+        "meaning": "integration time",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "where Tint is the integration time",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "\u03b7",
+        "meaning": "quantum efficiency",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "\u03b7 is the quantum ef\ufb01ciency",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "D",
+        "meaning": "dark current",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "D is the dark current",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "symbol": "F",
+        "meaning": "F-number of the lens",
+        "dimension": null,
+        "unit": null,
+        "convention": null,
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "F is the F-number of the lens",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "equations": [
+      {
+        "id": "1",
+        "latex": "P = LA\\Theta",
+        "role": "model",
+        "variables": [
+          "P",
+          "L",
+          "A",
+          "\\Theta"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "1",
+            "page_pdf": 1,
+            "locator": "Equation (1)",
+            "quote": "P = LA\u0398,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "latex": "N = T_{int}(\\eta P + D) + Q_R",
+        "role": "model",
+        "variables": [
+          "N",
+          "T_{int}",
+          "\\eta",
+          "P",
+          "D",
+          "Q_R"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Equation (2)",
+            "quote": "N = Tint(\u03b7P + D) + QR,",
+            "quote_kind": "equation"
+          }
+        ]
+      },
+      {
+        "id": "16",
+        "latex": "I_D(T) = A_{dgen}T^{1.5}e^{-\\frac{E_g}{2kT}} + B_{diff}T^3e^{-\\frac{E_g}{kT}}",
+        "role": "model",
+        "variables": [
+          "I_D",
+          "T",
+          "A_{dgen}",
+          "E_g",
+          "k",
+          "B_{diff}"
+        ],
+        "dimensions": null,
+        "assumptions": [],
+        "convention": null,
+        "transcription": "from_text",
+        "evidence": [
+          {
+            "page_printed": "4",
+            "page_pdf": 4,
+            "locator": "Equation (16)",
+            "quote": "ID(T) = AdgenT1.5e\u2212\u2212Eg 2kT + Bdi f f T3e\u2212\u2212Eg kT ,",
+            "quote_kind": "equation"
+          }
+        ]
+      }
+    ]
+  },
+  "module_c": {
+    "procedures": [
+      {
+        "procedure_id": "DSNU_measurement",
+        "name": "DSNU measurement",
+        "purpose": "To capture sensor-specific dark signal nonuniformity (DSNU) correction images.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Capture images with no illumination",
+            "inputs": [
+              "sensor"
+            ],
+            "outputs": [
+              "dark_images"
+            ],
+            "parameters": [
+              "temperature",
+              "analog_gain",
+              "exposure_time"
+            ],
+            "preconditions": [
+              "temperature-controlled environment"
+            ],
+            "evidence": [
+              {
+                "page_printed": "6",
+                "page_pdf": 6,
+                "locator": "Section 3.1",
+                "quote": "At least two exposures, one with no illumination, and one with a flat uniform illumination are necessary to capture the sensor-specific correction images.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1",
+            "quote": "At least two exposures, one with no illumination, and one with a flat uniform illumination are necessary to capture the sensor-specific correction images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "procedure_id": "FFC_interpolation",
+        "name": "Linear interpolation of reference images",
+        "purpose": "To estimate the DSNU reference frame for a given parameter set.",
+        "steps": [
+          {
+            "order": 1,
+            "action": "Select reference points",
+            "inputs": [
+              "reference_DSNU_images"
+            ],
+            "outputs": [
+              "interpolated_reference_frame"
+            ],
+            "parameters": [
+              "analog_gain",
+              "temperature"
+            ],
+            "preconditions": [
+              "n >= 3 reference points"
+            ],
+            "evidence": [
+              {
+                "page_printed": "16",
+                "page_pdf": 16,
+                "locator": "Section 5.2.6",
+                "quote": "In order to interpolate between references, at least three reference DSNU captures are needed.",
+                "quote_kind": "text"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5.2.6",
+            "quote": "In order to interpolate between references, at least three reference DSNU captures are needed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Analog gain range",
+        "value": "0.0 to 24.0",
+        "unit": "dB",
+        "range": "0.0-24.0 dB",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "sensor_type",
+            "operator": "==",
+            "value": "IMX265LLR-C and IMX273LLR-C",
+            "free_text": "For the IMX265 and IMX273 sensors"
+          }
+        ],
+        "rationale_quote": "Across the entire analog gain range supported by the two sensor candidates, at 0.0, 6.0, 12.0, 18.0 and 24.0 dB",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1",
+            "quote": "Across the entire analog gain range supported by the two sensor candidates, at 0.0, 6.0, 12.0, 18.0 and 24.0 dB",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Temperature range",
+        "value": "0.0 to 60.0",
+        "unit": "Celsius",
+        "range": "0.0-60.0 Celsius",
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "sensor_type",
+            "operator": "==",
+            "value": "IMX265LLR-C and IMX273LLR-C",
+            "free_text": "For the IMX265 and IMX273 sensors"
+          }
+        ],
+        "rationale_quote": "via the temperature range supported by the sensors, at 0.0, 15.0, 30.0, 45.0, and 60 Celsius degrees.",
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1",
+            "quote": "via the temperature range supported by the sensors, at 0.0, 15.0, 30.0, 45.0, and 60 Celsius degrees.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of images for DSNU averaging",
+        "value": 4000,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "noise_reduction",
+            "operator": "==",
+            "value": "temporal_noise_reduction",
+            "free_text": "To reduce temporal noise below 1 LSB"
+          }
+        ],
+        "rationale_quote": "To reduce temporal noise below 1 LSB, N = 4000 images had to be averaged for each parameter combination.",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1",
+            "quote": "To reduce temporal noise below 1 LSB, N = 4000 images had to be averaged for each parameter combination.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "name": "Number of images for PRNU averaging",
+        "value": 2000,
+        "unit": null,
+        "range": null,
+        "kind": "required",
+        "applies_when": [
+          {
+            "variable": "measurement_type",
+            "operator": "==",
+            "value": "PRNU",
+            "free_text": "For PRNU measurement"
+          }
+        ],
+        "rationale_quote": "For each sensor, gain, and temperature combination, two sets of measurement data were recorded, based on N = 2000 frame captures in each set.",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 5.3.1",
+            "quote": "For each sensor, gain, and temperature combination, two sets of measurement data were recorded, based on N = 2000 frame captures in each set.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "normative_requirements": [
+      {
+        "req_id": "REQ-001",
+        "modality": "shall",
+        "text_quote": "At least two exposures, one with no illumination, and one with a flat uniform illumination are necessary to capture the sensor-specific correction images.",
+        "applies_when": [
+          {
+            "variable": "procedure",
+            "operator": "==",
+            "value": "capture_correction_images",
+            "free_text": "When capturing sensor-specific correction images"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "6",
+            "page_pdf": 6,
+            "locator": "Section 3.1",
+            "quote": "At least two exposures, one with no illumination, and one with a flat uniform illumination are necessary to capture the sensor-specific correction images.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "req_id": "REQ-002",
+        "modality": "shall",
+        "text_quote": "In order to interpolate between references, at least three reference DSNU captures are needed.",
+        "applies_when": [
+          {
+            "variable": "procedure",
+            "operator": "==",
+            "value": "interpolation",
+            "free_text": "When interpolating between references"
+          }
+        ],
+        "test_method": null,
+        "acceptance_criterion": null,
+        "evidence": [
+          {
+            "page_printed": "16",
+            "page_pdf": 16,
+            "locator": "Section 5.2.6",
+            "quote": "In order to interpolate between references, at least three reference DSNU captures are needed.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "metric": "Temporal noise",
+        "comparator": "<",
+        "threshold": 1,
+        "unit": "LSB",
+        "condition": "N = 4000 images averaged",
+        "evidence": [
+          {
+            "page_printed": "7",
+            "page_pdf": 7,
+            "locator": "Section 3.1",
+            "quote": "To reduce temporal noise below 1 LSB, N = 4000 images had to be averaged for each parameter combination.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "module_d": {
+    "results": [
+      {
+        "metric": "Matching density",
+        "value": 13.1,
+        "unit": "%",
+        "condition": "FFC enabled",
+        "dataset_ref": "EV76C661",
+        "baseline": "10.2%",
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "The analysis of stereo image pairs collected using a low-cost sensor (EV76C661 [9]) showed that matching density improved from 10.2% to 13.1% with FFC enabled, a 28% improvement.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU reduction",
+        "value": 37,
+        "unit": "%",
+        "condition": "Single static reference image captured at 45 \u25e6C and 18.0 dB",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 5.2.3",
+            "quote": "The worst-case DSNU was reduced considerably, by 37%, but the DSNU is signi\ufb01cantly increased in the range of the parameter space where the SD of the DSNU was lower",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU reduction",
+        "value": 91.39,
+        "unit": "%",
+        "condition": "Reference frame parameters identical to operating parameters",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5.2.4",
+            "quote": "The best DSNU reduction performance, 91.39% (21.3 dB), coincided with the temperature and gain identical to the reference frame parameters",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "metric": "DSNU reduction",
+        "value": 25.1,
+        "unit": "%",
+        "condition": "Least Pearson correlation with reference frame",
+        "dataset_ref": null,
+        "baseline": null,
+        "uncertainty": null,
+        "n": null,
+        "evaluation_protocol": "not_stated",
+        "evidence": [
+          {
+            "page_printed": "14",
+            "page_pdf": 14,
+            "locator": "Section 5.2.4",
+            "quote": "The worst reduction performance, 25.1% (2.51 dB), was measured at the parameter combination with the least Pearson correlation with the reference frame.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "method_a": "FFC enabled",
+        "method_b": "FFC disabled",
+        "metric": "Matching density",
+        "outcome": "13.1% vs 10.2%",
+        "significance": "28% improvement",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "The analysis of stereo image pairs collected using a low-cost sensor (EV76C661 [9]) showed that matching density improved from 10.2% to 13.1% with FFC enabled, a 28% improvement.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "description": "The text claims matching densities without FFC were 28% better, which contradicts the earlier statement that matching density improved from 10.2% to 13.1% with FFC enabled.",
+        "evidence_a": {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Section 2.3",
+          "quote": "matching density improved from 10.2% to 13.1% with FFC enabled, a 28% improvement.",
+          "quote_kind": "text"
+        },
+        "evidence_b": {
+          "page_printed": "5",
+          "page_pdf": 5,
+          "locator": "Section 2.3",
+          "quote": "Similar to lab results with actual image sensors, matching densities without lens shading, DSNU, and PRNU were 28% better for both the cone and teddy datasets",
+          "quote_kind": "text"
+        }
+      }
+    ]
+  },
+  "module_e": {
+    "assumptions": [
+      {
+        "statement": "The transmittance of the optical system is assumed to be homogeneous in Mooney\u2019s model.",
+        "kind": "physical",
+        "evidence": [
+          {
+            "page_printed": "2",
+            "page_pdf": 2,
+            "locator": "Section 1.1",
+            "quote": "The transmittance of the optical system is assumed to be homogeneous in Mooney\u2019s model;",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "The variance of the PRNU assumes \u03bax,y(\u03bb), dx,y, and rx,y are statistically independent.",
+        "kind": "statistical",
+        "evidence": [
+          {
+            "page_printed": "3",
+            "page_pdf": 3,
+            "locator": "Section 1.1",
+            "quote": "assuming \u03bax,y(\u03bb), dx,y, and rx,y are statistically independent, can be expressed as:",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "DSNU is invariant with respect to exposure time.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.2.1",
+            "quote": "Based on the results, for the rest of the analysis, the DSNU was treated as invariant with respect to the exposure time.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "statement": "PRNU is invariant with respect to exposure time.",
+        "kind": "experimental",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 5.3.1",
+            "quote": "Based on these results, for the rest of this analysis, PRNU was treated as invariant with respect to the exposure time.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "invariances": [
+      {
+        "property": "Pearson's correlation",
+        "behavior": "invariance to signal magnitude",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 5.2.3",
+            "quote": "Pearson\u2019s correlation was chosen as a similarity metric between FPN captures due to its invariance to signal magnitude.",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "condition": "testing 12-bit sensors with laboratory integrating spheres",
+        "effect": "insufficient uniformity",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "8",
+            "page_pdf": 8,
+            "locator": "Section 4",
+            "quote": "The speci\ufb01ed uniformity of laboratory integrating spheres, typically in the 40 dB range [17], is insuf\ufb01cient for testing 12-bit sensors.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "mass manufacturing",
+        "effect": "capturing DSNU and PRNU images for large sets of gain\u2013temperature combinations can be prohibitively costly",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.1",
+            "quote": "Capturing DSNU and PRNU images for large sets of gain\u2013temperature combinations for each individual sensor can be prohibitively costly for mass manufacturing practical machine vision systems.",
+            "quote_kind": "text"
+          }
+        ]
+      },
+      {
+        "condition": "single-point correction",
+        "effect": "DSNU is significantly increased in the range of the parameter space where the SD of the DSNU was lower than that of the reference image",
+        "detection_signal": null,
+        "mitigation": null,
+        "origin": "stated_by_authors",
+        "evidence": [
+          {
+            "page_printed": "12",
+            "page_pdf": 12,
+            "locator": "Section 5.2.3",
+            "quote": "The worst-case DSNU was reduced considerably, by 37%, but the DSNU is signi\ufb01cantly increased in the range of the parameter space where the SD of the DSNU was lower",
+            "quote_kind": "text"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_key": "C-001",
+        "claim_type": "empirical_result",
+        "statement": "The magnitude of the DSNU scales exponentially with both temperature and analog gain.",
+        "conditions": [
+          {
+            "variable": "DSNU",
+            "operator": null,
+            "value": null,
+            "free_text": "uncorrected DSNU"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "scales exponentially"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "11",
+            "page_pdf": 11,
+            "locator": "Section 5.2.2",
+            "quote": "Matching expectations and existing results, the magnitude of the DSNU scaled exponentially with both temperature and analog gain.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "DSNU_magnitude ~ exp(T) * exp(gain)"
+      },
+      {
+        "claim_key": "C-002",
+        "claim_type": "empirical_result",
+        "statement": "The SD of the PRNU was up to two orders of magnitude larger than that of the DSNU.",
+        "conditions": [
+          {
+            "variable": "SD",
+            "operator": null,
+            "value": null,
+            "free_text": "PRNU vs DSNU"
+          }
+        ],
+        "payload": {
+          "value": 2,
+          "unit": "orders of magnitude",
+          "comparator": ">"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "18",
+            "page_pdf": 18,
+            "locator": "Section 5.3.1",
+            "quote": "In comparison with Table 1, the SD of the PRNU was up to two orders of magnitude larger than that of the DSNU",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": false,
+        "predicate_sketch": "SD(PRNU) >> SD(DSNU)"
+      },
+      {
+        "claim_key": "C-003",
+        "claim_type": "mathematical_property",
+        "statement": "The SD of shot noise scales with the square root of the gain applied.",
+        "conditions": [
+          {
+            "variable": "shot_noise_SD",
+            "operator": null,
+            "value": null,
+            "free_text": "analog gain applied"
+          }
+        ],
+        "payload": {
+          "value": null,
+          "unit": null,
+          "comparator": "scales with sqrt(gain)"
+        },
+        "evidence_strength": "derivation",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "19",
+            "page_pdf": 19,
+            "locator": "Section 5.3.2",
+            "quote": "Effectively, when comparing FF images captured with different analog gain settings resulting from similar output white levels, the SD is expected to scale with the square root of the gain applied.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "SD(shot_noise) ~ sqrt(gain)"
+      },
+      {
+        "claim_key": "C-004",
+        "claim_type": "empirical_result",
+        "statement": "Matching density improved from 10.2% to 13.1% with FFC enabled.",
+        "conditions": [
+          {
+            "variable": "FFC",
+            "operator": "==",
+            "value": true,
+            "free_text": "FFC enabled"
+          }
+        ],
+        "payload": {
+          "value": 28,
+          "unit": "%",
+          "comparator": "improvement"
+        },
+        "evidence_strength": "single_dataset",
+        "origin": "stated_by_authors",
+        "confidence": "explicit",
+        "evidence": [
+          {
+            "page_printed": "5",
+            "page_pdf": 5,
+            "locator": "Section 2.3",
+            "quote": "The analysis of stereo image pairs collected using a low-cost sensor (EV76C661 [9]) showed that matching density improved from 10.2% to 13.1% with FFC enabled, a 28% improvement.",
+            "quote_kind": "text"
+          }
+        ],
+        "operationalizable": true,
+        "predicate_sketch": "matching_density_FFC_enabled > matching_density_FFC_disabled"
+      }
+    ]
+  }
+}

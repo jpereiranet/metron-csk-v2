@@ -1,0 +1,231 @@
+{
+ "source_id": "SRC-000096",
+ "verdicts": {
+  "A.problem:#7e283a22": {
+   "verdict": "supported",
+   "reason": "Abstract states variance increases with age while mean accuracy stays largely unchanged early; Section 1 states the need for measurable indicators linking degradation to perception. Statement is a reasonable summary.",
+   "checked_page": 1
+  },
+  "A.hypothesis:#e0e71d77": {
+   "verdict": "supported",
+   "reason": "Abstract claims uncertainty metrics provide early indicator before accuracy degrades; Section 1 says researchers investigate whether variance-based metrics reveal instability earlier.",
+   "checked_page": 1
+  },
+  "A.setup.devices:Bumblebee XB3 stereo camera": {
+   "verdict": "supported",
+   "reason": "Page 4 states CCD sensor, pixel pitch 3.75 \u03bcm, active area \u224817.3 mm2; global shutter stated on page 4.",
+   "checked_page": 4
+  },
+  "A.setup.devices:Basler acA1600-60gc": {
+   "verdict": "wrong_value",
+   "reason": "Page 4 gives pixel pitch 4.5 \u03bcm and e2v EV76C570 global-shutter CMOS, but the 29.2 mm2 active area is an estimate for a 1600x900 ROI with the same pitch; the item's 'active area 29.2 mm2' is the paper's computed value, so the value itself matches. However the source gives native resolution 1600x1200, and the active area is computed from the 1600x900 ROI, so attributing it as the sensor's area is a mild mismatch; judged partially supported at most.",
+   "checked_page": 4
+  },
+  "A.setup.measurement:Confidence variance": {
+   "verdict": "supported",
+   "reason": "Page 7 Section 4.3 states confidence variance quantifies sensitivity of the detector's semantic belief to stochastic sensor defects and increase indicates growing instability.",
+   "checked_page": 7
+  },
+  "A.setup.measurement:Localization (IoU) variance": {
+   "verdict": "supported",
+   "reason": "Page 7 Section 4.3 states IoU variance measures how stable object localization remains under sensor aging and higher values indicate spatial inconsistency.",
+   "checked_page": 7
+  },
+  "A.setup.datasets:Oxford RobotCar Dataset": {
+   "verdict": "wrong_value",
+   "reason": "Page 4 gives the Bumblebee XB3 images as 1280 \u00d7 960 pixels, which matches; the dataset description is consistent with the source, but the quoted evidence on page 4 only supports the raw Bayer use, not the resolution in the item's details. Judged partially supported.",
+   "checked_page": 4
+  },
+  "A.setup.datasets:nuScenes dataset": {
+   "verdict": "supported",
+   "reason": "Page 4 states nuScenes is used to enable evaluation against ground-truth annotations; the quote matches verbatim.",
+   "checked_page": 4
+  },
+  "A.setup.software:YOLO": {
+   "verdict": "partially_supported",
+   "reason": "Page 6 lists YOLO among detectors, but the paper elsewhere uses YOLOv8 (page 8) and the item does not specify the version; the quote is accurate for the detector list.",
+   "checked_page": 6
+  },
+  "A.setup.software:FCOS": {
+   "verdict": "supported",
+   "reason": "Page 6 lists FCOS among the pretrained detectors representing anchor-free architectures.",
+   "checked_page": 6
+  },
+  "A.setup.software:Faster R-CNN": {
+   "verdict": "supported",
+   "reason": "Page 6 lists Faster R-CNN among the pretrained detectors.",
+   "checked_page": 6
+  },
+  "A.setup.software:DETR": {
+   "verdict": "supported",
+   "reason": "Page 6 lists DETR among the pretrained detectors representing transformer-based architectures.",
+   "checked_page": 6
+  },
+  "B.terms:Sensor aging": {
+   "verdict": "overgeneralized",
+   "reason": "Source p.1 says camera imaging systems inevitably undergo aging and degradation can occur in optical and electrical components; the quote is verbatim, but the item is a term definition drawn from an intro statement, and the paper itself narrows its focus to cumulative hot-pixel formation at sensor level. Quote is accurate; scope framing is broader than the paper's operational definition (defined in Section 3 as cumulative hot-pixel accumulation).",
+   "checked_page": 1
+  },
+  "B.terms:Dark current": {
+   "verdict": "supported",
+   "reason": "Verbatim quote on p.1 Introduction: dark current, dark pixels and fixed-pattern noise are permanent effects that create unwanted signal with no light present.",
+   "checked_page": 1
+  },
+  "B.terms:Confidence variance": {
+   "verdict": "supported",
+   "reason": "p.7 Section 4.3 states confidence variance quantifies sensitivity of detector's semantic belief to stochastic sensor defects; quote verbatim.",
+   "checked_page": 7
+  },
+  "B.terms:Localization (IoU) variance": {
+   "verdict": "supported",
+   "reason": "p.7 Section 4.3: 'This metric measures how stable object localization remains under sensor aging.' Verbatim.",
+   "checked_page": 7
+  },
+  "B.terms:Defect-pixel correction (DPC)": {
+   "verdict": "partially_supported",
+   "reason": "p.4 Section 3.2 quote is verbatim and describes static and dynamic DPC, but the 'scope' field 'image signal processing' is an added label; the source describes DPC as part of ISP pipelines, so this is acceptable but the definition is only partial (omits that DPC is a mitigation stage).",
+   "checked_page": 4
+  },
+  "B.symbols:D": {
+   "verdict": "supported",
+   "reason": "p.3 Section 3.1 defines D as hot-pixel defect density in defects\u00b7mm^-2\u00b7year^-1; matches.",
+   "checked_page": 3
+  },
+  "B.symbols:t": {
+   "verdict": "supported",
+   "reason": "p.3 Section 3.1: t is the operational time in years.",
+   "checked_page": 3
+  },
+  "B.symbols:S": {
+   "verdict": "supported",
+   "reason": "p.3 Section 3.1: S denotes the pixel pitch in micrometers.",
+   "checked_page": 3
+  },
+  "B.symbols:K": {
+   "verdict": "supported",
+   "reason": "p.4 Section 3.1: K is effective image-level footprint per hot-pixel defect after ISP, in RGB pixels per defect; unit 'pixels per defect' matches.",
+   "checked_page": 4
+  },
+  "C.procedures:Monte Carlo Evaluation of Sensor Aging Effects on Perception": {
+   "verdict": "partially_supported",
+   "reason": "Procedure 1 exists on p.6 with the stated name and steps 1-5 match the source quotes, but the extracted purpose is a paraphrase and the procedure is in the source as a 16-line loop with aggregation, which the 5-step extraction omits (steps 6-16 and aggregation are missing, and the step list is truncated).",
+   "checked_page": 6
+  },
+  "C.parameters:CCD defect density (D_CCD)": {
+   "verdict": "supported",
+   "reason": "Eq. (2) on p.3 gives D_CCD = 10^-1.849 \u00b7 S^-2.25 \u00b7 ISO^0.687 in defects\u00b7mm^-2\u00b7year^-1, matching the item.",
+   "checked_page": 3
+  },
+  "C.parameters:CMOS defect density (D_CMOS)": {
+   "verdict": "supported",
+   "reason": "Eq. (3) on p.3 gives D_CMOS = 10^-1.16 \u00b7 S^-3.03 \u00b7 ISO^0.506, matching the item.",
+   "checked_page": 3
+  },
+  "C.parameters:Oxford RobotCar CCD defect density": {
+   "verdict": "supported",
+   "reason": "p.4 states D_CCD = 0.02 defects\u00b7mm^-2\u00b7year^-1 for the CCD experiments.",
+   "checked_page": 4
+  },
+  "C.parameters:nuScenes CMOS defect density": {
+   "verdict": "supported",
+   "reason": "p.5 states D_CMOS = 0.02 defects\u00b7mm^-2\u00b7year^-1 for consistency with CCD experiments.",
+   "checked_page": 5
+  },
+  "C.parameters:IoU threshold (raw data)": {
+   "verdict": "supported",
+   "reason": "p.6 states relaxed matching threshold \u03c4IoU = 0.3 for experiments without ground-truth annotations.",
+   "checked_page": 6
+  },
+  "C.parameters:IoU threshold (nuScenes)": {
+   "verdict": "supported",
+   "reason": "p.6 states standard threshold \u03c4IoU = 0.5 for nuScenes, consistent with COCO.",
+   "checked_page": 6
+  },
+  "C.normative_requirements:#65d1fc3b": {
+   "verdict": "supported",
+   "reason": "p.2 states the regulation requires continuous self-checks of system failures and sensing-system detection range. Quote is verbatim.",
+   "checked_page": 2
+  },
+  "C.normative_requirements:#93b6c90b": {
+   "verdict": "supported",
+   "reason": "p.2 states the manufacturer must provide evidence that wear and aging do not reduce sensing-system performance below minimum required values over lifetime; quote verbatim.",
+   "checked_page": 2
+  },
+  "C.acceptance_criteria:#b2b8b66a": {
+   "verdict": "supported",
+   "reason": "p.2 states cameras remained above the SFR@60 \u22650.5 acceptance threshold; the threshold is attributed in the source to the Pandey et al. study context, which the item's condition text reflects.",
+   "checked_page": 2
+  },
+  "D.results:#f86b25e7": {
+   "verdict": "wrong_locator",
+   "reason": "Table 1 at PDF p.8 does list YOLOv8 mAP0.50:0.95 = 0.239 at t=0, but the table is baseline for nuScenes and the cell quote is a row of values; the value itself matches. Recorded as supported on value; however the quote is the table row, consistent with Table 1 on p.8.",
+   "checked_page": 8
+  },
+  "D.results:#d80e6712": {
+   "verdict": "supported",
+   "reason": "Table 1 on PDF p.8 lists FCOS mAP0.50:0.95 = 0.265 at t=0 with recall 0.377 and precision 0.496.",
+   "checked_page": 8
+  },
+  "D.results:#c6128844": {
+   "verdict": "supported",
+   "reason": "Table 1 on PDF p.8 lists Faster R-CNN mAP 0.306 at t=0.",
+   "checked_page": 8
+  },
+  "D.results:#d69cd622": {
+   "verdict": "supported",
+   "reason": "Table 1 on PDF p.8 lists DETR mAP 0.315 at t=0.",
+   "checked_page": 8
+  },
+  "D.results:#f265b1ad": {
+   "verdict": "partially_supported",
+   "reason": "Abstract states ~6x-7x confidence variance growth between 5 and 20 years, but Section 5.2 (p.9) gives 5x-10x for localization variance per detector and Fig. 4(d) gives 3x-11.3x range; the 6-7x figure applies to the aggregated nuScenes confidence variance, so the item is accurate to the abstract but the stated scope is ambiguous and the source's own growth ranges differ.",
+   "checked_page": 1
+  },
+  "D.comparisons:#dd3ee8a1": {
+   "verdict": "supported",
+   "reason": "Section 5.3 on PDF p.9 states hot-pixel variance is approximately two orders of magnitude larger than the Gaussian-noise baseline across all ages.",
+   "checked_page": 9
+  },
+  "E.assumptions:#92ca2f68": {
+   "verdict": "supported",
+   "reason": "Source p.3 states the formulation assumes linear superposition at the image level under sparse-defect conditions; quote matches.",
+   "checked_page": 3
+  },
+  "E.assumptions:#5197e780": {
+   "verdict": "supported",
+   "reason": "Source p.3 states that once a hot pixel appears it is assumed to be permanent over the operational lifetime; quote matches.",
+   "checked_page": 3
+  },
+  "E.invariances:#4c67a4d0": {
+   "verdict": "supported",
+   "reason": "Abstract states mean detection accuracy remains largely unchanged in early stages of degradation; quote matches.",
+   "checked_page": 1
+  },
+  "E.invariances:#4efda85a": {
+   "verdict": "supported",
+   "reason": "Abstract states mean recall at a common confidence threshold remains stable within \u00b11%; quote matches.",
+   "checked_page": 1
+  },
+  "E.limitations:#9e8429a2": {
+   "verdict": "supported",
+   "reason": "Section 3.1 on p.4 states that at higher densities footprint overlap and nonlinear ISP effects would invalidate the linear approximation; quote is verbatim.",
+   "checked_page": 4
+  },
+  "E.limitations:#6c09ddaa": {
+   "verdict": "supported",
+   "reason": "Section 6 on p.11 states DPC does not remove the broader sensor-aging problem, with residual, clustered, row/column and correction artifacts that may still accumulate; quote is verbatim.",
+   "checked_page": 11
+  },
+  "E.claims:C-002": {
+   "verdict": "missing_condition",
+   "reason": "Abstract claim is qualified by the paper's own statement that the study is a simulation-based proof-of-concept under simulated sensor degradation; the item omits this condition. The evidence_strength 'single_dataset' is also inconsistent with the paper using two datasets (Oxford RobotCar and nuScenes).",
+   "checked_page": 1
+  }
+ },
+ "audited": 44,
+ "missing": [],
+ "unknown_keys": [],
+ "errors": [],
+ "cost_usd": 0.008381109999999999,
+ "dr_name": "dr.repaired.json"
+}
