@@ -422,3 +422,162 @@ def test_the_application_vocabulary_declares_session_alerts_and_statuses() -> No
     )
     for stage in stages.split():
         assert declared[f"finding.session.statuses.{stage}"] == "string"
+
+
+# --- what accompanies a question (ADR 0010) ---------------------------------------------------------
+
+GRAMS = "finding.weigh_dough.grams"
+CRUST_VAR = "finding.probe_oven.crust"
+SHOW = [{"var": GRAMS, "label": "Weight of the loaf (g)"}, {"var": CRUST_VAR, "label": "Crust"}]
+
+
+def test_a_question_comes_with_the_values_the_knowledge_asks_to_show() -> None:
+    out = _run({CRUST_VAR: "BURNT", GRAMS: 812.5}, _point(show=SHOW))
+    assert out["decisions"][0]["context"] == [
+        {"var": GRAMS, "label": "Weight of the loaf (g)", "value": 812.5},
+        {"var": CRUST_VAR, "label": "Crust", "value": "BURNT"},
+    ]
+
+
+def test_a_value_that_was_not_measured_is_left_out_and_does_not_hold_up_the_question() -> None:
+    out = _run({CRUST_VAR: "BURNT"}, _point(show=SHOW))
+    assert out["verdict"] == "ask"
+    assert out["observe"] == []
+    assert [c["var"] for c in out["decisions"][0]["context"]] == [CRUST_VAR]
+
+
+def test_what_is_shown_is_not_part_of_the_evidence() -> None:
+    out = _run({CRUST_VAR: "BURNT", GRAMS: 812.5}, _point(show=SHOW))
+    assert out["decisions"][0]["evidence"] == {CRUST_VAR: "BURNT"}
+
+
+def test_a_point_without_show_has_an_empty_context() -> None:
+    assert _run({CRUST_VAR: "BURNT"})["decisions"][0]["context"] == []
+
+
+def test_knowledge_that_hides_its_evidence_shows_nothing() -> None:
+    point = DecisionPoint(
+        entity_id="DIA-999001", label="Burnt crust", spec=_spec(show=SHOW), reveal_evidence=False
+    )
+    out = _run({CRUST_VAR: "BURNT", GRAMS: 812.5}, point)
+    assert out["decisions"][0]["context"] == []
+    assert out["decisions"][0]["evidence"] == {}
+
+
+@pytest.mark.parametrize(
+    ("show", "code"),
+    [
+        ("weight", "invalid_show"),
+        ([{"var": GRAMS}], "invalid_show"),
+        ([{"label": "Weight"}], "invalid_show"),
+        ([{"var": "finding.weigh_dough.litres", "label": "Volume"}], "unknown_variable"),
+    ],
+)
+def test_invalid_show_is_reported(show: Any, code: str) -> None:
+    assert code in {i.code for i in validate_deliberation(_spec(show=show), VOCAB)}
+
+
+# --- option arguments taken from a fact (ADR 0010) --------------------------------------------------
+
+_FROM_FACT = [
+    {"id": "scrape", "label": "Cut it down", "actor": "agent", "arguments": {"grams": {"fact": GRAMS}}},
+    {"id": "as_is", "label": "Serve as is", "actor": "agent"},
+]
+
+
+def test_an_option_argument_can_be_the_value_of_a_fact() -> None:
+    out = _run(
+        {CRUST_VAR: "BURNT", GRAMS: 640.0},
+        _point(options=_FROM_FACT),
+        resolutions={"DIA-999001": "scrape"},
+    )
+    assert out["verdict"] == "proceed"
+    assert out["arguments"] == {"grams": 640.0}
+
+
+def test_an_argument_whose_fact_is_missing_never_proceeds() -> None:
+    out = _run({CRUST_VAR: "BURNT"}, _point(options=_FROM_FACT), resolutions={"DIA-999001": "scrape"})
+    assert out["verdict"] == "error"
+    assert out["arguments"] == {}
+    assert GRAMS in out["errors"][0]
+
+
+def test_the_missing_fact_of_an_option_that_was_not_chosen_is_irrelevant() -> None:
+    out = _run({CRUST_VAR: "BURNT"}, _point(options=_FROM_FACT), resolutions={"DIA-999001": "as_is"})
+    assert out["verdict"] == "proceed"
+
+
+def test_the_question_does_not_leak_option_arguments() -> None:
+    out = _run({CRUST_VAR: "BURNT", GRAMS: 640.0}, _point(options=_FROM_FACT))
+    assert all(set(o) == {"id", "label", "actor"} for o in out["decisions"][0]["options"])
+
+
+def test_an_argument_naming_an_unknown_fact_is_not_publishable() -> None:
+    arguments = {"g": {"fact": "finding.nope.x"}}
+    options = [{"id": "scrape", "label": "x", "actor": "agent", "arguments": arguments}]
+    assert "unknown_variable" in {i.code for i in validate_deliberation(_spec(options=options), VOCAB)}
+
+
+# --- points about the call that is about to run (ADR 0010) ------------------------------------------
+
+REQUEST_VOCAB = StateVocabulary(
+    [
+        StateVar("finding.request.serve.salted", ValueType.BOOL),
+        StateVar("finding.probe_oven.crust", ValueType.STRING),
+    ]
+)
+SALTED = {"op": "eq", "var": "finding.request.serve.salted", "value": True}
+
+
+def test_a_point_about_the_call_stays_quiet_if_the_application_does_not_describe_it() -> None:
+    out = deliberate((_point(when=SALTED),), action="serve", facts={}, vocab=REQUEST_VOCAB)
+    assert out["verdict"] == "proceed"
+    assert out["observe"] == []
+
+
+def test_a_point_about_the_call_activates_once_it_is_described() -> None:
+    facts = {"finding.request.serve.salted": True}
+    out = deliberate((_point(when=SALTED),), action="serve", facts=facts, vocab=REQUEST_VOCAB)
+    assert out["verdict"] == "ask"
+
+
+def test_an_observable_fact_is_still_asked_for_once_the_call_is_described() -> None:
+    when = {"op": "and", "args": [SALTED, BURNT]}
+    facts = {"finding.request.serve.salted": True}
+    out = deliberate((_point(when=when),), action="serve", facts=facts, vocab=REQUEST_VOCAB)
+    assert out["verdict"] == "observe"
+    assert out["observe"] == ["probe_oven"]
+
+
+def test_the_export_decision_point_of_the_calibration_app() -> None:
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1] / "knowledge"
+    doc = yaml.safe_load((root / "deliberation" / "DIA-900002.yaml").read_text(encoding="utf-8"))
+    declared = yaml.safe_load(
+        (root / "vocabularies" / "camera_calibration.findings.yaml").read_text(encoding="utf-8")
+    )["variables"]
+    vocab = StateVocabulary([StateVar(v["var_name"], ValueType(v["value_type"])) for v in declared])
+    point = DecisionPoint(entity_id=doc["id"], label=doc["label"], spec=doc["deliberation"])
+    assert not validate_deliberation(point.spec, vocab)
+
+    action = "export_stage_09_profile"
+    p = f"finding.request.{action}."
+    facts = {
+        p + "format": "DCP",
+        p + "model_name": "rpcc2",
+        p + "requires_approximation": True,
+        p + "exact_model_available": True,
+        p + "exact_model": "linear_ccm",
+    }
+    asked = deliberate((point,), action=action, facts=facts, vocab=vocab)
+    assert asked["verdict"] == "ask"
+
+    exact = deliberate((point,), action=action, facts=facts, vocab=vocab, resolutions={doc["id"]: "exact"})
+    assert exact["arguments"] == {"model_name": "linear_ccm", "include_huesatmap": False}
+
+    for quiet in ({"requires_approximation": False}, {"exact_model_available": False}):
+        other = {**facts, **{p + k: v for k, v in quiet.items()}}
+        assert deliberate((point,), action=action, facts=other, vocab=vocab)["verdict"] == "proceed"
