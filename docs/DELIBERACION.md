@@ -226,6 +226,7 @@ Todo está en `camera-calibrations/src/camera_calibration/mcp/deliberation.py`.
 3. **Pregunta** a Metron antes de ejecutar, enviando los hechos pendientes y, leídos en ese momento, los avisos de la sesión (`finding.session.warnings`) y el estado de cada etapa (`finding.session.statuses.<etapa>`).
 4. **Ejecuta, pausa o para** según el veredicto. Si el agente pide expresamente un valor distinto del que fija una decisión ya tomada, no lo sustituye: devuelve `DECISION_CONFLICT` para que se confirme si el usuario ha cambiado de opinión. Repetir tal cual la llamada que quedó en pausa no es un conflicto.
 5. **Olvida** hechos, resoluciones y delegación cuando cambia la captura, la cargue el agente o el usuario desde la interfaz. La identifica por `CalibrationSession.case_id`.
+6. **Descarta lo que deja de ser cierto** dentro de la misma captura. Si se recoloca la carta, se cambia la referencia o se remuestrea, desde el agente o desde la interfaz, los hechos derivados de eso se olvidan junto con las respuestas que se apoyaban en ellos, y Metron vuelve a pedir la medición. De qué depende el resultado de cada herramienta lo declara la sesión de la app (`CalibrationSession.inputs_token`).
 
 Añade dos herramientas MCP:
 
