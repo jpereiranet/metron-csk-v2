@@ -2,7 +2,7 @@
 
 Documento de referencia del mecanismo de **puntos de decisión**. Explica qué problema resuelve, cómo funciona, cómo se añade conocimiento nuevo y cómo se opera.
 
-- Decisión de arquitectura: [ADR 0008](adr/0008-decision-points-and-deliberation.md)
+- Decisiones de arquitectura: [ADR 0008](adr/0008-decision-points-and-deliberation.md) y [ADR 0009](adr/0009-alerts-as-facts-and-contains-operator.md)
 - Vista desde la aplicación: `camera-calibrations/docs/Playbooks/11_deliberacion.md`
 - Última revisión: 2026-12-16
 
@@ -51,7 +51,7 @@ Ni la aplicación ni el motor de Metron saben qué es la uniformidad. Lo sabe un
 
 | Concepto | Qué es | Ejemplo |
 |---|---|---|
-| **Hecho** (*finding*) | Un valor escalar que la aplicación ha obtenido al ejecutar una herramienta. Se llama `finding.<herramienta>.<ruta>` | `finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status = "LIKELY_NONUNIFORMITY"` |
+| **Hecho** (*finding*) | Un valor escalar o una lista de mensajes que la aplicación ha obtenido al ejecutar una herramienta. Se llama `finding.<herramienta>.<ruta>`. Los avisos y los estados de etapa de la sesión se llaman `finding.session.*` | `finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status = "LIKELY_NONUNIFORMITY"` |
 | **Vocabulario de hallazgos** | La lista cerrada de nombres de hecho que Metron acepta. Se **genera** a partir de resultados reales, no se escribe a mano | `knowledge/vocabularies/camera_calibration.findings.yaml` |
 | **Acción** | El nombre de la herramienta que la aplicación está a punto de ejecutar | `prepare_stage_05_06_dataset` |
 | **Punto de decisión** | Conocimiento: *antes de tal acción, si se cumple tal condición, existen tales opciones*. Es un bloque `deliberation` dentro de una entidad `diagnostic` | `DIA-000003` |
@@ -208,7 +208,7 @@ Veredictos. Si concurren varios, gana el que aparece más arriba:
 |---|---|---|
 | `error` | Una condición no se pudo evaluar, o dos opciones elegidas piden valores distintos para el mismo argumento | No ejecuta. Devuelve `DELIBERATION_ERROR` |
 | `stop` | Se eligió una opción que solo puede llevar a cabo el usuario | No ejecuta. Devuelve `DECISION_STOP` |
-| `observe` | Falta un hecho para evaluar algún punto; `observe` lista las herramientas que lo producen | Ejecuta las que tenga declaradas como observación y vuelve a preguntar. Si no puede, continúa |
+| `observe` | Falta un hecho para evaluar algún punto; `observe` lista las herramientas que lo producen | Ejecuta las que tenga declaradas como observación y vuelve a preguntar. Si no puede: plantea las `decisions` que vengan en la misma respuesta y, si no hay ninguna, continúa avisando de lo que no se ha podido comprobar |
 | `ask` | Hay al menos un punto sin resolver con `decider: user` | No ejecuta. Devuelve `DECISION_REQUIRED` |
 | `choose` | Hay puntos sin resolver, todos con `decider: agent` | No ejecuta. Devuelve `DECISION_REQUIRED` indicando que elija el agente e informe |
 | `proceed` | Nada se opone | Ejecuta, con `arguments` añadidos a la llamada |
@@ -222,10 +222,10 @@ Si el punto de decisión tiene exposición `eval_only`, `evidence` va vacío.
 Todo está en `camera-calibrations/src/camera_calibration/mcp/deliberation.py`.
 
 1. **Envuelve** cada método del controlador que corresponde a una herramienta MCP de escritura. Como la calibración automática llama internamente a esos mismos métodos, queda cubierta sin tratarla aparte.
-2. **Aplana** el `data` de cada resultado en hechos: `{"a": {"b": 3}}` devuelto por la herramienta `t` se convierte en `finding.t.a.b = 3`. Solo escalares; las listas se ignoran.
-3. **Pregunta** a Metron antes de ejecutar, enviando los hechos pendientes.
-4. **Ejecuta, pausa o para** según el veredicto.
-5. **Olvida** hechos, resoluciones y delegación cuando se carga otra captura (`load_stage_01_image`).
+2. **Aplana** el `data` de cada resultado en hechos: `{"a": {"b": 3}}` devuelto por la herramienta `t` se convierte en `finding.t.a.b = 3`. Escalares y listas de cadenas; las demás listas se ignoran.
+3. **Pregunta** a Metron antes de ejecutar, enviando los hechos pendientes y, leídos en ese momento, los avisos de la sesión (`finding.session.warnings`) y el estado de cada etapa (`finding.session.statuses.<etapa>`).
+4. **Ejecuta, pausa o para** según el veredicto. Si el agente pide expresamente un valor distinto del que fija una decisión ya tomada, no lo sustituye: devuelve `DECISION_CONFLICT` para que se confirme si el usuario ha cambiado de opinión. Repetir tal cual la llamada que quedó en pausa no es un conflicto.
+5. **Olvida** hechos, resoluciones y delegación cuando cambia la captura, la cargue el agente o el usuario desde la interfaz. La identifica por `CalibrationSession.case_id`.
 
 Añade dos herramientas MCP:
 
@@ -234,7 +234,7 @@ Añade dos herramientas MCP:
 
 La **única** declaración específica que hace la aplicación es la etiqueta `observation` en el registro de una herramienta. Significa: *es seguro ejecutar esta herramienta sin preguntar a nadie para obtener un dato que falta*.
 
-Si no hay sesión en Metron, el token ha caducado o el servidor no responde, **la aplicación funciona igual que sin este mecanismo** y añade un aviso a `guardrail_notes` para que el agente lo diga.
+Si no hay sesión en Metron, el token ha caducado o el servidor no responde, **la aplicación funciona igual que sin este mecanismo** y añade un aviso a `guardrail_notes` para que el agente lo diga. Un fallo no desactiva el mecanismo: si el servidor no responde se reintenta pasados 15 segundos, y si ha perdido la sesión (por ejemplo, al reiniciarse) se abre otra y se le reenvía todo lo medido.
 
 ## 8. Quién decide: usuario, agente y autonomía
 
@@ -361,7 +361,10 @@ Operadores habituales en `when`:
 {op: between, var: x, min: 1, max: 3}
 {op: and, args: [ {...}, {...} ]}       # también or
 {op: not, arg: {...}}
+{op: contains, var: finding.session.warnings, value: "clipped"}   # algún aviso contiene el texto
 ```
+
+Para reaccionar a un **aviso** de la aplicación se usa `contains` sobre una variable de tipo lista. No distingue mayúsculas y basta con un fragmento del mensaje. Si el aviso tiene un código estable, condicionar sobre el código: la redacción puede cambiar.
 
 ### Paso 5. Criterios para escribirlo bien
 
@@ -460,8 +463,9 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 |---|---|---|
 | Ejecuta todo sin parar y el resultado dice *"sin los puntos de decisión de Metron (no hay sesión…)"* | No hay login en la app | Iniciar sesión en Autenticación Knowledge DB |
 | Igual, con *"la sesión de Metron ha caducado"* | Token caducado | Volver a iniciar sesión |
-| Igual, con *"el servidor no ha podido deliberar"* | Servidor caído, o sin desplegar la versión con `csk_deliberate` | Comprobar `/health`. El aviso se recuerda hasta que se cargue otra captura |
+| Igual, con *"el servidor no ha podido deliberar"* | Servidor caído, o sin desplegar la versión con `csk_deliberate` | Comprobar `/health`. Se reintenta solo en cuanto responde (con una espera de 15 segundos tras un fallo de conexión) |
 | Ejecuta sin parar y sin ningún aviso | Ningún punto se activó, **o el agente resolvió la decisión él mismo** | Mirar en el registro del agente si hubo `DECISION_REQUIRED` seguido de `csk_resolve_decision`. Ver sección 8 |
+| El agente recibe `DECISION_CONFLICT` | Ha pedido un valor distinto del que se decidió antes para esta captura | Si el usuario ha cambiado de opinión, resolver de nuevo con la otra opción; si no, repetir sin ese argumento |
 | Un punto nuevo nunca se activa | El hecho no está en el vocabulario, el valor no coincide, o la acción de `before` no se ejecuta en ese flujo | Comprobar el nombre exacto de la variable y que la release publicada lo incluye |
 | Publiqué y no se nota | El servidor no se ha reiniciado | Reiniciar en Coolify y mirar `release_id` en `/health` |
 | `ImmutabilityError` al publicar | Se editó un YAML ya publicado sin subir su `version` | Subir `version` |
@@ -485,7 +489,7 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 | Las decisiones tomadas no alimentan el conocimiento | Minar de las trazas la terna situación–decisión–resultado y proponer puntos de decisión para revisión humana |
 | Los puntos publicados no están ligados a claims de la literatura | Añadir `grounds` con referencias `CLM`, como en las reglas, antes de promover a `production` |
 | `question` y `label` solo existen en inglés | Incorporarlos al sistema de traducciones |
-| Una condición `unknown` que no se puede observar no bloquea | Añadir una política `on_unknown` por punto, como en las reglas |
+| Una condición `unknown` que no se puede observar no bloquea (se avisa en `guardrail_notes`) | Añadir una política `on_unknown` por punto, como en las reglas |
 | La confirmación del usuario no está garantizada | Decisión consciente, ver sección 8 |
 
 ## 15. Mapa de archivos

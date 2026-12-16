@@ -477,7 +477,7 @@ Los predicados no son cadenas. Se almacenan como árbol validado contra un esque
 ]}
 ```
 
-- **Operadores cerrados:** `and, or, not, eq, ne, lt, le, gt, ge, in, between, exists, exists_distinct, count, all, any, implies`.
+- **Operadores cerrados:** `and, or, not, eq, ne, lt, le, gt, ge, in, between, exists, exists_distinct, contains, count, all, any, implies` (`contains`: ADR 0009).
 - **Resultado:** `true | false | unknown | error`, con lógica de Kleene para los tres primeros. `error` indica predicado mal formado o tipo incompatible, y nunca se degrada a `unknown`.
 - **Política por uso.** Cada regla declara `on_unknown`. Para `safety` y `compliance` solo se permite `block` o `ask`. Lo impone un `CHECK` en la tabla.
 - **Validación en publicación.** Toda variable debe existir en `state_vars` con tipo compatible, todo valor de enum debe pertenecer a su dominio y toda comparación debe respetar unidades.
