@@ -1,0 +1,280 @@
+{
+  "entity_id": "MTH-900002",
+  "kind": "method",
+  "slug": "mined_calibration_900002",
+  "version": "1.0.0",
+  "canonical_lang": "en",
+  "status": "draft",
+  "visibility": "licensed",
+  "exposure": "full",
+  "app_ids": [
+    "camera_calibration"
+  ],
+  "product_modules": [
+    "core_science",
+    "pro_calibration"
+  ],
+  "domains": [
+    "colorimetry",
+    "device_characterization"
+  ],
+  "label": "Mined calibration method 900002",
+  "summary": "Candidate method mined from 133 trace events (10 steps).",
+  "body": {
+    "goal_entity": "GOL-000001",
+    "applicability": {
+      "op": "eq",
+      "var": "workflow_mode",
+      "value": "RAW_TO_DCP"
+    },
+    "exclusions": [],
+    "origin": "mined",
+    "min_autonomy": "reversible",
+    "steps": [
+      {
+        "step_id": "m_01_load_stage_01_image",
+        "step_kind": "capability",
+        "intent": "Execute load_stage_01_image",
+        "capability_any_of": [
+          "CAP-000018"
+        ],
+        "effects": [
+          {
+            "var": "raw_loaded",
+            "set": true
+          },
+          {
+            "var": "workflow_mode",
+            "set": "RAW_TO_DCP"
+          }
+        ]
+      },
+      {
+        "step_id": "m_02_detect_stage_02_target",
+        "step_kind": "capability",
+        "intent": "Execute detect_stage_02_target",
+        "capability_any_of": [
+          "CAP-000006"
+        ],
+        "effects": [
+          {
+            "var": "target_detected",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "raw_loaded",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_03_confirm_stage_02_target",
+        "step_kind": "capability",
+        "intent": "Execute confirm_stage_02_target",
+        "capability_any_of": [
+          "CAP-000005"
+        ],
+        "effects": [
+          {
+            "var": "target_geometry_confirmed",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "target_detected",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_04_load_stage_03_cgats",
+        "step_kind": "capability",
+        "intent": "Execute load_stage_03_cgats",
+        "capability_any_of": [
+          "CAP-000019"
+        ],
+        "effects": [
+          {
+            "var": "reference_loaded",
+            "set": true
+          }
+        ]
+      },
+      {
+        "step_id": "m_05_run_stage_04_sampling",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_04_sampling",
+        "capability_any_of": [
+          "CAP-000027"
+        ],
+        "effects": [
+          {
+            "var": "measurements_sampled",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "var": "target_geometry_confirmed",
+              "value": true
+            },
+            {
+              "op": "eq",
+              "var": "reference_loaded",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "step_id": "m_06_run_stage_05_uniformity",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_05_uniformity",
+        "capability_any_of": [
+          "CAP-000028"
+        ],
+        "effects": [
+          {
+            "var": "uniformity_checked",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "measurements_sampled",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_07_prepare_stage_05_06_dataset",
+        "step_kind": "capability",
+        "intent": "Execute prepare_stage_05_06_dataset",
+        "capability_any_of": [
+          "CAP-000023"
+        ],
+        "effects": [
+          {
+            "var": "prepared_dataset_available",
+            "set": true
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "measurements_sampled",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_08_fit_and_compare_stage_07_models",
+        "step_kind": "capability",
+        "intent": "Execute fit_and_compare_stage_07_models",
+        "capability_any_of": [
+          "CAP-000009"
+        ],
+        "effects": [
+          {
+            "var": "fitted_model_count",
+            "set": 1
+          }
+        ],
+        "guard": {
+          "op": "eq",
+          "var": "prepared_dataset_available",
+          "value": true
+        }
+      },
+      {
+        "step_id": "m_09_run_stage_08_validation",
+        "step_kind": "capability",
+        "intent": "Execute run_stage_08_validation",
+        "capability_any_of": [
+          "CAP-000029"
+        ],
+        "effects": [],
+        "guard": {
+          "op": "ge",
+          "var": "fitted_model_count",
+          "value": 1
+        }
+      },
+      {
+        "step_id": "m_10_generate_calibration_manifest",
+        "step_kind": "capability",
+        "intent": "Execute generate_calibration_manifest",
+        "capability_any_of": [
+          "CAP-000010"
+        ],
+        "effects": [],
+        "guard": {
+          "op": "ge",
+          "var": "fitted_model_count",
+          "value": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "src_step": "m_01_load_stage_01_image",
+        "dst_step": "m_02_detect_stage_02_target",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_02_detect_stage_02_target",
+        "dst_step": "m_03_confirm_stage_02_target",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_03_confirm_stage_02_target",
+        "dst_step": "m_04_load_stage_03_cgats",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_04_load_stage_03_cgats",
+        "dst_step": "m_05_run_stage_04_sampling",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_05_run_stage_04_sampling",
+        "dst_step": "m_06_run_stage_05_uniformity",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_06_run_stage_05_uniformity",
+        "dst_step": "m_07_prepare_stage_05_06_dataset",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_07_prepare_stage_05_06_dataset",
+        "dst_step": "m_08_fit_and_compare_stage_07_models",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_08_fit_and_compare_stage_07_models",
+        "dst_step": "m_09_run_stage_08_validation",
+        "condition": null,
+        "edge_kind": "seq"
+      },
+      {
+        "src_step": "m_09_run_stage_08_validation",
+        "dst_step": "m_10_generate_calibration_manifest",
+        "condition": null,
+        "edge_kind": "seq"
+      }
+    ]
+  },
+  "review": {
+    "verification_level": "pending_visual_check"
+  },
+  "ip_clearance": "proprietary_formalization"
+}

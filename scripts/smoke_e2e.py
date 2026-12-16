@@ -84,8 +84,8 @@ if docs:
     out["document_sections"] = len(call("csk_get", entity_id=docs[0])["document"]["sections"])
 pb = call("csk_lookup", query="uniformidad iluminacion carta", kind="passage", limit=5)
 out["playbooks"] = [p["document_id"] for p in pb.get("passages", []) if "playbooks" in p["document_id"]]
-out["mined_method"] = call("csk_get", entity_id="MTH-900001")["entity"]["label"]
-plan = call("csk_plan", target_id="MTH-900001")
+out["mined_method"] = call("csk_get", entity_id=os.environ["SMOKE_METHOD_ID"])["entity"]["label"]
+plan = call("csk_plan", target_id=os.environ["SMOKE_METHOD_ID"])
 out["plan_keys"] = sorted(plan)[:12]
 call("csk_close_session")
 print(json.dumps(out))
@@ -95,6 +95,11 @@ print(json.dumps(out))
 def check(ok: bool, label: str, detail: object = "") -> bool:
     print(f"  [{'ok' if ok else 'FAIL'}] {label}" + (f"  ({detail})" if detail != "" else ""), flush=True)
     return ok
+
+
+def _latest_mined_method() -> str:
+    mined = Path(__file__).resolve().parents[1] / "staging" / "mining"
+    return max(f.stem for f in mined.glob("MTH-*.json"))
 
 
 def main() -> int:
@@ -171,7 +176,7 @@ def main() -> int:
     try:
         res = subprocess.run(
             [args.app_python, "-c", _AGENT, f"http://127.0.0.1:{port}"],
-            env={**app_env, "SMOKE_PASSWORD": password},
+            env={**app_env, "SMOKE_PASSWORD": password, "SMOKE_METHOD_ID": _latest_mined_method()},
             capture_output=True,
             text=True,
             encoding="utf-8",

@@ -61,6 +61,8 @@ _APP_OPERATION_TO_TOOL: dict[str, str | None] = {
     "camera_calibration.validation.compare": "run_stage_08_validation",
     "camera_calibration.tone_curve.configure": "configure_stage_08b_tone_curve",
     "camera_calibration.profile.export": "export_stage_09_profile",
+    "camera_calibration.cal_manifest.export": "generate_calibration_manifest",
+    "camera_calibration.validation.model": "run_stage_08_validation",
     "camera_calibration.metadata.override": None,
     "camera_calibration.advisor.plan": None,
     "camera_calibration.decision.select_model": None,
@@ -103,6 +105,7 @@ _DEFAULT_TOOL_GUARDS: dict[str, dict[str, Any]] = {
     },
     "run_stage_08_validation": {"op": "ge", "var": "fitted_model_count", "value": 1},
     "export_stage_09_profile": {"op": "ge", "var": "fitted_model_count", "value": 1},
+    "generate_calibration_manifest": {"op": "ge", "var": "fitted_model_count", "value": 1},
 }
 
 
@@ -116,7 +119,7 @@ class TraceStepEvent:
     tool_name: str | None
     goal_id: str | None
     plan_id: str | None
-    outcome: str | None
+    outcome: Any
     state_before: dict[str, Any]
     state_after: dict[str, Any]
 
@@ -175,9 +178,22 @@ def _resolve_tool(ev: TraceStepEvent) -> str | None:
         tail = ev.operation_id.split(".")[-1]
         if tail in _OP_TO_TOOL:
             return _OP_TO_TOOL[tail]
+    # An operation the application names but this mapping does not know is not guessed from its module:
+    # that is how a manifest export used to be mined as a DCP profile export.
+    if ev.operation_id and ev.operation_id.startswith("camera_calibration."):
+        return None
     if ev.module_id and ev.module_id in _OP_TO_TOOL:
         return _OP_TO_TOOL[ev.module_id]
     return None
+
+
+def _is_completed_step(ev: TraceStepEvent) -> bool:
+    """Only finished operations are steps; settings changes, artifacts and failures are not."""
+    if ev.event_type not in {"", "operation.completed"}:
+        return False
+    if isinstance(ev.outcome, Mapping):
+        return ev.outcome.get("execution_status") in {None, "completed"}
+    return True
 
 
 def infer_effects_from_state_diff(
@@ -213,7 +229,7 @@ def mine_candidate_method(
     seen_tools: list[str] = []
     produced_vars: set[str] = set()
     for ev in events:
-        if ev.event_type in {"session.started", "session.finished", "warning.raised"}:
+        if not _is_completed_step(ev):
             continue
         tool = _resolve_tool(ev)
         if tool is None or tool not in cap_by_tool:

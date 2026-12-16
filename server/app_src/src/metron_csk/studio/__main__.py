@@ -150,7 +150,9 @@ def cmd_mine(args: argparse.Namespace) -> int:
         tuple(s["step_id"] for s in json.loads(f.read_text(encoding="utf-8"))["body"]["steps"]): f.stem
         for f in MINING_DIR.glob("MTH-*.json")
     }
-    number = max([900000, *(int(n.split("-")[1]) for n in existing.values())])
+    # Retired methods keep their id: published ids are immutable and must not be reused.
+    used = [*MINING_DIR.glob("MTH-*.json"), *(MINING_DIR / "retired").glob("MTH-*.json")]
+    number = max([900000, *(int(f.stem.split("-")[1]) for f in used)])
     for trace in traces:
         method_id = f"MTH-{number + 1:06d}"
         method, verdict = mine_candidate_method(
