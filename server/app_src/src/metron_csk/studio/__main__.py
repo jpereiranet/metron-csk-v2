@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 
 from metron_csk.capabilities.manifest import ingest_manifest
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
+from metron_csk.deliberation_knowledge import add_deliberation_knowledge
 from metron_csk.distill.ingest import ClaimIdRegistry
 from metron_csk.distill.publishable import build_bundle
 from metron_csk.mining import mine_candidate_method
@@ -199,8 +200,12 @@ def cmd_publish(args: argparse.Namespace) -> int:
         bundle["entities"].append(method)
         n_methods += 1
 
+    deliberation = add_deliberation_knowledge(bundle, ROOT / "knowledge")
+
     print(
         f"release {args.release_id} -> channel staging\n"
+        f"  decisions:  {len(deliberation.decision_points)} decision points, "
+        f"{deliberation.variables} finding variables\n"
         f"  literature: {rep.documents} documents, {rep.claims} claims, "
         f"{rep.accepted_items}/{rep.total_items} items accepted, {len(rep.skipped)} sources skipped\n"
         f"  playbooks:  {n_docs} documents\n"

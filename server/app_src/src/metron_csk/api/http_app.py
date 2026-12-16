@@ -228,6 +228,14 @@ def create_http_app(
                     lang=payload.get("lang"),
                     limit=int(payload.get("limit", 5)),
                 )
+            if tool_name == "csk_deliberate":
+                return engine.deliberate(
+                    str(payload["session_id"]),
+                    str(payload["action"]),
+                    observations=payload.get("observations"),
+                    resolutions=payload.get("resolutions"),
+                    autonomous=payload.get("autonomous") is True,
+                )
             if tool_name == "csk_report":
                 return engine.report(
                     str(payload["session_id"]),

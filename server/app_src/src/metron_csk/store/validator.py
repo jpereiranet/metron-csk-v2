@@ -30,6 +30,7 @@ from metron_csk.logic import (
     validate_effect_against_vocabulary,
     validate_predicate_against_vocabulary,
 )
+from metron_csk.logic.deliberation import validate_deliberation
 
 DEFAULT_SCHEMAS_DIR = Path(__file__).resolve().parents[3] / "schemas"
 LIVE_PRODUCTION_STATUSES = frozenset({"reviewed", "published"})
@@ -317,6 +318,12 @@ def validate_release_bundle(
                             message=f"Capability '{eid}' references unknown metric '{mid}'",
                         )
                     )
+
+        elif kind == "diagnostic" and "deliberation" in body:
+            for d_err in validate_deliberation(
+                body["deliberation"], vocab, path=f"$.entities[{idx}].body.deliberation"
+            ):
+                issues.append(ReleaseIssue(path=d_err.path, code=d_err.code, message=d_err.message))
 
         elif kind == "rule":
             try:
