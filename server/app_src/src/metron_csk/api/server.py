@@ -18,6 +18,14 @@ def _default_repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
+def token_ttl_from_env() -> int:
+    """Bearer token lifetime in seconds, from ``METRON_CSK_TOKEN_TTL_SECONDS`` (default one hour)."""
+    raw = os.environ.get("METRON_CSK_TOKEN_TTL_SECONDS", "").strip() or "3600"
+    if not raw.isdecimal() or int(raw) <= 0:
+        raise RuntimeError("METRON_CSK_TOKEN_TTL_SECONDS must be a positive number of seconds")
+    return int(raw)
+
+
 def create_app_from_env() -> FastAPI:
     """Build the FastAPI app from environment variables / ``.env``."""
     load_dotenv()
@@ -54,6 +62,7 @@ def create_app_from_env() -> FastAPI:
         secret_keys=secret_keys,
         database_url=dsn or None,
         channel=channel,
+        token_ttl_seconds=token_ttl_from_env(),
     )
     max_req = int(os.environ.get("METRON_CSK_RATE_LIMIT", "120"))
     limiter = RateLimiter(max_requests=max_req, window_seconds=60.0)

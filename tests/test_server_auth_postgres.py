@@ -115,3 +115,39 @@ def test_login_without_client_id_uses_the_deployment_default() -> None:
     r = client.post("/v1/auth/login", json={"username": "desk", "password": "pw"})
     assert r.status_code == 200
     assert r.json()["client_id"] == "camera_calibration-mcp"
+
+
+def test_login_reports_when_the_token_expires() -> None:
+    """Without ``expires_in`` clients assume the token never expires and fail with 401 later."""
+    from fastapi.testclient import TestClient
+
+    from metron_csk.api.http_app import create_http_app
+
+    mgr = AuthManager(secret_key="k", token_ttl_seconds=43200)
+    mgr.register_local_account(user_subject="desk", password="pw", role="agent", client_id="cli")
+    client = TestClient(create_http_app(MagicMock(), mgr))
+    r = client.post("/v1/auth/login", json={"username": "desk", "password": "pw", "client_id": "cli"})
+    assert r.status_code == 200
+    assert r.json()["expires_in"] == 43200
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(None, 3600), ("", 3600), ("43200", 43200)])
+def test_token_ttl_comes_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch, raw: str | None, expected: int
+) -> None:
+    from metron_csk.api.server import token_ttl_from_env
+
+    if raw is None:
+        monkeypatch.delenv("METRON_CSK_TOKEN_TTL_SECONDS", raising=False)
+    else:
+        monkeypatch.setenv("METRON_CSK_TOKEN_TTL_SECONDS", raw)
+    assert token_ttl_from_env() == expected
+
+
+@pytest.mark.parametrize("raw", ["0", "-5", "12h"])
+def test_invalid_token_ttl_is_rejected(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    from metron_csk.api.server import token_ttl_from_env
+
+    monkeypatch.setenv("METRON_CSK_TOKEN_TTL_SECONDS", raw)
+    with pytest.raises(RuntimeError):
+        token_ttl_from_env()

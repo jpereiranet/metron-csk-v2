@@ -14,6 +14,7 @@ Self-contained Docker build directory for deploying the Metron CSK v2 HTTP API a
 - `DATABASE_URL`: PostgreSQL 17 DSN (`postgresql://...`)
 - `METRON_CSK_AUTH_SECRET`: HMAC-SHA256 signing secret (or `METRON_CSK_AUTH_SECRETS` comma-separated during key rotation)
 - `METRON_CSK_CHANNEL`: `production` (default) or `staging` (development content, see ADR 0006)
+- `METRON_CSK_TOKEN_TTL_SECONDS`: bearer token lifetime, returned at login as `expires_in` (default `3600`)
 - `METRON_CSK_RATE_LIMIT`: requests/minute per `client_id:user` (default `120`)
 
 ## Provisioning Users & Clients

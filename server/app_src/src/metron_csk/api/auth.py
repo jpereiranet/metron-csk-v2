@@ -115,6 +115,11 @@ class AuthManager:
         self._users = dict(users or {})
         self._clients = dict(clients or {})
 
+    @property
+    def token_ttl_seconds(self) -> int:
+        """Lifetime of newly issued tokens, reported to clients as ``expires_in``."""
+        return self._ttl
+
     def rotate_key(self, new_secret: str) -> None:
         """Promote ``new_secret`` to primary signing key while keeping previous keys valid."""
         self._keys.insert(0, new_secret.encode("utf-8"))

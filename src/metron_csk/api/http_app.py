@@ -108,6 +108,7 @@ def create_http_app(
         return {
             "access_token": token,
             "token_type": "bearer",
+            "expires_in": auth_manager.token_ttl_seconds,
             "user": ident.user_subject,
             "user_id": ident.user_id,
             "client_id": ident.client_id,
