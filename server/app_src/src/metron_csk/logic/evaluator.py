@@ -236,6 +236,9 @@ def _eval_node(
             bool(node.get("inclusive", True)),
         )
 
+    if op == "contains":
+        return _eval_contains(var_name, value, node["value"])
+
     if op == "count":
         return _eval_count(node, var_name, value, facts, vocab)
 
@@ -447,6 +450,26 @@ def _eval_between(
     return EvalNode(
         op="between",
         truth=TruthValue.TRUE if matched else TruthValue.FALSE,
+        var=var_name,
+        observed_value=value,
+    )
+
+
+def _eval_contains(var_name: str, value: Any, needle: str) -> EvalNode:
+    """TRUE if any message of a list of strings contains ``needle``, ignoring case (ADR 0009)."""
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        return EvalNode(
+            op="contains",
+            truth=TruthValue.ERROR,
+            var=var_name,
+            observed_value=value,
+            error_detail="Operator 'contains' requires a list of strings",
+        )
+    wanted = needle.casefold()
+    found = any(wanted in item.casefold() for item in value)
+    return EvalNode(
+        op="contains",
+        truth=TruthValue.TRUE if found else TruthValue.FALSE,
         var=var_name,
         observed_value=value,
     )
