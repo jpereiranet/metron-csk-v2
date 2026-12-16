@@ -15,8 +15,15 @@ class MigrationChecksumError(RuntimeError):
     """Raised when an already-applied migration file was modified on disk."""
 
 
-def _file_sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _checksums(path: Path) -> tuple[str, str]:
+    """SHA-256 of the file with LF and with CRLF line endings.
+
+    Git checks the same migration out differently per platform. The LF value is the one
+    recorded; both are accepted, because older databases may have been migrated from Windows.
+    """
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return hashlib.sha256(lf).hexdigest(), hashlib.sha256(crlf).hexdigest()
 
 
 def discover_migrations(migrations_dir: Path | None = None) -> list[Path]:
@@ -50,9 +57,10 @@ def apply_migrations(
             recorded: dict[str, str] = {str(row[0]): str(row[1]) for row in rows}
 
         for sql_path in files:
-            checksum = _file_sha256(sql_path)
+            accepted = _checksums(sql_path)
+            checksum = accepted[0]
             if sql_path.name in recorded:
-                if recorded[sql_path.name] != checksum:
+                if recorded[sql_path.name] not in accepted:
                     raise MigrationChecksumError(
                         f"Migration '{sql_path.name}' checksum changed after being applied"
                     )

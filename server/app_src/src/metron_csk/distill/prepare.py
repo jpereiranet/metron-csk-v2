@@ -7,9 +7,11 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import pymupdf
+if TYPE_CHECKING:
+    import pymupdf
+
 
 DOI_PATTERN = re.compile(r"\b10\.\d{4,9}/[-._;()/:a-z0-9]+", re.IGNORECASE)
 REF_HEADING_RE = re.compile(
@@ -214,6 +216,9 @@ def prepare_pdf(
     raw_pages: list[PreparedPage] = []
     sections: list[dict[str, Any]] = []
     key_image_pages: list[int] = []
+
+    # Imported on first use: pymupdf belongs to the ``distill`` extra.
+    import pymupdf
 
     with pymupdf.open(pdf_path) as doc:  # type: ignore[no-untyped-call]
         for idx, page in enumerate(doc, start=1):
