@@ -1,0 +1,33 @@
+id: DIA-000003
+version: "1.1.0"
+label: Spatial irradiance gradient coupling
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: eq
+    var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+    value: LIKELY_NONUNIFORMITY
+  decider: user
+  question: >-
+    The capture shows a spatial illumination gradient across the chart. If it is not handled,
+    the colour model learns the shading as if it were colour. How should the calibration continue?
+  rationale: >-
+    A flat-field correction before fitting removes the gradient from the training data. It is
+    estimated from the chart itself, and a single capture cannot separate illumination from
+    lens vignetting, so a new capture under uniform light is preferable when it is feasible.
+  recommended: compensate
+  delegable: true
+  options:
+    - id: compensate
+      label: Apply the flat-field correction to the patch samples and continue
+      actor: agent
+      arguments:
+        virtual_flatfield_action: compensate_patch_samples
+    - id: keep
+      label: Continue without correcting
+      actor: agent
+      arguments:
+        virtual_flatfield_action: diagnostic_only
+    - id: retake
+      label: Stop and photograph the chart again under uniform illumination
+      actor: user

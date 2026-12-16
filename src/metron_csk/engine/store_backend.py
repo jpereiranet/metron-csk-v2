@@ -24,7 +24,6 @@ from metron_csk.store.exposure import (
     redact_entity_for_exposure,
 )
 
-
 ATTESTED_SOURCE = "app_attested"
 
 
@@ -491,9 +490,35 @@ class PostgresBackend:
         )
         weakref.finalize(self, self._pool.close)
         self._tr_search_cache: dict[str, dict[str, dict[str, str]]] = {}
-        self._vocab, _ = load_vocabulary_yaml(vocab_path)
+        yaml_vocab, _ = load_vocabulary_yaml(vocab_path)
         self._sessions: dict[str, SessionRecord] = {}
         self._release_id, self._capability_digest = self._load_channel_meta()
+        self._vocab = self._with_release_variables(yaml_vocab)
+
+    def _with_release_variables(self, base: StateVocabulary) -> StateVocabulary:
+        """Add the variables published in the live release (e.g. generated ``finding.*`` facts).
+
+        Declarations from the vocabulary file take precedence over a published one of the same name.
+        """
+        ctx = ExposureContext(
+            channel=self._channel, allowed_visibilities=("public",), allowed_modules=()
+        )
+        merged = {name: base.require(name) for name in base.names()}
+        for ent in self.list_entities(ctx, kind="variable", include_unredacted_internal=True):
+            body = ent["body"]
+            name = str(body["var_name"])
+            if name in merged:
+                continue
+            merged[name] = StateVar(
+                var_name=name,
+                value_type=ValueType(str(body["value_type"])),
+                enum_values=tuple(str(x) for x in body.get("enum_values", []) or []),
+                unit=body.get("unit"),
+                min_value=body.get("min_value"),
+                max_value=body.get("max_value"),
+                entity_id=str(ent["entity_id"]),
+            )
+        return StateVocabulary(merged.values())
 
     def _load_channel_meta(self) -> tuple[str, str]:
         with self._pool.connection() as conn, conn.cursor() as cur:
