@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from collections import defaultdict
@@ -21,6 +22,25 @@ def normalize_text(text: str) -> str:
 
 def tokenize(text: str) -> list[str]:
     return _TOKEN_RE.findall(normalize_text(text))
+
+
+# Words that carry the form of a question and not its subject (English and Spanish, accents folded).
+_STOPWORDS = frozenset(
+    """
+    a about an and are as at be been before but by can could do does did for from had has have how i if
+    in instead into is it its me my not of on or should so than that the their then there these this
+    those to was we were what when where which who why will with would you your
+    al antes como con cual cuando de del donde el ella en es esta este esto hay la las le lo los mas
+    me mi o para pero por porque que se ser si sin son su un una uno y ya
+    """.split()  # noqa: SIM905
+)
+
+
+def terms(text: str) -> set[str]:
+    """Search terms of ``text``: without filler words, cut to a crude common stem."""
+    tokens = tokenize(text)
+    kept = [t for t in tokens if t not in _STOPWORDS] or tokens
+    return {(t[:-1] if len(t) > 3 and t.endswith("s") else t)[:6] for t in kept}
 
 
 def trigrams(text: str) -> set[str]:
@@ -80,6 +100,12 @@ def _entity_searchable_text(
         for key in ("tool_name", "var_name"):
             if key in body:
                 parts.append(str(body[key]))
+        decision = body.get("deliberation")
+        if isinstance(decision, Mapping):
+            parts.extend(str(decision.get(key) or "") for key in ("question", "rationale"))
+            parts.extend(
+                str(o.get("label") or "") for o in decision.get("options") or [] if isinstance(o, Mapping)
+            )
     if translations_by_entity:
         tr_fields = translations_by_entity.get(str(entity.get("entity_id", "")), {})
         parts.extend(tr_fields.values())
@@ -97,7 +123,7 @@ def hybrid_search_entities(
 ) -> list[RetrievalHit]:
     """Run FTS + trigram + 1-hop relation graph hybrid search with RRF fusion."""
     q_norm = normalize_text(query)
-    q_tokens = set(tokenize(query))
+    q_terms = terms(query)
     candidates = [
         ent for ent in entities if kind is None or str(ent.get("kind")) == kind
     ]
@@ -115,12 +141,24 @@ def hybrid_search_entities(
     trgm_scored: list[tuple[str, float]] = []
     text_by_id: dict[str, str] = {}
 
+    terms_by_id: dict[str, set[str]] = {}
     for ent in candidates:
         eid = str(ent["entity_id"])
-        searchable = _entity_searchable_text(ent, translations_by_entity)
-        text_by_id[eid] = searchable
-        doc_tokens = set(tokenize(searchable))
-        overlap = len(q_tokens & doc_tokens) / len(q_tokens) if q_tokens else 0.0
+        text_by_id[eid] = _entity_searchable_text(ent, translations_by_entity)
+        terms_by_id[eid] = terms(text_by_id[eid])
+
+    # A term found in few entities says more about which one is meant.
+    weight = {
+        t: math.log(1.0 + len(candidates) / (1 + sum(t in found for found in terms_by_id.values())))
+        for t in q_terms
+    }
+    total_weight = sum(weight[t] for t in sorted(q_terms))
+
+    for ent in candidates:
+        eid = str(ent["entity_id"])
+        searchable = text_by_id[eid]
+        matched = sum(weight[t] for t in sorted(q_terms & terms_by_id[eid]))
+        overlap = matched / total_weight if total_weight else 0.0
         if q_norm in normalize_text(str(ent.get("label", ""))):
             overlap += 0.5
         if q_norm in normalize_text(str(ent.get("slug", ""))):

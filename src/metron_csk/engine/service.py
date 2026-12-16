@@ -23,7 +23,7 @@ from metron_csk.logic import (
 )
 from metron_csk.logic.deliberation import DecisionPoint
 from metron_csk.logic.deliberation import deliberate as deliberate_over
-from metron_csk.store.exposure import ExposureContext
+from metron_csk.store.exposure import ExposureContext, public_decision
 
 _AUTONOMY_ORDER = {
     "read_only": 0,
@@ -1090,26 +1090,28 @@ class MetronEngine:
     ) -> dict[str, Any]:
         rec = self.backend.get_session(session_id)
         target_lang = lang or rec.lang
-        hits = self.backend.search_entities(
-            rec.exposure_ctx, query, kind=kind, lang=target_lang, limit=limit
+        ranked = self.backend.search_entities(
+            rec.exposure_ctx, query, kind=kind, lang=target_lang, limit=max(limit * 5, 50)
         )
+        hits = [(e, h) for e, h in ranked if self._rule_applies_to_app(e, rec.app_id)][:limit]
         items: list[dict[str, Any]] = []
         eids: list[str] = []
         for ent, hit in hits:
             eid = str(ent["entity_id"])
             eids.append(eid)
             l_en, l_user = self._localize_field(ent, "label", target_lang, str(ent["label"]))
-            items.append(
-                {
-                    "entity_id": eid,
-                    "kind": ent["kind"],
-                    "slug": ent["slug"],
-                    "label": l_en,
-                    "user_label": l_user,
-                    "score": hit.score,
-                    "channels": list(hit.channels),
-                }
-            )
+            item = {
+                "entity_id": eid,
+                "kind": ent["kind"],
+                "slug": ent["slug"],
+                "label": l_en,
+                "user_label": l_user,
+                "score": hit.score,
+                "channels": list(hit.channels),
+            }
+            if (decision := public_decision(ent.get("body"))) is not None:
+                item["decision"] = decision
+            items.append(item)
         passages: list[dict[str, Any]] = []
         if kind in (None, "passage"):
             passages = self.backend.search_passages(rec.exposure_ctx, query, limit=min(limit, 5))
