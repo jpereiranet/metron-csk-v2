@@ -21,6 +21,8 @@ from metron_csk.logic import (
     evaluate_predicate,
     evaluate_rule,
 )
+from metron_csk.logic.deliberation import DecisionPoint
+from metron_csk.logic.deliberation import deliberate as deliberate_over
 from metron_csk.store.exposure import ExposureContext
 
 _AUTONOMY_ORDER = {
@@ -958,6 +960,70 @@ class MetronEngine:
             rec,
             {"query": query_or_symptom, "hypotheses": hypotheses},
             text=f"Matched {len(hypotheses)} diagnostic hypothesis/es for {query_or_symptom!r}.",
+        )
+
+    # csk_deliberate (ADR 0008). Called by applications before an action, not by agents.
+    def deliberate(
+        self,
+        session_id: str,
+        action: str,
+        *,
+        observations: Mapping[str, Any] | None = None,
+        resolutions: Mapping[str, str] | None = None,
+        autonomous: bool = False,
+    ) -> dict[str, Any]:
+        """Decide whether ``action`` may run given the session facts and published decision points.
+
+        Applications report everything they measure; names outside the closed vocabulary and
+        values of the wrong type are dropped rather than rejected.
+        """
+        rec = self.backend.get_session(session_id)
+        vocab = self.backend.vocabulary
+        accepted = {
+            k: v
+            for k, v in (observations or {}).items()
+            if k in vocab and vocab.validate_fact_value(k, v) is None
+        }
+        if accepted:
+            self.backend.append_facts(session_id, accepted, source="app_state", evidence_ref=None)
+            rec = self.backend.get_session(session_id)
+
+        points = [
+            DecisionPoint(
+                entity_id=str(e["entity_id"]),
+                label=str(e["label"]),
+                spec=e["body"]["deliberation"],
+                reveal_evidence=str(e["exposure"]) != "eval_only",
+            )
+            for e in self.backend.list_entities(
+                rec.exposure_ctx, kind="diagnostic", include_unredacted_internal=True
+            )
+            if isinstance(e["body"].get("deliberation"), Mapping)
+            and self._rule_applies_to_app(e, rec.app_id)
+        ]
+        result = deliberate_over(
+            points,
+            action=action,
+            facts=rec.facts,
+            vocab=vocab,
+            resolutions=resolutions,
+            autonomous=autonomous,
+        )
+        used = [d["decision_id"] for d in result["decisions"]] + [
+            a["decision_id"] for a in result["applied"]
+        ]
+        self.backend.log_access(
+            user_id=rec.user_id,
+            client_id=rec.client_id,
+            session_id=session_id,
+            tool_name="csk_deliberate",
+            entity_ids=used,
+            exposure_applied="decision_only",
+        )
+        return self._envelope(
+            rec,
+            {**result, "recorded": len(accepted)},
+            text=f"Deliberation before {action}: {result['verdict']}.",
         )
 
     # 11. csk_report
