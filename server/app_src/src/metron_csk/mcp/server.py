@@ -193,7 +193,12 @@ def create_mcp_server(
         lang: str | None = None,
         limit: int = 10,
     ) -> dict[str, Any]:
-        """Search entities and distilled literature passages in the active release."""
+        """Search entities and distilled literature passages in the active release.
+
+        A result with decision carries a question the user may be asked, the rationale behind it
+        and the options: it is the answer to why something is done or recommended. The knowledge is
+        written in English, so phrase the query in English whatever language the user speaks.
+        """
         return engine.lookup(
             session_id, query, kind=kind, lang=lang, limit=limit
         )

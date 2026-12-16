@@ -50,6 +50,20 @@ def apply_db_security_context(cur: psycopg.Cursor[Any], ctx: ExposureContext) ->
     )
 
 
+def public_decision(body: Any) -> dict[str, Any] | None:
+    """What a decision point says to whoever has to decide: never its condition or its arguments."""
+    spec = body.get("deliberation") if isinstance(body, Mapping) else None
+    if not isinstance(spec, Mapping):
+        return None
+    out = {key: spec[key] for key in ("question", "rationale", "recommended") if key in spec}
+    out["options"] = [
+        {key: option[key] for key in ("id", "label", "actor") if key in option}
+        for option in spec.get("options") or []
+        if isinstance(option, Mapping)
+    ]
+    return out
+
+
 def redact_entity_for_exposure(row: Mapping[str, Any]) -> dict[str, Any]:
     """Enforce exposure tier (full | bounded | decision_only | eval_only) on an entity row."""
     exposure = str(row["exposure"])
@@ -65,6 +79,8 @@ def redact_entity_for_exposure(row: Mapping[str, Any]) -> dict[str, Any]:
             for key in ("grounds", "std_entity", "scope", "severity", "message_key"):
                 if key in body:
                     bounded_body[key] = body[key]
+            if (decision := public_decision(body)) is not None:
+                bounded_body["deliberation"] = decision
             out["body"] = bounded_body
         return out
 
@@ -75,6 +91,8 @@ def redact_entity_for_exposure(row: Mapping[str, Any]) -> dict[str, Any]:
             for key in ("scope", "on_true", "on_false", "on_unknown", "severity", "message_key"):
                 if key in body:
                     dec_body[key] = body[key]
+            if (decision := public_decision(body)) is not None:
+                dec_body["deliberation"] = decision
             out["body"] = dec_body
         return out
 

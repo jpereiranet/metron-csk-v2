@@ -1,4 +1,4 @@
-"""Deliberation over decision points (ADR 0008). Pure and deterministic.
+"""Deliberation over decision points (ADR 0008, ADR 0010). Pure and deterministic.
 
 A *decision point* is authored knowledge: a predicate over observed facts, the application
 actions it gates, and the options available when the predicate holds. This module has no
@@ -6,6 +6,11 @@ knowledge of any particular phenomenon; adding a new one is a publication, not a
 
 Naming convention: a fact named ``finding.<tool>.<path>`` is produced by the application tool
 ``<tool>``. It lets an unresolved predicate name the observation that would resolve it.
+
+A point may list under ``show`` the facts that accompany its question, and an option argument
+written as ``{"fact": <var_name>}`` takes the value of that fact when the option is applied.
+Facts named ``finding.request.<tool>.<path>`` describe the call about to run and come with it;
+a point that needs them does not apply when the application does not supply them.
 """
 
 from __future__ import annotations
@@ -20,6 +25,8 @@ from metron_csk.logic.types import TruthValue
 from metron_csk.logic.vocabulary import StateVocabulary
 
 FINDING_PREFIX = "finding."
+# Facts the application states about the call that is about to run. No tool produces them.
+REQUEST_PREFIX = "finding.request."
 DECIDERS = ("agent", "user")
 ACTORS = ("agent", "user")
 
@@ -34,6 +41,13 @@ class DecisionPoint:
     label: str
     spec: Mapping[str, Any]
     reveal_evidence: bool = True
+
+
+def _fact_reference(value: Any) -> str | None:
+    """Name of the fact an option argument takes its value from, if it is such a reference."""
+    if isinstance(value, Mapping) and set(value) == {"fact"}:
+        return str(value["fact"])
+    return None
 
 
 def validate_deliberation(
@@ -64,8 +78,18 @@ def validate_deliberation(
                 continue
             if opt.get("actor") not in ACTORS:
                 issue(f"options[{i}].actor", "invalid_actor", f"'actor' must be one of {list(ACTORS)}")
-            if not isinstance(opt.get("arguments", {}), Mapping):
+            arguments = opt.get("arguments", {})
+            if not isinstance(arguments, Mapping):
                 issue(f"options[{i}].arguments", "invalid_arguments", "'arguments' must be an object")
+            else:
+                for key, value in arguments.items():
+                    ref = _fact_reference(value)
+                    if ref is not None and ref not in vocab:
+                        issue(
+                            f"options[{i}].arguments.{key}",
+                            "unknown_variable",
+                            f"{ref!r} is not in the state vocabulary",
+                        )
             if opt["id"] in ids:
                 issue(f"options[{i}].id", "duplicate_option", f"duplicate option id {opt['id']!r}")
             ids.append(str(opt["id"]))
@@ -85,6 +109,21 @@ def validate_deliberation(
                 "invalid_delegable",
                 "a delegable decision needs a recommended option that the agent can carry out",
             )
+
+    show = spec.get("show", [])
+    if not isinstance(show, list):
+        issue("show", "invalid_show", "'show' must be a list of {var, label}")
+    else:
+        for i, item in enumerate(show):
+            if not (
+                isinstance(item, Mapping)
+                and isinstance(item.get("var"), str)
+                and isinstance(item.get("label"), str)
+                and item["label"]
+            ):
+                issue(f"show[{i}]", "invalid_show", "an item of 'show' needs 'var' and 'label'")
+            elif item["var"] not in vocab:
+                issue(f"show[{i}].var", "unknown_variable", f"{item['var']!r} is not in the state vocabulary")
 
     issues.extend(validate_predicate_against_vocabulary(spec.get("when"), vocab, path=f"{path}.when"))
     return issues
@@ -150,6 +189,8 @@ def deliberate(
             continue
         if result.truth is TruthValue.UNKNOWN:
             missing = [v for v in _predicate_vars(spec["when"]) if v not in facts]
+            if any(v.startswith(REQUEST_PREFIX) for v in missing):
+                continue  # the application does not describe this call: the point does not apply
             observe |= _producers(missing)
             continue
 
@@ -160,6 +201,11 @@ def deliberate(
             answer = str(spec["recommended"])
         if answer is None:
             evidence = {v: facts[v] for v in _predicate_vars(spec["when"]) if v in facts}
+            context = [
+                {"var": item["var"], "label": item["label"], "value": facts[item["var"]]}
+                for item in spec.get("show") or []
+                if item["var"] in facts
+            ]
             decisions.append(
                 {
                     "decision_id": point.entity_id,
@@ -170,6 +216,7 @@ def deliberate(
                     "recommended": spec.get("recommended"),
                     "delegable": bool(spec.get("delegable", False)),
                     "evidence": evidence if point.reveal_evidence else {},
+                    "context": context if point.reveal_evidence else [],
                     "options": [
                         {"id": str(o["id"]), "label": o["label"], "actor": o["actor"]}
                         for o in spec["options"]
@@ -193,6 +240,15 @@ def deliberate(
         )
         stopped = stopped or chosen["actor"] == "user"
         for key, value in (chosen.get("arguments") or {}).items():
+            ref = _fact_reference(value)
+            if ref is not None:
+                if ref not in facts:
+                    errors.append(
+                        f"{point.entity_id}: argument {key!r} takes its value from {ref}, "
+                        "which has not been observed"
+                    )
+                    continue
+                value = facts[ref]
             if key in arguments and arguments[key] != value:
                 errors.append(f"{point.entity_id}: the chosen options disagree on argument {key!r}")
             arguments[key] = value
