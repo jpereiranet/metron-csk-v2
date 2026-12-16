@@ -3,6 +3,7 @@
 Knowledge, rules and procedures service ("KaaS") for autonomous agents operating an imaging laboratory. Neuro-symbolic: the agent interprets intent and writes; Metron decides applicability, thresholds and compliance deterministically, and explains every decision.
 
 - Design: `docs/design/DISENO_METRON_CSK_V2.md`
+- **Decision points (how agents get decisions from Metron): [`docs/DELIBERACION.md`](docs/DELIBERACION.md)**
 - Roadmap and milestones: `docs/00_ROADMAP.md`
 - What is reused from v1 and how: `docs/01_REUSE_FROM_V1.md`
 - Rules for contributors and agents: `AGENTS.md`

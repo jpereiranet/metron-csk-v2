@@ -264,3 +264,16 @@ Convergen en M5.
 | Paridad ES/EN en recuperación | ≤ 3 puntos |
 | Tareas de la suite resueltas por un agente | ≥ 85 % |
 | Llamadas a Metron por tarea | ≤ 15 |
+
+## Deliberación (ADR 0008)
+
+Documentación: [DELIBERACION.md](DELIBERACION.md)
+
+- [x] Puntos de decisión evaluables y `csk_deliberate`
+- [x] Punto de control genérico en camera-calibrations
+- [x] Delegación en modo autónomo (`delegable`)
+- [x] Publicación en PostgreSQL con el vocabulario de hallazgos en la release
+- [ ] Comparación automática de alternativas
+- [ ] Minado de decisiones tomadas
+- [ ] Claims de fundamento y revisión humana antes de `production`
+- [ ] Tarea de evaluación con agente en `benchmarks/`
