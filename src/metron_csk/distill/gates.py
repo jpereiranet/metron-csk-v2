@@ -7,13 +7,16 @@ import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from difflib import SequenceMatcher
-from typing import Any
+from functools import cache
+from typing import TYPE_CHECKING, Any
 
 import jsonschema
-import pint
 
 from metron_csk.distill.prepare import PreparedDocument
 from metron_csk.distill.schemas import load_audit_schema, load_dr_schema
+
+if TYPE_CHECKING:
+    import pint
 
 _LIGATURES = {
     "\ufb01": "fi",
@@ -228,12 +231,13 @@ _CUSTOM_UNITS: frozenset[str] = frozenset(
 )
 
 
-def _build_unit_registry() -> pint.UnitRegistry[Any]:
+@cache
+def _unit_registry() -> pint.UnitRegistry[Any]:
+    # Imported on first use: pint belongs to the ``distill`` extra, and publishing does not need it.
+    import pint
+
     ureg: pint.UnitRegistry[Any] = pint.UnitRegistry()
     return ureg
-
-
-_UREG = _build_unit_registry()
 
 
 def normalize_quote_text(text: str) -> str:
@@ -294,7 +298,7 @@ def is_valid_unit(unit: str | None) -> bool:
     if cleaned.casefold() in _CUSTOM_UNITS:
         return True
     try:
-        _UREG.parse_expression(cleaned)
+        _unit_registry().parse_expression(cleaned)
     except Exception:
         return False
     return True
