@@ -1,0 +1,69 @@
+id: DIA-900002
+version: "1.0.0"
+label: Selected model does not fit exactly in the profile format
+entity:
+  slug: selected_model_does_not_fit_the_profile_format
+  summary: >-
+    The colour model about to be exported can only be written into the requested profile format as
+    an approximation, while another fitted model can be written exactly.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - A polynomial or root-polynomial model is selected for a matrix profile format
+  causes:
+    - matrix_profile_formats_represent_only_linear_transforms
+  discriminating_checks:
+    - Compare the cross-validation error of the selected model with that of the best linear model
+  remedies:
+    - Export the best model that the format represents exactly
+    - Export the selected model as a table-based approximation and verify it in the target software
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.requires_approximation
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.exact_model_available
+        value: true
+  decider: user
+  question: >-
+    The selected colour model cannot be written exactly into this profile format: it would be
+    approximated with a lookup table. Another fitted model fits the format exactly. Which profile
+    should be written?
+  rationale: >-
+    A matrix profile reproduces a linear model exactly, so the error measured during validation is
+    the error of the file. A non-linear model has to be approximated, for example with a DCP
+    HueSatMap, and the file then differs from the validated model by an amount that the validation
+    did not measure. When the two models have a similar cross-validation error, the exact one is
+    the safer choice. The approximation is worth considering when the non-linear model is clearly
+    better and the result will be checked in the software that reads the profile.
+  show:
+    - var: finding.request.export_stage_09_profile.format
+      label: Profile format
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Selected model
+    - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      label: Cross-validation error of the selected model (mean dE00)
+    - var: finding.request.export_stage_09_profile.exact_model
+      label: Best model that fits the format exactly
+    - var: finding.request.export_stage_09_profile.exact_model_cv_delta_e00
+      label: Cross-validation error of that model (mean dE00)
+  recommended: exact
+  delegable: true
+  options:
+    - id: exact
+      label: Export the best model that fits the format exactly
+      actor: agent
+      arguments:
+        model_name:
+          fact: finding.request.export_stage_09_profile.exact_model
+        include_huesatmap: false
+    - id: approximate
+      label: Export the selected model as an approximation
+      actor: agent
