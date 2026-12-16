@@ -5,8 +5,10 @@ services:
       dockerfile: Dockerfile
     container_name: metron-csk-v2-api
     restart: unless-stopped
-    ports:
-      - "${PORT:-8000}:8000"
+    # No host port binding: Coolify's proxy reaches the container over the internal network,
+    # and host port 8000 is normally taken by the Coolify dashboard.
+    expose:
+      - "8000"
     environment:
       DATABASE_URL: "${DATABASE_URL}"
       METRON_CSK_AUTH_SECRET: "${METRON_CSK_AUTH_SECRET}"
