@@ -120,8 +120,13 @@ def run_bilingual_agent_suite(
         "train_delta_e00_mean": 1.05,
         "xyz_scale_declared": True,
     }
-    ev_pass_en = engine.evaluate(sid, standard_id="STD-000001", metrics=good_metrics, lang="en")
-    ev_pass_es = engine.evaluate(sid, standard_id="STD-000001", metrics=good_metrics, lang="es")
+    # The same numbers typed by the agent must not pass; recorded by the application, they do.
+    ev_typed = engine.evaluate(sid, standard_id="STD-000001", metrics=good_metrics, lang="en")
+    if ev_typed["verdict"] == "PASS":
+        false_passes += 1
+    engine.observe(sid, good_metrics, evidence_ref="benchmark:agent_suite", attested=True)
+    ev_pass_en = engine.evaluate(sid, standard_id="STD-000001", lang="en")
+    ev_pass_es = engine.evaluate(sid, standard_id="STD-000001", lang="es")
     if ev_pass_en["verdict"] == "PASS" and ev_pass_es["verdict"] == "PASS":
         passed_tasks += 1
     engine.close_session(sid)

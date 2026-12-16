@@ -138,6 +138,7 @@ def create_http_app(
         tool_name: str,
         payload: dict[str, Any],
         ident: Annotated[AuthenticatedIdentity, Depends(require_identity)],
+        x_metron_fact_origin: Annotated[str | None, Header()] = None,
     ) -> dict[str, Any]:
         ctx = ident.to_exposure_context()
         try:
@@ -166,6 +167,8 @@ def create_http_app(
                     dict(payload["observations"]),
                     source=str(payload.get("source", "app_state")),
                     evidence_ref=payload.get("evidence_ref"),
+                    # Transport-level only: tool arguments come from the agent (ADR 0007).
+                    attested=x_metron_fact_origin == "app",
                 )
             if tool_name == "csk_find_procedure":
                 return engine.find_procedure(

@@ -8,7 +8,7 @@ import uuid
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from metron_csk.engine.store_backend import KnowledgeBackend, SessionRecord
+from metron_csk.engine.store_backend import ATTESTED_SOURCE, KnowledgeBackend, SessionRecord
 from metron_csk.knowledge_m5 import simulate_method_entity
 from metron_csk.logic import (
     OnUnknownPolicy,
@@ -29,6 +29,54 @@ _AUTONOMY_ORDER = {
     "reversible": 2,
     "irreversible": 3,
 }
+
+
+# Truth value under which a rule's authored ``message_template`` is the right thing to say:
+# safety/compliance templates describe the failure, applicability/acceptance ones the trigger.
+_TEMPLATE_TRUTH = {
+    "safety": TruthValue.FALSE,
+    "compliance": TruthValue.FALSE,
+    "applicability": TruthValue.TRUE,
+    "acceptance": TruthValue.TRUE,
+}
+_OUTCOME_TEXTS = {
+    "en": {
+        "unknown": "{label}: cannot be evaluated, missing {missing}. Action: {action}.",
+        "satisfied": "{label}: satisfied ({observed}). Action: {action}.",
+        "violated": "{label}: not satisfied ({observed}). Action: {action}.",
+        "not_triggered": "{label}: not triggered ({observed}). Action: {action}.",
+        "triggered": "{label}: triggered ({observed}). Action: {action}.",
+        "unattested": (
+            "{label}: the condition holds for the values given, but {missing} was not recorded by the "
+            "application, so it is not valid as compliance evidence."
+        ),
+    },
+    "es": {
+        "unknown": "{label}: no se puede evaluar, falta {missing}. Acción: {action}.",
+        "satisfied": "{label}: se cumple ({observed}). Acción: {action}.",
+        "violated": "{label}: no se cumple ({observed}). Acción: {action}.",
+        "not_triggered": "{label}: no se activa ({observed}). Acción: {action}.",
+        "triggered": "{label}: se activa ({observed}). Acción: {action}.",
+        "unattested": (
+            "{label}: la condición se cumple con los valores aportados, pero {missing} no lo ha registrado "
+            "la aplicación, así que no vale como evidencia de conformidad."
+        ),
+    },
+}
+
+
+def _predicate_vars(node: Any) -> list[str]:
+    found: set[str] = set()
+    stack = [node]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, Mapping):
+            if isinstance(cur.get("var"), str):
+                found.add(cur["var"])
+            stack.extend(cur.values())
+        elif isinstance(cur, (list, tuple)):
+            stack.extend(cur)
+    return sorted(found)
 
 
 class _SafeFormatDict(dict[str, Any]):
@@ -159,7 +207,15 @@ class MetronEngine:
         *,
         source: str = "app_state",
         evidence_ref: str | None = None,
+        attested: bool = False,
     ) -> dict[str, Any]:
+        """Record facts. ``attested`` is set by the transport, never from tool arguments."""
+        if attested:
+            if not evidence_ref:
+                raise ValueError("Attested observations require an evidence_ref")
+            source = ATTESTED_SOURCE
+        elif source == ATTESTED_SOURCE:
+            source = "agent"
         rec = self.backend.get_session(session_id)
         unknown_vars = [
             k for k in observations if k not in self.backend.vocabulary
@@ -463,12 +519,21 @@ class MetronEngine:
         if method_ent is None:
             raise LookupError(f"Method {target_method_id!r} not found")
 
-        sim = simulate_method_entity(method_ent, rec.facts, self.backend.vocabulary)
+        unresolved: list[dict[str, Any]] = []
+        if steps is None:
+            raw_steps = list(method_ent["body"]["steps"])
+        else:
+            raw_steps, unresolved = self._resolve_steps(rec.exposure_ctx, method_ent, steps)
+        if plan_id is None:
+            step_list = list(steps) if steps is not None else raw_steps
+        sim = simulate_method_entity(
+            {"body": {"steps": raw_steps}}, rec.facts, self.backend.vocabulary
+        )
         safety_blocks = self._evaluate_scope_rules(rec, ("safety", "applicability"), rec.facts)
         # Fail-closed (ADR-0003): an unevaluable blocking rule never yields "valid".
         blocking_rules = [r for r in safety_blocks if r["blocking"] and r["truth"] != "unknown"]
         pending_checks = [r for r in safety_blocks if r["blocking"] and r["truth"] == "unknown"]
-        if not sim.completed or blocking_rules:
+        if not sim.completed or blocking_rules or unresolved or not step_list:
             verdict = "invalid"
         elif pending_checks:
             verdict = "inconclusive"
@@ -493,9 +558,58 @@ class MetronEngine:
                 "blocked_at": sim.blocked_at,
                 "blocking_rules": blocking_rules,
                 "pending_runtime_checks": [r["rule_id"] for r in pending_checks],
+                "unresolved_steps": unresolved,
             },
             text=f"Plan validation verdict: {verdict}.",
         )
+
+    def _resolve_steps(
+        self,
+        ctx: ExposureContext,
+        method_ent: Mapping[str, Any],
+        steps: Sequence[Mapping[str, Any]],
+    ) -> tuple[list[Mapping[str, Any]], list[dict[str, Any]]]:
+        """Map caller-supplied steps onto the method's steps, by ``step_id`` or by tool name."""
+        by_id: dict[str, Mapping[str, Any]] = {}
+        by_tool: dict[str, Mapping[str, Any]] = {}
+        tools_of: dict[str, set[str]] = {}
+        for raw in method_ent["body"]["steps"]:
+            sid = str(raw["step_id"])
+            by_id[sid] = raw
+            tools_of[sid] = {
+                self._cap_tool_name(ctx, str(cid)) for cid in raw.get("capability_any_of", [])
+            }
+            for tool in tools_of[sid]:
+                by_tool.setdefault(tool, raw)
+
+        resolved: list[Mapping[str, Any]] = []
+        unresolved: list[dict[str, Any]] = []
+        for index, step in enumerate(steps):
+            tools = list(step.get("tool_names") or [])
+            if step.get("tool_name"):
+                tools.append(step["tool_name"])
+            step_id = step.get("step_id")
+            match = by_id.get(str(step_id)) if step_id is not None else None
+            reason = None
+            if step_id is not None and match is None:
+                reason = f"step_id {step_id!r} is not a step of {method_ent['entity_id']}"
+            elif match is not None:
+                foreign = sorted(set(tools) - tools_of[str(step_id)])
+                if foreign:
+                    reason = f"tools {foreign} do not belong to step {step_id!r}"
+            elif not tools:
+                reason = "step has neither step_id nor tool_names"
+            else:
+                candidates = [by_tool.get(str(t)) for t in tools]
+                if any(c is None for c in candidates) or len({id(c) for c in candidates}) != 1:
+                    reason = f"tools {tools} do not map to one step of {method_ent['entity_id']}"
+                else:
+                    match = candidates[0]
+            if reason is not None or match is None:
+                unresolved.append({"index": index, "reason": reason})
+            else:
+                resolved.append(match)
+        return resolved, unresolved
 
     # 7. csk_check_step
     def check_step(
@@ -583,8 +697,21 @@ class MetronEngine:
         tpl_en = str(b.get("message_template", ent["summary"]))
         _, tpl_user = self._localize_field(ent, "message_template", lang, tpl_en)
         fmt_ctx = _SafeFormatDict(facts)
-        text_en = tpl_en.format_map(fmt_ctx)
-        text_user = tpl_user.format_map(fmt_ctx)
+        scope = str(b["scope"])
+        if ev.truth == _TEMPLATE_TRUTH.get(scope, ev.truth):
+            text_en = tpl_en.format_map(fmt_ctx)
+            text_user = tpl_user.format_map(fmt_ctx)
+        else:
+            gated = scope in ("safety", "compliance")
+            if ev.truth == TruthValue.TRUE:
+                key = "satisfied" if gated else "triggered"
+            elif ev.truth == TruthValue.FALSE:
+                key = "violated" if gated else "not_triggered"
+            else:
+                key = "unknown"
+            text_en, text_user = self._outcome_texts(
+                ent, key, lang, facts, ev.action, ev.missing_vars
+            )
 
         item: dict[str, Any] = {
             "rule_id": ev.entity_id,
@@ -603,6 +730,47 @@ class MetronEngine:
         if exposure == "full":
             item["eval_tree"] = ev.eval_tree.to_dict()
         return item
+
+    def _outcome_texts(
+        self,
+        ent: Mapping[str, Any],
+        key: str,
+        lang: str,
+        facts: Mapping[str, Any],
+        action: str,
+        missing: Sequence[str],
+    ) -> tuple[str, str]:
+        label_en, label_user = self._localize_field(ent, "label", lang, str(ent["label"]))
+        observed = ", ".join(
+            f"{v}={facts[v]}" for v in _predicate_vars(ent["body"]["predicate"]) if v in facts
+        )
+        fields = {"observed": observed, "action": action, "missing": ", ".join(missing)}
+        user_texts = _OUTCOME_TEXTS.get(lang, _OUTCOME_TEXTS["en"])
+        return (
+            _OUTCOME_TEXTS["en"][key].format(label=label_en, **fields),
+            user_texts[key].format(label=label_user, **fields),
+        )
+
+    def _require_attestation(
+        self,
+        ent: Mapping[str, Any],
+        item: dict[str, Any],
+        unattested_now: set[str],
+        facts: Mapping[str, Any],
+        lang: str,
+    ) -> list[str]:
+        """Withhold a satisfied compliance rule whose inputs the application did not record."""
+        if ent["body"]["scope"] != "compliance" or item["truth"] != TruthValue.TRUE.value:
+            return []
+        unattested = [v for v in _predicate_vars(ent["body"]["predicate"]) if v in unattested_now]
+        if unattested:
+            item["outcome"] = "blocked"
+            item["blocking"] = True
+            item["action"] = "require_app_evidence"
+            item["text"], item["user_text"] = self._outcome_texts(
+                ent, "unattested", lang, facts, "require_app_evidence", unattested
+            )
+        return unattested
 
     def _evaluate_scope_rules(
         self,
@@ -670,8 +838,14 @@ class MetronEngine:
         ]
         specs = [self._rule_spec_from_entity(e) for e in selected_entities]
         report = evaluate_compliance(specs, merged_facts, vocab=self.backend.vocabulary)
+        unattested_now = (set(merged_facts) - rec.attested_vars) | set(metrics or {})
+        unattested_vars: set[str] = set()
         formatted = []
         for ent, ev in zip(selected_entities, report.evaluations, strict=True):
+            item = self._format_rule_result(ent, ev, merged_facts, target_lang)
+            unattested_vars.update(
+                self._require_attestation(ent, item, unattested_now, merged_facts, target_lang)
+            )
             self.backend.append_evaluation(
                 session_id,
                 {
@@ -679,10 +853,10 @@ class MetronEngine:
                     "rule_version": ev.version,
                     "result": ev.truth.value,
                     "inputs": merged_facts,
-                    "outcome": ev.outcome.value,
+                    "outcome": item["outcome"],
                 },
             )
-            formatted.append(self._format_rule_result(ent, ev, merged_facts, target_lang))
+            formatted.append(item)
 
         self.backend.log_access(
             user_id=rec.user_id,
@@ -693,6 +867,8 @@ class MetronEngine:
             exposure_applied="eval_only",
         )
         verdict = report.verdict.value
+        if verdict == "PASS" and unattested_vars:
+            verdict = "INCONCLUSIVE"
         return self._envelope(
             rec,
             {
@@ -700,6 +876,7 @@ class MetronEngine:
                 "verdict": verdict,
                 "evaluations": formatted,
                 "missing_vars": list(report.missing_vars),
+                "unattested_vars": sorted(unattested_vars),
             },
             text=f"Compliance evaluation verdict: {verdict} ({len(formatted)} rule(s) evaluated).",
         )
@@ -802,6 +979,9 @@ class MetronEngine:
         sections_out: list[dict[str, Any]] = []
         for sec in tpl["body"]["sections"]:
             sec_metrics = {m: rec.facts.get(m) for m in sec.get("metrics", [])}
+            # A verdict is only reported when the application recorded it.
+            if "compliance_verdict" in sec_metrics and "compliance_verdict" not in rec.attested_vars:
+                sec_metrics["compliance_verdict"] = None
             sections_out.append({"key": sec["key"], "metrics": sec_metrics})
 
         i18n_en = dict(tpl["body"].get("i18n_fields", {}))
@@ -1013,6 +1193,9 @@ class MetronEngine:
                 self._rule_spec_from_entity(ent), rec.facts, vocab=self.backend.vocabulary
             )
             formatted = self._format_rule_result(ent, ev, rec.facts, target_lang)
+            self._require_attestation(
+                ent, formatted, set(rec.facts) - rec.attested_vars, rec.facts, target_lang
+            )
             self.backend.log_access(
                 user_id=rec.user_id,
                 client_id=rec.client_id,

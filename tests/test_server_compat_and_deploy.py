@@ -56,7 +56,7 @@ def test_compat_v1_rest_routes_for_desktop_clients() -> None:
 
     val = client.post(
         "/v1/plans/validate",
-        json={"method_id": "MTH-000001", "steps": []},
+        json={"method_id": "MTH-000001"},
         headers=headers,
     )
     assert val.status_code == 200
@@ -83,7 +83,9 @@ def test_compat_v1_rest_routes_for_desktop_clients() -> None:
         headers=headers,
     )
     assert audit.status_code == 200
-    assert audit.json()["verdict"] == "PASS"
+    # Metrics typed into the request are not compliance evidence (ADR 0007).
+    assert audit.json()["verdict"] == "INCONCLUSIVE"
+    assert "delta_e00_p95" in audit.json()["unattested_vars"]
 
     diag = client.post(
         "/v1/diagnostics/infer",

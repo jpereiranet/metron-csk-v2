@@ -25,6 +25,17 @@ from metron_csk.store.exposure import (
 )
 
 
+ATTESTED_SOURCE = "app_attested"
+
+
+def _set_attestation(rec: SessionRecord, var_name: str, source: str | None) -> None:
+    """The latest write decides: an unattested value voids an earlier attestation."""
+    if source == ATTESTED_SOURCE:
+        rec.attested_vars.add(var_name)
+    else:
+        rec.attested_vars.discard(var_name)
+
+
 @dataclass(slots=True)
 class SessionRecord:
     session_id: str
@@ -41,6 +52,8 @@ class SessionRecord:
     exposure_ctx: ExposureContext
     closed: bool = False
     facts: dict[str, Any] = field(default_factory=dict)
+    # Variables whose current value was recorded by the application itself (ADR 0007).
+    attested_vars: set[str] = field(default_factory=set)
     plans: dict[str, dict[str, Any]] = field(default_factory=dict)
     evaluations: list[dict[str, Any]] = field(default_factory=list)
 
@@ -315,6 +328,7 @@ class InMemoryBundleBackend:
         rec = self.get_session(session_id)
         for k, v in facts.items():
             rec.facts[k] = deepcopy(v)
+            _set_attestation(rec, k, source)
 
     def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)
@@ -599,6 +613,7 @@ class PostgresBackend:
                         (session_id, var_name, json.dumps(value), source, evidence_ref),
                     )
                     rec.facts[var_name] = deepcopy(value)
+                    _set_attestation(rec, var_name, source)
             finally:
                 cur.execute("RESET ROLE")
 

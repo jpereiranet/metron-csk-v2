@@ -106,9 +106,11 @@ def test_http_api_requires_auth_and_runs_reference_workflow() -> None:
     # 4. Observe, check step, next actions
     client.post(
         "/v1/tools/csk_observe",
-        headers=headers,
+        # Recorded by the application, so it can support a compliance PASS (ADR 0007).
+        headers={**headers, "X-Metron-Fact-Origin": "app"},
         json={
             "session_id": sid,
+            "evidence_ref": "test:reference_workflow",
             "observations": {
                 "raw_loaded": True,
                 "workflow_mode": "RAW_TO_DCP",
