@@ -2,7 +2,7 @@
 
 Documento de referencia del mecanismo de **puntos de decisión**. Explica qué problema resuelve, cómo funciona, cómo se añade conocimiento nuevo y cómo se opera.
 
-- Decisiones de arquitectura: [ADR 0008](adr/0008-decision-points-and-deliberation.md) y [ADR 0009](adr/0009-alerts-as-facts-and-contains-operator.md)
+- Decisiones de arquitectura: [ADR 0008](adr/0008-decision-points-and-deliberation.md), [ADR 0009](adr/0009-alerts-as-facts-and-contains-operator.md) y [ADR 0010](adr/0010-decision-context-request-facts-and-explanations.md)
 - Vista desde la aplicación: `camera-calibrations/docs/Playbooks/11_deliberacion.md`
 - Última revisión: 2026-12-16
 
@@ -51,7 +51,7 @@ Ni la aplicación ni el motor de Metron saben qué es la uniformidad. Lo sabe un
 
 | Concepto | Qué es | Ejemplo |
 |---|---|---|
-| **Hecho** (*finding*) | Un valor escalar o una lista de mensajes que la aplicación ha obtenido al ejecutar una herramienta. Se llama `finding.<herramienta>.<ruta>`. Los avisos y los estados de etapa de la sesión se llaman `finding.session.*` | `finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status = "LIKELY_NONUNIFORMITY"` |
+| **Hecho** (*finding*) | Un valor escalar o una lista de mensajes que la aplicación ha obtenido al ejecutar una herramienta. Se llama `finding.<herramienta>.<ruta>`. Los avisos y los estados de etapa de la sesión se llaman `finding.session.*`, y lo que la aplicación dice de la llamada que está a punto de hacer, `finding.request.<herramienta>.<ruta>` | `finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status = "LIKELY_NONUNIFORMITY"` |
 | **Vocabulario de hallazgos** | La lista cerrada de nombres de hecho que Metron acepta. Se **genera** a partir de resultados reales, no se escribe a mano | `knowledge/vocabularies/camera_calibration.findings.yaml` |
 | **Acción** | El nombre de la herramienta que la aplicación está a punto de ejecutar | `prepare_stage_05_06_dataset` |
 | **Punto de decisión** | Conocimiento: *antes de tal acción, si se cumple tal condición, existen tales opciones*. Es un bloque `deliberation` dentro de una entidad `diagnostic` | `DIA-000003` |
@@ -188,6 +188,10 @@ Respuesta (campos relevantes):
     "rationale": "A flat-field correction before fitting removes…",
     "recommended": "compensate",
     "evidence": {"finding.…diagnosis.status": "LIKELY_NONUNIFORMITY"},
+    "context": [
+      {"var": "finding.…metrics.spatial_falloff_pct", "label": "Brightness falloff across the chart (%)", "value": 21.2},
+      {"var": "finding.…diagnosis.severity", "label": "Severity", "value": "SEVERE"}
+    ],
     "options": [
       {"id": "compensate", "label": "Apply the flat-field correction…", "actor": "agent"},
       {"id": "keep", "label": "Continue without correcting", "actor": "agent"},
@@ -215,7 +219,7 @@ Veredictos. Si concurren varios, gana el que aparece más arriba:
 
 `applied` lista lo resuelto en esta evaluación, con `decided_by` igual a `answer` (hubo una resolución) o `delegation` (se aplicó la recomendada por autonomía).
 
-Si el punto de decisión tiene exposición `eval_only`, `evidence` va vacío.
+`evidence` son los hechos de la condición. `context` son los hechos que el autor pidió enseñar junto a la pregunta (`show`), los que se hayan observado. Si el punto de decisión tiene exposición `eval_only`, ambos van vacíos.
 
 ## 7. El lado de la aplicación
 
@@ -228,14 +232,30 @@ Todo está en `camera-calibrations/src/camera_calibration/mcp/deliberation.py`.
 5. **Olvida** hechos, resoluciones y delegación cuando cambia la captura, la cargue el agente o el usuario desde la interfaz. La identifica por `CalibrationSession.case_id`.
 6. **Descarta lo que deja de ser cierto** dentro de la misma captura. Si se recoloca la carta, se cambia la referencia o se remuestrea, desde el agente o desde la interfaz, los hechos derivados de eso se olvidan junto con las respuestas que se apoyaban en ellos, y Metron vuelve a pedir la medición. De qué depende el resultado de cada herramienta lo declara la sesión de la app (`CalibrationSession.inputs_token`).
 
-Añade dos herramientas MCP:
+7. **Describe la llamada** que está a punto de hacer, si el controlador implementa `describe_request(acción, argumentos)`. Lo que devuelve son hechos `finding.request.<herramienta>.*`. Sirve para decidir sobre cosas que no ha medido nadie todavía, como *"este modelo no cabe en este formato de exportación"*.
+
+Añade tres herramientas MCP:
 
 - `csk_resolve_decision(decision_id, option_id)`: registra la respuesta a una decisión pendiente.
 - `csk_delegate_decisions()`: activa la autonomía para la captura en curso.
+- `csk_continue_without_decisions()`: permite seguir sin Metron cuando se ha perdido. Solo por petición expresa del usuario.
 
-La **única** declaración específica que hace la aplicación es la etiqueta `observation` en el registro de una herramienta. Significa: *es seguro ejecutar esta herramienta sin preguntar a nadie para obtener un dato que falta*.
+La aplicación declara dos cosas propias: la etiqueta `observation` en el registro de una herramienta (*es seguro ejecutarla sin preguntar a nadie para obtener un dato que falta*) y, opcionalmente, `describe_request`.
 
-Si no hay sesión en Metron, el token ha caducado o el servidor no responde, **la aplicación funciona igual que sin este mecanismo** y añade un aviso a `guardrail_notes` para que el agente lo diga. Un fallo no desactiva el mecanismo: si el servidor no responde se reintenta pasados 15 segundos, y si ha perdido la sesión (por ejemplo, al reiniciarse) se abre otra y se le reenvía todo lo medido.
+### Cuando Metron no está
+
+| Situación | Qué hace la aplicación |
+|---|---|
+| Nunca ha contestado (sin login, o caído desde el principio) | Funciona igual que sin este mecanismo y lo avisa en `guardrail_notes` |
+| Estaba en uso y deja de contestar | No ejecuta. Devuelve `DELIBERATION_UNAVAILABLE` hasta que vuelva |
+| El token ha caducado | No ejecuta. Devuelve `DELIBERATION_UNAVAILABLE`, pidiendo volver a iniciar sesión |
+| El usuario dice que se siga sin Metron | `csk_continue_without_decisions`: se ejecuta, con aviso. Termina al cargar otra captura o cuando Metron vuelve |
+
+Las respuestas ya dadas se conservan durante el corte. Si el servidor no responde se reintenta pasados 15 segundos, y si ha perdido la sesión (por ejemplo, al reiniciarse) se abre otra y se le reenvía todo lo medido.
+
+### Explicar en vez de decidir
+
+Cuando el usuario pregunta *¿por qué?*, el agente usa `csk_lookup` (en inglés, que es el idioma del conocimiento). Un resultado que es un punto de decisión trae `decision`: la pregunta, el `rationale`, la opción recomendada y las opciones. Nunca trae la condición ni los argumentos.
 
 ## 8. Quién decide: usuario, agente y autonomía
 
@@ -345,13 +365,14 @@ Si el diagnóstico **ya existe** en la base de conocimiento (como `DIA-000003`),
 | `deliberation.when` | sí | Condición. AST de predicados de `schemas/predicate.schema.json` |
 | `deliberation.decider` | sí | `user` o `agent` |
 | `deliberation.question` | sí | Qué hay que decidir y por qué importa |
-| `deliberation.rationale` | no | Fundamento, para que el agente pueda explicarlo |
+| `deliberation.rationale` | no | Fundamento, para que el agente pueda explicarlo. Se indexa y se devuelve en `csk_lookup` |
+| `deliberation.show` | no | Lista de `{var, label}`: hechos que acompañan a la pregunta en `context`. Poner lo que una persona miraría para decidir |
 | `deliberation.recommended` | no* | `id` de la opción recomendada. *Obligatorio si `delegable: true` |
 | `deliberation.delegable` | no | Por defecto `false`. Si es `true`, la recomendada debe tener `actor: agent` |
 | `deliberation.options[].id` | sí | Identificador único dentro del punto |
 | `deliberation.options[].label` | sí | Texto de la opción |
 | `deliberation.options[].actor` | sí | `agent`: se puede ejecutar. `user`: detiene la ejecución |
-| `deliberation.options[].arguments` | no | Argumentos que se inyectan en la acción de `before` |
+| `deliberation.options[].arguments` | no | Argumentos que se inyectan en la acción de `before`. Un valor puede ser `{fact: <variable>}`: se toma del hecho en el momento de aplicar la opción |
 
 Operadores habituales en `when`:
 
@@ -366,6 +387,8 @@ Operadores habituales en `when`:
 ```
 
 Para reaccionar a un **aviso** de la aplicación se usa `contains` sobre una variable de tipo lista. No distingue mayúsculas y basta con un fragmento del mensaje. Si el aviso tiene un código estable, condicionar sobre el código: la redacción puede cambiar.
+
+Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<herramienta>.*`. Ejemplo completo en `knowledge/deliberation/DIA-900002.yaml`: antes de exportar, si el modelo pedido solo cabe aproximado y hay otro que cabe exacto, la opción recomendada fija `model_name: {fact: finding.request.export_stage_09_profile.exact_model}`. Si la aplicación no describe esa llamada, el punto no se activa.
 
 ### Paso 5. Criterios para escribirlo bien
 
@@ -440,7 +463,7 @@ WHERE channel = 'staging';
 
 ### Desplegar código
 
-Solo hace falta cuando cambia el **código** de Metron, no cuando cambia el conocimiento. La imagen de Coolify se construye desde `server/`, que contiene una copia del código:
+Solo hace falta cuando cambia el **código** de Metron, no cuando cambia el conocimiento. Si el conocimiento nuevo usa algo que el código desplegado no conoce (un operador, `{fact: …}`, `finding.request.*`), **primero se despliega y después se publica**. La imagen de Coolify se construye desde `server/`, que contiene una copia del código:
 
 ```powershell
 conda run -n metron-csk-v2 python scripts/sync_server_context.py
@@ -463,8 +486,8 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | Ejecuta todo sin parar y el resultado dice *"sin los puntos de decisión de Metron (no hay sesión…)"* | No hay login en la app | Iniciar sesión en Autenticación Knowledge DB |
-| Igual, con *"la sesión de Metron ha caducado"* | Token caducado | Volver a iniciar sesión |
-| Igual, con *"el servidor no ha podido deliberar"* | Servidor caído, o sin desplegar la versión con `csk_deliberate` | Comprobar `/health`. Se reintenta solo en cuanto responde (con una espera de 15 segundos tras un fallo de conexión) |
+| `DELIBERATION_UNAVAILABLE`, con *"la sesión de Metron ha caducado"* | Token caducado (dura una hora) | Volver a iniciar sesión y repetir la llamada |
+| `DELIBERATION_UNAVAILABLE`, con *"el servidor no ha podido deliberar"* | Servidor caído, o sin desplegar la versión con `csk_deliberate` | Comprobar `/health`. Se reintenta solo en cuanto responde (con una espera de 15 segundos tras un fallo de conexión) |
 | Ejecuta sin parar y sin ningún aviso | Ningún punto se activó, **o el agente resolvió la decisión él mismo** | Mirar en el registro del agente si hubo `DECISION_REQUIRED` seguido de `csk_resolve_decision`. Ver sección 8 |
 | El agente recibe `DECISION_CONFLICT` | Ha pedido un valor distinto del que se decidió antes para esta captura | Si el usuario ha cambiado de opinión, resolver de nuevo con la otra opción; si no, repetir sin ese argumento |
 | Un punto nuevo nunca se activa | El hecho no está en el vocabulario, el valor no coincide, o la acción de `before` no se ejecuta en ese flujo | Comprobar el nombre exacto de la variable y que la release publicada lo incluye |
@@ -478,7 +501,7 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 2. **El motor es puro y determinista.** Mismos hechos, misma release y mismas resoluciones dan la misma respuesta. No llama a ningún modelo de lenguaje.
 3. **Una condición en error nunca autoriza la acción**, tampoco en autonomía.
 4. **Lo que se decide por delegación se informa** al usuario.
-5. **Sin Metron, la aplicación sigue funcionando.**
+5. **Sin Metron, la aplicación sigue funcionando; perderlo no pasa inadvertido.** Quien no lo usa no nota nada. Quien lo estaba usando decide si sigue sin él.
 6. **Lo que se prueba en local es lo que se publica**: el servidor de pruebas y `metron-studio publish` construyen el conocimiento con la misma función (`add_deliberation_knowledge`).
 
 ## 14. Límites conocidos y siguientes pasos
@@ -509,6 +532,7 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 | `scripts/run_deliberation_prototype.py` | Metron local en memoria para probar |
 | `scripts/generate_findings_vocabulary.py` | Generador del vocabulario |
 | `tests/test_deliberation.py` | Motor y operación |
+| `tests/test_lookup_explanations.py` | Búsqueda de explicaciones y qué se puede ver de un punto |
 | `tests/test_deliberation_release.py` | Release y servicio sobre PostgreSQL |
 
 **camera-calibrations**

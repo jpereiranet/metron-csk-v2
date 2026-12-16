@@ -270,6 +270,8 @@ Convergen en M5.
 Documentación: [DELIBERACION.md](DELIBERACION.md)
 
 - [x] Puntos de decisión evaluables y `csk_deliberate`
+- [x] Contexto en las preguntas, decisiones sobre la llamada a ejecutar y explicaciones consultables (ADR 0010)
+- [ ] Desplegar ADR 0010 y publicar la release con `DIA-900002` y las versiones nuevas de `DIA-000003` y `DIA-900001`
 - [x] Punto de control genérico en camera-calibrations
 - [x] Delegación en modo autónomo (`delegable`)
 - [x] Publicación en PostgreSQL con el vocabulario de hallazgos en la release
