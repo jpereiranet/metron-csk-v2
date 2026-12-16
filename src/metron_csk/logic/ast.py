@@ -32,6 +32,7 @@ ALLOWED_OPERATORS: frozenset[str] = frozenset(
         "between",
         "exists",
         "exists_distinct",
+        "contains",
         "count",
         "all",
         "any",
@@ -248,6 +249,20 @@ def _validate_structure_rec(node: Any, path: str, issues: list[ValidationIssue])
         _check_exact_keys(node, frozenset({"op", "var"}), frozenset(), path, issues)
         return
 
+    if op == "contains":
+        if not _check_exact_keys(node, frozenset({"op", "var", "value"}), frozenset(), path, issues):
+            return
+        needle = node["value"]
+        if not isinstance(needle, str) or not needle.strip():
+            issues.append(
+                ValidationIssue(
+                    path=f"{path}.value",
+                    code="invalid_literal",
+                    message="Operator 'contains' requires a non-blank string literal",
+                )
+            )
+        return
+
     if op == "exists_distinct":
         if not _check_exact_keys(
             node, frozenset({"op", "var"}), frozenset({"min", "max"}), path, issues
@@ -429,6 +444,20 @@ def _validate_vocab_rec(
                     path=f"{path}.var",
                     code="incompatible_var_type",
                     message=f"Operator 'exists_distinct' cannot operate on object '{var_decl.var_name}'",
+                )
+            )
+        return
+
+    if op == "contains":
+        if var_decl.value_type is not ValueType.LIST:
+            issues.append(
+                ValidationIssue(
+                    path=f"{path}.var",
+                    code="incompatible_var_type",
+                    message=(
+                        f"Operator 'contains' requires list variable, "
+                        f"got '{var_decl.var_name}' ({var_decl.value_type.value})"
+                    ),
                 )
             )
         return

@@ -312,3 +312,113 @@ def test_prototype_server_accepts_the_login_the_desktop_app_sends() -> None:
     client = TestClient(create_http_app(engine, build_auth("someone", password)))
     response = client.post("/v1/auth/login", json={"username": "someone", "password": password})
     assert response.status_code == 200, response.text
+
+
+# --- points that cannot be evaluated yet ----------------------------------------------------------
+
+
+def test_pending_decisions_are_returned_together_with_observe() -> None:
+    """A client that cannot produce the missing fact still has to put these to the user."""
+    needs_weight = _point(
+        "DIA-999000", when={"op": "gt", "var": "finding.weigh_dough.grams", "value": 900}
+    )
+    out = _run({"finding.probe_oven.crust": "BURNT"}, _point(), needs_weight)
+    assert out["verdict"] == "observe"
+    assert out["observe"] == ["weigh_dough"]
+    assert [d["decision_id"] for d in out["decisions"]] == ["DIA-999001"]
+
+
+# --- alerts: conditions on lists of messages (ADR 0009) -------------------------------------------
+
+ALERTS = "finding.session.warnings"
+ALERT_VOCAB = StateVocabulary(
+    [StateVar(ALERTS, ValueType.LIST), StateVar("finding.probe_oven.crust", ValueType.STRING)]
+)
+SMOKE = {"op": "contains", "var": ALERTS, "value": "smoke"}
+
+
+@pytest.mark.parametrize(
+    ("facts", "expected"),
+    [
+        ({}, TruthValue.UNKNOWN),
+        ({ALERTS: None}, TruthValue.UNKNOWN),
+        ({ALERTS: []}, TruthValue.FALSE),
+        ({ALERTS: ["door left open"]}, TruthValue.FALSE),
+        ({ALERTS: ["smoke"]}, TruthValue.TRUE),
+        ({ALERTS: ["door left open", "SMOKE_DETECTED in oven 2"]}, TruthValue.TRUE),
+        ({ALERTS: "smoke"}, TruthValue.ERROR),
+        ({ALERTS: ["smoke", 7]}, TruthValue.ERROR),
+        ({ALERTS: [7]}, TruthValue.ERROR),
+    ],
+)
+def test_contains_truth_table(facts: dict[str, Any], expected: TruthValue) -> None:
+    assert evaluate_predicate(SMOKE, facts, ALERT_VOCAB).truth is expected
+
+
+@given(
+    items=st.lists(st.text(max_size=12), max_size=6),
+    needle=st.text(min_size=1, max_size=4).filter(lambda s: bool(s.strip())),
+)
+def test_contains_is_a_case_insensitive_search_over_the_messages(items: list[str], needle: str) -> None:
+    node = {"op": "contains", "var": ALERTS, "value": needle}
+    expected = any(needle.casefold() in item.casefold() for item in items)
+    truth = evaluate_predicate(node, {ALERTS: items}, ALERT_VOCAB).truth
+    assert truth is (TruthValue.TRUE if expected else TruthValue.FALSE)
+
+
+@pytest.mark.parametrize(
+    ("node", "code"),
+    [
+        ({"op": "contains", "var": ALERTS, "value": ""}, "invalid_literal"),
+        ({"op": "contains", "var": ALERTS, "value": "   "}, "invalid_literal"),
+        ({"op": "contains", "var": ALERTS, "value": 3}, "invalid_literal"),
+        ({"op": "contains", "var": ALERTS}, "missing_field"),
+        ({"op": "contains", "var": "finding.probe_oven.crust", "value": "x"}, "incompatible_var_type"),
+    ],
+)
+def test_invalid_contains_is_reported(node: dict[str, Any], code: str) -> None:
+    issues = validate_deliberation(_spec(when=node), ALERT_VOCAB)
+    assert any(code in f"{i.code} {i.message}".lower() for i in issues), issues
+
+
+def test_contains_is_in_the_published_predicate_schema() -> None:
+    from pathlib import Path
+
+    import jsonschema
+
+    root = Path(__file__).resolve().parents[1]
+    schema = json.loads((root / "schemas/predicate.schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(SMOKE, schema)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({**SMOKE, "value": 3}, schema)
+
+
+def test_an_alert_activates_a_decision_point() -> None:
+    point = _point(when=SMOKE)
+
+    def run(alerts: list[str]) -> str:
+        out = deliberate((point,), action="serve", facts={ALERTS: alerts}, vocab=ALERT_VOCAB)
+        return str(out["verdict"])
+
+    assert run(["Smoke detected"]) == "ask"
+    assert run(["door left open"]) == "proceed"
+
+
+def test_the_application_vocabulary_declares_session_alerts_and_statuses() -> None:
+    """What the camera-calibration checkpoint reports about its session must not be dropped."""
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    doc = yaml.safe_load(
+        (root / "knowledge/vocabularies/camera_calibration.findings.yaml").read_text(encoding="utf-8")
+    )
+    declared = {v["var_name"]: v["value_type"] for v in doc["variables"]}
+    assert declared["finding.session.warnings"] == "list"
+    stages = (
+        "raw_target multicapture cgats_sample uniformity radio_color "
+        "models analysis tone_curve profiles experiments"
+    )
+    for stage in stages.split():
+        assert declared[f"finding.session.statuses.{stage}"] == "string"

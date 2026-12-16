@@ -1,7 +1,8 @@
 """Generate the ``finding.*`` state variables of an application from observed tool results.
 
-Input: a JSON object mapping fact names (``finding.<tool>.<path>``) to observed scalar values, as
-produced by the application's decision checkpoint. Output: a ``*.findings.yaml`` vocabulary file.
+Input: a JSON object mapping fact names (``finding.<tool>.<path>``) to observed values (scalars or
+lists of strings), as produced by the application's decision checkpoint.
+Output: a ``*.findings.yaml`` vocabulary file.
 Existing ids are preserved, so regenerating with more observations only appends variables.
 """
 
@@ -24,6 +25,8 @@ def _value_type(value: Any) -> str:
         return "bool"
     if isinstance(value, (int, float)):
         return "float"
+    if isinstance(value, list):
+        return "list"
     return "string"
 
 

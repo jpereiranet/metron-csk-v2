@@ -159,6 +159,7 @@ def test_schema_covers_all_closed_operators() -> None:
         {"op": "between", "var": "a", "min": 0.0, "max": 1.0, "inclusive": False},
         {"op": "exists", "var": "a.b"},
         {"op": "exists_distinct", "var": "capture.polarization", "min": 2},
+        {"op": "contains", "var": "a", "value": "clipped"},
         {
             "op": "count",
             "var": "captures",
