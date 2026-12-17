@@ -88,6 +88,7 @@ def test_migrations_from_scratch_and_idempotency(pg_conn: psycopg.Connection[obj
         "005_rls_policies.sql",
         "006_access_log_retention.sql",
         "007_user_password_hash.sql",
+        "008_runtime_experience.sql",
     ]
     applied_2 = apply_migrations(pg_conn)
     assert applied_2 == []

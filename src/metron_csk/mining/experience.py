@@ -164,3 +164,76 @@ def promotion_decision(
     if _wilson_lower_bound(verified_successes, stats.runs) < min_lower_bound:
         return None
     return "agent_validated"
+
+
+# --- from recorded executions to a review of the method (roadmap MP9) --------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class MethodRun:
+    """One execution of a published method, as recorded in ``csk_runtime`` (plan + step runs + outcome)."""
+
+    plan_id: str
+    method_id: str
+    method_version: str
+    final_status: str  # completed | failed | abandoned
+    planned_tools: tuple[str, ...]
+    executed_tools: tuple[str, ...]
+    verified: bool  # the acceptance rules passed; "completed" alone is not verification
+    duration_ms: float = 0.0
+
+    @property
+    def completed(self) -> bool:
+        return self.final_status == "completed"
+
+
+@dataclass(frozen=True, slots=True)
+class MethodReview:
+    method_id: str
+    stats: MethodStats
+    verified_successes: int
+    divergences: tuple[Divergence, ...]
+    proposals: tuple[RevisionProposal, ...]
+    promote_to: str | None
+
+
+def review_method(
+    method_id: str,
+    runs: Sequence[MethodRun],
+    *,
+    current_origin: str,
+    min_runs: int = 5,
+) -> MethodReview:
+    """Confidence, divergences, revision proposals and promotion for one method, from its recorded runs.
+
+    Only runs of ``method_id`` count. Nothing is changed: the result is a recommendation, because published
+    versions are immutable and a new version is a human decision.
+    """
+    own = [r for r in runs if r.method_id == method_id]
+    tracker = K5ConfidenceTracker()
+    for r in own:
+        tracker.ingest_agent_trace(
+            {
+                "plan_id": r.plan_id,
+                "method_id": method_id,
+                "completed": r.completed,
+                "duration_ms": r.duration_ms,
+            }
+        )
+    stats = tracker.compute_stats(method_id)
+    verified = sum(1 for r in own if r.completed and r.verified)
+    divergences = tuple(
+        compare_plan_to_execution(r.plan_id, r.planned_tools, r.executed_tools)
+        for r in own
+        if r.executed_tools
+    )
+    return MethodReview(
+        method_id=method_id,
+        stats=stats,
+        verified_successes=verified,
+        divergences=divergences,
+        proposals=tuple(propose_revisions(method_id, divergences, min_runs=min_runs)),
+        promote_to=promotion_decision(
+            stats, verified_successes=verified, current_origin=current_origin, min_runs=min_runs
+        ),
+    )

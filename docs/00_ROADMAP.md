@@ -212,7 +212,7 @@ con su nota.
 - [x] **MP6** Parámetros elegidos frente a por defecto, reglas de bifurcación, estadísticas de deliberación y contraste con los `DIA` curados (`mining/decisions.py`).
 - [x] **MP7** Calidad (`mining/quality.py`): división por sesión, estado de evidencia (`insufficient`/`experimental`/`mined`/`validated`) y frontera de Pareto.
 - [ ] **MP8** Síntesis del candidato (`mining/candidate.py`) con guardas, opcionales, `default_args`, aristas `branch` y evidencia enlazada. *Parcial:* falta la asistencia de lenguaje M8 y la revisión humana M10.
-- [ ] **MP9** Bucle K5. *Parcial:* divergencia plan/ejecución, propuestas de revisión y decisión de promoción, como funciones puras. Falta persistir `csk_runtime.outcomes` y alimentarlo desde las trazas.
+- [ ] **MP9** Bucle K5 ([ADR 0014](adr/0014-k5-experience-persistence.md)). *Parcial:* migración 008, `store/experience.py` (escritura de resultados y pasos, lectura de ejecuciones, propuestas persistentes), `mining/outcomes.py` y `review_method`. **Las pruebas contra PostgreSQL no se han ejecutado** (no había base). Falta decidir cómo la aplicación informa el cierre de una ejecución para que algo escriba `outcomes` en producción.
 - [ ] **MP10** Benchmark (`benchmarks/mining_suite.py`). *Parcial:* mide **equivalencia** del método minado con el curado sobre datos sintéticos (ejecutable, mismos efectos, orden, guardas y bifurcación recuperada). No demuestra que un método minado de trazas reales supere al curado.
 
 **Criterio de salida.** Un método minado supera la misma suite que su equivalente curado en M5.

@@ -135,6 +135,9 @@ class TraceStepEvent:
     goal_outcome: str | None = None
     metrics: Mapping[str, float] = field(default_factory=dict)
     origin: str | None = None
+    # ISO-8601 time the step started and the acceptance verdict of its rules, when the capture records them.
+    timestamp: str | None = None
+    acceptance_result: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -191,6 +194,8 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                     if isinstance(v, (int, float)) and not isinstance(v, bool)
                 },
                 origin=ext_m7.get("origin"),
+                timestamp=ext_m7.get("timestamp") or ev.get("timestamp"),
+                acceptance_result=ext_m7.get("acceptance_result"),
             )
         )
     return out
