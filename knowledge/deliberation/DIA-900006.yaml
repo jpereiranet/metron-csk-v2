@@ -1,0 +1,55 @@
+id: DIA-900006
+version: "1.0.0"
+label: Too few pixels per patch
+entity:
+  slug: too_few_pixels_per_patch
+  summary: >-
+    At least one patch was measured from fewer than 64 pixels.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Fewer than 64 sampled pixels in the smallest patch
+  causes:
+    - small_sampling_area_or_distant_chart
+  discriminating_checks:
+    - Look at the sampling boxes over the chart
+  remedies:
+    - Sample a larger part of each patch or photograph the chart closer
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: lt
+    var: finding.request.prepare_stage_05_06_dataset.min_pixels_per_patch
+    value: 64
+  decider: user
+  question: >-
+    Some patches were measured from very few pixels, so their values will be noisy. How should the
+    calibration continue?
+  rationale: >-
+    The noise of a patch mean falls with the number of pixels averaged. If the patch borders are
+    clean, sampling a larger part of each patch fixes it without a new photograph.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.min_pixels_per_patch
+      label: Pixels in the smallest patch
+    - var: finding.request.prepare_stage_05_06_dataset.sampling_fraction
+      label: Fraction of each patch sampled now
+    - var: finding.request.prepare_stage_05_06_dataset.suggested_sampling_fraction
+      label: Fraction proposed
+  recommended: enlarge
+  delegable: true
+  options:
+    - id: enlarge
+      label: Sample a larger part of each patch, measure again and continue
+      actor: agent
+      arguments:
+        sampling_fraction:
+          fact: finding.request.prepare_stage_05_06_dataset.suggested_sampling_fraction
+    - id: retake
+      label: Stop and photograph the chart closer
+      actor: user
+    - id: continue
+      label: Continue with these measurements
+      actor: agent

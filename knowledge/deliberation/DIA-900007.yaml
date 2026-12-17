@@ -1,0 +1,48 @@
+id: DIA-900007
+version: "1.0.0"
+label: Ill-conditioned calibration data
+entity:
+  slug: ill_conditioned_calibration_data
+  summary: >-
+    The Gram matrix of the camera responses has a condition number above 10^4.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Gram condition number above 10^4
+  causes:
+    - nearly_collinear_camera_responses
+  discriminating_checks:
+    - Inspect the condition number of the prepared dataset
+  remedies:
+    - Include a regularised model in the comparison
+deliberation:
+  before: [fit_and_compare_stage_07_models]
+  when:
+    op: gt
+    var: finding.request.fit_and_compare_stage_07_models.gram_condition_number
+    value: 10000
+  decider: user
+  question: >-
+    The measurements are ill-conditioned, so an ordinary colour matrix may come out unstable.
+    Should a regularised model be fitted as well?
+  rationale: >-
+    When the three camera channels are nearly collinear over the chart, least squares amplifies
+    noise into large matrix coefficients. Regularisation limits them, and cross-validation then
+    shows whether it helps.
+  show:
+    - var: finding.request.fit_and_compare_stage_07_models.gram_condition_number
+      label: Condition number
+  recommended: regularise
+  delegable: true
+  options:
+    - id: regularise
+      label: Fit and compare including a regularised matrix
+      actor: agent
+      arguments:
+        model_names: [linear_ccm, white_preserving_ccm, regularized_ccm, rpcc2]
+    - id: as_planned
+      label: Fit the models as planned
+      actor: agent

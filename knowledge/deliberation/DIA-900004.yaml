@@ -1,0 +1,52 @@
+id: DIA-900004
+version: "1.0.0"
+label: Reference values do not seem to belong to this chart
+entity:
+  slug: reference_does_not_match_the_chart
+  summary: >-
+    The measured patches match the reference values poorly in every reading order that was tried.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - High median colour difference between measured and reference patches in every scan order
+  causes:
+    - wrong_reference_file_or_non_linear_input
+  discriminating_checks:
+    - Check that the CGATS file is the one of this chart and that the image is linear
+  remedies:
+    - Load the reference of this chart or fix the input encoding
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: eq
+    var: finding.request.prepare_stage_05_06_dataset.sequence_cause
+    value: CHART_REF_OR_ENCODING_MISMATCH
+  decider: user
+  question: >-
+    The measurements are far from the reference values, and no other patch order improves it.
+    Either the reference file belongs to another chart or the image is not linear. What should be
+    checked?
+  rationale: >-
+    A rotation is fixed by reordering the patches. An error that survives every order points to
+    the reference file or to the encoding of the input, and only the person who made the capture
+    knows which chart and which file were used.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.median_delta_e00
+      label: Median dE00 with the current order
+    - var: finding.request.prepare_stage_05_06_dataset.best_median_delta_e00
+      label: Median dE00 with the best order tried
+  recommended: other_reference
+  delegable: false
+  options:
+    - id: other_reference
+      label: Stop and load the reference file of this chart
+      actor: user
+    - id: check_encoding
+      label: Stop and check that the image is linear
+      actor: user
+    - id: continue
+      label: Continue anyway
+      actor: agent

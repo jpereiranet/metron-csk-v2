@@ -1,0 +1,58 @@
+id: DIA-900003
+version: "1.0.0"
+label: Patches are read in the wrong order
+entity:
+  slug: patches_read_in_the_wrong_order
+  summary: >-
+    The measured patches match the reference values poorly in the current reading order and well in another one.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - High median colour difference between measured and reference patches that drops with another scan order
+  causes:
+    - chart_rotated_or_scan_order_mismatch
+  discriminating_checks:
+    - Compare the median dE00 of every candidate scan order
+  remedies:
+    - Pair the patches in the order that fits
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: eq
+    var: finding.request.prepare_stage_05_06_dataset.sequence_cause
+    value: SCAN_ORDER_OR_ORIENTATION_MISMATCH
+  decider: user
+  question: >-
+    With the current patch order the measurements do not match the reference, and reading the
+    patches in another order they do. The chart is probably rotated. Should the order be corrected?
+  rationale: >-
+    When patches are paired with the wrong reference values the model is fitted to nonsense, and
+    nothing fails visibly. An order that brings the median colour difference down to a coherent
+    level is strong evidence of a rotation or a different reading order.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.scan_order
+      label: Current reading order
+    - var: finding.request.prepare_stage_05_06_dataset.median_delta_e00
+      label: Median dE00 with the current order
+    - var: finding.request.prepare_stage_05_06_dataset.suggested_scan_order
+      label: Reading order that fits
+    - var: finding.request.prepare_stage_05_06_dataset.best_median_delta_e00
+      label: Median dE00 with that order
+  recommended: reorder
+  delegable: true
+  options:
+    - id: reorder
+      label: Pair the patches in the order that fits and continue
+      actor: agent
+      arguments:
+        scan_order:
+          fact: finding.request.prepare_stage_05_06_dataset.suggested_scan_order
+    - id: keep
+      label: Continue with the current order
+      actor: agent
+    - id: replace_chart
+      label: Stop and place the chart corners again
+      actor: user

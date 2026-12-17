@@ -1,0 +1,48 @@
+id: DIA-900008
+version: "1.0.0"
+label: Capture taken at a high ISO
+entity:
+  slug: capture_taken_at_a_high_iso
+  summary: >-
+    The capture was taken above ISO 400, which is unusual for scientific calibration work.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - ISO above 400 in the capture metadata
+  causes:
+    - insufficient_light_or_camera_setting
+  discriminating_checks:
+    - Read the ISO from the capture metadata
+  remedies:
+    - Repeat the capture at base ISO
+deliberation:
+  before: [run_stage_04_sampling]
+  when:
+    op: gt
+    var: finding.request.run_stage_04_sampling.iso
+    value: 400
+  decider: user
+  question: >-
+    This photograph was taken at a high ISO. For calibration work the chart should be captured at
+    base ISO. Can it be repeated?
+  rationale: >-
+    Raising the ISO increases noise and reduces the usable dynamic range, and both go directly
+    into the patch measurements. The threshold of 400 is a criterion set by the laboratory for
+    scientific work.
+  show:
+    - var: finding.request.run_stage_04_sampling.iso
+      label: ISO of the capture
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop and photograph the chart again at base ISO
+      actor: user
+    - id: robust
+      label: Continue, measuring the patches with a robust estimator
+      actor: agent
+      arguments:
+        estimator: trimmed_mean

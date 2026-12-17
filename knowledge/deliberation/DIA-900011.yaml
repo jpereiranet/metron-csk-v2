@@ -1,0 +1,79 @@
+id: DIA-900011
+version: "1.0.0"
+label: Selected model is not clearly better than a matrix
+entity:
+  slug: selected_model_is_not_clearly_better
+  summary: >-
+    The selected non-linear model and the best model that fits the format exactly are not distinguishable on held-out patches.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Paired out-of-fold comparison against the best exact model with p above 0.05
+  causes:
+    - improvement_within_sampling_noise
+  discriminating_checks:
+    - Run a paired test on the out-of-fold errors of both models
+  remedies:
+    - Export the model that the format represents exactly
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: not
+        arg:
+            op: and
+            args:
+              - op: gt
+                var: finding.request.export_stage_09_profile.overfitting_ratio
+                value: 1.5
+              - op: gt
+                var: finding.request.export_stage_09_profile.cv_minus_train_delta_e00
+                value: 0.25
+              - op: eq
+                var: finding.request.export_stage_09_profile.simpler_model_available
+                value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.exact_model_available
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.selected_is_exact
+        value: false
+      - op: gt
+        var: finding.request.export_stage_09_profile.p_value_vs_exact_model
+        value: 0.05
+  decider: user
+  question: >-
+    The selected model scores better than the best matrix, but the difference is small enough to
+    be chance. Should the matrix be exported, which is simpler and more robust?
+  rationale: >-
+    With a few dozen patches, small differences in mean error reorder models from one capture to
+    the next. When a paired test on held-out patches cannot tell the two apart, the extra
+    complexity has no demonstrated benefit.
+  show:
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Selected model
+    - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      label: Its error on patches it has not seen (mean dE00)
+    - var: finding.request.export_stage_09_profile.exact_model
+      label: Best model that fits the format exactly
+    - var: finding.request.export_stage_09_profile.exact_model_cv_delta_e00
+      label: Its error on patches it has not seen (mean dE00)
+    - var: finding.request.export_stage_09_profile.p_value_vs_exact_model
+      label: p-value of the difference
+  recommended: exact
+  delegable: true
+  options:
+    - id: exact
+      label: Export the best model that fits the format exactly
+      actor: agent
+      arguments:
+        model_name:
+          fact: finding.request.export_stage_09_profile.exact_model
+        include_huesatmap: false
+    - id: selected
+      label: Export the selected model
+      actor: agent

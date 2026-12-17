@@ -1,0 +1,45 @@
+id: DIA-900009
+version: "1.0.0"
+label: The white patch is clipped
+entity:
+  slug: white_patch_is_clipped
+  summary: >-
+    The brightest patch of the chart has saturated or nearly saturated pixels.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Saturated or nearly saturated pixels in the brightest patch
+  causes:
+    - overexposed_capture
+  discriminating_checks:
+    - Check the saturation statistics of the brightest patch
+  remedies:
+    - Repeat the capture with less exposure
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: eq
+    var: finding.request.prepare_stage_05_06_dataset.white_patch_clipped
+    value: true
+  decider: user
+  question: >-
+    The brightest patch of the chart is clipped. The profile would be wrong in the highlights. Can
+    the photograph be repeated with less exposure?
+  rationale: >-
+    A clipped channel no longer measures the light that reached it, so the white point and any
+    model anchored to it are biased. It cannot be repaired after the capture.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.white_patch_id
+      label: Clipped patch
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop and photograph the chart again with less exposure
+      actor: user
+    - id: continue
+      label: Continue and report that the highlights are not reliable
+      actor: agent

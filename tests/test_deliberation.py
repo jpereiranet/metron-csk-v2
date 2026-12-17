@@ -571,6 +571,10 @@ def test_the_export_decision_point_of_the_calibration_app() -> None:
         p + "requires_approximation": True,
         p + "exact_model_available": True,
         p + "exact_model": "linear_ccm",
+        p + "p_value_vs_exact_model": 0.01,
+        p + "overfitting_ratio": 1.2,
+        p + "cv_minus_train_delta_e00": 0.2,
+        p + "simpler_model_available": True,
     }
     asked = deliberate((point,), action=action, facts=facts, vocab=vocab)
     assert asked["verdict"] == "ask"

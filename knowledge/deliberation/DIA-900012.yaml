@@ -1,0 +1,46 @@
+id: DIA-900012
+version: "1.0.0"
+label: Camera name in the DCP is not verified
+entity:
+  slug: camera_name_in_the_dcp_is_not_verified
+  summary: >-
+    The camera name that will be written into the DCP was built from EXIF fields, because the source does not state it.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - DCP export from a capture that is not a DNG, without an explicit UniqueCameraModel
+  causes:
+    - camera_name_built_from_exif
+  discriminating_checks:
+    - Compare the name with the UniqueCameraModel of a DNG from the same camera
+  remedies:
+    - Provide the exact UniqueCameraModel
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: eq
+    var: finding.request.export_stage_09_profile.camera_name_constructed
+    value: true
+  decider: user
+  question: >-
+    This RAW is not a DNG, so the camera name of the profile has been built from the EXIF data. If
+    it is not the name Adobe uses for this camera, the profile will not appear in Lightroom or
+    Camera Raw. Is the name right?
+  rationale: >-
+    Adobe software offers a DCP only for images whose UniqueCameraModel equals the one in the
+    profile. EXIF make and model often differ from that name, and a mismatch produces no error.
+  show:
+    - var: finding.request.export_stage_09_profile.camera_name
+      label: Name that would be written
+  recommended: provide
+  delegable: false
+  options:
+    - id: provide
+      label: Stop so the user can confirm or type the name, then export with unique_camera_model
+      actor: user
+    - id: as_is
+      label: Export with this name
+      actor: agent

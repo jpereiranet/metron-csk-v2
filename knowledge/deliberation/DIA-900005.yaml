@@ -1,0 +1,46 @@
+id: DIA-900005
+version: "1.0.0"
+label: The two green channels disagree
+entity:
+  slug: green_channels_disagree
+  summary: >-
+    At least one patch shows a relative difference between the two green CFA channels above 2 percent.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Large relative difference between G1 and G2 in at least one patch
+  causes:
+    - cfa_pattern_misread_or_uneven_illumination
+  discriminating_checks:
+    - Check the CFA layout of the RAW file and the evenness of the light
+  remedies:
+    - Verify how the RAW is decoded before fitting
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: gt
+    var: finding.request.prepare_stage_05_06_dataset.green_asymmetry_pct
+    value: 2.0
+  decider: user
+  question: >-
+    The two green channels of the sensor differ more than expected in at least one patch. It can
+    be a misread CFA pattern, or uneven light or vignetting. Should the calibration continue?
+  rationale: >-
+    Both green photosites see nearly the same light, so a large difference questions either the
+    decoding of the mosaic or the capture. A misread pattern invalidates every measurement, while
+    a difference caused by shading may be tolerable.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.green_asymmetry_pct
+      label: Largest G1/G2 difference (%)
+  recommended: review
+  delegable: false
+  options:
+    - id: review
+      label: Stop and review the RAW file and the lighting
+      actor: user
+    - id: continue
+      label: Continue
+      actor: agent

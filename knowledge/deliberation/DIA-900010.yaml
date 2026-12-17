@@ -1,0 +1,66 @@
+id: DIA-900010
+version: "1.0.0"
+label: Selected model is overfitted
+entity:
+  slug: selected_model_is_overfitted
+  summary: >-
+    The model about to be exported performs much worse on held-out patches than on the patches it was fitted to.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Cross-validation error above 1.5 times the training error and more than 0.25 dE00 higher
+  causes:
+    - model_too_flexible_for_the_number_of_patches
+  discriminating_checks:
+    - Compare training and cross-validation error
+  remedies:
+    - Export the best fitted model that does not overfit
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: gt
+        var: finding.request.export_stage_09_profile.overfitting_ratio
+        value: 1.5
+      - op: gt
+        var: finding.request.export_stage_09_profile.cv_minus_train_delta_e00
+        value: 0.25
+      - op: eq
+        var: finding.request.export_stage_09_profile.simpler_model_available
+        value: true
+  decider: user
+  question: >-
+    The selected model fits the chart much better than it predicts patches it has not seen: it is
+    overfitted. Should a simpler model be exported instead?
+  rationale: >-
+    The training error rewards a model for memorising the chart. The cross-validation error is
+    the estimate of how the profile behaves on other colours, and a large gap between the two
+    means the extra flexibility is not real.
+  show:
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Selected model
+    - var: finding.request.export_stage_09_profile.model_train_delta_e00
+      label: Error on the patches it was fitted to (mean dE00)
+    - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      label: Error on patches it has not seen (mean dE00)
+    - var: finding.request.export_stage_09_profile.simpler_model
+      label: Best model that does not overfit
+    - var: finding.request.export_stage_09_profile.simpler_model_cv_delta_e00
+      label: Error of that model on patches it has not seen (mean dE00)
+  recommended: simpler
+  delegable: true
+  options:
+    - id: simpler
+      label: Export the best model that does not overfit
+      actor: agent
+      arguments:
+        model_name:
+          fact: finding.request.export_stage_09_profile.simpler_model
+        include_huesatmap: false
+    - id: selected
+      label: Export the selected model anyway
+      actor: agent
