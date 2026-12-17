@@ -49,7 +49,7 @@ Convergen en M5.
 | **M4** | Fábrica de destilación | Esquema DR, puertas, prompts, conjunto de oro y selección de modelo | §18 | M0 | En curso |
 | **M5** | Reglas y procedimientos curados | `RUL/STD/DIA`, `GOL/MTH`, `RPT` mínimos para el caso de referencia | §5, §11.3-4 | M1–M4 | Pendiente |
 | **M6** | API y MCP de agente | Herramientas `csk_*` funcionando; caso de referencia con un agente real | §8, §9 | M2, M5 | Pendiente |
-| **M7** | Minería de trazas v2 | `trace_bridge` enriquecido y pipeline M0–M10 de minería | §10 | M3, M6 | Pendiente |
+| **M7** | Minería de trazas v2 | `trace_bridge` enriquecido y pipeline M0–M10 de minería | §10 | M3, M6 | En curso (prototipo de una traza; véanse MP0–MP10) |
 | **M8** | Evaluación y endurecimiento | Suite bilingüe en CI, RLS, límites de tasa, auditoría | §13, §14 | M6, M7 | Pendiente |
 | **M9** | Segunda aplicación e idiomas | `imageqa` incorporada; canal de traducción completo | §15 H7, §17 | M8 | Pendiente |
 
@@ -195,12 +195,24 @@ Convergen en M5.
 
 **Objetivo.** Convertir trazas en conocimiento de control, no en listas de nombres (§10).
 
-**Entregables**
-- [x] Cambios en `trace_bridge` (origen, herramienta, capacidad, objetivo, referencia al plan) en `camera-calibrations`.
-- [x] Pipeline M0–M10: ingestión, normalización con el vocabulario, segmentación por objetivo, inferencia de precondiciones y efectos por diferencia de estados, descubrimiento de proceso con variantes, parámetros y decisiones, resultados con protocolo de evaluación, síntesis de candidato, verificación de ejecutabilidad.
-- [x] Puerta de calidad *agent-executable* para promover candidatos.
-- [x] Ingestión de trazas generadas por agentes (`plan_id`) y estadísticas de confianza por método.
-- [x] Reproducción de la sesión de ejemplo de v1 como regresión.
+**Estado real (2026-12-17).** Existe un prototipo de una sola traza en `src/metron_csk/mining/` (ingesta,
+secuencia lineal, efectos por diferencia de estado, puerta de ejecutabilidad, contador de éxito en memoria).
+No hay segmentación por objetivo, inferencia entre sesiones, variantes, parámetros ni decisiones, y la captura
+de la aplicación no emite deliberaciones. Las casillas de abajo reflejan eso; las marcadas antes como hechas
+correspondían al prototipo, no al diseño.
+
+**Entregables** (hitos de trabajo MP0–MP10)
+- [ ] **MP0** Reconciliar roadmap y código (hecho) y ADR de la decisión sobre PM4Py o implementación propia (pendiente).
+- [x] **MP1** Registro de deliberación en la traza: esquema, lectura y `applied` ampliado ([ADR 0012](adr/0012-deliberation-records-in-traces.md)). Pendiente fuera de este repositorio: que `trace_bridge` lo emita.
+- [ ] **MP2** Corpus de trazas de agente (éxito, fallo, abandono) con `plan_id` y objetivo; N ≥ 10 sesiones por objetivo.
+- [ ] **MP3** Normalización con mapa operación↔capacidad derivado del manifiesto y segmentación por objetivo (M1, M2).
+- [ ] **MP4** Precondiciones mínimas compartidas entre sesiones y efectos con soporte estadístico (M3).
+- [ ] **MP5** Descubrimiento de proceso con variantes, ramas y opcionales (M4).
+- [ ] **MP6** Parámetros, reglas de decisión y contraste de las bifurcaciones minadas con los `DIA` curados (M5).
+- [ ] **MP7** Calidad: etiqueta de éxito, Pareto, validación independiente y regla de N sesiones (M6).
+- [ ] **MP8** Síntesis del candidato con evidencia enlazada, asistencia de lenguaje en `staging/` y puerta de revisión (M7, M8, M10).
+- [ ] **MP9** Bucle K5: persistir `csk_runtime.outcomes`, `curated` → `agent_validated`, propuestas por divergencia plan/ejecución.
+- [ ] **MP10** Benchmark en `benchmarks/`: un método minado supera la misma suite que su equivalente curado.
 
 **Criterio de salida.** Un método minado supera la misma suite que su equivalente curado en M5.
 

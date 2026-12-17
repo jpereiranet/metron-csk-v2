@@ -231,7 +231,7 @@ def deliberate(
     """
     answers = dict(resolutions or {})
     decisions: list[dict[str, Any]] = []
-    applied: list[dict[str, str]] = []
+    applied: list[dict[str, Any]] = []
     arguments: dict[str, Any] = {}
     observe: set[str] = set()
     errors: list[str] = []
@@ -296,6 +296,13 @@ def deliberate(
                 "option_id": answer,
                 "option_label": str(chosen["label"]),
                 "decided_by": "delegation" if delegated else "answer",
+                # What was on the table, so that a trace can record the alternatives not taken (ADR 0012).
+                "decider": spec["decider"],
+                "options_offered": [str(o["id"]) for o in spec["options"]],
+                "recommended": spec.get("recommended"),
+                "evidence": {v: facts[v] for v in _predicate_vars(spec["when"]) if v in facts}
+                if point.reveal_evidence
+                else {},
             }
         )
         stopped = stopped or chosen["actor"] == "user"

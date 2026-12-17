@@ -15,6 +15,7 @@ from metron_csk.logic import (
     validate_effect_against_vocabulary,
     validate_predicate_against_vocabulary,
 )
+from metron_csk.mining.deliberation_trace import DeliberationRecord, parse_deliberations
 
 # Canonical mapping from v1/v2 module_id or operation_id to camera_calibration tool names
 _OP_TO_TOOL: dict[str, str] = {
@@ -122,6 +123,10 @@ class TraceStepEvent:
     outcome: Any
     state_before: dict[str, Any]
     state_after: dict[str, Any]
+    # Decision points that gated this step, with the options offered (ADR 0012). Malformed records are
+    # reported in ``deliberation_issues``; they are never dropped silently nor repaired by guessing.
+    deliberations: tuple[DeliberationRecord, ...] = ()
+    deliberation_issues: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,6 +156,7 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
         tool_name = ext_m7.get("tool_name")
         if not tool_name and isinstance(op_id, str) and op_id.startswith("camera_calibration.mcp."):
             tool_name = op_id.split(".")[-1]
+        deliberations, delib_issues = parse_deliberations(ext_m7.get("deliberations"))
         out.append(
             TraceStepEvent(
                 sequence=int(ev.get("sequence", len(out) + 1)),
@@ -164,6 +170,8 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                 outcome=ev.get("outcome"),
                 state_before=dict(ev.get("state_before") or {}),
                 state_after=dict(ev.get("state_after") or {}),
+                deliberations=tuple(deliberations),
+                deliberation_issues=tuple(delib_issues),
             )
         )
     return out

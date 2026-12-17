@@ -97,6 +97,10 @@ def test_resolution_releases_the_action_with_the_option_arguments() -> None:
             "option_id": "scrape",
             "option_label": "Scrape it",
             "decided_by": "answer",
+            "decider": "user",
+            "options_offered": ["scrape", "as_is", "bake_again"],
+            "recommended": "scrape",
+            "evidence": {"finding.probe_oven.crust": "BURNT"},
         }
     ]
 
