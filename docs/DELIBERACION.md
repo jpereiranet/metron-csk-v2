@@ -390,6 +390,28 @@ Para reaccionar a un **aviso** de la aplicación se usa `contains` sobre una var
 
 Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<herramienta>.*`. Ejemplo completo en `knowledge/deliberation/DIA-900002.yaml`: antes de exportar, si el modelo pedido solo cabe aproximado y hay otro que cabe exacto, la opción recomendada fija `model_name: {fact: finding.request.export_stage_09_profile.exact_model}`. Si la aplicación no describe esa llamada, el punto no se activa.
 
+### Los puntos de `camera_calibration`
+
+| Id | Antes de | Se activa cuando | Recomienda | Puede decidirlo el agente solo |
+|---|---|---|---|---|
+| `DIA-000003` | preparar datos | gradiente de iluminación sobre la carta | compensar | ver YAML |
+| `DIA-900001` | ajustar modelos | referencia adaptada cromáticamente | ver YAML | ver YAML |
+| `DIA-900002` | exportar | el modelo no cabe exacto y es claramente mejor que uno que sí | ver YAML | ver YAML |
+| `DIA-900003` | preparar datos | los parches encajan en otro orden de lectura | corregir el orden | sí |
+| `DIA-900004` | preparar datos | la referencia no encaja en ningún orden | cargar otra referencia | no |
+| `DIA-900005` | preparar datos | G1 y G2 difieren más de un 2 % | parar y revisar | no |
+| `DIA-900006` | preparar datos | algún parche con menos de 64 píxeles | ampliar el muestreo y volver a medir | sí |
+| `DIA-900007` | ajustar modelos | número de condición > 10⁴ | incluir un modelo regularizado | sí |
+| `DIA-900008` | muestrear | ISO > 400 | repetir a ISO base | no |
+| `DIA-900009` | preparar datos | parche blanco saturado | repetir con menos exposición | no |
+| `DIA-900010` | exportar | validación cruzada > 1,5 × entrenamiento, y > 0,25 dE00 por encima | exportar el mejor modelo que no sobreajusta | sí |
+| `DIA-900011` | exportar | no sobreajusta, pero no se distingue de la matriz (p > 0,05) | exportar la matriz | sí |
+| `DIA-900012` | exportar | DCP con el nombre de cámara construido desde el EXIF | confirmar el nombre | no |
+
+`DIA-900010`, `DIA-900011` y `DIA-900002` hablan de qué modelo exportar y sus condiciones se excluyen entre sí: sale como mucho una de las tres. `DIA-900002` 1.1.0 depende de hechos que publica la versión de la aplicación que incluye `mcp/request_facts.py`, así que la aplicación se actualiza antes de publicar la release.
+
+Cubiertos por `tests/test_camera_calibration_decision_points.py`. No se ha añadido tarea en `benchmarks/`: esos tests evalúan cada punto en sus umbrales contra el motor real.
+
 ### Paso 5. Criterios para escribirlo bien
 
 - **Condicionar sobre el diagnóstico de la aplicación antes que sobre un número.** `status == LIKELY_NONUNIFORMITY` es mejor que `caída > 7,3`: el umbral ya lo decidió quien implementó el análisis. Si se introduce un umbral, debe poder justificarse con una fuente.
