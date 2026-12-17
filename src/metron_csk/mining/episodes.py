@@ -1,0 +1,252 @@
+"""M1-M3: normalisation, segmentation by goal and inference of tool contracts (roadmap MP3, MP4).
+
+An *episode* is the part of one session that pursues one goal. Everything downstream (process discovery,
+parameters, decisions, quality) works on episodes, never on raw events.
+
+Pure and deterministic: no database, no network, no clock, no randomness.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import Any
+
+from metron_csk.logic import StateVocabulary
+from metron_csk.mining.pipeline import (
+    TraceStepEvent,
+    _is_completed_step,
+    _resolve_tool,
+)
+
+OUTCOMES = ("success", "failure", "abandoned", "unknown")
+
+
+@dataclass(frozen=True, slots=True)
+class Step:
+    """A completed tool call inside an episode."""
+
+    tool: str
+    event: TraceStepEvent
+
+    @property
+    def sequence(self) -> int:
+        return self.event.sequence
+
+
+@dataclass(frozen=True, slots=True)
+class Episode:
+    session_id: str
+    goal_id: str | None
+    steps: tuple[Step, ...]
+    failed_tools: tuple[str, ...] = ()
+    outcome: str = "unknown"
+    metrics: Mapping[str, float] = field(default_factory=dict)
+    origin: str | None = None
+
+    @property
+    def tools(self) -> tuple[str, ...]:
+        return tuple(s.tool for s in self.steps)
+
+    @property
+    def key(self) -> str:
+        """Stable identity of the episode: session plus the sequence of its first step."""
+        first = self.steps[0].sequence if self.steps else 0
+        return f"{self.session_id}#{first}"
+
+
+def _is_failed(ev: TraceStepEvent) -> bool:
+    if ev.event_type == "operation.failed":
+        return True
+    return isinstance(ev.outcome, Mapping) and ev.outcome.get("execution_status") == "failed"
+
+
+class _Accumulator:
+    """The episode being built for one session."""
+
+    def __init__(self, session_id: str) -> None:
+        self.session_id = session_id
+        self.goal: str | None = None
+        self._reset()
+
+    def _reset(self) -> None:
+        self.steps: list[Step] = []
+        self.failed: list[str] = []
+        self.metrics: dict[str, float] = {}
+        self.origin: str | None = None
+        self.outcome: str | None = None
+
+    def flush_into(self, episodes: list[Episode]) -> None:
+        if self.steps or self.failed:
+            final = self.outcome or ("failure" if self.failed and not self.steps else "unknown")
+            episodes.append(
+                Episode(
+                    session_id=self.session_id,
+                    goal_id=self.goal,
+                    steps=tuple(self.steps),
+                    failed_tools=tuple(self.failed),
+                    outcome=final,
+                    metrics=dict(self.metrics),
+                    origin=self.origin,
+                )
+            )
+        self._reset()
+
+
+def segment_episodes(
+    events: Iterable[TraceStepEvent], *, known_tools: Iterable[str] | None = None
+) -> list[Episode]:
+    """Split events into episodes: one per (session, goal), cut again after a declared goal outcome.
+
+    Events that name no goal inherit the one in progress. Consecutive repetitions of the same tool are one
+    step (a retry is not a second step). A tool that is not in ``known_tools`` is not a step.
+    """
+    known = set(known_tools) if known_tools is not None else None
+    by_session: dict[str, list[TraceStepEvent]] = defaultdict(list)
+    for ev in events:
+        by_session[ev.session_id].append(ev)
+
+    episodes: list[Episode] = []
+    for session_id in sorted(by_session):
+        acc = _Accumulator(session_id)
+        for ev in sorted(by_session[session_id], key=lambda e: e.sequence):
+            if ev.goal_id is not None and ev.goal_id != acc.goal:
+                acc.flush_into(episodes)
+                acc.goal = ev.goal_id
+            tool = _resolve_tool(ev)
+            if tool is not None and (known is None or tool in known):
+                if _is_failed(ev):
+                    acc.failed.append(tool)
+                elif _is_completed_step(ev) and not (acc.steps and acc.steps[-1].tool == tool):
+                    acc.steps.append(Step(tool=tool, event=ev))
+            acc.origin = acc.origin or ev.origin
+            acc.metrics.update(ev.metrics)
+            if ev.goal_outcome is not None:
+                acc.outcome = ev.goal_outcome if ev.goal_outcome in OUTCOMES else "unknown"
+                acc.flush_into(episodes)
+        acc.flush_into(episodes)
+    return episodes
+
+
+# --- M3: tool contracts inferred across sessions -----------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class ToolContract:
+    tool: str
+    executions: int  # executions that carried state
+    sessions: int
+    preconditions: Mapping[str, Any]
+    effects: Mapping[str, Any]
+
+    @property
+    def guard(self) -> dict[str, Any] | None:
+        """Preconditions as a predicate AST (``None`` when there is nothing to require)."""
+        eqs = [{"op": "eq", "var": v, "value": val} for v, val in sorted(self.preconditions.items())]
+        if not eqs:
+            return None
+        return eqs[0] if len(eqs) == 1 else {"op": "and", "args": eqs}
+
+
+def infer_tool_contracts(
+    episodes: Sequence[Episode],
+    vocab: StateVocabulary,
+    *,
+    min_sessions: int = 3,
+    assumed: Mapping[str, Any] | None = None,
+) -> dict[str, ToolContract]:
+    """Preconditions and effects per tool, from before/after state shared across sessions.
+
+    An effect is a variable that the tool changes to the *same* value in every execution. A precondition is a
+    process-produced variable (one that some tool sets) holding the *same* value before every execution. A
+    tool seen in fewer than ``min_sessions`` sessions gets no contract: one session proves nothing shared.
+
+    Preconditions are reduced to a minimal set: one implied by what another precondition already requires, or
+    already guaranteed by ``assumed`` (typically the applicability of the method), is dropped. What remains is
+    *sufficient context seen in every session*; it is not proof of necessity, which sessions that never vary
+    the
+    order cannot show.
+    """
+    runs: dict[str, list[Step]] = defaultdict(list)
+    for ep in episodes:
+        for st in ep.steps:
+            if st.event.state_before or st.event.state_after:
+                runs[st.tool].append(st)
+
+    def effect_of(st: Step) -> dict[str, Any]:
+        b, a = st.event.state_before, st.event.state_after
+        return {k: v for k, v in a.items() if k in vocab and (k not in b or b[k] != v)}
+
+    effects: dict[str, dict[str, Any]] = {}
+    for tool, sts in runs.items():
+        sessions = {s.event.session_id for s in sts}
+        if len(sessions) < min_sessions:
+            continue
+        first, *rest = (effect_of(s) for s in sts)
+        effects[tool] = {k: v for k, v in first.items() if all(r.get(k, object()) == v for r in rest)}
+
+    # Only a value that some tool *sets* can be what enables another: ``x == False`` before the first tool of
+    # the process is the starting state, not a requirement.
+    produced = {(k, repr(v)) for e in effects.values() for k, v in e.items()}
+    produced_vars = {k for k, _ in produced}
+    contracts: dict[str, ToolContract] = {}
+    for tool, eff in effects.items():
+        sts = runs[tool]
+        pre: dict[str, Any] | None = None
+        for s in sts:
+            seen = {
+                k: v
+                for k, v in s.event.state_before.items()
+                if k in produced_vars and k in vocab and (k, repr(v)) in produced
+            }
+            pre = seen if pre is None else {k: v for k, v in pre.items() if seen.get(k, object()) == v}
+        # A variable the tool itself sets cannot be what enables it.
+        pre = {k: v for k, v in (pre or {}).items() if k not in eff}
+        contracts[tool] = ToolContract(
+            tool=tool,
+            executions=len(sts),
+            sessions=len({s.event.session_id for s in sts}),
+            preconditions=pre,
+            effects=eff,
+        )
+    return _reduce_preconditions(contracts, assumed or {})
+
+
+def _reduce_preconditions(
+    contracts: dict[str, ToolContract], assumed: Mapping[str, Any]
+) -> dict[str, ToolContract]:
+    Pair = tuple[str, str]
+    producers: dict[Pair, list[str]] = defaultdict(list)
+    for c in contracts.values():
+        for k, v in c.effects.items():
+            producers[(k, repr(v))].append(c.tool)
+    direct: dict[str, set[Pair]] = {
+        t: {(k, repr(v)) for k, v in c.preconditions.items()} for t, c in contracts.items()
+    }
+
+    def needs(pair: Pair, seen: frozenset[Pair]) -> set[Pair]:
+        """Everything that producing ``pair`` requires, transitively (only what every producer requires)."""
+        if pair in seen or pair not in producers:
+            return set()
+        per_producer = []
+        for tool in producers[pair]:
+            reach = set(direct.get(tool, set()))
+            for p in list(reach):
+                reach |= needs(p, seen | {pair})
+            per_producer.append(reach)
+        return set.intersection(*per_producer) if per_producer else set()
+
+    assumed_pairs = {(k, repr(v)) for k, v in assumed.items()}
+    out: dict[str, ToolContract] = {}
+    for tool, c in contracts.items():
+        implied: set[Pair] = set()
+        for p in direct[tool]:
+            implied |= needs(p, frozenset())
+        keep = {
+            k: v
+            for k, v in c.preconditions.items()
+            if (k, repr(v)) not in implied and (k, repr(v)) not in assumed_pairs
+        }
+        out[tool] = ToolContract(c.tool, c.executions, c.sessions, keep, c.effects)
+    return out

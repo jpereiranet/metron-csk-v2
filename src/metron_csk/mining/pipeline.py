@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -127,6 +127,14 @@ class TraceStepEvent:
     # reported in ``deliberation_issues``; they are never dropped silently nor repaired by guessing.
     deliberations: tuple[DeliberationRecord, ...] = ()
     deliberation_issues: tuple[str, ...] = ()
+    # ``arguments`` are what the caller requested; ``effective_arguments`` include resolved defaults. A
+    # parameter in the second and not in the first was defaulted, not chosen (design 10.2).
+    arguments: Mapping[str, Any] = field(default_factory=dict)
+    effective_arguments: Mapping[str, Any] = field(default_factory=dict)
+    # Declared by the capture on the event that ends a goal: success | failure | abandoned.
+    goal_outcome: str | None = None
+    metrics: Mapping[str, float] = field(default_factory=dict)
+    origin: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,6 +180,17 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                 state_after=dict(ev.get("state_after") or {}),
                 deliberations=tuple(deliberations),
                 deliberation_issues=tuple(delib_issues),
+                arguments=dict(ext_m7.get("arguments") or ev.get("arguments") or {}),
+                effective_arguments=dict(
+                    ext_m7.get("effective_arguments") or ev.get("effective_arguments") or {}
+                ),
+                goal_outcome=ext_m7.get("goal_outcome"),
+                metrics={
+                    str(k): float(v)
+                    for k, v in (ext_m7.get("metrics") or {}).items()
+                    if isinstance(v, (int, float)) and not isinstance(v, bool)
+                },
+                origin=ext_m7.get("origin"),
             )
         )
     return out

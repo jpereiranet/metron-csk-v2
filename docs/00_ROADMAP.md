@@ -195,24 +195,25 @@ Convergen en M5.
 
 **Objetivo.** Convertir trazas en conocimiento de control, no en listas de nombres (§10).
 
-**Estado real (2026-12-17).** Existe un prototipo de una sola traza en `src/metron_csk/mining/` (ingesta,
-secuencia lineal, efectos por diferencia de estado, puerta de ejecutabilidad, contador de éxito en memoria).
-No hay segmentación por objetivo, inferencia entre sesiones, variantes, parámetros ni decisiones, y la captura
-de la aplicación no emite deliberaciones. Las casillas de abajo reflejan eso; las marcadas antes como hechas
-correspondían al prototipo, no al diseño.
+**Estado real (2026-12-17).** El pipeline existe de extremo a extremo en `src/metron_csk/mining/` (episodios,
+contratos de herramienta, proceso con variantes, parámetros y decisiones, calidad, candidato, bucle K5) y está
+probado sobre un **corpus sintético**. Lo que sigue sin existir es lo que depende de datos reales o de
+infraestructura: trazas reales de agente, persistencia en `csk_runtime`, asistencia de lenguaje (M8) y la
+captura de deliberaciones en `trace_bridge`. `[x]` solo cuando el hito está completo; lo parcial queda `[ ]`
+con su nota.
 
 **Entregables** (hitos de trabajo MP0–MP10)
-- [ ] **MP0** Reconciliar roadmap y código (hecho) y ADR de la decisión sobre PM4Py o implementación propia (pendiente).
-- [x] **MP1** Registro de deliberación en la traza: esquema, lectura y `applied` ampliado ([ADR 0012](adr/0012-deliberation-records-in-traces.md)). Pendiente fuera de este repositorio: que `trace_bridge` lo emita.
-- [ ] **MP2** Corpus de trazas de agente (éxito, fallo, abandono) con `plan_id` y objetivo; N ≥ 10 sesiones por objetivo.
-- [ ] **MP3** Normalización con mapa operación↔capacidad derivado del manifiesto y segmentación por objetivo (M1, M2).
-- [ ] **MP4** Precondiciones mínimas compartidas entre sesiones y efectos con soporte estadístico (M3).
-- [ ] **MP5** Descubrimiento de proceso con variantes, ramas y opcionales (M4).
-- [ ] **MP6** Parámetros, reglas de decisión y contraste de las bifurcaciones minadas con los `DIA` curados (M5).
-- [ ] **MP7** Calidad: etiqueta de éxito, Pareto, validación independiente y regla de N sesiones (M6).
-- [ ] **MP8** Síntesis del candidato con evidencia enlazada, asistencia de lenguaje en `staging/` y puerta de revisión (M7, M8, M10).
-- [ ] **MP9** Bucle K5: persistir `csk_runtime.outcomes`, `curated` → `agent_validated`, propuestas por divergencia plan/ejecución.
-- [ ] **MP10** Benchmark en `benchmarks/`: un método minado supera la misma suite que su equivalente curado.
+- [x] **MP0** Roadmap reconciliado con el código y decisión sobre PM4Py ([ADR 0013](adr/0013-own-deterministic-process-discovery.md)).
+- [x] **MP1** Registro de deliberación en la traza: esquema, lectura y `applied` ampliado ([ADR 0012](adr/0012-deliberation-records-in-traces.md)). Fuera de este repositorio queda que `trace_bridge` lo emita.
+- [ ] **MP2** Corpus de trazas. *Parcial:* `benchmarks/mining_corpus.py` genera 36 sesiones **sintéticas** (éxito, fallo, abandono) con verdad de referencia conocida y semilla fija. Falta sustituirlas por trazas reales de agente.
+- [ ] **MP3** Normalización y segmentación por objetivo (`mining/episodes.py`). *Parcial:* el mapa operación→herramienta de la GUI sigue escrito a mano, porque el manifiesto no trae ids de operación; un test exige que apunte a herramientas del manifiesto. Cerrarlo pide que la aplicación exporte `operation_ids` por herramienta.
+- [x] **MP4** Contratos de herramienta: precondiciones mínimas compartidas entre sesiones (con reducción transitiva) y efectos, solo con soporte de ≥ N sesiones.
+- [x] **MP5** Descubrimiento de proceso (`mining/process.py`): DFG con frecuencias, variantes, opcionales, elecciones excluyentes y bifurcaciones de orden.
+- [x] **MP6** Parámetros elegidos frente a por defecto, reglas de bifurcación, estadísticas de deliberación y contraste con los `DIA` curados (`mining/decisions.py`).
+- [x] **MP7** Calidad (`mining/quality.py`): división por sesión, estado de evidencia (`insufficient`/`experimental`/`mined`/`validated`) y frontera de Pareto.
+- [ ] **MP8** Síntesis del candidato (`mining/candidate.py`) con guardas, opcionales, `default_args`, aristas `branch` y evidencia enlazada. *Parcial:* falta la asistencia de lenguaje M8 y la revisión humana M10.
+- [ ] **MP9** Bucle K5. *Parcial:* divergencia plan/ejecución, propuestas de revisión y decisión de promoción, como funciones puras. Falta persistir `csk_runtime.outcomes` y alimentarlo desde las trazas.
+- [ ] **MP10** Benchmark (`benchmarks/mining_suite.py`). *Parcial:* mide **equivalencia** del método minado con el curado sobre datos sintéticos (ejecutable, mismos efectos, orden, guardas y bifurcación recuperada). No demuestra que un método minado de trazas reales supere al curado.
 
 **Criterio de salida.** Un método minado supera la misma suite que su equivalente curado en M5.
 
