@@ -50,10 +50,67 @@ def _fact_reference(value: Any) -> str | None:
     return None
 
 
+_JSON_TYPES = (
+    (bool, "boolean"),
+    (int, "integer"),
+    (float, "number"),
+    (str, "string"),
+    (list, "array"),
+    (Mapping, "object"),
+    (type(None), "null"),
+)
+
+
+def _json_type(value: Any) -> str:
+    return next(name for kind, name in _JSON_TYPES if isinstance(value, kind))
+
+
+def _contract_issues(
+    contract: Mapping[str, Any], before: list[str], options: list[Any]
+) -> list[tuple[str, str, str]]:
+    """(field, code, message) for each tool, argument or value the application does not offer."""
+    found: list[tuple[str, str, str]] = []
+    tools = [t for t in before if isinstance(t, str)]
+    for tool in tools:
+        if tool not in contract:
+            found.append(("before", "unknown_tool", f"the application has no tool {tool!r}"))
+    known = [t for t in tools if t in contract]
+    for i, opt in enumerate(options):
+        arguments = opt.get("arguments") if isinstance(opt, Mapping) else None
+        if not isinstance(arguments, Mapping):
+            continue
+        for key, value in arguments.items():
+            where = f"options[{i}].arguments.{key}"
+            for tool in known:
+                spec = contract[tool]["params"].get(key)
+                if spec is None:
+                    found.append((where, "unknown_argument", f"{tool!r} has no parameter {key!r}"))
+                    continue
+                if _fact_reference(value) is not None:
+                    continue  # the value is a fact: only known when the decision is taken
+                types, allowed = spec.get("types") or [], spec.get("enum")
+                kind = _json_type(value)
+                if types and kind not in types and not (kind == "integer" and "number" in types):
+                    message = f"{tool!r}.{key} takes {types}, not {kind}"
+                    found.append((where, "invalid_argument_type", message))
+                elif allowed is not None and not isinstance(value, list) and value not in allowed:
+                    message = f"{tool!r}.{key} accepts {allowed}, not {value!r}"
+                    found.append((where, "invalid_argument_value", message))
+    return found
+
+
 def validate_deliberation(
-    spec: Mapping[str, Any], vocab: StateVocabulary, path: str = "$.deliberation"
+    spec: Mapping[str, Any],
+    vocab: StateVocabulary,
+    path: str = "$.deliberation",
+    *,
+    contract: Mapping[str, Any] | None = None,
 ) -> list[ValidationIssue]:
-    """Publication-time validation of a ``deliberation`` block."""
+    """Publication-time validation of a ``deliberation`` block.
+
+    ``contract`` is the tool contract of the application (tool -> ``{"params": ...}``). When given,
+    the tools in ``before`` and the arguments the options set are checked against it.
+    """
     issues: list[ValidationIssue] = []
 
     def issue(field: str, code: str, message: str) -> None:
@@ -93,6 +150,9 @@ def validate_deliberation(
             if opt["id"] in ids:
                 issue(f"options[{i}].id", "duplicate_option", f"duplicate option id {opt['id']!r}")
             ids.append(str(opt["id"]))
+    if contract is not None and isinstance(before, list) and isinstance(options, list):
+        for field, code, message in _contract_issues(contract, before, options):
+            issue(field, code, message)
     recommended = spec.get("recommended")
     if recommended is not None and recommended not in ids:
         issue("recommended", "invalid_recommended", f"{recommended!r} is not one of the option ids")

@@ -1,0 +1,63 @@
+id: DIA-900023
+version: "1.0.0"
+label: TIFF encoding not declared, Adobe RGB profile
+entity:
+  slug: tiff_encoding_unknown_adobe_profile
+  summary: >-
+    A TIFF is about to be calibrated as linear data although its encoding is undeclared and its embedded profile is Adobe RGB (1998).
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Preparation requested on a TIFF whose encoding is undeclared
+  causes:
+    - tiff_encoding_left_undeclared
+  discriminating_checks:
+    - Ask how the RGB values of the TIFF were encoded when it was produced
+  remedies:
+    - Declare the encoding with transfer_function (and gamma) in the call
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: and
+    args:
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.tiff_encoding_declared
+      value: false
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.tiff_profile_encoding
+      value: AdobeRGB
+  decider: user
+  question: >-
+    The TIFF does not declare how its values are encoded and carries an Adobe RGB (1998) profile, so the application would read them as linear. How are they encoded?
+  rationale: >-
+    The application treats an undeclared encoding as linear. On a measured 8-bit TIFF that carried an Adobe RGB profile, the mean cross-validated error was 9.06 dE00 when left undeclared and 2.15 dE00 once the encoding was declared (2.26 with sRGB), and nothing in the result reveals it. The Adobe RGB (1998) specification defines a transfer curve with gamma 563/256 (about 2.2).
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.tiff_profile_encoding
+      label: Profile embedded in the TIFF
+    - var: finding.request.prepare_stage_05_06_dataset.tiff_bit_depth
+      label: Bits per channel
+  recommended: profile
+  delegable: false
+  options:
+    - id: profile
+      label: Declare GAMMA 563/256, the transfer curve of the embedded Adobe RGB profile
+      actor: agent
+      arguments:
+        transfer_function: GAMMA
+        gamma: 2.19921875
+    - id: srgb
+      label: Declare SRGB
+      actor: agent
+      arguments:
+        transfer_function: SRGB
+    - id: linear
+      label: Declare LINEAR, the values are already linear
+      actor: agent
+      arguments:
+        transfer_function: LINEAR
+    - id: stop
+      label: Stop so the user can state how the TIFF is encoded, then prepare with transfer_function
+      actor: user

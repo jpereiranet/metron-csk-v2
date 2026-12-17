@@ -501,9 +501,12 @@ def publish_release(
     schemas_dir: Path | None = None,
     *,
     manifest: Mapping[str, Any] | None = None,
+    contracts: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> str:
     """Validate and atomically publish a release bundle, updating the channel pointer."""
-    issues = validate_release_bundle(bundle, schemas_dir=schemas_dir, manifest=manifest)
+    issues = validate_release_bundle(
+        bundle, schemas_dir=schemas_dir, manifest=manifest, contracts=contracts
+    )
     if issues:
         raise ReleaseValidationError(issues)
 

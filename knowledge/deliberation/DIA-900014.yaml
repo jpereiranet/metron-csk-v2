@@ -1,0 +1,47 @@
+id: DIA-900014
+version: "1.0.0"
+label: Export would overwrite an existing profile
+entity:
+  slug: export_would_overwrite_a_profile
+  summary: >-
+    A file already exists at the path the profile is about to be written to.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Output path of the export already exists
+  causes:
+    - output_name_reused
+  discriminating_checks:
+    - Check whether the output file exists
+  remedies:
+    - Write under a new name
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: eq
+    var: finding.request.export_stage_09_profile.output_exists
+    value: true
+  decider: user
+  question: >-
+    A file with that name already exists. Should the new profile be saved under another name, or
+    replace it?
+  rationale: >-
+    An exported profile is overwritten without a copy of the previous one. Saving under a numbered
+    name keeps both, and the old one can always be deleted later.
+  show:
+    - var: finding.request.export_stage_09_profile.output_name
+      label: Existing file
+  recommended: rename
+  delegable: true
+  options:
+    - id: rename
+      label: Save under a new name and keep the existing file
+      actor: agent
+      arguments:
+        if_exists: rename
+    - id: overwrite
+      label: Replace the existing file
+      actor: agent

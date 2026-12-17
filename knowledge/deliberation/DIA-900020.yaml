@@ -1,0 +1,47 @@
+id: DIA-900020
+version: "1.0.0"
+label: A tone curve would be written into the profile
+entity:
+  slug: tone_curve_would_be_written
+  summary: >-
+    A DCP is about to be exported while a tone curve other than the linear identity is configured.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Non-linear tone curve configured at the time of a DCP export
+  causes:
+    - tone_curve_left_configured
+  discriminating_checks:
+    - Read the configured tone curve preset
+  remedies:
+    - Export with a linear tone curve when the profile is for measurement
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: eq
+    var: finding.request.export_stage_09_profile.tone_curve_active
+    value: true
+  decider: user
+  question: >-
+    The profile would include a tone curve. Is it meant for measurement or reproduction, or for
+    photography?
+  rationale: >-
+    A tone curve changes lightness and contrast on purpose. That suits a photographic look and
+    invalidates the profile as a colorimetric description of the camera.
+  show:
+    - var: finding.request.export_stage_09_profile.tone_curve_preset
+      label: Configured tone curve
+  recommended: linear
+  delegable: true
+  options:
+    - id: linear
+      label: Export without the tone curve
+      actor: agent
+      arguments:
+        linear_tone_curve: true
+    - id: keep
+      label: Export with the tone curve
+      actor: agent

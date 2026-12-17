@@ -106,8 +106,13 @@ def validate_release_bundle(
     schemas_dir: Path | None = None,
     *,
     manifest: Mapping[str, Any] | None = None,
+    contracts: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> list[ReleaseIssue]:
-    """Validate schemas, closed vocabulary, logic rules, references, and translations."""
+    """Validate schemas, closed vocabulary, logic rules, references, and translations.
+
+    ``contracts`` maps an ``app_id`` to the tool contract of that application. The decision points
+    of an application that has one are checked against it.
+    """
     s_dir = schemas_dir or DEFAULT_SCHEMAS_DIR
     validator = _build_schema_validator(s_dir)
     issues: list[ReleaseIssue] = []
@@ -320,10 +325,19 @@ def validate_release_bundle(
                     )
 
         elif kind == "diagnostic" and "deliberation" in body:
-            for d_err in validate_deliberation(
-                body["deliberation"], vocab, path=f"$.entities[{idx}].body.deliberation"
-            ):
-                issues.append(ReleaseIssue(path=d_err.path, code=d_err.code, message=d_err.message))
+            apps = [a for a in (ent.get("app_ids") or ()) if contracts and a in contracts] or [None]
+            seen: set[tuple[str, str, str]] = set()
+            for app in apps:
+                for d_err in validate_deliberation(
+                    body["deliberation"],
+                    vocab,
+                    path=f"$.entities[{idx}].body.deliberation",
+                    contract=contracts[app] if app is not None and contracts else None,
+                ):
+                    key = (d_err.path, d_err.code, d_err.message)
+                    if key not in seen:
+                        seen.add(key)
+                        issues.append(ReleaseIssue(path=d_err.path, code=d_err.code, message=d_err.message))
 
         elif kind == "rule":
             try:

@@ -1,5 +1,5 @@
 id: DIA-900011
-version: "1.0.0"
+version: "1.1.0"
 label: Selected model is not clearly better than a matrix
 entity:
   slug: selected_model_is_not_clearly_better
@@ -45,6 +45,16 @@ deliberation:
       - op: gt
         var: finding.request.export_stage_09_profile.p_value_vs_exact_model
         value: 0.05
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: gt
+              var: finding.request.export_stage_09_profile.exposure_change_delta_e00
+              value: 1.0
+            - op: eq
+              var: finding.request.export_stage_09_profile.proportional_model_available
+              value: true
   decider: user
   question: >-
     The selected model scores better than the best matrix, but the difference is small enough to

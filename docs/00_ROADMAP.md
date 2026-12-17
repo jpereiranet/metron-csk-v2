@@ -273,6 +273,9 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [x] Contexto en las preguntas, decisiones sobre la llamada a ejecutar y explicaciones consultables (ADR 0010)
 - [ ] Desplegar ADR 0010 y publicar la release con `DIA-900002` y las versiones nuevas de `DIA-000003` y `DIA-900001`
 - [ ] Publicar la release con los diez puntos de decisión nuevos de `camera_calibration` (`DIA-900003` a `DIA-900012`) y `DIA-900002` 1.1.0
+- [ ] Publicar la release con `DIA-900013` a `DIA-900029` y `DIA-000003` 1.3.0 (con la aplicación actualizada antes)
+- [x] Validar los puntos de decisión contra el contrato de la aplicación al publicar (ADR 0011, fase 1)
+- [ ] Detección de deriva: huellas por elemento, `depends_on` en cada punto e informe de cambios (ADR 0011, fase 2)
 - [x] Punto de control genérico en camera-calibrations
 - [x] Delegación en modo autónomo (`delegable`)
 - [x] Publicación en PostgreSQL con el vocabulario de hallazgos en la release

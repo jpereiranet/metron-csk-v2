@@ -1,0 +1,73 @@
+id: DIA-900022
+version: "1.0.0"
+label: Doubtful illumination gradient
+entity:
+  slug: doubtful_illumination_gradient
+  summary: >-
+    The spatial diagnosis finds a possible gradient or an inconclusive one, and does not recommend compensating it.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Possible or inconclusive illumination gradient
+  causes:
+    - weak_or_conflicting_spatial_evidence
+  discriminating_checks:
+    - Read the status and confidence of the spatial diagnosis
+  remedies:
+    - Photograph the chart again under uniform light
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: and
+    args:
+      - op: or
+        args:
+          - op: eq
+            var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+            value: POSSIBLE_NONUNIFORMITY
+          - op: eq
+            var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+            value: INCONCLUSIVE
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.correction_recommended
+        value: false
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.scene_linear
+        value: true
+  decider: user
+  question: >-
+    There may be an illumination gradient across the chart, but the evidence is not clear. Should
+    the photograph be repeated, or the calibration continue as it is?
+  rationale: >-
+    With weak or conflicting evidence a correction may remove something that was not shading, and
+    then the profile carries the error. Repeating the capture under uniform light settles it.
+    Forcing the compensation is offered for experiments.
+  show:
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.metrics.spatial_falloff_pct
+      label: Brightness falloff across the chart (%)
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.severity
+      label: Severity
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.pattern
+      label: Pattern of the gradient
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.confidence
+      label: Confidence of the diagnosis
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop and photograph the chart again under uniform illumination
+      actor: user
+    - id: keep
+      label: Continue without correcting
+      actor: agent
+      arguments:
+        virtual_flatfield_action: diagnostic_only
+    - id: force
+      label: Force the compensation anyway (experimental)
+      actor: agent
+      arguments:
+        virtual_flatfield_action: compensate_patch_samples
+        force_virtual_flatfield_compensation: true

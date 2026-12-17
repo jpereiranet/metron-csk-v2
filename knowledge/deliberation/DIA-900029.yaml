@@ -1,0 +1,101 @@
+id: DIA-900029
+version: "1.0.0"
+label: Model not proportional to exposure, no alternative fitted
+entity:
+  slug: model_not_proportional_to_exposure_without_alternative
+  summary: >-
+    The model about to be exported changes the colour of a photograph when its exposure differs from
+    the exposure of the chart, and no model proportional to exposure has been fitted to replace it.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Same scene, different exposure, different colour from the profile
+  causes:
+    - only_models_not_proportional_to_exposure_were_fitted
+  discriminating_checks:
+    - Ask at which exposure the profile will be used compared with the exposure of the chart
+  remedies:
+    - Fit a model proportional to exposure and export it
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: gt
+        var: finding.request.export_stage_09_profile.exposure_change_delta_e00
+        value: 1.0
+      - op: eq
+        var: finding.request.export_stage_09_profile.proportional_model_available
+        value: false
+      # The questions about an overfitted model or about an exact model come first.
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: gt
+              var: finding.request.export_stage_09_profile.overfitting_ratio
+              value: 1.5
+            - op: gt
+              var: finding.request.export_stage_09_profile.cv_minus_train_delta_e00
+              value: 0.25
+            - op: eq
+              var: finding.request.export_stage_09_profile.simpler_model_available
+              value: true
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: eq
+              var: finding.request.export_stage_09_profile.requires_approximation
+              value: true
+            - op: eq
+              var: finding.request.export_stage_09_profile.exact_model_available
+              value: true
+            - op: le
+              var: finding.request.export_stage_09_profile.p_value_vs_exact_model
+              value: 0.05
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: eq
+              var: finding.request.export_stage_09_profile.exact_model_available
+              value: true
+            - op: eq
+              var: finding.request.export_stage_09_profile.selected_is_exact
+              value: false
+            - op: gt
+              var: finding.request.export_stage_09_profile.p_value_vs_exact_model
+              value: 0.05
+  decider: user
+  question: >-
+    The selected model does not keep colours when the exposure changes, and none of the fitted models
+    does. Should a model proportional to exposure be fitted before exporting?
+  rationale: >-
+    A profile is applied to photographs whose exposure is almost never the exposure of the chart. A
+    model proportional to exposure gives the same colour at any exposure; a polynomial or a
+    three-dimensional lookup table of the camera signal does not, and its colour moves as the exposure
+    moves away from the chart. On a measured capture, a polynomial model of degree 2 moved the colour
+    by 2.73 dE00 for one stop of difference, about as much as its whole validation error (2.96), while
+    the models proportional to exposure moved it by 0.00. The matrix, root-polynomial and alternating
+    least squares models are proportional. It makes sense to keep the selected model only when the
+    profile will be used at the exposure of the chart.
+  show:
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Selected model
+    - var: finding.request.export_stage_09_profile.exposure_change_delta_e00
+      label: Colour change for one stop of exposure (mean dE00)
+    - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      label: Error of the selected model on patches it has not seen (mean dE00)
+  recommended: fit
+  delegable: false
+  options:
+    - id: fit
+      label: Stop so a model proportional to exposure can be fitted, then export it
+      actor: user
+    - id: selected
+      label: Export the selected model anyway, the profile will be used at the exposure of the chart
+      actor: agent

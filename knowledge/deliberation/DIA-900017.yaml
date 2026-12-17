@@ -1,0 +1,45 @@
+id: DIA-900017
+version: "1.0.0"
+label: The capture is underexposed
+entity:
+  slug: capture_is_underexposed
+  summary: >-
+    The brightest patch of the chart reaches less than 40 percent of the sensor range.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Brightest patch below 40 percent of the range
+  causes:
+    - insufficient_exposure
+  discriminating_checks:
+    - Read the level of the brightest patch
+  remedies:
+    - Repeat the capture with more exposure
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: lt
+    var: finding.request.prepare_stage_05_06_dataset.white_patch_level_pct
+    value: 40
+  decider: user
+  question: >-
+    The photograph is underexposed: even the white of the chart uses a small part of the sensor
+    range. Can it be repeated with more exposure?
+  rationale: >-
+    An underexposed chart leaves few levels for the dark patches, whose measurements are then
+    dominated by noise. The threshold of 40 percent is a criterion set by the laboratory.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.white_patch_level_pct
+      label: Level of the brightest patch (% of range)
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop and photograph the chart again with more exposure
+      actor: user
+    - id: continue
+      label: Continue with these measurements
+      actor: agent

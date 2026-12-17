@@ -94,7 +94,13 @@ def test_published_to_postgres_and_served_by_the_engine(pg_conn: psycopg.Connect
         sid = str(opened["session_id"])
         action = "prepare_stage_05_06_dataset"
 
-        asked = engine.deliberate(sid, action, observations={STATUS: "LIKELY_NONUNIFORMITY"})
+        vff = STATUS.removesuffix("diagnosis.status")
+        observed = {
+            STATUS: "LIKELY_NONUNIFORMITY",
+            vff + "diagnosis.correction_recommended": True,
+            vff + "scene_linear": True,
+        }
+        asked = engine.deliberate(sid, action, observations=observed)
         assert asked["verdict"] == "ask"
         assert [d["decision_id"] for d in asked["decisions"]] == ["DIA-000003"]
 

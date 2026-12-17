@@ -1,0 +1,64 @@
+id: DIA-900027
+version: "1.0.0"
+label: Declared illuminant far from the light the camera measured
+entity:
+  slug: declared_illuminant_far_from_measured_light
+  summary: >-
+    The illuminant declared for the capture differs strongly from the colour temperature the camera
+    itself estimated for the light of the photograph.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Declared illuminant and as-shot white balance of the camera disagree
+  causes:
+    - wrong_illuminant_declared
+    - white_balance_set_by_hand
+  discriminating_checks:
+    - Ask under which light the chart was photographed
+    - Check whether the white balance of the camera was set by hand
+  remedies:
+    - Declare the illuminant the chart was photographed under
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: and
+    args:
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.capture_illuminant_declared
+      value: true
+    - op: gt
+      var: finding.request.prepare_stage_05_06_dataset.illuminant_mismatch_mired
+      value: 80
+  decider: user
+  question: >-
+    The declared illuminant is far from the colour temperature the camera measured for the light of
+    this photograph. Is the declared illuminant the one the chart was photographed under?
+  rationale: >-
+    The validation error does not change with the declared illuminant, so a wrong declaration is not
+    noticed in the result. The exported profile does carry that illuminant and the colour matrix
+    derived from it, and a raw developer uses both to interpret the white balance. The estimate comes
+    from the as-shot white balance of the camera and is evidence, not proof: the white balance may have
+    been set by hand. The distance is measured in mired because equal differences in mired are
+    comparable across the range of colour temperatures; the daylight illuminants D50 and D65 are 46
+    mired apart, so a distance above 80 mired is not a rounding between neighbouring daylight settings.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.capture_illuminant
+      label: Declared illuminant
+    - var: finding.request.prepare_stage_05_06_dataset.capture_illuminant_cct_k
+      label: Colour temperature of the declared illuminant (K)
+    - var: finding.request.prepare_stage_05_06_dataset.light_estimate_cct_k
+      label: Colour temperature measured by the camera (K)
+    - var: finding.request.prepare_stage_05_06_dataset.illuminant_mismatch_mired
+      label: Difference (mired)
+  recommended: check
+  delegable: false
+  options:
+    - id: check
+      label: Stop so the user can confirm the illuminant, then prepare with capture_illuminant
+      actor: user
+    - id: keep
+      label: Keep the declared illuminant, the white balance of the camera was set by hand
+      actor: agent

@@ -1,0 +1,74 @@
+id: DIA-900021
+version: "1.0.0"
+label: Gradient that the application will not compensate on its own
+entity:
+  slug: gradient_without_automatic_compensation
+  summary: >-
+    A spatial gradient is likely, but the application does not recommend compensating it: the estimate is not stable enough or the data is not scene-linear.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Likely illumination gradient with automatic correction not recommended
+  causes:
+    - unstable_spatial_estimate_or_non_linear_data
+  discriminating_checks:
+    - Read whether the diagnosis recommends the correction
+  remedies:
+    - Weight the patches, or photograph the chart again under uniform light
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+        value: LIKELY_NONUNIFORMITY
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.correction_recommended
+        value: false
+  decider: user
+  question: >-
+    There is very probably an illumination gradient across the chart, but the application does not
+    trust its own correction of it. How should the calibration continue?
+  rationale: >-
+    Weighting the patches reduces the influence of the worst lit ones without altering any
+    measurement, and only weighted_ccm uses those weights. Forcing the compensation applies a
+    correction that the diagnosis did not endorse and can introduce a bias of its own; it is
+    refused altogether when the data is not scene-linear. A new capture under uniform light
+    avoids the problem.
+  show:
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.metrics.spatial_falloff_pct
+      label: Brightness falloff across the chart (%)
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.severity
+      label: Severity
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.pattern
+      label: Pattern of the gradient
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.confidence
+      label: Confidence of the diagnosis
+    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.scene_linear
+      label: Data is scene-linear
+  recommended: weights
+  delegable: false
+  options:
+    - id: weights
+      label: Weight the patches and fit with weighted_ccm
+      actor: agent
+      arguments:
+        virtual_flatfield_action: inject_spatial_weights
+    - id: keep
+      label: Continue without correcting
+      actor: agent
+      arguments:
+        virtual_flatfield_action: diagnostic_only
+    - id: retake
+      label: Stop and photograph the chart again under uniform illumination
+      actor: user
+    - id: force
+      label: Force the compensation (experimental, needs scene-linear data)
+      actor: agent
+      arguments:
+        virtual_flatfield_action: compensate_patch_samples
+        force_virtual_flatfield_compensation: true

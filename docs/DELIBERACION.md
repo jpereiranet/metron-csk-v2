@@ -394,7 +394,7 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 
 | Id | Antes de | Se activa cuando | Recomienda | Puede decidirlo el agente solo |
 |---|---|---|---|---|
-| `DIA-000003` | preparar datos | gradiente de iluminación sobre la carta | compensar | ver YAML |
+| `DIA-000003` | preparar datos | gradiente probable y la aplicación recomienda corregirlo | compensar (también: pesos, no corregir, repetir) | sí |
 | `DIA-900001` | ajustar modelos | referencia adaptada cromáticamente | ver YAML | ver YAML |
 | `DIA-900002` | exportar | el modelo no cabe exacto y es claramente mejor que uno que sí | ver YAML | ver YAML |
 | `DIA-900003` | preparar datos | los parches encajan en otro orden de lectura | corregir el orden | sí |
@@ -407,6 +407,31 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 | `DIA-900010` | exportar | validación cruzada > 1,5 × entrenamiento, y > 0,25 dE00 por encima | exportar el mejor modelo que no sobreajusta | sí |
 | `DIA-900011` | exportar | no sobreajusta, pero no se distingue de la matriz (p > 0,05) | exportar la matriz | sí |
 | `DIA-900012` | exportar | DCP con el nombre de cámara construido desde el EXIF | confirmar el nombre | no |
+| `DIA-900013` | preparar datos | la llamada no dice con qué iluminante se hizo la foto | preguntarlo | no |
+| `DIA-900014` | exportar | ya existe un archivo con ese nombre | guardar con otro nombre | sí |
+| `DIA-900015` | exportar | el mejor modelo tiene un dE00 medio > 3 en validación cruzada | parar y revisar la toma | no |
+| `DIA-900016` | preparar datos | un parche de color está saturado y el blanco no | repetir con menos exposición | no |
+| `DIA-900017` | preparar datos | el parche más claro no llega al 40 % del rango | repetir con más exposición | no |
+| `DIA-900018` | preparar datos | un parche no muy oscuro varía más de un 8 % por dentro | limpiar y repetir | no |
+| `DIA-900019` | exportar | un parche supera 6 dE00 y el triple de la mediana | revisar ese parche | no |
+| `DIA-900020` | exportar | DCP con una curva tonal configurada | exportar en lineal | sí |
+| `DIA-900021` | preparar datos | gradiente probable, pero la aplicación no recomienda corregirlo | pesos (también: no corregir, repetir, forzar) | no |
+| `DIA-900022` | preparar datos | gradiente posible o no concluyente, con datos lineales | repetir la foto (también: no corregir, forzar) | no |
+| `DIA-900023` | preparar datos | TIFF sin codificación declarada, con perfil Adobe RGB | declarar gamma 563/256 (también: sRGB, lineal, parar) | no |
+| `DIA-900024` | preparar datos | TIFF sin codificación declarada, con perfil sRGB | declarar sRGB (también: lineal, parar) | no |
+| `DIA-900025` | preparar datos | TIFF sin codificación declarada, con perfil ProPhoto RGB | declarar gamma 1,8 (también: sRGB, lineal, parar) | no |
+| `DIA-900026` | preparar datos | TIFF sin codificación declarada y sin perfil | parar para que el usuario la indique (también: sRGB, gamma 2,2, lineal) | no |
+| `DIA-900027` | preparar datos | iluminante declarado a más de 80 mired de la luz que midió la cámara | parar para confirmarlo (también: mantenerlo) | no |
+| `DIA-900028` | exportar | modelo cuyo color cambia más de 1,0 ΔE00 por una parada de exposición, habiendo uno proporcional | exportar el mejor modelo proporcional (también: exportar el elegido) | no |
+| `DIA-900029` | exportar | modelo no proporcional a la exposición y ningún sustituto ajustado | parar para ajustar un modelo proporcional (también: exportar el elegido) | no |
+
+`DIA-900028` entra en la red de exclusión de las preguntas sobre qué modelo exportar: cede ante el sobreajuste (`DIA-900010`) y sustituye a `DIA-900002` y `DIA-900011` cuando el modelo no es proporcional a la exposición y hay uno que sí lo es. Un polinomio de grado 2 movió el color 2,73 ΔE00 por una parada y 7,24 por dos, frente a un error de validación de 2,96; los modelos proporcionales, 0,00. `DIA-900029` cubre el caso de un modelo no proporcional sin ningún sustituto ajustado, y cede ante las otras cuatro preguntas sobre el modelo; un test recorre todas las combinaciones de hechos y comprueba que nunca hay dos preguntas a la vez.
+
+`DIA-900027` compara el iluminante declarado con la temperatura de color que la cámara estimó a partir de su balance de blancos y la matriz de color del RAW. Se mide en mired, no en kelvin; D50 y D65 están a 46 mired, así que 80 solo salta ante discrepancias gruesas (tungsteno declarado para luz diurna: 172 mired). El error de validación no cambia con el iluminante declarado; lo que cambia es la etiqueta y la matriz del perfil exportado. Si el balance de blancos se fijó a mano, la discrepancia es un aviso y no una prueba.
+
+Los cuatro `DIA-90002[3-6]` se excluyen entre sí según el perfil que traiga el TIFF. Una codificación sin declarar se lee como lineal: en un TIFF de 8 bits con perfil Adobe RGB, el error medio fue de 9,06 ΔE00 sin declararla y de 2,15 declarándola.
+
+`DIA-000003`, `DIA-900021` y `DIA-900022` se excluyen entre sí. Los pesos espaciales solo los lee `weighted_ccm`, y la aplicación lo añade al ajuste cuando se han aplicado.
 
 `DIA-900010`, `DIA-900011` y `DIA-900002` hablan de qué modelo exportar y sus condiciones se excluyen entre sí: sale como mucho una de las tres. `DIA-900002` 1.1.0 depende de hechos que publica la versión de la aplicación que incluye `mcp/request_facts.py`, así que la aplicación se actualiza antes de publicar la release.
 
@@ -483,6 +508,24 @@ WHERE channel = 'staging';
 
 `2026.12.16-dev.3` es la última release anterior a la deliberación.
 
+### Cuando cambia la aplicación
+
+Los puntos de decisión dependen de las herramientas de la aplicación. Si se renombra o retira una herramienta, un argumento o un valor aceptado, la publicación lo detecta, pero hay que regenerar antes el contrato:
+
+1. En la aplicación, exportar el manifiesto de capacidades y guardarlo en una ruta temporal (`export_default_capability_manifest()`).
+2. En Metron, regenerar el contrato:
+
+```powershell
+$env:PYTHONPATH = "src"; conda run -n metron-csk-v2 python scripts/sync_app_contract.py C:\ruta\al\manifest.json
+```
+
+3. Ensayar la publicación (`--dry-run`). Si algún punto nombra algo que ya no existe, el ensayo lo lista (`unknown_tool`, `unknown_argument`, `invalid_argument_type`, `invalid_argument_value`) y no se publica. Se corrige el punto y se vuelve a ensayar.
+4. Si el cambio **añade** un argumento o un valor que merece una decisión, se escribe el punto nuevo.
+
+Qué no detecta: que un argumento siga llamándose igual pero haga otra cosa, o que un umbral copiado de la aplicación deje de coincidir con el de la aplicación. Esos cambios se revisan a mano.
+
+Mientras no se actualice la aplicación o el punto, la aplicación no se detiene: ignora el argumento que ya no acepta y lo comunica en `guardrail_notes` (ver ADR 0011).
+
 ### Desplegar código
 
 Solo hace falta cuando cambia el **código** de Metron, no cuando cambia el conocimiento. Si el conocimiento nuevo usa algo que el código desplegado no conoce (un operador, `{fact: …}`, `finding.request.*`), **primero se despliega y después se publica**. La imagen de Coolify se construye desde `server/`, que contiene una copia del código:
@@ -524,6 +567,7 @@ Lo que necesita una aplicación nueva (ImageQA, por ejemplo):
 3. **Una condición en error nunca autoriza la acción**, tampoco en autonomía.
 4. **Lo que se decide por delegación se informa** al usuario.
 5. **Sin Metron, la aplicación sigue funcionando; perderlo no pasa inadvertido.** Quien no lo usa no nota nada. Quien lo estaba usando decide si sigue sin él.
+7. **Un punto de decisión solo nombra lo que la aplicación ofrece.** La publicación lo comprueba contra el contrato guardado en `knowledge/contracts/`.
 6. **Lo que se prueba en local es lo que se publica**: el servidor de pruebas y `metron-studio publish` construyen el conocimiento con la misma función (`add_deliberation_knowledge`).
 
 ## 14. Límites conocidos y siguientes pasos

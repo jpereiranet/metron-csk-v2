@@ -16,6 +16,7 @@ import psycopg
 import yaml
 from dotenv import load_dotenv
 
+from metron_csk.capabilities.contract import load_contracts
 from metron_csk.capabilities.manifest import ingest_manifest
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.deliberation_knowledge import add_deliberation_knowledge
@@ -201,18 +202,27 @@ def cmd_publish(args: argparse.Namespace) -> int:
         n_methods += 1
 
     deliberation = add_deliberation_knowledge(bundle, ROOT / "knowledge")
+    contracts = load_contracts(ROOT / "knowledge" / "contracts")
+    unchecked = sorted(
+        {a for e in bundle["entities"] if "deliberation" in e["body"] for a in e.get("app_ids", ())}
+        - set(contracts)
+    )
 
     print(
         f"release {args.release_id} -> channel staging\n"
         f"  decisions:  {len(deliberation.decision_points)} decision points, "
-        f"{deliberation.variables} finding variables\n"
+        f"{deliberation.variables} finding variables, "
+        f"checked against the tools of {sorted(contracts) or 'no application'}\n"
         f"  literature: {rep.documents} documents, {rep.claims} claims, "
         f"{rep.accepted_items}/{rep.total_items} items accepted, {len(rep.skipped)} sources skipped\n"
         f"  playbooks:  {n_docs} documents\n"
         f"  methods:    {n_methods} mined\n"
         f"  total:      {len(bundle['documents'])} documents, {len(bundle['chunks'])} chunks"
     )
-    issues = validate_release_bundle(bundle, schemas_dir=ROOT / "schemas")
+    for app in unchecked:
+        print(f"  NOTE no tool contract for {app}: its decision points' tools and arguments")
+        print("       were not checked.")
+    issues = validate_release_bundle(bundle, schemas_dir=ROOT / "schemas", contracts=contracts)
     if issues:
         for issue in issues[:20]:
             print(f"  ISSUE {issue.code} {issue.path}: {issue.message}")
@@ -223,7 +233,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
         return 0
     with psycopg.connect(_dsn(), autocommit=True) as conn:
         apply_migrations(conn)
-        publish_release(conn, bundle, schemas_dir=ROOT / "schemas")
+        publish_release(conn, bundle, schemas_dir=ROOT / "schemas", contracts=contracts)
     registry.save(CLAIM_REGISTRY)
     DOCS_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     DOCS_MANIFEST.write_text(json.dumps(docs_mod.manifest_after(changes), indent=2) + "\n", encoding="utf-8")

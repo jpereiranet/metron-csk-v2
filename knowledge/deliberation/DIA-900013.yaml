@@ -1,0 +1,53 @@
+id: DIA-900013
+version: "1.0.0"
+label: Capture illuminant not declared
+entity:
+  slug: capture_illuminant_not_declared
+  summary: >-
+    The calibration data is about to be prepared without anyone having stated the illuminant of the capture.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Preparation requested without a capture illuminant
+  causes:
+    - illuminant_left_to_the_default
+  discriminating_checks:
+    - Ask which light the chart was photographed under
+  remedies:
+    - State the capture illuminant in the call
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: eq
+    var: finding.request.prepare_stage_05_06_dataset.capture_illuminant_declared
+    value: false
+  decider: user
+  question: >-
+    Nobody has said under which light the chart was photographed, and the application would assume
+    D65. Which illuminant was used?
+  rationale: >-
+    The illuminant of the capture decides to which white the reference values are adapted and
+    which illuminant the exported profile declares. The fit absorbs that choice, so the validation
+    error is the same whichever illuminant is assumed (3.57 dE00 with D65 and 3.56 with D50 on a
+    measured capture) and nothing signals a wrong assumption. The exported profile, however, carries
+    that illuminant and the colour matrix derived from it, and a raw developer uses both to
+    interpret the white balance.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.capture_illuminant
+      label: Illuminant that would be assumed
+    - var: finding.request.prepare_stage_05_06_dataset.light_estimate_cct_k
+      label: Colour temperature measured by the camera (K)
+    - var: finding.request.prepare_stage_05_06_dataset.illuminant_mismatch_mired
+      label: Distance to the assumed illuminant (mired)
+  recommended: declare
+  delegable: false
+  options:
+    - id: declare
+      label: Stop so the user can name the illuminant, then prepare with capture_illuminant
+      actor: user
+    - id: assume
+      label: Continue assuming D65
+      actor: agent

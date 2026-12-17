@@ -1,0 +1,48 @@
+id: DIA-900015
+version: "1.0.0"
+label: Even the best model is inaccurate
+entity:
+  slug: even_the_best_model_is_inaccurate
+  summary: >-
+    The lowest cross-validated mean colour difference among the fitted models is above 3 dE00.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Cross-validation mean above 3 dE00 for every fitted model
+  causes:
+    - problem_in_the_capture_the_reference_or_the_preparation
+  discriminating_checks:
+    - Compare the cross-validation error of all fitted models
+  remedies:
+    - Review the capture before exporting
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: gt
+    var: finding.request.export_stage_09_profile.best_model_cv_delta_e00
+    value: 3.0
+  decider: user
+  question: >-
+    Even the best of the fitted models has a high colour error on patches it has not seen. Should
+    the capture be reviewed before a profile is exported?
+  rationale: >-
+    Comparing models only ranks them. When all of them are inaccurate, the cause is usually
+    upstream (light, exposure, reference file), and the best model would still be a poor profile.
+    The threshold of 3 dE00 is a criterion set by the laboratory.
+  show:
+    - var: finding.request.export_stage_09_profile.best_model
+      label: Best fitted model
+    - var: finding.request.export_stage_09_profile.best_model_cv_delta_e00
+      label: Its error on patches it has not seen (mean dE00)
+  recommended: review
+  delegable: false
+  options:
+    - id: review
+      label: Stop and review the capture, the light and the reference
+      actor: user
+    - id: export
+      label: Export anyway and report the error
+      actor: agent

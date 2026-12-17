@@ -1,0 +1,56 @@
+id: DIA-900019
+version: "1.0.0"
+label: One patch fails much more than the rest
+entity:
+  slug: one_patch_fails_much_more_than_the_rest
+  summary: >-
+    For the selected model, the worst patch is above 6 dE00 on held-out prediction and more than three times the median patch.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Single large residual next to a low median error
+  causes:
+    - bad_measurement_or_wrong_reference_value_for_one_patch
+  discriminating_checks:
+    - Inspect the per-patch out-of-fold errors
+  remedies:
+    - Check that patch in the image and in the reference file
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: gt
+        var: finding.request.export_stage_09_profile.worst_patch_delta_e00
+        value: 6.0
+      - op: gt
+        var: finding.request.export_stage_09_profile.worst_to_median_ratio
+        value: 3.0
+  decider: user
+  question: >-
+    Most patches are predicted well, but one fails by a wide margin, and the average hides it.
+    Should that patch be looked at before exporting?
+  rationale: >-
+    An isolated large error points to that patch more than to the model: dust, a reflection, or a
+    wrong value in the reference file.
+  show:
+    - var: finding.request.export_stage_09_profile.worst_patch
+      label: Patch
+    - var: finding.request.export_stage_09_profile.worst_patch_delta_e00
+      label: Its error (dE00)
+    - var: finding.request.export_stage_09_profile.median_patch_delta_e00
+      label: Error of the median patch (dE00)
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Model
+  recommended: review
+  delegable: false
+  options:
+    - id: review
+      label: Stop and check that patch in the photograph and in the reference file
+      actor: user
+    - id: export
+      label: Export anyway
+      actor: agent

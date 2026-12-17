@@ -1,0 +1,50 @@
+id: DIA-900016
+version: "1.0.0"
+label: A coloured patch is clipped
+entity:
+  slug: coloured_patch_is_clipped
+  summary: >-
+    A patch other than the brightest one has saturated or nearly saturated pixels in at least one channel.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Saturated or nearly saturated pixels in a patch that is not the white
+  causes:
+    - overexposure_of_one_channel
+  discriminating_checks:
+    - Check the per-channel saturation statistics of each patch
+  remedies:
+    - Repeat the capture with less exposure
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.prepare_stage_05_06_dataset.white_patch_clipped
+        value: false
+      - op: gt
+        var: finding.request.prepare_stage_05_06_dataset.clipped_colour_patch_count
+        value: 0
+  decider: user
+  question: >-
+    At least one coloured patch is clipped in one of its channels, even though the white is not.
+    Can the photograph be repeated with less exposure?
+  rationale: >-
+    A saturated colour can clip a single channel before the white does. That patch then reports a
+    wrong hue, and the model is fitted to it.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.clipped_colour_patches
+      label: Clipped patches
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop and photograph the chart again with less exposure
+      actor: user
+    - id: continue
+      label: Continue with these measurements
+      actor: agent

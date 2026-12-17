@@ -1,12 +1,17 @@
 id: DIA-000003
-version: "1.2.0"
+version: "1.3.0"
 label: Spatial irradiance gradient coupling
 deliberation:
   before: [prepare_stage_05_06_dataset]
   when:
-    op: eq
-    var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
-    value: LIKELY_NONUNIFORMITY
+    op: and
+    args:
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+        value: LIKELY_NONUNIFORMITY
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.correction_recommended
+        value: true
   decider: user
   question: >-
     The capture shows a spatial illumination gradient across the chart. If it is not handled,
@@ -15,6 +20,8 @@ deliberation:
     A flat-field correction before fitting removes the gradient from the training data. It is
     estimated from the chart itself, and a single capture cannot separate illumination from
     lens vignetting, so a new capture under uniform light is preferable when it is feasible.
+    Weighting the patches leaves the measurements as they are and only tells the fit to trust
+    the worst lit patches less: it has an effect on weighted_ccm and on no other model.
   show:
     - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.metrics.spatial_falloff_pct
       label: Brightness falloff across the chart (%)
@@ -32,6 +39,11 @@ deliberation:
       actor: agent
       arguments:
         virtual_flatfield_action: compensate_patch_samples
+    - id: weights
+      label: Leave the measurements as they are and weight the patches (only weighted_ccm uses the weights)
+      actor: agent
+      arguments:
+        virtual_flatfield_action: inject_spatial_weights
     - id: keep
       label: Continue without correcting
       actor: agent

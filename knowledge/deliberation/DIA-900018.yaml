@@ -1,0 +1,48 @@
+id: DIA-900018
+version: "1.0.0"
+label: A patch is not homogeneous
+entity:
+  slug: patch_is_not_homogeneous
+  summary: >-
+    The pixels of at least one patch that is not very dark vary by more than 8 percent.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Coefficient of variation above 8 percent inside a patch
+  causes:
+    - dust_reflection_or_damage_on_the_chart
+  discriminating_checks:
+    - Look at the patch at full size
+  remedies:
+    - Clean the chart or remove the reflection and repeat the capture
+deliberation:
+  before: [prepare_stage_05_06_dataset]
+  when:
+    op: gt
+    var: finding.request.prepare_stage_05_06_dataset.patch_variation_pct
+    value: 8
+  decider: user
+  question: >-
+    One patch is far from uniform inside, which usually means dust, a reflection or a damaged
+    chart. Can it be checked before going on?
+  rationale: >-
+    The value of a patch is a summary of its pixels. Dust or specular light moves that summary
+    away from the colour of the patch. Very dark patches are left out of this check, because their
+    dispersion is mostly sensor noise.
+  show:
+    - var: finding.request.prepare_stage_05_06_dataset.most_variable_patch
+      label: Patch
+    - var: finding.request.prepare_stage_05_06_dataset.patch_variation_pct
+      label: Variation inside the patch (%)
+  recommended: check
+  delegable: false
+  options:
+    - id: check
+      label: Stop, clean the chart or remove the reflection, and photograph it again
+      actor: user
+    - id: continue
+      label: Continue with these measurements
+      actor: agent

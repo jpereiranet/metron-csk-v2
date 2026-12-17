@@ -1,5 +1,5 @@
 id: DIA-900002
-version: "1.1.0"
+version: "1.2.0"
 label: Selected model does not fit exactly in the profile format
 entity:
   slug: selected_model_does_not_fit_the_profile_format
@@ -47,6 +47,16 @@ deliberation:
               - op: eq
                 var: finding.request.export_stage_09_profile.simpler_model_available
                 value: true
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: gt
+              var: finding.request.export_stage_09_profile.exposure_change_delta_e00
+              value: 1.0
+            - op: eq
+              var: finding.request.export_stage_09_profile.proportional_model_available
+              value: true
   decider: user
   question: >-
     The selected colour model cannot be written exactly into this profile format: it would be
