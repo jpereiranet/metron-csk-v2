@@ -1,5 +1,5 @@
 id: DIA-900002
-version: "1.2.0"
+version: "1.3.0"
 label: Selected model does not fit exactly in the profile format
 entity:
   slug: selected_model_does_not_fit_the_profile_format
@@ -65,8 +65,9 @@ deliberation:
   rationale: >-
     A matrix profile reproduces a linear model exactly, so the error measured during validation is
     the error of the file. A non-linear model has to be approximated, for example with a DCP
-    HueSatMap, and the file then differs from the validated model by an amount that the validation
-    did not measure. When the two models have a similar cross-validation error, the exact one is
+    HueSatMap, and the file then differs from the validated model. The difference is measured before
+    the file is written and shown below; on a captured chart it was 0.91 dE00 on average for a
+    root-polynomial model and 0.35 for a lookup-table model. When the two models have a similar cross-validation error, the exact one is
     the safer choice. The approximation is worth considering when the non-linear model is clearly
     better and the result will be checked in the software that reads the profile.
   show:
@@ -80,6 +81,8 @@ deliberation:
       label: Best model that fits the format exactly
     - var: finding.request.export_stage_09_profile.exact_model_cv_delta_e00
       label: Cross-validation error of that model (mean dE00)
+    - var: finding.request.export_stage_09_profile.profile_approximation_error_delta_e00
+      label: Mean difference between the approximated profile and the selected model (dE00)
   recommended: exact
   delegable: true
   options:

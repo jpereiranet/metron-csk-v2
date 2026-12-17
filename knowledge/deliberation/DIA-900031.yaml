@@ -1,0 +1,78 @@
+id: DIA-900031
+version: "1.0.0"
+label: Correcting the exposure or the curve with the neutral patches worsens the colours
+entity:
+  slug: neutral_correction_worsens_colours
+  summary: >-
+    The tone-curve configuration is asked to estimate the exposure offset or to fit a curve from the
+    neutral patches, and doing so raises the colour error over the whole chart by more than the
+    smallest difference of colour that is noticed.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Grey patches closer to the reference and coloured patches further from it
+    - Mean colour error higher after the correction than before
+  causes:
+    - model_leaves_neutrals_darker_than_colours
+    - global_correction_fitted_to_six_patches
+  discriminating_checks:
+    - Compare the error of the neutral patches and of the chromatic patches before and after
+  remedies:
+    - Leave the exposure and the curve as they are
+    - Correct the scale of the model instead of the profile
+deliberation:
+  before: [configure_stage_08b_tone_curve]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.configure_stage_08b_tone_curve.neutral_correction_requested
+        value: true
+      - op: gt
+        var: finding.request.configure_stage_08b_tone_curve.colour_error_increase_delta_e00
+        value: 1.0
+  decider: user
+  question: >-
+    Correcting the exposure or the curve with the neutral patches brings the greys closer to the
+    reference but moves the coloured patches further away, and the error over the whole chart goes up.
+    Should the correction be left out?
+  rationale: >-
+    The neutral patches are only six of the twenty-four, and the correction is a single global gain or
+    curve applied to every colour. When the model leaves the neutrals darker than the colours, as
+    happens when the matrix is a compromise over the whole chart, a global correction that lifts the
+    neutrals lifts the colours as well. On a measured capture, estimating the exposure from the
+    neutrals (plus 0.20 EV) lowered the neutral error from 2.61 to 0.78 dE00 and raised the chromatic
+    error from 2.94 to 5.46, and the whole-chart mean from 2.85 to 4.29; a curve fitted to the
+    neutrals gave 4.16. The increase of 1.0 dE00 is about the smallest difference of colour that is
+    noticed. The correction is worth keeping only when the neutral axis matters more than the colours,
+    for example a copy stand used for grey-scale documents.
+  show:
+    - var: finding.request.configure_stage_08b_tone_curve.reference_model
+      label: Model the correction is judged on
+    - var: finding.request.configure_stage_08b_tone_curve.colour_error_before_delta_e00
+      label: Mean error before (dE00)
+    - var: finding.request.configure_stage_08b_tone_curve.colour_error_after_delta_e00
+      label: Mean error after (dE00)
+    - var: finding.request.configure_stage_08b_tone_curve.neutral_error_before_delta_e00
+      label: Neutral patches before (dE00)
+    - var: finding.request.configure_stage_08b_tone_curve.neutral_error_after_delta_e00
+      label: Neutral patches after (dE00)
+    - var: finding.request.configure_stage_08b_tone_curve.chromatic_error_before_delta_e00
+      label: Coloured patches before (dE00)
+    - var: finding.request.configure_stage_08b_tone_curve.chromatic_error_after_delta_e00
+      label: Coloured patches after (dE00)
+  recommended: leave_out
+  delegable: false
+  options:
+    - id: leave_out
+      label: Leave out the correction
+      actor: agent
+      arguments:
+        estimate_ev_from_neutrals: false
+        fit_empirical_from_neutrals: false
+    - id: apply
+      label: Apply the correction, the neutral axis matters more than the colours
+      actor: agent

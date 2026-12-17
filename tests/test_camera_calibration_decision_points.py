@@ -52,6 +52,7 @@ def export(**changes: Any) -> dict[str, Any]:
         "camera_name_constructed": False,
         "exposure_change_delta_e00": 0.0,
         "proportional_model_available": True,
+        "profile_approximation_error_delta_e00": 0.0,
         **SOUND,
     }
     return request(EXPORT, **{**base, **changes})
@@ -470,7 +471,7 @@ def test_what_each_exposure_answer_does(option: str, arguments: dict[str, Any]) 
 # --- a model that does not keep its colours with the exposure and has no substitute ---------------------
 
 ALL_REASONS = [
-    {"overfit": o, "p": p, "approx": a, "exact": e, "is_exact": i, "alt": t, "shift": s}
+    {"overfit": o, "p": p, "approx": a, "exact": e, "is_exact": i, "alt": t, "shift": s, "err": r}
     for o in ("overfit", "sound")
     for p in (-1.0, 0.01, 0.24)
     for a in (True, False)
@@ -478,6 +479,7 @@ ALL_REASONS = [
     for i in (True, False)
     for t in (True, False)
     for s in (0.0, 2.73)
+    for r in (0.0, 0.91)
 ]
 
 
@@ -491,6 +493,7 @@ def _everything(case: dict[str, Any]) -> list[str]:
         proportional_model_available=case["alt"],
         proportional_model="als_dct" if case["alt"] else "",
         exposure_change_delta_e00=case["shift"],
+        profile_approximation_error_delta_e00=case["err"],
     )
     decided = deliberate(POINTS, action=EXPORT, facts=facts, vocab=VOCAB)
     return [d["decision_id"] for d in decided["decisions"]]
@@ -512,7 +515,7 @@ def test_a_shifting_model_without_substitute_is_never_left_unasked_when_nothing_
 
 def test_the_substitute_question_wins_over_the_one_without_substitute() -> None:
     case = {"overfit": "sound", "p": 0.24, "approx": True, "exact": True, "is_exact": False,
-            "alt": True, "shift": 2.73}
+            "alt": True, "shift": 2.73, "err": 0.0}
     assert _everything(case) == ["DIA-900028"]
     assert _everything({**case, "alt": False}) == ["DIA-900011"]
 
@@ -539,3 +542,140 @@ def test_what_each_answer_without_substitute_does(option: str, verdict: str) -> 
     out = run("DIA-900029", EXPORT, facts, resolutions={"DIA-900029": option})
     assert (out["verdict"], out["arguments"]) == (verdict, {})
     assert run("DIA-900029", EXPORT, facts, autonomous=True)["verdict"] == "ask"
+
+
+# --- the refinement asked to keep the white exact ---------------------------------------------------------
+
+REFINE = "refine_calibration_model"
+
+
+def refinement(**changes: Any) -> dict[str, Any]:
+    facts: dict[str, Any] = {
+        "preserve_white_point": True,
+        "max_mean_increment": 0.35,
+        "white_preservation_exceeds_budget": True,
+        "white_preservation_cost_delta_e00": 0.61,
+        "white_preservation_budget_needed": 0.65,
+        "white_anchor_error_delta_e00": 3.3,
+    }
+    facts.update(changes)
+    return request(REFINE, **facts)
+
+
+@pytest.mark.parametrize(
+    ("changes", "asks"),
+    [
+        ({}, True),
+        ({"white_preservation_exceeds_budget": False}, False),
+        ({"preserve_white_point": False}, False),
+        ({"preserve_white_point": False, "white_preservation_exceeds_budget": True}, False),
+    ],
+)
+def test_the_exact_white_question_is_asked_only_when_it_cannot_succeed(
+    changes: dict[str, Any], asks: bool
+) -> None:
+    assert (run("DIA-900030", REFINE, refinement(**changes))["verdict"] == "ask") is asks
+
+
+@pytest.mark.parametrize(
+    ("option", "arguments"),
+    [("release", {"preserve_white_point": False}), ("raise_budget", {"max_mean_increment": 0.65})],
+)
+def test_what_each_exact_white_answer_does(option: str, arguments: dict[str, Any]) -> None:
+    out = run("DIA-900030", REFINE, refinement(), resolutions={"DIA-900030": option})
+    assert (out["verdict"], out["arguments"]) == ("proceed", arguments)
+
+
+def test_the_exact_white_question_is_never_delegated() -> None:
+    assert run("DIA-900030", REFINE, refinement(), autonomous=True)["verdict"] == "ask"
+
+
+# --- the correction of the exposure or the curve with the neutral patches ------------------------------
+
+TONE = "configure_stage_08b_tone_curve"
+
+
+def tone_correction(**changes: Any) -> dict[str, Any]:
+    facts: dict[str, Any] = {
+        "neutral_correction_requested": True,
+        "colour_error_before_delta_e00": 2.85,
+        "colour_error_after_delta_e00": 4.29,
+        "colour_error_increase_delta_e00": 1.44,
+        "neutral_error_before_delta_e00": 2.61,
+        "neutral_error_after_delta_e00": 0.78,
+        "chromatic_error_before_delta_e00": 2.94,
+        "chromatic_error_after_delta_e00": 5.46,
+        "reference_model": "linear_ccm",
+    }
+    facts.update(changes)
+    return request(TONE, **facts)
+
+
+@pytest.mark.parametrize(
+    ("changes", "asks"),
+    [
+        ({}, True),
+        ({"colour_error_increase_delta_e00": 1.0}, False),
+        ({"colour_error_increase_delta_e00": -0.4}, False),
+        ({"neutral_correction_requested": False}, False),
+    ],
+)
+def test_the_neutral_correction_is_questioned_only_when_the_colours_get_worse(
+    changes: dict[str, Any], asks: bool
+) -> None:
+    assert (run("DIA-900031", TONE, tone_correction(**changes))["verdict"] == "ask") is asks
+
+
+@pytest.mark.parametrize(
+    ("option", "arguments"),
+    [
+        ("leave_out", {"estimate_ev_from_neutrals": False, "fit_empirical_from_neutrals": False}),
+        ("apply", {}),
+    ],
+)
+def test_what_each_neutral_correction_answer_does(option: str, arguments: dict[str, Any]) -> None:
+    out = run("DIA-900031", TONE, tone_correction(), resolutions={"DIA-900031": option})
+    assert (out["verdict"], out["arguments"]) == ("proceed", arguments)
+
+
+def test_the_neutral_correction_question_is_never_delegated() -> None:
+    assert run("DIA-900031", TONE, tone_correction(), autonomous=True)["verdict"] == "ask"
+
+
+# --- a non-linear model whose profile is only an approximation, without a matrix model ----------------------
+
+
+def approximated(**changes: Any) -> dict[str, Any]:
+    base = {
+        "requires_approximation": True,
+        "exact_model_available": False,
+        "profile_approximation_error_delta_e00": 0.91,
+    }
+    return export(**{**base, **changes})
+
+
+@pytest.mark.parametrize(
+    ("changes", "asks"),
+    [
+        ({}, True),
+        ({"profile_approximation_error_delta_e00": 0.5}, False),
+        ({"profile_approximation_error_delta_e00": 0.51}, True),
+        ({"exact_model_available": True}, False),
+        ({"requires_approximation": False}, False),
+        ({"exposure_change_delta_e00": 2.0}, False),
+        ({**OVERFIT}, False),
+    ],
+)
+def test_the_approximated_profile_question(changes: dict[str, Any], asks: bool) -> None:
+    assert (run("DIA-900032", EXPORT, approximated(**changes))["verdict"] == "ask") is asks
+
+
+@pytest.mark.parametrize(
+    ("option", "verdict", "arguments"),
+    [("approximate", "proceed", {"include_huesatmap": True}), ("stop", "stop", {})],
+)
+def test_what_each_approximated_profile_answer_does(
+    option: str, verdict: str, arguments: dict[str, Any]
+) -> None:
+    out = run("DIA-900032", EXPORT, approximated(), resolutions={"DIA-900032": option})
+    assert (out["verdict"], out["arguments"]) == (verdict, arguments)

@@ -1,0 +1,91 @@
+id: DIA-900032
+version: "1.0.0"
+label: Non-linear model written into a profile that approximates it
+entity:
+  slug: nonlinear_model_approximated_in_profile
+  summary: >-
+    The selected model is not a matrix, no fitted model fits the profile format exactly, and the
+    profile written with the HueSatMap table differs from the model by more than half of the smallest
+    difference of colour that is noticed.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Profile colour error higher than the validation error of the model
+    - Largest error of the approximation concentrated on a few saturated patches
+  causes:
+    - nonlinear_model_approximated_by_hue_sat_map
+    - no_matrix_model_fitted
+  discriminating_checks:
+    - Compare the error of the profile against the model with the error of the model against the chart
+  remedies:
+    - Fit a matrix model and export it
+    - Keep the approximation and read the exact model from the calibration file
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.requires_approximation
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.exact_model_available
+        value: false
+      - op: gt
+        var: finding.request.export_stage_09_profile.profile_approximation_error_delta_e00
+        value: 0.5
+      - op: le
+        var: finding.request.export_stage_09_profile.exposure_change_delta_e00
+        value: 1.0
+      - op: not
+        arg:
+          op: and
+          args:
+            - op: gt
+              var: finding.request.export_stage_09_profile.overfitting_ratio
+              value: 1.5
+            - op: gt
+              var: finding.request.export_stage_09_profile.cv_minus_train_delta_e00
+              value: 0.25
+            - op: eq
+              var: finding.request.export_stage_09_profile.simpler_model_available
+              value: true
+  decider: user
+  question: >-
+    The selected model is not a matrix, so the profile can only approximate it, and the approximation
+    moves the colours noticeably away from the model. No fitted matrix model is available. Should the
+    approximated profile be written?
+  rationale: >-
+    A DCP holds a matrix and a HueSatMap table. A non-linear model is written as a base matrix plus the
+    table, and the file then differs from the model. On a measured capture the root-polynomial model of
+    degree 2 differed from its profile by 0.91 dE00 on average and 1.77 at the worst patch, and the
+    polynomial of degree 2 by 0.92 and 2.87, while the lookup-table model differed by 0.35. The colour
+    error against the chart rose from 1.08 to 1.38 dE00 for the first model, so the profile is worse than
+    the figure that the validation reports for the model. The calibration file records this difference
+    and carries the exact parameters of the model, so a program that can evaluate the model loses
+    nothing; the profile is the approximation for programs that read only the DCP. Stopping makes
+    sense when the DCP will be the only deliverable and a matrix model of similar accuracy can be
+    fitted. The limit of 0.5 dE00 is half of about the smallest difference of colour that is noticed.
+  show:
+    - var: finding.request.export_stage_09_profile.model_name
+      label: Selected model
+    - var: finding.request.export_stage_09_profile.profile_approximation_error_delta_e00
+      label: Mean difference between the profile and the model (dE00)
+    - var: finding.request.export_stage_09_profile.profile_approximation_max_error_delta_e00
+      label: Largest difference at a patch (dE00)
+    - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      label: Error of the model on patches it has not seen (mean dE00)
+  recommended: approximate
+  delegable: true
+  options:
+    - id: approximate
+      label: Write the approximated profile, the calibration file records the difference
+      actor: agent
+      arguments:
+        include_huesatmap: true
+    - id: stop
+      label: Stop and fit a matrix model before exporting
+      actor: user

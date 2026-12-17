@@ -1,0 +1,74 @@
+id: DIA-900030
+version: "1.0.0"
+label: Exact white point makes the refinement fail
+entity:
+  slug: refinement_exact_white_point_over_budget
+  summary: >-
+    The refinement is asked to keep the white patch exact, the starting matrix does not already do so,
+    and the least error that can be reached under that constraint is above the allowed increase of
+    the mean error.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Refinement reported as not feasible with the default settings
+    - Refined matrix worse than the starting one in mean, maximum and tail
+  causes:
+    - white_patch_with_error_in_the_starting_matrix
+    - exact_white_constraint_over_the_budget
+  discriminating_checks:
+    - Compare the error of the white patch in the starting matrix with the budget
+  remedies:
+    - Do not keep the white exact
+    - Raise the budget above the cost of the constraint
+deliberation:
+  before: [refine_calibration_model]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.refine_calibration_model.preserve_white_point
+        value: true
+      - op: eq
+        var: finding.request.refine_calibration_model.white_preservation_exceeds_budget
+        value: true
+  decider: user
+  question: >-
+    Keeping the white patch exact costs more mean error than the refinement is allowed to add, so
+    with these settings the refinement cannot succeed. Should the white be left free so the error is
+    spread over all the patches?
+  rationale: >-
+    The refined matrix must send the white patch to its reference exactly. When the starting matrix
+    leaves that patch with an error, forcing it to zero moves every other patch. On a measured
+    capture the white patch had 3.31 dE00 in the starting matrix; the least mean error under the
+    constraint was 0.61 dE00 above the starting one, for a budget of 0.35. Run with the constraint,
+    the result was worse than the starting matrix in the mean (2.85 to 3.46), in the maximum (4.79
+    to 9.81) and in the tail, and worse still on a second photograph of the chart. Without the
+    constraint the same refinement lowered the maximum from 4.79 to 4.09 and the tail from 4.44 to
+    3.70 with an almost unchanged mean, and the gain held on a second photograph. Keep the white
+    exact only when a neutral that is exactly correct matters more than the colour error of the
+    other patches; in that case the budget must be raised above the cost shown, and the result still
+    has to improve on the starting matrix to be kept.
+  show:
+    - var: finding.request.refine_calibration_model.white_preservation_cost_delta_e00
+      label: Mean error that keeping the white exact adds (dE00)
+    - var: finding.request.refine_calibration_model.max_mean_increment
+      label: Increase of the mean error allowed (dE00)
+    - var: finding.request.refine_calibration_model.white_anchor_error_delta_e00
+      label: Error of the white patch in the starting matrix (dE00)
+  recommended: release
+  delegable: false
+  options:
+    - id: release
+      label: Leave the white free and spread the error over all the patches
+      actor: agent
+      arguments:
+        preserve_white_point: false
+    - id: raise_budget
+      label: Keep the white exact and raise the budget enough to allow it
+      actor: agent
+      arguments:
+        max_mean_increment:
+          fact: finding.request.refine_calibration_model.white_preservation_budget_needed
