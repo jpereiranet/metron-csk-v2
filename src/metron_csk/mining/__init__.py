@@ -17,9 +17,12 @@ from metron_csk.mining.decisions import (
 from metron_csk.mining.deliberation_trace import DeliberationRecord, parse_deliberations
 from metron_csk.mining.episodes import (
     Episode,
+    OperationCoverage,
     Step,
     ToolContract,
     infer_tool_contracts,
+    operation_coverage,
+    operation_map_from_capabilities,
     segment_episodes,
 )
 from metron_csk.mining.experience import (
@@ -62,6 +65,7 @@ __all__ = [
     "GateVerdict",
     "K5ConfidenceTracker",
     "MethodStats",
+    "OperationCoverage",
     "ParamStats",
     "ProcessModel",
     "RevisionProposal",
@@ -81,6 +85,8 @@ __all__ = [
     "learn_branch_rules",
     "load_decision_point_specs",
     "mine_candidate_method",
+    "operation_coverage",
+    "operation_map_from_capabilities",
     "overridden_decision_points",
     "parameter_profile",
     "pareto_front",

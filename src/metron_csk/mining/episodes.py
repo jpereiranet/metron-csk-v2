@@ -94,11 +94,65 @@ class _Accumulator:
         self._reset()
 
 
+def operation_map_from_capabilities(capabilities: Iterable[Mapping[str, Any]]) -> dict[str, str]:
+    """``operation id -> tool name`` from the ``operation_ids`` the application declares in its manifest.
+
+    This replaces the hand-written table in ``pipeline``: the application says which of its operations is
+    which tool. An operation claimed by two tools is a manifest error and is refused at manifest validation.
+    """
+    out: dict[str, str] = {}
+    for cap in capabilities:
+        if cap.get("kind") != "capability":
+            continue
+        body = cap.get("body", {})
+        for op in body.get("operation_ids", []):
+            out[str(op)] = str(body["tool_name"])
+    return out
+
+
+def _tool_of(ev: TraceStepEvent, operation_map: Mapping[str, str] | None) -> str | None:
+    if operation_map and ev.operation_id is not None and ev.operation_id in operation_map:
+        return operation_map[ev.operation_id]
+    return _resolve_tool(ev)
+
+
+@dataclass(frozen=True, slots=True)
+class OperationCoverage:
+    """How the operations seen in traces were resolved to tools."""
+
+    from_manifest: tuple[str, ...]
+    legacy_only: tuple[str, ...]  # resolved by the hand-written table: the manifest should declare them
+    unresolved: tuple[str, ...]  # resolved by neither
+
+    @property
+    def complete(self) -> bool:
+        return not self.legacy_only and not self.unresolved
+
+
+def operation_coverage(
+    events: Iterable[TraceStepEvent], operation_map: Mapping[str, str]
+) -> OperationCoverage:
+    seen = sorted({e.operation_id for e in events if e.operation_id})
+    manifest = [o for o in seen if o in operation_map]
+    legacy = [o for o in seen if o not in operation_map and _resolve_tool_id(o) is not None]
+    unresolved = [o for o in seen if o not in operation_map and _resolve_tool_id(o) is None]
+    return OperationCoverage(tuple(manifest), tuple(legacy), tuple(unresolved))
+
+
+def _resolve_tool_id(operation_id: str) -> str | None:
+    probe = TraceStepEvent(0, "", "", None, operation_id, None, None, None, None, {}, {})
+    return _resolve_tool(probe)
+
+
 def segment_episodes(
-    events: Iterable[TraceStepEvent], *, known_tools: Iterable[str] | None = None
+    events: Iterable[TraceStepEvent],
+    *,
+    known_tools: Iterable[str] | None = None,
+    operation_map: Mapping[str, str] | None = None,
 ) -> list[Episode]:
     """Split events into episodes: one per (session, goal), cut again after a declared goal outcome.
 
+    ``operation_map`` (from the manifest) wins over the legacy table of ``pipeline``.
     Events that name no goal inherit the one in progress. Consecutive repetitions of the same tool are one
     step (a retry is not a second step). A tool that is not in ``known_tools`` is not a step.
     """
@@ -114,7 +168,7 @@ def segment_episodes(
             if ev.goal_id is not None and ev.goal_id != acc.goal:
                 acc.flush_into(episodes)
                 acc.goal = ev.goal_id
-            tool = _resolve_tool(ev)
+            tool = _tool_of(ev, operation_map)
             if tool is not None and (known is None or tool in known):
                 if _is_failed(ev):
                     acc.failed.append(tool)
