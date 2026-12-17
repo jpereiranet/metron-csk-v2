@@ -107,3 +107,62 @@ def parse_deliberations(raw: Any) -> tuple[list[DeliberationRecord], list[str]]:
             )
         )
     return records, problems
+
+
+# --- decisions the application itself records (``decision.recorded``) --------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class AppDecisionRecord:
+    """A decision the *application* logged: what it chose among, not a Metron decision point.
+
+    ``alternatives`` are artifact ids (candidate models, profiles...), so they say how many options existed
+    and which one was taken, not what each was. ``matches_recommendation`` is ``None`` when nothing was
+    recommended.
+    """
+
+    decision_id: str
+    decision_type: str
+    decision_maker_type: str  # human | deterministic_advisor | agent ...
+    alternatives: tuple[str, ...]
+    selected: str | None
+    recommended: str | None
+    rejected: tuple[str, ...]
+    matches_recommendation: bool | None
+    reason_status: str | None
+
+    @property
+    def alternatives_not_taken(self) -> tuple[str, ...]:
+        return tuple(a for a in self.alternatives if a != self.selected)
+
+
+def parse_app_decisions(raw: Any) -> tuple[list[AppDecisionRecord], list[str]]:
+    """Parse the ``decision`` objects of ``decision.recorded`` events. Malformed ones are reported."""
+    if raw is None:
+        return [], []
+    if not isinstance(raw, Sequence) or isinstance(raw, (str, bytes)):
+        return [], ["'app_decisions' must be a list"]
+    out: list[AppDecisionRecord] = []
+    problems: list[str] = []
+    for i, d in enumerate(raw):
+        if not isinstance(d, Mapping) or not isinstance(d.get("decision_id"), str):
+            problems.append(f"app_decisions[{i}]: needs a 'decision_id'")
+            continue
+        alts = d.get("alternatives") or []
+        if not isinstance(alts, list):
+            problems.append(f"app_decisions[{d['decision_id']}]: 'alternatives' must be a list")
+            continue
+        out.append(
+            AppDecisionRecord(
+                decision_id=d["decision_id"],
+                decision_type=str(d.get("decision_type") or "unknown"),
+                decision_maker_type=str(d.get("decision_maker_type") or "unknown"),
+                alternatives=tuple(str(a) for a in alts),
+                selected=d.get("selected_artifact"),
+                recommended=d.get("recommended_artifact"),
+                rejected=tuple(str(a) for a in d.get("rejected_artifacts") or []),
+                matches_recommendation=d.get("selection_matches_recommendation"),
+                reason_status=d.get("reason_status"),
+            )
+        )
+    return out, problems

@@ -28,9 +28,11 @@ from metron_csk.mining import (
     ingest_trace_events,
     load_decision_point_specs,
     mine_candidate_method,
+    operation_coverage,
     operation_map_from_capabilities,
     segment_episodes,
 )
+from metron_csk.mining.gui_trace import fact_alignment, load_confirmed_aliases
 from metron_csk.store import apply_migrations, publish_release
 from metron_csk.store.validator import validate_release_bundle
 from metron_csk.studio import docs as docs_mod
@@ -47,6 +49,7 @@ CLAIM_REGISTRY = ROOT / "knowledge" / "registries" / "claim_ids.json"
 VOCAB = ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
 APP_MANIFEST = STAGING / "manifests" / "camera_calibration.manifest.json"
 DELIBERATION_DIR = ROOT / "knowledge" / "deliberation"
+TRACE_ALIASES = ROOT / "knowledge" / "vocabularies" / "camera_calibration.trace_aliases.yaml"
 CANDIDATES_DIR = MINING_DIR / "candidates"
 
 
@@ -241,6 +244,61 @@ def cmd_mine_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _method_variables() -> set[str]:
+    """Variables the curated methods rely on: what a trace must provide for their contracts to be minable."""
+    bundle = json.loads(BASE_BUNDLE.read_text(encoding="utf-8"))
+    found: set[str] = set()
+    stack: list[Any] = [
+        s
+        for e in bundle["entities"]
+        if e["kind"] == "method" and "camera_calibration" in e.get("app_ids", [])
+        for s in e["body"]["steps"]
+    ]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, dict):
+            if isinstance(cur.get("var"), str):
+                found.add(cur["var"])
+            stack.extend(cur.values())
+        elif isinstance(cur, list):
+            stack.extend(cur)
+    return found
+
+
+def cmd_trace_report(args: argparse.Namespace) -> int:
+    """What a real session directory gives the miner, and what is missing for it to be useful."""
+    directory = Path(args.path)
+    vocab, _ = load_vocabulary_yaml(VOCAB)
+    entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    cap_by_tool = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
+    opmap = operation_map_from_capabilities(entities)
+    aliases = load_confirmed_aliases(TRACE_ALIASES)
+    events = ingest_trace_events(directory)
+    steps = [e for e in events if e.event_type == "operation.completed"]
+    episodes = segment_episodes(events, known_tools=cap_by_tool, operation_map=opmap)
+    cov = operation_coverage(events, opmap)
+    align = fact_alignment(directory, vocab, aliases=aliases, expected=_method_variables())
+
+    print(f"session      {directory.name}: {len(events)} events, {len(steps)} completed operations")
+    print(f"episodes     {len(episodes)}; outcomes declared: {sorted({e.outcome for e in episodes})}")
+    print(f"steps        {' -> '.join(episodes[0].tools) if episodes else '(none)'}")
+    print(
+        f"operations   {len(cov.from_manifest)} declared by the manifest, {len(cov.legacy_only)} only by the "
+        f"legacy table, {len(cov.unresolved)} unresolved"
+    )
+    print(
+        f"facts        {len(align.aligned)} aligned by name, {len(align.aliased)} through confirmed aliases, "
+        f"{len(align.unaligned)} without a Metron variable (coverage {align.coverage:.0%})"
+    )
+    print(f"never seen   {', '.join(align.never_observed) or '-'}")
+    decisions = [d for e in steps for d in e.app_decisions]
+    kinds = sorted({d.decision_type for d in decisions})
+    print(f"decisions    {len(decisions)} recorded by the application: {kinds}")
+    if args.verbose:
+        print("unaligned    " + ", ".join(align.unaligned))
+    return 0
+
+
 def cmd_review(args: argparse.Namespace) -> int:
     cdir = Path(args.candidates)
     if args.accept:
@@ -358,6 +416,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--min-sessions", type=int, default=5)
     p.add_argument("--out", default=str(CANDIDATES_DIR))
     p.set_defaults(fn=cmd_mine_corpus)
+    p = sub.add_parser("trace-report", help="What a recorded session gives the miner and what it lacks")
+    p.add_argument("path", help="Session directory (the one that contains canonical/events.jsonl)")
+    p.add_argument("--verbose", action="store_true")
+    p.set_defaults(fn=cmd_trace_report)
     p = sub.add_parser("review", help="List mined candidates, or accept one into staging/mining")
     p.add_argument("--candidates", default=str(CANDIDATES_DIR))
     p.add_argument("--accepted", default=str(MINING_DIR))

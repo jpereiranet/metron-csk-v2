@@ -15,7 +15,13 @@ from metron_csk.logic import (
     validate_effect_against_vocabulary,
     validate_predicate_against_vocabulary,
 )
-from metron_csk.mining.deliberation_trace import DeliberationRecord, parse_deliberations
+from metron_csk.mining.deliberation_trace import (
+    AppDecisionRecord,
+    DeliberationRecord,
+    parse_app_decisions,
+    parse_deliberations,
+)
+from metron_csk.mining.gui_trace import load_session_directory
 
 # Canonical mapping from v1/v2 module_id or operation_id to camera_calibration tool names
 _OP_TO_TOOL: dict[str, str] = {
@@ -138,6 +144,11 @@ class TraceStepEvent:
     # ISO-8601 time the step started and the acceptance verdict of its rules, when the capture records them.
     timestamp: str | None = None
     acceptance_result: str | None = None
+    # Who ran the step (human, agent, deterministic_advisor...) and the decisions the application logged
+    # around it. Applied defaults are in ``resolved_defaults``.
+    actor_type: str | None = None
+    app_decisions: tuple[AppDecisionRecord, ...] = ()
+    resolved_defaults: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,7 +160,9 @@ class GateVerdict:
 
 def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> list[TraceStepEvent]:
     """M0-M1: Ingest raw JSONL or event dicts into normalized ``TraceStepEvent`` objects."""
-    if isinstance(events_source, Path):
+    if isinstance(events_source, Path) and events_source.is_dir():
+        raw_events = load_session_directory(events_source)
+    elif isinstance(events_source, Path):
         raw_events = [
             json.loads(line)
             for line in events_source.read_text(encoding="utf-8").splitlines()
@@ -168,6 +181,7 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
         if not tool_name and isinstance(op_id, str) and op_id.startswith("camera_calibration.mcp."):
             tool_name = op_id.split(".")[-1]
         deliberations, delib_issues = parse_deliberations(ext_m7.get("deliberations"))
+        app_decisions, app_issues = parse_app_decisions(ext_m7.get("app_decisions"))
         out.append(
             TraceStepEvent(
                 sequence=int(ev.get("sequence", len(out) + 1)),
@@ -182,7 +196,7 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                 state_before=dict(ev.get("state_before") or {}),
                 state_after=dict(ev.get("state_after") or {}),
                 deliberations=tuple(deliberations),
-                deliberation_issues=tuple(delib_issues),
+                deliberation_issues=tuple([*delib_issues, *app_issues]),
                 arguments=dict(ext_m7.get("arguments") or ev.get("arguments") or {}),
                 effective_arguments=dict(
                     ext_m7.get("effective_arguments") or ev.get("effective_arguments") or {}
@@ -196,6 +210,9 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                 origin=ext_m7.get("origin"),
                 timestamp=ext_m7.get("timestamp") or ev.get("timestamp"),
                 acceptance_result=ext_m7.get("acceptance_result"),
+                actor_type=ext_m7.get("actor_type"),
+                app_decisions=tuple(app_decisions),
+                resolved_defaults=dict(ev.get("resolved_defaults") or {}),
             )
         )
     return out
