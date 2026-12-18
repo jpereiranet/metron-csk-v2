@@ -176,7 +176,9 @@ def segment_episodes(
                     acc.steps.append(Step(tool=tool, event=ev))
             acc.origin = acc.origin or ev.origin
             acc.metrics.update(ev.metrics)
-            if ev.goal_outcome is not None:
+            # An operation that has only started cannot have reached the goal; the outcome counts on
+            # the event that completes it (and on events that are not operations).
+            if ev.goal_outcome is not None and ev.event_type != "operation.started":
                 acc.outcome = ev.goal_outcome if ev.goal_outcome in OUTCOMES else "unknown"
                 acc.flush_into(episodes)
         acc.flush_into(episodes)

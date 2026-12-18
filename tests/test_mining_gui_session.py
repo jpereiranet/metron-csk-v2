@@ -140,3 +140,59 @@ def test_a_confirmed_alias_provides_the_variable(tmp_path):
     with_alias = load_session_directory(SESSION, aliases=aliases)
     done = [e for e in with_alias if e["event_type"] == "operation.completed"]
     assert done[-1]["state_after"]["measurements_sampled"] is True
+
+
+def test_an_outcome_on_the_start_event_does_not_split_the_step_that_reaches_the_goal():
+    """Regression: the application once repeated the outcome on ``operation.started`` too."""
+    from metron_csk.mining.pipeline import TraceStepEvent
+
+    def ev(seq: int, kind: str, tool: str, outcome: str | None) -> TraceStepEvent:
+        return TraceStepEvent(
+            session_id="S",
+            sequence=seq,
+            event_type=kind,
+            operation_id=tool,
+            module_id="profiles",
+            tool_name=tool,
+            plan_id=None,
+            outcome=None,
+            state_before={},
+            state_after={},
+            goal_id="app.goal",
+            goal_outcome=outcome,
+        )
+
+    events = [
+        ev(1, "operation.started", "load_stage_01_image", None),
+        ev(2, "operation.completed", "load_stage_01_image", None),
+        ev(3, "operation.started", "export_stage_09_profile", "success"),
+        ev(4, "operation.completed", "export_stage_09_profile", "success"),
+    ]
+    (episode,) = segment_episodes(events)
+    assert episode.tools == ("load_stage_01_image", "export_stage_09_profile")
+    assert episode.outcome == "success"
+
+
+def test_mine_corpus_reads_a_session_directory_through_the_adapter():
+    """Regression: the directory was reduced to its ``events.jsonl`` and mined with no state at all."""
+    from metron_csk.studio.__main__ import _trace_files
+
+    assert _trace_files([str(SESSION)]) == [SESSION]
+    assert _trace_files([str(SESSION.parent / "gui_session")]) == [SESSION]
+
+
+def test_an_application_goal_maps_to_the_metron_goal_of_its_workflow_mode():
+    """Regression: the application's own goal id left the miner with no episode for the Metron goal."""
+    from dataclasses import replace
+
+    from metron_csk.mining import ingest_trace_events, segment_episodes
+    from metron_csk.mining.goals import GoalAlias, map_episode_goals
+
+    (episode,) = segment_episodes(ingest_trace_events(SESSION))
+    declared = replace(episode, goal_id="app.create_profile")
+    mode = declared.steps[-1].event.state_after.get("workflow_mode")
+
+    matching = GoalAlias("app.create_profile", "GOL-000001", mode)
+    other = GoalAlias("app.create_profile", "GOL-000002", "OTHER_MODE")
+    assert map_episode_goals([declared], [other, matching])[0].goal_id == "GOL-000001"
+    assert map_episode_goals([declared], [other])[0].goal_id == "app.create_profile"

@@ -32,6 +32,7 @@ from metron_csk.mining import (
     operation_map_from_capabilities,
     segment_episodes,
 )
+from metron_csk.mining.goals import load_goal_aliases, map_episode_goals
 from metron_csk.mining.gui_trace import fact_alignment, load_confirmed_aliases
 from metron_csk.store import apply_migrations, publish_release
 from metron_csk.store.validator import validate_release_bundle
@@ -194,11 +195,22 @@ def cmd_mine(args: argparse.Namespace) -> int:
 
 
 def _trace_files(paths: Sequence[str]) -> list[Path]:
-    files: list[Path] = []
+    """What to ingest: a recorder session *directory* as such, any other ``events.jsonl`` as a file.
+
+    A session directory has to go through the adapter (``mining/gui_trace.py``), which rebuilds the state
+    from ``projections/states.json``; reading its ``events.jsonl`` alone yields steps with no state.
+    """
+    found: list[Path] = []
     for raw in paths:
         p = Path(raw)
-        files.extend(sorted(p.rglob("events.jsonl")) if p.is_dir() else [p])
-    return sorted(dict.fromkeys(files))
+        if not p.is_dir():
+            found.append(p)
+            continue
+        for events in sorted(p.rglob("events.jsonl")):
+            session = events.parent.parent
+            is_session = events.parent.name == "canonical" and (session / "projections").is_dir()
+            found.append(session if is_session else events)
+    return sorted(dict.fromkeys(found))
 
 
 def cmd_mine_corpus(args: argparse.Namespace) -> int:
@@ -217,6 +229,7 @@ def cmd_mine_corpus(args: argparse.Namespace) -> int:
     episodes = segment_episodes(
         events, known_tools=cap_by_tool, operation_map=operation_map_from_capabilities(entities)
     )
+    episodes = map_episode_goals(episodes, load_goal_aliases(TRACE_ALIASES))
     out = Path(args.out)
     number = mining_review.next_method_number([out, out.parent, out.parent / "retired"]) + 1
     method_id = f"MTH-{number:06d}"
