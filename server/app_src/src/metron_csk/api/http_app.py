@@ -269,6 +269,14 @@ def create_http_app(
                     plan_id=payload.get("plan_id"),
                     lang=payload.get("lang"),
                 )
+            if tool_name == "csk_report_outcome":
+                return engine.report_outcome(
+                    str(payload["session_id"]),
+                    str(payload["final_status"]),
+                    plan_id=payload.get("plan_id"),
+                    steps=list(payload.get("steps") or []),
+                    quality=payload.get("quality"),
+                )
             if tool_name == "csk_close_session":
                 return engine.close_session(str(payload["session_id"]))
         except (KeyError, LookupError) as exc:

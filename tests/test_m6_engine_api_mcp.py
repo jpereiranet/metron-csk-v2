@@ -277,9 +277,10 @@ def test_mcp_server_registers_all_16_csk_tools() -> None:
         "csk_describe_vocabulary",
         "csk_explain",
         "csk_close_session",
+        "csk_report_outcome",
     }
     assert expected <= names
-    assert len(names) == 16
+    assert len(names) == 17
 
 
 def test_check_step_and_validate_plan_fail_closed_on_unknown_safety_rule() -> None:

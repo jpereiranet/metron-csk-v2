@@ -92,6 +92,10 @@ def build_manifest_from_descriptors(
             tool_entry["app_version_range"] = str(ann["app_version_range"])
         if "product_modules" in ann:
             tool_entry["product_modules"] = list(ann["product_modules"])
+        if "operation_ids" in ann or "operation_ids" in desc:
+            tool_entry["operation_ids"] = sorted(
+                ann.get("operation_ids") or desc.get("operation_ids", [])
+            )
         if "ui_element_ids" in ann or "ui_element_ids" in desc:
             tool_entry["ui_element_ids"] = list(
                 ann.get("ui_element_ids") or desc.get("ui_element_ids", [])
@@ -134,11 +138,18 @@ def validate_manifest(
         )
 
     seen_tools: set[str] = set()
+    owner_of_operation: dict[str, str] = {}
     for idx, tool in enumerate(manifest["tools"]):
         tname = str(tool["tool_name"])
         if tname in seen_tools:
             errors.append(f"$.tools[{idx}].tool_name: duplicate tool '{tname}'")
         seen_tools.add(tname)
+        for op in tool.get("operation_ids", []):
+            if owner_of_operation.setdefault(str(op), tname) != tname:
+                errors.append(
+                    f"$.tools[{idx}].operation_ids: '{op}' already belongs to "
+                    f"'{owner_of_operation[str(op)]}'"
+                )
 
         if vocab is not None:
             for rw_i, rw in enumerate(tool["reads_writes"]):
@@ -251,6 +262,8 @@ def ingest_manifest(
         }
         if tool.get("est_cost") is not None:
             body["est_cost"] = tool["est_cost"]
+        if tool.get("operation_ids"):
+            body["operation_ids"] = sorted(str(o) for o in tool["operation_ids"])
 
         entities.append(
             {

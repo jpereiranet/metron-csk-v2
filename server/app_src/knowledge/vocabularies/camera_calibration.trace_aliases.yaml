@@ -1,0 +1,44 @@
+# Aliases between facts the application records in its traces and Metron state variables.
+#
+# Only entries with `status: confirmed` are applied (mining/gui_trace.py: load_confirmed_aliases). Everything
+# below is `proposed`: it was inferred from one real session and must be confirmed by someone who knows what the
+# application means by each fact. A wrong alias would put a guard in a mined method that means something else.
+app_id: camera_calibration
+
+aliases:
+  - fact: reference_available
+    var: reference_loaded
+    status: proposed
+    evidence: "False -> True right after camera_calibration.cgats.load (session SES-11c05a45a633)"
+    question: "Is a usable reference dataset present exactly when the CGATS has been loaded?"
+
+  - fact: patch_measurements_available
+    var: measurements_sampled
+    status: proposed
+    evidence: "False -> True right after camera_calibration.cfa.sample"
+    question: "Does patch_measurements_available mean per-patch RGB values were extracted (Stage 04)?"
+
+  - fact: uniformity_evaluated
+    var: uniformity_checked
+    status: proposed
+    evidence: "False -> True right after camera_calibration.uniformity.diagnose"
+    question: "Is uniformity_evaluated true whenever Stage 05 ran, including when the diagnosis is NO_EVIDENCE?"
+
+# Variables Metron expects that no alias can supply, and what would be needed (not loaded by the code):
+#   target_detected      no fact changes after camera_calibration.target.detect: the application would have to
+#                        expose it, or Metron would derive it from the completion of that operation.
+#   illuminant_declared  could derive from reference_illuminant != "unknown" (needs a transform, not an alias).
+#   observer_declared, xyz_scale_declared
+#                        not observed; the CGATS parameters are in the operation's requested_parameters.
+#   profile_exported     could derive from exported_profile_count > 0 (needs a transform).
+#   tone_curve_preset    the application's tone_curve.preset is LINEAR_IDENTITY / acr_default-style names; the
+#                        value spaces have not been compared.
+
+# Saving a .cal manifest alone reaches the goal (author's decision), although GOL-000001 names a DCP.
+# The goal the application declares in its traces (local to it) and the Metron goal it stands for. The
+# correspondence only holds for the workflow mode named: the application has one goal, "save a profile",
+# while Metron keeps one goal per kind of profile.
+goals:
+  - app_goal: camera_calibration.create_profile
+    goal: GOL-000001
+    workflow_mode: RAW_TO_DCP

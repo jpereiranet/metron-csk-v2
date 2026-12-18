@@ -18,6 +18,8 @@ from psycopg_pool import ConnectionPool
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.engine.retrieval import RetrievalHit, hybrid_search_entities, tokenize
 from metron_csk.logic import StateVar, StateVocabulary, ValueType, VarScope, VarSource
+from metron_csk.mining.outcomes import RuntimeRows
+from metron_csk.store.experience import record_runtime_rows
 from metron_csk.store.exposure import (
     ExposureContext,
     apply_db_security_context,
@@ -97,6 +99,10 @@ class KnowledgeBackend(Protocol):
     ) -> None: ...
 
     def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None: ...
+
+    def save_outcome(self, session_id: str, rows: RuntimeRows) -> None:
+        """Record how a plan of this session ended (K5 experience, ADR 0016). Insert only."""
+        ...
 
     def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None: ...
 
@@ -195,6 +201,7 @@ class InMemoryBundleBackend:
         bundle: Mapping[str, Any],
         vocab: StateVocabulary | None = None,
     ) -> None:
+        self.runtime_rows: list[RuntimeRows] = []
         self._bundle = dict(deepcopy(dict(bundle)))
         self._release_id = str(self._bundle["release_id"])
         self._capability_digest = str(self._bundle.get("capability_digest") or "")
@@ -332,6 +339,10 @@ class InMemoryBundleBackend:
     def save_plan(self, session_id: str, plan_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)
         rec.plans[str(plan_record["plan_id"])] = dict(deepcopy(dict(plan_record)))
+
+    def save_outcome(self, session_id: str, rows: RuntimeRows) -> None:
+        self.get_session(session_id)
+        self.runtime_rows.append(rows)
 
     def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)
@@ -669,6 +680,15 @@ class PostgresBackend:
             finally:
                 cur.execute("RESET ROLE")
         rec.plans[str(plan_record["plan_id"])] = dict(deepcopy(dict(plan_record)))
+
+    def save_outcome(self, session_id: str, rows: RuntimeRows) -> None:
+        rec = self.get_session(session_id)
+        with self._pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
+            apply_db_security_context(cur, rec.exposure_ctx)
+            try:
+                record_runtime_rows(cur, rows)
+            finally:
+                cur.execute("RESET ROLE")
 
     def append_evaluation(self, session_id: str, eval_record: Mapping[str, Any]) -> None:
         rec = self.get_session(session_id)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +15,13 @@ from metron_csk.logic import (
     validate_effect_against_vocabulary,
     validate_predicate_against_vocabulary,
 )
+from metron_csk.mining.deliberation_trace import (
+    AppDecisionRecord,
+    DeliberationRecord,
+    parse_app_decisions,
+    parse_deliberations,
+)
+from metron_csk.mining.gui_trace import load_session_directory
 
 # Canonical mapping from v1/v2 module_id or operation_id to camera_calibration tool names
 _OP_TO_TOOL: dict[str, str] = {
@@ -44,6 +51,7 @@ _OP_TO_TOOL: dict[str, str] = {
     "run_stage_08_validation": "run_stage_08_validation",
     "configure_stage_08b_tone_curve": "configure_stage_08b_tone_curve",
     "export_stage_09_profile": "export_stage_09_profile",
+    "generate_calibration_manifest": "generate_calibration_manifest",
 }
 
 # Operation ids emitted by the camera-calibrations trace recorder. ``None`` marks operations that are
@@ -122,6 +130,26 @@ class TraceStepEvent:
     outcome: Any
     state_before: dict[str, Any]
     state_after: dict[str, Any]
+    # Decision points that gated this step, with the options offered (ADR 0012). Malformed records are
+    # reported in ``deliberation_issues``; they are never dropped silently nor repaired by guessing.
+    deliberations: tuple[DeliberationRecord, ...] = ()
+    deliberation_issues: tuple[str, ...] = ()
+    # ``arguments`` are what the caller requested; ``effective_arguments`` include resolved defaults. A
+    # parameter in the second and not in the first was defaulted, not chosen (design 10.2).
+    arguments: Mapping[str, Any] = field(default_factory=dict)
+    effective_arguments: Mapping[str, Any] = field(default_factory=dict)
+    # Declared by the capture on the event that ends a goal: success | failure | abandoned.
+    goal_outcome: str | None = None
+    metrics: Mapping[str, float] = field(default_factory=dict)
+    origin: str | None = None
+    # ISO-8601 time the step started and the acceptance verdict of its rules, when the capture records them.
+    timestamp: str | None = None
+    acceptance_result: str | None = None
+    # Who ran the step (human, agent, deterministic_advisor...) and the decisions the application logged
+    # around it. Applied defaults are in ``resolved_defaults``.
+    actor_type: str | None = None
+    app_decisions: tuple[AppDecisionRecord, ...] = ()
+    resolved_defaults: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,7 +161,9 @@ class GateVerdict:
 
 def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> list[TraceStepEvent]:
     """M0-M1: Ingest raw JSONL or event dicts into normalized ``TraceStepEvent`` objects."""
-    if isinstance(events_source, Path):
+    if isinstance(events_source, Path) and events_source.is_dir():
+        raw_events = load_session_directory(events_source)
+    elif isinstance(events_source, Path):
         raw_events = [
             json.loads(line)
             for line in events_source.read_text(encoding="utf-8").splitlines()
@@ -151,6 +181,8 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
         tool_name = ext_m7.get("tool_name")
         if not tool_name and isinstance(op_id, str) and op_id.startswith("camera_calibration.mcp."):
             tool_name = op_id.split(".")[-1]
+        deliberations, delib_issues = parse_deliberations(ext_m7.get("deliberations"))
+        app_decisions, app_issues = parse_app_decisions(ext_m7.get("app_decisions"))
         out.append(
             TraceStepEvent(
                 sequence=int(ev.get("sequence", len(out) + 1)),
@@ -164,6 +196,24 @@ def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> li
                 outcome=ev.get("outcome"),
                 state_before=dict(ev.get("state_before") or {}),
                 state_after=dict(ev.get("state_after") or {}),
+                deliberations=tuple(deliberations),
+                deliberation_issues=tuple([*delib_issues, *app_issues]),
+                arguments=dict(ext_m7.get("arguments") or ev.get("arguments") or {}),
+                effective_arguments=dict(
+                    ext_m7.get("effective_arguments") or ev.get("effective_arguments") or {}
+                ),
+                goal_outcome=ext_m7.get("goal_outcome"),
+                metrics={
+                    str(k): float(v)
+                    for k, v in (ext_m7.get("metrics") or {}).items()
+                    if isinstance(v, (int, float)) and not isinstance(v, bool)
+                },
+                origin=ext_m7.get("origin"),
+                timestamp=ext_m7.get("timestamp") or ev.get("timestamp"),
+                acceptance_result=ext_m7.get("acceptance_result"),
+                actor_type=ext_m7.get("actor_type"),
+                app_decisions=tuple(app_decisions),
+                resolved_defaults=dict(ev.get("resolved_defaults") or {}),
             )
         )
     return out

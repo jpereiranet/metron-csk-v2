@@ -236,6 +236,24 @@ def create_mcp_server(
         )
 
     @mcp.tool()
+    def csk_report_outcome(
+        session_id: str,
+        final_status: str,
+        plan_id: str | None = None,
+        steps: list[dict[str, Any]] | None = None,
+        quality: dict[str, float] | None = None,
+    ) -> dict[str, Any]:
+        """Report how a plan ended: completed, failed or abandoned. Call once, when execution stops.
+
+        steps: the plan steps actually run, in order, as {step_id, tool_name, acceptance_result};
+        tool_name is needed only when the step allows several, and acceptance_result (passed, failed,
+        not_applicable) only when the step was really checked. quality: numeric results of the run.
+        """
+        return engine.report_outcome(
+            session_id, final_status, plan_id=plan_id, steps=steps or [], quality=quality
+        )
+
+    @mcp.tool()
     def csk_close_session(session_id: str) -> dict[str, Any]:
         """Close the active session and record final access log entry."""
         return engine.close_session(session_id)

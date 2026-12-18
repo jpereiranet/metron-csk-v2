@@ -297,7 +297,8 @@ def test_pg_outcomes_step_runs_and_review_round_trip(pg_conn: psycopg.Connection
         "SELECT tool_name FROM csk_logic.capabilities WHERE entity_id = 'CAP-000001'"
     ).fetchone()
     assert tool is not None
-    plan_ids = [uuid.uuid4() for _ in range(6)]
+    # 8 verified successes: with 7 the Wilson lower bound (0.646) is still under the 0.65 promotion bar.
+    plan_ids = [uuid.uuid4() for _ in range(8)]
     with pg_conn.transaction(), pg_conn.cursor() as cur:
         for n, pid in enumerate(plan_ids):
             _insert_plan(cur, session_id, pid, str(tool[0]), n)
@@ -311,13 +312,13 @@ def test_pg_outcomes_step_runs_and_review_round_trip(pg_conn: psycopg.Connection
         first = record_runtime_rows(cur, rows)
         again = record_runtime_rows(cur, rows)
         stray = record_runtime_rows(cur, RuntimeRows((OutcomeRow(str(uuid.uuid4()), "completed", {}),), ()))
-    assert (first.outcomes_written, first.step_runs_written) == (6, 6)
-    assert (again.outcomes_written, again.step_runs_written, again.already_reported) == (0, 0, 6)
+    assert (first.outcomes_written, first.step_runs_written) == (8, 8)
+    assert (again.outcomes_written, again.step_runs_written, again.already_reported) == (0, 0, 8)
     assert len(stray.unknown_plans) == 1
 
     with pg_conn.transaction(), pg_conn.cursor() as cur:
         review = review_stored_method(cur, "MTH-000001", method_version="1.0.0", current_origin="curated")
-    assert review.stats.runs == 6 and review.verified_successes == 6
+    assert review.stats.runs == 8 and review.verified_successes == 8
     assert review.promote_to == "agent_validated"
 
 

@@ -291,3 +291,23 @@ def test_literature_passages_are_served_on_staging_and_hidden_from_production(pg
             assert backend.get_document(CTX, "DOC-SRC-999999") is None
     finally:
         pg.close()
+
+
+def test_postgres_agent_report_is_written_as_experience(pg_dsn: str) -> None:
+    """ADR 0016: the outcome an agent reports reaches ``csk_runtime`` under the service role."""
+    eng = MetronEngine(PostgresBackend(pg_dsn, VOCAB_PATH, channel="production"))
+    sid = _open(eng)
+    plan = eng.plan(sid, "GOL-000001")
+    first = plan["steps"][0]
+    run = {"step_id": first["step_id"], "tool_name": first["tool_names"][0], "acceptance_result": "passed"}
+
+    eng.report_outcome(sid, "completed", steps=[run], quality={"mean_de00": 1.5})
+
+    with psycopg.connect(pg_dsn) as conn:
+        assert conn.execute(
+            "SELECT final_status, quality FROM csk_runtime.outcomes WHERE plan_id = %s", (plan["plan_id"],)
+        ).fetchone() == ("completed", {"mean_de00": 1.5})
+        assert conn.execute(
+            "SELECT step_id, attempt, acceptance_result FROM csk_runtime.step_runs WHERE plan_id = %s",
+            (plan["plan_id"],),
+        ).fetchall() == [(first["step_id"], 1, "passed")]

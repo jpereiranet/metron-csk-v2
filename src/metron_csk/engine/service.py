@@ -6,6 +6,7 @@ import hashlib
 import json
 import uuid
 from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
 from typing import Any
 
 from metron_csk.engine.store_backend import ATTESTED_SOURCE, KnowledgeBackend, SessionRecord
@@ -23,6 +24,8 @@ from metron_csk.logic import (
 )
 from metron_csk.logic.deliberation import DecisionPoint
 from metron_csk.logic.deliberation import deliberate as deliberate_over
+from metron_csk.mining.outcomes import FINAL_STATUS, OutcomeRow, RuntimeRows, StepRunRow
+from metron_csk.store.experience import ACCEPTANCE_VALUES
 from metron_csk.store.exposure import ExposureContext, public_decision
 
 _AUTONOMY_ORDER = {
@@ -1308,6 +1311,97 @@ class MetronEngine:
             )
 
         raise ValueError("Provide either rule_id or plan_id")
+
+    # 17. csk_report_outcome
+    def report_outcome(
+        self,
+        session_id: str,
+        final_status: str,
+        *,
+        plan_id: str | None = None,
+        steps: Sequence[Mapping[str, Any]] = (),
+        quality: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Record how a plan of this session ended (ADR 0016). What it says is the agent's own report.
+
+        Only a plan issued in this session can be reported, once, and only with its own steps and tools.
+        Nothing is written unless the whole report is valid.
+        """
+        rec = self.backend.get_session(session_id)
+        if plan_id is None:
+            if not rec.plans:
+                raise LookupError("No plan in session; call csk_plan first.")
+            plan_id = list(rec.plans)[-1]
+        plan_rec = rec.plans.get(plan_id)
+        if plan_rec is None:
+            raise KeyError(f"Unknown plan_id {plan_id!r} in session")
+        if plan_rec.get("reported_status") is not None:
+            raise ValueError(
+                f"Plan {plan_id} was already reported as {plan_rec['reported_status']!r}; "
+                "reports are not overwritten."
+            )
+        if final_status not in FINAL_STATUS.values():
+            raise ValueError(f"final_status must be one of {sorted(FINAL_STATUS.values())}")
+
+        planned = {str(s["step_id"]): s for s in plan_rec["steps"]}
+        attempts: dict[str, int] = {}
+        rows: list[StepRunRow] = []
+        started_at = datetime.now(UTC).isoformat()
+        for item in steps:
+            step_id = str(item.get("step_id", ""))
+            step = planned.get(step_id)
+            if step is None:
+                raise ValueError(f"Step {step_id!r} is not part of plan {plan_id}")
+            tools = list(step.get("tool_names", []))
+            caps = list(step.get("capability_ids", []))
+            tool = item.get("tool_name")
+            if tool is None and len(tools) == 1:
+                tool = tools[0]
+            if tool not in tools:
+                raise ValueError(f"Step {step_id!r} needs tool_name, one of {tools}")
+            acceptance = item.get("acceptance_result")
+            if acceptance is not None and acceptance not in ACCEPTANCE_VALUES:
+                raise ValueError(f"acceptance_result must be one of {ACCEPTANCE_VALUES}")
+            attempts[step_id] = attempts.get(step_id, 0) + 1
+            rows.append(
+                StepRunRow(
+                    plan_id=plan_id,
+                    step_id=step_id,
+                    attempt=attempts[step_id],
+                    capability_id=caps[tools.index(tool)],
+                    args={},
+                    state_after={},
+                    started_at=started_at,
+                    acceptance_result=acceptance,
+                )
+            )
+        numbers = {
+            str(k): float(v)
+            for k, v in (quality or {}).items()
+            if isinstance(v, int | float) and not isinstance(v, bool)
+        }
+        self.backend.save_outcome(
+            session_id, RuntimeRows((OutcomeRow(plan_id, final_status, numbers),), tuple(rows))
+        )
+        plan_rec["reported_status"] = final_status
+        self.backend.log_access(
+            user_id=rec.user_id,
+            client_id=rec.client_id,
+            session_id=session_id,
+            tool_name="csk_report_outcome",
+            entity_ids=[str(plan_rec["method_id"])],
+            exposure_applied="session",
+        )
+        return self._envelope(
+            rec,
+            {
+                "plan_id": plan_id,
+                "method_id": plan_rec["method_id"],
+                "final_status": final_status,
+                "step_runs": len(rows),
+            },
+            text=f"Outcome of plan {plan_id} recorded as {final_status}.",
+        )
 
     # 16. csk_close_session
     def close_session(self, session_id: str) -> dict[str, Any]:
