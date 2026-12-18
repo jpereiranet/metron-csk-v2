@@ -79,6 +79,9 @@ Parten del resultado de G0, que se conserva como referencia para mostrar el cost
 | Cómo presentar | Qué se ha podido comprobar y qué no |
 | Límite | Otra captura de la misma carta no es una validación sobre otra carta |
 
+Sobre la generalización camera-calibration incorpora en el la pestaña 7 de analisis, la función de cargar un Validation Dataset. 
+Este Validation Dataset se puede crear desde otra herramienta que tengo ya hecha que se llama "spectral-lab" y que usa una simulación de las curvas de sensibilidad de la camara usada para dicho iluminante para crear un documento de muestras que equivale a como si la propia camara fotografiase decenas o cientos de muestras de pigmentos historicos. Esta posibilidad de crear estos datasets virtuales para la validación se debe considerar y exigir para controlar la generalización ya que analizar la propia carta de entrenamiento nunca siempre puede caer en sobreajuste sin disponer de mecanismos para evaluarlo correctamente.
+
 ### E3. Buena neutralidad
 
 | Campo | Contenido |
