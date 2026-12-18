@@ -1,0 +1,138 @@
+# Mapa de objetivos de `camera_calibration`
+
+**Estado:** borrador para discusión (2026-12-18). No es conocimiento publicado ni modifica reglas, objetivos ni código.
+
+Describe qué puede querer un usuario al perfilar una cámara, con qué criterio se elige el resultado y a qué herramientas y conocimiento acude el agente. Los apartados marcados como **propuesta** contienen decisiones que todavía no se han tomado.
+
+## 1. Principios
+
+1. **No se certifica.** El resultado es la conformidad con un criterio elegido para un propósito, con sus contrapartidas a la vista.
+2. **El agente delibera.** Entiende el propósito, pregunta lo que falte y consulta herramientas, puntos de decisión (DIA), playbooks y literatura.
+3. **Heurísticas antes que umbrales.** Un número de error sirve para sospechar y diagnosticar, no para aprobar o suspender un perfil.
+4. **Pocas guardas duras**, solo para datos que invalidan el cálculo: saturación, muestra insuficiente, LUT plegada, referencia que no corresponde a la carta.
+5. **El error de ajuste no se compara con el de validación.** Los candidatos se comparan sobre la misma base (validación cruzada o captura independiente).
+
+## 2. Lectura del error (orientativa)
+
+| Situación | Lectura | Acción del agente |
+|---|---|---|
+| ΔE00 entre 1 y 2 | Lo habitual en este laboratorio | Elegir según el propósito |
+| ΔE00 claramente por encima de 2 | Indicio de un problema anterior al modelo | Buscar la causa antes de cambiar de modelo |
+| Un parche muy por encima del resto | Problema probable de ese parche | Revisar imagen y referencia (DIA-900019) |
+
+Causas a revisar: caída de luz (DIA-000003, DIA-900021, DIA-900022), parche no homogéneo o sucio (DIA-900018), pocos píxeles (DIA-900006), ruido por ISO alto (DIA-900008), subexposición o recorte (DIA-900017, DIA-900009, DIA-900016), referencia u orden de parches (DIA-900004, DIA-900003), iluminante (DIA-900013, DIA-900027).
+
+**Pendiente de confirmar:** si el intervalo de 1 a 2 se refiere a la media, al peor parche o a ambos.
+
+## 3. Comparación de candidatos (común a todos los objetivos)
+
+1. Descartar los que no superen las guardas duras.
+2. Apartar los sobreajustados cuando exista una alternativa más simple (DIA-900010: validación cruzada más de 1,5 veces el ajuste y más de 0,25 ΔE00 por encima).
+3. Aplicar el criterio del objetivo.
+4. Si dos candidatos no se distinguen (comparación pareada, p > 0,05), preferir el más simple o el que el formato representa exactamente (DIA-900011).
+5. Juzgar el perfil tal como se escribe, porque el formato puede aproximar el modelo (DIA-900002, DIA-900032).
+6. Presentar el ganador y, al menos, una alternativa con lo que se gana y lo que se pierde.
+
+## 4. Objetivo general
+
+### G0. Hacer un perfil con el menor error
+
+| Campo | Contenido |
+|---|---|
+| Cómo lo pide el usuario | «Hazme un perfil de esta cámara», «el mejor perfil posible» |
+| Qué preguntar | Formato de destino si no se deduce (DCP o ICC); iluminante si no está declarado |
+| Criterio principal | Menor ΔE00 **medio** en validación cruzada |
+| Vigilar | Error máximo y peor parche; sobreajuste |
+| Desempate | Menor máximo; después, modelo más simple |
+| Herramientas | `load_stage_01_image` → `detect_stage_02_target` → `load_stage_03_cgats` → `run_stage_04_sampling` → `run_stage_05_uniformity` → `prepare_stage_05_06_dataset` → `fit_and_compare_stage_07_models` (`selection_criterion="MIN_MEAN_DELTA_E00"`) → `run_stage_08_validation` → `export_stage_09_profile` |
+| Conocimiento | Playbooks 01, 04, 05, 06 y 09 |
+| Cómo presentar | Modelo elegido, media, máximo, peor parche, base de la cifra (ajuste, cruzada o independiente) |
+
+## 5. Objetivos específicos
+
+Parten del resultado de G0, que se conserva como referencia para mostrar el coste de la especialización.
+
+### E1. Contener los errores grandes
+
+| Campo | Contenido |
+|---|---|
+| Cómo lo pide el usuario | «Que ningún color se dispare», «prefiero un perfil parejo» |
+| Qué preguntar | Cuánto puede empeorar la media |
+| Criterio principal | Menor ΔE00 máximo y percentil 95. Con pocos parches, ambos dependen de uno o dos |
+| No debe empeorar | La media más de lo acordado (**propuesta:** 0,35 ΔE00, el valor por defecto del refinamiento) |
+| Antes de optimizar | Comprobar que el peor parche no sea un defecto de medida |
+| Herramientas | `fit_and_compare_stage_07_models` (`MIN_MAX_DELTA_E00` o `MIN_P95_DELTA_E00`); si no basta, `run_refinement_pareto_sweep` y `refine_calibration_model` |
+| Conocimiento | Playbooks 07 y 07_1; DIA-900019 |
+| Cómo presentar | Tabla de compromisos: media frente a máximo para cada candidato |
+
+### E2. Un perfil que generalice
+
+| Campo | Contenido |
+|---|---|
+| Cómo lo pide el usuario | «Lo usaré en muchas escenas», «que no esté hecho solo para esta carta» |
+| Qué preguntar | Si hay una segunda captura, otra carta u otras condiciones de luz |
+| Criterio principal | Menor error en captura independiente; si no la hay, en validación cruzada |
+| No debe empeorar | La distancia entre ajuste y validación |
+| Desempate | El modelo más simple |
+| Herramientas | `prepare_stage_05_06_dataset` (`independent_test_dataset_path`), `fit_and_compare_stage_07_models`, `run_stage_08_validation` |
+| Conocimiento | Playbooks 05_1 y 06; DIA-900010, DIA-900028 |
+| Cómo presentar | Qué se ha podido comprobar y qué no |
+| Límite | Otra captura de la misma carta no es una validación sobre otra carta |
+
+### E3. Buena neutralidad
+
+| Campo | Contenido |
+|---|---|
+| Cómo lo pide el usuario | «Que los grises salgan neutros», «reproducción de documentos o patrimonio» |
+| Qué preguntar | Si importan más los neutros que la media de color |
+| Criterio principal | Menor ΔE00 medio en los parches neutros |
+| No debe empeorar | La media global más de lo acordado |
+| Antes de optimizar | Comprobar uniformidad de la luz y balance de blancos |
+| Herramientas | `fit_and_compare_stage_07_models` (`MIN_NEUTRAL_ERROR`), `run_stage_05_uniformity` |
+| Conocimiento | Playbooks 04 y 05; DIA-900031 |
+| Cómo presentar | Error en neutros y en el resto por separado |
+
+### E4. Refinar para una escena, obra o paleta
+
+| Campo | Contenido |
+|---|---|
+| Cómo lo pide el usuario | «Voy a fotografiar piel», «este cuadro tiene muchos azules», «cuida estos colores» |
+| Qué preguntar | Qué colores importan (familia, imagen de la obra o valores Lab) y cuánto puede empeorar el resto |
+| Criterio principal | Menor error en los parches cercanos a la paleta o familia |
+| No debe empeorar | Media global y máximo más de lo acordado |
+| Primer paso | `evaluate_palette_and_priorities`: comprobar si la carta tiene parches cerca de esos colores |
+| Herramientas | `run_refinement_pareto_sweep`, `refine_calibration_model` (`family_ids`, `max_mean_increment`, `max_patch_error`); `analyze_rendered_target` si se revela fuera |
+| Conocimiento | Playbooks 07 y 07_1; DIA-900030 |
+| Cómo presentar | Mejora en los colores de interés, coste en los demás y base de la cifra |
+| Límites | Un color sin parches cercanos no se puede comprobar. El refinamiento solo produce una matriz 3×3 |
+
+## 6. Cómo elige el agente el objetivo
+
+- Si el usuario no expresa un propósito, se aplica **G0** y se ofrecen las especializaciones al presentar el resultado.
+- Si el propósito es ambiguo («que quede bien»), el agente pregunta por el tipo de escena antes de optimizar.
+- Si pide dos cosas incompatibles, el agente muestra el compromiso y decide el usuario.
+
+## 7. Brechas detectadas en el código actual
+
+| Brecha | Efecto | Dónde se resuelve |
+|---|---|---|
+| El comparador usa `BALANCED` por defecto (0,5 media + 0,3 P95 + 0,2 neutros) | G0 no se aplica si el agente no pide `MIN_MEAN_DELTA_E00` | Metron o `camera-calibrations` |
+| El refinamiento desde MCP y la interfaz no hace validación cruzada (solo la CLI) | Sin captura independiente, la cifra de un modelo refinado es de ajuste y no es comparable con la validación cruzada de los demás modelos. **Afecta a E1 y E4** | `camera-calibrations` |
+| El tope de error en neutros existe en el optimizador, pero no se expone en MCP, interfaz ni CLI, aunque el playbook 07 lo da por disponible en API/MCP | No se puede proteger la neutralidad al refinar | `camera-calibrations` |
+| «Neutro» se define como C* < 10 al comparar modelos y C* ≤ 5,5 al refinar | E3 puede medir parches distintos según la etapa | `camera-calibrations` |
+| El refinamiento aproxima por una matriz 3×3 un modelo base no lineal | Refinar puede empeorar el modelo de G0 | Advertencia del agente; revisión de la etapa |
+| DIA-900015 solo avisa por encima de 3 ΔE00 de media | Probablemente tarde para este laboratorio | Metron |
+| Metron no tiene objetivos para E1 a E4 | El agente no puede deducir el criterio a partir del conocimiento publicado | Metron |
+| Las reglas RUL-000009 a 012 expresan conformidad con normas | Contradicen el principio 1 | Metron, mediante ADR |
+
+## 8. Preguntas abiertas
+
+1. ¿El intervalo de 1 a 2 ΔE00 es de media, de peor parche o de ambos?
+2. ¿Cuánto puede empeorar la media para contener el máximo o mejorar una paleta?
+3. ¿El objetivo general es la media mínima, como recoge G0, o el criterio equilibrado actual?
+4. ¿Qué otros propósitos faltan (reproducción de obra, piel, producto, multicaptura)?
+5. ¿Los perfiles ICC y DCP necesitan criterios distintos?
+
+## 9. Validación del mapa
+
+Antes de trasladarlo a Metron se prueba con dos o tres capturas reales: una sin problemas, una con caída de luz y una con una paleta de interés. En cada una se anota qué modelo elige el criterio y cuál elegiría el responsable del laboratorio. Las discrepancias corrigen el criterio, y los casos acordados pasan a `benchmarks/`.

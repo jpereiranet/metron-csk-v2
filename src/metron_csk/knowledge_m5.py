@@ -23,7 +23,7 @@ DEFAULT_OUT_BUNDLE = Path("knowledge/releases/m5_reference_case.json")
 
 _GLOSSARY_VERSION = "1.0.0"
 # Entities whose content changed after first publication (published versions are immutable).
-_VERSION_OVERRIDES = {"RUL-000001": "1.0.1"}
+_VERSION_OVERRIDES = {"RUL-000001": "1.0.1", "MTH-000001": "1.1.0"}
 _REVIEWER = "jose"
 _REVIEWED_AT = "2026-12-13T20:00:00Z"
 
@@ -777,7 +777,7 @@ def _goals_methods_and_translations(
         step("s09_validate", "capability", "Validate fitted model in Stage 08", "run_stage_08_validation",
              guard={"op": "ge", "var": "fitted_model_count", "value": 1}),
         step("s10_tone", "capability", "Configure Stage 08b tone curve", "configure_stage_08b_tone_curve",
-             effects=[{"var": "tone_curve_preset", "set": "acr_default"}]),
+             effects=[{"var": "tone_curve_preset", "set": "LINEAR_IDENTITY"}]),
         step("s11_export", "capability", "Export DCP profile in Stage 09", "export_stage_09_profile",
              guard={"op": "ge", "var": "fitted_model_count", "value": 1},
              effects=[{"var": "profile_exported", "set": True}]),
@@ -829,7 +829,7 @@ def _goals_methods_and_translations(
                 "entity_id": eid,
                 "kind": "method",
                 "slug": slug,
-                "version": "1.0.0",
+                "version": _VERSION_OVERRIDES.get(eid, "1.0.0"),
                 "canonical_lang": "en",
                 "status": "reviewed",
                 "visibility": "licensed",
@@ -853,8 +853,8 @@ def _goals_methods_and_translations(
                 "ip_clearance": "proprietary_formalization",
             }
         )
-        translations.append(_human_tr(eid, "1.0.0", "label", label_es, label_en))
-        translations.append(_human_tr(eid, "1.0.0", "summary", sum_es, sum_en))
+        translations.append(_human_tr(eid, _VERSION_OVERRIDES.get(eid, "1.0.0"), "label", label_es, label_en))
+        translations.append(_human_tr(eid, _VERSION_OVERRIDES.get(eid, "1.0.0"), "summary", sum_es, sum_en))
 
     return entities, translations
 

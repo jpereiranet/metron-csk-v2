@@ -50,7 +50,7 @@ CHAIN = (
     ("prepare_stage_05_06_dataset", {"prepared_dataset_available": True}),
     ("fit_and_compare_stage_07_models", {"fitted_model_count": 1}),
     ("run_stage_08_validation", {}),
-    ("configure_stage_08b_tone_curve", {"tone_curve_preset": "acr_default"}),
+    ("configure_stage_08b_tone_curve", {"tone_curve_preset": "LINEAR_IDENTITY"}),
     ("export_stage_09_profile", {"profile_exported": True}),
 )
 INITIAL = {

@@ -84,8 +84,8 @@ CASES = [
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=0.05), False),
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=-1.0), False),
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=0.24, selected_is_exact=True), False),
-    ("DIA-900012", EXPORT, export(camera_name_constructed=True), True),
-    ("DIA-900012", EXPORT, export(camera_name_constructed=False), False),
+    ("DIA-900033", EXPORT, export(profile_name_declared=False), True),
+    ("DIA-900033", EXPORT, export(profile_name_declared=True), False),
 ]
 
 CASES += [
@@ -170,8 +170,12 @@ ANSWERS = [
         "proceed", {"model_name": "linear_ccm", "include_huesatmap": False},
     ),
     ("DIA-900011", EXPORT, "selected", export(p_value_vs_exact_model=0.24), "proceed", {}),
-    ("DIA-900012", EXPORT, "provide", export(camera_name_constructed=True), "stop", {}),
-    ("DIA-900012", EXPORT, "as_is", export(camera_name_constructed=True), "proceed", {}),
+    ("DIA-900033", EXPORT, "type", export(profile_name_declared=False), "stop", {}),
+    (
+        "DIA-900033", EXPORT, "proposed",
+        export(profile_name_declared=False, proposed_profile_name="Nikon D90 D75 2026-12-18"),
+        "proceed", {"profile_name": "Nikon D90 D75 2026-12-18"},
+    ),
 ]
 
 ANSWERS += [
@@ -209,7 +213,7 @@ def test_what_each_answer_does(
 @pytest.mark.parametrize(
     "entity_id",
     [
-        "DIA-900004", "DIA-900005", "DIA-900008", "DIA-900009", "DIA-900012", "DIA-900013",
+        "DIA-900004", "DIA-900005", "DIA-900008", "DIA-900009", "DIA-900013", "DIA-900033",
         "DIA-900015", "DIA-900016", "DIA-900017", "DIA-900018", "DIA-900019",
     ],
 )

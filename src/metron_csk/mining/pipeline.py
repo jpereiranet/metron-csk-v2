@@ -90,7 +90,7 @@ _DEFAULT_TOOL_EFFECTS: dict[str, list[dict[str, Any]]] = {
     "prepare_stage_05_06_dataset": [{"var": "prepared_dataset_available", "set": True}],
     "fit_and_compare_stage_07_models": [{"var": "fitted_model_count", "set": 1}],
     "run_stage_08_validation": [],
-    "configure_stage_08b_tone_curve": [{"var": "tone_curve_preset", "set": "acr_default"}],
+    "configure_stage_08b_tone_curve": [{"var": "tone_curve_preset", "set": "LINEAR_IDENTITY"}],
     "export_stage_09_profile": [{"var": "profile_exported", "set": True}],
 }
 

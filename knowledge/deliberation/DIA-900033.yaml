@@ -1,0 +1,47 @@
+id: DIA-900033
+version: "1.0.0"
+label: Internal profile name not chosen
+entity:
+  slug: internal_profile_name_not_chosen
+  summary: >-
+    A profile is about to be exported without anyone having chosen its internal name.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Export requested without a profile name
+  causes:
+    - profile_name_left_to_the_default
+  discriminating_checks:
+    - Ask which name the profile should show
+  remedies:
+    - State the profile name in the call
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: eq
+    var: finding.request.export_stage_09_profile.profile_name_declared
+    value: false
+  decider: user
+  question: >-
+    Which internal name should the profile have? It is the name a raw developer lists it under, and
+    any text is valid. A proposal is made from the camera, the capture illuminant and the date.
+  rationale: >-
+    The internal name is how the user tells profiles of the same camera apart. It does not change the
+    colour of the profile.
+  show:
+    - var: finding.request.export_stage_09_profile.proposed_profile_name
+      label: Proposed name
+  recommended: proposed
+  delegable: false
+  options:
+    - id: proposed
+      label: Export with the proposed name
+      actor: agent
+      arguments:
+        profile_name: {fact: finding.request.export_stage_09_profile.proposed_profile_name}
+    - id: type
+      label: Stop so the user can type another name, then export with profile_name
+      actor: user

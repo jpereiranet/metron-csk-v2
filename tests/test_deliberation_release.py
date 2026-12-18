@@ -35,7 +35,7 @@ def test_every_authored_decision_point_is_in_the_release_and_validates() -> None
         for p in (KNOWLEDGE / "deliberation").glob("*.yaml")
         if "deliberation" in yaml.safe_load(p.read_text(encoding="utf-8"))
     }
-    assert "DIA-900001" not in authored
+    assert not authored & {"DIA-900001", "DIA-900012"}
     assert set(summary.decision_points) == authored
     served = {e["entity_id"] for e in bundle["entities"] if "deliberation" in e["body"]}
     assert served == authored
