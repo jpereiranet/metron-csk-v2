@@ -534,7 +534,15 @@ class MetronEngine:
         sim = simulate_method_entity(
             {"body": {"steps": raw_steps}}, rec.facts, self.backend.vocabulary
         )
-        safety_blocks = self._evaluate_scope_rules(rec, ("safety", "applicability"), rec.facts)
+        # Only an unchanged issued plan says which tools will run; anything else is checked in full.
+        planned_tools = (
+            {str(t) for st in plan_rec["steps"] for t in st.get("tool_names", [])}
+            if plan_id is not None and steps is None
+            else None
+        )
+        safety_blocks = self._evaluate_scope_rules(
+            rec, ("safety", "applicability"), rec.facts, tools=planned_tools
+        )
         # Fail-closed (ADR-0003): an unevaluable blocking rule never yields "valid".
         blocking_rules = [r for r in safety_blocks if r["blocking"] and r["truth"] != "unknown"]
         pending_checks = [r for r in safety_blocks if r["blocking"] and r["truth"] == "unknown"]
@@ -645,7 +653,16 @@ class MetronEngine:
                         missing_vars = list(ev.missing_vars)
                         break
 
-        safety_results = self._evaluate_scope_rules(rec, ("safety", "precondition"), rec.facts)
+        # The tools of the step about to run. An unknown step leaves ``None``: every rule applies.
+        tools: set[str] | None = None
+        for planned in plan_rec["steps"] if plan_rec is not None else []:
+            if planned["step_id"] == step_id:
+                tools = set(planned.get("tool_names", []))
+                if tool_name:
+                    tools.add(tool_name)
+        safety_results = self._evaluate_scope_rules(
+            rec, ("safety", "precondition"), rec.facts, tools=tools
+        )
         # Fail-closed: unknown safety/precondition rules (on_unknown block/ask) also block.
         blocking = [r for r in safety_results if r["blocking"]]
         allowed = guard_ok and not blocking
@@ -785,7 +802,9 @@ class MetronEngine:
         *,
         rule_ids: Sequence[str] | None = None,
         standard_id: str | None = None,
+        tools: set[str] | None = None,
     ) -> list[dict[str, Any]]:
+        """Evaluate the rules of ``scopes``. ``tools`` are those about to run; ``None`` means unknown."""
         all_rules = self.backend.list_entities(
             rec.exposure_ctx, kind="rule", include_unredacted_internal=True
         )
@@ -801,6 +820,8 @@ class MetronEngine:
                 continue
             if standard_id is not None and b.get("std_entity") != standard_id:
                 continue
+            if not self._rule_gates(b, facts, tools):
+                continue
             spec = self._rule_spec_from_entity(ent)
             ev = evaluate_rule(spec, facts, vocab=self.backend.vocabulary)
             self.backend.append_evaluation(
@@ -815,6 +836,18 @@ class MetronEngine:
             )
             results.append(self._format_rule_result(ent, ev, facts, rec.lang))
         return results
+
+    def _rule_gates(
+        self, body: Mapping[str, Any], facts: Mapping[str, Any], tools: set[str] | None
+    ) -> bool:
+        """Whether a rule applies here (ADR 0017). Left out only when that is certain."""
+        before = body.get("applies_before")
+        if before and tools is not None and not tools.intersection(before):
+            return False
+        when = body.get("applies_when")
+        if when is None:
+            return True
+        return evaluate_predicate(when, facts, self.backend.vocabulary).truth != TruthValue.FALSE
 
     # 8. csk_evaluate
     def evaluate(

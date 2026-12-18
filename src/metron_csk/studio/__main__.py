@@ -34,6 +34,7 @@ from metron_csk.mining import (
 )
 from metron_csk.mining.goals import load_goal_aliases, map_episode_goals
 from metron_csk.mining.gui_trace import fact_alignment, load_confirmed_aliases
+from metron_csk.rule_gating import apply_rule_gating
 from metron_csk.store import apply_migrations, publish_release
 from metron_csk.store.validator import validate_release_bundle
 from metron_csk.studio import docs as docs_mod
@@ -373,7 +374,9 @@ def cmd_publish(args: argparse.Namespace) -> int:
         bundle["chunks"].extend(chunks)
         n_docs += 1
 
-    add_missing_state_variables(bundle, load_vocabulary_yaml(VOCAB)[1])
+    vocab, variables = load_vocabulary_yaml(VOCAB)
+    add_missing_state_variables(bundle, variables)
+    gated = apply_rule_gating(bundle, ROOT / "knowledge" / "rules", vocab)
 
     n_methods = 0
     for path in sorted(MINING_DIR.glob("MTH-*.json")):
@@ -398,6 +401,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
         f"{rep.accepted_items}/{rep.total_items} items accepted, {len(rep.skipped)} sources skipped\n"
         f"  playbooks:  {n_docs} documents\n"
         f"  methods:    {n_methods} mined\n"
+        f"  rules:      {len(gated)} scoped to the steps they gate\n"
         f"  total:      {len(bundle['documents'])} documents, {len(bundle['chunks'])} chunks"
     )
     for app in unchecked:
