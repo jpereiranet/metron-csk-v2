@@ -22,7 +22,7 @@ Describe qué puede querer un usuario al perfilar una cámara, con qué criterio
 
 Causas a revisar: caída de luz (DIA-000003, DIA-900021, DIA-900022), parche no homogéneo o sucio (DIA-900018), pocos píxeles (DIA-900006), ruido por ISO alto (DIA-900008), subexposición o recorte (DIA-900017, DIA-900009, DIA-900016), referencia u orden de parches (DIA-900004, DIA-900003), iluminante (DIA-900013, DIA-900027).
 
-**Pendiente de confirmar:** si el intervalo de 1 a 2 se refiere a la media, al peor parche o a ambos.
+**Pendiente de confirmar:** si el intervalo de 1 a 2 se refiere a la media, al peor parche o a ambos. RESPUESTA: desarrollo este tema en 8. Preguntas Abiertas
 
 ## 3. Comparación de candidatos (común a todos los objetivos)
 
@@ -128,11 +128,54 @@ Parten del resultado de G0, que se conserva como referencia para mostrar el cost
 ## 8. Preguntas abiertas
 
 1. ¿El intervalo de 1 a 2 ΔE00 es de media, de peor parche o de ambos?
+RESPUESTA: SEgun la literatura, los errores en ΔE00 proximos al JND estan en un umbral de 1–2 ΔE00. 
+Es decir, un promedio por <2 unidades ΔE00 es un buen umbral de conformidad. 
+En ΔE00 una diferencia perceptible comienza sobre 0.8 unidades, por lo que un error <1 se puede redondear como por debajo o proximo al umbral de discrimiación, es decir, dos muestras serian iguales en apariencia
+A partir de un ΔE00 >1.8 hablariamos de diferencias ya apreciables, por lo que 2 puede ser el umbral de conformidad límite
+A nivel de errores máximos cualquier error >3 unidades para ΔE00 ya se puede considerar un error crítico, por tanto no aceptable. Por tanto el error máximo admisible deberia estar <3
+
+Pero por ejemplo si se pide un refinamiento en base a una paleta de colores y el error máximo esta muy lejos de la paleta de colores, podría ser admisible un >3 mientras los colores proximos a la paleta esten contenidos 
+
 2. ¿Cuánto puede empeorar la media para contener el máximo o mejorar una paleta?
+
+RESPUESTA: La media nunca deberia superar los 2.5 para contener un pico máximo que este >3 sino estariamos penalizando en exceso la mayoría para contener uno. 
+Como indicaba antes, cuando se solicite un refinamiento sobre un pico maximo y sea inviable una mejora se debe plantear trabajar sobre paletas para saber que colores se pueden sacrificar y cuales mejorar
+
+
+
 3. ¿El objetivo general es la media mínima, como recoge G0, o el criterio equilibrado actual?
+
+La media mínima es el objetivo general multipropósito, pues desconocemos si un pico máximo es o no representativo de una escena. 
+El criterio equilibrado es un objetivo específico cuando un pico máximo puede ser significativo en una escenas
+
 4. ¿Qué otros propósitos faltan (reproducción de obra, piel, producto, multicaptura)?
+
+Los propositos se deberian agrupar esencialmente por tipo de escena, es decir, al final por que tipo de paleta de colores tenemos en la escena. 
+Por ejemplo si digitalizamos papeles o fotografía antigua en BN dado que la paleta se situa en los neutros, debemos exigir neutralidad
+Si vamos a digitalizar una obra con un gran cielo azul cobalto, debemos exigir precisión en las paletas azules
+En la práctica, plantear perfiles de color universales, salvo que se consigan picos máximos mínimos, y promedios aceptables y con capacidad de generalización, no parece razonable
+
+La multicaptura en nuestro sistema tiene el proposito de compensar velos, o flares sobre muestras más densas mediante funsiones de imágenes polarizadas, difusas, diferente angulo etc. Tambien tiene por objeto los perfiles con iluminante doble
+
 5. ¿Los perfiles ICC y DCP necesitan criterios distintos?
+
+Lo perfiles ICC siempre van orientados a escáneres, y por la arquitectura del pipeline suelen llevar una curva tonal que normaliza la imagen. Los perfiles DCP y los CAL no tienen porque llevar curva, normalmente el sistema es muy lineal salvo fallos de exposición
+
+La arquitectura de las curvas de tono casi siempre esta referida a problemas de exposición, donde la imagen queda subexpuesta  y es necesario normalizarla o levantar un poco los niveles 
 
 ## 9. Validación del mapa
 
 Antes de trasladarlo a Metron se prueba con dos o tres capturas reales: una sin problemas, una con caída de luz y una con una paleta de interés. En cada una se anota qué modelo elige el criterio y cuál elegiría el responsable del laboratorio. Las discrepancias corrigen el criterio, y los casos acordados pasan a `benchmarks/`.
+
+
+## Diagnosticos
+
+Por el momento los problemas que he encontrado con camera-calibrations a base de hacer pruebas parece ser que se centran en:
+
+Primeramente en problemas de uniformidad de la iluminación sobre la carta la cual provoca desviaciones sobre las mediciones parche por parche contaminando el proceso completo. 
+Por lo visto con el control que tiene Camera-calibration para uniformidad, estos problemas parecen bastante frecuentes y se correlacionan bien con diagnosticos de errores deltas muy altos
+
+Un segundo poblema observado son cartas de color de parches pequeños, que se han emplazado muy lejos  de la camara por tanto el muestreo implica regiones muy pequeñas, dando errores tipo "HIGH_VARIANCE" o  "SPATIAL_GRADIENT"
+
+Otro tipo de errores son más operativos y se suelen situar en archivos de REFERENCIA generalistas que no representan con precisión la carta analizada por eso impiden alcanzar errores deltas bajos, no por metodología sino por falta de precisión en la referencia, este quizas sea uno de los grandes problemas al que se pueden enfrentar muchos usuarios. 
+Por ejemplo yo uso archivos CGATS medidos sobre mis propias cartas, pero un usuario podria usar archivos genéricos sobre cartas envejecidas acumulando errores levemente más altos, esto sería un diagnóstico muy importante a considerar. 
