@@ -51,6 +51,7 @@ _OP_TO_TOOL: dict[str, str] = {
     "run_stage_08_validation": "run_stage_08_validation",
     "configure_stage_08b_tone_curve": "configure_stage_08b_tone_curve",
     "export_stage_09_profile": "export_stage_09_profile",
+    "generate_calibration_manifest": "generate_calibration_manifest",
 }
 
 # Operation ids emitted by the camera-calibrations trace recorder. ``None`` marks operations that are

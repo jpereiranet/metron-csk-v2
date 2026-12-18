@@ -541,3 +541,36 @@ def test_randomness_in_the_generator_is_seeded() -> None:
     first = generate(seed=5, sessions=6)
     random.seed(99)
     assert generate(seed=5, sessions=6) == first
+
+
+def test_alternative_ways_of_reaching_the_goal_are_one_mandatory_step() -> None:
+    """Regression: two finishing tools were two optional steps, so a method could end without either."""
+    from metron_csk.mining import build_candidate
+
+    events = [
+        event
+        for i, last in enumerate(["export_stage_09_profile", "generate_calibration_manifest"] * 3)
+        for event in (
+            ev(1, f"ALT-{i}", "load_stage_01_image", goal_id="GOL-000001"),
+            ev(2, f"ALT-{i}", last, goal_outcome="success"),
+        )
+    ]
+    caps = {
+        "load_stage_01_image": "CAP-000001",
+        "export_stage_09_profile": "CAP-000002",
+        "generate_calibration_manifest": "CAP-000003",
+    }
+    candidate = build_candidate(
+        episodes_of(events),
+        cap_by_tool=caps,
+        vocab=VOCAB,
+        goal_id="GOL-000001",
+        method_id="MTH-900502",
+        slug="alternatives",
+        label_en="Alternatives",
+        applicability={"op": "eq", "var": "workflow_mode", "value": "RAW_TO_DCP"},
+        validation_fraction=0.0,
+    )
+    steps = candidate.entity["body"]["steps"]
+    assert [s["capability_any_of"] for s in steps] == [["CAP-000001"], ["CAP-000002", "CAP-000003"]]
+    assert not any(s.get("optional") for s in steps)

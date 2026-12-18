@@ -347,6 +347,17 @@ def cmd_review(args: argparse.Namespace) -> int:
     return 0
 
 
+def add_missing_state_variables(bundle: dict[str, Any], variables: Sequence[dict[str, Any]]) -> int:
+    """Add the vocabulary variables the base release does not carry yet; those it has are left alone.
+
+    A mined method may use a variable added to the vocabulary after the base release was built.
+    """
+    present = {str(e["entity_id"]) for e in bundle["entities"]}
+    missing = [v for v in variables if str(v["entity_id"]) not in present]
+    bundle["entities"].extend(missing)
+    return len(missing)
+
+
 def cmd_publish(args: argparse.Namespace) -> int:
     registry = ClaimIdRegistry.load(CLAIM_REGISTRY)
     base = json.loads(BASE_BUNDLE.read_text(encoding="utf-8"))
@@ -361,6 +372,8 @@ def cmd_publish(args: argparse.Namespace) -> int:
         bundle["documents"].append(document)
         bundle["chunks"].extend(chunks)
         n_docs += 1
+
+    add_missing_state_variables(bundle, load_vocabulary_yaml(VOCAB)[1])
 
     n_methods = 0
     for path in sorted(MINING_DIR.glob("MTH-*.json")):

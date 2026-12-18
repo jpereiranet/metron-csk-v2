@@ -196,3 +196,16 @@ def test_an_application_goal_maps_to_the_metron_goal_of_its_workflow_mode():
     other = GoalAlias("app.create_profile", "GOL-000002", "OTHER_MODE")
     assert map_episode_goals([declared], [other, matching])[0].goal_id == "GOL-000001"
     assert map_episode_goals([declared], [other])[0].goal_id == "app.create_profile"
+
+
+def test_publishing_adds_the_vocabulary_variables_the_base_release_lacks():
+    """Regression: a method using a newly added variable made the release bundle invalid."""
+    from metron_csk.studio.__main__ import add_missing_state_variables
+
+    old = {"entity_id": "VAR-000001", "body": {"var_name": "gui_attached"}, "summary": "base"}
+    bundle = {"entities": [old]}
+    vocabulary = [{**old, "summary": "vocabulary"}, {"entity_id": "VAR-000060", "body": {}}]
+
+    assert add_missing_state_variables(bundle, vocabulary) == 1
+    assert [e["entity_id"] for e in bundle["entities"]] == ["VAR-000001", "VAR-000060"]
+    assert bundle["entities"][0]["summary"] == "base"

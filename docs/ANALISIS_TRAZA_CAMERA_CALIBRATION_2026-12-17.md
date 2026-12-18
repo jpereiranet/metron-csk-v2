@@ -114,3 +114,9 @@ Estos criterios se pueden fijar en un test sobre una sesión grabada nueva sin c
 - Corregido en Metron: `mine-corpus` leía el `events.jsonl` sin estado, y el objetivo de la aplicación no se correspondía con `GOL-000001` (tabla `goals` en `trace_aliases.yaml`, condicionada al modo de trabajo; `mining/goals.py`).
 - **Decidido por el autor:** guardar un `.cal` basta para alcanzar el objetivo, aunque `GOL-000001` se llame «Generate single-capture RAW-to-DCP profile». En MCP, `generate_calibration_manifest` declara ahora el resultado si la sesión no había guardado ya un perfil.
 
+## Cuatro sesiones con éxito (2026-12-18)
+
+- Las formas alternativas de alcanzar el objetivo (exportar el perfil o generar el `.cal`) se minan como un único paso final `reach_goal` con `capability_any_of`; antes eran dos pasos opcionales y el método podía terminar sin guardar nada.
+- La tabla heredada no reconocía `generate_calibration_manifest` llamado por un agente; corregido.
+- El minero solo aprende la estructura de las sesiones no reservadas para validación: con las cuatro actuales son dos, ambas con `.cal`, así que el candidato todavía exige solo el `.cal`.
+

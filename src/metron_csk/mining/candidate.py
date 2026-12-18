@@ -8,7 +8,7 @@ decision.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 from typing import Any
 
@@ -43,6 +43,25 @@ class Candidate:
         return self.verdict.passed and self.evidence.promotable
 
 
+GOAL_STEP = "reach_goal"
+
+
+def _unify_goal_step(successful: Sequence[Episode]) -> tuple[list[Episode], tuple[str, ...]]:
+    """Give the step that reaches the goal one name when different tools reach it.
+
+    A successful episode ends with that step. Left apart, alternative ways of finishing look like two
+    optional steps, and a method could end without ever reaching its goal. Returns the episodes and the
+    alternative tools (empty when a single tool finishes every episode, and nothing is renamed).
+    """
+    alternatives = tuple(sorted({e.steps[-1].tool for e in successful}))
+    if len(alternatives) < 2:
+        return list(successful), ()
+    renamed = [
+        replace(e, steps=(*e.steps[:-1], replace(e.steps[-1], tool=GOAL_STEP))) for e in successful
+    ]
+    return renamed, alternatives
+
+
 def _negate(pred: dict[str, Any]) -> dict[str, Any]:
     return {"op": "not", "arg": pred}
 
@@ -64,7 +83,10 @@ def build_candidate(
 ) -> Candidate:
     own = [e for e in episodes if e.goal_id in (None, goal_id) and e.steps]
     train, held_out = split_sessions(own, validation_fraction=validation_fraction)
-    successful = [e for e in train if e.outcome == "success"]
+    successful, goal_tools = _unify_goal_step([e for e in train if e.outcome == "success"])
+    caps_of: dict[str, list[str]] = {tool: [cap] for tool, cap in cap_by_tool.items()}
+    if goal_tools:
+        caps_of[GOAL_STEP] = sorted({cap_by_tool[t] for t in goal_tools if t in cap_by_tool})
 
     model = discover_process(successful)
     assumed = {
@@ -77,7 +99,7 @@ def build_candidate(
     contrasts = tuple(contrast_with_decision_points(rules, decision_specs))
     evidence = assess_evidence(train, held_out, min_sessions=min_sessions)
 
-    tools = [t for t in model.backbone if t in cap_by_tool]
+    tools = [t for t in model.backbone if caps_of.get(t)]
     step_id = {t: f"m_{i + 1:02d}_{t}" for i, t in enumerate(tools)}
     steps: list[dict[str, Any]] = []
     unverified: list[str] = []
@@ -87,8 +109,10 @@ def build_candidate(
         step: dict[str, Any] = {
             "step_id": step_id[tool],
             "step_kind": "capability",
-            "intent": f"Execute {tool}",
-            "capability_any_of": [cap_by_tool[tool]],
+            "intent": f"Reach the goal with one of: {', '.join(goal_tools)}"
+            if tool == GOAL_STEP
+            else f"Execute {tool}",
+            "capability_any_of": caps_of[tool],
             "effects": [{"var": k, "set": v} for k, v in sorted(contract.effects.items())]
             if contract
             else [],
@@ -101,7 +125,8 @@ def build_candidate(
             step["optional"] = True
         defaults: dict[str, Any] = {}
         for name, ps in parameter_profile(successful, tool).items():
-            if ps.chosen and ps.choices and max(ps.choices.values()) / ps.chosen >= 0.6:
+            # Arguments of alternative tools are not interchangeable, so the merged step gets no defaults.
+            if tool != GOAL_STEP and ps.chosen and ps.choices and max(ps.choices.values()) / ps.chosen >= 0.6:
                 defaults[name] = ps.most_chosen
             param_ranges.setdefault(tool, {})[name] = {
                 "chosen": ps.chosen,
