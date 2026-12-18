@@ -17,6 +17,8 @@ DOCS = {
     for path in sorted((KNOWLEDGE / "deliberation").glob("*.yaml"))
     for doc in [yaml.safe_load(path.read_text(encoding="utf-8"))]
 }
+# Files without a ``deliberation`` block are knowledge only.
+DOCS = {i: d for i, d in DOCS.items() if "deliberation" in d}
 POINTS = [DecisionPoint(i, d["label"], d["deliberation"]) for i, d in DOCS.items()]
 _vars = yaml.safe_load((KNOWLEDGE / "vocabularies" / "camera_calibration.findings.yaml").read_text("utf-8"))
 VOCAB = StateVocabulary([StateVar(v["var_name"], ValueType(v["value_type"])) for v in _vars["variables"]])

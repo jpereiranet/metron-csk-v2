@@ -286,6 +286,8 @@ Por tanto:
 ## 9. Guía: añadir un punto de decisión nuevo
 
 No requiere programar. Los pasos, con el ejemplo real de la adaptación cromática (`DIA-900001`), que se añadió así.
+Desde el 2026-12-18 `DIA-900001` ya no detiene al agente: se quitó su bloque `deliberation` y queda solo como
+diagnóstico; el perfil se informa como aproximado (`READY_APPROXIMATE`).
 
 ### Paso 1. Formular el problema en una frase
 

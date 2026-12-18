@@ -116,6 +116,10 @@ def add_deliberation_knowledge(
             entity["review"] = {"reviewer": "auto_dev", "verification_level": "pending_visual_check"}
         else:
             raise ValueError(f"{path.name}: {eid} is not in the base release and declares no 'entity'")
+        if "deliberation" not in doc:  # knowledge only: the application is not stopped to ask
+            entity["body"] = {k: v for k, v in entity["body"].items() if k != "deliberation"}
+            put(entity)
+            continue
         entity["body"] = {**entity["body"], "deliberation": doc["deliberation"]}
         put(entity)
         ids.append(eid)

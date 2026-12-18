@@ -1,5 +1,5 @@
 id: DIA-900001
-version: "1.1.0"
+version: "1.2.0"
 label: Approximate chromatic adaptation of the reference values
 entity:
   slug: approximate_chromatic_adaptation_of_reference
@@ -19,32 +19,5 @@ entity:
     - Compare the illuminant declared in the CGATS reference with the capture illuminant
   remedies:
     - Provide reference values measured or computed for the capture illuminant
-deliberation:
-  before: [fit_and_compare_stage_07_models]
-  when:
-    op: eq
-    var: finding.prepare_stage_05_06_dataset.compatibility_status
-    value: READY_APPROXIMATE
-  decider: user
-  question: >-
-    The reference values do not match the capture illuminant and would be converted with an
-    approximate chromatic adaptation. The resulting profile is usable but not metrologically
-    strict. How should the calibration continue?
-  rationale: >-
-    A chromatic adaptation transform predicts corresponding colours; it does not measure them.
-    For general photographic work the error is usually acceptable. For metrological or heritage
-    work, reference values measured or computed for the capture illuminant are required.
-  show:
-    - var: finding.load_stage_03_cgats.reference_summary.illuminant
-      label: Illuminant of the reference values
-    - var: finding.prepare_stage_05_06_dataset.illuminant_id
-      label: Illuminant assumed for the capture
-  recommended: accept
-  delegable: true
-  options:
-    - id: accept
-      label: Continue and report the profile as approximate
-      actor: agent
-    - id: new_reference
-      label: Stop and provide reference values for the capture illuminant
-      actor: user
+# No decision point any more (author decision, 2026-12-18): the agent continues and reports the
+# profile as approximate. The diagnostic stays as knowledge.

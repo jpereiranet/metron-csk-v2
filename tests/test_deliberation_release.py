@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import psycopg
+import yaml
 
 from metron_csk.deliberation_knowledge import add_deliberation_knowledge
 from metron_csk.engine import MetronEngine, PostgresBackend
@@ -28,7 +29,13 @@ def _bundle() -> dict[str, Any]:
 def test_every_authored_decision_point_is_in_the_release_and_validates() -> None:
     bundle = _bundle()
     summary = add_deliberation_knowledge(bundle, KNOWLEDGE)
-    authored = {p.stem for p in (KNOWLEDGE / "deliberation").glob("*.yaml")}
+    # A file without a ``deliberation`` block is knowledge only: it stops nobody.
+    authored = {
+        p.stem
+        for p in (KNOWLEDGE / "deliberation").glob("*.yaml")
+        if "deliberation" in yaml.safe_load(p.read_text(encoding="utf-8"))
+    }
+    assert "DIA-900001" not in authored
     assert set(summary.decision_points) == authored
     served = {e["entity_id"] for e in bundle["entities"] if "deliberation" in e["body"]}
     assert served == authored
