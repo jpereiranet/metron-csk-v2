@@ -398,17 +398,20 @@ def test_what_each_answer_about_the_light_does(option: str, verdict: str) -> Non
     assert (out["verdict"], out["arguments"]) == (verdict, {})
 
 
-def test_the_undeclared_illuminant_question_shows_what_the_camera_measured() -> None:
+def test_the_undeclared_illuminant_question_shows_both_estimates() -> None:
     facts = request(
         PREPARE,
         capture_illuminant_declared=False,
         capture_illuminant="D65",
-        light_estimate_cct_k=5617.0,
-        illuminant_mismatch_mired=24.3,
+        light_estimate_cct_k=7123.0,
+        light_estimate_source="grey_patches",
+        camera_white_balance_cct_k=4907.0,
+        illuminant_mismatch_mired=13.4,
     )
     out = run("DIA-900013", PREPARE, facts)
     shown = {c["label"]: c["value"] for c in out["decisions"][0]["context"]}
-    assert shown["Colour temperature measured by the camera (K)"] == 5617.0
+    assert shown["Estimated colour temperature of the light (K)"] == 7123.0
+    assert shown["Colour temperature of the camera white balance (K)"] == 4907.0
 
 
 # --- a model that does not keep its colours with the exposure -----------------------------------------
