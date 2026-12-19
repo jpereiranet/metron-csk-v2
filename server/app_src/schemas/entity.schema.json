@@ -222,6 +222,8 @@
       "then": {
         "properties": {
           "body": {
+            "if": { "required": ["declared_criterion"] },
+            "then": { "properties": { "scope": { "not": { "enum": ["safety", "compliance"] } } } },
             "type": "object",
             "required": [
               "scope",
@@ -254,6 +256,15 @@
               "std_entity": { "type": ["string", "null"], "pattern": "^STD-[0-9]{6}$" },
               "applies_before": { "type": "array", "minItems": 1, "items": { "type": "string" } },
               "applies_when": { "type": "object" },
+              "declared_criterion": {
+                "type": "object",
+                "required": ["declared_by", "declared_on"],
+                "additionalProperties": false,
+                "properties": {
+                  "declared_by": { "type": "string", "minLength": 1 },
+                  "declared_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+                }
+              },
               "grounds": {
                 "type": "array",
                 "items": { "type": "string", "pattern": "^CLM-[0-9]{6}$" }
@@ -291,6 +302,7 @@
               "app_id": { "type": "string", "minLength": 1 },
               "intent_keywords": { "type": "array", "items": { "type": "string" } },
               "example_requests": { "type": "array", "items": { "type": "string" } },
+              "achieved_when": { "type": "object" },
               "required_context": { "type": "object" },
               "output_kinds": { "type": "array", "items": { "type": "string" } }
             }
@@ -312,6 +324,9 @@
               "origin": { "type": "string", "enum": ["mined", "curated", "agent_validated"] },
               "min_autonomy": { "type": ["string", "null"] },
               "report_template": { "type": ["string", "null"], "pattern": "^RPT-[0-9]{6}$" },
+              "executable": { "type": "boolean" },
+              "max_attempts": { "type": "integer", "minimum": 1 },
+              "rank": { "type": "integer" },
               "confidence": { "type": "object" },
               "steps": {
                 "type": "array",
@@ -336,6 +351,17 @@
                     "optional": { "type": "boolean" },
                     "effects": { "type": "array" },
                     "acceptance": { "type": ["object", "null"] },
+                    "goal_entity": { "type": "string", "pattern": "^GOL-[0-9]{6}$" },
+                    "ask_var": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" },
+                    "question": { "type": "string", "minLength": 1 },
+                    "show": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["var"],
+                        "properties": { "var": { "type": "string" }, "label": { "type": "string" } }
+                      }
+                    },
                     "on_fail": { "type": ["object", "null"] }
                   }
                 }

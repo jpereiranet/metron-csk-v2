@@ -236,6 +236,13 @@ def create_http_app(
                     resolutions=payload.get("resolutions"),
                     autonomous=payload.get("autonomous") is True,
                 )
+            if tool_name == "csk_advance":
+                return engine.advance(
+                    str(payload["session_id"]),
+                    goal=payload.get("goal"),
+                    state=payload.get("state"),
+                    event=payload.get("event"),
+                )
             if tool_name == "csk_report":
                 return engine.report(
                     str(payload["session_id"]),

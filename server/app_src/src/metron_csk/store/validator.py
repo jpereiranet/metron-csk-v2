@@ -393,7 +393,9 @@ def validate_release_bundle(
 
             grounds = list(body.get("grounds", []))
             require_verified = (channel == "production") or (ent["status"] in LIVE_PRODUCTION_STATUSES)
-            if require_verified and not grounds:
+            # A declared laboratory criterion is evidence too, but never for safety or compliance (ADR 0019).
+            declared = bool(body.get("declared_criterion")) and body["scope"] not in ("safety", "compliance")
+            if require_verified and not grounds and not declared:
                 issues.append(
                     ReleaseIssue(
                         path=f"$.entities[{idx}].body.grounds",
@@ -444,10 +446,12 @@ def validate_release_bundle(
                         message=f"Method '{eid}' references unknown report_template '{rpt_id}'",
                     )
                 )
-            for p_err in validate_predicate_against_vocabulary(
-                body["applicability"], vocab, path=f"$.entities[{idx}].body.applicability"
-            ):
-                issues.append(ReleaseIssue(path=p_err.path, code=p_err.code, message=p_err.message))
+            # An empty applicability means the method always applies.
+            if body["applicability"]:
+                for p_err in validate_predicate_against_vocabulary(
+                    body["applicability"], vocab, path=f"$.entities[{idx}].body.applicability"
+                ):
+                    issues.append(ReleaseIssue(path=p_err.path, code=p_err.code, message=p_err.message))
 
             step_ids: set[str] = set()
             for s_i, step in enumerate(body["steps"]):
