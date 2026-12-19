@@ -74,6 +74,7 @@ class App:
         facts: dict[str, Any] = {
             "load_stage_01_image": {"raw_loaded": True},
             "detect_stage_02_target": {"target_geometry_confirmed": self.chart_found},
+            "confirm_stage_02_target": {"target_geometry_confirmed": True},
             "load_stage_03_cgats": {"reference_loaded": True},
             "run_stage_04_sampling": {"measurements_sampled": True},
             "run_stage_05_uniformity": {"uniformity_checked": True},
@@ -132,14 +133,13 @@ def test_missing_quality_figures_never_export() -> None:
     assert order["kind"] == "failed" and "export_stage_09_profile" not in app.log
 
 
-def test_chart_not_found_resumes_after_the_user_places_it() -> None:
+def test_a_chart_not_found_is_marked_by_the_person_and_the_run_goes_on() -> None:
     app = App(chart_found=False)
     order, conductor = _run(app)
-    assert order["kind"] == "failed" and app.log[-1] == "detect_stage_02_target"
-    app.log.clear()
-    order = conductor.external_change(facts={"target_geometry_confirmed": True})
-    assert order["kind"] == "done"
-    assert "load_stage_01_image" not in app.log and "detect_stage_02_target" not in app.log
+    assert order["kind"] == "ask" and order["var"] == "g0.chart_marked_by_user"
+    assert conductor.answer(True)["kind"] == "done"
+    assert app.log[app.log.index("detect_stage_02_target") + 1] == "confirm_stage_02_target"
+    assert app.log.count("load_stage_01_image") == 1
 
 
 def test_an_application_guard_pauses_the_run_without_losing_it() -> None:
@@ -183,7 +183,11 @@ def test_the_limits_come_from_the_rules() -> None:
         if entity["slug"] == "g0_worst_patch":
             entity["body"]["predicate"]["value"] = 4.0
     measure = _compiled(entities)["tasks"]["acceptable_model"]["methods"][0]
-    assert measure["steps"][-1]["args"] == {"prefer_mean_at_most": 2.0, "prefer_worst_at_most": 4.0}
+    assert measure["steps"][-1]["args"] == {
+        "prefer_mean_at_most": 2.1,
+        "prefer_worst_at_most": 4.0,
+        "simpler_within": 0.1,
+    }
 
 
 def test_what_the_actor_cannot_walk_is_rejected_at_compile_time() -> None:

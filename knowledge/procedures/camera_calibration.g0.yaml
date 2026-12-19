@@ -1,7 +1,9 @@
 # G0: the profile with the lowest mean error (ADR 0018, 0019).
 # Capture-quality guards are not repeated here: they are decision points (knowledge/deliberation).
-# The 2 and 3 dE00 limits are a declared laboratory criterion, not a norm.
+# The limits (2 and 3 dE00, each with a 0.1 tolerance) are a declared laboratory criterion, not a norm.
+# They are the target of G0; DIA-900015 (mean > 3) and DIA-900019 (patch > 6) are separate alarms.
 - entity_id: RUL-900101
+  version: 1.1.0
   kind: rule
   slug: g0_mean
   body:
@@ -9,17 +11,18 @@
     predicate:
       op: le
       var: finding.request.export_stage_09_profile.model_cv_delta_e00
-      value: 2.0
+      value: 2.1
     on_true: accept
     on_false: ask
     on_unknown: ask
     severity: warn
     message_key: rule.g0_mean
-    message_template: Laboratory criterion (not a norm).
+    message_template: 'Laboratory criterion (not a norm): mean 2 dE00, tolerance 0.1.'
     declared_criterion:
       declared_by: laboratory
       declared_on: '2026-12-19'
 - entity_id: RUL-900102
+  version: 1.1.0
   kind: rule
   slug: g0_worst_patch
   body:
@@ -27,13 +30,13 @@
     predicate:
       op: le
       var: finding.request.export_stage_09_profile.worst_patch_delta_e00
-      value: 3.0
+      value: 3.1
     on_true: accept
     on_false: ask
     on_unknown: ask
     severity: warn
     message_key: rule.g0_worst_patch
-    message_template: Laboratory criterion (not a norm).
+    message_template: 'Laboratory criterion (not a norm): worst patch 3 dE00, tolerance 0.1.'
     declared_criterion:
       declared_by: laboratory
       declared_on: '2026-12-19'
@@ -91,6 +94,7 @@
         var: g0.accept_over_reference
         value: true
 - entity_id: MTH-900102
+  version: 1.1.0
   kind: method
   slug: measure
   body:
@@ -114,11 +118,13 @@
           rule: RUL-900101
         prefer_worst_at_most:
           rule: RUL-900102
+        simpler_within: 0.1
     edges:
     - src_step: s1
       dst_step: s2
       edge_kind: seq
 - entity_id: MTH-900103
+  version: 1.1.0
   kind: method
   slug: ask_over_reference
   body:
@@ -128,10 +134,10 @@
       args:
       - op: gt
         var: finding.request.export_stage_09_profile.model_cv_delta_e00
-        value: 2.0
+        value: 2.1
       - op: gt
         var: finding.request.export_stage_09_profile.worst_patch_delta_e00
-        value: 3.0
+        value: 3.1
     origin: curated
     executable: true
     rank: 2
@@ -140,7 +146,7 @@
       step_kind: user_gate
       intent: g0.accept_over_reference
       ask_var: g0.accept_over_reference
-      question: No fitted model is within the working reference (mean 2 dE00, worst patch 3 dE00). Export it anyway?
+      question: No fitted model is within the working reference (mean 2 dE00, worst patch 3 dE00, tolerance 0.1). Export it anyway?
       show:
       - var: finding.request.export_stage_09_profile.model_name
         label: Modelo
@@ -398,4 +404,35 @@
   slug: g0.accept_over_reference
   body:
     var_name: g0.accept_over_reference
+    value_type: bool
+# When the chart is not found, the person marks it instead of the goal failing.
+- entity_id: MTH-900111
+  kind: method
+  slug: mark_corners
+  body:
+    goal_entity: GOL-900107
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 2
+    steps:
+    - step_id: s1
+      step_kind: user_gate
+      intent: g0.chart_marked_by_user
+      ask_var: g0.chart_marked_by_user
+      question: The chart was not found. Mark its four corners (top left, top right, bottom right, bottom left) in the application, then answer yes.
+    - step_id: s2
+      step_kind: capability
+      intent: confirm_stage_02_target
+      capability_any_of:
+      - CAP-000005
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+- entity_id: VAR-900102
+  kind: variable
+  slug: g0.chart_marked_by_user
+  body:
+    var_name: g0.chart_marked_by_user
     value_type: bool
