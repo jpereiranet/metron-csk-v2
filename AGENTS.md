@@ -32,7 +32,8 @@ Purpose test for any change: *does it make one of C1–C7 more correct, more ver
 - Layers: **K1 contracts** (generated), **K2 logic** (rules, standards, diagnostics), **K3 procedures** (goals, methods), **K4 grounding** (sources, documents, claims), **K5 experience** (runtime statistics).
 - Entity ids are immutable: `PREFIX-000001`. Versions are **immutable**; a release is a set of versions. Never update a published version in place.
 - **K1 is generated**, never hand-written: capabilities from the application MCP manifest, algorithms/parameters from the application catalogs. A release fails if the manifest and the capability entities diverge.
-- Every operational statement (threshold, order, default, convention) must trace to evidence: a verified claim (`CLM`), a standard, or a traced experiment.
+- Every operational statement (threshold, order, default, convention) must trace to evidence: a verified claim (`CLM`), a standard, a traced experiment, or a **declared laboratory criterion** (ADR 0019).
+- A declared laboratory criterion records who declared it and when, is always presented as the laboratory's own criterion and never as a norm, and cannot support `safety` or `compliance` rules or a compliance verdict.
 - Production serves only `status IN ('reviewed','published')`. `draft`, `in_review` and `pending` never reach production.
 
 ## 5. Logic rules (design §7)

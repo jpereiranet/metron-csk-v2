@@ -296,3 +296,13 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [ ] Minado de decisiones tomadas
 - [ ] Claims de fundamento y revisión humana antes de `production`
 - [ ] Tarea de evaluación con agente en `benchmarks/` Diseño del benchmark de calibración (pendiente del conjunto de RAW): `docs/BENCHMARK_CALIBRACION_DISENO.md`.
+
+## Actor por refinamiento (ADR 0018)
+
+- [x] Decisión pura, conductor `metron-actor` y dominio G0 con pruebas
+- [x] `csk_advance` y herramientas de objetivo en camera-calibrations (prototipo local)
+- [ ] Probar por HTTP con el servidor prototipo y desde un agente, con la interfaz abierta
+- [x] ADR 0019, fase 1: compilador de `GOL`/`MTH`/`RUL`/`CAP` a dominio y campos nuevos del esquema
+- [x] ADR 0019, fase 2: G0 publicado en la release local y servido desde ella
+- [ ] ADR 0019, fases 3 y 4: recorridos en K5 y servidor real; caso en `benchmarks/`
+- [ ] Comprobación con conjunto independiente y diagnóstico cuando no se alcanza el criterio

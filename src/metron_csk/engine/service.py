@@ -22,8 +22,11 @@ from metron_csk.logic import (
     evaluate_predicate,
     evaluate_rule,
 )
+from metron_csk.logic.actor import advance as advance_acting
+from metron_csk.logic.actor import start as start_acting
 from metron_csk.logic.deliberation import DecisionPoint
 from metron_csk.logic.deliberation import deliberate as deliberate_over
+from metron_csk.logic.method_compiler import compile_domain
 from metron_csk.mining.outcomes import FINAL_STATUS, OutcomeRow, RuntimeRows, StepRunRow
 from metron_csk.store.experience import ACCEPTANCE_VALUES
 from metron_csk.store.exposure import ExposureContext, public_decision
@@ -1061,6 +1064,48 @@ class MetronEngine:
             {**result, "recorded": len(accepted)},
             text=f"Deliberation before {action}: {result['verdict']}.",
         )
+
+    def advance(
+        self,
+        session_id: str,
+        *,
+        goal: str | None = None,
+        state: Mapping[str, Any] | None = None,
+        event: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Next order of the acting loop (ADR 0018). ``state`` is ``None`` to start a run.
+
+        The domain is compiled from the goals and methods of the release (ADR 0019).
+        """
+        rec = self.backend.get_session(session_id)
+        vocab = self.backend.vocabulary
+        event = dict(event or {})
+        target = goal if state is None else state.get("goal")
+        if not target:
+            raise ValueError("A goal is required to start a run")
+        entities = [
+            e
+            for kind in ("goal", "method", "rule", "capability")
+            for e in self.backend.list_entities(rec.exposure_ctx, kind=kind, include_unredacted_internal=True)
+        ]
+        domain = compile_domain(entities, vocab, app_id=rec.app_id, goal=str(target))
+        try:
+            if state is None:
+                reply = start_acting(domain, vocab, str(target), event.get("facts"))
+            else:
+                reply = advance_acting(domain, vocab, state, event)
+        except (KeyError, IndexError, TypeError, AttributeError, StopIteration) as exc:
+            raise ValueError(f"Malformed acting state or event: {exc!r}") from exc
+        order = reply["order"]
+        self.backend.log_access(
+            user_id=rec.user_id,
+            client_id=rec.client_id,
+            session_id=session_id,
+            tool_name="csk_advance",
+            entity_ids=[],
+            exposure_applied="decision_only",
+        )
+        return self._envelope(rec, reply, text=f"Next order: {order['kind']}.")
 
     # 11. csk_report
     def report(

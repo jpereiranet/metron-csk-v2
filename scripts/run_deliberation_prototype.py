@@ -25,6 +25,8 @@ from metron_csk.api.http_app import create_http_app
 from metron_csk.deliberation_knowledge import add_deliberation_knowledge
 from metron_csk.engine import InMemoryBundleBackend, MetronEngine
 from metron_csk.logic.deliberation import validate_deliberation
+from metron_csk.logic.method_compiler import compile_domain
+from metron_csk.procedure_knowledge import add_procedure_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,7 +36,13 @@ def build_backend(knowledge_dir: Path) -> InMemoryBundleBackend:
     bundle: dict[str, Any] = json.loads(base.read_text(encoding="utf-8"))
     bundle["release_id"] = "deliberation-prototype"
     summary = add_deliberation_knowledge(bundle, ROOT / "knowledge", points_dir=knowledge_dir)
+    goals = add_procedure_knowledge(bundle, ROOT / "knowledge")
     backend = InMemoryBundleBackend(bundle)
+    # Fail at start-up, not in the middle of a run.
+    for ent in bundle["entities"]:
+        if ent["entity_id"] in goals[:1]:
+            compile_domain(bundle["entities"], backend.vocabulary, app_id=ent["app_ids"][0], goal=ent["slug"])
+            print(f"  goal {ent['slug']}  ({ent['app_ids'][0]})")
 
     broken = False
     for ent in bundle["entities"]:

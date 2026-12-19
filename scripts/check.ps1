@@ -10,7 +10,7 @@ if ($env:CONDA_DEFAULT_ENV -ne "metron-csk-v2") {
     }
 }
 
-Write-Host "== ruff ($Py) ==" ; & $Py -m ruff check src tests
+Write-Host "== ruff ($Py) ==" ; & $Py -m ruff check src tests packages
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "== mypy ($Py) ==" ; & $Py -m mypy

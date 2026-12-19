@@ -1,0 +1,401 @@
+# G0: the profile with the lowest mean error (ADR 0018, 0019).
+# Capture-quality guards are not repeated here: they are decision points (knowledge/deliberation).
+# The 2 and 3 dE00 limits are a declared laboratory criterion, not a norm.
+- entity_id: RUL-900101
+  kind: rule
+  slug: g0_mean
+  body:
+    scope: acceptance
+    predicate:
+      op: le
+      var: finding.request.export_stage_09_profile.model_cv_delta_e00
+      value: 2.0
+    on_true: accept
+    on_false: ask
+    on_unknown: ask
+    severity: warn
+    message_key: rule.g0_mean
+    message_template: Laboratory criterion (not a norm).
+    declared_criterion:
+      declared_by: laboratory
+      declared_on: '2026-12-19'
+- entity_id: RUL-900102
+  kind: rule
+  slug: g0_worst_patch
+  body:
+    scope: acceptance
+    predicate:
+      op: le
+      var: finding.request.export_stage_09_profile.worst_patch_delta_e00
+      value: 3.0
+    on_true: accept
+    on_false: ask
+    on_unknown: ask
+    severity: warn
+    message_key: rule.g0_worst_patch
+    message_template: Laboratory criterion (not a norm).
+    declared_criterion:
+      declared_by: laboratory
+      declared_on: '2026-12-19'
+- entity_id: GOL-900100
+  kind: goal
+  slug: g0_profile
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: profile_exported
+      value: true
+- entity_id: MTH-900101
+  kind: method
+  slug: fit_judge_export
+  body:
+    goal_entity: GOL-900100
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: sub_method
+      intent: acceptable_model
+      goal_entity: GOL-900101
+    - step_id: s2
+      step_kind: capability
+      intent: export_stage_09_profile
+      capability_any_of:
+      - CAP-000008
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+- entity_id: GOL-900101
+  kind: goal
+  slug: acceptable_model
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: or
+      args:
+      - op: and
+        args:
+        - rule: RUL-900101
+        - rule: RUL-900102
+      - op: eq
+        var: g0.accept_over_reference
+        value: true
+- entity_id: MTH-900102
+  kind: method
+  slug: measure
+  body:
+    goal_entity: GOL-900101
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: sub_method
+      intent: fitted_models
+      goal_entity: GOL-900102
+    - step_id: s2
+      step_kind: capability
+      intent: describe_export
+      capability_any_of:
+      - CAP-000034
+      default_args:
+        prefer_mean_at_most:
+          rule: RUL-900101
+        prefer_worst_at_most:
+          rule: RUL-900102
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+- entity_id: MTH-900103
+  kind: method
+  slug: ask_over_reference
+  body:
+    goal_entity: GOL-900101
+    applicability:
+      op: or
+      args:
+      - op: gt
+        var: finding.request.export_stage_09_profile.model_cv_delta_e00
+        value: 2.0
+      - op: gt
+        var: finding.request.export_stage_09_profile.worst_patch_delta_e00
+        value: 3.0
+    origin: curated
+    executable: true
+    rank: 2
+    steps:
+    - step_id: s1
+      step_kind: user_gate
+      intent: g0.accept_over_reference
+      ask_var: g0.accept_over_reference
+      question: No fitted model is within the working reference (mean 2 dE00, worst patch 3 dE00). Export it anyway?
+      show:
+      - var: finding.request.export_stage_09_profile.model_name
+        label: Modelo
+      - var: finding.request.export_stage_09_profile.model_cv_delta_e00
+        label: dE00 medio (referencia 2)
+      - var: finding.request.export_stage_09_profile.worst_patch_delta_e00
+        label: dE00 del peor parche (referencia 3)
+      - var: finding.request.export_stage_09_profile.worst_patch
+        label: Peor parche
+      - var: finding.request.export_stage_09_profile.worst_to_median_ratio
+        label: Peor parche / mediana
+    edges: []
+- entity_id: GOL-900102
+  kind: goal
+  slug: fitted_models
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: ge
+      var: fitted_model_count
+      value: 1
+- entity_id: MTH-900104
+  kind: method
+  slug: lowest_mean
+  body:
+    goal_entity: GOL-900102
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: sub_method
+      intent: dataset_ready
+      goal_entity: GOL-900103
+    - step_id: s2
+      step_kind: capability
+      intent: fit_and_compare_stage_07_models
+      capability_any_of:
+      - CAP-000009
+      default_args:
+        selection_criterion: MIN_MEAN_DELTA_E00
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+- entity_id: GOL-900103
+  kind: goal
+  slug: dataset_ready
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: prepared_dataset_available
+      value: true
+- entity_id: MTH-900105
+  kind: method
+  slug: prepare
+  body:
+    goal_entity: GOL-900103
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: sub_method
+      intent: sampled
+      goal_entity: GOL-900105
+    - step_id: s2
+      step_kind: sub_method
+      intent: light_assessed
+      goal_entity: GOL-900104
+    - step_id: s3
+      step_kind: capability
+      intent: prepare_stage_05_06_dataset
+      capability_any_of:
+      - CAP-000023
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+    - src_step: s2
+      dst_step: s3
+      edge_kind: seq
+- entity_id: GOL-900104
+  kind: goal
+  slug: light_assessed
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: uniformity_checked
+      value: true
+- entity_id: MTH-900106
+  kind: method
+  slug: measure_uniformity
+  body:
+    goal_entity: GOL-900104
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: run_stage_05_uniformity
+      capability_any_of:
+      - CAP-000028
+    edges: []
+- entity_id: GOL-900105
+  kind: goal
+  slug: sampled
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: measurements_sampled
+      value: true
+- entity_id: MTH-900107
+  kind: method
+  slug: sample
+  body:
+    goal_entity: GOL-900105
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: sub_method
+      intent: capture_loaded
+      goal_entity: GOL-900106
+    - step_id: s2
+      step_kind: sub_method
+      intent: chart_confirmed
+      goal_entity: GOL-900107
+    - step_id: s3
+      step_kind: sub_method
+      intent: reference_loaded
+      goal_entity: GOL-900108
+    - step_id: s4
+      step_kind: capability
+      intent: run_stage_04_sampling
+      capability_any_of:
+      - CAP-000027
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+    - src_step: s2
+      dst_step: s3
+      edge_kind: seq
+    - src_step: s3
+      dst_step: s4
+      edge_kind: seq
+- entity_id: GOL-900106
+  kind: goal
+  slug: capture_loaded
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: raw_loaded
+      value: true
+- entity_id: MTH-900108
+  kind: method
+  slug: load
+  body:
+    goal_entity: GOL-900106
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: load_stage_01_image
+      capability_any_of:
+      - CAP-000018
+    edges: []
+- entity_id: GOL-900107
+  kind: goal
+  slug: chart_confirmed
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: target_geometry_confirmed
+      value: true
+- entity_id: MTH-900109
+  kind: method
+  slug: detect
+  body:
+    goal_entity: GOL-900107
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: detect_stage_02_target
+      capability_any_of:
+      - CAP-000006
+    edges: []
+- entity_id: GOL-900108
+  kind: goal
+  slug: reference_loaded
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: reference_loaded
+      value: true
+- entity_id: MTH-900110
+  kind: method
+  slug: load_reference
+  body:
+    goal_entity: GOL-900108
+    applicability: {}
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: load_stage_03_cgats
+      capability_any_of:
+      - CAP-000019
+    edges: []
+- entity_id: VAR-900101
+  kind: variable
+  slug: g0.accept_over_reference
+  body:
+    var_name: g0.accept_over_reference
+    value_type: bool

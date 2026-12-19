@@ -156,8 +156,11 @@ El mapa anterior proponía retirar RUL-000009 a 012 (ISO, FADGI, Metamorfoze). C
 
 ## 7. Decisiones pendientes
 
-1. ¿El intervalo de 1 a 2 ΔE00 es de media, de peor parche o de ambos?
-2. ¿Qué margen mínimo cuenta como mejora?
-3. ¿Qué funciones de multicaptura han dado resultado en la práctica?
-4. ¿Cuál es la ImageQA de referencia, escritorio o web?
-5. ¿La validación virtual es obligatoria para exportar, o solo para afirmar que un perfil generaliza?
+Resuelto en el [mapa](MAPA_OBJETIVOS.md): media conforme por debajo de 2 ΔE00 y máximo por debajo de 3; una media entre 2 y 2,5 solo vale para contener un pico mayor de 3; la media mínima es el objetivo general; la multicaptura sirve para compensar velos y para el doble iluminante.
+
+Pendiente:
+
+1. ¿Qué margen mínimo cuenta como mejora?
+2. ¿Qué funciones de multicaptura han dado resultado en la práctica?
+3. ¿Cuál es la ImageQA de referencia, escritorio o web?
+4. ¿La validación virtual es obligatoria para exportar, o solo para afirmar que un perfil generaliza?
