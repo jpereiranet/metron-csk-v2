@@ -102,6 +102,16 @@ Pendiente para la fase 4: `metron-studio publish` no usa todavía `add_procedure
 mandatos numeran las capacidades por orden alfabético, así que añadir una herramienta desplazaría
 identificadores. Los contenidos van con aprobación automática de desarrollo (ADR 0006) y sin revisar.
 
+**Fase 3 hecha en parte** (2026-12-19). Al terminar un recorrido, cada método intentado se guarda como una
+ejecución en K5: plan, pasos de capacidad y resultado (`completed`, `failed` o `abandoned`), con las cifras que
+usan las condiciones de cumplimiento y sin argumentos ni rutas.
+
+- El veredicto de aceptación del último paso es la condición observada del objetivo.
+- La hora de cada paso es la de su recepción en Metron, no la de su ejecución; las duraciones no sirven.
+- Un recorrido que queda esperando una respuesta y no se retoma no se registra.
+- **No comprobado:** la escritura en PostgreSQL ni la lectura por la minería (`fetch_method_runs`). El servidor
+  prototipo guarda en memoria y pierde los registros al reiniciar.
+
 ## Consecuencias y límites
 
 - Una sola definición de cada procedimiento, con versión, evidencia y traducción.

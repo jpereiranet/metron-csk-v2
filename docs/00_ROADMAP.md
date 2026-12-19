@@ -304,5 +304,6 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [ ] Probar por HTTP con el servidor prototipo y desde un agente, con la interfaz abierta
 - [x] ADR 0019, fase 1: compilador de `GOL`/`MTH`/`RUL`/`CAP` a dominio y campos nuevos del esquema
 - [x] ADR 0019, fase 2: G0 publicado en la release local y servido desde ella
-- [ ] ADR 0019, fases 3 y 4: recorridos en K5 y servidor real; caso en `benchmarks/`
+- [ ] ADR 0019, fase 3: recorridos en K5 (hecho en memoria; falta comprobar en PostgreSQL y minería)
+- [ ] ADR 0019, fase 4: servidor real; caso en `benchmarks/`
 - [ ] Comprobación con conjunto independiente y diagnóstico cuando no se alcanza el criterio

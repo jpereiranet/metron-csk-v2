@@ -108,7 +108,11 @@ class _Compiler:
             if not options:
                 self.issues.append(f"{where}: no capability")
                 return {}
-            out: dict[str, Any] = {"do": self.command(str(options[0]), where)}
+            out: dict[str, Any] = {
+                "do": self.command(str(options[0]), where),
+                "capability": str(options[0]),
+                "step_id": str(step["step_id"]),
+            }
             # Arguments bound to the user are resolved by the application: Metron never sees them.
             args = {k: self.argument(v, where) for k, v in (step.get("default_args") or {}).items()}
             if args:
@@ -140,6 +144,8 @@ class _Compiler:
                 self.issues.append(f"{where}: only sequential edges in step order are executable")
         out: dict[str, Any] = {
             "id": str(entity["slug"]),
+            "entity_id": where,
+            "version": str(entity["version"]),
             "max_attempts": body.get("max_attempts", 1),
             "steps": [self.step(s, tasks, where) for s in steps],
         }

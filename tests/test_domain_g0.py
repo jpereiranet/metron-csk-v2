@@ -235,3 +235,61 @@ def test_existing_capabilities_keep_their_id() -> None:
     after = {e["entity_id"]: e["body"]["tool_name"] for e in BUNDLE["entities"] if e["kind"] == "capability"}
     assert before.items() <= after.items()
     assert [after[i] for i in set(after) - set(before)] == ["describe_export"]
+
+
+def _served_run(quality: dict[str, float], answer: bool | None = None) -> tuple[Any, InMemoryBundleBackend]:
+    """A whole run against the engine, as an application would drive it."""
+    backend = InMemoryBundleBackend(deepcopy(BUNDLE))
+    engine = MetronEngine(backend)
+    session = engine.open_session(
+        user_subject="t",
+        user_id="t",
+        client_id="t",
+        role="admin",
+        app_id="camera_calibration",
+        app_version="1",
+        capability_digest="",
+        exposure_ctx=ExposureContext(
+            channel="production",
+            allowed_visibilities=("public", "licensed"),
+            allowed_modules=("core_science", "pro_calibration"),
+        ),
+    )["session_id"]
+    app = App()
+    app.quality = quality
+
+    def decide(state: Any, event: Any) -> Any:
+        event = json.loads(json.dumps(event))
+        if state is None:
+            return engine.advance(session, goal=event["goal"], event=event)
+        return engine.advance(session, state=json.loads(json.dumps(state)), event=event)
+
+    conductor = Conductor(decide, app.execute)
+    order = conductor.start("g0_profile")
+    if answer is not None:
+        order = conductor.answer(answer)
+    return order, backend
+
+
+def test_a_finished_run_is_recorded_once_per_method() -> None:
+    order, backend = _served_run({CV: 1.2, WORST: 2.9})
+    assert order["kind"] == "done"
+    outcomes = [o for rows in backend.runtime_rows for o in rows.outcomes]
+    assert len(outcomes) == len(backend.runtime_rows) >= 6
+    assert {o.final_status for o in outcomes} == {"completed"}
+    assert all(o.quality[CV] == 1.2 and o.quality[WORST] == 2.9 for o in outcomes)
+    steps = [s for rows in backend.runtime_rows for s in rows.step_runs]
+    assert [s.capability_id for s in steps].count("CAP-000034") == 1  # describe_export ran once
+    assert all(s.args == {} and s.state_after == {} for s in steps)
+
+
+def test_a_method_that_did_not_reach_its_goal_is_recorded_as_failed() -> None:
+    order, backend = _served_run({CV: 2.4, WORST: 2.9}, answer=False)
+    assert order["kind"] == "failed"
+    statuses = [o.final_status for rows in backend.runtime_rows for o in rows.outcomes]
+    assert "failed" in statuses and "completed" in statuses
+
+
+def test_a_run_waiting_for_an_answer_is_not_recorded_yet() -> None:
+    order, backend = _served_run({CV: 2.4, WORST: 2.9})
+    assert order["kind"] == "ask" and backend.runtime_rows == []

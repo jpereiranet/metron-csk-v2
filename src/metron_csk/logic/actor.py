@@ -17,6 +17,9 @@ A *domain* is authored data::
 ``start`` and ``advance`` return ``{"state", "order"}``. The state is JSON data owned by the caller; the order
 is what has to happen next (``command``, ``ask``) or how the run ended (``done``, ``failed``, ``error``).
 This module knows no phenomenon: adding knowledge is a publication, not a code change.
+
+``state["log"]`` holds one entry per method tried: its executed commands and how it ended (``completed``,
+``failed``, ``abandoned`` or still open), so that the caller can record the experience.
 """
 
 from __future__ import annotations
@@ -95,7 +98,7 @@ def start(
     """Begin a run for ``goal`` and return the first order."""
     if goal not in domain["tasks"]:
         raise ValueError(f"Unknown task {goal!r}")
-    state: State = {"goal": goal, "facts": {}, "trail": []}
+    state: State = {"goal": goal, "facts": {}, "trail": [], "log": []}
     _restart(state)
     _record(state, vocab, facts or {})
     return _decide(domain, vocab, state)
@@ -127,6 +130,9 @@ def advance(
         _record(new, vocab, event.get("facts") or {})
         new["pending"] = None
         if not pending["sensing"]:
+            frame = new["stack"][-1]
+            done_step = {"index": frame["step"], "ok": bool(event.get("ok", True))}
+            new["log"][frame["run"]]["steps"].append(done_step)
             if event.get("ok", True):
                 new["stack"][-1]["step"] += 1
             else:
@@ -145,7 +151,14 @@ def advance(
     return _decide(domain, vocab, new)
 
 
+def _close_run(state: State, frame: Mapping[str, Any], result: str) -> None:
+    if frame.get("method") is not None:
+        state["log"][frame["run"]]["result"] = result
+
+
 def _restart(state: State) -> None:
+    for frame in state.get("stack") or []:
+        _close_run(state, frame, "abandoned")
     state.update(stack=[_frame(state["goal"])], used={}, sensed=[], pending=None, status="running")
 
 
@@ -174,6 +187,7 @@ def _invalidate(state: State, variables: Iterable[str]) -> None:
 def _abandon_method(state: State, reason: str) -> None:
     frame = state["stack"][-1]
     state["trail"].append(f"{frame['task']}/{frame['method']} abandoned: {reason}")
+    _close_run(state, frame, "failed")
     frame.update(method=None, step=0)
 
 
@@ -191,6 +205,8 @@ def _emit(state: State, order: Order) -> dict[str, Any]:
     if order["kind"] in ("command", "ask"):
         state["pending"] = order
     else:
+        for frame in state["stack"]:
+            _close_run(state, frame, "abandoned")
         state["status"] = order["kind"]
         state["pending"] = None
     return {"state": state, "order": order}
@@ -234,6 +250,7 @@ def _decide(domain: Mapping[str, Any], vocab: StateVocabulary, state: State) -> 
             return _emit(state, sensing)
         if verdict is TruthValue.TRUE:
             state["trail"].append(f"{name} achieved")
+            _close_run(state, frame, "completed")
             state["stack"].pop()
             continue
         if frame["method"] is not None:
@@ -256,7 +273,8 @@ def _decide(domain: Mapping[str, Any], vocab: StateVocabulary, state: State) -> 
                 state["trail"].append(f"{key} selected")
                 break
         if chosen is not None:
-            frame.update(method=chosen["id"], step=0)
+            state["log"].append({"task": name, "method": chosen["id"], "steps": [], "result": None})
+            frame.update(method=chosen["id"], step=0, run=len(state["log"]) - 1)
             continue
 
         state["trail"].append(f"{name} failed")
