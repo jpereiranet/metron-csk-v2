@@ -2,24 +2,22 @@
 
 - ``knowledge/procedures/*.yaml``: ``GOL``, ``MTH``, ``RUL`` and ``VAR`` entities the actor executes.
 - ``knowledge/contracts/*.manifest.json``: the capability manifest exported by each application.
-  Capabilities keep their id; a tool whose description or annotations changed gets a new version.
+  Ids and versions come from ``contracts/capability_ids.yaml``.
 """
 
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from metron_csk.capabilities.manifest import ingest_manifest
+from metron_csk.capabilities.identity import REGISTRY_NAME, ingest_app_manifest, load_registry
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
-
-
-def _next_minor(version: str) -> str:
-    major, minor, _ = (int(part) for part in version.split("-")[0].split("."))
-    return f"{major}.{minor + 1}.0"
+from metron_csk.logic.method_compiler import CompileError, compile_domain
+from metron_csk.logic.vocabulary import StateVocabulary
 
 
 def add_procedure_knowledge(bundle: dict[str, Any], knowledge_root: Path) -> list[str]:
@@ -35,26 +33,16 @@ def add_procedure_knowledge(bundle: dict[str, Any], knowledge_root: Path) -> lis
             position[entity_id] = len(entities)
             entities.append(entity)
 
-    for path in sorted((knowledge_root / "contracts").glob("*.manifest.json")):
+    contracts = knowledge_root / "contracts"
+    registry = load_registry(contracts / REGISTRY_NAME)
+    for path in sorted(contracts.glob("*.manifest.json")):
         manifest = json.loads(path.read_text(encoding="utf-8"))
-        app_id = str(manifest["app_id"])
-        vocab, _ = load_vocabulary_yaml(knowledge_root / "vocabularies" / f"{app_id}.state_vars.yaml")
-        known = {
-            str(e["body"]["tool_name"]): e
-            for e in entities
-            if e["kind"] == "capability" and e["body"]["app_id"] == app_id
-        }
-        # Ids of every capability in the bundle are taken, whatever application they belong to.
-        capability_ids = [str(e["entity_id"]) for e in entities if e["kind"] == "capability"]
-        taken = {f"other:{entity_id}": entity_id for entity_id in capability_ids}
-        id_map = {**taken, **{tool: str(e["entity_id"]) for tool, e in known.items()}}
-        for capability in ingest_manifest(manifest, vocab, cap_id_map=id_map):
-            previous = known.get(capability["body"]["tool_name"])
-            if previous is not None:
-                if previous["body"] == capability["body"]:
-                    continue
-                capability["version"] = _next_minor(str(previous["version"]))
-            put(capability)
+        vocab_path = knowledge_root / "vocabularies" / f"{manifest['app_id']}.state_vars.yaml"
+        vocab, _ = load_vocabulary_yaml(vocab_path)
+        for capability in ingest_app_manifest(manifest, vocab, registry):
+            at = position.get(capability["entity_id"])
+            if at is None or entities[at]["version"] != capability["version"]:
+                put(capability)
 
     goals: list[str] = []
     for path in sorted((knowledge_root / "procedures").glob("*.yaml")):
@@ -74,7 +62,24 @@ def add_procedure_knowledge(bundle: dict[str, Any], knowledge_root: Path) -> lis
                 "review": {"reviewer": "auto_dev", "verification_level": "pending_visual_check"},
                 "ip_clearance": "proprietary",
             }
+            if item["kind"] == "variable":
+                # The server builds its vocabulary from public variables of no module, like the finding ones.
+                envelope.update(visibility="public", product_modules=[])
             put({**envelope, **item})
             if item["kind"] == "goal":
                 goals.append(str(item["entity_id"]))
     return goals
+
+
+def check_procedures(bundle: Mapping[str, Any], vocab: StateVocabulary, goals: Sequence[str]) -> list[str]:
+    """Problems that would stop the actor from walking one of ``goals``."""
+    by_id = {str(e["entity_id"]): e for e in bundle["entities"]}
+    issues: list[str] = []
+    for goal_id in goals:
+        goal = by_id[goal_id]
+        try:
+            compile_domain(bundle["entities"], vocab, app_id=goal["app_ids"][0], goal=goal["slug"])
+        except CompileError as error:
+            issues.extend(f"{goal['slug']}: {issue}" for issue in error.issues)
+    return issues
+

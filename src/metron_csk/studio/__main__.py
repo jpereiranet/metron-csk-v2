@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 from collections.abc import Sequence
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -18,11 +19,13 @@ import yaml
 from dotenv import load_dotenv
 
 from metron_csk.capabilities.contract import load_contracts
-from metron_csk.capabilities.manifest import ingest_manifest
+from metron_csk.capabilities.identity import REGISTRY_NAME, ingest_app_manifest, load_registry
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.deliberation_knowledge import add_deliberation_knowledge
 from metron_csk.distill.ingest import ClaimIdRegistry
 from metron_csk.distill.publishable import build_bundle
+from metron_csk.engine import InMemoryBundleBackend
+from metron_csk.logic.vocabulary import StateVocabulary
 from metron_csk.mining import (
     build_candidate,
     ingest_trace_events,
@@ -34,6 +37,7 @@ from metron_csk.mining import (
 )
 from metron_csk.mining.goals import load_goal_aliases, map_episode_goals
 from metron_csk.mining.gui_trace import fact_alignment, load_confirmed_aliases
+from metron_csk.procedure_knowledge import add_procedure_knowledge, check_procedures
 from metron_csk.rule_gating import apply_rule_gating
 from metron_csk.store import apply_migrations, publish_release
 from metron_csk.store.validator import validate_release_bundle
@@ -49,7 +53,8 @@ DOCS_MANIFEST = STAGING / "studio" / "docs_manifest.json"
 BASE_BUNDLE = ROOT / "knowledge" / "releases" / "m9_multiapp_bundle.json"
 CLAIM_REGISTRY = ROOT / "knowledge" / "registries" / "claim_ids.json"
 VOCAB = ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
-APP_MANIFEST = STAGING / "manifests" / "camera_calibration.manifest.json"
+APP_MANIFEST = ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json"
+CAPABILITY_IDS = ROOT / "knowledge" / "contracts" / REGISTRY_NAME
 DELIBERATION_DIR = ROOT / "knowledge" / "deliberation"
 TRACE_ALIASES = ROOT / "knowledge" / "vocabularies" / "camera_calibration.trace_aliases.yaml"
 CANDIDATES_DIR = MINING_DIR / "candidates"
@@ -152,9 +157,14 @@ def cmd_distill(args: argparse.Namespace) -> int:
     return 0
 
 
+def _app_capabilities(vocab: StateVocabulary) -> list[dict[str, Any]]:
+    manifest = json.loads(APP_MANIFEST.read_text(encoding="utf-8"))
+    return ingest_app_manifest(manifest, vocab, load_registry(CAPABILITY_IDS))
+
+
 def cmd_mine(args: argparse.Namespace) -> int:
     vocab, _ = load_vocabulary_yaml(VOCAB)
-    entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    entities = _app_capabilities(vocab)
     cap_by_tool = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
     traces: list[Path] = []
     for raw in args.paths:
@@ -217,7 +227,7 @@ def _trace_files(paths: Sequence[str]) -> list[Path]:
 def cmd_mine_corpus(args: argparse.Namespace) -> int:
     """Mine ONE candidate from many sessions. It goes to ``candidates/`` for review, never to publication."""
     vocab, _ = load_vocabulary_yaml(VOCAB)
-    entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    entities = _app_capabilities(vocab)
     cap_by_tool = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
     files = _trace_files(args.paths)
     if not files:
@@ -283,7 +293,7 @@ def cmd_trace_report(args: argparse.Namespace) -> int:
     """What a real session directory gives the miner, and what is missing for it to be useful."""
     directory = Path(args.path)
     vocab, _ = load_vocabulary_yaml(VOCAB)
-    entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    entities = _app_capabilities(vocab)
     cap_by_tool = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
     opmap = operation_map_from_capabilities(entities)
     aliases = load_confirmed_aliases(TRACE_ALIASES)
@@ -320,7 +330,7 @@ def cmd_review(args: argparse.Namespace) -> int:
             print("--reviewer is required to accept a candidate")
             return 2
         vocab, _ = load_vocabulary_yaml(VOCAB)
-        entities = ingest_manifest(json.loads(APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+        entities = _app_capabilities(vocab)
         try:
             path = mining_review.accept_candidate(
                 args.accept,
@@ -386,6 +396,9 @@ def cmd_publish(args: argparse.Namespace) -> int:
         n_methods += 1
 
     deliberation = add_deliberation_knowledge(bundle, ROOT / "knowledge")
+    goals = add_procedure_knowledge(bundle, ROOT / "knowledge")
+    walkable = InMemoryBundleBackend(deepcopy(bundle)).vocabulary
+    broken = check_procedures(bundle, walkable, goals[:1])
     contracts = load_contracts(ROOT / "knowledge" / "contracts")
     unchecked = sorted(
         {a for e in bundle["entities"] if "deliberation" in e["body"] for a in e.get("app_ids", ())}
@@ -402,12 +415,17 @@ def cmd_publish(args: argparse.Namespace) -> int:
         f"  playbooks:  {n_docs} documents\n"
         f"  methods:    {n_methods} mined\n"
         f"  rules:      {len(gated)} scoped to the steps they gate\n"
+        f"  procedures: {len(goals)} executable goals, auto-approved and not reviewed (ADR 0006)\n"
         f"  total:      {len(bundle['documents'])} documents, {len(bundle['chunks'])} chunks"
     )
     for app in unchecked:
         print(f"  NOTE no tool contract for {app}: its decision points' tools and arguments")
         print("       were not checked.")
     issues = validate_release_bundle(bundle, schemas_dir=ROOT / "schemas", contracts=contracts)
+    if broken:
+        print("\n".join(f"  ISSUE procedure {issue}" for issue in broken))
+        print("procedures cannot be walked; nothing published.")
+        return 1
     if issues:
         for issue in issues[:20]:
             print(f"  ISSUE {issue.code} {issue.path}: {issue.message}")

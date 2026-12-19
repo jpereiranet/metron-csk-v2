@@ -109,8 +109,25 @@ usan las condiciones de cumplimiento y sin argumentos ni rutas.
 - El veredicto de aceptación del último paso es la condición observada del objetivo.
 - La hora de cada paso es la de su recepción en Metron, no la de su ejecución; las duraciones no sirven.
 - Un recorrido que queda esperando una respuesta y no se retoma no se registra.
-- **No comprobado:** la escritura en PostgreSQL ni la lectura por la minería (`fetch_method_runs`). El servidor
-  prototipo guarda en memoria y pierde los registros al reiniciar.
+- La escritura en PostgreSQL y la lectura por la minería se comprobaron en la fase 4. El servidor prototipo
+  guarda en memoria y pierde los registros al reiniciar.
+
+**Fase 4 en curso** (2026-12-19). Preparada en local; nada publicado en el servidor.
+
+- Los identificadores y versiones de las capacidades quedan fijados en `knowledge/contracts/capability_ids.yaml`,
+  por aplicación y herramienta. `scripts/sync_app_contract.py` guarda el manifiesto exportado y registra las
+  herramientas nuevas; una herramienta nueva ya no desplaza las demás.
+- `metron-studio publish` incluye los procedimientos y no publica si el actor no puede recorrer el objetivo.
+- El validador admite una regla con criterio declarado sin afirmación verificada (nunca de seguridad ni de
+  conformidad) y lee una aplicabilidad vacía como «siempre», igual que el motor.
+- La publicación de prueba (`--dry-run`) no señala problemas.
+- **Comprobado en la base de pruebas** (`DATABASE_URL_TESTING`): publicación en el canal `staging` y recorrido
+  completo de G0 con la aplicación real contra el servidor HTTP. Quedaron 8 ejecuciones, una por método, y la
+  consulta de la minería (`fetch_method_runs`) las lee. No se guardaron rutas ni argumentos.
+- Las variables de los procedimientos se publican como públicas y sin módulo de producto: de otro modo el
+  servidor con base de datos no las incluye en su vocabulario.
+- **Pendiente:** publicar en el servidor, el caso en `benchmarks/`, retirar `csk_plan` y `next_actions`, y medir
+  la latencia del recorrido con la base remota.
 
 ## Consecuencias y límites
 

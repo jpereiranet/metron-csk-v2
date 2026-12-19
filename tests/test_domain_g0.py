@@ -293,3 +293,14 @@ def test_a_method_that_did_not_reach_its_goal_is_recorded_as_failed() -> None:
 def test_a_run_waiting_for_an_answer_is_not_recorded_yet() -> None:
     order, backend = _served_run({CV: 2.4, WORST: 2.9})
     assert order["kind"] == "ask" and backend.runtime_rows == []
+
+
+def test_the_variables_of_the_procedures_are_public() -> None:
+    """A server backed by the database declares only public variables of no product module."""
+    bundle: dict[str, Any] = {"entities": []}
+    add_procedure_knowledge(bundle, ROOT / "knowledge")
+    variables = [e for e in bundle["entities"] if e["kind"] == "variable"]
+    assert variables
+    assert {e["visibility"] for e in variables} == {"public"}
+    assert not any(e["product_modules"] for e in variables)
+

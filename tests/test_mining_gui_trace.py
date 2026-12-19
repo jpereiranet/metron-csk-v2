@@ -31,7 +31,7 @@ PERFORMED = [
 
 def _mine(events: Any) -> list[str]:
     vocab, _ = load_vocabulary_yaml(studio.VOCAB)
-    entities = studio.ingest_manifest(json.loads(studio.APP_MANIFEST.read_text(encoding="utf-8")), vocab)
+    entities = studio._app_capabilities(vocab)
     caps = {e["body"]["tool_name"]: e["entity_id"] for e in entities if e["kind"] == "capability"}
     method, _ = mine_candidate_method(events, cap_by_tool=caps, vocab=vocab)
     return [s["step_id"].split("_", 2)[2] for s in method["body"]["steps"]]
