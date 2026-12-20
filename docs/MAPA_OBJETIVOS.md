@@ -68,7 +68,7 @@ Parten del resultado de G0, que se conserva como referencia para mostrar el cost
 | No debe empeorar | La media por encima de 2; hasta 2,5 solo para contener un pico mayor de 3 |
 | Si no se puede | Pasar a E4: preguntar qué colores se pueden sacrificar y cuáles deben mejorar |
 | Antes de optimizar | Comprobar que el peor parche no sea un defecto de medida |
-| Herramientas | `fit_and_compare_stage_07_models` (`MIN_MAX_DELTA_E00` o `MIN_P95_DELTA_E00`); si no basta, `run_refinement_pareto_sweep` y `refine_calibration_model` |
+| Herramientas | `refine_calibration_model` (`priority`, `palette_path`, `patch_errors_path` si se revela fuera, `apply`) |
 | Conocimiento | Playbooks 07 y 07_1; DIA-900019 |
 | Cómo presentar | Tabla de compromisos: media frente a máximo para cada candidato |
 
@@ -115,9 +115,9 @@ Los propósitos se agrupan por tipo de escena, es decir, por la paleta que conti
 | Qué preguntar | Qué colores importan (familia, imagen de la obra o valores Lab) y cuánto puede empeorar el resto |
 | Criterio principal | Menor error en los parches cercanos a la paleta o familia |
 | No debe empeorar | Media global y máximo más de lo acordado |
-| Primer paso | `evaluate_palette_and_priorities`: comprobar si la carta tiene parches cerca de esos colores |
-| Herramientas | `run_refinement_pareto_sweep`, `refine_calibration_model` (`family_ids`, `max_mean_increment`, `max_patch_error`); `analyze_rendered_target` si se revela fuera |
-| Conocimiento | Playbooks 07 y 07_1; DIA-900030 |
+| Primer paso | Cargar la paleta `.pal` como peso del refinamiento (`palette_path`) y simular (`apply=false`) |
+| Herramientas | `refine_calibration_model` (`priority`, `palette_path`, `patch_errors_path` si se revela fuera, `apply`) |
+| Conocimiento | Playbooks 07 y 07_1 |
 | Cómo presentar | Mejora en los colores de interés, coste en los demás y base de la cifra |
 | Límites | Un color sin parches cercanos no se puede comprobar. El refinamiento solo produce una matriz 3×3 |
 

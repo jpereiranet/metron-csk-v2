@@ -20,7 +20,7 @@
 | H2 | Un modelo no lineal exportado a DCP pierde parte de su ventaja | ΔE00 medio de aproximación: `lut_2d` 0,35, `rpcc2` 0,91, `pcc2` 0,92; `linear_ccm` y `als_dct` ≈ 0 |
 | H3 | El error del perfil es mayor que el del modelo para los no lineales | `rpcc2` 1,08 a 1,38; `lut_2d` 0,83 a 1,01 (contra la carta) |
 | H4 | Los modelos no lineales no conservan los colores al cambiar la exposición | `rpcc2`: 2,73 ΔE00 de desvío; `als_dct` proporcional |
-| H5 | Corregir neutros o conservar el blanco exacto cuesta error en los demás parches | umbral de `DIA-900031` (1,0 ΔE00) y coste de `DIA-900030` |
+| H5 | Corregir neutros o conservar el blanco exacto cuesta error en los demás parches | umbral de `DIA-900031` (1,0 ΔE00) |
 | H6 | La rugosidad del HueSatMap distingue modelos aproximados | picos añadidos: `rpcc2` 75, `lut_2d` 5; salto de matiz 10° frente a 1,6° |
 
 Cada hipótesis se confirma, se refuta o se matiza con el conjunto completo; el resultado se anota en el informe (§8).

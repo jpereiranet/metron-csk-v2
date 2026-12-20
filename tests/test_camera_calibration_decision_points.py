@@ -553,52 +553,6 @@ def test_what_each_answer_without_substitute_does(option: str, verdict: str) -> 
     assert run("DIA-900029", EXPORT, facts, autonomous=True)["verdict"] == "ask"
 
 
-# --- the refinement asked to keep the white exact ---------------------------------------------------------
-
-REFINE = "refine_calibration_model"
-
-
-def refinement(**changes: Any) -> dict[str, Any]:
-    facts: dict[str, Any] = {
-        "preserve_white_point": True,
-        "max_mean_increment": 0.35,
-        "white_preservation_exceeds_budget": True,
-        "white_preservation_cost_delta_e00": 0.61,
-        "white_preservation_budget_needed": 0.65,
-        "white_anchor_error_delta_e00": 3.3,
-    }
-    facts.update(changes)
-    return request(REFINE, **facts)
-
-
-@pytest.mark.parametrize(
-    ("changes", "asks"),
-    [
-        ({}, True),
-        ({"white_preservation_exceeds_budget": False}, False),
-        ({"preserve_white_point": False}, False),
-        ({"preserve_white_point": False, "white_preservation_exceeds_budget": True}, False),
-    ],
-)
-def test_the_exact_white_question_is_asked_only_when_it_cannot_succeed(
-    changes: dict[str, Any], asks: bool
-) -> None:
-    assert (run("DIA-900030", REFINE, refinement(**changes))["verdict"] == "ask") is asks
-
-
-@pytest.mark.parametrize(
-    ("option", "arguments"),
-    [("release", {"preserve_white_point": False}), ("raise_budget", {"max_mean_increment": 0.65})],
-)
-def test_what_each_exact_white_answer_does(option: str, arguments: dict[str, Any]) -> None:
-    out = run("DIA-900030", REFINE, refinement(), resolutions={"DIA-900030": option})
-    assert (out["verdict"], out["arguments"]) == ("proceed", arguments)
-
-
-def test_the_exact_white_question_is_never_delegated() -> None:
-    assert run("DIA-900030", REFINE, refinement(), autonomous=True)["verdict"] == "ask"
-
-
 # --- the correction of the exposure or the curve with the neutral patches ------------------------------
 
 TONE = "configure_stage_08b_tone_curve"

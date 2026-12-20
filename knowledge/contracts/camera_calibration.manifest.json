@@ -2,145 +2,8 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:8d1941b60e51721dca3d2cabd3f3a65f466951996f6d6e8420dfcd51e2478f60",
+ "capability_digest": "sha256:dfba0f4c9ecfb6e553d6b285d3a3fd8903580c737a40b8d50f93e6cd976558bf",
  "tools": [
-  {
-   "tool_name": "analyze_rendered_target",
-   "description": "Analiza el error ΔE00, ΔL*, ΔC*ab y ΔH' por parche a partir de un fichero patch_errors medido fuera de la aplicación (imageQA), de una tabla de parches o de una validación activa, calculando CVaR de cola, exceso sobre la media e hipótesis. No lee imágenes.",
-   "stage": "analysis",
-   "read_only": false,
-   "autonomy": "read_only",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "patch_errors_path": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Fichero patch_errors 1.0 (JSON) con el Lab medido y de referencia por parche, exportado por imageQA. Requiere la referencia CGATS de la Etapa 03.",
-      "title": "Patch Errors Path"
-     },
-     "validation_model_name": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Alternativa: nombre de un modelo ya validado en Etapa 08 a analizar.",
-      "title": "Validation Model Name"
-     },
-     "patch_table": {
-      "anyOf": [
-       {
-        "items": {
-         "additionalProperties": true,
-         "type": "object"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Alternativa: tabla de registros por parche con lab_reference y lab_measured.",
-      "title": "Patch Table"
-     },
-     "internal_model_name": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Modelo interno opcional para separar residuo del modelo vs pipeline externo.",
-      "title": "Internal Model Name"
-     }
-    },
-    "additionalProperties": false
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "reference_loaded",
-     "mode": "reads"
-    }
-   ],
-   "outputs": [],
-   "errors": [],
-   "tags": [
-    "refinement",
-    "rendered",
-    "diagnostics"
-   ],
-   "ui_element_ids": [
-    "refinement.load_errors_btn"
-   ],
-   "operation_ids": [
-    "camera_calibration.mcp.analyze_rendered_target"
-   ]
-  },
   {
    "tool_name": "auto_calibrate_and_generate_profile",
    "description": "Ejecuta de forma autónoma y trazable el flujo completo desde la Etapa 06 hasta la Etapa 09 (preparación colorimétrica → ajuste multi-modelo + CV agrupada + homogeneidad → validación estadística → política tonal → exportación y verificación round-trip del perfil). Requiere las Etapas 01-04 completadas, que el propio agente puede ejecutar con load_stage_01_image, detect_stage_02_target, load_stage_03_cgats y run_stage_04_sampling.",
@@ -1159,103 +1022,6 @@
    "operation_ids": [
     "camera_calibration.mcp.detect_stage_02_target",
     "camera_calibration.target.detect"
-   ]
-  },
-  {
-   "tool_name": "evaluate_palette_and_priorities",
-   "description": "Carga una paleta .pal como paleta activa (o usa la ya activa) y evalúa su cobertura ΔE00 y el tamaño muestral efectivo Kish N_eff frente a la carta.",
-   "stage": "analysis",
-   "read_only": false,
-   "autonomy": "read_only",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "palette_path": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Archivo .pal (ColorPalette 1.0) que cargar como paleta activa.",
-      "title": "Palette Path"
-     },
-     "palette_strength": {
-      "default": 3.0,
-      "description": "Intensidad del peso por afinidad con la paleta.",
-      "maximum": 25.0,
-      "minimum": 0.0,
-      "title": "Palette Strength",
-      "type": "number"
-     }
-    },
-    "additionalProperties": false
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [],
-   "outputs": [],
-   "errors": [],
-   "tags": [
-    "refinement",
-    "palette",
-    "priorities"
-   ],
-   "ui_element_ids": [
-    "refinement.load_pal_btn"
-   ],
-   "operation_ids": [
-    "camera_calibration.mcp.evaluate_palette_and_priorities"
    ]
   },
   {
@@ -3898,7 +3664,7 @@
   },
   {
    "tool_name": "refine_calibration_model",
-   "description": "Refina un modelo matricial RGB→XYZ para bajar el error en parches sobre la media (ABOVE_MEAN_HINGE, CVAR_TAIL, LP_NORM, MINIMAX_MEAN_BUDGET) o en familias/paletas sensibles, preservando el punto blanco exacto y opcionalmente aplicando feedback desde ACR y exportando un perfil DCP con ColorMatrix1 bloqueada.",
+   "description": "Ajusta la matriz 3x3 de un modelo como el panel '8. Refinamiento': se elige qué priorizar (media, equilibrado o peor parche) y, opcionalmente, dar más peso a una paleta o a los parches que fallan al revelar. Conserva el punto blanco si es posible. Exportar el resultado se hace como con cualquier modelo (10. Exportar).",
    "stage": "models",
    "read_only": false,
    "autonomy": "reversible",
@@ -3916,74 +3682,16 @@
        }
       ],
       "default": null,
-      "description": "Modelo base en sesión (None = ajuste lineal OLS inicial).",
+      "description": "Modelo base en sesión (None = el mejor modelo lineal, como en el panel).",
       "title": "Parent Model Name"
      },
-     "mode": {
-      "default": "ABOVE_MEAN_HINGE",
-      "description": "Estrategia objetivo: 'ABOVE_MEAN_HINGE', 'CVAR_TAIL', 'LP_NORM', 'MINIMAX_MEAN_BUDGET', 'THRESHOLD_HINGE', 'PERCEPTUAL_MEAN', 'COMPOSITE'.",
-      "title": "Mode",
+     "priority": {
+      "default": "balanced",
+      "description": "'mean' (media), 'balanced' (equilibrado) o 'worst' (peor parche).",
+      "title": "Priority",
       "type": "string"
      },
-     "max_mean_increment": {
-      "default": 0.35,
-      "description": "Presupuesto máximo admisible de incremento sobre el ΔE00 medio base.",
-      "maximum": 5.0,
-      "minimum": 0.0,
-      "title": "Max Mean Increment",
-      "type": "number"
-     },
-     "max_patch_error": {
-      "anyOf": [
-       {
-        "exclusiveMinimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Cota superior dura opcional sobre el ΔE00 máximo de cualquier parche.",
-      "title": "Max Patch Error"
-     },
-     "lp_exponent": {
-      "default": 4.0,
-      "description": "Exponente p cuando mode='LP_NORM'.",
-      "maximum": 20.0,
-      "minimum": 1.0,
-      "title": "Lp Exponent",
-      "type": "number"
-     },
-     "cvar_alpha": {
-      "default": 0.8,
-      "description": "Nivel de cola α en (0, 1) para CVaR.",
-      "exclusiveMaximum": 0.99,
-      "exclusiveMinimum": 0.05,
-      "title": "Cvar Alpha",
-      "type": "number"
-     },
-     "above_mean_weight": {
-      "default": 2.5,
-      "description": "Peso del término cuadrático sobre parches que superan la media.",
-      "maximum": 25.0,
-      "minimum": 0.0,
-      "title": "Above Mean Weight",
-      "type": "number"
-     },
-     "preserve_white_point": {
-      "default": true,
-      "description": "Preservar exactamente el punto blanco en el subespacio afín nulo (6 GdL).",
-      "title": "Preserve White Point",
-      "type": "boolean"
-     },
-     "use_active_palette": {
-      "default": true,
-      "description": "Aplicar ponderación por afinidad si existe una paleta activa en sesión.",
-      "title": "Use Active Palette",
-      "type": "boolean"
-     },
-     "rendered_report_id": {
+     "palette_path": {
       "anyOf": [
        {
         "type": "string"
@@ -3993,24 +3701,10 @@
        }
       ],
       "default": null,
-      "description": "ID opcional de RenderedAnalysisReport para activar feedback adaptativo.",
-      "title": "Rendered Report Id"
+      "description": "Dar más peso a los colores de este .pal. Excluye patch_errors_path y 'worst'.",
+      "title": "Palette Path"
      },
-     "feedback_mode": {
-      "default": "ADAPTIVE_TAIL_WEIGHTING",
-      "description": "Modo de feedback externo ('ADAPTIVE_TAIL_WEIGHTING', 'DAMPED_TARGET_PULLBACK', 'COMBINED').",
-      "title": "Feedback Mode",
-      "type": "string"
-     },
-     "damping_eta": {
-      "default": 0.35,
-      "description": "Factor de amortiguamiento η cuando se usa pullback de objetivos.",
-      "exclusiveMinimum": 0.0,
-      "maximum": 0.75,
-      "title": "Damping Eta",
-      "type": "number"
-     },
-     "export_output_path": {
+     "patch_errors_path": {
       "anyOf": [
        {
         "type": "string"
@@ -4020,13 +3714,13 @@
        }
       ],
       "default": null,
-      "description": "Ruta opcional (.dcp / .icc) para exportar y verificar inmediatamente el perfil refinado.",
-      "title": "Export Output Path"
+      "description": "Dar más peso a los parches que fallan en este CSV (Patch, Reference Lab, Sample Lab), medido sobre una imagen revelada con el perfil del modelo base. Excluye palette_path y 'worst'.",
+      "title": "Patch Errors Path"
      },
-     "preserve_parent_color_matrix": {
+     "apply": {
       "default": true,
-      "description": "En exportación DCP, mantener ColorMatrix1 del padre para fijar AsShot WB en ACR.",
-      "title": "Preserve Parent Color Matrix",
+      "description": "Registrar el modelo ajustado. False solo simula y devuelve los errores.",
+      "title": "Apply",
       "type": "boolean"
      }
     },
@@ -4090,166 +3784,13 @@
    "errors": [],
    "tags": [
     "refinement",
-    "optimization",
-    "dcp"
+    "optimization"
    ],
    "ui_element_ids": [
-    "refinement.refine_btn"
+    "refinement.simulate_btn"
    ],
    "operation_ids": [
     "camera_calibration.mcp.refine_calibration_model"
-   ]
-  },
-  {
-   "tool_name": "run_refinement_pareto_sweep",
-   "description": "Ejecuta un barrido de presupuestos de error medio vs reducción de cola (máx / CVaR80) e identifica los candidatos óptimos en el frente de Pareto.",
-   "stage": "models",
-   "read_only": false,
-   "autonomy": "read_only",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "parent_model_name": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Modelo base opcional en sesión.",
-      "title": "Parent Model Name"
-     },
-     "mode": {
-      "default": "ABOVE_MEAN_HINGE",
-      "description": "Estrategia objetivo base para el barrido de presupuestos.",
-      "title": "Mode",
-      "type": "string"
-     },
-     "budgets": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "number"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Lista de presupuestos max_mean_increment (p. ej. [0.0, 0.08, 0.18, 0.35, 0.60]).",
-      "title": "Budgets"
-     },
-     "preserve_white_point": {
-      "default": true,
-      "description": "Preservar exactamente el punto blanco en el subespacio afín nulo (6 GdL).",
-      "title": "Preserve White Point",
-      "type": "boolean"
-     },
-     "use_active_palette": {
-      "default": true,
-      "description": "Aplicar ponderación por afinidad si existe una paleta activa en sesión.",
-      "title": "Use Active Palette",
-      "type": "boolean"
-     },
-     "above_mean_weight": {
-      "default": 2.5,
-      "description": "Peso del término cuadrático sobre parches que superan la media.",
-      "maximum": 25.0,
-      "minimum": 0.0,
-      "title": "Above Mean Weight",
-      "type": "number"
-     },
-     "lp_exponent": {
-      "default": 4.0,
-      "description": "Exponente p cuando mode='LP_NORM'.",
-      "maximum": 20.0,
-      "minimum": 1.0,
-      "title": "Lp Exponent",
-      "type": "number"
-     },
-     "cvar_alpha": {
-      "default": 0.8,
-      "description": "Nivel de cola α en (0, 1) para CVaR.",
-      "exclusiveMaximum": 0.99,
-      "exclusiveMinimum": 0.05,
-      "title": "Cvar Alpha",
-      "type": "number"
-     }
-    },
-    "additionalProperties": false
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "fitted_models",
-     "mode": "requires"
-    }
-   ],
-   "outputs": [],
-   "errors": [],
-   "tags": [
-    "refinement",
-    "pareto",
-    "tradeoff"
-   ],
-   "ui_element_ids": [
-    "refinement.pareto_btn"
-   ],
-   "operation_ids": [
-    "camera_calibration.mcp.run_refinement_pareto_sweep"
    ]
   },
   {
@@ -8765,13 +8306,13 @@
     }
    },
    {
-    "ui_id": "highlighter.refinement.budget_spin",
+    "ui_id": "highlighter.refinement.apply_btn",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
-    "kind": "spin_box",
-    "label_en": "Optimization budget",
+    "kind": "action_button",
+    "label_en": "Apply adjustment",
     "translations": {
-     "es": "Presupuesto de optimización"
+     "es": "Aplicar ajuste"
     }
    },
    {
@@ -8795,33 +8336,13 @@
     }
    },
    {
-    "ui_id": "highlighter.refinement.mode_combo",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "combo_box",
-    "label_en": "Refinement mode",
-    "translations": {
-     "es": "Modo de refinamiento"
-    }
-   },
-   {
-    "ui_id": "highlighter.refinement.pareto_btn",
+    "ui_id": "highlighter.refinement.simulate_btn",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
     "kind": "action_button",
-    "label_en": "Pareto sweep",
+    "label_en": "Simulate adjustment",
     "translations": {
-     "es": "Barrido de Pareto"
-    }
-   },
-   {
-    "ui_id": "highlighter.refinement.refine_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Refine model",
-    "translations": {
-     "es": "Refinar modelo"
+     "es": "Simular ajuste"
     }
    },
    {
@@ -15296,13 +14817,23 @@
     }
    },
    {
-    "ui_id": "refinement.budget_lbl",
+    "ui_id": "refinement.apply_btn",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Max mean +ΔE00 budget:",
+    "kind": "action_button",
+    "label_en": "Apply adjustment",
     "translations": {
-     "es": "Presupuesto máx. +ΔE00 medio:"
+     "es": "Aplicar ajuste"
+    }
+   },
+   {
+    "ui_id": "refinement.apply_btn.tooltip",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "tooltip",
+    "label_en": "Registers exactly the simulated model in the session.",
+    "translations": {
+     "es": "Registra en la sesión exactamente el modelo simulado."
     }
    },
    {
@@ -15310,9 +14841,29 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "action_button",
-    "label_en": "Remove",
+    "label_en": "Remove the errors file",
     "translations": {
-     "es": "Quitar"
+     "es": "Quitar el archivo de errores"
+    }
+   },
+   {
+    "ui_id": "refinement.clear_pal_btn",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "action_button",
+    "label_en": "Remove the palette",
+    "translations": {
+     "es": "Quitar la paleta"
+    }
+   },
+   {
+    "ui_id": "refinement.col_after",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "column_header",
+    "label_en": "After",
+    "translations": {
+     "es": "Después"
     }
    },
    {
@@ -15320,99 +14871,19 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "column_header",
-    "label_en": "Base ΔE00",
+    "label_en": "Before ΔE00",
     "translations": {
-     "es": "ΔE00 Base"
+     "es": "ΔE00 antes"
     }
    },
    {
-    "ui_id": "refinement.col_cand_budget",
+    "ui_id": "refinement.col_before",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "column_header",
-    "label_en": "Budget",
+    "label_en": "Before",
     "translations": {
-     "es": "Presupuesto"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_fit_max",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Fit max",
-    "translations": {
-     "es": "Ajuste máx"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_fit_mean",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Fit mean",
-    "translations": {
-     "es": "Ajuste media"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_fit_p95",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Fit P95",
-    "translations": {
-     "es": "Ajuste P95"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_goals",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Objectives",
-    "translations": {
-     "es": "Objetivos"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_id",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Candidate",
-    "translations": {
-     "es": "Candidato"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_status",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Status",
-    "translations": {
-     "es": "Estado"
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_test_mean",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Test mean: base → ref.",
-    "translations": {
-     "es": "Test media: base → ref."
-    }
-   },
-   {
-    "ui_id": "refinement.col_cand_test_p95",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "column_header",
-    "label_en": "Test P95: base → ref.",
-    "translations": {
-     "es": "Test P95: base → ref."
+     "es": "Antes"
     }
    },
    {
@@ -15466,13 +14937,23 @@
     }
    },
    {
+    "ui_id": "refinement.col_patch_change",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "column_header",
+    "label_en": "Change",
+    "translations": {
+     "es": "Cambio"
+    }
+   },
+   {
     "ui_id": "refinement.col_ref_de",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "column_header",
-    "label_en": "Ref ΔE00",
+    "label_en": "After ΔE00",
     "translations": {
-     "es": "ΔE00 Ref."
+     "es": "ΔE00 después"
     }
    },
    {
@@ -15596,33 +15077,23 @@
     }
    },
    {
-    "ui_id": "refinement.delta_chart_title",
+    "ui_id": "refinement.data_training",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Per-patch change: refined − baseline",
+    "label_en": "Computed on: fit data, not a validation. {note}",
     "translations": {
-     "es": "Cambio por parche: refinado − base"
+     "es": "Calculado sobre: datos de ajuste, no es una validación. {note}"
     }
    },
    {
-    "ui_id": "refinement.delta_chart_x_axis",
+    "ui_id": "refinement.data_validation",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Patch",
+    "label_en": "Computed on: validation set. {note}",
     "translations": {
-     "es": "Parche"
-    }
-   },
-   {
-    "ui_id": "refinement.delta_chart_y_axis",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "ΔE00 change (negative = improvement)",
-    "translations": {
-     "es": "Cambio ΔE00 (negativo = mejora)"
+     "es": "Calculado sobre: conjunto de validación. {note}"
     }
    },
    {
@@ -15630,9 +15101,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Load patch errors from imageQA",
+    "label_en": "Load patch errors",
     "translations": {
-     "es": "Cargar errores por parche de imageQA"
+     "es": "Cargar errores por parche"
     }
    },
    {
@@ -15642,37 +15113,7 @@
     "kind": "label",
     "label_en": "Load color palette PAL",
     "translations": {
-     "es": "Cargar paleta de colores PAL"
-    }
-   },
-   {
-    "ui_id": "refinement.err_cand_infeasible",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Infeasible candidate: violates constraints and cannot be registered. See report.",
-    "translations": {
-     "es": "Candidato inviable: incumple restricciones y no puede registrarse. Consulta el informe."
-    }
-   },
-   {
-    "ui_id": "refinement.err_cand_infeasible_short",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Infeasible candidate: cannot be registered.",
-    "translations": {
-     "es": "Candidato inviable: no puede registrarse."
-    }
-   },
-   {
-    "ui_id": "refinement.err_cand_wp_blocked",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Infeasible candidate: locking exact white point prevents meeting this budget. Disable 'Preserve white point' or raise the budget.",
-    "translations": {
-     "es": "Candidato inviable: bloquear el punto blanco exacto impide cumplir este presupuesto. Desactiva 'Conservar punto blanco' o sube el presupuesto."
+     "es": "Cargar paleta de color PAL"
     }
    },
    {
@@ -15690,9 +15131,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Settings changed during computation; result discarded. Run again.",
+    "label_en": "Inputs changed during the computation; result discarded. Simulate again.",
     "translations": {
-     "es": "La configuración cambió durante el cálculo; resultado descartado. Ejecuta de nuevo."
+     "es": "Las entradas cambiaron durante el cálculo; se descarta el resultado. Vuelva a simular."
     }
    },
    {
@@ -15702,7 +15143,27 @@
     "kind": "status_message",
     "label_en": "Load the CGATS reference in 3. Sampling (3.1) before the patch errors.",
     "translations": {
-     "es": "Carga la referencia CGATS en 3. Muestreo (3.1) antes que los errores por parche."
+     "es": "Cargue la referencia CGATS en 3. Muestreo (3.1) antes de los errores por parche."
+    }
+   },
+   {
+    "ui_id": "refinement.err_infeasible_budget",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "status_message",
+    "label_en": "Cannot be applied: even with a free white point the mean worsens by more than {limit:.2f} ΔE00.",
+    "translations": {
+     "es": "No se puede aplicar: incluso con el punto blanco libre la media empeora más de {limit:.2f} ΔE00."
+    }
+   },
+   {
+    "ui_id": "refinement.err_infeasible_dominated",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "status_message",
+    "label_en": "Cannot be applied: the adjustment does not improve on the base model.",
+    "translations": {
+     "es": "No se puede aplicar: el ajuste no mejora al modelo base."
     }
    },
    {
@@ -15710,19 +15171,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Infeasible result: violates constraints and was not registered. See reasons in the report below.",
+    "label_en": "Cannot be applied: {reason}",
     "translations": {
-     "es": "Resultado inviable: incumple restricciones y no se registró. Consulta los motivos en el informe inferior."
-    }
-   },
-   {
-    "ui_id": "refinement.err_infeasible_wp",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Infeasible result: locking the exact white point forces a minimum mean ΔE00 (~{mean:.3f}) above budget. Disable 'Preserve white point' or raise the budget.",
-    "translations": {
-     "es": "Resultado inviable: bloquear el punto blanco exacto impone un ΔE00 medio mínimo (~{mean:.3f}) superior al presupuesto. Desactiva 'Conservar punto blanco' o sube el presupuesto."
+     "es": "No se puede aplicar: {reason}"
     }
    },
    {
@@ -15732,27 +15183,7 @@
     "kind": "status_message",
     "label_en": "Prepare the dataset first in 5. Colorimetry.",
     "translations": {
-     "es": "Prepara primero el conjunto en 5. Colorimetría."
-    }
-   },
-   {
-    "ui_id": "refinement.err_sweep_changed",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Settings changed during sweep; results discarded. Run again.",
-    "translations": {
-     "es": "La configuración cambió durante el barrido; resultados descartados. Ejecuta de nuevo."
-    }
-   },
-   {
-    "ui_id": "refinement.err_sweep_stale_register",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Data or base model changed. Re-run the sweep before registering.",
-    "translations": {
-     "es": "Los datos o el modelo base cambiaron. Repite el barrido antes de registrar."
+     "es": "Prepare primero el conjunto de datos en 5. Colorimetría."
     }
    },
    {
@@ -15766,53 +15197,13 @@
     }
    },
    {
-    "ui_id": "refinement.focus_combo.opt_combined",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "option_label",
-    "label_en": "Combined (tail + palette)",
-    "translations": {
-     "es": "Combinado (cola + paleta)"
-    }
-   },
-   {
-    "ui_id": "refinement.focus_combo.opt_priorities",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "option_label",
-    "label_en": "Palette only (no tail)",
-    "translations": {
-     "es": "Solo paleta (sin cola)"
-    }
-   },
-   {
-    "ui_id": "refinement.focus_combo.opt_tail",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "option_label",
-    "label_en": "Tail containment only",
-    "translations": {
-     "es": "Solo contención de cola"
-    }
-   },
-   {
-    "ui_id": "refinement.focus_combo.tooltip",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "Defines how the objectives combine: tail only, palette priorities only, or both.",
-    "translations": {
-     "es": "Define cómo se combinan los objetivos: solo cola, solo prioridades de la paleta o ambos."
-    }
-   },
-   {
-    "ui_id": "refinement.focus_lbl",
+    "ui_id": "refinement.errors_hint",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Focus:",
+    "label_en": "Measure the CSV on an image rendered with the profile of the base model, against the same chart reference.",
     "translations": {
-     "es": "Enfoque:"
+     "es": "Mida el CSV en una imagen revelada con el perfil del modelo base, contra la misma referencia de carta."
     }
    },
    {
@@ -15820,13 +15211,10 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "action_button",
-    "label_en": "Load errors (imageQA)...",
+    "label_en": "Load CSV...",
     "translations": {
-     "es": "Cargar errores (imageQA)..."
-    },
-    "mcp_tools": [
-     "analyze_rendered_target"
-    ]
+     "es": "Cargar CSV..."
+    }
    },
    {
     "ui_id": "refinement.load_pal_btn",
@@ -15836,19 +15224,6 @@
     "label_en": "PAL file...",
     "translations": {
      "es": "Archivo PAL..."
-    },
-    "mcp_tools": [
-     "evaluate_palette_and_priorities"
-    ]
-   },
-   {
-    "ui_id": "refinement.loader_pareto",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Running refinement Pareto sweep...",
-    "translations": {
-     "es": "Ejecutando barrido de Pareto de refinamiento..."
     }
    },
    {
@@ -15856,29 +15231,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Refining calibration model...",
+    "label_en": "Simulating the adjustment...",
     "translations": {
-     "es": "Refinando modelo de calibración..."
-    }
-   },
-   {
-    "ui_id": "refinement.log_cand_registered",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Pareto candidate '{name}' registered.",
-    "translations": {
-     "es": "Candidato Pareto '{name}' registrado."
-    }
-   },
-   {
-    "ui_id": "refinement.log_infeasible",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Infeasible result; model was not registered.",
-    "translations": {
-     "es": "Resultado inviable; el modelo no se registró."
+     "es": "Simulando el ajuste..."
     }
    },
    {
@@ -15888,17 +15243,7 @@
     "kind": "label",
     "label_en": "Model '{name}' registered (max ΔE00 {before:.3f} -> {after:.3f}).",
     "translations": {
-     "es": "Modelo '{name}' registrado (ΔE00 máx {before:.3f} -> {after:.3f})."
-    }
-   },
-   {
-    "ui_id": "refinement.log_noncompliant",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Alert: '{name}' does not meet objective: {issues}",
-    "translations": {
-     "es": "Alerta: '{name}' no cumple el objetivo: {issues}"
+     "es": "Modelo '{name}' registrado (ΔE00 máximo {before:.3f} -> {after:.3f})."
     }
    },
    {
@@ -15912,63 +15257,13 @@
     }
    },
    {
-    "ui_id": "refinement.log_pareto_done",
+    "ui_id": "refinement.msg_counts",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Pareto sweep completed ({count} candidates).",
+    "kind": "status_message",
+    "label_en": "Patches: {better} improve · {worse} worsen · worst after the adjustment: {patch} ({value:.2f})",
     "translations": {
-     "es": "Barrido Pareto completado ({count} candidatos)."
-    }
-   },
-   {
-    "ui_id": "refinement.log_pareto_none_compliant",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Alert: No Pareto candidate satisfies the proposed optimization on this data/model.",
-    "translations": {
-     "es": "Alerta: Ningún candidato Pareto satisface la optimización propuesta sobre estos datos/modelo."
-    }
-   },
-   {
-    "ui_id": "refinement.mode_combo.tooltip_combined",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "Tail strategy combined with the palette.",
-    "translations": {
-     "es": "Estrategia de cola combinada con la paleta."
-    }
-   },
-   {
-    "ui_id": "refinement.mode_combo.tooltip_priorities",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "In 'Palette only', PERCEPTUAL_MEAN is used (no tail penalty).",
-    "translations": {
-     "es": "En 'Solo paleta' se usa PERCEPTUAL_MEAN (sin penalización de cola)."
-    }
-   },
-   {
-    "ui_id": "refinement.mode_combo.tooltip_tail",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "Tail containment strategy.",
-    "translations": {
-     "es": "Estrategia de contención de cola."
-    }
-   },
-   {
-    "ui_id": "refinement.mode_lbl",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Tail / patch objective:",
-    "translations": {
-     "es": "Objetivo cola / parches:"
+     "es": "Parches: {better} mejoran · {worse} empeoran · peor tras el ajuste: {patch} ({value:.2f})"
     }
    },
    {
@@ -15976,159 +15271,39 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "ΔE00 {mean:.2f} · P95 {p95:.2f} · {valid}/{count} · {filename}",
+    "label_en": "{filename} · ΔE00 {mean:.2f} · P95 {p95:.2f} · {count} patches",
     "translations": {
-     "es": "ΔE00 {mean:.2f} · P95 {p95:.2f} · {valid}/{count} · {filename}"
+     "es": "{filename} · ΔE00 {mean:.2f} · P95 {p95:.2f} · {count} parches"
     }
    },
    {
-    "ui_id": "refinement.msg_feedback_active",
+    "ui_id": "refinement.msg_external_scope",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "active",
+    "label_en": "External errors only give some patches more weight; these values do not predict what your editor will measure.",
     "translations": {
-     "es": "activa"
+     "es": "Los errores externos solo dan más peso a algunos parches; estos valores no predicen lo que medirá su editor."
     }
    },
    {
-    "ui_id": "refinement.msg_feedback_inactive",
+    "ui_id": "refinement.msg_fit_line",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "inactive",
+    "label_en": "Fit data: mean {mb:.3f} → {ma:.3f} · P95 {pb:.3f} → {pa:.3f} · max {xb:.3f} → {xa:.3f}",
     "translations": {
-     "es": "inactiva"
+     "es": "Datos de ajuste: media {mb:.3f} → {ma:.3f} · P95 {pb:.3f} → {pa:.3f} · máx. {xb:.3f} → {xa:.3f}"
     }
    },
    {
-    "ui_id": "refinement.msg_focus_combined",
+    "ui_id": "refinement.msg_linearised_base",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Combined (tail + palette)",
+    "label_en": "'Before' is the linear approximation of the base model, not the model itself.",
     "translations": {
-     "es": "Combinado (cola + paleta)"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_focus_priorities",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Palette only",
-    "translations": {
-     "es": "Solo paleta"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_focus_tail",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Tail only",
-    "translations": {
-     "es": "Solo cola"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_goal_compliant",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Compliant",
-    "translations": {
-     "es": "Cumple"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_goal_dominated",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Dominated by base",
-    "translations": {
-     "es": "Dominado por base"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_goal_infeasible",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Infeasible",
-    "translations": {
-     "es": "Inviable"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_goal_noncompliant",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Non-compliant",
-    "translations": {
-     "es": "No cumple"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_no",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "No",
-    "translations": {
-     "es": "No"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_no_detail",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "no detail",
-    "translations": {
-     "es": "sin detalle"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_no_test_info",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "No information on test set.",
-    "translations": {
-     "es": "Sin información sobre el conjunto de test."
-    }
-   },
-   {
-    "ui_id": "refinement.msg_none",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "none",
-    "translations": {
-     "es": "ninguna"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_palette_active",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "active",
-    "translations": {
-     "es": "activa"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_palette_disabled",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "disabled",
-    "translations": {
-     "es": "desactivada"
+     "es": "«Antes» es la aproximación lineal del modelo base, no el propio modelo."
     }
    },
    {
@@ -16142,46 +15317,6 @@
     }
    },
    {
-    "ui_id": "refinement.msg_palette_none",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "no palette",
-    "translations": {
-     "es": "sin paleta"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_pareto_hint",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Select a row to inspect its results; the sweep does not register models automatically.",
-    "translations": {
-     "es": "Selecciona una fila para inspeccionar sus resultados; el barrido no registra modelos automáticamente."
-    }
-   },
-   {
-    "ui_id": "refinement.msg_pareto_none_compliant_report",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Sweep finished WITHOUT candidates meeting the proposed objective.\nSelect a row to check whether it was blocked by white point, dominated by the base model, or degraded the palette.",
-    "translations": {
-     "es": "Barrido terminado SIN candidatos que cumplan el objetivo propuesto.\nSelecciona una fila para comprobar si lo bloqueó el punto blanco, lo dominó el modelo base o degradó la paleta."
-    }
-   },
-   {
-    "ui_id": "refinement.msg_pareto_report_done",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Sweep finished. Table values reflect the fit set; select a row to inspect available test metrics.",
-    "translations": {
-     "es": "Barrido finalizado. Los valores de la tabla corresponden al ajuste; selecciona una fila para ver las métricas de test disponibles."
-    }
-   },
-   {
     "ui_id": "refinement.msg_rendered_hypothesis",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -16192,173 +15327,33 @@
     }
    },
    {
-    "ui_id": "refinement.msg_report_candidate",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Candidate: {cid}{alg_suffix} (optimizer status: {status})",
-    "translations": {
-     "es": "Candidato: {cid}{alg_suffix} (estado optimizador: {status})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_excess",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Excess > mean: {b:.4f}  ->  {r:.4f}",
-    "translations": {
-     "es": "Exceso > media: {b:.4f}  ->  {r:.4f}"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_fit_header",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "FIT (chart used for refinement):",
-    "translations": {
-     "es": "AJUSTE (carta usada para refinar):"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_kish",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Effective sample size Kish N_eff: {neff:.2f}",
-    "translations": {
-     "es": "Tamaño efectivo de muestra Kish N_eff: {neff:.2f}"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_max",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Max ΔE00:      {b:.4f}  ->  {r:.4f}  ({diff:+.4f})",
-    "translations": {
-     "es": "ΔE00 máx:      {b:.4f}  ->  {r:.4f}  ({diff:+.4f})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_mean",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Mean ΔE00:     {b:.4f}  ->  {r:.4f}  ({diff:+.4f})",
-    "translations": {
-     "es": "ΔE00 media:    {b:.4f}  ->  {r:.4f}  ({diff:+.4f})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_palette_line",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "ACTIVE PALETTE (weighted base → refined): {pb:.4f} → {pr:.4f} ({diff:+.4f})",
-    "translations": {
-     "es": "PALETA ACTIVA (ponderada base → refinado): {pb:.4f} → {pr:.4f} ({diff:+.4f})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_settings",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Settings: objective={mode}, budget={budget}, palette={palette}.",
-    "translations": {
-     "es": "Configuración: objetivo={mode}, presupuesto={budget}, paleta={palette}."
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_solver",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Optimizer: {conv} ({detail})",
-    "translations": {
-     "es": "Optimizador: {conv} ({detail})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_test_header",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "TEST (base → candidate):",
-    "translations": {
-     "es": "TEST (base → candidato):"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_solver_converged",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "converged",
-    "translations": {
-     "es": "convergió"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_solver_not_converged",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "did not converge",
-    "translations": {
-     "es": "no convergió"
-    }
-   },
-   {
     "ui_id": "refinement.msg_test_leakage_warning",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "If these data are used to select among candidates, keep another held-out set for final evaluation.",
+    "label_en": "If you try several options while watching these values, they stop being an independent validation.",
     "translations": {
-     "es": "Si se usan estos datos para seleccionar entre candidatos, reserva otro conjunto apartado para la evaluación final."
+     "es": "Si prueba varias opciones mirando estos valores, dejan de ser una validación independiente."
     }
    },
    {
-    "ui_id": "refinement.msg_test_max",
+    "ui_id": "refinement.need_errors",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Max",
+    "kind": "label",
+    "label_en": "Load the CSV to simulate, or choose another option.",
     "translations": {
-     "es": "Máx"
+     "es": "Cargue el CSV para simular, o elija otra opción."
     }
    },
    {
-    "ui_id": "refinement.msg_test_mean",
+    "ui_id": "refinement.need_palette",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Mean",
+    "kind": "label",
+    "label_en": "Load a palette to simulate, or choose another option.",
     "translations": {
-     "es": "Media"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_unpaired_excluded",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "{count} unpaired patches excluded.",
-    "translations": {
-     "es": "{count} parches sin emparejar excluidos."
-    }
-   },
-   {
-    "ui_id": "refinement.msg_yes",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Yes",
-    "translations": {
-     "es": "Sí"
+     "es": "Cargue una paleta para simular, o elija otra opción."
     }
    },
    {
@@ -16368,7 +15363,7 @@
     "kind": "option_label",
     "label_en": "(Auto Linear OLS)",
     "translations": {
-     "es": "(Auto OLS Lineal)"
+     "es": "(OLS lineal automático)"
     }
    },
    {
@@ -16382,46 +15377,13 @@
     }
    },
    {
-    "ui_id": "refinement.pareto_btn",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "action_button",
-    "label_en": "Pareto sweep",
-    "translations": {
-     "es": "Barrido Pareto"
-    },
-    "mcp_tools": [
-     "run_refinement_pareto_sweep"
-    ]
-   },
-   {
-    "ui_id": "refinement.pareto_btn.tooltip",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "Tests multiple budgets; choose and register your selected candidate afterwards.",
-    "translations": {
-     "es": "Prueba múltiples presupuestos; elige y registra después el candidato que prefieras."
-    }
-   },
-   {
-    "ui_id": "refinement.pareto_btn_explore",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Explore candidates (Pareto)",
-    "translations": {
-     "es": "Explorar candidatos (Pareto)"
-    }
-   },
-   {
     "ui_id": "refinement.placeholder_errors",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "placeholder",
-    "label_en": "No external patch errors (optional)",
+    "label_en": "No CSV loaded",
     "translations": {
-     "es": "Sin errores externos por parche (opcional)"
+     "es": "Ningún CSV cargado"
     }
    },
    {
@@ -16429,142 +15391,152 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "placeholder",
-    "label_en": "No active palette (optional PAL file)",
+    "label_en": "No palette loaded",
     "translations": {
-     "es": "Sin paleta activa (archivo PAL opcional)"
+     "es": "Ninguna paleta cargada"
     }
    },
    {
-    "ui_id": "refinement.preserve_wp_chk",
+    "ui_id": "refinement.priority.balanced",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "checkbox",
-    "label_en": "Preserve exact white point (null space)",
+    "kind": "label",
+    "label_en": "Balanced",
     "translations": {
-     "es": "Conservar punto blanco exacto (espacio nulo)"
+     "es": "Equilibrado"
     }
    },
    {
-    "ui_id": "refinement.refine_btn",
+    "ui_id": "refinement.priority.balanced.tooltip",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "tooltip",
+    "label_en": "Penalises the patches above the average.",
+    "translations": {
+     "es": "Penaliza los parches por encima de la media."
+    }
+   },
+   {
+    "ui_id": "refinement.priority.mean",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Mean",
+    "translations": {
+     "es": "Media"
+    }
+   },
+   {
+    "ui_id": "refinement.priority.mean.tooltip",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "tooltip",
+    "label_en": "Lowers the average error; the worst patch may rise.",
+    "translations": {
+     "es": "Baja el error medio; el peor parche puede subir."
+    }
+   },
+   {
+    "ui_id": "refinement.priority.worst",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Worst patch",
+    "translations": {
+     "es": "Peor parche"
+    }
+   },
+   {
+    "ui_id": "refinement.priority.worst.tooltip",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "tooltip",
+    "label_en": "Lowers the maximum error; the average may rise.",
+    "translations": {
+     "es": "Baja el error máximo; la media puede subir."
+    }
+   },
+   {
+    "ui_id": "refinement.priority_lbl",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Prioritise:",
+    "translations": {
+     "es": "Priorizar:"
+    }
+   },
+   {
+    "ui_id": "refinement.row_max",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Max ΔE00",
+    "translations": {
+     "es": "ΔE00 máximo"
+    }
+   },
+   {
+    "ui_id": "refinement.row_mean",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Mean ΔE00",
+    "translations": {
+     "es": "ΔE00 medio"
+    }
+   },
+   {
+    "ui_id": "refinement.row_p95",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "P95 ΔE00",
+    "translations": {
+     "es": "ΔE00 P95"
+    }
+   },
+   {
+    "ui_id": "refinement.simulate_btn",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "action_button",
-    "label_en": "Refine and register model",
+    "label_en": "Simulate adjustment",
     "translations": {
-     "es": "Refinar y registrar modelo"
+     "es": "Simular ajuste"
     },
     "mcp_tools": [
      "refine_calibration_model"
     ]
    },
    {
-    "ui_id": "refinement.refine_btn.tooltip",
+    "ui_id": "refinement.simulate_btn.tooltip",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tooltip",
-    "label_en": "Computes and registers one candidate with the active budget and settings.",
+    "label_en": "Computes the adjustment and shows its errors. Nothing is registered.",
     "translations": {
-     "es": "Calcula y registra un candidato con el presupuesto y ajustes activos."
+     "es": "Calcula el ajuste y muestra sus errores. No registra nada."
     }
    },
    {
-    "ui_id": "refinement.refine_btn_single",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Refine and register (one)",
-    "translations": {
-     "es": "Refinar y registrar (uno)"
-    }
-   },
-   {
-    "ui_id": "refinement.register_candidate_btn",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "action_button",
-    "label_en": "Register selected candidate",
-    "translations": {
-     "es": "Registrar candidato seleccionado"
-    }
-   },
-   {
-    "ui_id": "refinement.status_acc_accepted",
+    "ui_id": "refinement.status_agent_result",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Test criteria met",
+    "label_en": "Result computed by the agent: {cid} ({status}).",
     "translations": {
-     "es": "Criterios de test cumplidos"
+     "es": "Resultado calculado por el agente: {cid} ({status})."
     }
    },
    {
-    "ui_id": "refinement.status_acc_infeasible",
+    "ui_id": "refinement.status_applied",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Infeasible",
+    "label_en": "Applied: model '{name}' registered in the session. To measure it with a CSV, export it in 10. Export and choose it here as base model.",
     "translations": {
-     "es": "Inviable"
-    }
-   },
-   {
-    "ui_id": "refinement.status_acc_pending_ext",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Pending external validation",
-    "translations": {
-     "es": "Pendiente de validación externa"
-    }
-   },
-   {
-    "ui_id": "refinement.status_acc_pending_test",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Pending test",
-    "translations": {
-     "es": "Test pendiente"
-    }
-   },
-   {
-    "ui_id": "refinement.status_acc_rejected",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Test did not meet criteria",
-    "translations": {
-     "es": "El test no cumplió los criterios"
-    }
-   },
-   {
-    "ui_id": "refinement.status_cand_noncompliant",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "⚠ {cid} does NOT meet the proposed objective ({issues}).",
-    "translations": {
-     "es": "⚠ {cid} NO cumple el objetivo propuesto ({issues})."
-    }
-   },
-   {
-    "ui_id": "refinement.status_cand_registered",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Registered model: {name}. Status: {status}.",
-    "translations": {
-     "es": "Modelo registrado: {name}. Estado: {status}."
-    }
-   },
-   {
-    "ui_id": "refinement.status_cand_selected",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Pareto candidate: {cid} · base: {parent_id} · budget: {budget} ΔE00.",
-    "translations": {
-     "es": "Candidato Pareto: {cid} · base: {parent_id} · presupuesto: {budget} ΔE00."
+     "es": "Aplicado: modelo '{name}' registrado en la sesión. Para medirlo con un CSV, expórtelo en 10. Exportar y elíjalo aquí como modelo base."
     }
    },
    {
@@ -16572,29 +15544,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Computing direct refinement...",
+    "label_en": "Simulating the adjustment...",
     "translations": {
-     "es": "Calculando refinamiento directo..."
-    }
-   },
-   {
-    "ui_id": "refinement.status_computing_pareto",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Computing Pareto sweep...",
-    "translations": {
-     "es": "Calculando barrido de Pareto..."
-    }
-   },
-   {
-    "ui_id": "refinement.status_direct_done",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Direct refinement: {name} · base: {parent_id} · budget: {budget} ΔE00.",
-    "translations": {
-     "es": "Refinamiento directo: {name} · base: {parent_id} · presupuesto: {budget} ΔE00."
+     "es": "Simulando el ajuste..."
     }
    },
    {
@@ -16602,9 +15554,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Run refinement to view results.",
+    "label_en": "Simulate an adjustment to see its errors.",
     "translations": {
-     "es": "Ejecuta el refinamiento para ver resultados."
+     "es": "Simule un ajuste para ver sus errores."
     }
    },
    {
@@ -16612,49 +15564,19 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "⚠ {name} registered, but does NOT meet the proposed optimization on this data/model: {issues}",
+    "label_en": "⚠ It does not meet the objective: {issues} It can still be applied.",
     "translations": {
-     "es": "⚠ {name} registrado, pero NO cumple la optimización propuesta sobre estos datos/modelo: {issues}"
+     "es": "⚠ No cumple el objetivo: {issues} Aun así se puede aplicar."
     }
    },
    {
-    "ui_id": "refinement.status_pareto_none_compliant",
+    "ui_id": "refinement.status_ready",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "⚠ No candidate satisfies the proposed optimization on these models/data (check 'Preserve white point' or the budget). Select a row for details.",
+    "label_en": "Simulation ready to apply.",
     "translations": {
-     "es": "⚠ Ningún candidato cumple la optimización propuesta con estos modelos/datos (revisa 'Preservar punto blanco' o el presupuesto). Selecciona una fila para ver los detalles."
-    }
-   },
-   {
-    "ui_id": "refinement.status_pareto_select_candidate",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Select a candidate to view its plots and decide whether to register it.",
-    "translations": {
-     "es": "Selecciona un candidato para ver sus gráficos y decidir si registrarlo."
-    }
-   },
-   {
-    "ui_id": "refinement.status_priorities_summary",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Focus: {focus} · mode: {mode} · palette: {palette} · external errors: {feedback}.\n{note}",
-    "translations": {
-     "es": "Enfoque: {focus} · modo: {mode} · paleta: {palette} · errores externos: {feedback}.\n{note}"
-    }
-   },
-   {
-    "ui_id": "refinement.status_result_loaded",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Result: {cid}{alg_suffix}. Largest per-patch absolute change: {largest:.5f} ΔE00. To inspect small changes, open '8.3.3 ΔE00 Change'.",
-    "translations": {
-     "es": "Resultado: {cid}{alg_suffix}. Mayor cambio absoluto por parche: {largest:.5f} ΔE00. Para inspeccionar cambios sutiles, abre '8.3.3 Cambio ΔE00'."
+     "es": "Simulación lista para aplicar."
     }
    },
    {
@@ -16662,9 +15584,29 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Parameters changed: the chart displays the previous result. Click 'Refine and register' to recompute.",
+    "label_en": "Inputs changed: these values belong to the previous simulation. Simulate again.",
     "translations": {
-     "es": "Parámetros modificados: el gráfico muestra el resultado anterior. Pulsa 'Refinar y registrar' para recalcular."
+     "es": "Las entradas han cambiado: estos valores son de la simulación anterior. Vuelva a simular."
+    }
+   },
+   {
+    "ui_id": "refinement.status_validation_worse",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "status_message",
+    "label_en": "⚠ On the validation set the worst patch or the mean gets worse. It can still be applied.",
+    "translations": {
+     "es": "⚠ En validación empeora el peor parche o la media. Aun así se puede aplicar."
+    }
+   },
+   {
+    "ui_id": "refinement.status_white_released",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "status_message",
+    "label_en": "No valid result with the exact white point: simulated with a free white point.",
+    "translations": {
+     "es": "No había un resultado válido con el punto blanco exacto: simulado con el blanco libre."
     }
    },
    {
@@ -16672,69 +15614,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "8.1 Refinement Strategy and Constraints",
+    "label_en": "8.1 Adjustment",
     "translations": {
-     "es": "8.1 Estrategia y Restricciones de Refinamiento"
-    }
-   },
-   {
-    "ui_id": "refinement.summary.err_no_valid_pairs",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Fit chart: no valid patch pairs to compare.",
-    "translations": {
-     "es": "Carta ajuste: no hay pares de parches válidos para comparar."
-    }
-   },
-   {
-    "ui_id": "refinement.summary.msg_better",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "{count}/{total} improved ({pct:.1f}%)",
-    "translations": {
-     "es": "{count}/{total} mejoraron ({pct:.1f}%)"
-    }
-   },
-   {
-    "ui_id": "refinement.summary.msg_excluded",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "{count} without valid data",
-    "translations": {
-     "es": "{count} sin datos válidos"
-    }
-   },
-   {
-    "ui_id": "refinement.summary.msg_full",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Fit chart: {parts}{suffix}\nMean ΔE00 change: {mean_diff:+.4f} · max worsening: {max_worse:.4f}. Numerically unchanged: |Δ| ≤ 0.000001; not a perceptual threshold.",
-    "translations": {
-     "es": "Carta ajuste: {parts}{suffix}\nCambio ΔE00 medio: {mean_diff:+.4f} · máx empeoramiento: {max_worse:.4f}. Sin cambio numérico: |Δ| ≤ 0.000001; no es un umbral perceptual."
-    }
-   },
-   {
-    "ui_id": "refinement.summary.msg_unchanged",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "{count}/{total} numerically unchanged ({pct:.1f}%)",
-    "translations": {
-     "es": "{count}/{total} sin cambio numérico ({pct:.1f}%)"
-    }
-   },
-   {
-    "ui_id": "refinement.summary.msg_worse",
-    "context": "RefinementPatchSummary",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "{count}/{total} degraded ({pct:.1f}%)",
-    "translations": {
-     "es": "{count}/{total} empeoraron ({pct:.1f}%)"
+     "es": "8.1 Ajuste"
     }
    },
    {
@@ -16742,29 +15624,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tab",
-    "label_en": "8.3.1 Base vs Ref ΔE00 Plot (Result 8.1)",
+    "label_en": "Chart",
     "translations": {
-     "es": "8.3.1 Gráfico Base vs Ref ΔE00 (Resultado 8.1)"
-    }
-   },
-   {
-    "ui_id": "refinement.tab_delta_chart",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tab",
-    "label_en": "8.3.3 ΔE00 Change",
-    "translations": {
-     "es": "8.3.3 Cambio ΔE00"
-    }
-   },
-   {
-    "ui_id": "refinement.tab_pareto_candidates",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tab",
-    "label_en": "8.3.4 Pareto Candidates",
-    "translations": {
-     "es": "8.3.4 Candidatos Pareto"
+     "es": "Gráfico"
     }
    },
    {
@@ -16772,79 +15634,99 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tab",
-    "label_en": "8.3.2 Data Table (Result 8.1)",
+    "label_en": "Patch data",
     "translations": {
-     "es": "8.3.2 Tabla de Datos (Resultado 8.1)"
+     "es": "Datos por parche"
     }
    },
    {
-    "ui_id": "refinement.tail_param_lbl",
+    "ui_id": "refinement.used_equal",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Excess weight / Lp exponent:",
+    "label_en": "all patches alike",
     "translations": {
-     "es": "Peso de exceso / exponente Lp:"
+     "es": "todos los parches por igual"
     }
    },
    {
-    "ui_id": "refinement.tail_param_lbl.excess",
+    "ui_id": "refinement.used_errors",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Excess weight:",
+    "label_en": "errors from {name}",
     "translations": {
-     "es": "Peso de exceso:"
+     "es": "errores de {name}"
     }
    },
    {
-    "ui_id": "refinement.tail_param_lbl.lp",
+    "ui_id": "refinement.used_line",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Lp exponent:",
+    "label_en": "Priority: {priority} · weighting: {weighting}",
     "translations": {
-     "es": "Exponente Lp:"
+     "es": "Prioridad: {priority} · peso: {weighting}"
     }
    },
    {
-    "ui_id": "refinement.tail_param_lbl.na",
+    "ui_id": "refinement.used_palette",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Weight / exponent (N/A):",
+    "label_en": "palette {name}",
     "translations": {
-     "es": "Peso / exponente (N/D):"
+     "es": "paleta {name}"
     }
    },
    {
-    "ui_id": "refinement.tail_param_spin.tooltip",
+    "ui_id": "refinement.weighting.equal",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "This control only modifies the excess weight or Lp exponent, depending on the objective.",
+    "kind": "label",
+    "label_en": "All patches alike",
     "translations": {
-     "es": "Este control solo modifica el peso de exceso o el exponente Lp, según el objetivo."
+     "es": "Todos los parches por igual"
     }
    },
    {
-    "ui_id": "refinement.use_palette_chk",
+    "ui_id": "refinement.weighting.errors",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "checkbox",
-    "label_en": "Use active palette in optimization",
+    "kind": "label",
+    "label_en": "The patches that fail when rendered",
     "translations": {
-     "es": "Usar paleta activa en optimización"
+     "es": "Los parches que fallan al revelar"
     }
    },
    {
-    "ui_id": "refinement.use_palette_chk.tooltip",
+    "ui_id": "refinement.weighting.palette",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "tooltip",
-    "label_en": "Enables or disables the loaded palette without discarding it.",
+    "kind": "label",
+    "label_en": "The colours of a palette",
     "translations": {
-     "es": "Activa o desactiva la paleta cargada sin descartarla."
+     "es": "Los colores de una paleta"
+    }
+   },
+   {
+    "ui_id": "refinement.weighting_lbl",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Give more weight to:",
+    "translations": {
+     "es": "Dar más peso a:"
+    }
+   },
+   {
+    "ui_id": "refinement.weighting_unused",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "With this priority every patch counts the same.",
+    "translations": {
+     "es": "Con esta prioridad todos los parches cuentan por igual."
     }
    },
    {
