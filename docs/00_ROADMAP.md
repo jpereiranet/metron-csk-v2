@@ -284,9 +284,9 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 
 - [x] Puntos de decisión evaluables y `csk_deliberate`
 - [x] Contexto en las preguntas, decisiones sobre la llamada a ejecutar y explicaciones consultables (ADR 0010)
-- [ ] Desplegar ADR 0010 y publicar la release con `DIA-900002` y las versiones nuevas de `DIA-000003` y `DIA-900001`
-- [ ] Publicar la release con los diez puntos de decisión nuevos de `camera_calibration` (`DIA-900003` a `DIA-900012`) y `DIA-900002` 1.1.0
-- [ ] Publicar la release con `DIA-900013` a `DIA-900032` y `DIA-000003` 1.3.0 (con la aplicación actualizada antes)
+- [x] Desplegar ADR 0010 y publicar la release con `DIA-900002` y las versiones nuevas de `DIA-000003` y `DIA-900001` (en `staging` desde `2026.12.19-dev.2`)
+- [x] Publicar la release con los diez puntos de decisión nuevos de `camera_calibration` (`DIA-900003` a `DIA-900012`) y `DIA-900002` 1.1.0 (en `staging` desde `2026.12.19-dev.2`)
+- [x] Publicar la release con `DIA-900013` a `DIA-900032` y `DIA-000003` 1.3.0 (con la aplicación actualizada antes) (en `staging` desde `2026.12.19-dev.2`)
 - [x] Validar los puntos de decisión contra el contrato de la aplicación al publicar (ADR 0011, fase 1)
 - [ ] Detección de deriva: huellas por elemento, `depends_on` en cada punto e informe de cambios (ADR 0011, fase 2)
 - [x] Punto de control genérico en camera-calibrations
@@ -305,5 +305,5 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [x] ADR 0019, fase 1: compilador de `GOL`/`MTH`/`RUL`/`CAP` a dominio y campos nuevos del esquema
 - [x] ADR 0019, fase 2: G0 publicado en la release local y servido desde ella
 - [x] ADR 0019, fase 3: recorridos en K5, escritos en PostgreSQL y leídos por la consulta de la minería
-- [x] ADR 0019, fase 4: publicado en el servidor; evaluación en `benchmarks/goal_suite.py`. Pendiente retirar `csk_plan` y `next_actions`
+- [x] ADR 0019, fase 4: publicado en el servidor; evaluación en `benchmarks/goal_suite.py`; camera-calibrations ya no ofrece el ciclo de plan antiguo (el servidor lo conserva para las otras aplicaciones)
 - [ ] Comprobación con conjunto independiente (opcional e informativa desde 2026-12-19) y diagnóstico cuando no se alcanza el criterio

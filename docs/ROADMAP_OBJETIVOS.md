@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-12-18. **Estado:** propuesta. Complementa a [00_ROADMAP.md](00_ROADMAP.md), no lo sustituye.
 
+**A 2026-12-20:** G0 está publicado en `staging` y se ha ejecutado desde un agente.
+
 Evidencias en [ANALISIS_AGENTE_Y_ECOSISTEMA_2026-12-18.md](ANALISIS_AGENTE_Y_ECOSISTEMA_2026-12-18.md); propósitos en [MAPA_OBJETIVOS.md](MAPA_OBJETIVOS.md).
 
 **Meta:** «hazme un perfil» o «cuida estos colores», sin dictar un protocolo, termina en un perfil con sus errores, la base de cada cifra y el compromiso elegido.

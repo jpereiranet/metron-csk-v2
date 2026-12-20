@@ -17,6 +17,7 @@ import psycopg
 import pytest
 from psycopg import sql
 
+from benchmarks.goal_suite import load_bundle, run_goal_suite
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.engine import InMemoryBundleBackend, MetronEngine, PostgresBackend
 from metron_csk.engine.store_backend import KnowledgeBackend
@@ -46,9 +47,10 @@ def _with_db(dsn: str, dbname: str) -> str:
 @pytest.fixture(scope="module")
 def pg_dsn() -> Iterator[str]:
     dotenv.load_dotenv(".env")
-    base = os.environ.get("DATABASE_URL")
+    # The testing server first: these tests create and drop databases.
+    base = os.environ.get("DATABASE_URL_TESTING") or os.environ.get("DATABASE_URL")
     if not base:
-        pytest.skip("DATABASE_URL is not configured")
+        pytest.skip("Neither DATABASE_URL_TESTING nor DATABASE_URL is configured")
     admin = _with_db(base, "postgres")
     try:
         with psycopg.connect(admin, autocommit=True, connect_timeout=5) as conn:
@@ -311,3 +313,22 @@ def test_postgres_agent_report_is_written_as_experience(pg_dsn: str) -> None:
             "SELECT step_id, attempt, acceptance_result FROM csk_runtime.step_runs WHERE plan_id = %s",
             (plan["plan_id"],),
         ).fetchall() == [(first["step_id"], 1, "passed")]
+
+
+def test_the_goal_g0_behaves_the_same_from_postgresql(pg_dsn: str) -> None:
+    """The whole goal suite against a published release, with the executions read back from SQL."""
+    bundle = load_bundle()
+    bundle["release_id"] = f"{bundle['release_id']}-g0"
+    bundle["channel"] = "staging"  # as studio publishes it: G0 has no Spanish text yet
+    with psycopg.connect(pg_dsn, autocommit=True) as conn:
+        publish_release(conn, bundle)
+
+    def recorded() -> list[str]:
+        with psycopg.connect(pg_dsn, autocommit=True) as conn:
+            return [str(r[0]) for r in conn.execute("SELECT final_status FROM csk_runtime.outcomes")]
+
+    backend = PostgresBackend(pg_dsn, VOCAB_PATH, channel="staging")
+    summary = run_goal_suite(target=(backend, recorded), channel="staging")
+    assert {r.name: r.problems for r in summary.results if r.problems} == {}
+    assert summary.false_export_count == 0
+

@@ -1,0 +1,869 @@
+# Rules of camera_calibration. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: RUL-000001
+  kind: rule
+  slug: white_patch_saturation_guard
+  version: 1.0.1
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: White-patch saturation guard
+  summary: Excludes white_preserving_ccm when brightest reference patch exhibits channel clipping.
+  body:
+    scope: safety
+    predicate:
+      op: eq
+      var: saturated
+      value: false
+    on_true: allow_white_preserving_ccm
+    on_false: exclude_white_preserving_ccm_and_warn
+    on_unknown: block
+    severity: warn
+    message_key: rule.white_patch_saturation_guard
+    message_template: White-preserving CCM is excluded because patch saturation was detected (saturated={saturated}).
+    std_entity: null
+    grounds:
+    - CLM-000001
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000002
+  kind: rule
+  slug: gram_ill_conditioning_ridge
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: bounded
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Gram matrix ill-conditioning Ridge guard
+  summary: Enforces Ridge regularization when Gram matrix condition number exceeds 1000.
+  body:
+    scope: applicability
+    predicate:
+      op: gt
+      var: gram_condition_number
+      value: 1000.0
+    on_true: enforce_ridge_regularization_0_01
+    on_false: allow_unregularized_ols
+    on_unknown: warn
+    severity: warn
+    message_key: rule.gram_ill_conditioning_ridge
+    message_template: Gram matrix is ill-conditioned (cond={gram_condition_number}); enforce Ridge regularization
+      (lambda >= 0.01).
+    std_entity: null
+    grounds:
+    - CLM-000002
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000003
+  kind: rule
+  slug: overfitting_cv_train_divergence
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Cross-validation vs training ΔE00 divergence guard
+  summary: Detects polynomial overfitting when grouped-CV ΔE00 exceeds 1.5 while training ΔE00 is below 1.0.
+  body:
+    scope: acceptance
+    predicate:
+      op: and
+      args:
+      - op: gt
+        var: cv_delta_e00_mean
+        value: 1.5
+      - op: lt
+        var: train_delta_e00_mean
+        value: 1.0
+    on_true: emit_overfitting_warning_and_reject_strict
+    on_false: accept_generalization_gap
+    on_unknown: ask
+    severity: warn
+    message_key: rule.overfitting_cv_train_divergence
+    message_template: Grouped-CV mean ΔE00 ({cv_delta_e00_mean}) diverges from training mean ΔE00 ({train_delta_e00_mean});
+      inspect overfitting.
+    std_entity: null
+    grounds:
+    - CLM-000003
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000004
+  kind: rule
+  slug: exposure_homogeneity_gate
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Exposure homogeneity gate
+  summary: Requires exposure-scaling homogeneity within 1e-6 relative error for DCP and heritage compliance.
+  body:
+    scope: compliance
+    predicate:
+      op: lt
+      var: exposure_homogeneity_max_rel_err
+      value: 1.0e-06
+    on_true: homogeneity_verified_for_dcp_and_heritage
+    on_false: block_dcp_and_heritage_non_homogeneous
+    on_unknown: block
+    severity: block
+    message_key: rule.exposure_homogeneity_gate
+    message_template: Exposure homogeneity relative error ({exposure_homogeneity_max_rel_err}) must be below 1e-6
+      for DCP and heritage compliance.
+    std_entity: STD-000001
+    grounds:
+    - CLM-000004
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000005
+  kind: rule
+  slug: kish_neff_weight_collapse_floor
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Kish effective sample size floor
+  summary: Blocks weighted regression when Kish N_eff drops below 6.0.
+  body:
+    scope: safety
+    predicate:
+      op: ge
+      var: kish_effective_sample_size
+      value: 6.0
+    on_true: effective_sample_size_sufficient
+    on_false: block_weight_collapse
+    on_unknown: block
+    severity: block
+    message_key: rule.kish_neff_weight_collapse_floor
+    message_template: Kish effective sample size ({kish_effective_sample_size}) must be at least 6.0 to prevent
+      weight collapse.
+    std_entity: null
+    grounds:
+    - CLM-000005
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000006
+  kind: rule
+  slug: hexahedral_jacobian_folding_check
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: 3D LUT Jacobian folding check
+  summary: Flags non-invertible 3D LUTs when minimum Jacobian determinant is <= 0.
+  body:
+    scope: safety
+    predicate:
+      op: gt
+      var: jacobian_min_det
+      value: 0.0
+    on_true: lut_orientation_preserving
+    on_false: flag_non_invertible_lut
+    on_unknown: block
+    severity: error
+    message_key: rule.hexahedral_jacobian_folding_check
+    message_template: 3D LUT minimum Jacobian determinant ({jacobian_min_det}) must be strictly positive to avoid
+      topological folding.
+    std_entity: null
+    grounds:
+    - CLM-000006
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000007
+  kind: rule
+  slug: cgats_metadata_completeness_check
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: CGATS metadata completeness check
+  summary: Blocks silent colorimetric inference when illuminant, observer, or XYZ scale is undeclared.
+  body:
+    scope: compliance
+    predicate:
+      op: and
+      args:
+      - op: eq
+        var: illuminant_declared
+        value: true
+      - op: eq
+        var: observer_declared
+        value: true
+      - op: eq
+        var: xyz_scale_declared
+        value: true
+    on_true: cgats_metadata_complete
+    on_false: block_silent_inference
+    on_unknown: block
+    severity: block
+    message_key: rule.cgats_metadata_completeness_check
+    message_template: CGATS reference must explicitly declare illuminant ({illuminant_declared}), observer ({observer_declared}),
+      and XYZ scale ({xyz_scale_declared}).
+    std_entity: STD-000001
+    grounds:
+    - CLM-000007
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000008
+  kind: rule
+  slug: multicapture_dolp_physical_bounds
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Multicapture DoLP physical upper bound
+  summary: Abstains polarimetric inversion when measured DoLP exceeds 1.0.
+  body:
+    scope: safety
+    predicate:
+      op: le
+      var: dolp_max
+      value: 1.0
+    on_true: dolp_within_physical_bounds
+    on_false: abstain_polarimetric_inversion
+    on_unknown: ask
+    severity: block
+    message_key: rule.multicapture_dolp_physical_bounds
+    message_template: Maximum degree of linear polarization (dolp_max={dolp_max}) must not exceed 1.0.
+    std_entity: null
+    grounds:
+    - CLM-000008
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000009
+  kind: rule
+  slug: iso_19264_1_level_a_color_p95
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: ISO 19264-1:2021 Level A color accuracy (ΔE00 P95)
+  summary: Requires ΔE00 P95 <= 2.0 with declared illuminant and observer.
+  body:
+    scope: compliance
+    predicate:
+      op: and
+      args:
+      - op: le
+        var: delta_e00_p95
+        value: 2.0
+      - op: eq
+        var: illuminant_declared
+        value: true
+      - op: eq
+        var: observer_declared
+        value: true
+    on_true: iso_level_a_color_pass
+    on_false: iso_level_a_color_fail
+    on_unknown: block
+    severity: block
+    message_key: rule.iso_19264_1_level_a_color_p95
+    message_template: ISO 19264-1:2021 Level A requires ΔE00 P95 <= 2.0 (measured={delta_e00_p95}).
+    std_entity: STD-000001
+    grounds:
+    - CLM-000009
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000010
+  kind: rule
+  slug: iso_19264_1_level_a_uniformity
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: ISO 19264-1:2021 Level A spatial uniformity (ΔL*)
+  summary: Requires spatial lightness non-uniformity ΔL* <= 3.0.
+  body:
+    scope: compliance
+    predicate:
+      op: le
+      var: uniformity_delta_l_max
+      value: 3.0
+    on_true: iso_level_a_uniformity_pass
+    on_false: iso_level_a_uniformity_fail
+    on_unknown: block
+    severity: block
+    message_key: rule.iso_19264_1_level_a_uniformity
+    message_template: ISO 19264-1:2021 Level A requires spatial uniformity ΔL* <= 3.0 (measured={uniformity_delta_l_max}).
+    std_entity: STD-000001
+    grounds:
+    - CLM-000009
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000011
+  kind: rule
+  slug: fadgi_2023_4star_color_p95
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: FADGI 2023 4-Star color accuracy (ΔE00 P95)
+  summary: Requires ΔE00 P95 <= 3.0 with declared illuminant and observer.
+  body:
+    scope: compliance
+    predicate:
+      op: and
+      args:
+      - op: le
+        var: delta_e00_p95
+        value: 3.0
+      - op: eq
+        var: illuminant_declared
+        value: true
+      - op: eq
+        var: observer_declared
+        value: true
+    on_true: fadgi_4star_color_pass
+    on_false: fadgi_4star_color_fail
+    on_unknown: block
+    severity: block
+    message_key: rule.fadgi_2023_4star_color_p95
+    message_template: FADGI 2023 4-Star requires ΔE00 P95 <= 3.0 (measured={delta_e00_p95}).
+    std_entity: STD-000002
+    grounds:
+    - CLM-000009
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-000012
+  kind: rule
+  slug: metamorfoze_2012_strict_cie76
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - heritage_compliance_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Metamorfoze 2012 Strict CIE76 color accuracy
+  summary: Requires CIE76 ΔE*ab max <= 4.0 under declared illuminant and observer.
+  body:
+    scope: compliance
+    predicate:
+      op: and
+      args:
+      - op: le
+        var: delta_e76_max
+        value: 4.0
+      - op: eq
+        var: illuminant_declared
+        value: true
+      - op: eq
+        var: observer_declared
+        value: true
+    on_true: metamorfoze_strict_pass
+    on_false: metamorfoze_strict_fail
+    on_unknown: block
+    severity: block
+    message_key: rule.metamorfoze_2012_strict_cie76
+    message_template: Metamorfoze 2012 Strict requires max ΔE76 <= 4.0 (measured={delta_e76_max}).
+    std_entity: STD-000003
+    grounds:
+    - CLM-000010
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: RUL-000001
+  version: 1.0.1
+  field: label
+  lang: es
+  text: Guarda de saturación en parche blanco
+  translated_from_sha: 6d588bbc2bb2dac6175d51dc327060844e04ddba489c7a07e0fd3a8668247993
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000001
+  version: 1.0.1
+  field: summary
+  lang: es
+  text: Excluye white_preserving_ccm cuando el parche más brillante presenta recorte de canal.
+  translated_from_sha: 6c7a34a406c77f9e06578e507d39ab290a170e51ea9cb5a9d8d6e2d3aa94c95c
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000001
+  version: 1.0.1
+  field: message_template
+  lang: es
+  text: Se excluye white_preserving_ccm porque se detectó saturación en parches (saturated={saturated}).
+  translated_from_sha: ce33146d893a87acbc86bcf1ef654988b40b13f1d5366c2cb277a14794214c6d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Guarda Ridge por mal condicionamiento de Gram
+  translated_from_sha: 68982e0731262f98ec1c9d6d69f7e42bf589eedae826f83a08c092488c10c633
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Aplica regularización Ridge cuando el número de condición de Gram supera 1000.
+  translated_from_sha: ccaf957a0cf2fe13a8b7232afdb9f144965447e90abe5967593e202ee3a06a8b
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000002
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: La matriz de Gram está mal condicionada (cond={gram_condition_number}); aplicar regularización Ridge (lambda
+    >= 0.01).
+  translated_from_sha: f5b59eb500834081174697c88d8e8ec20f0278cca314ea1c9847a35dde249620
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000003
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Guarda de divergencia entre ΔE00 de validación cruzada y entrenamiento
+  translated_from_sha: 67a930bcb6ef9ba6c7ac0d9ef844ab42eefc43ef939c2576bebd1351fa9720bb
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000003
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Detecta sobreajuste polinómico cuando el ΔE00 de validación cruzada supera 1.5 con entrenamiento menor
+    de 1.0.
+  translated_from_sha: 5acc30a3b730a210078c5c31edbe1b4b8e6307dd59759ba0c8337ac01003aad4
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000003
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El ΔE00 medio en validación cruzada ({cv_delta_e00_mean}) diverge del de entrenamiento ({train_delta_e00_mean});
+    revisar sobreajuste.
+  translated_from_sha: ac0345c473afacd8a835bc2f45490a1f178ac6d2ed1681f19000f0d8c5d059c4
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000004
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Compuerta de homogeneidad de exposición
+  translated_from_sha: 101e5aa5da3292ed21187fbe5c2f6c50c7e00704e5e427df0780600aef8f1fd9
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000004
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige homogeneidad de escala de exposición por debajo de 1e-6 para DCP y conformidad patrimonial.
+  translated_from_sha: d9d2fecd9fa8e15acacdae4c72f8305e94f769002f23b3d8a21a46c728629f2d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000004
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El error relativo de homogeneidad de exposición ({exposure_homogeneity_max_rel_err}) debe ser inferior
+    a 1e-6 para DCP y conformidad patrimonial.
+  translated_from_sha: 7ba602ecbfbf2eb69e55201d8a534686aaca38fd3e59c7241f55ca807143a604
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000005
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Suelo de tamaño muestral efectivo de Kish
+  translated_from_sha: e4f402ae0efa2a1c29b134e7f3226081710a81a591c46e66eceaae06fb906cd2
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000005
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Bloquea la regresión ponderada cuando el tamaño efectivo de Kish cae por debajo de 6.0.
+  translated_from_sha: b9452f669f85b6eb6fd2d7a2cbebf8d5f7dab88a52ad031e90c81d34f4f9036d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000005
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El tamaño muestral efectivo de Kish ({kish_effective_sample_size}) debe ser al menos 6.0 para evitar colapso
+    de pesos.
+  translated_from_sha: 1337d17b314e8709432243753f242ecfcc3446f7e22308cd6db8d982017768d6
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000006
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Comprobación de plegamiento jacobiano en LUT 3D
+  translated_from_sha: dc8a50938a6791fc7baf93547e12cd37c2b2d3f9565c211c5812ed6d283353cc
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000006
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Marca LUT 3D no invertibles cuando el determinante jacobiano mínimo es <= 0.
+  translated_from_sha: 21b2f0c71edfcd068fd4c78e89035efeeb6d58094ff27a296f3cfae6957fc476
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000006
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El determinante jacobiano mínimo de la LUT 3D ({jacobian_min_det}) debe ser estrictamente positivo para
+    evitar plegamiento topológico.
+  translated_from_sha: 0ff91db2bace552e9185383458c98778b3f517256e0764bc1da0687c4285d721
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000007
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Comprobación de completitud de metadatos CGATS
+  translated_from_sha: 390189ef134ab3890344a3ed0340cf4adbc2f4401ac374fe98dcaeb2217f266a
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000007
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Bloquea la inferencia colorimétrica silenciosa si faltan iluminante, observador o escala XYZ.
+  translated_from_sha: 27d833d20b4f7dab1a77fee7a2275cf11d86fc8631841f716fda2662d3a0bc2c
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000007
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: La referencia CGATS debe declarar explícitamente iluminante ({illuminant_declared}), observador ({observer_declared})
+    y escala XYZ ({xyz_scale_declared}).
+  translated_from_sha: 33bca96a93a3d08878ce8ce827d0103bc92b1cb25da2c8e340b5844d90f184aa
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000008
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Límite físico superior de DoLP en multicaptura
+  translated_from_sha: 37b32876d2741a9549cc29cb343be082c34952af1aad5bc8329a77332ebc2d63
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000008
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Abstiene la inversión polarimétrica cuando el DoLP medido supera 1.0.
+  translated_from_sha: b9f85a284059f72e0b641dba29632ab93e991145e5dcf8364211e45c9a63628b
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000008
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El grado máximo de polarización lineal (dolp_max={dolp_max}) no debe superar 1.0.
+  translated_from_sha: bd88c2750303283c3e483bdff12f83985d2fa4e91ec6dbbafa9a31a344aaaaef
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000009
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Exactitud de color ISO 19264-1:2021 Nivel A (ΔE00 P95)
+  translated_from_sha: 45a7072540ea2d7d260f980d63b6a9e49b14822debc5bb74b0120dc10eac133e
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000009
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige ΔE00 P95 <= 2.0 con iluminante y observador declarados.
+  translated_from_sha: 54a0fb5fe3610f3e2d2b33db51f84b7ec0fcc48b28eba1d7676043af4b028c36
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000009
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: ISO 19264-1:2021 Nivel A exige ΔE00 P95 <= 2.0 (medido={delta_e00_p95}).
+  translated_from_sha: 6d645affb2b7667511c802a0d3e8c95f934570ff4586310bbff1425c224ced6c
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000010
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Uniformidad espacial ISO 19264-1:2021 Nivel A (ΔL*)
+  translated_from_sha: 3e101d06a6db736ace1c7b4087ac759ab50aa15fb3239d823f19d7395916a80d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000010
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige no uniformidad espacial de claridad ΔL* <= 3.0.
+  translated_from_sha: 72471b00c3cd2b011ec2d91b92435b8906e759a951b5d3cea2cfbd89799dfa90
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000010
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: ISO 19264-1:2021 Nivel A exige uniformidad espacial ΔL* <= 3.0 (medido={uniformity_delta_l_max}).
+  translated_from_sha: 44ed79fd86d5624108884a760d394c96c0ac2ab03ebdf9ccd56a6e0face158f9
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000011
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Exactitud de color FADGI 2023 4 Estrellas (ΔE00 P95)
+  translated_from_sha: 81988eafb5801217ab4ace219fcd7a3e4af722b8ecfa265465ab65a76cdf69ee
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000011
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige ΔE00 P95 <= 3.0 con iluminante y observador declarados.
+  translated_from_sha: 711250aed111dc9a6a780a6388e20d6ff5e91963119b163bf80502c3eebd3fd9
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000011
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: FADGI 2023 4 Estrellas exige ΔE00 P95 <= 3.0 (medido={delta_e00_p95}).
+  translated_from_sha: e9e8e8f07f69933cc9a4c05e20699732f10ff0dfaa876db85c1869d99ac65dd2
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000012
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Exactitud de color CIE76 Metamorfoze 2012 Strict
+  translated_from_sha: 011054ee70160896b36c3f75faddd7bd4abc3211f7d1517f48b7aab275bdb6ad
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000012
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige CIE76 ΔE*ab máximo <= 4.0 con iluminante y observador declarados.
+  translated_from_sha: 7b8e82d856805dfbaad5efe0349d3ce16bf8c28dbf56b981441728d9f7e5ece8
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-000012
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: Metamorfoze 2012 Strict exige ΔE76 máximo <= 4.0 (medido={delta_e76_max}).
+  translated_from_sha: 97a34b32854876537573e39c80f4151400a8065ecb904034b5eda5b3a2562c99
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0

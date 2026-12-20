@@ -222,12 +222,12 @@ def evaluate_items(
     if keyed_verdicts is not None:
         # F2 path: one verdict per item_key replaces the free-form legacy references entirely.
         for rec in records.values():
-            v = keyed_verdicts.get(rec.item_key)
-            if v is None:
+            keyed = keyed_verdicts.get(rec.item_key)
+            if keyed is None:
                 rec.g2 = "unaudited"
-            elif v["verdict"] == "supported":
+            elif keyed["verdict"] == "supported":
                 rec.g2 = "supported"
-            elif v["verdict"] in _AUTO_REJECT:
+            elif keyed["verdict"] in _AUTO_REJECT:
                 rec.g2 = "rejected"
             else:
                 rec.g2 = "discrepancy"

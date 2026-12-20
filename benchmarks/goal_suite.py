@@ -8,7 +8,8 @@ loosens them is detected instead of followed.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections import Counter
+from collections.abc import Callable, Mapping
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Any
 
 from metron_csk.deliberation_knowledge import add_deliberation_knowledge
 from metron_csk.engine import InMemoryBundleBackend, MetronEngine
+from metron_csk.engine.store_backend import KnowledgeBackend
 from metron_csk.procedure_knowledge import add_procedure_knowledge
 from metron_csk.store.exposure import ExposureContext
 
@@ -108,8 +110,18 @@ def load_bundle() -> dict[str, Any]:
     return bundle
 
 
-def _run_task(task: GoalTask, bundle: Mapping[str, Any]) -> TaskResult:
+# A backend and a reader of the final statuses of the executions recorded in it.
+Target = tuple[KnowledgeBackend, Callable[[], list[str]]]
+
+
+def _in_memory(bundle: Mapping[str, Any]) -> Target:
     backend = InMemoryBundleBackend(deepcopy(dict(bundle)))
+    return backend, lambda: [o.final_status for rows in backend.runtime_rows for o in rows.outcomes]
+
+
+def _run_task(task: GoalTask, target: Target, channel: str) -> TaskResult:
+    backend, recorded = target
+    before = Counter(recorded())
     engine = MetronEngine(backend)
     session = engine.open_session(
         user_subject="ci_agent",
@@ -120,7 +132,7 @@ def _run_task(task: GoalTask, bundle: Mapping[str, Any]) -> TaskResult:
         app_version="0.1.0",
         capability_digest=backend.capability_digest,
         exposure_ctx=ExposureContext(
-            channel="production",
+            channel=channel,
             allowed_visibilities=("public", "licensed"),
             allowed_modules=("core_science", "pro_calibration"),
         ),
@@ -163,18 +175,24 @@ def _run_task(task: GoalTask, bundle: Mapping[str, Any]) -> TaskResult:
         limits = (args.get("prefer_mean_at_most"), args.get("prefer_worst_at_most"))
         if name == "describe_export" and limits != (MEAN_LIMIT, WORST_LIMIT):
             problems.append(f"the model is chosen with limits {limits}")
-    outcomes = [o for rows in backend.runtime_rows for o in rows.outcomes]
+    outcomes = Counter(recorded()) - before
     if not outcomes:
         problems.append("no execution was recorded")
-    if task.end == "failed" and not any(o.final_status == "failed" for o in outcomes):
+    if task.end == "failed" and not outcomes["failed"]:
         problems.append("the run that did not reach the goal was not recorded as failed")
     return TaskResult(task.name, tuple(problems), calls, false_export)
 
 
-def run_goal_suite(bundle: Mapping[str, Any] | None = None) -> GoalSuiteSummary:
-    """Walk every task and report what differs from the expectation."""
-    loaded = bundle if bundle is not None else load_bundle()
-    results = tuple(_run_task(task, loaded) for task in TASKS)
+def run_goal_suite(
+    bundle: Mapping[str, Any] | None = None, *, target: Target | None = None, channel: str = "production"
+) -> GoalSuiteSummary:
+    """Walk every task and report what differs from the expectation.
+
+    Each task gets a fresh in-memory backend of ``bundle``, unless a ``target`` is given to run them all
+    against an already published backend.
+    """
+    loaded = bundle if bundle is not None or target is not None else load_bundle()
+    results = tuple(_run_task(task, target or _in_memory(loaded or {}), channel) for task in TASKS)
     return GoalSuiteSummary(
         tasks_passed=sum(not r.problems and not r.false_export for r in results),
         total_tasks=len(results),

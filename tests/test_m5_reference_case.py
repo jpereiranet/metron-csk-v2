@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from metron_csk.knowledge_m5 import build_m5_reference_bundle, simulate_method_entity
+from metron_csk.catalog_knowledge import build_reference_bundle
 from metron_csk.logic import (
     ComplianceVerdict,
     OnUnknownPolicy,
@@ -15,18 +15,19 @@ from metron_csk.logic import (
     Severity,
     evaluate_compliance,
 )
+from metron_csk.logic.method_simulation import simulate_method_entity
 from metron_csk.store.validator import validate_release_bundle
 from scripts.import_v1_seed_rules import DEFAULT_V1_ROOT, import_v1_seeds
 
 
 def test_m5_reference_bundle_validates_cleanly() -> None:
-    bundle, manifest, _vocab = build_m5_reference_bundle()
+    bundle, manifest, _vocab = build_reference_bundle()
     issues = validate_release_bundle(bundle, manifest=manifest)
     assert issues == []
 
 
 def test_m5_methods_simulate_from_initial_state() -> None:
-    bundle, _manifest, vocab = build_m5_reference_bundle()
+    bundle, _manifest, vocab = build_reference_bundle()
     methods = {e["entity_id"]: e for e in bundle["entities"] if e["kind"] == "method"}
     assert set(methods) == {"MTH-000001", "MTH-000002"}
 
@@ -42,7 +43,7 @@ def test_m5_methods_simulate_from_initial_state() -> None:
 
 
 def test_m5_compliance_rules_fail_closed_and_evaluate() -> None:
-    bundle, _manifest, _vocab = build_m5_reference_bundle()
+    bundle, _manifest, _vocab = build_reference_bundle()
     rules_by_id = {e["entity_id"]: e for e in bundle["entities"] if e["kind"] == "rule"}
 
     iso_specs = []

@@ -1,0 +1,75 @@
+# Rules of scientific_raw. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: RUL-200001
+  kind: rule
+  slug: scientific_raw_recipe_audit_gate
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - scientific_raw
+  product_modules:
+  - core_science
+  domains:
+  - radiometry
+  - colorimetry
+  label: Scientific RAW develop recipe audit gate
+  summary: Requires develop recipe and capture condition audits before linear export.
+  body:
+    scope: safety
+    predicate:
+      op: and
+      args:
+      - op: eq
+        var: raw.capture_conditions_audited
+        value: true
+      - op: eq
+        var: raw.develop_recipe_audited
+        value: true
+    on_true: allow_linear_scientific_export
+    on_false: block_unaudited_export
+    on_unknown: block
+    severity: block
+    message_key: raw.rule.audit_gate
+    message_template: Capture conditions and develop recipe must be audited before export.
+    std_entity: null
+    grounds:
+    - CLM-200001
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: RUL-200001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Compuerta de auditoría de receta en Scientific RAW
+  translated_from_sha: a26143b3ea40f2b24fd8ff887983b8407e5deca72deeaa9d4dc6811bd6feefc3
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-200001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Exige auditar condiciones de captura y receta de revelado antes de exportar.
+  translated_from_sha: 441c7c4acc94b34b961a6a5e4015729cbb44a952bc35ffc5460cf0159c047043
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-200001
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: Las condiciones de captura y la receta deben auditarse antes de exportar.
+  translated_from_sha: acbc0e7d5f516d172416e7a6376b68f68fa1f87eb52f34bdb88be73c687aaf70
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0

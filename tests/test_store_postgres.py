@@ -46,9 +46,10 @@ def pg_conn() -> Iterator[psycopg.Connection[object]]:
             reset_database_schemas(conn)
         return
 
-    base_url = os.environ.get("DATABASE_URL")
+    # The testing server first: these tests create and drop databases.
+    base_url = os.environ.get("DATABASE_URL_TESTING") or os.environ.get("DATABASE_URL")
     if not base_url:
-        pytest.skip("Neither TEST_DATABASE_URL nor DATABASE_URL is configured")
+        pytest.skip("No testing or main database URL is configured")
 
     admin_url = _replace_dbname(base_url, "postgres")
     try:

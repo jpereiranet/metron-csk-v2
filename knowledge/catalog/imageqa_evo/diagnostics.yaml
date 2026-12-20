@@ -1,0 +1,219 @@
+# Diagnostics of imageqa_evo. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: DIA-100001
+  kind: diagnostic
+  slug: imageqa_slanted_edge_mtf_degradation
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - spatial_image_quality
+  - colorimetry
+  label: Slanted-edge MTF degradation
+  summary: Compare MTF50/MTF10 across RGB channels and check Nyquist aliasing.
+  body:
+    symptoms:
+    - Reduced MTF50 or MTF10 across slanted edge
+    causes:
+    - optical_defocus
+    - diffraction_limit
+    - demosaicing_aliasing
+    discriminating_checks:
+    - Compare RGB channel MTF50/MTF10 and check Nyquist ratio
+    remedies:
+    - Refocus optics or verify aperture diffraction limit
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-100002
+  kind: diagnostic
+  slug: imageqa_spatial_shading_vignetting
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - spatial_image_quality
+  - colorimetry
+  label: Spatial shading and vignetting
+  summary: Evaluate radial luminance falloff and corner-to-center ΔE00 cast.
+  body:
+    symptoms:
+    - Corner falloff or center-to-corner ΔE00 color cast
+    causes:
+    - lens_vignetting
+    - illumination_non_uniformity
+    - sensor_crosstalk
+    discriminating_checks:
+    - Inspect ISO 17957 11x11 and ISO 19264-1 35x35 uniformity maps
+    remedies:
+    - Re-align copy-stand lighting or apply flat-field correction
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-100003
+  kind: diagnostic
+  slug: imageqa_banding_and_hot_pixels
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - spatial_image_quality
+  - colorimetry
+  label: Row/column banding and outlier pixels
+  summary: Inspect 1D row/column FFT spectrum alongside isolated outlier pixel masks.
+  body:
+    symptoms:
+    - Periodic row/column banding or isolated bright/dark outlier pixels
+    causes:
+    - row_column_fpn_banding
+    - hot_pixel_dark_current
+    - dead_pixel_cluster
+    discriminating_checks:
+    - Inspect 1D FFT peak SNR and isolated candidate polarity
+    remedies:
+    - Check sensor temperature/dark frame or flag defective pixels
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-100004
+  kind: diagnostic
+  slug: imageqa_siemens_star_aliasing_moire
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - spatial_image_quality
+  - colorimetry
+  label: Siemens star aliasing and chroma moire
+  summary: Check Artmann sector aliasing ratio, Lab P95 chroma excess, and OECF state.
+  body:
+    symptoms:
+    - Elevated Artmann aliasing ratio or chromatic moire ΔC*
+    causes:
+    - bayer_sub_nyquist_aliasing
+    - missing_optical_lpf
+    - uncalibrated_oecf_distortion
+    discriminating_checks:
+    - Check Artmann ratio, Lab P95 chroma excess, and OECF LUT validity
+    remedies:
+    - Verify >=20-patch OECF calibration and optical sampling limit
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: DIA-100001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Degradación MTF en borde inclinado
+  translated_from_sha: 932894b699c7657da2cef0a49b819543ae5c0d44d725cb1d065e7895311d5b0f
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Comparar MTF50/MTF10 entre canales RGB y comprobar aliasing en Nyquist.
+  translated_from_sha: 08ab40c78f464e87d2e0cbf9e87f14d406e5d6cd70ec98ed88c43f18da13fde4
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Sombreado espacial y viñeteado
+  translated_from_sha: d50358ead9b4d6d5068e18f5f1461e2b60e7b0765fe56b47f97b50b9254744b9
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Evaluar caída radial de luminancia y dominante ΔE00 centro-esquina.
+  translated_from_sha: 9f7ecadedf4eac44f27836d0c8c3d35a74167e112d0d73c5f3940c033eea7141
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100003
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Banding por filas/columnas y píxeles atípicos
+  translated_from_sha: 47c7267e3eb0df5ac0fcbe8192ab5c5845e38d5cb9d73fdf74d0d54f18f4977a
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100003
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Inspeccionar espectro FFT 1D de filas/columnas junto con máscara de candidatos.
+  translated_from_sha: 8951ce037738d2a641030946377d762420372ef788dedbc4e46fe68a1871c180
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100004
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Aliasing y muaré cromático en estrella Siemens
+  translated_from_sha: 187cd291945b8ba9b26741ef48faf92c3bdbaad7bce730042e25dd1aa222849f
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-100004
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Comprobar ratio Artmann, exceso de croma Lab P95 y calibración OECF.
+  translated_from_sha: e1c3de592789992f5c287a61ef39f5bbfaf801e7298447b47a235b03cf01658a
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0

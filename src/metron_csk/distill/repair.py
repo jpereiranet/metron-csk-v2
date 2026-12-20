@@ -39,7 +39,7 @@ class RepairReport:
     cost_usd: float = 0.0
 
     def to_json(self) -> dict[str, Any]:
-        return {k: getattr(self, k) for k in self.__slots__}  # type: ignore[attr-defined]
+        return {k: getattr(self, k) for k in self.__slots__}
 
 
 def missing_symbols(dr: Mapping[str, Any]) -> list[str]:

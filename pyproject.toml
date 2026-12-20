@@ -26,6 +26,16 @@ dev = ["pytest>=8.3.0", "hypothesis>=6.112.0", "ruff>=0.7.0", "mypy>=1.13.0", "t
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# Libraries without type information, or installed only for the distillation pipeline.
+[[tool.mypy.overrides]]
+module = ["jsonschema", "jsonschema.*", "pint", "pymupdf"]
+ignore_missing_imports = true
+
+# Its ignores are needed only where pymupdf is installed.
+[[tool.mypy.overrides]]
+module = ["metron_csk.distill.prepare"]
+warn_unused_ignores = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "packages/metron-actor/src"]

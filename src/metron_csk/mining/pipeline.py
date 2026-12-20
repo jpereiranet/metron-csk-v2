@@ -8,13 +8,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from metron_csk.knowledge_m5 import simulate_method_entity
 from metron_csk.logic import (
     SimulationResult,
     StateVocabulary,
     validate_effect_against_vocabulary,
     validate_predicate_against_vocabulary,
 )
+from metron_csk.logic.method_simulation import simulate_method_entity
 from metron_csk.mining.deliberation_trace import (
     AppDecisionRecord,
     DeliberationRecord,

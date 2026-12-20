@@ -76,7 +76,7 @@ def build_source_rows(
             r["module"],
             r["item_key"],
             r["g1"],
-            tuple(r.get("g1_codes", ())),
+            list(r.get("g1_codes", [])),
             r["g2"],
             r["deps_ok"],
         )

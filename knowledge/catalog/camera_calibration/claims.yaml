@@ -1,0 +1,117 @@
+# Claims of camera_calibration. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+claims:
+- claim_id: CLM-000001
+  chunk_id: null
+  claim_kind: precondition
+  canonical_lang: en
+  statement: White-preserving CCM constraints distort global chromaticity when the white anchor patch is channel-clipped.
+  formal:
+    var: saturated
+    expected: false
+  locator: DNG Specification v1.6 §ColorMatrix / camera_calibration heuristics
+  verification_level: verified
+- claim_id: CLM-000002
+  chunk_id: null
+  claim_kind: threshold
+  canonical_lang: en
+  statement: Ill-conditioned polynomial/color Gram matrices (cond > 1000) require Tikhonov/Ridge regularization
+    (lambda >= 0.01).
+  formal:
+    var: gram_condition_number
+    op: gt
+    value: 1000.0
+  locator: Hong, Luo & Rhodes (2001), Color Res. Appl. 26(1) §III
+  verification_level: verified
+- claim_id: CLM-000003
+  chunk_id: null
+  claim_kind: limitation
+  canonical_lang: en
+  statement: Grouped cross-validation ΔE00 diverging above 1.5 while training ΔE00 < 1.0 indicates small-sample
+    polynomial overfitting.
+  formal:
+    cv_delta_e00_mean_gt: 1.5
+    train_delta_e00_mean_lt: 1.0
+  locator: ISO 17321-1:2012 §6 / grouped-CV protocol
+  verification_level: verified
+- claim_id: CLM-000004
+  chunk_id: null
+  claim_kind: convention
+  canonical_lang: en
+  statement: DNG/DCP forward matrices and heritage archival models require exposure-scale homogeneity within 1e-6
+    relative error.
+  formal:
+    var: exposure_homogeneity_max_rel_err
+    op: lt
+    value: 1.0e-06
+  locator: Adobe DNG SDK §ForwardMatrix & ISO 19264-1:2021 §7
+  verification_level: verified
+- claim_id: CLM-000005
+  chunk_id: null
+  claim_kind: threshold
+  canonical_lang: en
+  statement: Weighted regression requires Kish effective sample size N_eff >= 6.0 to prevent single-patch weight
+    collapse.
+  formal:
+    var: kish_effective_sample_size
+    op: ge
+    value: 6.0
+  locator: Kish (1965) Survey Sampling §8.2 / weighted CCM guard
+  verification_level: verified
+- claim_id: CLM-000006
+  chunk_id: null
+  claim_kind: precondition
+  canonical_lang: en
+  statement: 3D LUT color transforms must maintain strictly positive minimum Jacobian determinant (det > 0) to
+    remain invertible.
+  formal:
+    var: jacobian_min_det
+    op: gt
+    value: 0.0
+  locator: ICC.1:2022 §10.8 / hexahedral LUT invertibility
+  verification_level: verified
+- claim_id: CLM-000007
+  chunk_id: null
+  claim_kind: precondition
+  canonical_lang: en
+  statement: CGATS colorimetric evaluation requires explicit declaration of illuminant, standard observer, and
+    XYZ normalization scale.
+  formal:
+    required_flags:
+    - illuminant_declared
+    - observer_declared
+    - xyz_scale_declared
+  locator: ISO 28178:2009 (CGATS.17) §4.2
+  verification_level: verified
+- claim_id: CLM-000008
+  chunk_id: null
+  claim_kind: threshold
+  canonical_lang: en
+  statement: Physical degree of linear polarization (DoLP) cannot exceed 1.0; values > 1.0 invalidate polarimetric
+    fusion.
+  formal:
+    var: dolp_max
+    op: le
+    value: 1.0
+  locator: ATBD-02 Polarimetric Multicapture §3.2
+  verification_level: verified
+- claim_id: CLM-000009
+  chunk_id: null
+  claim_kind: threshold
+  canonical_lang: en
+  statement: ISO 19264-1:2021 Level A specifies ΔE00 P95 <= 2.0 and spatial lightness non-uniformity ΔL* <= 3.0;
+    FADGI 2023 4-Star specifies ΔE00 P95 <= 3.0.
+  formal:
+    iso_level_a_de00_p95: 2.0
+    iso_level_a_unif_dl: 3.0
+    fadgi_4star_de00_p95: 3.0
+  locator: ISO 19264-1:2021 Table 1 & FADGI 2023 3rd ed. §3
+  verification_level: verified
+- claim_id: CLM-000010
+  chunk_id: null
+  claim_kind: threshold
+  canonical_lang: en
+  statement: Metamorfoze 2012 Strict edition specifies CIE76 ΔE*ab max <= 4.0 under declared illuminant and observer.
+  formal:
+    metamorfoze_strict_de76_max: 4.0
+  locator: Metamorfoze Preservation Imaging Guidelines v1.0 (2012) §4.1
+  verification_level: verified

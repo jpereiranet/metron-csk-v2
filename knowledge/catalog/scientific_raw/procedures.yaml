@@ -1,0 +1,206 @@
+# Goals and methods of scientific_raw. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: GOL-200001
+  kind: goal
+  slug: scientific_raw_linear_develop_and_export
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - scientific_raw
+  product_modules:
+  - core_science
+  domains:
+  - radiometry
+  - colorimetry
+  label: Develop and export linear scientific RAW image
+  summary: Load RAW capture, calibrate WB and tone from chart, audit conditions and recipe, and export linear
+    output.
+  body:
+    app_id: scientific_raw
+    intent_keywords:
+    - scientific raw
+    - linear export
+    - white balance
+    - tone
+    - develop
+    example_requests:
+    - Calibrate WB and tone from chart and export linear TIFF in Scientific RAW
+    required_context:
+      raw.capture_loaded: true
+    output_kinds:
+    - linear_tiff
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: MTH-200001
+  kind: method
+  slug: method_scientific_raw_linear_export
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - scientific_raw
+  product_modules:
+  - core_science
+  domains:
+  - radiometry
+  - colorimetry
+  label: Scientific RAW linear develop and export method
+  summary: Audited linear RAW processing workflow from RAW ingestion to linear export.
+  body:
+    goal_entity: GOL-200001
+    applicability:
+      op: eq
+      var: raw.capture_loaded
+      value: true
+    exclusions: []
+    origin: curated
+    min_autonomy: reversible
+    steps:
+    - step_id: sr01_load
+      step_kind: capability
+      intent: Load RAW capture file
+      capability_any_of:
+      - capability:load_raw_file
+      effects:
+      - var: raw.capture_loaded
+        set: true
+    - step_id: sr02_wb
+      step_kind: capability
+      intent: Calibrate white balance from chart
+      capability_any_of:
+      - capability:apply_chart_wb
+      guard:
+        op: eq
+        var: raw.capture_loaded
+        value: true
+      effects:
+      - var: raw.wb_calibrated
+        set: true
+    - step_id: sr03_tone
+      step_kind: capability
+      intent: Calibrate tonal curve from chart
+      capability_any_of:
+      - capability:apply_chart_tone
+      guard:
+        op: eq
+        var: raw.capture_loaded
+        value: true
+      effects:
+      - var: raw.tone_calibrated
+        set: true
+    - step_id: sr04_audit_cap
+      step_kind: capability
+      intent: Audit capture conditions
+      capability_any_of:
+      - capability:audit_capture_conditions
+      guard:
+        op: eq
+        var: raw.capture_loaded
+        value: true
+      effects:
+      - var: raw.capture_conditions_audited
+        set: true
+    - step_id: sr05_audit_rec
+      step_kind: capability
+      intent: Audit develop recipe
+      capability_any_of:
+      - capability:audit_develop_recipe
+      guard:
+        op: eq
+        var: raw.wb_calibrated
+        value: true
+      effects:
+      - var: raw.develop_recipe_audited
+        set: true
+    - step_id: sr06_export
+      step_kind: capability
+      intent: Develop and export linear scientific output
+      capability_any_of:
+      - capability:develop_and_export
+      guard:
+        op: and
+        args:
+        - op: eq
+          var: raw.capture_conditions_audited
+          value: true
+        - op: eq
+          var: raw.develop_recipe_audited
+          value: true
+      effects:
+      - var: raw.linear_export_completed
+        set: true
+    edges:
+    - src_step: sr01_load
+      dst_step: sr02_wb
+      condition: null
+      edge_kind: seq
+    - src_step: sr02_wb
+      dst_step: sr03_tone
+      condition: null
+      edge_kind: seq
+    - src_step: sr03_tone
+      dst_step: sr04_audit_cap
+      condition: null
+      edge_kind: seq
+    - src_step: sr04_audit_cap
+      dst_step: sr05_audit_rec
+      condition: null
+      edge_kind: seq
+    - src_step: sr05_audit_rec
+      dst_step: sr06_export
+      condition: null
+      edge_kind: seq
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: GOL-200001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Revelar y exportar imagen RAW lineal científica
+  translated_from_sha: 6c23bd679e1f50da704e7d01f38fe2415d5aac9b57af2536ad26e87bd7393344
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: GOL-200001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Cargar captura RAW, calibrar balance de blancos y tono, auditar y exportar salida lineal.
+  translated_from_sha: 32278206c294a304416f7d46ac717368574c3e8ca8983f63989089557f97abfa
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-200001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Método de revelado lineal y exportación en Scientific RAW
+  translated_from_sha: 795ab9196726f1da68d33cd3c68a5fedf74c849b5cb3805c1d66193982795a1d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-200001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Flujo lineal auditado desde carga RAW hasta exportación científica.
+  translated_from_sha: 2a67999cd9dea1debb6c18e7a2251587321e86a44046e8f8878a58bcbeba91e7
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0

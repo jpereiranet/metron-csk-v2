@@ -1,0 +1,427 @@
+# Diagnostics of camera_calibration. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: DIA-000001
+  kind: diagnostic
+  slug: dark_patch_reference_mismatch
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Dark semi-gloss patch CGATS mismatch
+  summary: Concentrated ΔE00 errors in dark semi-gloss patches caused by generic table vs physical chart.
+  body:
+    symptoms:
+    - Concentrated ΔE00 errors in dark and semi-gloss patches
+    causes:
+    - generic_cgats_reference_table
+    - specular_glare_on_dark_patches
+    discriminating_checks:
+    - Compare measured dark patch L* against batch-measured CGATS reference vs generic table
+    remedies:
+    - Load batch-specific CGATS reference or inspect capture specular geometry
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000002
+  kind: diagnostic
+  slug: exposure_dependent_hue_shift
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Exposure-dependent hue shift
+  summary: Hue/chroma drift across exposure brackets caused by non-homogeneous model or unlinearized input.
+  body:
+    symptoms:
+    - Hue or chroma drift across exposure brackets
+    causes:
+    - non_homogeneous_model_selected
+    - unlinearized_input_data
+    discriminating_checks:
+    - Evaluate exposure_homogeneity_max_rel_err across exposure-scaled test vectors
+    remedies:
+    - Switch to a homogeneous linear/matrix model or linearize Stage 01 input
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000003
+  kind: diagnostic
+  slug: spatial_irradiance_gradient
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Spatial irradiance gradient coupling
+  summary: Regressor learns spurious spatial shading coupled to patch position when flat-field correction is omitted.
+  body:
+    symptoms:
+    - Spurious spatial shading learned as colorimetric correction
+    causes:
+    - missing_flat_field_correction
+    - non_uniform_illumination
+    discriminating_checks:
+    - Run Stage 05 virtual flat-field uniformity check and inspect uniformity_delta_l_max
+    remedies:
+    - Apply flat-field illumination correction before Stage 07 fitting
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000004
+  kind: diagnostic
+  slug: white_clipping_anchor_bias
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: White clipping anchor bias
+  summary: Global matrix skew caused by enforcing white-point constraint on a channel-clipped white patch.
+  body:
+    symptoms:
+    - Global matrix skew toward clipped white patch
+    causes:
+    - white_patch_channel_clipping
+    - overexposed_capture
+    discriminating_checks:
+    - Inspect per-channel raw values of brightest patch and check saturated flag
+    remedies:
+    - Exclude white_preserving_ccm and re-capture with lower exposure
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000005
+  kind: diagnostic
+  slug: small_sample_overfitting
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Small-sample polynomial overfitting
+  summary: Low training ΔE00 paired with degraded grouped-CV ΔE00 due to excessive polynomial degree.
+  body:
+    symptoms:
+    - Low training ΔE00 paired with high grouped cross-validation ΔE00
+    causes:
+    - excessive_polynomial_degree
+    - insufficient_unique_patches
+    discriminating_checks:
+    - Compare train_delta_e00_mean vs cv_delta_e00_mean and check gram_condition_number
+    remedies:
+    - Reduce model degree or enable Ridge regularization
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000006
+  kind: diagnostic
+  slug: lut_topological_folding
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: 3D LUT topological folding
+  summary: Non-monotonic LUT region causing color reversals and failed round-trip inversion.
+  body:
+    symptoms:
+    - Color reversals or failed round-trip LUT inversion
+    causes:
+    - negative_lut_jacobian_determinant
+    - overfitted_3d_lut
+    discriminating_checks:
+    - Compute minimum 3D LUT Jacobian determinant (jacobian_min_det <= 0)
+    remedies:
+    - Increase smoothness regularization or fall back to monotonic 3x3 + 1D TRC
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000007
+  kind: diagnostic
+  slug: cross_polarization_spectral_shift
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Cross-polarization spectral shift
+  summary: Residual chromatic bias in polarized capture due to polarizer spectral transmittance or DoLP > 1.
+  body:
+    symptoms:
+    - Chromatic bias in polarized fusion or DoLP > 1.0
+    causes:
+    - polarizer_spectral_transmittance_shift
+    - polarimetric_registration_or_clipping
+    discriminating_checks:
+    - Inspect dolp_max and compare normal vs parallel/crossed neutral-patch chromaticity
+    remedies:
+    - Abstain polarimetric inversion if dolp_max > 1.0 or calibrate polarizer white
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: DIA-000008
+  kind: diagnostic
+  slug: acr_black_render_curve_mismatch
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: ACR/Lightroom tone curve & black render mismatch
+  summary: Color discrepancy between linear validation and ACR rendering caused by ProfileToneCurve or DefaultBlackRender.
+  body:
+    symptoms:
+    - Color discrepancy between linear validation and ACR/Lightroom rendering
+    causes:
+    - nonlinear_profile_tone_curve
+    - default_black_render_offset
+    discriminating_checks:
+    - Compare linear Stage 08 evaluation against Stage 08b tone-curve rendered target
+    remedies:
+    - Inspect ProfileToneCurve and DefaultBlackRender tags in DCP export
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: DIA-000001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Discrepancia en parches oscuros por referencia CGATS genérica
+  translated_from_sha: eb4f8da111cb9491092979961506a302ba55923700b0ce850c383bc5cbe5050c
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Errores ΔE00 concentrados en parches oscuros por tabla genérica frente a carta física.
+  translated_from_sha: 64cf37488fab0688b1fa742431f4b979c3b4b37b8505de937517f3949b2b85d0
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Deriva de tono dependiente de exposición
+  translated_from_sha: 9f8ee6c3e0736f348ca786a9e66b401f015d6211fa473c5511dd643fa6e04881
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Deriva de tono o croma entre exposiciones por modelo no homogéneo o entrada sin linealizar.
+  translated_from_sha: 059a21f4e3ac550448288fb6e551236375673913745d2e3a52872b4e048b8a92
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000003
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Gradiente espacial de irradiancia acoplado
+  translated_from_sha: d23ea8830879cc8bdea5cff7fb21967560b21e0c194b6786b86345b68b38de06
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000003
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: El regresor aprende sombreado espacial espurio si se omite la corrección de campo plano.
+  translated_from_sha: ea527f9f70f642a7478e1260dc8a84327c0498e7e5d60f5056a2131e3c8f8a02
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000004
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Sesgo de anclaje por recorte en blanco
+  translated_from_sha: 1a98359d8f9c58925cef8f73f19a6f5d4f966eb0a3a0a9e6bf75e40265682739
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000004
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Sesgo global de matriz al forzar el punto blanco sobre un parche saturado.
+  translated_from_sha: a37c75038d569078d209391ca7be9b50c5b9ddbef5ea6b067bec11ed01f2a351
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000005
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Sobreajuste polinómico con muestra pequeña
+  translated_from_sha: ecbbfd00ee85a7799692fc611965f9e648db333df55098a5fe8025c2d5d3cf2a
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000005
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: ΔE00 bajo en entrenamiento con degradación en validación cruzada por grado polinómico excesivo.
+  translated_from_sha: 66613bb3a80d676c13abc567cc7e2139a82b4a243682523ae6854e4a438c39c7
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000006
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Plegamiento topológico de LUT 3D
+  translated_from_sha: 36f8a2f46c7ea19ca4b449623613133eaea7dff87cd2936fb4c18d1b063c230d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000006
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Región no monótona en la LUT que provoca inversiones de color y fallo de inversión.
+  translated_from_sha: d533b5fc493996d657bbc395a27da8cecd6ca2915ced12f4188130a8bb62ffc1
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000007
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Desplazamiento espectral por polarización cruzada
+  translated_from_sha: 0dd586140bb923b5d5719477443b98d43a7c3610f2160cb749ad83236e4e4c42
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000007
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Sesgo cromático residual en captura polarizada por transmitancia del polarizador o DoLP > 1.
+  translated_from_sha: b9fc012d7ee7f736fee16e9d2bfceba2b1ca405e98911f59cfc2a267c774eeb1
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000008
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Discrepancia por curva tonal y negro en ACR/Lightroom
+  translated_from_sha: c6214b5f6f0b90ef6917a60df7f792c14aa79dc2322d0715d0321d26298024c0
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: DIA-000008
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Discrepancia entre validación lineal y renderizado ACR por ProfileToneCurve o DefaultBlackRender.
+  translated_from_sha: abdd2d82ba41c330890403b26a742f764176539b3d6dae33c8575a8e27714a30
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0

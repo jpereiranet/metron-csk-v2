@@ -17,7 +17,7 @@ from typing import Any
 from benchmarks.mining_corpus import FORK_THRESHOLD, FORK_VAR, GOAL_ID
 from metron_csk.capabilities.manifest import ingest_manifest
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
-from metron_csk.knowledge_m5 import simulate_method_entity
+from metron_csk.logic.method_simulation import simulate_method_entity
 from metron_csk.mining import (
     Candidate,
     build_candidate,

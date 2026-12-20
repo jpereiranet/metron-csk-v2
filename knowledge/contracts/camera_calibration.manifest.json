@@ -2,11 +2,11 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:84f8cd4525ddeb2a9067de7d0dd973d8e0d9535b67e4125ba909d9aff0e969b5",
+ "capability_digest": "sha256:8d1941b60e51721dca3d2cabd3f3a65f466951996f6d6e8420dfcd51e2478f60",
  "tools": [
   {
    "tool_name": "analyze_rendered_target",
-   "description": "Analiza el error ΔE00, ΔL*, ΔC*ab y ΔH' por parche sobre una imagen procesada en un revelador externo (Adobe Camera Raw, Lightroom, Capture One) o una validación activa, calculando CVaR de cola, exceso sobre la media, separación modelo/pipeline e hipótesis.",
+   "description": "Analiza el error ΔE00, ΔL*, ΔC*ab y ΔH' por parche a partir de un fichero patch_errors medido fuera de la aplicación (imageQA), de una tabla de parches o de una validación activa, calculando CVaR de cola, exceso sobre la media e hipótesis. No lee imágenes.",
    "stage": "analysis",
    "read_only": false,
    "autonomy": "read_only",
@@ -14,7 +14,7 @@
    "input_schema": {
     "type": "object",
     "properties": {
-     "image_path": {
+     "patch_errors_path": {
       "anyOf": [
        {
         "type": "string"
@@ -24,21 +24,8 @@
        }
       ],
       "default": null,
-      "description": "Ruta opcional a imagen TIFF/PNG procesada en ACR, Lightroom o Capture One.",
-      "title": "Image Path"
-     },
-     "assumed_color_space": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Espacio de color explícito si la imagen no lleva ICC embebido ('sRGB', 'AdobeRGB', 'ProPhotoRGB', 'DisplayP3').",
-      "title": "Assumed Color Space"
+      "description": "Fichero patch_errors 1.0 (JSON) con el Lab medido y de referencia por parche, exportado por imageQA. Requiere la referencia CGATS de la Etapa 03.",
+      "title": "Patch Errors Path"
      },
      "validation_model_name": {
       "anyOf": [
@@ -148,7 +135,7 @@
     "diagnostics"
    ],
    "ui_element_ids": [
-    "refinement.analyze_rendered_btn"
+    "refinement.load_errors_btn"
    ],
    "operation_ids": [
     "camera_calibration.mcp.analyze_rendered_target"
@@ -1176,7 +1163,7 @@
   },
   {
    "tool_name": "evaluate_palette_and_priorities",
-   "description": "Lista las familias cromáticas sensibles integradas, extrae o define una paleta de colores prioritarios (desde imagen de obra/escena, Lab manual o CGATS) y evalúa la cobertura ΔE00 y el tamaño muestral efectivo Kish N_eff frente a la carta.",
+   "description": "Carga una paleta .pal como paleta activa (o usa la ya activa) y evalúa su cobertura ΔE00 y el tamaño muestral efectivo Kish N_eff frente a la carta.",
    "stage": "analysis",
    "read_only": false,
    "autonomy": "read_only",
@@ -1184,7 +1171,7 @@
    "input_schema": {
     "type": "object",
     "properties": {
-     "image_path": {
+     "palette_path": {
       "anyOf": [
        {
         "type": "string"
@@ -1194,51 +1181,13 @@
        }
       ],
       "default": null,
-      "description": "Imagen de obra o escena desde la que extraer clusters CIELAB representativos.",
-      "title": "Image Path"
-     },
-     "assumed_color_space": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Espacio de color explícito si image_path carece de perfil ICC embebido.",
-      "title": "Assumed Color Space"
-     },
-     "n_colors": {
-      "default": 8,
-      "description": "Número de colores representativos a extraer por K-Means.",
-      "maximum": 32,
-      "minimum": 1,
-      "title": "N Colors",
-      "type": "integer"
-     },
-     "manual_colors": {
-      "anyOf": [
-       {
-        "items": {
-         "additionalProperties": true,
-         "type": "object"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Lista manual opcional de colores PaletteColor ({color_id, lab, importance}).",
-      "title": "Manual Colors"
+      "description": "Archivo .pal (ColorPalette 1.0) que cargar como paleta activa.",
+      "title": "Palette Path"
      },
      "palette_strength": {
       "default": 3.0,
-      "description": "Intensidad de ponderación por afinidad paleta↔carta.",
-      "maximum": 10.0,
+      "description": "Intensidad del peso por afinidad con la paleta.",
+      "maximum": 25.0,
       "minimum": 0.0,
       "title": "Palette Strength",
       "type": "number"
@@ -1303,7 +1252,7 @@
     "priorities"
    ],
    "ui_element_ids": [
-    "refinement.extract_pal_btn"
+    "refinement.load_pal_btn"
    ],
    "operation_ids": [
     "camera_calibration.mcp.evaluate_palette_and_priorities"
@@ -4028,22 +3977,6 @@
       "title": "Preserve White Point",
       "type": "boolean"
      },
-     "family_ids": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "string"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Familias cromáticas sensibles (p. ej. ['skin_tones', 'deep_blue', 'red']).",
-      "title": "Family Ids"
-     },
      "use_active_palette": {
       "default": true,
       "description": "Aplicar ponderación por afinidad si existe una paleta activa en sesión.",
@@ -4211,22 +4144,6 @@
       "default": null,
       "description": "Lista de presupuestos max_mean_increment (p. ej. [0.0, 0.08, 0.18, 0.35, 0.60]).",
       "title": "Budgets"
-     },
-     "family_ids": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "string"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Familias cromáticas prioritarias opcionales.",
-      "title": "Family Ids"
      },
      "preserve_white_point": {
       "default": true,
@@ -8848,16 +8765,6 @@
     }
    },
    {
-    "ui_id": "highlighter.refinement.analyze_rendered_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Analyze rendered image",
-    "translations": {
-     "es": "Analizar imagen revelada"
-    }
-   },
-   {
     "ui_id": "highlighter.refinement.budget_spin",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
@@ -8868,13 +8775,23 @@
     }
    },
    {
-    "ui_id": "highlighter.refinement.extract_pal_btn",
+    "ui_id": "highlighter.refinement.load_errors_btn",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
     "kind": "action_button",
-    "label_en": "Extract priority palette",
+    "label_en": "Load patch errors",
     "translations": {
-     "es": "Extraer paleta prioritaria"
+     "es": "Cargar errores por parche"
+    }
+   },
+   {
+    "ui_id": "highlighter.refinement.load_pal_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Load palette",
+    "translations": {
+     "es": "Cargar paleta"
     }
    },
    {
@@ -15379,29 +15296,6 @@
     }
    },
    {
-    "ui_id": "refinement.analyze_rendered_btn",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "action_button",
-    "label_en": "Analyze ΔE00 / ΔLCH error of rendered image",
-    "translations": {
-     "es": "Analizar error ΔE00 / ΔLCH de imagen revelada"
-    },
-    "mcp_tools": [
-     "analyze_rendered_target"
-    ]
-   },
-   {
-    "ui_id": "refinement.browse_rendered_btn",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "action_button",
-    "label_en": "Browse...",
-    "translations": {
-     "es": "Examinar..."
-    }
-   },
-   {
     "ui_id": "refinement.budget_lbl",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -15409,6 +15303,16 @@
     "label_en": "Max mean +ΔE00 budget:",
     "translations": {
      "es": "Presupuesto máx. +ΔE00 medio:"
+    }
+   },
+   {
+    "ui_id": "refinement.clear_errors_btn",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "action_button",
+    "label_en": "Remove",
+    "translations": {
+     "es": "Quitar"
     }
    },
    {
@@ -15722,13 +15626,13 @@
     }
    },
    {
-    "ui_id": "refinement.dialog_extract_palette",
+    "ui_id": "refinement.dialog_load_errors",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Extract palette from reference image",
+    "label_en": "Load patch errors from imageQA",
     "translations": {
-     "es": "Extraer paleta de imagen de referencia"
+     "es": "Cargar errores por parche de imageQA"
     }
    },
    {
@@ -15739,16 +15643,6 @@
     "label_en": "Load color palette PAL",
     "translations": {
      "es": "Cargar paleta de colores PAL"
-    }
-   },
-   {
-    "ui_id": "refinement.dialog_open_rendered",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Select chart processed in ACR / Lightroom",
-    "translations": {
-     "es": "Seleccionar carta procesada en ACR / Lightroom"
     }
    },
    {
@@ -15802,6 +15696,16 @@
     }
    },
    {
+    "ui_id": "refinement.err_errors_need_cgats",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "status_message",
+    "label_en": "Load the CGATS reference in 3. Sampling (3.1) before the patch errors.",
+    "translations": {
+     "es": "Carga la referencia CGATS en 3. Muestreo (3.1) antes que los errores por parche."
+    }
+   },
+   {
     "ui_id": "refinement.err_infeasible_general",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -15829,16 +15733,6 @@
     "label_en": "Prepare the dataset first in 5. Colorimetry.",
     "translations": {
      "es": "Prepara primero el conjunto en 5. Colorimetría."
-    }
-   },
-   {
-    "ui_id": "refinement.err_rendered_need_cgats",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Select a rendered image and load CGATS in 3. Sampling (3.1).",
-    "translations": {
-     "es": "Selecciona una imagen revelada y carga CGATS en 3. Muestreo (3.1)."
     }
    },
    {
@@ -15872,66 +15766,13 @@
     }
    },
    {
-    "ui_id": "refinement.ext_box",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "8.2.2 Trigger from Rendered Image (ACR / External)",
-    "translations": {
-     "es": "8.2.2 Disparo desde Imagen Revelada (ACR / Externa)"
-    }
-   },
-   {
-    "ui_id": "refinement.extract_pal_btn",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "action_button",
-    "label_en": "From image...",
-    "translations": {
-     "es": "Desde imagen..."
-    },
-    "mcp_tools": [
-     "evaluate_palette_and_priorities"
-    ]
-   },
-   {
-    "ui_id": "refinement.fam_lbl",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Priority chromatic families:",
-    "translations": {
-     "es": "Familias cromáticas prioritarias:"
-    }
-   },
-   {
-    "ui_id": "refinement.feedback_lbl",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Feedback mode:",
-    "translations": {
-     "es": "Modo de realimentación:"
-    }
-   },
-   {
-    "ui_id": "refinement.filter_images",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Images (*.tif *.tiff *.png *.jpg *.jpeg)",
-    "translations": {
-     "es": "Imágenes (*.tif *.tiff *.png *.jpg *.jpeg)"
-    }
-   },
-   {
     "ui_id": "refinement.focus_combo.opt_combined",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "option_label",
-    "label_en": "Combined (tail + families/palette)",
+    "label_en": "Combined (tail + palette)",
     "translations": {
-     "es": "Combinado (cola + familias/paleta)"
+     "es": "Combinado (cola + paleta)"
     }
    },
    {
@@ -15939,9 +15780,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "option_label",
-    "label_en": "Families / palette only (no tail)",
+    "label_en": "Palette only (no tail)",
     "translations": {
-     "es": "Solo familias / paleta (sin cola)"
+     "es": "Solo paleta (sin cola)"
     }
    },
    {
@@ -15959,9 +15800,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tooltip",
-    "label_en": "Defines how the three objectives combine: tail only, priorities (families/palette) only, or both.",
+    "label_en": "Defines how the objectives combine: tail only, palette priorities only, or both.",
     "translations": {
-     "es": "Define cómo se combinan los tres objetivos: solo cola, solo prioridades (familias/paleta) o ambos."
+     "es": "Define cómo se combinan los objetivos: solo cola, solo prioridades de la paleta o ambos."
     }
    },
    {
@@ -15975,14 +15816,17 @@
     }
    },
    {
-    "ui_id": "refinement.img_lbl",
+    "ui_id": "refinement.load_errors_btn",
     "context": "RefinementPanel",
     "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Image:",
+    "kind": "action_button",
+    "label_en": "Load errors (imageQA)...",
     "translations": {
-     "es": "Imagen:"
-    }
+     "es": "Cargar errores (imageQA)..."
+    },
+    "mcp_tools": [
+     "analyze_rendered_target"
+    ]
    },
    {
     "ui_id": "refinement.load_pal_btn",
@@ -15992,17 +15836,10 @@
     "label_en": "PAL file...",
     "translations": {
      "es": "Archivo PAL..."
-    }
-   },
-   {
-    "ui_id": "refinement.loader_extract_palette",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Extracting color palette from image...",
-    "translations": {
-     "es": "Extrayendo paleta de colores de la imagen..."
-    }
+    },
+    "mcp_tools": [
+     "evaluate_palette_and_priorities"
+    ]
    },
    {
     "ui_id": "refinement.loader_pareto",
@@ -16022,16 +15859,6 @@
     "label_en": "Refining calibration model...",
     "translations": {
      "es": "Refinando modelo de calibración..."
-    }
-   },
-   {
-    "ui_id": "refinement.loader_rendered",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Analyzing rendered image...",
-    "translations": {
-     "es": "Analizando imagen revelada..."
     }
    },
    {
@@ -16075,16 +15902,6 @@
     }
    },
    {
-    "ui_id": "refinement.log_palette_extracted",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Palette of {count} colors extracted from '{filename}'.",
-    "translations": {
-     "es": "Paleta de {count} colores extraída de '{filename}'."
-    }
-   },
-   {
     "ui_id": "refinement.log_palette_loaded",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -16115,23 +15932,13 @@
     }
    },
    {
-    "ui_id": "refinement.log_rendered_analyzed",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Rendered image analyzed (Mean ΔE00={mean:.3f}).",
-    "translations": {
-     "es": "Imagen revelada analizada (ΔE00 medio={mean:.3f})."
-    }
-   },
-   {
     "ui_id": "refinement.mode_combo.tooltip_combined",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tooltip",
-    "label_en": "Tail strategy combined with families and palette.",
+    "label_en": "Tail strategy combined with the palette.",
     "translations": {
-     "es": "Estrategia de cola combinada con familias y paleta."
+     "es": "Estrategia de cola combinada con la paleta."
     }
    },
    {
@@ -16139,9 +15946,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "tooltip",
-    "label_en": "In 'Families / palette only', PERCEPTUAL_MEAN is used (no tail penalty).",
+    "label_en": "In 'Palette only', PERCEPTUAL_MEAN is used (no tail penalty).",
     "translations": {
-     "es": "En 'Solo familias / paleta', se usa PERCEPTUAL_MEAN (sin penalización de cola)."
+     "es": "En 'Solo paleta' se usa PERCEPTUAL_MEAN (sin penalización de cola)."
     }
    },
    {
@@ -16165,23 +15972,13 @@
     }
    },
    {
-    "ui_id": "refinement.msg_families_ignored",
+    "ui_id": "refinement.msg_errors_summary",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "ignored",
+    "label_en": "ΔE00 {mean:.2f} · P95 {p95:.2f} · {valid}/{count} · {filename}",
     "translations": {
-     "es": "ignoradas"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_families_none",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "none",
-    "translations": {
-     "es": "ninguna"
+     "es": "ΔE00 {mean:.2f} · P95 {p95:.2f} · {valid}/{count} · {filename}"
     }
    },
    {
@@ -16209,9 +16006,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Combined (tail + priorities)",
+    "label_en": "Combined (tail + palette)",
     "translations": {
-     "es": "Combinado (cola + prioridades)"
+     "es": "Combinado (cola + paleta)"
     }
    },
    {
@@ -16219,9 +16016,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Families/palette only",
+    "label_en": "Palette only",
     "translations": {
-     "es": "Solo familias/paleta"
+     "es": "Solo paleta"
     }
    },
    {
@@ -16369,9 +16166,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Sweep finished WITHOUT candidates meeting the proposed objective.\nSelect a row to check whether it was blocked by white point, dominated by the base model, or degraded families/palette.",
+    "label_en": "Sweep finished WITHOUT candidates meeting the proposed objective.\nSelect a row to check whether it was blocked by white point, dominated by the base model, or degraded the palette.",
     "translations": {
-     "es": "Barrido finalizado SIN candidatos que cumplan el objetivo propuesto.\nSelecciona una fila para comprobar si lo bloqueó el punto blanco, lo dominó el modelo base o degradó familias/paleta."
+     "es": "Barrido terminado SIN candidatos que cumplan el objetivo propuesto.\nSelecciona una fila para comprobar si lo bloqueó el punto blanco, lo dominó el modelo base o degradó la paleta."
     }
    },
    {
@@ -16385,16 +16182,6 @@
     }
    },
    {
-    "ui_id": "refinement.msg_rendered_header",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "=== Rendered Image Analysis ({report_id}) ===",
-    "translations": {
-     "es": "=== Análisis Imagen Revelada ({report_id}) ==="
-    }
-   },
-   {
     "ui_id": "refinement.msg_rendered_hypothesis",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -16402,36 +16189,6 @@
     "label_en": "• Hypothesis [{conf}] {hid}: {action}",
     "translations": {
      "es": "• Hipótesis [{conf}] {hid}: {action}"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_rendered_space",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Color space: {space} ({origin})",
-    "translations": {
-     "es": "Espacio de color: {space} ({origin})"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_rendered_stats",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "Mean ΔE00: {mean:.4f} | med: {median:.4f} | P95: {p95:.4f} | max: {max:.4f}",
-    "translations": {
-     "es": "ΔE00 medio: {mean:.4f} | med: {median:.4f} | P95: {p95:.4f} | máx: {max:.4f}"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_rendered_tail",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "CVaR80: {cvar:.4f} | Patches above mean: {above}/{count} (excess={excess:.3f})",
-    "translations": {
-     "es": "CVaR80: {cvar:.4f} | Parches sobre la media: {above}/{count} (exceso={excess:.3f})"
     }
    },
    {
@@ -16452,16 +16209,6 @@
     "label_en": "Excess > mean: {b:.4f}  ->  {r:.4f}",
     "translations": {
      "es": "Exceso > media: {b:.4f}  ->  {r:.4f}"
-    }
-   },
-   {
-    "ui_id": "refinement.msg_report_families_header",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "status_message",
-    "label_en": "PRIORITY FAMILIES (base → refined):",
-    "translations": {
-     "es": "FAMILIAS PRIORITARIAS (base → refinado):"
     }
    },
    {
@@ -16519,9 +16266,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Settings: objective={mode}, budget={budget}, families={families}, palette={palette}.",
+    "label_en": "Settings: objective={mode}, budget={budget}, palette={palette}.",
     "translations": {
-     "es": "Ajustes: objetivo={mode}, presupuesto={budget}, familias={families}, paleta={palette}."
+     "es": "Configuración: objetivo={mode}, presupuesto={budget}, paleta={palette}."
     }
    },
    {
@@ -16615,16 +16362,6 @@
     }
    },
    {
-    "ui_id": "refinement.pal_preview_lbl",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Extracted color palette:",
-    "translations": {
-     "es": "Paleta de colores extraída:"
-    }
-   },
-   {
     "ui_id": "refinement.parent_model_combo.opt_auto_ols",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -16678,23 +16415,23 @@
     }
    },
    {
+    "ui_id": "refinement.placeholder_errors",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "placeholder",
+    "label_en": "No external patch errors (optional)",
+    "translations": {
+     "es": "Sin errores externos por parche (opcional)"
+    }
+   },
+   {
     "ui_id": "refinement.placeholder_palette",
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "placeholder",
-    "label_en": "No active palette (optional JSON or image)",
+    "label_en": "No active palette (optional PAL file)",
     "translations": {
-     "es": "Sin paleta activa (JSON o imagen opcional)"
-    }
-   },
-   {
-    "ui_id": "refinement.placeholder_rendered",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "placeholder",
-    "label_en": "TIFF/PNG processed in ACR/Lightroom (optional)",
-    "translations": {
-     "es": "TIFF/PNG revelado en ACR/Lightroom (opcional)"
+     "es": "Sin paleta activa (archivo PAL opcional)"
     }
    },
    {
@@ -16705,16 +16442,6 @@
     "label_en": "Preserve exact white point (null space)",
     "translations": {
      "es": "Conservar punto blanco exacto (espacio nulo)"
-    }
-   },
-   {
-    "ui_id": "refinement.prio_box",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "8.2.1 Chromatic Families and Sensitive Palette",
-    "translations": {
-     "es": "8.2.1 Familias Cromáticas y Paleta Sensible"
     }
    },
    {
@@ -16758,26 +16485,6 @@
     "label_en": "Register selected candidate",
     "translations": {
      "es": "Registrar candidato seleccionado"
-    }
-   },
-   {
-    "ui_id": "refinement.space_combo.opt_embedded_icc",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "option_label",
-    "label_en": "Embedded ICC (strict)",
-    "translations": {
-     "es": "ICC embebido (estricto)"
-    }
-   },
-   {
-    "ui_id": "refinement.space_lbl",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "label",
-    "label_en": "Color space:",
-    "translations": {
-     "es": "Espacio color:"
     }
    },
    {
@@ -16915,9 +16622,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "⚠ No candidate satisfies the proposed optimization on these models/data (check 'Preserve white point', budget, or families). Select a row for details.",
+    "label_en": "⚠ No candidate satisfies the proposed optimization on these models/data (check 'Preserve white point' or the budget). Select a row for details.",
     "translations": {
-     "es": "⚠ Ningún candidato satisface la optimización propuesta en estos modelos/datos (revisa 'Conservar punto blanco', presupuesto o familias). Selecciona una fila para ver detalles."
+     "es": "⚠ Ningún candidato cumple la optimización propuesta con estos modelos/datos (revisa 'Preservar punto blanco' o el presupuesto). Selecciona una fila para ver los detalles."
     }
    },
    {
@@ -16935,9 +16642,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Focus: {focus} · mode: {mode} · families: {families} · palette: {palette} · rendered image: {feedback}.\n{note}",
+    "label_en": "Focus: {focus} · mode: {mode} · palette: {palette} · external errors: {feedback}.\n{note}",
     "translations": {
-     "es": "Enfoque: {focus} · modo: {mode} · familias: {families} · paleta: {palette} · imagen revelada: {feedback}.\n{note}"
+     "es": "Enfoque: {focus} · modo: {mode} · paleta: {palette} · errores externos: {feedback}.\n{note}"
     }
    },
    {
@@ -17051,16 +16758,6 @@
     }
    },
    {
-    "ui_id": "refinement.tab_ext",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tab",
-    "label_en": "8.2.2 Rendered Image (ACR)",
-    "translations": {
-     "es": "8.2.2 Imagen Revelada (ACR)"
-    }
-   },
-   {
     "ui_id": "refinement.tab_pareto_candidates",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -17068,16 +16765,6 @@
     "label_en": "8.3.4 Pareto Candidates",
     "translations": {
      "es": "8.3.4 Candidatos Pareto"
-    }
-   },
-   {
-    "ui_id": "refinement.tab_prio",
-    "context": "RefinementPanel",
-    "stage_key": "refinement",
-    "kind": "tab",
-    "label_en": "8.2.1 Families & Palette",
-    "translations": {
-     "es": "8.2.1 Familias y Paleta"
     }
    },
    {

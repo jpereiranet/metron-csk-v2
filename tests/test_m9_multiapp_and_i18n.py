@@ -6,17 +6,17 @@ from pathlib import Path
 
 import pytest
 
+from metron_csk.catalog_knowledge import build_multiapp_bundle
 from metron_csk.engine import InMemoryBundleBackend, MetronEngine
 from metron_csk.i18n.glossary import default_m9_glossary
-from metron_csk.knowledge_m5 import simulate_method_entity
-from metron_csk.knowledge_m9 import build_m9_multiapp_bundle
+from metron_csk.logic.method_simulation import simulate_method_entity
 from metron_csk.store.exposure import ExposureContext
 from metron_csk.store.validator import validate_release_bundle
 from scripts.import_v1_l2_l3_pending import DEFAULT_V1_ROOT, migrate_v1_pending_to_canonical_en
 
 
 def test_m9_multiapp_bundle_validates_and_retires_canonical_es() -> None:
-    bundle, vocab = build_m9_multiapp_bundle()
+    bundle, vocab = build_multiapp_bundle()
     issues = validate_release_bundle(bundle)
     assert issues == []
     assert all(e["canonical_lang"] == "en" for e in bundle["entities"])
@@ -34,7 +34,7 @@ def test_m9_multiapp_bundle_validates_and_retires_canonical_es() -> None:
 
 
 def test_unchanged_engine_serves_imageqa_evo_and_scientific_raw() -> None:
-    bundle, vocab = build_m9_multiapp_bundle()
+    bundle, vocab = build_multiapp_bundle()
     backend = InMemoryBundleBackend(bundle, vocab=vocab)
     engine = MetronEngine(backend)
     ctx = ExposureContext(
@@ -127,7 +127,7 @@ def test_v1_l2_l3_migration_if_v1_present() -> None:
 
 def test_rules_of_other_apps_do_not_block_a_session() -> None:
     """Regression: imageqa/scientific_raw safety rules must not evaluate in camera sessions."""
-    bundle, vocab = build_m9_multiapp_bundle()
+    bundle, vocab = build_multiapp_bundle()
     engine = MetronEngine(InMemoryBundleBackend(bundle, vocab=vocab))
     ctx = ExposureContext(
         channel="production",

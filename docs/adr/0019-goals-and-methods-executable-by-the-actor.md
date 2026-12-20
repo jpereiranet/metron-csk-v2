@@ -133,6 +133,14 @@ usan las condiciones de cumplimiento y sin argumentos ni rutas.
 ejecución registrada. La evaluación está en `benchmarks/goal_suite.py`. Sigue pendiente retirar `csk_plan` y
 `next_actions` y medir la latencia.
 
+El dominio compilado se guarda en el proceso por publicación, contexto de exposición, aplicación y objetivo. Una
+publicación nueva se ve al reiniciar el servidor, como ya ocurría con el vocabulario.
+
+**Retirada (2026-12-20).** `camera-calibrations` deja de ofrecer `csk_plan`, `csk_next_actions`, `csk_validate_plan`,
+`csk_check_step` y `csk_report_outcome`: sus perfiles se obtienen por el objetivo, que registra las ejecuciones. El
+servidor conserva esas herramientas porque los objetivos de `imageqa_evo` y `scientific_raw` aún no son
+ejecutables.
+
 ## Consecuencias y límites
 
 - Una sola definición de cada procedimiento, con versión, evidencia y traducción.

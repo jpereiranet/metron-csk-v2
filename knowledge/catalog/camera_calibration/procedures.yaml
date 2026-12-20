@@ -1,0 +1,489 @@
+# Goals and methods of camera_calibration. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: GOL-000001
+  kind: goal
+  slug: single_capture_raw_dcp_profile
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - pro_calibration
+  domains:
+  - colorimetry
+  - device_characterization
+  label: Generate single-capture RAW-to-DCP profile
+  summary: Calibrate a single RAW capture of a classic color chart into a validated DCP profile.
+  body:
+    app_id: camera_calibration
+    intent_keywords:
+    - raw
+    - dcp
+    - single capture
+    - classic chart
+    - profile
+    example_requests:
+    - Create a DCP profile from this RAW capture of a ColorChecker Classic
+    required_context:
+      workflow_mode: RAW_TO_DCP
+    output_kinds:
+    - DCP
+    - validation_report
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: GOL-000002
+  kind: goal
+  slug: recover_undetected_target_roi
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - pro_calibration
+  domains:
+  - colorimetry
+  - device_characterization
+  label: Recover undetected chart geometry via manual ROI
+  summary: Guide manual 4-corner ROI confirmation and proceed to CGATS loading and patch sampling when automatic
+    detection fails.
+  body:
+    app_id: camera_calibration
+    intent_keywords:
+    - target not detected
+    - manual roi
+    - recovery
+    - stage 02
+    example_requests:
+    - Automatic chart detection failed; help me finish ROI selection and sampling
+    required_context:
+      raw_loaded: true
+    output_kinds:
+    - sampled_measurements
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: MTH-000001
+  kind: method
+  slug: method_single_capture_raw_dcp
+  version: 1.1.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - pro_calibration
+  domains:
+  - colorimetry
+  - device_characterization
+  label: Single-capture RAW-to-DCP calibration method
+  summary: End-to-end single-capture RAW calibration procedure from Stage 01 through Stage 09 DCP export.
+  body:
+    goal_entity: GOL-000001
+    applicability:
+      op: eq
+      var: workflow_mode
+      value: RAW_TO_DCP
+    exclusions: []
+    origin: curated
+    min_autonomy: reversible
+    report_template: RPT-000001
+    steps:
+    - step_id: s01_load
+      step_kind: capability
+      intent: Load RAW image in Stage 01
+      effects:
+      - var: raw_loaded
+        set: true
+      - var: workflow_mode
+        set: RAW_TO_DCP
+      capability_any_of:
+      - capability:load_stage_01_image
+    - step_id: s02_detect
+      step_kind: capability
+      intent: Detect chart corners in Stage 02
+      effects:
+      - var: target_detected
+        set: true
+      capability_any_of:
+      - capability:detect_stage_02_target
+      guard:
+        op: eq
+        var: raw_loaded
+        value: true
+    - step_id: s03_confirm
+      step_kind: capability
+      intent: Confirm 4-corner ROI geometry
+      effects:
+      - var: target_geometry_confirmed
+        set: true
+      capability_any_of:
+      - capability:confirm_stage_02_target
+      guard:
+        op: eq
+        var: target_detected
+        value: true
+    - step_id: s04_cgats
+      step_kind: capability
+      intent: Load CGATS reference data in Stage 03
+      effects:
+      - var: reference_loaded
+        set: true
+      - var: illuminant_declared
+        set: true
+      - var: observer_declared
+        set: true
+      - var: xyz_scale_declared
+        set: true
+      capability_any_of:
+      - capability:load_stage_03_cgats
+    - step_id: s05_sample
+      step_kind: capability
+      intent: Sample patch RGB values in Stage 04
+      effects:
+      - var: measurements_sampled
+        set: true
+      capability_any_of:
+      - capability:run_stage_04_sampling
+      guard:
+        op: and
+        args:
+        - op: eq
+          var: target_geometry_confirmed
+          value: true
+        - op: eq
+          var: reference_loaded
+          value: true
+    - step_id: s06_uniformity
+      step_kind: capability
+      intent: Run Stage 05 spatial uniformity check
+      effects:
+      - var: uniformity_checked
+        set: true
+      capability_any_of:
+      - capability:run_stage_05_uniformity
+      guard:
+        op: eq
+        var: measurements_sampled
+        value: true
+    - step_id: s07_prepare
+      step_kind: capability
+      intent: Prepare calibration dataset in Stage 05-06
+      effects:
+      - var: prepared_dataset_available
+        set: true
+      capability_any_of:
+      - capability:prepare_stage_05_06_dataset
+      guard:
+        op: eq
+        var: measurements_sampled
+        value: true
+    - step_id: s08_fit
+      step_kind: capability
+      intent: Fit and compare Stage 07 RGB-to-XYZ models
+      effects:
+      - var: fitted_model_count
+        set: 1
+      capability_any_of:
+      - capability:fit_and_compare_stage_07_models
+      guard:
+        op: eq
+        var: prepared_dataset_available
+        value: true
+    - step_id: s09_validate
+      step_kind: capability
+      intent: Validate fitted model in Stage 08
+      effects: []
+      capability_any_of:
+      - capability:run_stage_08_validation
+      guard:
+        op: ge
+        var: fitted_model_count
+        value: 1
+    - step_id: s10_tone
+      step_kind: capability
+      intent: Configure Stage 08b tone curve
+      effects:
+      - var: tone_curve_preset
+        set: LINEAR_IDENTITY
+      capability_any_of:
+      - capability:configure_stage_08b_tone_curve
+    - step_id: s11_export
+      step_kind: capability
+      intent: Export DCP profile in Stage 09
+      effects:
+      - var: profile_exported
+        set: true
+      capability_any_of:
+      - capability:export_stage_09_profile
+      guard:
+        op: ge
+        var: fitted_model_count
+        value: 1
+    edges:
+    - src_step: s01_load
+      dst_step: s02_detect
+      condition: null
+      edge_kind: seq
+    - src_step: s02_detect
+      dst_step: s03_confirm
+      condition: null
+      edge_kind: seq
+    - src_step: s03_confirm
+      dst_step: s04_cgats
+      condition: null
+      edge_kind: seq
+    - src_step: s04_cgats
+      dst_step: s05_sample
+      condition: null
+      edge_kind: seq
+    - src_step: s05_sample
+      dst_step: s06_uniformity
+      condition: null
+      edge_kind: seq
+    - src_step: s06_uniformity
+      dst_step: s07_prepare
+      condition: null
+      edge_kind: seq
+    - src_step: s07_prepare
+      dst_step: s08_fit
+      condition: null
+      edge_kind: seq
+    - src_step: s08_fit
+      dst_step: s09_validate
+      condition: null
+      edge_kind: seq
+    - src_step: s09_validate
+      dst_step: s10_tone
+      condition: null
+      edge_kind: seq
+    - src_step: s10_tone
+      dst_step: s11_export
+      condition: null
+      edge_kind: seq
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: MTH-000002
+  kind: method
+  slug: method_recover_undetected_target_roi
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - core_science
+  - pro_calibration
+  domains:
+  - colorimetry
+  - device_characterization
+  label: Undetected target ROI manual recovery method
+  summary: Recovery procedure using a manual user_gate to place 4-corner ROI before sampling.
+  body:
+    goal_entity: GOL-000002
+    applicability:
+      op: eq
+      var: raw_loaded
+      value: true
+    exclusions: []
+    origin: curated
+    min_autonomy: reversible
+    report_template: RPT-000001
+    steps:
+    - step_id: r01_load
+      step_kind: capability
+      intent: Load capture image in Stage 01
+      effects:
+      - var: raw_loaded
+        set: true
+      capability_any_of:
+      - capability:load_stage_01_image
+    - step_id: r02_detect_attempt
+      step_kind: capability
+      intent: Attempt automatic chart detection
+      effects:
+      - var: target_detected
+        set: false
+      capability_any_of:
+      - capability:detect_stage_02_target
+      guard:
+        op: eq
+        var: raw_loaded
+        value: true
+    - step_id: r03_manual_roi_gate
+      step_kind: user_gate
+      intent: Ask user to place 4-corner ROI manually in GUI
+      effects:
+      - var: target_detected
+        set: true
+      guard:
+        op: eq
+        var: target_detected
+        value: false
+    - step_id: r04_confirm
+      step_kind: capability
+      intent: Confirm manual 4-corner ROI geometry
+      effects:
+      - var: target_geometry_confirmed
+        set: true
+      capability_any_of:
+      - capability:confirm_stage_02_target
+      guard:
+        op: eq
+        var: target_detected
+        value: true
+    - step_id: r05_cgats
+      step_kind: capability
+      intent: Load CGATS reference data
+      effects:
+      - var: reference_loaded
+        set: true
+      capability_any_of:
+      - capability:load_stage_03_cgats
+    - step_id: r06_sample
+      step_kind: capability
+      intent: Run Stage 04 patch sampling
+      effects:
+      - var: measurements_sampled
+        set: true
+      capability_any_of:
+      - capability:run_stage_04_sampling
+      guard:
+        op: and
+        args:
+        - op: eq
+          var: target_geometry_confirmed
+          value: true
+        - op: eq
+          var: reference_loaded
+          value: true
+    edges:
+    - src_step: r01_load
+      dst_step: r02_detect_attempt
+      condition: null
+      edge_kind: seq
+    - src_step: r02_detect_attempt
+      dst_step: r03_manual_roi_gate
+      condition: null
+      edge_kind: seq
+    - src_step: r03_manual_roi_gate
+      dst_step: r04_confirm
+      condition: null
+      edge_kind: seq
+    - src_step: r04_confirm
+      dst_step: r05_cgats
+      condition: null
+      edge_kind: seq
+    - src_step: r05_cgats
+      dst_step: r06_sample
+      condition: null
+      edge_kind: seq
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T20:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: GOL-000001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Generar perfil RAW a DCP en monocaptura
+  translated_from_sha: 0f25c04ab091f8cb99fe59cdba6be08ba7dc87bd7264ac920ab9bc3cc50dd342
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: GOL-000001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Calibrar una captura RAW única de carta clásica en un perfil DCP validado.
+  translated_from_sha: c525901cdb9d5ff9a881d501a428f6db111521bbe96d3d1925be142ef1db80ad
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: GOL-000002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Recuperar geometría de carta no detectada mediante ROI manual
+  translated_from_sha: cfeb934c299fc1d9a74869e5532b6d3fc16c891521121615a2b627e074d262ca
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: GOL-000002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Guiar la confirmación manual de ROI de 4 esquinas y continuar con carga CGATS y muestreo cuando falla
+    la detección automática.
+  translated_from_sha: 9e4588b9a6e18e3fc303213169038fe3762865342baf85656003e8f5d77e1cbe
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-000001
+  version: 1.1.0
+  field: label
+  lang: es
+  text: Método de calibración monocaptura RAW a DCP
+  translated_from_sha: cf79b4834a46a098c3f73916d19e25e7a9fd98464ee5805398ca1ce3998e9177
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-000001
+  version: 1.1.0
+  field: summary
+  lang: es
+  text: Procedimiento completo de calibración monocaptura RAW desde la etapa 01 hasta la exportación DCP en etapa
+    09.
+  translated_from_sha: 3da78ebab20abbe5a07bec69646b3441308089947c8b76e2c1d25f8ac1698528
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-000002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Método de recuperación manual de ROI ante fallo de detección
+  translated_from_sha: b3354c9d560affe5d16a66d66097e4fc451a4b9252ff7f65dba3aa0b489d408d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-000002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Procedimiento de recuperación mediante compuerta manual para situar las 4 esquinas de la ROI antes del
+    muestreo.
+  translated_from_sha: a9b1860b2aba0d0ef73e5de2902965f06d3f58cf69ee32a59815838053279d5a
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T20:00:00Z'
+  glossary_version: 1.0.0

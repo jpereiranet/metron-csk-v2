@@ -1,0 +1,190 @@
+# Goals and methods of imageqa_evo. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: GOL-100001
+  kind: goal
+  slug: imageqa_chart_analysis_and_guide_evaluation
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: Run ImageQA chart analysis and evaluate conformity guide
+  summary: Open project and chart, wait for manual ROI save, run analysis, evaluate guide, and generate PDF report.
+  body:
+    app_id: imageqa_evo
+    intent_keywords:
+    - imageqa
+    - delta-e
+    - oecf
+    - conformity
+    - guide
+    - report
+    example_requests:
+    - Analyze this chart in ImageQA and evaluate against ISO 19264-1
+    required_context:
+      imageqa.project_open: true
+    output_kinds:
+    - analysis_result
+    - pdf_report
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: MTH-100001
+  kind: method
+  slug: method_imageqa_chart_and_guide
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: full
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - cultural_heritage_compliance
+  label: ImageQA chart analysis and guide evaluation method
+  summary: Standard ImageQA workflow enforcing manual ROI gate before analysis and guide evaluation.
+  body:
+    goal_entity: GOL-100001
+    applicability:
+      op: eq
+      var: imageqa.project_open
+      value: true
+    exclusions: []
+    origin: curated
+    min_autonomy: reversible
+    steps:
+    - step_id: iq01_status
+      step_kind: capability
+      intent: Query ImageQA session state
+      capability_any_of:
+      - capability:estado
+      effects:
+      - var: imageqa.project_open
+        set: true
+    - step_id: iq02_open_img
+      step_kind: capability
+      intent: Open chart image in Charts and ROI
+      capability_any_of:
+      - capability:abrir_imagen
+      guard:
+        op: eq
+        var: imageqa.project_open
+        value: true
+      effects:
+      - var: imageqa.active_image_id
+        set: chart_01
+    - step_id: iq03_manual_roi
+      step_kind: user_gate
+      intent: Wait for user to place and save ROI manually in GUI
+      effects:
+      - var: imageqa.roi_saved
+        set: true
+    - step_id: iq04_analyze
+      step_kind: capability
+      intent: Run chart analysis
+      capability_any_of:
+      - capability:ejecutar_analisis
+      guard:
+        op: eq
+        var: imageqa.roi_saved
+        value: true
+      effects: []
+    - step_id: iq05_evaluate_guide
+      step_kind: capability
+      intent: Evaluate conformity guide
+      capability_any_of:
+      - capability:evaluar_guia
+      guard:
+        op: eq
+        var: imageqa.roi_saved
+        value: true
+      effects: []
+    - step_id: iq06_report
+      step_kind: capability
+      intent: Generate PDF report
+      capability_any_of:
+      - capability:generar_informe
+      effects:
+      - var: imageqa.report_generated
+        set: true
+    edges:
+    - src_step: iq01_status
+      dst_step: iq02_open_img
+      condition: null
+      edge_kind: seq
+    - src_step: iq02_open_img
+      dst_step: iq03_manual_roi
+      condition: null
+      edge_kind: seq
+    - src_step: iq03_manual_roi
+      dst_step: iq04_analyze
+      condition: null
+      edge_kind: seq
+    - src_step: iq04_analyze
+      dst_step: iq05_evaluate_guide
+      condition: null
+      edge_kind: seq
+    - src_step: iq05_evaluate_guide
+      dst_step: iq06_report
+      condition: null
+      edge_kind: seq
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: GOL-100001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Ejecutar análisis de carta y evaluar guía en ImageQA
+  translated_from_sha: 4e3172ec2b36f0be5060c10ecfb3bc4e3828dc002b8d9c91a34f15d0100425bd
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: GOL-100001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Abrir proyecto e imagen, esperar ROI manual guardada, analizar, evaluar guía y generar informe PDF.
+  translated_from_sha: 7eac53f217806766d573d85a6ff07c6e396aa139f07060638541aa4340ca011d
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-100001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Método de análisis de carta y evaluación frente a guía en ImageQA
+  translated_from_sha: b2cea34794a5c615c118973e63e69cdcfa41b0de485b316bc82fef736906b088
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: MTH-100001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Flujo estándar de ImageQA con compuerta de ROI manual antes de analizar y evaluar guía.
+  translated_from_sha: 3d4a152f532a0077e9ae01d6e04158a9a5480a355816c5c19531097c3a51bd93
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0

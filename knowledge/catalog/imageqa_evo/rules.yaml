@@ -1,0 +1,280 @@
+# Rules of imageqa_evo. See src/metron_csk/catalog_knowledge.py for the rules of this folder.
+entities:
+- entity_id: RUL-100001
+  kind: rule
+  slug: imageqa_roi_manual_only_guard
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - spatial_image_quality
+  label: Manual ROI required before ImageQA chart analysis
+  summary: Blocks automated chart analysis unless the operator has manually saved the ROI.
+  body:
+    scope: safety
+    predicate:
+      op: eq
+      var: imageqa.roi_saved
+      value: true
+    on_true: roi_saved_verified
+    on_false: require_manual_roi_save
+    on_unknown: block
+    severity: block
+    message_key: imageqa.rule.roi_manual_only
+    message_template: Manual ROI must be saved before running chart analysis (roi_saved={roi_saved}).
+    std_entity: null
+    grounds:
+    - CLM-100001
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-100002
+  kind: rule
+  slug: imageqa_cgats_illuminant_observer_guard
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - spatial_image_quality
+  label: CGATS illuminant and observer required for ImageQA
+  summary: Blocks silent colorimetric inference when CGATS illuminant or observer is undeclared.
+  body:
+    scope: compliance
+    predicate:
+      op: and
+      args:
+      - op: eq
+        var: imageqa.cgats_illuminant_declared
+        value: true
+      - op: eq
+        var: imageqa.cgats_observer_declared
+        value: true
+    on_true: cgats_conditions_declared
+    on_false: block_silent_colorimetric_inference
+    on_unknown: block
+    severity: block
+    message_key: imageqa.rule.cgats_conditions
+    message_template: CGATS illuminant and observer must be declared.
+    std_entity: null
+    grounds:
+    - CLM-100002
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-100003
+  kind: rule
+  slug: imageqa_oecf_uncalibrated_muare_guard
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: bounded
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - spatial_image_quality
+  label: OECF PCHIP calibration guard for Siemens star moire
+  summary: Flags uncalibrated moire analysis when valid >=20-patch OECF LUT is absent.
+  body:
+    scope: applicability
+    predicate:
+      op: eq
+      var: imageqa.oecf_pchip_lut_valid
+      value: true
+    on_true: oecf_pchip_ready
+    on_false: emit_oecf_uncalibrated_flag
+    on_unknown: warn
+    severity: warn
+    message_key: imageqa.rule.oecf_moire
+    message_template: Moire OECF PCHIP calibration valid={oecf_pchip_lut_valid}.
+    std_entity: null
+    grounds:
+    - CLM-100002
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+- entity_id: RUL-100004
+  kind: rule
+  slug: imageqa_icc_jacobian_smoothness_guard
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: eval_only
+  app_ids:
+  - imageqa_evo
+  product_modules:
+  - core_science
+  - imageqa_pro
+  domains:
+  - colorimetry
+  - spatial_image_quality
+  label: ICC 3D LUT Jacobian smoothness guard
+  summary: Flags non-invertible ICC 3D LUTs when minimum Jacobian determinant <= 0.
+  body:
+    scope: safety
+    predicate:
+      op: gt
+      var: imageqa.icc_jacobian_min_det
+      value: 0.0
+    on_true: icc_lut_invertible
+    on_false: flag_icc_lut_folding
+    on_unknown: block
+    severity: error
+    message_key: imageqa.rule.icc_jacobian
+    message_template: ICC 3D LUT minimum Jacobian determinant ({icc_jacobian_min_det}) must be > 0.
+    std_entity: null
+    grounds:
+    - CLM-100002
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-13T21:10:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
+translations:
+- entity_id: RUL-100001
+  version: 1.0.0
+  field: label
+  lang: es
+  text: ROI manual obligatoria antes del análisis en ImageQA
+  translated_from_sha: 0b4d036545053991e3e7a5b2b020f914d565802da8e042698ee026bc887296f4
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100001
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Bloquea el análisis automático si la persona operadora no ha guardado manualmente la ROI.
+  translated_from_sha: 97038074b1c33327d9e166b482664144ccb0e5bea539374fdf51041347e4f011
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100001
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: Se debe guardar manualmente la ROI antes de analizar (roi_saved={roi_saved}).
+  translated_from_sha: 2f4045b902569c48d67370a60c591b7f77b8f084697779bd5f8f9e74776e1473
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100002
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Iluminante y observador CGATS obligatorios en ImageQA
+  translated_from_sha: e74f881d31849587bebd3c40a6b9b677ad17b2b389fa511d3342be3d26b13db6
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100002
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Bloquea la inferencia colorimétrica silenciosa si faltan iluminante u observador CGATS.
+  translated_from_sha: 2115c4f53ca9d7ad16ae0b17913d6bdd53c912ff7b812dd038d12da1995a6115
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100002
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El iluminante y el observador CGATS deben estar declarados.
+  translated_from_sha: 98c49b2f614af8836b4a142aa867e51ed4047058c8e1b5cb8aa9a082085a463f
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100003
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Guarda de calibración OECF PCHIP para muaré
+  translated_from_sha: b154f51335e54e7a1773970c2b2318e968776716a41b092514f794f91a0b5839
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100003
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Marca el análisis de muaré como no calibrado si falta una LUT OECF válida (>=20 parches).
+  translated_from_sha: f47fd0d46bf5fa2a4ed127d95440fcf5a773e9834442ed13fe951dfe59597ee9
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100003
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: Calibración OECF PCHIP para muaré válida={oecf_pchip_lut_valid}.
+  translated_from_sha: 2df0cc8041c321369d58cfc682253a80e8331d740a205a864f5bd6b3e12a79ad
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100004
+  version: 1.0.0
+  field: label
+  lang: es
+  text: Guarda de suavidad jacobiana en LUT 3D ICC
+  translated_from_sha: f5b4e22a6c065c39c226ac452301e5fce67a8fedd80751ca2e0b6b1052321451
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100004
+  version: 1.0.0
+  field: summary
+  lang: es
+  text: Marca LUT 3D ICC no invertibles cuando el determinante jacobiano mínimo <= 0.
+  translated_from_sha: 847fa8be44761fe86e8320266f435aa116f5e3dfc9d2a016bdc650f8776db19f
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
+- entity_id: RUL-100004
+  version: 1.0.0
+  field: message_template
+  lang: es
+  text: El determinante jacobiano mínimo de la LUT 3D ICC ({icc_jacobian_min_det}) debe ser > 0.
+  translated_from_sha: c3c29c8bf45b01db97eb2a45a352eb93aa7d897a6a4c15b427ada78373242362
+  method: human
+  reviewer: jose
+  reviewed_at: '2026-12-13T21:10:00Z'
+  glossary_version: 1.0.0
