@@ -129,6 +129,10 @@ usan las condiciones de cumplimiento y sin argumentos ni rutas.
 - **Pendiente:** publicar en el servidor, el caso en `benchmarks/`, retirar `csk_plan` y `next_actions`, y medir
   la latencia del recorrido con la base remota.
 
+**2026-12-20.** Publicado en el servidor (`2026.12.19-dev.2`, canal `staging`) y recorrido desde un agente, con la
+ejecución registrada. La evaluación está en `benchmarks/goal_suite.py`. Sigue pendiente retirar `csk_plan` y
+`next_actions` y medir la latencia.
+
 ## Consecuencias y límites
 
 - Una sola definición de cada procedimiento, con versión, evidencia y traducción.

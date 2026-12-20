@@ -301,9 +301,9 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 
 - [x] Decisión pura, conductor `metron-actor` y dominio G0 con pruebas
 - [x] `csk_advance` y herramientas de objetivo en camera-calibrations (prototipo local)
-- [ ] Probar por HTTP con el servidor prototipo y desde un agente, con la interfaz abierta
+- [x] Probar por HTTP y desde un agente contra el servidor desplegado (2026-12-20)
 - [x] ADR 0019, fase 1: compilador de `GOL`/`MTH`/`RUL`/`CAP` a dominio y campos nuevos del esquema
 - [x] ADR 0019, fase 2: G0 publicado en la release local y servido desde ella
 - [x] ADR 0019, fase 3: recorridos en K5, escritos en PostgreSQL y leídos por la consulta de la minería
-- [ ] ADR 0019, fase 4: servidor real; caso en `benchmarks/` (comprobado en la base de pruebas; falta publicar en el servidor)
-- [ ] Comprobación con conjunto independiente y diagnóstico cuando no se alcanza el criterio
+- [x] ADR 0019, fase 4: publicado en el servidor; evaluación en `benchmarks/goal_suite.py`. Pendiente retirar `csk_plan` y `next_actions`
+- [ ] Comprobación con conjunto independiente (opcional e informativa desde 2026-12-19) y diagnóstico cuando no se alcanza el criterio
