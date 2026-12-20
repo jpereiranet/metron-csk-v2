@@ -30,8 +30,8 @@ VOCAB_PATH = (
 )
 REAL_MANIFEST_PATH = (
     Path(__file__).resolve().parents[1]
-    / "staging"
-    / "manifests"
+    / "knowledge"
+    / "contracts"
     / "camera_calibration.manifest.json"
 )
 
@@ -244,15 +244,15 @@ def test_manifest_validation_ingestion_coverage_and_drift() -> None:
 
 def test_real_camera_calibration_manifest_ingests_cleanly() -> None:
     if not REAL_MANIFEST_PATH.is_file():
-        pytest.skip("Real exported camera_calibration manifest not present in staging/")
+        pytest.skip("Real exported camera_calibration manifest not present in knowledge/contracts/")
 
     vocab, var_entities = load_vocabulary_yaml(VOCAB_PATH)
     manifest = json.loads(REAL_MANIFEST_PATH.read_text(encoding="utf-8"))
     assert validate_manifest(manifest, vocab=vocab) == []
-    assert len(manifest["tools"]) == 33
+    assert len(manifest["tools"]) == 31
 
     cap_entities = ingest_manifest(manifest, vocab, status="draft")
-    assert len(cap_entities) == 33
+    assert len(cap_entities) == 31
     assert check_manifest_coverage(manifest, cap_entities).ok is True
 
     issues = validate_release_bundle(
@@ -267,7 +267,7 @@ def test_real_camera_calibration_manifest_ingests_cleanly() -> None:
     assert "ui_catalog" in manifest
     assert manifest["ui_catalog"]["default_lang"] == "en"
     assert "es" in manifest["ui_catalog"]["supported_langs"]
-    assert len(manifest["ui_catalog"]["elements"]) >= 1300
+    assert len(manifest["ui_catalog"]["elements"]) >= 1200
     assert any(t.get("ui_element_ids") for t in manifest["tools"])
 
 

@@ -66,7 +66,7 @@ El agente recibe solo el nodo actual: qué observar, qué regla se aplica y qué
 
 ## 5. Herramientas que este grafo no usa
 
-`configure_stage_08b_tone_curve`, `refine_calibration_model`, `run_refinement_pareto_sweep`, `run_stage_10_design_analysis`, `multicapture_load_project`, `analyze_rendered_target`, `diagnose_calibration_session`, `get_scientific_analysis`, `get_all_stage_parameters`.
+`configure_stage_08b_tone_curve`, `refine_calibration_model`, `run_stage_10_design_analysis`, `multicapture_load_project`, `diagnose_calibration_session`, `get_scientific_analysis`, `get_all_stage_parameters`.
 
 No son por ello eliminables: el refinamiento corresponde a E1 y la curva tonal a los perfiles ICC. La poda se decide cuando estén dibujados los grafos de todos los objetivos.
 

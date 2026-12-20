@@ -237,8 +237,9 @@ def test_existing_capabilities_keep_their_id() -> None:
     base = json.loads((ROOT / "knowledge/releases/m9_multiapp_bundle.json").read_text(encoding="utf-8"))
     before = {e["entity_id"]: e["body"]["tool_name"] for e in base["entities"] if e["kind"] == "capability"}
     after = {e["entity_id"]: e["body"]["tool_name"] for e in BUNDLE["entities"] if e["kind"] == "capability"}
-    assert before.items() <= after.items()
-    assert [after[i] for i in set(after) - set(before)] == ["describe_export"]
+    # The base bundle is built from the same contract and registry, so publishing adds nothing.
+    assert before == after
+    assert "describe_export" in after.values()
 
 
 def _served_run(quality: dict[str, float], answer: bool | None = None) -> tuple[Any, InMemoryBundleBackend]:

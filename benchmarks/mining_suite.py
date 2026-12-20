@@ -28,7 +28,7 @@ from metron_csk.mining import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CORPUS = REPO_ROOT / "tests" / "fixtures" / "traces" / "agent_corpus.jsonl"
-MANIFEST = REPO_ROOT / "staging" / "manifests" / "camera_calibration.manifest.json"
+MANIFEST = REPO_ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json"
 VOCAB = REPO_ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
 BUNDLE = REPO_ROOT / "knowledge" / "releases" / "m5_reference_case.json"
 DIA_DIR = REPO_ROOT / "knowledge" / "deliberation"

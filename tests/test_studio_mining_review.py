@@ -28,15 +28,17 @@ from metron_csk.studio.__main__ import main
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads(
-    (ROOT / "staging" / "manifests" / "camera_calibration.manifest.json").read_text("utf-8")
+    (ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json").read_text("utf-8")
 )
 VOCAB, _ = load_vocabulary_yaml(ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml")
 ENTITY_SCHEMA = json.loads((ROOT / "schemas" / "entity.schema.json").read_text("utf-8"))
 
 
 def _with_operations(ops: dict[str, list[str]]) -> dict[str, Any]:
+    """The application's manifest with only the given operations declared."""
     m = deepcopy(MANIFEST)
     for t in m["tools"]:
+        t.pop("operation_ids", None)
         if t["tool_name"] in ops:
             t["operation_ids"] = ops[t["tool_name"]]
     return m
@@ -97,9 +99,9 @@ def test_coverage_tells_what_the_manifest_still_has_to_declare() -> None:
     assert full.complete and not full.legacy_only and not full.unresolved
 
 
-def test_the_application_manifest_does_not_declare_operation_ids_yet() -> None:
-    """Pins the open dependency: when the application starts exporting them, this test must be updated."""
-    assert not any("operation_ids" in t for t in MANIFEST["tools"])
+def test_the_application_manifest_declares_its_operation_ids() -> None:
+    assert any("operation_ids" in t for t in MANIFEST["tools"])
+    assert validate_manifest(MANIFEST, VOCAB) == []
 
 
 # --- MP8: review gate --------------------------------------------------------------------------

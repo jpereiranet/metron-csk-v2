@@ -18,8 +18,8 @@ La migración no cambia contenido: las dos publicaciones generadas son idéntica
 
 ## Consecuencias y límites
 
-- Las publicaciones base se siguen generando con los manifiestos de `staging/manifests`, más antiguos que el de
-  `knowledge/contracts`. La publicación sustituye las capacidades por las actuales. Unificarlos cambia las
-  publicaciones base y queda pendiente.
+- Desde el 2026-12-20 las publicaciones base toman `camera_calibration` de `knowledge/contracts`, con los
+  identificadores registrados en `capability_ids.yaml`; las herramientas retiradas ya no aparecen. `imageqa_evo`
+  y `scientific_raw` no tienen contrato todavía y siguen usando `staging/manifests`.
 - `GOL-000001` se solapa con G0 y alguna afirmación marcada como verificada cita un criterio propio. Se revisan
   aparte.

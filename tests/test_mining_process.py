@@ -112,7 +112,7 @@ def test_segmentation_does_not_depend_on_input_order() -> None:
 
 def test_every_legacy_gui_operation_maps_to_a_tool_of_the_manifest() -> None:
     manifest = json.loads(
-        (ROOT / "staging" / "manifests" / "camera_calibration.manifest.json").read_text("utf-8")
+        (ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json").read_text("utf-8")
     )
     tools = {t["tool_name"] for t in manifest["tools"]}
     missing = {v for v in _APP_OPERATION_TO_TOOL.values() if v is not None} - tools

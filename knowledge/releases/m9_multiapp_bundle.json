@@ -1,7 +1,7 @@
 {
   "release_id": "2026.12.13-m9-multiapp",
   "channel": "production",
-  "capability_digest": "sha256:edff3d6dbdcd7ad5b55d215cd2e358dac4b6803a228db89f2d62e1fe5d01695a",
+  "capability_digest": "sha256:dfba0f4c9ecfb6e553d6b285d3a3fd8903580c737a40b8d50f93e6cd976558bf",
   "required_user_langs": [
     "es"
   ],
@@ -1810,171 +1810,10 @@
       "ip_clearance": "proprietary"
     },
     {
-      "entity_id": "CAP-000001",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-analyze-rendered-target",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [],
-      "domains": [
-        "analysis"
-      ],
-      "label": "camera_calibration.analyze_rendered_target",
-      "summary": "Analiza el error ΔE00, ΔL*, ΔC*ab y ΔH' por parche sobre una imagen procesada en un revelador externo (Adobe Camera Raw, Lightroom, Capture One) o una validación activa, calculando CVaR de cola, exceso sobre la media, separación modelo/pipeline e hipótesis.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "analyze_rendered_target",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "image_path": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Ruta opcional a imagen TIFF/PNG procesada en ACR, Lightroom o Capture One.",
-              "title": "Image Path"
-            },
-            "assumed_color_space": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Espacio de color explícito si la imagen no lleva ICC embebido ('sRGB', 'AdobeRGB', 'ProPhotoRGB', 'DisplayP3').",
-              "title": "Assumed Color Space"
-            },
-            "validation_model_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Alternativa: nombre de un modelo ya validado en Etapa 08 a analizar.",
-              "title": "Validation Model Name"
-            },
-            "patch_table": {
-              "anyOf": [
-                {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Alternativa: tabla de registros por parche con lab_reference y lab_measured.",
-              "title": "Patch Table"
-            },
-            "internal_model_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Modelo interno opcional para separar residuo del modelo vs pipeline externo.",
-              "title": "Internal Model Name"
-            }
-          },
-          "additionalProperties": false
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "read_only",
-        "idempotent": true,
-        "reads_writes": [
-          {
-            "var_name": "reference_loaded",
-            "mode": "reads"
-          }
-        ],
-        "outputs": [],
-        "errors": []
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
       "entity_id": "CAP-000002",
       "kind": "capability",
       "slug": "cap-camera-calibration-auto-calibrate-and-generate-profile",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -1987,7 +1826,7 @@
         "profiles"
       ],
       "label": "camera_calibration.auto_calibrate_and_generate_profile",
-      "summary": "Ejecuta de forma autónoma y trazable el flujo completo desde la Etapa 06 hasta la Etapa 09 (preparación colorimétrica → ajuste multi-modelo + CV agrupada + homogeneidad → validación estadística → política tonal → exportación y verificación round-trip del perfil), una vez que el usuario ha completado la iniciación manual de las Etapas 01-04.",
+      "summary": "Ejecuta de forma autónoma y trazable el flujo completo desde la Etapa 06 hasta la Etapa 09 (preparación colorimétrica → ajuste multi-modelo + CV agrupada + homogeneidad → validación estadística → política tonal → exportación y verificación round-trip del perfil). Requiere las Etapas 01-04 completadas, que el propio agente puede ejecutar con load_stage_01_image, detect_stage_02_target, load_stage_03_cgats y run_stage_04_sampling.",
       "body": {
         "app_id": "camera_calibration",
         "tool_name": "auto_calibrate_and_generate_profile",
@@ -2001,10 +1840,17 @@
               "type": "string"
             },
             "capture_illuminant": {
-              "default": "D65",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
               "description": "Iluminante de adquisición de la escena ('D50', 'D55', 'D65', 'D75', 'A').",
-              "title": "Capture Illuminant",
-              "type": "string"
+              "title": "Capture Illuminant"
             },
             "target_space": {
               "default": "CAPTURE_ILLUMINANT_XYZ",
@@ -2107,8 +1953,8 @@
               "type": "boolean"
             },
             "calibration_manifest_mode": {
-              "default": "basic",
-              "description": "Profundidad del manifiesto CAL cuando format='CAL'/'DCP+CAL' o include_calibration_json=True ('basic', 'extended' o 'experimental').",
+              "default": "full",
+              "description": "Modo del manifiesto CAL cuando format='CAL'/'DCP+CAL' o include_calibration_json=True. Solo existe 'full'; 'basic', 'extended' y 'experimental' se aceptan por compatibilidad.",
               "title": "Calibration Manifest Mode",
               "type": "string"
             },
@@ -2238,7 +2084,10 @@
             "var_name": "exported_profiles"
           }
         ],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.auto_calibrate_and_generate_profile"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -2357,7 +2206,7 @@
       "entity_id": "CAP-000004",
       "kind": "capability",
       "slug": "cap-camera-calibration-configure-stage-08b-tone-curve",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -2600,7 +2449,11 @@
           }
         ],
         "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.configure_stage_08b_tone_curve",
+          "camera_calibration.tone_curve.configure"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -2611,7 +2464,7 @@
       "entity_id": "CAP-000005",
       "kind": "capability",
       "slug": "cap-camera-calibration-confirm-stage-02-target",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -2761,7 +2614,155 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "Missing corners or capture."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.confirm_stage_02_target",
+          "camera_calibration.target.confirm"
         ]
+      },
+      "review": {
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary"
+    },
+    {
+      "entity_id": "CAP-000034",
+      "kind": "capability",
+      "slug": "cap-camera-calibration-describe-export",
+      "version": "1.1.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "public",
+      "exposure": "full",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [],
+      "domains": [
+        "profiles"
+      ],
+      "label": "camera_calibration.describe_export",
+      "summary": "Dice qué modelo ajustado se exportaría y con qué errores, sin escribir nada: el de menor ΔE00 medio entre los que cumplen los límites indicados, o el de menor media si ninguno.",
+      "body": {
+        "app_id": "camera_calibration",
+        "tool_name": "describe_export",
+        "app_version_range": ">=0.1.0 <0.2.0",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "prefer_mean_at_most": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Límite de ΔE00 medio.",
+              "title": "Prefer Mean At Most"
+            },
+            "prefer_worst_at_most": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Límite de ΔE00 máximo.",
+              "title": "Prefer Worst At Most"
+            },
+            "simpler_within": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Margen de ΔE00 medio en el que gana el modelo más simple.",
+              "title": "Simpler Within"
+            },
+            "format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Formato de perfil previsto.",
+              "title": "Format"
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "ok",
+            "action",
+            "stage",
+            "summary",
+            "data"
+          ],
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "action": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "scientific_warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "guardrail_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "statuses": {
+              "type": "object"
+            },
+            "manual_gates": {
+              "type": "object"
+            },
+            "timestamp_utc": {
+              "type": "string"
+            }
+          }
+        },
+        "autonomy": "read_only",
+        "idempotent": true,
+        "reads_writes": [
+          {
+            "var_name": "fitted_models",
+            "mode": "requires"
+          }
+        ],
+        "outputs": [],
+        "errors": []
       },
       "review": {
         "verification_level": "verified"
@@ -2772,7 +2773,7 @@
       "entity_id": "CAP-000006",
       "kind": "capability",
       "slug": "cap-camera-calibration-detect-stage-02-target",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -2918,153 +2919,11 @@
             "error_code": "TARGET_NOT_FOUND",
             "meaning": "No target corners detected in preview."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.detect_stage_02_target",
+          "camera_calibration.target.detect"
         ]
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000007",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-evaluate-palette-and-priorities",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [],
-      "domains": [
-        "analysis"
-      ],
-      "label": "camera_calibration.evaluate_palette_and_priorities",
-      "summary": "Lista las familias cromáticas sensibles integradas, extrae o define una paleta de colores prioritarios (desde imagen de obra/escena, Lab manual o CGATS) y evalúa la cobertura ΔE00 y el tamaño muestral efectivo Kish N_eff frente a la carta.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "evaluate_palette_and_priorities",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "image_path": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Imagen de obra o escena desde la que extraer clusters CIELAB representativos.",
-              "title": "Image Path"
-            },
-            "assumed_color_space": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Espacio de color explícito si image_path carece de perfil ICC embebido.",
-              "title": "Assumed Color Space"
-            },
-            "n_colors": {
-              "default": 8,
-              "description": "Número de colores representativos a extraer por K-Means.",
-              "maximum": 32,
-              "minimum": 1,
-              "title": "N Colors",
-              "type": "integer"
-            },
-            "manual_colors": {
-              "anyOf": [
-                {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Lista manual opcional de colores PaletteColor ({color_id, lab, importance}).",
-              "title": "Manual Colors"
-            },
-            "palette_strength": {
-              "default": 3.0,
-              "description": "Intensidad de ponderación por afinidad paleta↔carta.",
-              "maximum": 10.0,
-              "minimum": 0.0,
-              "title": "Palette Strength",
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "read_only",
-        "idempotent": true,
-        "reads_writes": [],
-        "outputs": [],
-        "errors": []
       },
       "review": {
         "verification_level": "verified"
@@ -3075,7 +2934,7 @@
       "entity_id": "CAP-000008",
       "kind": "capability",
       "slug": "cap-camera-calibration-export-stage-09-profile",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -3100,6 +2959,22 @@
               "description": "Nombre del modelo ajustado en Etapa 07 a exportar.",
               "title": "Model Name",
               "type": "string"
+            },
+            "if_exists": {
+              "default": "overwrite",
+              "description": "Qué hacer si el archivo ya existe: 'overwrite' o 'rename' (guardar con sufijo _2, _3…).",
+              "enum": [
+                "overwrite",
+                "rename"
+              ],
+              "title": "If Exists",
+              "type": "string"
+            },
+            "linear_tone_curve": {
+              "default": false,
+              "description": "Exportar sin la curva tonal configurada, solo en esta exportación.",
+              "title": "Linear Tone Curve",
+              "type": "boolean"
             },
             "output_path": {
               "description": "Ruta de salida del perfil (.dcp, .icc, .cube o .json para LUT2D).",
@@ -3224,8 +3099,8 @@
               "type": "boolean"
             },
             "calibration_manifest_mode": {
-              "default": "basic",
-              "description": "Profundidad del manifiesto CAL: 'basic', 'extended' o 'experimental'.",
+              "default": "full",
+              "description": "El manifiesto CAL tiene un único modo, 'full'. 'basic', 'extended' y 'experimental' se aceptan por compatibilidad y producen el mismo manifiesto completo.",
               "title": "Calibration Manifest Mode",
               "type": "string"
             },
@@ -3312,7 +3187,11 @@
             "var_name": "exported_profiles"
           }
         ],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.export_stage_09_profile",
+          "camera_calibration.profile.export"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -3323,7 +3202,7 @@
       "entity_id": "CAP-000009",
       "kind": "capability",
       "slug": "cap-camera-calibration-fit-and-compare-stage-07-models",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -3431,6 +3310,12 @@
               "description": "Evaluar invarianza/homogeneidad frente a cambios de escala de exposición.",
               "title": "Run Exposure Homogeneity",
               "type": "boolean"
+            },
+            "require_homogeneous": {
+              "default": false,
+              "description": "Si es True, solo pueden resultar elegidos los modelos proporcionales a la exposición (f(k·RGB) = k·f(RGB)), como la casilla 'Require RGB-XYZ proportionality' de la pestaña de modelos.",
+              "title": "Require Homogeneous",
+              "type": "boolean"
             }
           },
           "additionalProperties": false
@@ -3509,7 +3394,12 @@
             "var_name": "fitted_models"
           }
         ],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.fit_and_compare_stage_07_models",
+          "camera_calibration.model.fit",
+          "camera_calibration.models.evaluate"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -3520,7 +3410,7 @@
       "entity_id": "CAP-000010",
       "kind": "capability",
       "slug": "cap-camera-calibration-generate-calibration-manifest",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -3568,8 +3458,8 @@
               "title": "Output Path"
             },
             "mode": {
-              "default": "basic",
-              "description": "Profundidad del análisis: 'basic' (P0), 'extended' (P1) o 'experimental' (P2).",
+              "default": "full",
+              "description": "Modo del manifiesto: solo existe 'full'; 'basic', 'extended' y 'experimental' se aceptan por compatibilidad.",
               "title": "Mode",
               "type": "string"
             },
@@ -3644,6 +3534,10 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "No exported DCP profile found to link .cal manifest."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.cal_manifest.export",
+          "camera_calibration.mcp.generate_calibration_manifest"
         ]
       },
       "review": {
@@ -4141,7 +4035,7 @@
       "entity_id": "CAP-000015",
       "kind": "capability",
       "slug": "cap-camera-calibration-inspect-profile-gamut-and-smoothness",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -4187,7 +4081,7 @@
               "type": "string"
             },
             "gbd_method": {
-              "default": "SMGBD",
+              "default": "CONVEX_HULL",
               "description": "Método reconstructor ('SMGBD', 'ALPHA_SHAPE', 'CONVEX_HULL', 'MCH').",
               "title": "Gbd Method",
               "type": "string"
@@ -4560,7 +4454,7 @@
       "entity_id": "CAP-000018",
       "kind": "capability",
       "slug": "cap-camera-calibration-load-stage-01-image",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -4688,6 +4582,34 @@
         "idempotent": false,
         "reads_writes": [
           {
+            "var_name": "target_geometry_confirmed",
+            "mode": "clears"
+          },
+          {
+            "var_name": "reference_loaded",
+            "mode": "clears"
+          },
+          {
+            "var_name": "measurements_sampled",
+            "mode": "clears"
+          },
+          {
+            "var_name": "uniformity_checked",
+            "mode": "clears"
+          },
+          {
+            "var_name": "prepared_dataset_available",
+            "mode": "clears"
+          },
+          {
+            "var_name": "fitted_model_count",
+            "mode": "clears"
+          },
+          {
+            "var_name": "profile_exported",
+            "mode": "clears"
+          },
+          {
             "var_name": "raw_loaded",
             "mode": "writes"
           },
@@ -4719,6 +4641,10 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "Input capture file invalid."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.load_stage_01_image",
+          "camera_calibration.raw.load"
         ]
       },
       "review": {
@@ -4730,7 +4656,7 @@
       "entity_id": "CAP-000019",
       "kind": "capability",
       "slug": "cap-camera-calibration-load-stage-03-cgats",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -4828,6 +4754,19 @@
               ],
               "default": null,
               "description": "Orden de lectura de carta opcional.",
+              "enum": [
+                "by_id",
+                "row_major_tl",
+                "col_major_tl",
+                "row_major_tr",
+                "row_major_bl",
+                "row_major_br",
+                "col_major_tr",
+                "col_major_bl",
+                "serpentine_row_tl",
+                "serpentine_col_tl",
+                null
+              ],
               "title": "Scan Order"
             }
           },
@@ -4908,6 +4847,10 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "CGATS file invalid or missing."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.cgats.load",
+          "camera_calibration.mcp.load_stage_03_cgats"
         ]
       },
       "review": {
@@ -5029,7 +4972,7 @@
       "entity_id": "CAP-000021",
       "kind": "capability",
       "slug": "cap-camera-calibration-multicapture-load-project",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -5181,6 +5124,9 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "Multicapture project index missing or invalid."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.multicapture_load_project"
         ]
       },
       "review": {
@@ -5192,7 +5138,7 @@
       "entity_id": "CAP-000022",
       "kind": "capability",
       "slug": "cap-camera-calibration-multicapture-run-fusion",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -5462,6 +5408,9 @@
             "error_code": "INSUFFICIENT_CAPTURES",
             "meaning": "Multicapture fusion requires at least 2 captures."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.multicapture_run_fusion"
         ]
       },
       "review": {
@@ -5473,7 +5422,7 @@
       "entity_id": "CAP-000023",
       "kind": "capability",
       "slug": "cap-camera-calibration-prepare-stage-05-06-dataset",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -5495,10 +5444,17 @@
           "type": "object",
           "properties": {
             "capture_illuminant": {
-              "default": "D65",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
               "description": "Iluminante real de captura fotográfica ('D50', 'D55', 'D65', 'D75', 'A').",
-              "title": "Capture Illuminant",
-              "type": "string"
+              "title": "Capture Illuminant"
             },
             "target_space": {
               "default": "CAPTURE_ILLUMINANT_XYZ",
@@ -5534,6 +5490,11 @@
             "virtual_flatfield_action": {
               "default": "diagnostic_only",
               "description": "Cómo aplicar el análisis de uniformidad espacial Virtual Flat-Field ('diagnostic_only', 'inject_spatial_weights', 'compensate_patch_samples').",
+              "enum": [
+                "diagnostic_only",
+                "inject_spatial_weights",
+                "compensate_patch_samples"
+              ],
               "title": "Virtual Flatfield Action",
               "type": "string"
             },
@@ -5555,6 +5516,82 @@
               "default": null,
               "description": "Ruta opcional a un segundo PreparedCalibrationDataset (.npz/.json) independiente para Etapa 08.",
               "title": "Independent Test Dataset Path"
+            },
+            "scan_order": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Orden de lectura de la carta con el que emparejar los parches antes de preparar.",
+              "enum": [
+                "by_id",
+                "row_major_tl",
+                "col_major_tl",
+                "row_major_tr",
+                "row_major_bl",
+                "row_major_br",
+                "col_major_tr",
+                "col_major_bl",
+                "serpentine_row_tl",
+                "serpentine_col_tl",
+                null
+              ],
+              "title": "Scan Order"
+            },
+            "sampling_fraction": {
+              "anyOf": [
+                {
+                  "maximum": 0.9,
+                  "minimum": 0.2,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Fracción de cada parche que se mide; si se indica, se vuelve a medir antes de preparar.",
+              "title": "Sampling Fraction"
+            },
+            "transfer_function": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Solo TIFF: codificación de los valores RGB ('LINEAR', 'SRGB', 'GAMMA'). Si se indica, se vuelve a medir con esa codificación antes de preparar.",
+              "enum": [
+                "LINEAR",
+                "SRGB",
+                "GAMMA",
+                "UNKNOWN",
+                null
+              ],
+              "title": "Transfer Function"
+            },
+            "gamma": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0.1,
+                  "maximum": 5.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Solo TIFF: exponente cuando transfer_function='GAMMA'.",
+              "title": "Gamma"
             }
           },
           "additionalProperties": false
@@ -5611,6 +5648,10 @@
         "idempotent": true,
         "reads_writes": [
           {
+            "var_name": "fitted_model_count",
+            "mode": "clears"
+          },
+          {
             "var_name": "reference_loaded",
             "mode": "requires"
           },
@@ -5638,6 +5679,10 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "Reference or sampled measurements missing."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.dataset.prepare",
+          "camera_calibration.mcp.prepare_stage_05_06_dataset"
         ]
       },
       "review": {
@@ -5778,7 +5823,7 @@
       "entity_id": "CAP-000025",
       "kind": "capability",
       "slug": "cap-camera-calibration-refine-calibration-model",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -5791,7 +5836,7 @@
         "models"
       ],
       "label": "camera_calibration.refine_calibration_model",
-      "summary": "Refina un modelo matricial RGB→XYZ para bajar el error en parches sobre la media (ABOVE_MEAN_HINGE, CVAR_TAIL, LP_NORM, MINIMAX_MEAN_BUDGET) o en familias/paletas sensibles, preservando el punto blanco exacto y opcionalmente aplicando feedback desde ACR y exportando un perfil DCP con ColorMatrix1 bloqueada.",
+      "summary": "Ajusta la matriz 3x3 de un modelo como el panel '8. Refinamiento': se elige qué priorizar (media, equilibrado o peor parche) y, opcionalmente, dar más peso a una paleta o a los parches que fallan al revelar. Conserva el punto blanco si es posible. Exportar el resultado se hace como con cualquier modelo (10. Exportar).",
       "body": {
         "app_id": "camera_calibration",
         "tool_name": "refine_calibration_model",
@@ -5809,90 +5854,16 @@
                 }
               ],
               "default": null,
-              "description": "Modelo base en sesión (None = ajuste lineal OLS inicial).",
+              "description": "Modelo base en sesión (None = el mejor modelo lineal, como en el panel).",
               "title": "Parent Model Name"
             },
-            "mode": {
-              "default": "ABOVE_MEAN_HINGE",
-              "description": "Estrategia objetivo: 'ABOVE_MEAN_HINGE', 'CVAR_TAIL', 'LP_NORM', 'MINIMAX_MEAN_BUDGET', 'THRESHOLD_HINGE', 'PERCEPTUAL_MEAN', 'COMPOSITE'.",
-              "title": "Mode",
+            "priority": {
+              "default": "balanced",
+              "description": "'mean' (media), 'balanced' (equilibrado) o 'worst' (peor parche).",
+              "title": "Priority",
               "type": "string"
             },
-            "max_mean_increment": {
-              "default": 0.35,
-              "description": "Presupuesto máximo admisible de incremento sobre el ΔE00 medio base.",
-              "maximum": 5.0,
-              "minimum": 0.0,
-              "title": "Max Mean Increment",
-              "type": "number"
-            },
-            "max_patch_error": {
-              "anyOf": [
-                {
-                  "exclusiveMinimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Cota superior dura opcional sobre el ΔE00 máximo de cualquier parche.",
-              "title": "Max Patch Error"
-            },
-            "lp_exponent": {
-              "default": 4.0,
-              "description": "Exponente p cuando mode='LP_NORM'.",
-              "maximum": 20.0,
-              "minimum": 1.0,
-              "title": "Lp Exponent",
-              "type": "number"
-            },
-            "cvar_alpha": {
-              "default": 0.8,
-              "description": "Nivel de cola α en (0, 1) para CVaR.",
-              "exclusiveMaximum": 0.99,
-              "exclusiveMinimum": 0.05,
-              "title": "Cvar Alpha",
-              "type": "number"
-            },
-            "above_mean_weight": {
-              "default": 2.5,
-              "description": "Peso del término cuadrático sobre parches que superan la media.",
-              "maximum": 25.0,
-              "minimum": 0.0,
-              "title": "Above Mean Weight",
-              "type": "number"
-            },
-            "preserve_white_point": {
-              "default": true,
-              "description": "Preservar exactamente el punto blanco en el subespacio afín nulo (6 GdL).",
-              "title": "Preserve White Point",
-              "type": "boolean"
-            },
-            "family_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Familias cromáticas sensibles (p. ej. ['skin_tones', 'deep_blue', 'red']).",
-              "title": "Family Ids"
-            },
-            "use_active_palette": {
-              "default": true,
-              "description": "Aplicar ponderación por afinidad si existe una paleta activa en sesión.",
-              "title": "Use Active Palette",
-              "type": "boolean"
-            },
-            "rendered_report_id": {
+            "palette_path": {
               "anyOf": [
                 {
                   "type": "string"
@@ -5902,24 +5873,10 @@
                 }
               ],
               "default": null,
-              "description": "ID opcional de RenderedAnalysisReport para activar feedback adaptativo.",
-              "title": "Rendered Report Id"
+              "description": "Dar más peso a los colores de este .pal. Excluye patch_errors_path y 'worst'.",
+              "title": "Palette Path"
             },
-            "feedback_mode": {
-              "default": "ADAPTIVE_TAIL_WEIGHTING",
-              "description": "Modo de feedback externo ('ADAPTIVE_TAIL_WEIGHTING', 'DAMPED_TARGET_PULLBACK', 'COMBINED').",
-              "title": "Feedback Mode",
-              "type": "string"
-            },
-            "damping_eta": {
-              "default": 0.35,
-              "description": "Factor de amortiguamiento η cuando se usa pullback de objetivos.",
-              "exclusiveMinimum": 0.0,
-              "maximum": 0.75,
-              "title": "Damping Eta",
-              "type": "number"
-            },
-            "export_output_path": {
+            "patch_errors_path": {
               "anyOf": [
                 {
                   "type": "string"
@@ -5929,13 +5886,13 @@
                 }
               ],
               "default": null,
-              "description": "Ruta opcional (.dcp / .icc) para exportar y verificar inmediatamente el perfil refinado.",
-              "title": "Export Output Path"
+              "description": "Dar más peso a los parches que fallan en este CSV (Patch, Reference Lab, Sample Lab), medido sobre una imagen revelada con el perfil del modelo base. Excluye palette_path y 'worst'.",
+              "title": "Patch Errors Path"
             },
-            "preserve_parent_color_matrix": {
+            "apply": {
               "default": true,
-              "description": "En exportación DCP, mantener ColorMatrix1 del padre para fijar AsShot WB en ACR.",
-              "title": "Preserve Parent Color Matrix",
+              "description": "Registrar el modelo ajustado. False solo simula y devuelve los errores.",
+              "title": "Apply",
               "type": "boolean"
             }
           },
@@ -5998,186 +5955,10 @@
           }
         ],
         "outputs": [],
-        "errors": []
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000026",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-run-refinement-pareto-sweep",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [],
-      "domains": [
-        "models"
-      ],
-      "label": "camera_calibration.run_refinement_pareto_sweep",
-      "summary": "Ejecuta un barrido de presupuestos de error medio vs reducción de cola (máx / CVaR80) e identifica los candidatos óptimos en el frente de Pareto.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "run_refinement_pareto_sweep",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "parent_model_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Modelo base opcional en sesión.",
-              "title": "Parent Model Name"
-            },
-            "mode": {
-              "default": "ABOVE_MEAN_HINGE",
-              "description": "Estrategia objetivo base para el barrido de presupuestos.",
-              "title": "Mode",
-              "type": "string"
-            },
-            "budgets": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "number"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Lista de presupuestos max_mean_increment (p. ej. [0.0, 0.08, 0.18, 0.35, 0.60]).",
-              "title": "Budgets"
-            },
-            "family_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Familias cromáticas prioritarias opcionales.",
-              "title": "Family Ids"
-            },
-            "preserve_white_point": {
-              "default": true,
-              "description": "Preservar exactamente el punto blanco en el subespacio afín nulo (6 GdL).",
-              "title": "Preserve White Point",
-              "type": "boolean"
-            },
-            "use_active_palette": {
-              "default": true,
-              "description": "Aplicar ponderación por afinidad si existe una paleta activa en sesión.",
-              "title": "Use Active Palette",
-              "type": "boolean"
-            },
-            "above_mean_weight": {
-              "default": 2.5,
-              "description": "Peso del término cuadrático sobre parches que superan la media.",
-              "maximum": 25.0,
-              "minimum": 0.0,
-              "title": "Above Mean Weight",
-              "type": "number"
-            },
-            "lp_exponent": {
-              "default": 4.0,
-              "description": "Exponente p cuando mode='LP_NORM'.",
-              "maximum": 20.0,
-              "minimum": 1.0,
-              "title": "Lp Exponent",
-              "type": "number"
-            },
-            "cvar_alpha": {
-              "default": 0.8,
-              "description": "Nivel de cola α en (0, 1) para CVaR.",
-              "exclusiveMaximum": 0.99,
-              "exclusiveMinimum": 0.05,
-              "title": "Cvar Alpha",
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "read_only",
-        "idempotent": true,
-        "reads_writes": [
-          {
-            "var_name": "fitted_models",
-            "mode": "requires"
-          }
-        ],
-        "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.refine_calibration_model"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -6188,7 +5969,7 @@
       "entity_id": "CAP-000027",
       "kind": "capability",
       "slug": "cap-camera-calibration-run-stage-04-sampling",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -6233,6 +6014,13 @@
               ],
               "default": null,
               "description": "Estimador por parche ('mean', 'median', 'trimmed_mean').",
+              "enum": [
+                "mean",
+                "median",
+                "trimmed_mean",
+                "winsorized_mean",
+                null
+              ],
               "title": "Estimator"
             },
             "trim_proportion": {
@@ -6320,6 +6108,14 @@
         "idempotent": true,
         "reads_writes": [
           {
+            "var_name": "prepared_dataset_available",
+            "mode": "clears"
+          },
+          {
+            "var_name": "fitted_model_count",
+            "mode": "clears"
+          },
+          {
             "var_name": "raw_loaded",
             "mode": "requires"
           },
@@ -6342,6 +6138,10 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "Target ROI must be confirmed before sampling."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.cfa.sample",
+          "camera_calibration.mcp.run_stage_04_sampling"
         ]
       },
       "review": {
@@ -6353,7 +6153,7 @@
       "entity_id": "CAP-000028",
       "kind": "capability",
       "slug": "cap-camera-calibration-run-stage-05-uniformity",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -6457,7 +6257,11 @@
           }
         ],
         "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.run_stage_05_uniformity",
+          "camera_calibration.uniformity.diagnose"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -6468,7 +6272,7 @@
       "entity_id": "CAP-000029",
       "kind": "capability",
       "slug": "cap-camera-calibration-run-stage-08-validation",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -6519,9 +6323,9 @@
             },
             "bootstrap_iterations": {
               "default": 1000,
-              "description": "Número de remuestreos Bootstrap.",
+              "description": "Número de remuestreos Bootstrap. Con menos de 500 los intervalos salen más estrechos de lo que son; entre 1000 y 10000 el resultado no cambia.",
               "maximum": 10000,
-              "minimum": 100,
+              "minimum": 500,
               "title": "Bootstrap Iterations",
               "type": "integer"
             },
@@ -6613,7 +6417,12 @@
             "var_name": "validated_models"
           }
         ],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.run_stage_08_validation",
+          "camera_calibration.validation.compare",
+          "camera_calibration.validation.model"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -6624,7 +6433,7 @@
       "entity_id": "CAP-000030",
       "kind": "capability",
       "slug": "cap-camera-calibration-run-stage-10-design-analysis",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -6728,7 +6537,10 @@
         "idempotent": true,
         "reads_writes": [],
         "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.run_stage_10_design_analysis"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -6739,7 +6551,7 @@
       "entity_id": "CAP-000031",
       "kind": "capability",
       "slug": "cap-camera-calibration-update-stage-01-02-parameters",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -6752,7 +6564,7 @@
         "raw_target"
       ],
       "label": "camera_calibration.update_stage_01_02_parameters",
-      "summary": "Modifica parámetros de las Etapas 01-02 (fracción ROI sampling_fraction, orientación, layout o ajuste fino de esquinas) y reproyecta la carta. REQUIERE que el usuario haya cargado primero la imagen RAW y marcado su posición manualmente.",
+      "summary": "Modifica parámetros de las Etapas 01-02 (fracción ROI sampling_fraction, orientación, layout o ajuste fino de esquinas) y reproyecta la carta. Reproyectar requiere una imagen cargada y 4 esquinas, procedentes de detect_stage_02_target o indicadas en corners.",
       "body": {
         "app_id": "camera_calibration",
         "tool_name": "update_stage_01_02_parameters",
@@ -7045,7 +6857,10 @@
           }
         ],
         "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.update_stage_01_02_parameters"
+        ]
       },
       "review": {
         "verification_level": "verified"
@@ -7056,7 +6871,7 @@
       "entity_id": "CAP-000032",
       "kind": "capability",
       "slug": "cap-camera-calibration-update-stage-01-metadata",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -7169,6 +6984,9 @@
             "error_code": "STAGE_PRECONDITION_FAILED",
             "meaning": "No capture loaded in Stage 01."
           }
+        ],
+        "operation_ids": [
+          "camera_calibration.mcp.update_stage_01_metadata"
         ]
       },
       "review": {
@@ -7180,7 +6998,7 @@
       "entity_id": "CAP-000033",
       "kind": "capability",
       "slug": "cap-camera-calibration-update-stage-03-04-parameters",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -7193,7 +7011,7 @@
         "cgats_sample"
       ],
       "label": "camera_calibration.update_stage_03_04_parameters",
-      "summary": "Modifica parámetros de las Etapas 03-04 (iluminante/observador/escala CGATS, estimador robusto, trim_proportion, umbral de saturación, modo radiométrico) y permite recargar CGATS o re-muestrear parches. REQUIERE que el usuario haya iniciado manualmente las Etapas 03-04.",
+      "summary": "Modifica parámetros de las Etapas 03-04 (iluminante/observador/escala CGATS, estimador robusto, trim_proportion, umbral de saturación, modo radiométrico) y permite recargar CGATS o re-muestrear parches. Recargar requiere un CGATS cargado (load_stage_03_cgats) y re-muestrear, una carta proyectada.",
       "body": {
         "app_id": "camera_calibration",
         "tool_name": "update_stage_03_04_parameters",
@@ -7265,11 +7083,24 @@
               ],
               "default": null,
               "description": "Secuencia explícita de recorrido CGATS ↔ carta ('by_id', 'row_major_tl', 'col_major_tl', 'row_major_tr', 'row_major_bl', 'row_major_br', 'col_major_tr', 'col_major_bl', 'serpentine_row_tl', 'serpentine_col_tl').",
+              "enum": [
+                "by_id",
+                "row_major_tl",
+                "col_major_tl",
+                "row_major_tr",
+                "row_major_bl",
+                "row_major_br",
+                "col_major_tr",
+                "col_major_bl",
+                "serpentine_row_tl",
+                "serpentine_col_tl",
+                null
+              ],
               "title": "Scan Order"
             },
             "reload_cgats": {
               "default": false,
-              "description": "Recargar y revalidar el archivo CGATS seleccionado por el usuario con estos parámetros.",
+              "description": "Recargar y revalidar el archivo CGATS activo con estos parámetros.",
               "title": "Reload Cgats",
               "type": "boolean"
             },
@@ -7284,6 +7115,13 @@
               ],
               "default": null,
               "description": "Estimador estadístico por parche ('mean', 'median', 'trimmed_mean', 'huber').",
+              "enum": [
+                "mean",
+                "median",
+                "trimmed_mean",
+                "winsorized_mean",
+                null
+              ],
               "title": "Estimator"
             },
             "trim_proportion": {
@@ -7399,7 +7237,10 @@
           }
         ],
         "outputs": [],
-        "errors": []
+        "errors": [],
+        "operation_ids": [
+          "camera_calibration.mcp.update_stage_03_04_parameters"
+        ]
       },
       "review": {
         "verification_level": "verified"

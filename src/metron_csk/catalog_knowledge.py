@@ -20,6 +20,7 @@ from typing import Any
 
 import yaml
 
+from metron_csk.capabilities.identity import REGISTRY_NAME, ingest_app_manifest, load_registry
 from metron_csk.capabilities.manifest import ingest_manifest
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
 from metron_csk.i18n.glossary import default_m9_glossary
@@ -27,6 +28,8 @@ from metron_csk.logic import StateVocabulary
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CATALOG_DIR = REPO_ROOT / "knowledge" / "catalog"
+CONTRACT_DIR = REPO_ROOT / "knowledge" / "contracts"
+# Applications that have not synced a contract yet keep the manifest imported into staging.
 MANIFEST_DIR = REPO_ROOT / "staging" / "manifests"
 VOCAB_DIR = REPO_ROOT / "knowledge" / "vocabularies"
 RELEASE_DIR = REPO_ROOT / "knowledge" / "releases"
@@ -83,14 +86,19 @@ def _relation(src_id: str, rel_type: str, dst_id: str) -> dict[str, Any]:
 
 
 def _load_application(app: _Application) -> _Part:
-    manifest = json.loads((MANIFEST_DIR / f"{app.app_id}.manifest.json").read_text(encoding="utf-8"))
+    contract = CONTRACT_DIR / f"{app.app_id}.manifest.json"
+    source = contract if contract.exists() else MANIFEST_DIR / contract.name
+    manifest = json.loads(source.read_text(encoding="utf-8"))
     vocab, variables = load_vocabulary_yaml(VOCAB_DIR / f"{app.app_id}.state_vars.yaml")
-    capabilities = ingest_manifest(manifest, vocab)
-    by_tool: dict[str, str] = {}
-    for capability in capabilities:
-        number = int(str(capability["entity_id"]).split("-")[1])
-        capability["entity_id"] = f"CAP-{app.capability_offset + number:06d}"
-        by_tool[str(capability["body"]["tool_name"])] = capability["entity_id"]
+    if contract.exists():  # registered ids, the same as a publication uses
+        registry = load_registry(CONTRACT_DIR / REGISTRY_NAME)
+        capabilities = ingest_app_manifest(manifest, vocab, registry)
+    else:
+        capabilities = ingest_manifest(manifest, vocab)
+        for capability in capabilities:
+            number = int(str(capability["entity_id"]).split("-")[1])
+            capability["entity_id"] = f"CAP-{app.capability_offset + number:06d}"
+    by_tool = {str(c["body"]["tool_name"]): str(c["entity_id"]) for c in capabilities}
 
     folder = CATALOG_DIR / app.app_id
     authored: list[dict[str, Any]] = []

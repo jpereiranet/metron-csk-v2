@@ -123,7 +123,7 @@ def main() -> int:
         print("2. process mining")
         vocab, _ = load_vocabulary_yaml(ROOT / "knowledge/vocabularies/camera_calibration.state_vars.yaml")
         manifest = json.loads(
-            (ROOT / "staging/manifests/camera_calibration.manifest.json").read_text("utf-8")
+            (ROOT / "knowledge/contracts/camera_calibration.manifest.json").read_text("utf-8")
         )
         caps = {
             e["body"]["tool_name"]: e["entity_id"]

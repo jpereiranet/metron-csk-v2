@@ -16,7 +16,7 @@ from metron_csk.mining import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PATH = REPO_ROOT / "staging" / "manifests" / "camera_calibration.manifest.json"
+MANIFEST_PATH = REPO_ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json"
 VOCAB_PATH = REPO_ROOT / "knowledge" / "vocabularies" / "camera_calibration.state_vars.yaml"
 V1_TRACE_PATH = Path(
     r"c:\Users\jose\PycharmProjects\GITHUB\metron-csk\workspace\sources\internal_lab\SES-6d33d2e0ff18\bf6f0e0142e5895f\canonical\events.jsonl"
