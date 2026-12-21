@@ -316,6 +316,7 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [x] Excepción del tope de 2,5 por un pico mayor de 3 (RUL-900201) y método de picos MTH-900201 ejecutable, probado con app simulada (`tests/test_domain_refinement.py`)
 - [x] `csk_run_refinement` en camera-calibrations (`GoalRunner.run_refinement`): arranca el objetivo con `refine.weighting` y los tres métodos son ejecutables (2026-12-21)
 - [x] Probado con una captura real (`_DSC3537`, D90) los tres métodos y G0, con motor local; corregido el cruce de identificadores de parche (docs/GRAFO_REFINAMIENTO_E1_E4.md, apartado 7)
+- [x] Publicado en `staging` como `2026.12.21-dev.2` (2026-12-21); falta reiniciar el servidor en Coolify y probar con un agente
 - [ ] Probar con una captura con caída de luz, una paleta real y un conjunto independiente
 - [ ] Comparación contra los demás modelos antes de refinar (R4.5)
 - [ ] Validación cruzada del refinado en la app (R4.3)
