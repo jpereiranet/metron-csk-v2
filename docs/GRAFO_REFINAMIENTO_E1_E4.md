@@ -74,14 +74,13 @@ Reglas de recorrido: las del grafo de G0 (apartado 3 de [GRAFO_OBJETIVO_G0.md](G
 
 ## 4. Conocimiento nuevo propuesto
 
-Publicados en `knowledge/` (ensayo de publicación correcto, 2026-12-21): RUL-900201 a 900203, GOL-900200, MTH-900201 a 900203 y DIA-900034 a 900037.
+Publicados en `knowledge/` (ensayo de publicación correcto, 2026-12-21): RUL-900201 y 900202, GOL-900200, MTH-900201 a 900203 y DIA-900034 a 900037.
 Los umbrales son criterio declarado del laboratorio, no normas. Los tres métodos (picos, paleta y errores de imageQA) son ejecutables: la app declara al arrancar `refine.weighting` (`none`, `palette` o `errors`) y eso elige el método. Se lanzan con `csk_run_refinement` (camera-calibrations, `mcp/acting.py`); el fichero viaja como entrada de la ejecución y nunca pasa por el servicio.
 
 | Id propuesto | Tipo | Contenido | Estado |
 |---|---|---|---|
 | RUL-900201 | regla | Media tras refinar ≤ 2, o ≤ 2,5 solo si el máximo previo supera 3 y el refinado lo baja | Publicada en `knowledge/` |
 | RUL-900202 | regla | Mejora mínima en el criterio elegido (propuesta: 0,1 ΔE00 en la media o 0,3 en el máximo; coincide con la tolerancia de G0) | Decidido; necesita `gain` en el resultado (apartado 5) |
-| RUL-900203 | regla | El resultado debe estar medido en `test_dataset` para aplicarse sin preguntar | Decidido; evaluable con el resultado actual |
 | GOL-900200 | objetivo | Refinar para un propósito (E1/E4) | Borrador |
 | MTH-900201 | método | Contener picos: simular con `worst`, juzgar con las reglas, preguntar si no cumplen, aplicar | Ejecutable (app simulada); `MTH-900202` y `900203` igual, elegidos por `refine.weighting` |
 | MTH-900202 | método | Paleta: simular con `palette_path`, juzgar cobertura, aplicar | Borrador |
@@ -117,3 +116,26 @@ Los umbrales son criterio declarado del laboratorio, no normas. Los tres método
 | 7 | Prioridad por defecto | Explícita en cada llamada |
 
 Las reglas siguen en `staging/` hasta que la app devuelva la cobertura y el tope absoluto (apartado 5): sin ellas, R1 y R3 no pueden evaluarse.
+
+## 7. Prueba con una captura real (2026-12-21)
+
+Captura `_DSC3537.NEF` (Nikon D90, ColorChecker Passport) con la referencia `Passport_M0_flipRC` (CGATS medido sobre la propia carta).
+La aplicación real se conectó a un motor de Metron en memoria con la release local: nada se publicó en el servidor.
+
+| Recorrido | Resultado |
+|---|---|
+| G0 | `linear_ccm`, media 1,30, máximo 2,21; exportado. Se detuvo en DIA-900014 (sobrescritura) y DIA-900033 (nombre del perfil) |
+| Picos (`worst`) | Media 1,126 a 1,225 y máximo 2,155 a 1,720. Cumple las reglas por el máximo; al aplicar, DIA-900036 avisó de que se mide sobre los datos de ajuste |
+| Paleta de azules (`.pal` de prueba) | Media 1,126 a 1,125 y máximo 2,155 a 2,376. Sin mejora (máximo peor): el objetivo preguntó antes de aplicar |
+| Errores de imageQA | Media 1,126 a 1,007 y máximo 2,155 a 1,996. DIA-900035 avisó del blanco liberado; las reglas se cumplen sin preguntar |
+
+Defectos hallados y corregidos:
+
+1. **Identificadores de parche** (`camera-calibrations`, `refinement/adaptive.py`): el fichero de imageQA usa los de la referencia (`A1`..`D6`) y el
+   dataset los del muestreo (`001`..`024`); con solape 0 el refinamiento por errores fallaba con «Insufficient reliable overlapping patches (0)».
+   Ahora se cruzan por posición cuando no coincide ningún identificador y los recuentos son iguales.
+2. **Pregunta duplicada:** el objetivo preguntaba si aplicar una simulación medida sobre los datos de ajuste y DIA-900036 lo volvía a preguntar al aplicar.
+   Se retiró `RUL-900203`; esa comprobación la hace solo DIA-900036.
+
+No cubierto: caída de luz y paleta real (la paleta es un `.pal` de prueba con cinco azules); DIA-900034 (cobertura) no llegó a dispararse;
+las decisiones se tomaron con la opción del agente, no con una persona; el conjunto independiente no se cargó.

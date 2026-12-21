@@ -4,6 +4,7 @@
 # The application states how the adjustment is weighted (refine.weighting: none, palette or errors) when it starts the
 # goal; that picks the method, and the file it needs travels as an input of the run, never through the service.
 # MTH-900204 applies when the three rules do not hold; its predicate repeats them because applicability cannot reference rules.
+# Whether the figures were measured apart from the fit is asked by DIA-900036 when the adjustment is applied, so the goal does not ask it twice.
 - entity_id: RUL-900201
   version: 0.1.0
   kind: rule
@@ -62,25 +63,6 @@
     declared_criterion:
       declared_by: laboratory
       declared_on: '2026-12-21'
-- entity_id: RUL-900203
-  version: 0.1.0
-  kind: rule
-  slug: refined_measured_apart
-  body:
-    scope: acceptance
-    predicate: &id003
-      op: eq
-      var: finding.refine_calibration_model.measured_on
-      value: test_dataset
-    on_true: accept
-    on_false: ask
-    on_unknown: ask
-    severity: warn
-    message_key: rule.refined_measured_apart
-    message_template: 'Laboratory criterion (not a norm): a refinement is judged on data it was not fitted to.'
-    declared_criterion:
-      declared_by: laboratory
-      declared_on: '2026-12-18'
 - entity_id: GOL-900200
   kind: goal
   slug: refine_for_purpose
@@ -116,7 +98,6 @@
         args:
         - rule: RUL-900201
         - rule: RUL-900202
-        - rule: RUL-900203
       - op: eq
         var: refine.accept_simulation
         value: true
@@ -264,7 +245,6 @@
         args:
         - *id001
         - *id002
-        - *id003
     origin: curated
     executable: true
     rank: 1
@@ -274,7 +254,7 @@
       intent: refine.accept_simulation
       ask_var: refine.accept_simulation
       question: The simulated refinement does not meet the laboratory reference (mean at most 2 dE00, or 2.5 to
-        lower a maximum above 3; improvement of at least 0.1; measured on independent data). Apply it anyway?
+        lower a maximum above 3; improvement of at least 0.1 dE00). Apply it anyway?
       show:
       - var: finding.refine_calibration_model.delta_e00.mean.before
         label: Mean before (dE00)
@@ -284,6 +264,4 @@
         label: Maximum before (dE00)
       - var: finding.refine_calibration_model.delta_e00.max.after
         label: Maximum after (dE00)
-      - var: finding.refine_calibration_model.measured_on
-        label: Measured on
     edges: []

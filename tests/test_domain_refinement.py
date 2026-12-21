@@ -79,7 +79,6 @@ def test_a_mean_up_to_2_5_is_the_price_of_lowering_a_peak_above_3() -> None:
     [
         App(mean=(2.6, 2.4), peak=(2.9, 2.5)),  # no peak above 3 to justify a mean above 2
         App(mean=(1.9, 1.85), peak=(2.5, 2.46)),  # gain under 0.1 in both the mean and the maximum
-        App(measured_on="fit_dataset"),  # not measured apart from the fit
     ],
 )
 def test_a_refinement_outside_the_reference_asks_before_applying(app: App) -> None:
@@ -90,16 +89,18 @@ def test_a_refinement_outside_the_reference_asks_before_applying(app: App) -> No
 
 
 def test_refusing_applies_nothing() -> None:
-    app = App(measured_on="fit_dataset")
+    app = App(mean=(1.9, 1.85), peak=(2.5, 2.46))
     _, conductor = _run(app)
     assert conductor.answer(False)["kind"] == "failed"
     assert [c["apply"] for c in app.calls] == [False]
 
 
-def test_an_unknown_measurement_never_counts_as_independent() -> None:
-    app = App(measured_on=None)
-    order, _ = _run(app)
-    assert order["kind"] in {"ask", "failed"} and [c["apply"] for c in app.calls] == [False]
+def test_where_it_was_measured_is_left_to_the_decision_point_when_applying() -> None:
+    # DIA-900036 asks it at apply time; the goal must not ask the same thing a second time.
+    for measured in ("fit_dataset", None):
+        app = App(measured_on=measured)
+        assert _run(app)[0]["kind"] == "done"
+
 
 
 @pytest.mark.parametrize(
