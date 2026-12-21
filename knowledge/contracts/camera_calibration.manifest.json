@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:dfba0f4c9ecfb6e553d6b285d3a3fd8903580c737a40b8d50f93e6cd976558bf",
+ "capability_digest": "sha256:0a84f84c30f7a730edfb7bc3572cd4c5cf92433e338c6f57cfcbf93750b2f6cd",
  "tools": [
   {
    "tool_name": "auto_calibrate_and_generate_profile",
@@ -3687,7 +3687,7 @@
      },
      "priority": {
       "default": "balanced",
-      "description": "'mean' (media), 'balanced' (equilibrado) o 'worst' (peor parche).",
+      "description": "'mean' (media), 'balanced' (equilibrado) o 'worst' (peor parche). Indicarla siempre: 'mean' es el criterio general; 'worst' para contener picos.",
       "title": "Priority",
       "type": "string"
      },
@@ -3714,7 +3714,7 @@
        }
       ],
       "default": null,
-      "description": "Dar más peso a los parches que fallan en este CSV (Patch, Reference Lab, Sample Lab), medido sobre una imagen revelada con el perfil del modelo base. Excluye palette_path y 'worst'.",
+      "description": "Dar más peso a los parches que fallan en este JSON patch_errors exportado por imageQA, medido sobre una imagen revelada con el perfil del modelo base. Excluye palette_path y 'worst'.",
       "title": "Patch Errors Path"
      },
      "apply": {
@@ -14967,6 +14967,76 @@
     }
    },
    {
+    "ui_id": "refinement.coverage_failed",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Palette coverage could not be computed: {detail}",
+    "translations": {
+     "es": "No se pudo calcular la cobertura de la paleta: {detail}"
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_max_weight",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Highest patch weight: {weight:.2f} ({patch}); 1.00 means no extra weight",
+    "translations": {
+     "es": "Peso máximo de un parche: {weight:.2f} ({patch}); 1,00 significa sin peso extra"
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_need_dataset",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Prepare the dataset in 5. Colorimetry to see how well the chart covers this palette.",
+    "translations": {
+     "es": "Prepara el conjunto de datos en 5. Colorimetría para ver cuánto cubre la carta esta paleta."
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_neff",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Weight shared by N_eff {neff:.1f} of {count} patches",
+    "translations": {
+     "es": "Peso repartido entre N_eff {neff:.1f} de {count} parches"
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_orphans",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "{orphans} of {total} colours are farther than {limit:.0f} ΔE00 from every patch.",
+    "translations": {
+     "es": "{orphans} de {total} colores están a más de {limit:.0f} ΔE00 de cualquier parche."
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_served",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Palette served by the chart: {served:.0%}",
+    "translations": {
+     "es": "Paleta cubierta por la carta: {served:.0%}"
+    }
+   },
+   {
+    "ui_id": "refinement.coverage_tooltip",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "Patch weight = 1 + 3 × affinity to the palette. A palette the chart serves poorly leaves the weights near 1 and the adjustment barely changes.",
+    "translations": {
+     "es": "Peso del parche = 1 + 3 × afinidad con la paleta. Una paleta poco cubierta por la carta deja los pesos cerca de 1 y el ajuste apenas cambia."
+    }
+   },
+   {
     "ui_id": "refinement.ctx.err_alignment_capture",
     "context": "RefinementContext",
     "stage_key": "refinement",
@@ -15201,9 +15271,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Measure the CSV on an image rendered with the profile of the base model, against the same chart reference.",
+    "label_en": "Export it from the Delta E analysis of imageQA, for an image rendered with the profile of the base model, against the same chart reference.",
     "translations": {
-     "es": "Mida el CSV en una imagen revelada con el perfil del modelo base, contra la misma referencia de carta."
+     "es": "Expórtelo desde el análisis Delta E de imageQA, de una imagen revelada con el perfil del modelo base, contra la misma referencia de carta."
     }
    },
    {
@@ -15211,9 +15281,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "action_button",
-    "label_en": "Load CSV...",
+    "label_en": "Load JSON...",
     "translations": {
-     "es": "Cargar CSV..."
+     "es": "Cargar JSON..."
     }
    },
    {
@@ -15341,9 +15411,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "label",
-    "label_en": "Load the CSV to simulate, or choose another option.",
+    "label_en": "Load the JSON to simulate, or choose another option.",
     "translations": {
-     "es": "Cargue el CSV para simular, o elija otra opción."
+     "es": "Cargue el JSON para simular, o elija otra opción."
     }
    },
    {
@@ -15381,9 +15451,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "placeholder",
-    "label_en": "No CSV loaded",
+    "label_en": "No JSON loaded",
     "translations": {
-     "es": "Ningún CSV cargado"
+     "es": "Ningún JSON cargado"
     }
    },
    {
@@ -15520,6 +15590,26 @@
     }
    },
    {
+    "ui_id": "refinement.spectral_hint",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "This palette carries reconstructed spectra ({usable} of {total} colours usable). They are validated, but the adjustment still uses Lab only: the simulation of the camera capture is not available yet.",
+    "translations": {
+     "es": "Esta paleta lleva espectros reconstruidos ({usable} de {total} colores utilizables). Se validan, pero el ajuste sigue usando solo Lab: la simulación de la captura de la cámara aún no está disponible."
+    }
+   },
+   {
+    "ui_id": "refinement.spectral_hint_none",
+    "context": "RefinementPanel",
+    "stage_key": "refinement",
+    "kind": "label",
+    "label_en": "None of the spectra of this palette is usable: it works as a Lab-only palette.",
+    "translations": {
+     "es": "Ninguno de los espectros de esta paleta es utilizable: funciona como paleta solo Lab."
+    }
+   },
+   {
     "ui_id": "refinement.status_agent_result",
     "context": "RefinementPanel",
     "stage_key": "refinement",
@@ -15534,9 +15624,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Applied: model '{name}' registered in the session. To measure it with a CSV, export it in 10. Export and choose it here as base model.",
+    "label_en": "Applied: model '{name}' registered in the session. To measure it in imageQA, export it in 10. Export and choose it here as base model.",
     "translations": {
-     "es": "Aplicado: modelo '{name}' registrado en la sesión. Para medirlo con un CSV, expórtelo en 10. Exportar y elíjalo aquí como modelo base."
+     "es": "Aplicado: modelo '{name}' registrado en la sesión. Para medirlo en imageQA, expórtelo en 10. Exportar y elíjalo aquí como modelo base."
     }
    },
    {

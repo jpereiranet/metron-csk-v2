@@ -1,0 +1,54 @@
+id: DIA-900034
+version: 0.1.0
+label: The chart serves the palette poorly
+entity:
+  slug: palette_poorly_served_by_the_chart
+  summary: Less than half of the palette has a nearby patch, or more than a quarter of its colours are orphans.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Palette weights stay near 1 and the refinement barely changes
+  causes:
+  - chart_patches_far_from_the_palette_colours
+  discriminating_checks:
+  - Read the coverage summary of the palette
+  remedies:
+  - Add training data near the orphan colours
+  - for example measured samples of the work
+deliberation:
+  before:
+  - refine_calibration_model
+  when:
+    op: or
+    args:
+    - op: lt
+      var: finding.refine_calibration_model.palette_coverage.served
+      value: 0.5
+    - op: gt
+      var: finding.refine_calibration_model.palette_coverage.orphan_fraction
+      value: 0.25
+  decider: user
+  question: The chart has few patches near the colours of this palette, so the refinement will behave almost like
+    an unweighted one. Continue anyway?
+  rationale: 'Palette weights are absolute: a palette the chart serves badly leaves them near 1. The palette is
+    not edited to fit the chart; the remedy is more training data near those colours.'
+  show:
+  - var: finding.refine_calibration_model.palette_coverage.served
+    label: Palette served by the chart
+  - var: finding.refine_calibration_model.palette_coverage.orphan_fraction
+    label: Orphan colours (fraction)
+  recommended: more_data
+  delegable: false
+  options:
+  - id: more_data
+    label: Add training data near those colours first
+    actor: user
+  - id: continue
+    label: Continue with the palette as it is
+    actor: agent

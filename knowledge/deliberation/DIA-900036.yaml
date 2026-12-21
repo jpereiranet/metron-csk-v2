@@ -1,0 +1,50 @@
+id: DIA-900036
+version: 0.1.0
+label: The refinement is measured on the data it was fitted to
+entity:
+  slug: refinement_without_independent_data
+  summary: The simulated improvement was computed on the fit dataset, not on an independent one.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Improvement shown without an independent test set
+  causes:
+  - no_independent_validation_dataset_loaded_or_it_was_rejected
+  discriminating_checks:
+  - Read test_dataset_note in the result
+  remedies:
+  - Load an independent or virtual validation set aligned with the capture
+deliberation:
+  before:
+  - refine_calibration_model
+  when:
+    op: eq
+    var: finding.refine_calibration_model.measured_on
+    value: fit_dataset
+  decider: user
+  question: The improvement was measured on the same patches the adjustment was fitted to. Apply it without an independent
+    check?
+  rationale: The refined matrix is chosen to lower the error on these patches, so the figure is optimistic. Without
+    independent data it cannot be compared with the cross-validated error of the other models.
+  show:
+  - var: finding.refine_calibration_model.delta_e00.mean.after
+    label: Mean after (dE00)
+  - var: finding.refine_calibration_model.delta_e00.max.after
+    label: Maximum after (dE00)
+  - var: finding.refine_calibration_model.test_dataset_note
+    label: Why no test set
+  recommended: load_independent
+  delegable: false
+  options:
+  - id: load_independent
+    label: Load an independent set and simulate again
+    actor: user
+  - id: apply
+    label: Apply and declare that generalisation is not checked
+    actor: agent

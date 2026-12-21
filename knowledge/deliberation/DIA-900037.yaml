@@ -1,0 +1,46 @@
+id: DIA-900037
+version: 0.1.0
+label: The external errors may not belong to the base profile
+entity:
+  slug: external_errors_may_not_match_base_profile
+  summary: The imageQA file reports a renderer divergence or an unverified patch order.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - EXTERNAL_RENDERER_DIVERGENCE or unverified patch order in the report
+  causes:
+  - image_rendered_with_another_profile_or_chart_order_not_verified
+  discriminating_checks:
+  - Check the profile used to render the analysed image
+  remedies:
+  - Export the base model
+  - render with it and measure again
+deliberation:
+  before:
+  - refine_calibration_model
+  when:
+    op: contains
+    var: finding.refine_calibration_model.report_hypothesis_ids
+    value: EXTERNAL_RENDERER_DIVERGENCE
+  decider: user
+  question: The measured errors do not seem to come from this base profile. Refine with them anyway?
+  rationale: The file does not identify the camera profile, so only the user can confirm it. Weighting by errors
+    that belong to another rendering moves the adjustment in the wrong direction.
+  show:
+  - var: finding.refine_calibration_model.report_hypothesis_ids
+    label: Hypotheses of the report
+  recommended: remeasure
+  delegable: false
+  options:
+  - id: remeasure
+    label: Export the base model and measure it again
+    actor: user
+  - id: continue
+    label: Refine with this file
+    actor: agent

@@ -1,0 +1,289 @@
+# Refinement (E1/E4): rules, goals and methods (docs/GRAFO_REFINAMIENTO_E1_E4.md).
+# Limits are a declared laboratory criterion, not a norm. The command of a step is the controller method
+# (refine_calibration_model), called first with apply=false and again with apply=true once the result is accepted.
+# The application states how the adjustment is weighted (refine.weighting: none, palette or errors) when it starts the
+# goal; that picks the method, and the file it needs travels as an input of the run, never through the service.
+# MTH-900204 applies when the three rules do not hold; its predicate repeats them because applicability cannot reference rules.
+- entity_id: RUL-900201
+  version: 0.1.0
+  kind: rule
+  slug: refined_mean_cap
+  body:
+    scope: acceptance
+    predicate: &id001
+      op: or
+      args:
+      - op: le
+        var: finding.refine_calibration_model.delta_e00.mean.after
+        value: 2.0
+      - op: and
+        args:
+        - op: le
+          var: finding.refine_calibration_model.delta_e00.mean.after
+          value: 2.5
+        - op: gt
+          var: finding.refine_calibration_model.delta_e00.max.before
+          value: 3.0
+        - op: gt
+          var: finding.refine_calibration_model.delta_e00.max.gain
+          value: 0.0
+    on_true: accept
+    on_false: ask
+    on_unknown: ask
+    severity: warn
+    message_key: rule.refined_mean_cap
+    message_template: 'Laboratory criterion (not a norm): the mean after refining is at most 2 dE00, or at most
+      2.5 only as the price of lowering a maximum above 3 dE00.'
+    declared_criterion:
+      declared_by: laboratory
+      declared_on: '2026-12-18'
+- entity_id: RUL-900202
+  version: 0.1.0
+  kind: rule
+  slug: refined_gain
+  body:
+    scope: acceptance
+    predicate: &id002
+      op: or
+      args:
+      - op: ge
+        var: finding.refine_calibration_model.delta_e00.mean.gain
+        value: 0.1
+      - op: ge
+        var: finding.refine_calibration_model.delta_e00.max.gain
+        value: 0.1
+    on_true: accept
+    on_false: ask
+    on_unknown: ask
+    severity: warn
+    message_key: rule.refined_gain
+    message_template: 'Laboratory criterion (not a norm): a refinement improves the mean or the maximum by at least
+      0.1 dE00.'
+    declared_criterion:
+      declared_by: laboratory
+      declared_on: '2026-12-21'
+- entity_id: RUL-900203
+  version: 0.1.0
+  kind: rule
+  slug: refined_measured_apart
+  body:
+    scope: acceptance
+    predicate: &id003
+      op: eq
+      var: finding.refine_calibration_model.measured_on
+      value: test_dataset
+    on_true: accept
+    on_false: ask
+    on_unknown: ask
+    severity: warn
+    message_key: rule.refined_measured_apart
+    message_template: 'Laboratory criterion (not a norm): a refinement is judged on data it was not fitted to.'
+    declared_criterion:
+      declared_by: laboratory
+      declared_on: '2026-12-18'
+- entity_id: GOL-900200
+  kind: goal
+  slug: refine_for_purpose
+  body:
+    app_id: camera_calibration
+    intent_keywords:
+    - refine
+    - palette
+    - blues
+    - skin
+    - contain peaks
+    - colours that matter
+    example_requests:
+    - Take care of these blues
+    - Make sure no colour shoots up
+    output_kinds: []
+    achieved_when:
+      op: eq
+      var: finding.refine_calibration_model.registered
+      value: true
+- entity_id: GOL-900201
+  kind: goal
+  slug: acceptable_refinement
+  body:
+    app_id: camera_calibration
+    intent_keywords: []
+    example_requests: []
+    output_kinds: []
+    achieved_when:
+      op: or
+      args:
+      - op: and
+        args:
+        - rule: RUL-900201
+        - rule: RUL-900202
+        - rule: RUL-900203
+      - op: eq
+        var: refine.accept_simulation
+        value: true
+- entity_id: VAR-900201
+  kind: variable
+  slug: refine.accept_simulation
+  body:
+    var_name: refine.accept_simulation
+    value_type: bool
+- entity_id: VAR-900202
+  kind: variable
+  slug: refine.weighting
+  body:
+    var_name: refine.weighting
+    value_type: string
+- entity_id: MTH-900201
+  kind: method
+  slug: refine_to_contain_peaks
+  body:
+    goal_entity: GOL-900200
+    applicability:
+      op: eq
+      var: refine.weighting
+      value: none
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: false
+        priority: worst
+    - step_id: s2
+      step_kind: sub_method
+      intent: acceptable_refinement
+      goal_entity: GOL-900201
+    - step_id: s3
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: true
+        priority: worst
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+    - src_step: s2
+      dst_step: s3
+      edge_kind: seq
+- entity_id: MTH-900202
+  kind: method
+  slug: refine_for_palette
+  body:
+    goal_entity: GOL-900200
+    applicability:
+      op: eq
+      var: refine.weighting
+      value: palette
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: false
+        priority: mean
+    - step_id: s2
+      step_kind: sub_method
+      intent: acceptable_refinement
+      goal_entity: GOL-900201
+    - step_id: s3
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: true
+        priority: mean
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+    - src_step: s2
+      dst_step: s3
+      edge_kind: seq
+- entity_id: MTH-900203
+  kind: method
+  slug: refine_from_rendered_errors
+  body:
+    goal_entity: GOL-900200
+    applicability:
+      op: eq
+      var: refine.weighting
+      value: errors
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: false
+        priority: mean
+    - step_id: s2
+      step_kind: sub_method
+      intent: acceptable_refinement
+      goal_entity: GOL-900201
+    - step_id: s3
+      step_kind: capability
+      intent: refine_calibration_model
+      capability_any_of:
+      - CAP-000025
+      default_args:
+        apply: true
+        priority: mean
+    edges:
+    - src_step: s1
+      dst_step: s2
+      edge_kind: seq
+    - src_step: s2
+      dst_step: s3
+      edge_kind: seq
+- entity_id: MTH-900204
+  kind: method
+  slug: ask_about_refinement
+  body:
+    goal_entity: GOL-900201
+    applicability:
+      op: not
+      arg:
+        op: and
+        args:
+        - *id001
+        - *id002
+        - *id003
+    origin: curated
+    executable: true
+    rank: 1
+    steps:
+    - step_id: s1
+      step_kind: user_gate
+      intent: refine.accept_simulation
+      ask_var: refine.accept_simulation
+      question: The simulated refinement does not meet the laboratory reference (mean at most 2 dE00, or 2.5 to
+        lower a maximum above 3; improvement of at least 0.1; measured on independent data). Apply it anyway?
+      show:
+      - var: finding.refine_calibration_model.delta_e00.mean.before
+        label: Mean before (dE00)
+      - var: finding.refine_calibration_model.delta_e00.mean.after
+        label: Mean after (dE00)
+      - var: finding.refine_calibration_model.delta_e00.max.before
+        label: Maximum before (dE00)
+      - var: finding.refine_calibration_model.delta_e00.max.after
+        label: Maximum after (dE00)
+      - var: finding.refine_calibration_model.measured_on
+        label: Measured on
+    edges: []

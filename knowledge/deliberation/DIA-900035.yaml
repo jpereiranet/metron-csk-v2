@@ -1,0 +1,47 @@
+id: DIA-900035
+version: 0.1.0
+label: The refinement only works with the white point released
+entity:
+  slug: refinement_releases_the_white_point
+  summary: The simulation could not keep the white point exact and was repeated with it free.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Refinement feasible only with the white point free
+  causes:
+  - base_model_error_at_white_anchor_raises_the_floor_of_the_mean
+  discriminating_checks:
+  - Compare the base model error at the white patch with the others
+  remedies:
+  - Check the white patch and the neutrals before accepting a refined white point
+deliberation:
+  before:
+  - refine_calibration_model
+  when:
+    op: eq
+    var: finding.refine_calibration_model.white_point_released
+    value: true
+  decider: user
+  question: The adjustment is only feasible if the white point is no longer preserved exactly. Apply it?
+  rationale: A released white point can shift the neutrals, which matter in any scene. The base model may have a
+    large error at the white anchor instead.
+  show:
+  - var: finding.refine_calibration_model.delta_e00.mean.before
+    label: Mean before (dE00)
+  - var: finding.refine_calibration_model.delta_e00.mean.after
+    label: Mean after (dE00)
+  recommended: review
+  delegable: false
+  options:
+  - id: review
+    label: Check the white patch and the neutrals first
+    actor: user
+  - id: apply
+    label: Apply with the white point released
+    actor: agent

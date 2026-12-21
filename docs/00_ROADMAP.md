@@ -307,3 +307,14 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 - [x] ADR 0019, fase 3: recorridos en K5, escritos en PostgreSQL y leídos por la consulta de la minería
 - [x] ADR 0019, fase 4: publicado en el servidor; evaluación en `benchmarks/goal_suite.py`; camera-calibrations ya no ofrece el ciclo de plan antiguo (el servidor lo conserva para las otras aplicaciones)
 - [ ] Comprobación con conjunto independiente (opcional e informativa desde 2026-12-19) y diagnóstico cuando no se alcanza el criterio
+
+## Refinamiento E1/E4 ([GRAFO_REFINAMIENTO_E1_E4.md](GRAFO_REFINAMIENTO_E1_E4.md))
+
+- [x] Contrato resincronizado con la etapa 8 reescrita (`refine_calibration_model` CAP-000025 1.4.0)
+- [x] Resultado de la app con cobertura de paleta, `gain`, modelo base e ids de hipótesis (2026-12-21)
+- [x] Reglas RUL-900201 a 900203, GOL-900200, MTH-900201 a 900203 y DIA-900034 a 900037 en `knowledge/` (ensayo de publicación correcto; sin publicar)
+- [x] Excepción del tope de 2,5 por un pico mayor de 3 (RUL-900201) y método de picos MTH-900201 ejecutable, probado con app simulada (`tests/test_domain_refinement.py`)
+- [x] `csk_run_refinement` en camera-calibrations (`GoalRunner.run_refinement`): arranca el objetivo con `refine.weighting` y los tres métodos son ejecutables (2026-12-21)
+- [ ] Probar con capturas reales (sin problemas, caída de luz, paleta de interés)
+- [ ] Comparación contra los demás modelos antes de refinar (R4.5)
+- [ ] Validación cruzada del refinado en la app (R4.3)
