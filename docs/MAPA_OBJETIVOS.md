@@ -69,7 +69,7 @@ Parten del resultado de G0, que se conserva como referencia para mostrar el cost
 | Si no se puede | Pasar a E4: preguntar qué colores se pueden sacrificar y cuáles deben mejorar |
 | Antes de optimizar | Comprobar que el peor parche no sea un defecto de medida |
 | Herramientas | `refine_calibration_model` (`priority`, `palette_path`, `patch_errors_path` si se revela fuera, `apply`) |
-| Conocimiento | Playbooks 07 y 07_1; DIA-900019 |
+| Conocimiento | Playbooks 07, 07_1 y 07_2 (selectores, paleta, cobertura y límites); DIA-900019 |
 | Cómo presentar | Tabla de compromisos: media frente a máximo para cada candidato |
 
 ### E2. Un perfil que generalice
@@ -117,7 +117,7 @@ Los propósitos se agrupan por tipo de escena, es decir, por la paleta que conti
 | No debe empeorar | Media global y máximo más de lo acordado |
 | Primer paso | Cargar la paleta `.pal` como peso del refinamiento (`palette_path`) y simular (`apply=false`) |
 | Herramientas | `refine_calibration_model` (`priority`, `palette_path`, `patch_errors_path` si se revela fuera, `apply`) |
-| Conocimiento | Playbooks 07 y 07_1 |
+| Conocimiento | Playbooks 07, 07_1 y 07_2 |
 | Cómo presentar | Mejora en los colores de interés, coste en los demás y base de la cifra |
 | Límites | Un color sin parches cercanos no se puede comprobar. El refinamiento solo produce una matriz 3×3 |
 
