@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:0a84f84c30f7a730edfb7bc3572cd4c5cf92433e338c6f57cfcbf93750b2f6cd",
+ "capability_digest": "sha256:be42e1751c1878dbc361e103637e043389dae61a5663be20e82a757ab4108d5d",
  "tools": [
   {
    "tool_name": "auto_calibrate_and_generate_profile",
@@ -1154,22 +1154,9 @@
      },
      "illuminant_mode": {
       "default": "SINGLE",
-      "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL').",
+      "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name.",
       "title": "Illuminant Mode",
       "type": "string"
-     },
-     "secondary_model_name": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Segundo modelo ajustado obligatorio cuando illuminant_mode='DUAL'.",
-      "title": "Secondary Model Name"
      },
      "include_calibration_json": {
       "default": false,
@@ -2769,524 +2756,6 @@
    "operation_ids": [
     "camera_calibration.cgats.load",
     "camera_calibration.mcp.load_stage_03_cgats"
-   ]
-  },
-  {
-   "tool_name": "multicapture_get_state",
-   "description": "Inspecciona el estado actual del Panel 4b (Cola Multicaptura): carpeta de proyecto, capturas cargadas, selección activa y resumen de la última fusión MC-01..MC-12.",
-   "stage": "multicapture",
-   "read_only": true,
-   "autonomy": "read_only",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {},
-    "additionalProperties": false
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "capture_count",
-     "mode": "reads"
-    },
-    {
-     "var_name": "captures",
-     "mode": "reads"
-    },
-    {
-     "var_name": "fusion_done",
-     "mode": "reads"
-    }
-   ],
-   "outputs": [
-    {
-     "json_path": "$.data.capture_count",
-     "var_name": "capture_count"
-    },
-    {
-     "json_path": "$.data.captures",
-     "var_name": "captures"
-    }
-   ],
-   "errors": [],
-   "tags": [
-    "stage04b",
-    "multicapture",
-    "queue"
-   ],
-   "product_modules": [
-    "multicapture_pol"
-   ]
-  },
-  {
-   "tool_name": "multicapture_load_project",
-   "description": "Carga un proyecto multicaptura ('captures_index.json') en la cola del Panel 4b aplicando filtros opcionales por polarización, grupo o capture_id.",
-   "stage": "multicapture",
-   "read_only": false,
-   "autonomy": "reversible",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "project_dir": {
-      "description": "Carpeta del proyecto multicaptura que contiene 'captures_index.json'.",
-      "minLength": 1,
-      "title": "Project Dir",
-      "type": "string"
-     },
-     "selected_capture_ids": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "string"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Lista opcional de capture_id a seleccionar en la cola (por defecto todas).",
-      "title": "Selected Capture Ids"
-     },
-     "polarization_filter": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Filtro opcional por polarization_mode (p. ej. 'none', 'parallel', 'crossed', 'linear_angle').",
-      "title": "Polarization Filter"
-     },
-     "group_filter": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Filtro opcional de subcadena sobre capture_group_id.",
-      "title": "Group Filter"
-     }
-    },
-    "additionalProperties": false,
-    "required": [
-     "project_dir"
-    ]
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "capture_count",
-     "mode": "writes"
-    },
-    {
-     "var_name": "captures",
-     "mode": "writes"
-    }
-   ],
-   "outputs": [
-    {
-     "json_path": "$.data.selected_count",
-     "var_name": "capture_count"
-    },
-    {
-     "json_path": "$.data.captures",
-     "var_name": "captures"
-    }
-   ],
-   "errors": [
-    {
-     "error_code": "STAGE_PRECONDITION_FAILED",
-     "meaning": "Multicapture project index missing or invalid."
-    }
-   ],
-   "tags": [
-    "stage04b",
-    "multicapture",
-    "queue"
-   ],
-   "product_modules": [
-    "multicapture_pol"
-   ],
-   "ui_element_ids": [
-    "multicapture.reload_project_btn"
-   ],
-   "operation_ids": [
-    "camera_calibration.mcp.multicapture_load_project"
-   ]
-  },
-  {
-   "tool_name": "multicapture_run_fusion",
-   "description": "Ejecuta la fusión multicaptura MC-01..MC-12 sobre la cola del Panel 4b y, opcionalmente, inyecta la carta virtual resultante como MeasurementDataset en Etapa 04.",
-   "stage": "multicapture",
-   "read_only": false,
-   "autonomy": "reversible",
-   "idempotent": false,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "method_id": {
-      "description": "Método MCCTN a ejecutar: 'MC-01' .. 'MC-12'.",
-      "minLength": 4,
-      "title": "Method Id",
-      "type": "string"
-     },
-     "variant_id": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Variante opcional (VariantId, p. ej. 'MC05_MIN_COMMON_ANGLE').",
-      "title": "Variant Id"
-     },
-     "project_dir": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Carpeta de proyecto opcional si no se cargó previamente con multicapture_load_project.",
-      "title": "Project Dir"
-     },
-     "selected_capture_ids": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "string"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Subconjunto opcional de capture_id a fusionar.",
-      "title": "Selected Capture Ids"
-     },
-     "normalize_exposure": {
-      "default": true,
-      "description": "Normalizar por exposición antes de fusionar.",
-      "title": "Normalize Exposure",
-      "type": "boolean"
-     },
-     "lower_consensus_z": {
-      "default": 2.0,
-      "description": "Parámetro z de consenso inferior.",
-      "exclusiveMinimum": 0.0,
-      "maximum": 10.0,
-      "title": "Lower Consensus Z",
-      "type": "number"
-     },
-     "tau_weighted": {
-      "anyOf": [
-       {
-        "exclusiveMinimum": 0.0,
-        "type": "number"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Escala opcional tau para fusión ponderada.",
-      "title": "Tau Weighted"
-     },
-     "eta_p": {
-      "default": 0.98,
-      "description": "Eficiencia paralela polarizador.",
-      "exclusiveMinimum": 0.0,
-      "maximum": 1.0,
-      "title": "Eta P",
-      "type": "number"
-     },
-     "eta_x": {
-      "default": 0.01,
-      "description": "Fuga cruzada polarizador.",
-      "exclusiveMaximum": 0.5,
-      "minimum": 0.0,
-      "title": "Eta X",
-      "type": "number"
-     },
-     "allow_active_source": {
-      "default": false,
-      "description": "Permitir modo fuente activa en MC-05.",
-      "title": "Allow Active Source",
-      "type": "boolean"
-     },
-     "reference_roi_ids": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "string"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "IDs de parches/ROIs de referencia difusa.",
-      "title": "Reference Roi Ids"
-     },
-     "transfer_model_preference": {
-      "default": "auto",
-      "description": "Preferencia de transferencia en MC-07/MC-10.",
-      "title": "Transfer Model Preference",
-      "type": "string"
-     },
-     "transfer_use_double_crossed": {
-      "default": false,
-      "description": "Usar doble cruzado en transferencia.",
-      "title": "Transfer Use Double Crossed",
-      "type": "boolean"
-     },
-     "mc11_mode": {
-      "default": "auto",
-      "description": "Modalidad de MC-11 ('auto', 'A', 'B').",
-      "title": "Mc11 Mode",
-      "type": "string"
-     },
-     "illuminant_direction": {
-      "anyOf": [
-       {
-        "items": {
-         "type": "number"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Vector 3D RGB de dirección especular e.",
-      "title": "Illuminant Direction"
-     },
-     "irradiance_tolerance_pct": {
-      "default": 5.0,
-      "description": "Tolerancia de irradiancia (%).",
-      "maximum": 50.0,
-      "minimum": 0.1,
-      "title": "Irradiance Tolerance Pct",
-      "type": "number"
-     },
-     "inject_into_stage_04": {
-      "default": false,
-      "description": "Si es True, inyecta la carta virtual resultante como MeasurementDataset en Etapa 04.",
-      "title": "Inject Into Stage 04",
-      "type": "boolean"
-     }
-    },
-    "additionalProperties": false,
-    "required": [
-     "method_id"
-    ]
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "capture_count",
-     "mode": "requires"
-    },
-    {
-     "var_name": "fusion_done",
-     "mode": "writes"
-    },
-    {
-     "var_name": "dolp_max",
-     "mode": "writes"
-    },
-    {
-     "var_name": "measurements_sampled",
-     "mode": "writes"
-    }
-   ],
-   "outputs": [
-    {
-     "json_path": "$.data.dolp_max",
-     "var_name": "dolp_max"
-    }
-   ],
-   "errors": [
-    {
-     "error_code": "INSUFFICIENT_CAPTURES",
-     "meaning": "Multicapture fusion requires at least 2 captures."
-    }
-   ],
-   "tags": [
-    "stage04b",
-    "multicapture",
-    "fusion"
-   ],
-   "product_modules": [
-    "multicapture_pol"
-   ],
-   "ui_element_ids": [
-    "multicapture.run_btn"
-   ],
-   "operation_ids": [
-    "camera_calibration.mcp.multicapture_run_fusion"
    ]
   },
   {
@@ -6683,9 +6152,9 @@
     "context": "CgatsSamplePanel",
     "stage_key": "cgats_sample",
     "kind": "label",
-    "label_en": "Load Virtual Chart / MeasurementDataset JSON",
+    "label_en": "Load MeasurementDataset JSON",
     "translations": {
-     "es": "Cargar Carta Virtual / MeasurementDataset JSON"
+     "es": "Cargar MeasurementDataset JSON"
     }
    },
    {
@@ -6763,9 +6232,9 @@
     "context": "CgatsSamplePanel",
     "stage_key": "cgats_sample",
     "kind": "status_message",
-    "label_en": "Error loading virtual chart JSON: {error}",
+    "label_en": "Error loading measurements JSON: {error}",
     "translations": {
-     "es": "Error cargando carta virtual JSON: {error}"
+     "es": "Error al cargar el JSON de mediciones: {error}"
     }
    },
    {
@@ -6936,9 +6405,9 @@
     "context": "CgatsSamplePanel",
     "stage_key": "cgats_sample",
     "kind": "action_button",
-    "label_en": "Virtual Chart",
+    "label_en": "Measurements",
     "translations": {
-     "es": "Carta Virtual"
+     "es": "Mediciones"
     }
    },
    {
@@ -6946,9 +6415,9 @@
     "context": "CgatsSamplePanel",
     "stage_key": "cgats_sample",
     "kind": "tooltip",
-    "label_en": "Load Virtual Chart / MeasurementDataset (.json)",
+    "label_en": "Load MeasurementDataset (.json)",
     "translations": {
-     "es": "Cargar Carta Virtual / MeasurementDataset (.json)"
+     "es": "Cargar MeasurementDataset (.json)"
     }
    },
    {
@@ -7036,9 +6505,9 @@
     "context": "CgatsSamplePanel",
     "stage_key": "cgats_sample",
     "kind": "label",
-    "label_en": "Virtual chart '{dataset_id}' loaded from '{path}'.",
+    "label_en": "Measurements '{dataset_id}' loaded from '{path}'.",
     "translations": {
-     "es": "Carta virtual '{dataset_id}' cargada desde '{path}'."
+     "es": "Mediciones '{dataset_id}' cargadas desde '{path}'."
     }
    },
    {
@@ -7403,6 +6872,506 @@
     "label_en": "Built-in standard reference '{filename}' loaded; for strict metrology, use your own spectral measurement of your physical chart.",
     "translations": {
      "es": "Referencia estándar integrada '{filename}' cargada; para metrología estricta, utiliza la medición espectral propia de tu carta física."
+    }
+   },
+   {
+    "ui_id": "dual.capture_a_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Capture A",
+    "translations": {
+     "es": "Toma A"
+    }
+   },
+   {
+    "ui_id": "dual.capture_b_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Capture B",
+    "translations": {
+     "es": "Toma B"
+    }
+   },
+   {
+    "ui_id": "dual.clear_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Clear",
+    "translations": {
+     "es": "Vaciar"
+    }
+   },
+   {
+    "ui_id": "dual.col_cct",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "column_header",
+    "label_en": "Inferred CCT",
+    "translations": {
+     "es": "CCT deducida"
+    }
+   },
+   {
+    "ui_id": "dual.col_dual",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "column_header",
+    "label_en": "Dual DCP",
+    "translations": {
+     "es": "DCP dual"
+    }
+   },
+   {
+    "ui_id": "dual.col_neutral",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "column_header",
+    "label_en": "Neutral R/B",
+    "translations": {
+     "es": "Neutro R/B"
+    }
+   },
+   {
+    "ui_id": "dual.col_profile",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "column_header",
+    "label_en": "Profile {name}",
+    "translations": {
+     "es": "Perfil {name}"
+    }
+   },
+   {
+    "ui_id": "dual.compute_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Compute pair",
+    "translations": {
+     "es": "Calcular par"
+    }
+   },
+   {
+    "ui_id": "dual.err_compute",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Cannot build the pair: {error}",
+    "translations": {
+     "es": "No se puede crear el par: {error}"
+    }
+   },
+   {
+    "ui_id": "dual.err_load",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Cannot read {name}: {error}",
+    "translations": {
+     "es": "No se puede leer {name}: {error}"
+    }
+   },
+   {
+    "ui_id": "dual.err_validation",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Cannot use the validation capture: {error}",
+    "translations": {
+     "es": "No se puede usar la toma de validación: {error}"
+    }
+   },
+   {
+    "ui_id": "dual.export_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Go to export",
+    "translations": {
+     "es": "Ir a exportar"
+    }
+   },
+   {
+    "ui_id": "dual.load_a_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Load .col / .cal",
+    "translations": {
+     "es": "Cargar .col / .cal"
+    }
+   },
+   {
+    "ui_id": "dual.load_b_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Load .col / .cal",
+    "translations": {
+     "es": "Cargar .col / .cal"
+    }
+   },
+   {
+    "ui_id": "dual.load_validation_btn",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "action_button",
+    "label_en": "Load .col / .cal",
+    "translations": {
+     "es": "Cargar .col / .cal"
+    }
+   },
+   {
+    "ui_id": "dual.log_pair_ready",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "label",
+    "label_en": "Dual-illuminant pair ready: {first} + {second}.",
+    "translations": {
+     "es": "Par de doble iluminante listo: {first} + {second}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_capture_info",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "{file}\nImage: {image}  {date}\nCamera: {camera}\n{exposure}\nIlluminant: {illuminant}\nChart reference: {reference}\nFalloff compensated: {falloff}\nSaturated patches: {saturated}",
+    "translations": {
+     "es": "{file}\nImagen: {image}  {date}\nCámara: {camera}\n{exposure}\nIluminante: {illuminant}\nReferencia de carta: {reference}\nCaída de luz compensada: {falloff}\nParches saturados: {saturated}"
+    }
+   },
+   {
+    "ui_id": "dual.msg_custom_illuminant",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Only standard illuminants can go into the profile: {a}, {b}.",
+    "translations": {
+     "es": "El perfil solo admite iluminantes estándar: {a}, {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_aperture",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Aperture differs: {a} and {b}.",
+    "translations": {
+     "es": "El diafragma difiere: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_camera",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Cameras differ: {a} and {b}.",
+    "translations": {
+     "es": "Las cámaras difieren: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_falloff",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Falloff compensation was applied to only one capture.",
+    "translations": {
+     "es": "La caída de luz solo se compensó en una de las tomas."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_iso",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "ISO differs: {a} and {b}.",
+    "translations": {
+     "es": "El ISO difiere: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_lens",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Lens or focal length differs: {a} / {b}.",
+    "translations": {
+     "es": "El objetivo o la focal difieren: {a} / {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_observer",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Observers differ: {a} and {b}.",
+    "translations": {
+     "es": "Los observadores difieren: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_raw_domain",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "The RAW domain (black or white level, or CFA) differs.",
+    "translations": {
+     "es": "El dominio RAW (nivel de negro o de blanco, o CFA) difiere."
+    }
+   },
+   {
+    "ui_id": "dual.msg_different_reference",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "The chart references differ: {a} and {b}.",
+    "translations": {
+     "es": "Las referencias de la carta difieren: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_file_filter",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Calibration files (*.col *.cal)",
+    "translations": {
+     "es": "Ficheros de calibración (*.col *.cal)"
+    }
+   },
+   {
+    "ui_id": "dual.msg_help",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Process each capture up to 5. Colorimetry, save its .col there, and load both here. Both lights must be declared as standard illuminants.",
+    "translations": {
+     "es": "Procesa cada toma hasta 5. Colorimetría, guarda allí su .col y carga aquí los dos. Las dos luces deben declararse como iluminantes estándar."
+    }
+   },
+   {
+    "ui_id": "dual.msg_high_delta_e",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "High fit error (mean ΔE00 {a} and {b}).",
+    "translations": {
+     "es": "Error de ajuste alto (ΔE00 medio {a} y {b})."
+    }
+   },
+   {
+    "ui_id": "dual.msg_matrices_title",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Matrices written to the DCP",
+    "translations": {
+     "es": "Matrices que se escriben en el DCP"
+    }
+   },
+   {
+    "ui_id": "dual.msg_neutral_order",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "The camera neutrals do not match the declared illuminants (R/B {a} and {b}): same light, or swapped labels.",
+    "translations": {
+     "es": "Los neutros de cámara no concuerdan con los iluminantes declarados (R/B {a} y {b}): es la misma luz o las etiquetas están cambiadas."
+    }
+   },
+   {
+    "ui_id": "dual.msg_no",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "no",
+    "translations": {
+     "es": "no"
+    }
+   },
+   {
+    "ui_id": "dual.msg_no_file",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "No file loaded.",
+    "translations": {
+     "es": "Ningún fichero cargado."
+    }
+   },
+   {
+    "ui_id": "dual.msg_same_illuminant",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Both captures declare illuminant {a}.",
+    "translations": {
+     "es": "Las dos tomas declaran el iluminante {a}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_same_image",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Both files come from the same image ({a}).",
+    "translations": {
+     "es": "Los dos ficheros proceden de la misma imagen ({a})."
+    }
+   },
+   {
+    "ui_id": "dual.msg_saturated_patches",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Saturated patches: {a} and {b}.",
+    "translations": {
+     "es": "Parches saturados: {a} y {b}."
+    }
+   },
+   {
+    "ui_id": "dual.msg_table_title",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Mean / maximum ΔE00 in D50. Each row is a capture, white-balanced by its own neutral; each column, the profile applied to it. The inferred CCT of the two calibration captures matches their declared light by construction: it only says something about the validation capture.",
+    "translations": {
+     "es": "ΔE00 medio / máximo en D50. Cada fila es una toma, equilibrada con su propio neutro; cada columna, el perfil que se le aplica. La CCT deducida de las dos tomas de calibración coincide con su luz declarada por construcción: solo informa en la toma de validación."
+    }
+   },
+   {
+    "ui_id": "dual.msg_validation_row",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Validation: {name}",
+    "translations": {
+     "es": "Validación: {name}"
+    }
+   },
+   {
+    "ui_id": "dual.msg_weight",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Weight",
+    "translations": {
+     "es": "Peso"
+    }
+   },
+   {
+    "ui_id": "dual.msg_yes",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "yes",
+    "translations": {
+     "es": "sí"
+    }
+   },
+   {
+    "ui_id": "dual.status_ready",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "status_message",
+    "label_en": "Pair ready: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Export the DCP in 10. Export.",
+    "translations": {
+     "es": "Par listo: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Exporta el DCP en 10. Exportar."
+    }
+   },
+   {
+    "ui_id": "dual.tab_chroma",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "tab",
+    "label_en": "a*b*",
+    "translations": {
+     "es": "a*b*"
+    }
+   },
+   {
+    "ui_id": "dual.tab_curve",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "tab",
+    "label_en": "Interpolation",
+    "translations": {
+     "es": "Interpolación"
+    }
+   },
+   {
+    "ui_id": "dual.tab_errors",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "tab",
+    "label_en": "ΔE00 per patch",
+    "translations": {
+     "es": "ΔE00 por parche"
+    }
+   },
+   {
+    "ui_id": "dual.tab_summary",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "tab",
+    "label_en": "Summary",
+    "translations": {
+     "es": "Resumen"
+    }
+   },
+   {
+    "ui_id": "dual.title_ab_plot",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "window_title",
+    "label_en": "a*b*, illuminant {name}: reference (ring) and reproduced (dot)",
+    "translations": {
+     "es": "a*b*, iluminante {name}: referencia (anillo) y reproducido (punto)"
+    }
+   },
+   {
+    "ui_id": "dual.title_curve",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "window_title",
+    "label_en": "Weight of each matrix by light temperature",
+    "translations": {
+     "es": "Peso de cada matriz según la temperatura de la luz"
+    }
+   },
+   {
+    "ui_id": "dual.title_error_plot",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "window_title",
+    "label_en": "ΔE00 per patch, illuminant {name}",
+    "translations": {
+     "es": "ΔE00 por parche, iluminante {name}"
+    }
+   },
+   {
+    "ui_id": "dual.title_open_file",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "window_title",
+    "label_en": "Open calibration file",
+    "translations": {
+     "es": "Abrir fichero de calibración"
+    }
+   },
+   {
+    "ui_id": "dual.validation_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Validation capture (optional, intermediate light)",
+    "translations": {
+     "es": "Toma de validación (opcional, luz intermedia)"
     }
    },
    {
@@ -8043,66 +8012,6 @@
     "label_en": "Models status",
     "translations": {
      "es": "Estado de modelos"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.cond_z_spin",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "spin_box",
-    "label_en": "cond(Z) threshold",
-    "translations": {
-     "es": "Umbral cond(Z)"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.eta_p_spin",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "spin_box",
-    "label_en": "Parameter eta_p",
-    "translations": {
-     "es": "Parámetro eta_p"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.eta_x_spin",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "spin_box",
-    "label_en": "Parameter eta_x",
-    "translations": {
-     "es": "Parámetro eta_x"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.inject_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Inject virtual chart",
-    "translations": {
-     "es": "Inyectar carta virtual"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.reload_project_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Reload multicapture project",
-    "translations": {
-     "es": "Recargar proyecto multicaptura"
-    }
-   },
-   {
-    "ui_id": "highlighter.multicapture.run_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Run multicapture fusion",
-    "translations": {
-     "es": "Ejecutar fusión multicaptura"
     }
    },
    {
@@ -10183,6 +10092,16 @@
     }
    },
    {
+    "ui_id": "main_window.tab_dual_illuminant",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "tab",
+    "label_en": "2. Dual illuminant",
+    "translations": {
+     "es": "2. Doble iluminante"
+    }
+   },
+   {
     "ui_id": "main_window.tab_exec_log",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -10210,16 +10129,6 @@
     "label_en": "6. Models",
     "translations": {
      "es": "6. Modelos"
-    }
-   },
-   {
-    "ui_id": "main_window.tab_multicapture",
-    "context": "CalibrationMainWindow",
-    "stage_key": "main_window",
-    "kind": "tab",
-    "label_en": "2. Multicapture",
-    "translations": {
-     "es": "2. Multicaptura"
     }
    },
    {
@@ -10313,6 +10222,16 @@
     }
    },
    {
+    "ui_id": "main_window.tooltip_dual_illuminant",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "tooltip",
+    "label_en": "2. Dual-illuminant DCP from two calibration files",
+    "translations": {
+     "es": "2. DCP de doble iluminante a partir de dos ficheros de calibración"
+    }
+   },
+   {
     "ui_id": "main_window.tooltip_inspection",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -10363,16 +10282,6 @@
     }
    },
    {
-    "ui_id": "main_window.tooltip_multicapture",
-    "context": "CalibrationMainWindow",
-    "stage_key": "main_window",
-    "kind": "tooltip",
-    "label_en": "2. Multicapture combiner (HDR, polarization, angular, and virtual chart)",
-    "translations": {
-     "es": "2. Combinador multicaptura (HDR, polarización, angular y carta virtual)"
-    }
-   },
-   {
     "ui_id": "main_window.tooltip_profiles",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -10397,9 +10306,9 @@
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
     "kind": "tooltip",
-    "label_en": "1. RAW/TIFF loading, chart detection, multicapture, and metadata",
+    "label_en": "1. RAW/TIFF loading, chart detection, and metadata",
     "translations": {
-     "es": "1. Carga RAW/TIFF, detección de carta, multicaptura y metadatos"
+     "es": "1. Carga RAW/TIFF, detección de la carta y metadatos"
     }
    },
    {
@@ -10696,26 +10605,6 @@
     }
    },
    {
-    "ui_id": "models.err_pin_stale",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "status_message",
-    "label_en": "Re-evaluate before pinning a stale model.",
-    "translations": {
-     "es": "Reevalúa antes de fijar un modelo obsoleto."
-    }
-   },
-   {
-    "ui_id": "models.err_select_fitted_in_table",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "table",
-    "label_en": "Select an already fitted model in the table to pin it.",
-    "translations": {
-     "es": "Selecciona un modelo ya ajustado en la tabla para fijarlo."
-    }
-   },
-   {
     "ui_id": "models.err_select_one_cv",
     "context": "ModelsPanel",
     "stage_key": "models",
@@ -10869,16 +10758,6 @@
     }
    },
    {
-    "ui_id": "models.log_pinned_slot",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "label",
-    "label_en": "Model '{display}' ({illum}) pinned to Slot {slot} for Dual DCP (10.1).",
-    "translations": {
-     "es": "Modelo '{display}' ({illum}) fijado en Slot {slot} para Dual DCP (10.1)."
-    }
-   },
-   {
     "ui_id": "models.log_running_cv",
     "context": "ModelsPanel",
     "stage_key": "models",
@@ -10986,26 +10865,6 @@
     "label_en": "Random seed:",
     "translations": {
      "es": "Semilla aleatoria:"
-    }
-   },
-   {
-    "ui_id": "models.slot1_btn",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "action_button",
-    "label_en": "Pin → Slot 1 (Dual)",
-    "translations": {
-     "es": "Fijar → Slot 1 (Dual)"
-    }
-   },
-   {
-    "ui_id": "models.slot2_btn",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "action_button",
-    "label_en": "Pin → Slot 2 (Dual)",
-    "translations": {
-     "es": "Fijar → Slot 2 (Dual)"
     }
    },
    {
@@ -11226,1042 +11085,6 @@
     "label_en": "Missing colorimetry",
     "translations": {
      "es": "Falta colorimetría"
-    }
-   },
-   {
-    "ui_id": "multicapture.browse_project_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Open folder...",
-    "translations": {
-     "es": "Abrir carpeta..."
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_exp",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Exp (s)",
-    "translations": {
-     "es": "Exp (s)"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_group",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Group / Illum.",
-    "translations": {
-     "es": "Grupo / Ilum."
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_name",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Capture",
-    "translations": {
-     "es": "Captura"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_pol",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Polariz.",
-    "translations": {
-     "es": "Polariz."
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_pose",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Pose",
-    "translations": {
-     "es": "Pose"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_role",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Role",
-    "translations": {
-     "es": "Rol"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_cap_source",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Source",
-    "translations": {
-     "es": "Fuente"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_b",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "B",
-    "translations": {
-     "es": "B"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_g",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "G",
-    "translations": {
-     "es": "G"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_metric",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Metric",
-    "translations": {
-     "es": "Métrica"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_patch",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Patch",
-    "translations": {
-     "es": "Parche"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_r",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "R",
-    "translations": {
-     "es": "R"
-    }
-   },
-   {
-    "ui_id": "multicapture.col_virt_status",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "column_header",
-    "label_en": "Status",
-    "translations": {
-     "es": "Estado"
-    }
-   },
-   {
-    "ui_id": "multicapture.dialog_export_rvct",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Export full multi-variant RVCT table",
-    "translations": {
-     "es": "Exportar tabla RVCT multivariante completa"
-    }
-   },
-   {
-    "ui_id": "multicapture.dialog_project_dir",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Select multicapture project folder",
-    "translations": {
-     "es": "Seleccionar carpeta de proyecto multicaptura"
-    }
-   },
-   {
-    "ui_id": "multicapture.dialog_save_virtual",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Save Virtual Chart (MeasurementDataset JSON)",
-    "translations": {
-     "es": "Guardar Carta Virtual (MeasurementDataset JSON)"
-    }
-   },
-   {
-    "ui_id": "multicapture.double_x_chk",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "checkbox",
-    "label_en": "d_X = 2·X",
-    "translations": {
-     "es": "d_X = 2·X"
-    }
-   },
-   {
-    "ui_id": "multicapture.dual_info_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Fits two independent models for different illuminants (Slots 1 and 2) and sends them directly to EXPORT (Dual DCP).",
-    "translations": {
-     "es": "Ajusta dos modelos independientes para distintos iluminantes (Slots 1 y 2) y los envía directamente a EXPORTAR (Dual DCP)."
-    }
-   },
-   {
-    "ui_id": "multicapture.dual_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Dual DCP (Illum. 1 / 2 / Model):",
-    "translations": {
-     "es": "Dual DCP (Ilum. 1 / 2 / Modelo):"
-    }
-   },
-   {
-    "ui_id": "multicapture.dual_pair_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Generate Dual-Illuminant pair (Slots 1 and 2)",
-    "translations": {
-     "es": "Generar par Dual-Illuminant (Slots 1 y 2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.err_dual_need_captures",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Select at least 2 captures from 2 different illuminants in 2.1.",
-    "translations": {
-     "es": "Selecciona al menos 2 capturas de 2 iluminantes distintos en 2.1."
-    }
-   },
-   {
-    "ui_id": "multicapture.err_dual_need_cgats",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Load CGATS reference first in 3. Sampling (3.1).",
-    "translations": {
-     "es": "Carga primero referencia CGATS en 3. Muestreo (3.1)."
-    }
-   },
-   {
-    "ui_id": "multicapture.err_dual_summary",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Dual-Illuminant error: {detail}",
-    "translations": {
-     "es": "Error Dual-Illuminant: {detail}"
-    }
-   },
-   {
-    "ui_id": "multicapture.err_generic",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Error: {detail}",
-    "translations": {
-     "es": "Error: {detail}"
-    }
-   },
-   {
-    "ui_id": "multicapture.err_invalid_e_vec",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Invalid or zero direction vector e.",
-    "translations": {
-     "es": "Vector de dirección e inválido o nulo."
-    }
-   },
-   {
-    "ui_id": "multicapture.err_parameter_summary",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Parameter error: {detail}",
-    "translations": {
-     "es": "Error en parámetros: {detail}"
-    }
-   },
-   {
-    "ui_id": "multicapture.err_reading_index",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Error reading project index: {error}",
-    "translations": {
-     "es": "Error leyendo índice de proyecto: {error}"
-    }
-   },
-   {
-    "ui_id": "multicapture.err_select_folder_captures",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Select a folder and check captures.",
-    "translations": {
-     "es": "Selecciona una carpeta y comprueba las capturas."
-    }
-   },
-   {
-    "ui_id": "multicapture.err_specular_components",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Specular direction e must have 3 RGB components (e.g. 1,1,1).",
-    "translations": {
-     "es": "La dirección especular e debe tener 3 componentes RGB (p. ej. 1,1,1)."
-    }
-   },
-   {
-    "ui_id": "multicapture.eta_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "P/X & Polarimetry:",
-    "translations": {
-     "es": "P/X y Polarimetría:"
-    }
-   },
-   {
-    "ui_id": "multicapture.export_rvct_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Export RVCT (JSON/CSV/NPZ)...",
-    "translations": {
-     "es": "Exportar RVCT (JSON/CSV/NPZ)..."
-    }
-   },
-   {
-    "ui_id": "multicapture.filter_export_rvct",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Complete RVCT pack (JSON + CSV + NPZ) (*.rvct);;Multi-variant CSV table (*.csv);;Complete RVCT JSON (*.json);;NumPy NPZ tensor (*.npz)",
-    "translations": {
-     "es": "Paquete RVCT completo (JSON + CSV + NPZ) (*.rvct);;Tabla CSV multivariante (*.csv);;JSON RVCT completo (*.json);;Tensor NumPy NPZ (*.npz)"
-    }
-   },
-   {
-    "ui_id": "multicapture.filter_pol_combo.opt_all",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Polarization: All",
-    "translations": {
-     "es": "Polarización: Todas"
-    }
-   },
-   {
-    "ui_id": "multicapture.fusion_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Fusion / Consensus:",
-    "translations": {
-     "es": "Fusión / Consenso:"
-    }
-   },
-   {
-    "ui_id": "multicapture.illum_e_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Direction e (opt.):",
-    "translations": {
-     "es": "Dirección e (opc.):"
-    }
-   },
-   {
-    "ui_id": "multicapture.inject_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Inject into Sampling (3.2)",
-    "translations": {
-     "es": "Inyectar en Muestreo (3.2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.loader_dual_pair",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Fitting Dual-Illuminant pair (DCP)...",
-    "translations": {
-     "es": "Ajustando par Dual-Illuminant (DCP)..."
-    }
-   },
-   {
-    "ui_id": "multicapture.loader_running_mcctn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Running MCCTN method and generating RVCT...",
-    "translations": {
-     "es": "Ejecutando método MCCTN y generando RVCT..."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_analysis_done",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "{display_label} ({variant}) completed -> virtual chart '{dataset_id}' ({count} patches).",
-    "translations": {
-     "es": "{display_label} ({variant}) completado -> carta virtual '{dataset_id}' ({count} parches)."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_dual_pair_ready",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Pair '{label1}' + '{label2}' pinned to Slots 1 and 2 for 10. Export (10.1).",
-    "translations": {
-     "es": "Par '{label1}' + '{label2}' fijado en Slots 1 y 2 para 10. Exportar (10.1)."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_loaded_captures",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Loaded {count} capture(s) from '{proj}'.",
-    "translations": {
-     "es": "Cargadas {count} captura(s) desde '{proj}'."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_rvct_exported",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Multi-variant RVCT exported ({count} file(s)): {paths}.",
-    "translations": {
-     "es": "RVCT multivariante exportado ({count} archivo(s)): {paths}."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_virtual_injected",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Virtual chart '{dataset_id}' injected into 3. Sampling (3.2). Continue in 3.1 (CGATS) or 5. Colorimetry.",
-    "translations": {
-     "es": "Carta virtual '{dataset_id}' inyectada en 3. Muestreo (3.2). Continúa en 3.1 (CGATS) o 5. Colorimetría."
-    }
-   },
-   {
-    "ui_id": "multicapture.log_virtual_saved",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Virtual chart saved to '{path}'.",
-    "translations": {
-     "es": "Carta virtual guardada en '{path}'."
-    }
-   },
-   {
-    "ui_id": "multicapture.mc01_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Unreferenced view variation (MVRF)",
-    "translations": {
-     "es": "Variación de vista sin referencia (MVRF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc02_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Directional L/R illumination (MDIF)",
-    "translations": {
-     "es": "Iluminación direccional L/R (MDIF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc03_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "HDR radiometric fusion (MERF)",
-    "translations": {
-     "es": "Fusión radiométrica HDR (MERF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc04_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Polarization without calibrated angles (UPF)",
-    "translations": {
-     "es": "Polarización sin ángulos calibrados (UPF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc05_active_chk",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "checkbox",
-    "label_en": "MC05 Active (PX)",
-    "translations": {
-     "es": "MC05 Activo (PX)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc05_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Stokes parametric polarization (PPF)",
-    "translations": {
-     "es": "Polarización paramétrica de Stokes (PPF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc06_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Parallel/crossed separation (CPPS)",
-    "translations": {
-     "es": "Separación paralela/cruzada (CPPS)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc07_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Conventional / polarized transfer (PACTF)",
-    "translations": {
-     "es": "Transferencia convencional / polarizada (PACTF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc08_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Differential shield/surround masking (DSLF)",
-    "translations": {
-     "es": "Enmascaramiento diferencial de pantalla/entorno (DSLF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc09_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Algorithm A occlusion masks (OMGS)",
-    "translations": {
-     "es": "Máscaras de oclusión Algoritmo A (OMGS)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc10_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Polarization-assisted multiangular (PAMVF)",
-    "translations": {
-     "es": "Multiangular asistido por polarización (PAMVF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc11_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Polarization-assisted directional (PAMIF)",
-    "translations": {
-     "es": "Direccional asistido por polarización (PAMIF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc11_mode.opt_a",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Mode A (L+R+X)",
-    "translations": {
-     "es": "Modo A (L+R+X)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc11_mode.opt_auto",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Auto Mode",
-    "translations": {
-     "es": "Modo Auto"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc11_mode.opt_b",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Mode B (LP/LX + RP/RX)",
-    "translations": {
-     "es": "Modo B (LP/LX + RP/RX)"
-    }
-   },
-   {
-    "ui_id": "multicapture.mc12_desc",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Joint exposure and polarization (PHDRF)",
-    "translations": {
-     "es": "Exposición y polarización conjuntas (PHDRF)"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_dual_export_hint",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "You can now go to 10. Export (10.1) in DUAL mode to generate the .dcp profile.",
-    "translations": {
-     "es": "Ya puedes ir a 10. Exportar (10.1) en modo DUAL para generar el perfil .dcp."
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_dual_ready_header",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "=== Dual-Illuminant DCP pair ready (Slots 1 & 2) ===",
-    "translations": {
-     "es": "=== Par Dual-Illuminant DCP listo (Slots 1 y 2) ==="
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_dual_slot1",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Slot 1: {label} | group={group} -> CIE {illum} | chart={chart} | ΔE00 mean={mean}",
-    "translations": {
-     "es": "Slot 1: {label} | grupo={group} -> CIE {illum} | carta={chart} | ΔE00 media={mean}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_dual_slot2",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Slot 2: {label} | group={group} -> CIE {illum} | chart={chart} | ΔE00 mean={mean}",
-    "translations": {
-     "es": "Slot 2: {label} | grupo={group} -> CIE {illum} | carta={chart} | ΔE00 media={mean}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_dual_warnings",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Warnings:",
-    "translations": {
-     "es": "Advertencias:"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_masks",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "masks={masks}",
-    "translations": {
-     "es": "máscaras={masks}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_no_coverage",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "no coverage",
-    "translations": {
-     "es": "sin cobertura"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_dataset",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Virtual dataset ID: {dataset_id}",
-    "translations": {
-     "es": "ID conjunto virtual: {dataset_id}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_domain",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Optical domain: {domain}",
-    "translations": {
-     "es": "Dominio óptico: {domain}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_inputs",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Input captures: {captures}",
-    "translations": {
-     "es": "Capturas de entrada: {captures}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_method",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Method: {op} | Active variant: {variant}",
-    "translations": {
-     "es": "Método: {op} | Variante activa: {variant}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_variant_summary",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Variant summary: {summary}",
-    "translations": {
-     "es": "Resumen variante: {summary}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_variants",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Generated RVCT variants ({count}): {variants}",
-    "translations": {
-     "es": "Variantes RVCT generadas ({count}): {variants}"
-    }
-   },
-   {
-    "ui_id": "multicapture.msg_sum_warnings",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "Warnings ({count}):",
-    "translations": {
-     "es": "Advertencias ({count}):"
-    }
-   },
-   {
-    "ui_id": "multicapture.normalize_exp_chk",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "checkbox",
-    "label_en": "Normalize exp. (t_k)",
-    "translations": {
-     "es": "Normalizar exp. (t_k)"
-    }
-   },
-   {
-    "ui_id": "multicapture.op_box",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "2.2 Multicapture Processes",
-    "translations": {
-     "es": "2.2 Procesos Multicaptura"
-    }
-   },
-   {
-    "ui_id": "multicapture.op_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "MCCTN method:",
-    "translations": {
-     "es": "Método MCCTN:"
-    }
-   },
-   {
-    "ui_id": "multicapture.placeholder_filter_group",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "group_box",
-    "label_en": "Filter group...",
-    "translations": {
-     "es": "Filtrar grupo..."
-    }
-   },
-   {
-    "ui_id": "multicapture.placeholder_illuminant_e",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "placeholder",
-    "label_en": "Optional RGB vector, e.g. 1,1,1",
-    "translations": {
-     "es": "Vector RGB opcional, p. ej. 1,1,1"
-    }
-   },
-   {
-    "ui_id": "multicapture.placeholder_project_dir",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "placeholder",
-    "label_en": "Project folder with captures_index.json...",
-    "translations": {
-     "es": "Carpeta de proyecto con captures_index.json..."
-    }
-   },
-   {
-    "ui_id": "multicapture.placeholder_ref_patches",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "placeholder",
-    "label_en": "E.g. D1,D2,D3,D4,D5,D6 or 19,20,21,22,23,24",
-    "translations": {
-     "es": "P. ej. D1,D2,D3,D4,D5,D6 o 19,20,21,22,23,24"
-    }
-   },
-   {
-    "ui_id": "multicapture.proj_box",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "2.1 Project Captures Repository",
-    "translations": {
-     "es": "2.1 Repositorio de Capturas del Proyecto"
-    }
-   },
-   {
-    "ui_id": "multicapture.ref_patches_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Diffuse ref. patches:",
-    "translations": {
-     "es": "Parches difusos ref.:"
-    }
-   },
-   {
-    "ui_id": "multicapture.reload_project_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Reload",
-    "translations": {
-     "es": "Recargar"
-    },
-    "mcp_tools": [
-     "multicapture_load_project"
-    ]
-   },
-   {
-    "ui_id": "multicapture.run_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Run method & generate virtual chart",
-    "translations": {
-     "es": "Ejecutar método y generar carta virtual"
-    },
-    "mcp_tools": [
-     "multicapture_run_fusion"
-    ]
-   },
-   {
-    "ui_id": "multicapture.save_virtual_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "Save Virtual Chart (.json)...",
-    "translations": {
-     "es": "Guardar Carta Virtual (.json)..."
-    }
-   },
-   {
-    "ui_id": "multicapture.select_all_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "All",
-    "translations": {
-     "es": "Todo"
-    }
-   },
-   {
-    "ui_id": "multicapture.select_none_btn",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "action_button",
-    "label_en": "None",
-    "translations": {
-     "es": "Nada"
-    }
-   },
-   {
-    "ui_id": "multicapture.shield_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Radiance tol. (MC-08/09):",
-    "translations": {
-     "es": "Tol. radiancia (MC-08/09):"
-    }
-   },
-   {
-    "ui_id": "multicapture.status_patch_excluded",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "status_message",
-    "label_en": "EXCLUDED",
-    "translations": {
-     "es": "EXCLUIDO"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_dual",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.2.2 Dual Illuminant (DCP)",
-    "translations": {
-     "es": "2.2.2 Iluminante Dual (DCP)"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_experiment",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.2.1 Experiment / Virtual Chart",
-    "translations": {
-     "es": "2.2.1 Experimento / Carta Virtual"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_plot",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.3.1 Diagnostic plot (Result 2.2)",
-    "translations": {
-     "es": "2.3.1 Gráfico diagnóstico (Resultado 2.2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_rvct",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.3.2 RVCT Virtual Chart (Result 2.2)",
-    "translations": {
-     "es": "2.3.2 Carta Virtual RVCT (Resultado 2.2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_summary",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.3.4 Summary & assumptions (Result 2.2)",
-    "translations": {
-     "es": "2.3.4 Resumen y supuestos (Resultado 2.2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.tab_synthetic",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "tab",
-    "label_en": "2.3.3 Synthetic view (Result 2.2)",
-    "translations": {
-     "es": "2.3.3 Vista sintética (Resultado 2.2)"
-    }
-   },
-   {
-    "ui_id": "multicapture.transfer.opt_auto",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Auto (scalar -> diag -> 3x3)",
-    "translations": {
-     "es": "Auto (escalar -> diag -> 3x3)"
-    }
-   },
-   {
-    "ui_id": "multicapture.transfer.opt_diagonal",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Per-channel diagonal",
-    "translations": {
-     "es": "Diagonal por canal"
-    }
-   },
-   {
-    "ui_id": "multicapture.transfer.opt_reg_3x3",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Regularized 3x3 matrix",
-    "translations": {
-     "es": "Matriz 3x3 regularizada"
-    }
-   },
-   {
-    "ui_id": "multicapture.transfer.opt_scalar",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "option_label",
-    "label_en": "Scalar α·I",
-    "translations": {
-     "es": "Escalar α·I"
-    }
-   },
-   {
-    "ui_id": "multicapture.transfer_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "Transf. U/PX & MC-11:",
-    "translations": {
-     "es": "Transf. U/PX y MC-11:"
-    }
-   },
-   {
-    "ui_id": "multicapture.variant_lbl",
-    "context": "MulticapturePanel",
-    "stage_key": "multicapture",
-    "kind": "label",
-    "label_en": "RVCT variant:",
-    "translations": {
-     "es": "Variante RVCT:"
     }
    },
    {
@@ -12578,16 +11401,6 @@
     }
    },
    {
-    "ui_id": "profiles.log_dual_nonlinear",
-    "context": "ProfilesPanel",
-    "stage_key": "profiles",
-    "kind": "label",
-    "label_en": "A model that is not a matrix cannot be written into a dual-illuminant DCP: the HueSatMap table is not available in that mode. Use SINGLE mode or a matrix model.",
-    "translations": {
-     "es": "Un modelo que no es una matriz no se puede escribir en un DCP de doble iluminante: la tabla HueSatMap no está disponible en ese modo. Use el modo SINGLE o un modelo matricial."
-    }
-   },
-   {
     "ui_id": "profiles.log_export_error",
     "context": "ProfilesPanel",
     "stage_key": "profiles",
@@ -12638,16 +11451,6 @@
     }
    },
    {
-    "ui_id": "profiles.log_invalid_dual_model",
-    "context": "ProfilesPanel",
-    "stage_key": "profiles",
-    "kind": "label",
-    "label_en": "Select a valid second model for DUAL mode.",
-    "translations": {
-     "es": "Selecciona un segundo modelo válido para modo DUAL."
-    }
-   },
-   {
     "ui_id": "profiles.log_missing_output",
     "context": "ProfilesPanel",
     "stage_key": "profiles",
@@ -12655,16 +11458,6 @@
     "label_en": "Specify an output file path.",
     "translations": {
      "es": "Indica una ruta de archivo de salida."
-    }
-   },
-   {
-    "ui_id": "profiles.log_same_dual_model",
-    "context": "ProfilesPanel",
-    "stage_key": "profiles",
-    "kind": "label",
-    "label_en": "DUAL mode requires two distinct models (Illuminant 1 and 2).",
-    "translations": {
-     "es": "El modo DUAL requiere dos modelos distintos (Iluminante 1 y 2)."
     }
    },
    {
@@ -13298,6 +12091,16 @@
     }
    },
    {
+    "ui_id": "radio_color.err_stale_prepared",
+    "context": "RadioColorPanel",
+    "stage_key": "radio_color",
+    "kind": "status_message",
+    "label_en": "Data or settings changed after 'Prepare Dataset'. Prepare it again before saving.",
+    "translations": {
+     "es": "Los datos o los ajustes han cambiado desde «Preparar dataset». Prepáralo de nuevo antes de guardar."
+    }
+   },
+   {
     "ui_id": "radio_color.filter_cgats_all",
     "context": "RadioColorPanel",
     "stage_key": "radio_color",
@@ -13791,16 +12594,6 @@
     }
    },
    {
-    "ui_id": "raw_target.add_batch_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "+ Add RAWs...",
-    "translations": {
-     "es": "+ Añadir RAWs..."
-    }
-   },
-   {
     "ui_id": "raw_target.apply_meta_btn",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -13814,16 +12607,6 @@
     ]
    },
    {
-    "ui_id": "raw_target.browse_project_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "Project...",
-    "translations": {
-     "es": "Proyecto..."
-    }
-   },
-   {
     "ui_id": "raw_target.browse_raw_btn",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -13831,26 +12614,6 @@
     "label_en": "Browse...",
     "translations": {
      "es": "Examinar..."
-    }
-   },
-   {
-    "ui_id": "raw_target.capture_role_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Capture role:",
-    "translations": {
-     "es": "Rol captura:"
-    }
-   },
-   {
-    "ui_id": "raw_target.clear_batch_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "Clear",
-    "translations": {
-     "es": "Limpiar"
     }
    },
    {
@@ -13874,36 +12637,6 @@
     }
    },
    {
-    "ui_id": "raw_target.copy_labels_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "Copy prev. labels",
-    "translations": {
-     "es": "Copiar etiq. ant."
-    }
-   },
-   {
-    "ui_id": "raw_target.copy_roi_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "Copy prev. ROI",
-    "translations": {
-     "es": "Copiar ROI ant."
-    }
-   },
-   {
-    "ui_id": "raw_target.dataset_role_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Dataset usage:",
-    "translations": {
-     "es": "Uso del conjunto:"
-    }
-   },
-   {
     "ui_id": "raw_target.detect_chart_btn",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -13914,16 +12647,6 @@
     }
    },
    {
-    "ui_id": "raw_target.dialog_add_batch",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Add RAW / DNG or TIFF images to queue",
-    "translations": {
-     "es": "Añadir imágenes RAW / DNG o TIFF a la cola"
-    }
-   },
-   {
     "ui_id": "raw_target.dialog_open_raw",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -13931,16 +12654,6 @@
     "label_en": "Select RAW / DNG or TIFF image",
     "translations": {
      "es": "Seleccionar imagen RAW / DNG o TIFF"
-    }
-   },
-   {
-    "ui_id": "raw_target.dialog_project_dir",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Select multicapture project folder",
-    "translations": {
-     "es": "Seleccionar carpeta de proyecto multicaptura"
     }
    },
    {
@@ -13994,16 +12707,6 @@
     }
    },
    {
-    "ui_id": "raw_target.err_load_capture_first",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "Load a RAW/DNG or TIFF image first in 1.1.1.",
-    "translations": {
-     "es": "Carga primero una imagen RAW/DNG o TIFF en 1.1.1."
-    }
-   },
-   {
     "ui_id": "raw_target.err_load_first",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -14044,47 +12747,7 @@
     }
    },
    {
-    "ui_id": "raw_target.err_no_previous_labels",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "No previously saved labels.",
-    "translations": {
-     "es": "No hay etiquetas guardadas previamente."
-    }
-   },
-   {
-    "ui_id": "raw_target.err_no_previous_roi",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "No previously saved ROI to copy.",
-    "translations": {
-     "es": "No hay ROI guardado previamente para copiar."
-    }
-   },
-   {
-    "ui_id": "raw_target.err_place_corners_before_sample",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "Place the 4 chart corners in 1.1.2 before sampling.",
-    "translations": {
-     "es": "Ubica las 4 esquinas de la carta en 1.1.2 antes de muestrear."
-    }
-   },
-   {
     "ui_id": "raw_target.err_raw_worker",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "Error: {detail}",
-    "translations": {
-     "es": "Error: {detail}"
-    }
-   },
-   {
-    "ui_id": "raw_target.err_save_capture",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
     "kind": "status_message",
@@ -14101,16 +12764,6 @@
     "label_en": "Chart localization error: {error}",
     "translations": {
      "es": "Error localizando carta: {error}"
-    }
-   },
-   {
-    "ui_id": "raw_target.filter_add_batch",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Captures (*.dng *.DNG *.nef *.cr2 *.cr3 *.arw *.raf *.tif *.tiff *.TIF *.TIFF);;All files (*.*)",
-    "translations": {
-     "es": "Capturas (*.dng *.DNG *.nef *.cr2 *.cr3 *.arw *.raf *.tif *.tiff *.TIF *.TIFF);;Todos (*.*)"
     }
    },
    {
@@ -14131,16 +12784,6 @@
     "label_en": "ROI fraction:",
     "translations": {
      "es": "Fracción ROI:"
-    }
-   },
-   {
-    "ui_id": "raw_target.illum_group_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Illum. / Group:",
-    "translations": {
-     "es": "Ilum. / Grupo:"
     }
    },
    {
@@ -14177,16 +12820,6 @@
     }
    },
    {
-    "ui_id": "raw_target.loader_saving_capture",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Sampling patches and saving capture...",
-    "translations": {
-     "es": "Muestreando parches y guardando captura..."
-    }
-   },
-   {
     "ui_id": "raw_target.locate_manual_btn",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -14194,16 +12827,6 @@
     "label_en": "Place chart",
     "translations": {
      "es": "Ubicar carta"
-    }
-   },
-   {
-    "ui_id": "raw_target.log_capture_saved",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Capture '{capture_id}' saved to '{saved_path}'.",
-    "translations": {
-     "es": "Captura '{capture_id}' guardada en '{saved_path}'."
     }
    },
    {
@@ -14244,16 +12867,6 @@
     "label_en": "RAW loaded ({camera}, visible={size}, CFA={cfa}) -> Active RAW -> DCP workflow.",
     "translations": {
      "es": "RAW cargado ({camera}, visible={size}, CFA={cfa}) -> Flujo activo RAW → DCP."
-    }
-   },
-   {
-    "ui_id": "raw_target.log_roi_copied",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "ROI copied from previous capture.",
-    "translations": {
-     "es": "ROI copiado de la captura anterior."
     }
    },
    {
@@ -14331,9 +12944,9 @@
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
     "kind": "label",
-    "label_en": "1.3.1 Native RAW Metadata and Alerts",
+    "label_en": "1.2.1 Native RAW Metadata and Alerts",
     "translations": {
-     "es": "1.3.1 Metadatos RAW Nativos y Alertas"
+     "es": "1.2.1 Metadatos RAW nativos y alertas"
     }
    },
    {
@@ -14547,26 +13160,6 @@
     }
    },
    {
-    "ui_id": "raw_target.placeholder_mask_id",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "placeholder",
-    "label_en": "Mask (opt.: M1, M2)",
-    "translations": {
-     "es": "Máscara (opc.: M1, M2)"
-    }
-   },
-   {
-    "ui_id": "raw_target.placeholder_project_dir",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "placeholder",
-    "label_en": "Working folder for saving capture JSONs...",
-    "translations": {
-     "es": "Carpeta de trabajo para guardar JSONs de capturas..."
-    }
-   },
-   {
     "ui_id": "raw_target.placeholder_raw_path",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -14574,36 +13167,6 @@
     "label_en": ".DNG / RAW (DCP) or .TIFF (ICC) file...",
     "translations": {
      "es": "Archivo .DNG / RAW (DCP) o .TIFF (ICC)..."
-    }
-   },
-   {
-    "ui_id": "raw_target.pol_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Polarization / Angle:",
-    "translations": {
-     "es": "Polarización / Ángulo:"
-    }
-   },
-   {
-    "ui_id": "raw_target.pose_src_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Pose / Source:",
-    "translations": {
-     "es": "Pose / Fuente:"
-    }
-   },
-   {
-    "ui_id": "raw_target.queue_box",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "1.2.1 Multicapture Queue and Labels (JSON)",
-    "translations": {
-     "es": "1.2.1 Cola Multicaptura y Etiquetas (JSON)"
     }
    },
    {
@@ -14637,46 +13200,6 @@
     }
    },
    {
-    "ui_id": "raw_target.save_capture_btn",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "action_button",
-    "label_en": "Sample & save JSON",
-    "translations": {
-     "es": "Muestrear y guardar JSON"
-    }
-   },
-   {
-    "ui_id": "raw_target.shield_mask_lbl",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "label",
-    "label_en": "Shield / Mask:",
-    "translations": {
-     "es": "Pantalla / Máscara:"
-    }
-   },
-   {
-    "ui_id": "raw_target.status_batch_pending",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "Pending",
-    "translations": {
-     "es": "Pendiente"
-    }
-   },
-   {
-    "ui_id": "raw_target.status_batch_saved",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "status_message",
-    "label_en": "Saved",
-    "translations": {
-     "es": "Guardado"
-    }
-   },
-   {
     "ui_id": "raw_target.status_metadata_complete",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
@@ -14697,23 +13220,13 @@
     }
    },
    {
-    "ui_id": "raw_target.tab_multicapture",
-    "context": "RawTargetPanel",
-    "stage_key": "raw_target",
-    "kind": "tab",
-    "label_en": "1.2 Multicapture",
-    "translations": {
-     "es": "1.2 Multicaptura"
-    }
-   },
-   {
     "ui_id": "raw_target.tab_raw_metadata",
     "context": "RawTargetPanel",
     "stage_key": "raw_target",
     "kind": "tab",
-    "label_en": "1.3 RAW Metadata",
+    "label_en": "1.2 RAW Metadata",
     "translations": {
-     "es": "1.3 Metadatos RAW"
+     "es": "1.2 Metadatos RAW"
     }
    },
    {
@@ -16993,186 +15506,6 @@
     }
    },
    {
-    "ui_id": "widget.plots.mc01_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Angular CV [%]",
-    "translations": {
-     "es": "CV angular [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc01_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{op}: Per-patch angular dispersion CV(J) [%]",
-    "translations": {
-     "es": "{op}: Dispersión angular por parche CV(J) [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc02_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Directional difference",
-    "translations": {
-     "es": "Diferencia direccional"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc02_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{op}: Directional range / diffuse consistency",
-    "translations": {
-     "es": "{op}: Rango direccional / consistencia difusa"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc03_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{op}: Fused linear intensity (HDR)",
-    "translations": {
-     "es": "{op}: Intensidad lineal fusionada (HDR)"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc04_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Modulation [%]",
-    "translations": {
-     "es": "Modulación [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc04_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "MC-04: Observed polarimetric modulation [%]",
-    "translations": {
-     "es": "MC-04: Modulación polarimétrica observada [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc05_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "MC-05: Mean degree of linear polarization DoLP [%]",
-    "translations": {
-     "es": "MC-05: Grado medio de polarización lineal DoLP [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc06_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Contrast [%]",
-    "translations": {
-     "es": "Contraste [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc06_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "MC-06: Signed polarimetric contrast (P − X) / (P + X) [%]",
-    "translations": {
-     "es": "MC-06: Contraste polarimétrico con signo (P − X) / (P + X) [%]"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc07_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Specular projection ŝ",
-    "translations": {
-     "es": "Proyección especular ŝ"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc07_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "MC-07: Signed specular projection ŝ after U/PX transfer",
-    "translations": {
-     "es": "MC-07: Proyección especular con signo ŝ tras transferencia U/PX"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc08_axis",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Mean RGB difference",
-    "translations": {
-     "es": "Diferencia RGB media"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc08_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{op}: Signed differential Δ_F / Δ_G0 (mean RGB)",
-    "translations": {
-     "es": "{op}: Diferencial con signo Δ_F / Δ_G0 (RGB medio)"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc_axis_metric",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Metric",
-    "translations": {
-     "es": "Métrica"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc_default_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{op}: Virtual chart linear RGB mean",
-    "translations": {
-     "es": "{op}: RGB lineal medio de carta virtual"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc_diag_title",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Multicapture diagnostic per patch",
-    "translations": {
-     "es": "Diagnóstico multicaptura por parche"
-    }
-   },
-   {
-    "ui_id": "widget.plots.mc_linear_rgb",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Mean linear RGB",
-    "translations": {
-     "es": "RGB lineal medio"
-    }
-   },
-   {
     "ui_id": "widget.plots.palette_empty_hint",
     "context": "PlotsWidgets",
     "stage_key": "widget",
@@ -17250,86 +15583,6 @@
     "label_en": "Camera RGB",
     "translations": {
      "es": "RGB de cámara"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_empty",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Run a multicapture analysis to generate the synthetic virtual chart view.",
-    "translations": {
-     "es": "Ejecuta un análisis multicaptura para generar la vista sintética de la carta virtual."
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_info_generic",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Generic template ({cols}×{rows}) | Valid: {valid}/{total} | Variant: {variant}",
-    "translations": {
-     "es": "Plantilla genérica ({cols}×{rows}) | Válidos: {valid}/{total} | Variante: {variant}"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_info_template",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Template: {name} ({cols}×{rows}) | Valid: {valid}/{total} | Variant: {variant}",
-    "translations": {
-     "es": "Plantilla: {name} ({cols}×{rows}) | Válidos: {valid}/{total} | Variante: {variant}"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_no_active",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "No active virtual chart.",
-    "translations": {
-     "es": "Sin carta virtual activa."
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_show_labels_chk",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "checkbox",
-    "label_en": "Show IDs",
-    "translations": {
-     "es": "Mostrar IDs"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_template_auto",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "Auto (from dataset)",
-    "translations": {
-     "es": "Auto (del conjunto)"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_template_item",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "{label} ({count} patches)",
-    "translations": {
-     "es": "{label} ({count} parches)"
-    }
-   },
-   {
-    "ui_id": "widget.plots.synth_template_lbl",
-    "context": "PlotsWidgets",
-    "stage_key": "widget",
-    "kind": "label",
-    "label_en": "ROI template:",
-    "translations": {
-     "es": "Plantilla ROI:"
     }
    },
    {

@@ -84,6 +84,11 @@ CASES = [
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=0.05), False),
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=-1.0), False),
     ("DIA-900011", EXPORT, export(p_value_vs_exact_model=0.24, selected_is_exact=True), False),
+    ("DIA-900038", EXPORT, request(EXPORT, dual_neutral_order_doubtful=True, dual_high_fit_error=False), True),
+    ("DIA-900038", EXPORT, request(EXPORT, dual_neutral_order_doubtful=False, dual_high_fit_error=True), True),
+    ("DIA-900038", EXPORT, request(EXPORT, dual_neutral_order_doubtful=False, dual_high_fit_error=False), False),
+    # A single-illuminant export says nothing about a pair.
+    ("DIA-900038", EXPORT, export(), False),
     ("DIA-900033", EXPORT, export(profile_name_declared=False), True),
     ("DIA-900033", EXPORT, export(profile_name_declared=True), False),
 ]

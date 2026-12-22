@@ -249,10 +249,10 @@ def test_real_camera_calibration_manifest_ingests_cleanly() -> None:
     vocab, var_entities = load_vocabulary_yaml(VOCAB_PATH)
     manifest = json.loads(REAL_MANIFEST_PATH.read_text(encoding="utf-8"))
     assert validate_manifest(manifest, vocab=vocab) == []
-    assert len(manifest["tools"]) == 31
+    assert len(manifest["tools"]) == 28
 
     cap_entities = ingest_manifest(manifest, vocab, status="draft")
-    assert len(cap_entities) == 31
+    assert len(cap_entities) == 28
     assert check_manifest_coverage(manifest, cap_entities).ok is True
 
     issues = validate_release_bundle(
@@ -267,7 +267,7 @@ def test_real_camera_calibration_manifest_ingests_cleanly() -> None:
     assert "ui_catalog" in manifest
     assert manifest["ui_catalog"]["default_lang"] == "en"
     assert "es" in manifest["ui_catalog"]["supported_langs"]
-    assert len(manifest["ui_catalog"]["elements"]) >= 1200
+    assert len(manifest["ui_catalog"]["elements"]) >= 1100
     assert any(t.get("ui_element_ids") for t in manifest["tools"])
 
 

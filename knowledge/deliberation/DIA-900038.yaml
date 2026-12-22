@@ -1,0 +1,71 @@
+id: DIA-900038
+version: "1.0.0"
+label: Doubtful dual-illuminant pair
+entity:
+  slug: doubtful_dual_illuminant_pair
+  summary: >-
+    A dual-illuminant profile is about to be exported from two captures that do not look like two
+    different lights with the declared illuminants, or whose colour matrices fit badly.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - The camera neutrals of the two captures do not follow the order of the declared illuminants
+    - One capture keeps a high colour error with the matrix of its own light
+  causes:
+    - the_two_captures_were_taken_under_the_same_light
+    - illuminant_labels_swapped_or_wrong
+    - defect_in_one_of_the_captures
+  discriminating_checks:
+    - Compare the red to blue ratio of the camera neutral of both captures with the declared illuminants
+    - Compare the per-patch error of both captures in the dual-illuminant workspace
+  remedies:
+    - Declare the real illuminant of each capture, prepare its dataset again and recompute the pair
+    - Photograph the chart again under two lights far apart in colour temperature
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: or
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.dual_neutral_order_doubtful
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.dual_high_fit_error
+        value: true
+  decider: user
+  question: >-
+    The dual-illuminant pair looks doubtful: either the two captures do not look like the declared
+    lights, or one of them keeps a high colour error with its own matrix. Should the pair be reviewed
+    before the profile is written?
+  rationale: >-
+    A raw developer mixes the two matrices according to the light of each photograph. If both captures
+    were taken under the same light, or their illuminants are swapped or wrong, it mixes them wrongly,
+    and the colour temperature deduced from the two calibration captures cannot reveal it. The red to
+    blue ratio of the camera neutral can: it has to be clearly higher under the warmer light. A high
+    fit error points to a capture that should be checked (chart position, reference, uniformity,
+    clipping). The thresholds are those of the application.
+  show:
+    - var: finding.request.export_stage_09_profile.dual_warm_illuminant
+      label: Illuminant declared for the warmer capture
+    - var: finding.request.export_stage_09_profile.dual_cool_illuminant
+      label: Illuminant declared for the cooler capture
+    - var: finding.request.export_stage_09_profile.dual_warm_neutral_ratio
+      label: Camera neutral red/blue, warmer capture
+    - var: finding.request.export_stage_09_profile.dual_cool_neutral_ratio
+      label: Camera neutral red/blue, cooler capture
+    - var: finding.request.export_stage_09_profile.dual_warm_mean_delta_e00
+      label: Fit error of the warmer capture (mean dE00)
+    - var: finding.request.export_stage_09_profile.dual_cool_mean_delta_e00
+      label: Fit error of the cooler capture (mean dE00)
+  recommended: review
+  delegable: false
+  options:
+    - id: review
+      label: Stop so the captures and their illuminants can be checked and the pair computed again
+      actor: user
+    - id: export
+      label: Export the dual profile as it is
+      actor: agent

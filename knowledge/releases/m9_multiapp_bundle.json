@@ -1,7 +1,7 @@
 {
   "release_id": "2026.12.13-m9-multiapp",
   "channel": "production",
-  "capability_digest": "sha256:0a84f84c30f7a730edfb7bc3572cd4c5cf92433e338c6f57cfcbf93750b2f6cd",
+  "capability_digest": "sha256:be42e1751c1878dbc361e103637e043389dae61a5663be20e82a757ab4108d5d",
   "required_user_langs": [
     "es"
   ],
@@ -2934,7 +2934,7 @@
       "entity_id": "CAP-000008",
       "kind": "capability",
       "slug": "cap-camera-calibration-export-stage-09-profile",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -3075,22 +3075,9 @@
             },
             "illuminant_mode": {
               "default": "SINGLE",
-              "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL').",
+              "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name.",
               "title": "Illuminant Mode",
               "type": "string"
-            },
-            "secondary_model_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Segundo modelo ajustado obligatorio cuando illuminant_mode='DUAL'.",
-              "title": "Secondary Model Name"
             },
             "include_calibration_json": {
               "default": false,
@@ -4851,566 +4838,6 @@
         "operation_ids": [
           "camera_calibration.cgats.load",
           "camera_calibration.mcp.load_stage_03_cgats"
-        ]
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000020",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-multicapture-get-state",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [
-        "multicapture_pol"
-      ],
-      "domains": [
-        "multicapture"
-      ],
-      "label": "camera_calibration.multicapture_get_state",
-      "summary": "Inspecciona el estado actual del Panel 4b (Cola Multicaptura): carpeta de proyecto, capturas cargadas, selección activa y resumen de la última fusión MC-01..MC-12.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "multicapture_get_state",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "additionalProperties": false
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "read_only",
-        "idempotent": true,
-        "reads_writes": [
-          {
-            "var_name": "capture_count",
-            "mode": "reads"
-          },
-          {
-            "var_name": "captures",
-            "mode": "reads"
-          },
-          {
-            "var_name": "fusion_done",
-            "mode": "reads"
-          }
-        ],
-        "outputs": [
-          {
-            "json_path": "$.data.capture_count",
-            "var_name": "capture_count"
-          },
-          {
-            "json_path": "$.data.captures",
-            "var_name": "captures"
-          }
-        ],
-        "errors": []
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000021",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-multicapture-load-project",
-      "version": "1.1.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [
-        "multicapture_pol"
-      ],
-      "domains": [
-        "multicapture"
-      ],
-      "label": "camera_calibration.multicapture_load_project",
-      "summary": "Carga un proyecto multicaptura ('captures_index.json') en la cola del Panel 4b aplicando filtros opcionales por polarización, grupo o capture_id.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "multicapture_load_project",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "project_dir": {
-              "description": "Carpeta del proyecto multicaptura que contiene 'captures_index.json'.",
-              "minLength": 1,
-              "title": "Project Dir",
-              "type": "string"
-            },
-            "selected_capture_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Lista opcional de capture_id a seleccionar en la cola (por defecto todas).",
-              "title": "Selected Capture Ids"
-            },
-            "polarization_filter": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Filtro opcional por polarization_mode (p. ej. 'none', 'parallel', 'crossed', 'linear_angle').",
-              "title": "Polarization Filter"
-            },
-            "group_filter": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Filtro opcional de subcadena sobre capture_group_id.",
-              "title": "Group Filter"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "project_dir"
-          ]
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "reversible",
-        "idempotent": true,
-        "reads_writes": [
-          {
-            "var_name": "capture_count",
-            "mode": "writes"
-          },
-          {
-            "var_name": "captures",
-            "mode": "writes"
-          }
-        ],
-        "outputs": [
-          {
-            "json_path": "$.data.selected_count",
-            "var_name": "capture_count"
-          },
-          {
-            "json_path": "$.data.captures",
-            "var_name": "captures"
-          }
-        ],
-        "errors": [
-          {
-            "error_code": "STAGE_PRECONDITION_FAILED",
-            "meaning": "Multicapture project index missing or invalid."
-          }
-        ],
-        "operation_ids": [
-          "camera_calibration.mcp.multicapture_load_project"
-        ]
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000022",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-multicapture-run-fusion",
-      "version": "1.1.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [
-        "multicapture_pol"
-      ],
-      "domains": [
-        "multicapture"
-      ],
-      "label": "camera_calibration.multicapture_run_fusion",
-      "summary": "Ejecuta la fusión multicaptura MC-01..MC-12 sobre la cola del Panel 4b y, opcionalmente, inyecta la carta virtual resultante como MeasurementDataset en Etapa 04.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "multicapture_run_fusion",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "method_id": {
-              "description": "Método MCCTN a ejecutar: 'MC-01' .. 'MC-12'.",
-              "minLength": 4,
-              "title": "Method Id",
-              "type": "string"
-            },
-            "variant_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Variante opcional (VariantId, p. ej. 'MC05_MIN_COMMON_ANGLE').",
-              "title": "Variant Id"
-            },
-            "project_dir": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Carpeta de proyecto opcional si no se cargó previamente con multicapture_load_project.",
-              "title": "Project Dir"
-            },
-            "selected_capture_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Subconjunto opcional de capture_id a fusionar.",
-              "title": "Selected Capture Ids"
-            },
-            "normalize_exposure": {
-              "default": true,
-              "description": "Normalizar por exposición antes de fusionar.",
-              "title": "Normalize Exposure",
-              "type": "boolean"
-            },
-            "lower_consensus_z": {
-              "default": 2.0,
-              "description": "Parámetro z de consenso inferior.",
-              "exclusiveMinimum": 0.0,
-              "maximum": 10.0,
-              "title": "Lower Consensus Z",
-              "type": "number"
-            },
-            "tau_weighted": {
-              "anyOf": [
-                {
-                  "exclusiveMinimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Escala opcional tau para fusión ponderada.",
-              "title": "Tau Weighted"
-            },
-            "eta_p": {
-              "default": 0.98,
-              "description": "Eficiencia paralela polarizador.",
-              "exclusiveMinimum": 0.0,
-              "maximum": 1.0,
-              "title": "Eta P",
-              "type": "number"
-            },
-            "eta_x": {
-              "default": 0.01,
-              "description": "Fuga cruzada polarizador.",
-              "exclusiveMaximum": 0.5,
-              "minimum": 0.0,
-              "title": "Eta X",
-              "type": "number"
-            },
-            "allow_active_source": {
-              "default": false,
-              "description": "Permitir modo fuente activa en MC-05.",
-              "title": "Allow Active Source",
-              "type": "boolean"
-            },
-            "reference_roi_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "IDs de parches/ROIs de referencia difusa.",
-              "title": "Reference Roi Ids"
-            },
-            "transfer_model_preference": {
-              "default": "auto",
-              "description": "Preferencia de transferencia en MC-07/MC-10.",
-              "title": "Transfer Model Preference",
-              "type": "string"
-            },
-            "transfer_use_double_crossed": {
-              "default": false,
-              "description": "Usar doble cruzado en transferencia.",
-              "title": "Transfer Use Double Crossed",
-              "type": "boolean"
-            },
-            "mc11_mode": {
-              "default": "auto",
-              "description": "Modalidad de MC-11 ('auto', 'A', 'B').",
-              "title": "Mc11 Mode",
-              "type": "string"
-            },
-            "illuminant_direction": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "number"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Vector 3D RGB de dirección especular e.",
-              "title": "Illuminant Direction"
-            },
-            "irradiance_tolerance_pct": {
-              "default": 5.0,
-              "description": "Tolerancia de irradiancia (%).",
-              "maximum": 50.0,
-              "minimum": 0.1,
-              "title": "Irradiance Tolerance Pct",
-              "type": "number"
-            },
-            "inject_into_stage_04": {
-              "default": false,
-              "description": "Si es True, inyecta la carta virtual resultante como MeasurementDataset en Etapa 04.",
-              "title": "Inject Into Stage 04",
-              "type": "boolean"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "method_id"
-          ]
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "reversible",
-        "idempotent": false,
-        "reads_writes": [
-          {
-            "var_name": "capture_count",
-            "mode": "requires"
-          },
-          {
-            "var_name": "fusion_done",
-            "mode": "writes"
-          },
-          {
-            "var_name": "dolp_max",
-            "mode": "writes"
-          },
-          {
-            "var_name": "measurements_sampled",
-            "mode": "writes"
-          }
-        ],
-        "outputs": [
-          {
-            "json_path": "$.data.dolp_max",
-            "var_name": "dolp_max"
-          }
-        ],
-        "errors": [
-          {
-            "error_code": "INSUFFICIENT_CAPTURES",
-            "meaning": "Multicapture fusion requires at least 2 captures."
-          }
-        ],
-        "operation_ids": [
-          "camera_calibration.mcp.multicapture_run_fusion"
         ]
       },
       "review": {
@@ -7751,53 +7178,6 @@
       "ip_clearance": "proprietary_formalization"
     },
     {
-      "entity_id": "RUL-000008",
-      "kind": "rule",
-      "slug": "multicapture_dolp_physical_bounds",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "licensed",
-      "exposure": "eval_only",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [
-        "core_science",
-        "heritage_compliance_kaas"
-      ],
-      "domains": [
-        "colorimetry",
-        "cultural_heritage_compliance"
-      ],
-      "label": "Multicapture DoLP physical upper bound",
-      "summary": "Abstains polarimetric inversion when measured DoLP exceeds 1.0.",
-      "body": {
-        "scope": "safety",
-        "predicate": {
-          "op": "le",
-          "var": "dolp_max",
-          "value": 1.0
-        },
-        "on_true": "dolp_within_physical_bounds",
-        "on_false": "abstain_polarimetric_inversion",
-        "on_unknown": "ask",
-        "severity": "block",
-        "message_key": "rule.multicapture_dolp_physical_bounds",
-        "message_template": "Maximum degree of linear polarization (dolp_max={dolp_max}) must not exceed 1.0.",
-        "std_entity": null,
-        "grounds": [
-          "CLM-000008"
-        ]
-      },
-      "review": {
-        "reviewer": "jose",
-        "reviewed_at": "2026-12-13T20:00:00Z",
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary_formalization"
-    },
-    {
       "entity_id": "RUL-000009",
       "kind": "rule",
       "slug": "iso_19264_1_level_a_color_p95",
@@ -8295,50 +7675,6 @@
       "ip_clearance": "proprietary_formalization"
     },
     {
-      "entity_id": "DIA-000007",
-      "kind": "diagnostic",
-      "slug": "cross_polarization_spectral_shift",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "licensed",
-      "exposure": "decision_only",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [
-        "pro_calibration",
-        "profile_forensics_kaas"
-      ],
-      "domains": [
-        "colorimetry",
-        "cultural_heritage_compliance"
-      ],
-      "label": "Cross-polarization spectral shift",
-      "summary": "Residual chromatic bias in polarized capture due to polarizer spectral transmittance or DoLP > 1.",
-      "body": {
-        "symptoms": [
-          "Chromatic bias in polarized fusion or DoLP > 1.0"
-        ],
-        "causes": [
-          "polarizer_spectral_transmittance_shift",
-          "polarimetric_registration_or_clipping"
-        ],
-        "discriminating_checks": [
-          "Inspect dolp_max and compare normal vs parallel/crossed neutral-patch chromaticity"
-        ],
-        "remedies": [
-          "Abstain polarimetric inversion if dolp_max > 1.0 or calibrate polarizer white"
-        ]
-      },
-      "review": {
-        "reviewer": "jose",
-        "reviewed_at": "2026-12-13T20:00:00Z",
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary_formalization"
-    },
-    {
       "entity_id": "DIA-000008",
       "kind": "diagnostic",
       "slug": "acr_black_render_curve_mismatch",
@@ -8386,7 +7722,7 @@
       "entity_id": "RPT-000001",
       "kind": "report_template",
       "slug": "camera_calibration_findings_report",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "licensed",
@@ -8432,8 +7768,7 @@
             "key": "limitations",
             "metrics": [
               "saturated",
-              "jacobian_min_det",
-              "dolp_max"
+              "jacobian_min_det"
             ]
           }
         ],
@@ -15908,20 +15243,6 @@
       "verification_level": "verified"
     },
     {
-      "claim_id": "CLM-000008",
-      "chunk_id": null,
-      "claim_kind": "threshold",
-      "canonical_lang": "en",
-      "statement": "Physical degree of linear polarization (DoLP) cannot exceed 1.0; values > 1.0 invalidate polarimetric fusion.",
-      "formal": {
-        "var": "dolp_max",
-        "op": "le",
-        "value": 1.0
-      },
-      "locator": "ATBD-02 Polarimetric Multicapture §3.2",
-      "verification_level": "verified"
-    },
-    {
       "claim_id": "CLM-000009",
       "chunk_id": null,
       "claim_kind": "threshold",
@@ -16317,42 +15638,6 @@
       "glossary_version": "1.0.0"
     },
     {
-      "entity_id": "RUL-000008",
-      "version": "1.0.0",
-      "field": "label",
-      "lang": "es",
-      "text": "Límite físico superior de DoLP en multicaptura",
-      "translated_from_sha": "37b32876d2741a9549cc29cb343be082c34952af1aad5bc8329a77332ebc2d63",
-      "method": "human",
-      "reviewer": "jose",
-      "reviewed_at": "2026-12-13T20:00:00Z",
-      "glossary_version": "1.0.0"
-    },
-    {
-      "entity_id": "RUL-000008",
-      "version": "1.0.0",
-      "field": "summary",
-      "lang": "es",
-      "text": "Abstiene la inversión polarimétrica cuando el DoLP medido supera 1.0.",
-      "translated_from_sha": "b9f85a284059f72e0b641dba29632ab93e991145e5dcf8364211e45c9a63628b",
-      "method": "human",
-      "reviewer": "jose",
-      "reviewed_at": "2026-12-13T20:00:00Z",
-      "glossary_version": "1.0.0"
-    },
-    {
-      "entity_id": "RUL-000008",
-      "version": "1.0.0",
-      "field": "message_template",
-      "lang": "es",
-      "text": "El grado máximo de polarización lineal (dolp_max={dolp_max}) no debe superar 1.0.",
-      "translated_from_sha": "bd88c2750303283c3e483bdff12f83985d2fa4e91ec6dbbafa9a31a344aaaaef",
-      "method": "human",
-      "reviewer": "jose",
-      "reviewed_at": "2026-12-13T20:00:00Z",
-      "glossary_version": "1.0.0"
-    },
-    {
       "entity_id": "RUL-000009",
       "version": "1.0.0",
       "field": "label",
@@ -16641,30 +15926,6 @@
       "glossary_version": "1.0.0"
     },
     {
-      "entity_id": "DIA-000007",
-      "version": "1.0.0",
-      "field": "label",
-      "lang": "es",
-      "text": "Desplazamiento espectral por polarización cruzada",
-      "translated_from_sha": "0dd586140bb923b5d5719477443b98d43a7c3610f2160cb749ad83236e4e4c42",
-      "method": "human",
-      "reviewer": "jose",
-      "reviewed_at": "2026-12-13T20:00:00Z",
-      "glossary_version": "1.0.0"
-    },
-    {
-      "entity_id": "DIA-000007",
-      "version": "1.0.0",
-      "field": "summary",
-      "lang": "es",
-      "text": "Sesgo cromático residual en captura polarizada por transmitancia del polarizador o DoLP > 1.",
-      "translated_from_sha": "b9fc012d7ee7f736fee16e9d2bfceba2b1ca405e98911f59cfc2a267c774eeb1",
-      "method": "human",
-      "reviewer": "jose",
-      "reviewed_at": "2026-12-13T20:00:00Z",
-      "glossary_version": "1.0.0"
-    },
-    {
       "entity_id": "DIA-000008",
       "version": "1.0.0",
       "field": "label",
@@ -16690,7 +15951,7 @@
     },
     {
       "entity_id": "RPT-000001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "field": "label",
       "lang": "es",
       "text": "Informe de Hallazgos y Limitaciones de Calibración de Cámara",
@@ -16702,7 +15963,7 @@
     },
     {
       "entity_id": "RPT-000001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "field": "summary",
       "lang": "es",
       "text": "Informe estructurado de calibración por dimensiones colorimétrica, espacial y normativa.",
@@ -16714,7 +15975,7 @@
     },
     {
       "entity_id": "RPT-000001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "field": "title_findings",
       "lang": "es",
       "text": "Hallazgos de Calibración por Dimensión",
@@ -16726,7 +15987,7 @@
     },
     {
       "entity_id": "RPT-000001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "field": "title_compliance",
       "lang": "es",
       "text": "Resumen de Conformidad (Indicativo / Fail-Closed)",
@@ -16738,7 +15999,7 @@
     },
     {
       "entity_id": "RPT-000001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "field": "title_limitations",
       "lang": "es",
       "text": "Limitaciones del Método y Advertencias Abiertas",

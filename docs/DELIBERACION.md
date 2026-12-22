@@ -428,6 +428,7 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 | `DIA-900029` | exportar | modelo no proporcional a la exposición y ningún sustituto ajustado | parar para ajustar un modelo proporcional (también: exportar el elegido) | no |
 | `DIA-900032` | exportar | modelo no lineal que solo cabe aproximado, sin modelo matricial exacto, y el perfil se aleja del modelo más de 0,5 ΔE00 | escribir el perfil aproximado y dejar la diferencia en el `.cal` (también: parar para ajustar un modelo matricial) | no |
 | `DIA-900031` | curva tonal | estimar el EV o ajustar la curva desde los neutros, si el error de color global sube más de 1,0 ΔE00 | dejar fuera la corrección (también: aplicarla) | no |
+| `DIA-900038` | exportar en `DUAL` | las dos tomas no concuerdan con sus iluminantes, o una ajusta con ΔE00 medio > 3 | parar y revisar el par (también: exportar) | no |
 
 `DIA-900032` usa un hecho nuevo que la aplicación mide antes de exportar: la diferencia entre el DCP con tabla HueSatMap y el modelo (`profile_approximation_error_delta_e00`). Con la foto de prueba, `rpcc2` quedaba a 0,91 ΔE00 de media (1,77 en el peor parche) y `lut_2d` a 0,35; el error contra la carta de `rpcc2` subía de 1,08 a 1,38. El `.cal` registra esa diferencia (`profile.representation`), el error del perfil (`color_characterization.profile_metrics`) y los parámetros exactos del modelo (`color_characterization.model_parameters`). `DIA-900002` pasa a 1.3.0 y muestra la misma medida.
 
@@ -446,6 +447,16 @@ Los cuatro `DIA-90002[3-6]` se excluyen entre sí según el perfil que traiga el
 `DIA-900010`, `DIA-900011` y `DIA-900002` hablan de qué modelo exportar y sus condiciones se excluyen entre sí: sale como mucho una de las tres. `DIA-900002` 1.1.0 depende de hechos que publica la versión de la aplicación que incluye `mcp/request_facts.py`, así que la aplicación se actualiza antes de publicar la release.
 
 Cubiertos por `tests/test_camera_calibration_decision_points.py`. No se ha añadido tarea en `benchmarks/`: esos tests evalúan cada punto en sus umbrales contra el motor real.
+
+#### Doble iluminante (pestaña `2`), revisado el 2026-12-22
+
+La fusión multicaptura y la polarización se retiraron de la aplicación, y con ellas `RUL-000008`, `CLM-000008` y `DIA-000007`. Los identificadores no se reutilizan.
+
+El par de doble iluminante se carga y se calcula en la interfaz; no hay herramienta MCP para hacerlo. Como un punto de decisión actúa antes de una llamada a una herramienta, el único sitio posible es `export_stage_09_profile` con `illuminant_mode="DUAL"`.
+
+En esa exportación la aplicación (`dual_export_facts` en `mcp/request_facts.py`) publica en `finding.request.export_stage_09_profile.*` los hechos del par: iluminantes, neutro R/B y ΔE00 medio de cada toma, `dual_neutral_order_doubtful` y `dual_high_fit_error`; además de `output_exists`, `tone_curve_active` y los del nombre interno, con lo que `DIA-900014`, `DIA-900020` y `DIA-900033` también actúan en `DUAL`. Los umbrales de los dos avisos son los de la aplicación (`profiles/dual_illuminant.py`: relación R/B al menos un 5 % mayor en la luz cálida y ΔE00 medio de ajuste no mayor que 3); si cambian allí, no hay que tocar el punto.
+
+`DIA-900038` pregunta antes de exportar cuando alguno de los dos avisos está presente. Recomienda parar y revisar las tomas; la otra opción exporta el par tal como está. No es delegable. No cubre los demás avisos del par (ISO, diafragma, objetivo, compensación de caída, parches saturados, dominio RAW), que solo se ven en la pestaña.
 
 ### Paso 5. Criterios para escribirlo bien
 
