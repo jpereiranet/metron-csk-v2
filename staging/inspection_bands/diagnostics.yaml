@@ -1,0 +1,33 @@
+entities:
+- entity_id: DIA-000009
+  kind: diagnostic
+  slug: profile_inspection_rare_figures
+  version: 1.0.0
+  canonical_lang: en
+  status: draft
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  label: Inspected profile with figures rare among shipped profiles
+  summary: Foldover, singular points, tone jumps, granularity or smoothness above what shipped profiles show.
+  body:
+    symptoms:
+    - Foldover, singular kappa, tone jumps, granularity or smoothness figures above the 95th percentile
+    causes:
+    - overfitted_3d_lut
+    - aggressive_look_table
+    - noisy_or_sparse_training_patches
+    - unsuited_tone_curve
+    discriminating_checks:
+    - Inspect the same profile without its tables to separate the matrix from the LookTable or CLUT
+    - Read the by_lightness, by_chroma and by_hue zones of the affected detector
+    - Compare with a profile of the same camera model before judging
+    remedies:
+    - Increase the smoothness regularization or reduce the table divisions and fit again
+    - Review the training patches in the affected zone
+  ip_clearance: proprietary_formalization
