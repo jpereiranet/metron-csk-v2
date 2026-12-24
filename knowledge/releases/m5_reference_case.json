@@ -1,7 +1,7 @@
 {
   "release_id": "2026.12.13-m5-reference",
   "channel": "production",
-  "capability_digest": "sha256:be42e1751c1878dbc361e103637e043389dae61a5663be20e82a757ab4108d5d",
+  "capability_digest": "sha256:13a64f83bf736258c38916793215806274b5ff01274e8a1bf8d48cef524d7920",
   "required_user_langs": [
     "es"
   ],
@@ -3801,7 +3801,7 @@
       "entity_id": "CAP-000008",
       "kind": "capability",
       "slug": "cap-camera-calibration-export-stage-09-profile",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "canonical_lang": "en",
       "status": "reviewed",
       "visibility": "public",
@@ -3942,7 +3942,7 @@
             },
             "illuminant_mode": {
               "default": "SINGLE",
-              "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name.",
+              "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name; admite format DCP, CAL o DCP+CAL. CAL y DCP+CAL exigen tener cargada y preparada en la sesión una de las dos tomas del par.",
               "title": "Illuminant Mode",
               "type": "string"
             },
@@ -4886,6 +4886,136 @@
       "ip_clearance": "proprietary"
     },
     {
+      "entity_id": "CAP-000035",
+      "kind": "capability",
+      "slug": "cap-camera-calibration-inspect-profile-coverage",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "public",
+      "exposure": "full",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [],
+      "domains": [
+        "inspection"
+      ],
+      "label": "camera_calibration.inspect_profile_coverage",
+      "summary": "Calcula qué parte de una paleta .pal y/o una carta CGATS (D50, 2°) queda dentro del gamut de un perfil: recuento, distancias, reparto por L*/C*/matiz y peores colores. Usa la envolvente convexa, así que la fracción dentro es un máximo.",
+      "body": {
+        "app_id": "camera_calibration",
+        "tool_name": "inspect_profile_coverage",
+        "app_version_range": ">=0.1.0 <0.2.0",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile_path": {
+              "description": "Ruta al perfil .dcp, .icc o .icm.",
+              "minLength": 1,
+              "title": "Profile Path",
+              "type": "string"
+            },
+            "palette_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Paleta .pal en D50 / CIE 1931 2°.",
+              "title": "Palette Path"
+            },
+            "cgats_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Carta CGATS en D50 / CIE 1931 2°.",
+              "title": "Cgats Path"
+            },
+            "grid_size": {
+              "default": 11,
+              "description": "Muestreo de las caras del cubo RGB.",
+              "maximum": 25,
+              "minimum": 5,
+              "title": "Grid Size",
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "profile_path"
+          ]
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "ok",
+            "action",
+            "stage",
+            "summary",
+            "data"
+          ],
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "action": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "scientific_warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "guardrail_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "statuses": {
+              "type": "object"
+            },
+            "manual_gates": {
+              "type": "object"
+            },
+            "timestamp_utc": {
+              "type": "string"
+            }
+          }
+        },
+        "autonomy": "read_only",
+        "idempotent": true,
+        "reads_writes": [],
+        "outputs": [],
+        "errors": []
+      },
+      "review": {
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary"
+    },
+    {
       "entity_id": "CAP-000015",
       "kind": "capability",
       "slug": "cap-camera-calibration-inspect-profile-gamut-and-smoothness",
@@ -5123,179 +5253,6 @@
         "autonomy": "read_only",
         "idempotent": true,
         "reads_writes": [],
-        "outputs": [],
-        "errors": []
-      },
-      "review": {
-        "verification_level": "verified"
-      },
-      "ip_clearance": "proprietary"
-    },
-    {
-      "entity_id": "CAP-000017",
-      "kind": "capability",
-      "slug": "cap-camera-calibration-inspect-profile-with-rendered-image",
-      "version": "1.0.0",
-      "canonical_lang": "en",
-      "status": "reviewed",
-      "visibility": "public",
-      "exposure": "full",
-      "app_ids": [
-        "camera_calibration"
-      ],
-      "product_modules": [],
-      "domains": [
-        "inspection"
-      ],
-      "label": "camera_calibration.inspect_profile_with_rendered_image",
-      "summary": "Cruza imagen revelada externamente (I), referencia CGATS (R) y predicción del perfil (P) usando ROI de Etapa 02: descompone ΔE00/ΔL*/ΔC'/ΔH', calcula cancelación rho/k, shading L09, ablación por capas DCP e hipótesis diagnósticas falsables.",
-      "body": {
-        "app_id": "camera_calibration",
-        "tool_name": "inspect_profile_with_rendered_image",
-        "app_version_range": ">=0.1.0 <0.2.0",
-        "input_schema": {
-          "type": "object",
-          "properties": {
-            "profile_path": {
-              "description": "Ruta al perfil .dcp o .icc.",
-              "minLength": 1,
-              "title": "Profile Path",
-              "type": "string"
-            },
-            "rendered_image_path": {
-              "description": "Ruta a la imagen revelada (TIFF/PNG/JPEG) con carta colorimétrica.",
-              "minLength": 1,
-              "title": "Rendered Image Path",
-              "type": "string"
-            },
-            "cgats_path": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Ruta CGATS opcional (si no, usa CGATS en sesión o referencia integrada de la carta).",
-              "title": "Cgats Path"
-            },
-            "layout_id": {
-              "default": "classic",
-              "description": "Identificador de carta del catálogo (p. ej. 'classic').",
-              "title": "Layout Id",
-              "type": "string"
-            },
-            "roi_corners": {
-              "anyOf": [
-                {
-                  "items": {
-                    "items": {
-                      "type": "number"
-                    },
-                    "type": "array"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "4 esquinas [[x,y], ...] (TL, TR, BR, BL) en píxeles de la imagen revelada.",
-              "title": "Roi Corners"
-            },
-            "assumed_color_space": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "description": "Espacio explícito si la imagen carece de ICC embebido ('sRGB', 'AdobeRGB', 'ProPhotoRGB').",
-              "title": "Assumed Color Space"
-            },
-            "sampling_fraction": {
-              "default": 0.6,
-              "description": "Fracción interior de muestreo ROI por parche.",
-              "maximum": 0.9,
-              "minimum": 0.2,
-              "title": "Sampling Fraction",
-              "type": "number"
-            },
-            "orientation": {
-              "default": 0,
-              "description": "Orientación nominal de carta (0, 90, 180, 270).",
-              "title": "Orientation",
-              "type": "integer"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "profile_path",
-            "rendered_image_path"
-          ]
-        },
-        "output_schema": {
-          "type": "object",
-          "required": [
-            "ok",
-            "action",
-            "stage",
-            "summary",
-            "data"
-          ],
-          "properties": {
-            "ok": {
-              "type": "boolean"
-            },
-            "action": {
-              "type": "string"
-            },
-            "stage": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string"
-            },
-            "data": {
-              "type": "object"
-            },
-            "scientific_warnings": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "guardrail_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "statuses": {
-              "type": "object"
-            },
-            "manual_gates": {
-              "type": "object"
-            },
-            "timestamp_utc": {
-              "type": "string"
-            }
-          }
-        },
-        "autonomy": "read_only",
-        "idempotent": true,
-        "reads_writes": [
-          {
-            "var_name": "reference_loaded",
-            "mode": "reads"
-          }
-        ],
         "outputs": [],
         "errors": []
       },
@@ -6842,6 +6799,287 @@
       "ip_clearance": "proprietary"
     },
     {
+      "entity_id": "CAP-000036",
+      "kind": "capability",
+      "slug": "cap-camera-calibration-set-inspection-view",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "public",
+      "exposure": "full",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [],
+      "domains": [
+        "inspection"
+      ],
+      "label": "camera_calibration.set_inspection_view",
+      "summary": "Lee o cambia lo que muestra el panel de inspección de la GUI: subpestaña, visor, visibilidad, opacidades, filtros de conflictos, paleta y CGATS. Sin argumentos solo devuelve el estado, incluido el perfil que tiene el usuario. No modifica datos científicos.",
+      "body": {
+        "app_id": "camera_calibration",
+        "tool_name": "set_inspection_view",
+        "app_version_range": ">=0.1.0 <0.2.0",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "sub_view": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "structure",
+                    "gamut",
+                    "smoothness",
+                    "diagnostics"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Subpestaña de inspección a mostrar.",
+              "title": "Sub View"
+            },
+            "viewer_tab": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "controls",
+                    "projections"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Pestaña del visor 3D: controles o proyecciones y métricas.",
+              "title": "Viewer Tab"
+            },
+            "show_profile": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Show Profile"
+            },
+            "references": {
+              "anyOf": [
+                {
+                  "items": {
+                    "enum": [
+                      "sRGB",
+                      "AdobeRGB",
+                      "ProPhotoRGB",
+                      "Pointer1980"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Referencias visibles; las demás se ocultan.",
+              "title": "References"
+            },
+            "show_reference_faces": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Show Reference Faces"
+            },
+            "profile_opacity": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Profile Opacity"
+            },
+            "reference_opacity": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reference Opacity"
+            },
+            "show_conflicts": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Show Conflicts"
+            },
+            "conflict_kinds": {
+              "anyOf": [
+                {
+                  "items": {
+                    "enum": [
+                      "granularity",
+                      "foldover",
+                      "singular",
+                      "tone_jump"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Tipos de conflicto visibles; los demás se ocultan.",
+              "title": "Conflict Kinds"
+            },
+            "show_palette": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Show Palette"
+            },
+            "show_cgats": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Show Cgats"
+            },
+            "palette_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Paleta .pal a cargar en el panel.",
+              "title": "Palette Path"
+            },
+            "cgats_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "CGATS a cargar en el panel.",
+              "title": "Cgats Path"
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "ok",
+            "action",
+            "stage",
+            "summary",
+            "data"
+          ],
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "action": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "scientific_warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "guardrail_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "statuses": {
+              "type": "object"
+            },
+            "manual_gates": {
+              "type": "object"
+            },
+            "timestamp_utc": {
+              "type": "string"
+            }
+          }
+        },
+        "autonomy": "read_only",
+        "idempotent": true,
+        "reads_writes": [],
+        "outputs": [],
+        "errors": []
+      },
+      "review": {
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary"
+    },
+    {
       "entity_id": "CAP-000031",
       "kind": "capability",
       "slug": "cap-camera-calibration-update-stage-01-02-parameters",
@@ -8278,6 +8516,336 @@
       "ip_clearance": "proprietary_formalization"
     },
     {
+      "entity_id": "RUL-000013",
+      "kind": "rule",
+      "slug": "inspected_profile_inversion_rare",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Inversion figures rare among shipped profiles",
+      "summary": "At least one inversion figure (foldover, singular points, Jacobian condition) is above the 95th percentile of the reference profiles.",
+      "body": {
+        "scope": "interpretation",
+        "predicate": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "var": "inspected_foldover_fraction_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_singular_fraction_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_jacobian_condition_p95_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_topology_foldover_ratio_position",
+              "value": "above_p95"
+            }
+          ]
+        },
+        "on_true": "flag_rare_inspection_figures",
+        "on_false": "no_rare_assessed_figure",
+        "on_unknown": "ignore",
+        "severity": "warn",
+        "message_key": "rule.inspected_profile_inversion_rare",
+        "message_template": "At least one inversion figure (foldover, singular points, Jacobian condition) is above the 95th percentile of the reference profiles. Rarity is not a defect: review the figure in the inspection report.",
+        "std_entity": null,
+        "grounds": [
+          "CLM-000011"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000014",
+      "kind": "rule",
+      "slug": "inspected_profile_tone_smoothness_rare",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Smoothness or tone figures rare among shipped profiles",
+      "summary": "At least one smoothness, tone or granularity figure is above the 95th percentile of the reference profiles.",
+      "body": {
+        "scope": "interpretation",
+        "predicate": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "var": "inspected_smoothness_alpha_p95_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_smoothness_added_peaks_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_smoothness_added_irregular_steps_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_tone_jump_kim_p95_max_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_flat_step_fraction_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_neutral_lightness_step_p95_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_granularity_fraction_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_granularity_deviation_p95_position",
+              "value": "above_p95"
+            }
+          ]
+        },
+        "on_true": "flag_rare_inspection_figures",
+        "on_false": "no_rare_assessed_figure",
+        "on_unknown": "ignore",
+        "severity": "warn",
+        "message_key": "rule.inspected_profile_tone_smoothness_rare",
+        "message_template": "At least one smoothness, tone or granularity figure is above the 95th percentile of the reference profiles. Rarity is not a defect: review the figure in the inspection report.",
+        "std_entity": null,
+        "grounds": [
+          "CLM-000011"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000015",
+      "kind": "rule",
+      "slug": "inspected_profile_neutral_matrix_rare",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Neutrality or matrix figures rare among shipped profiles",
+      "summary": "At least one neutral-axis, round-trip or matrix figure is above the 95th percentile of the reference profiles.",
+      "body": {
+        "scope": "interpretation",
+        "predicate": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "var": "inspected_neutral_chroma_mean_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_roundtrip_de00_p95_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_color_matrix_condition_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_color_matrix_noise_amplification_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_forward_matrix_condition_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_forward_matrix_noise_amplification_position",
+              "value": "above_p95"
+            }
+          ]
+        },
+        "on_true": "flag_rare_inspection_figures",
+        "on_false": "no_rare_assessed_figure",
+        "on_unknown": "ignore",
+        "severity": "warn",
+        "message_key": "rule.inspected_profile_neutral_matrix_rare",
+        "message_template": "At least one neutral-axis, round-trip or matrix figure is above the 95th percentile of the reference profiles. Rarity is not a defect: review the figure in the inspection report.",
+        "std_entity": null,
+        "grounds": [
+          "CLM-000011"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000016",
+      "kind": "rule",
+      "slug": "inspected_profile_tables_rare",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Table figures rare among shipped profiles",
+      "summary": "At least one hue-table or output-clipping figure is above the 95th percentile of the reference profiles.",
+      "body": {
+        "scope": "interpretation",
+        "predicate": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "var": "inspected_table_max_hue_shift_deg_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_table_max_step_position",
+              "value": "above_p95"
+            },
+            {
+              "op": "eq",
+              "var": "inspected_table_output_clipped_fraction_position",
+              "value": "above_p95"
+            }
+          ]
+        },
+        "on_true": "flag_rare_inspection_figures",
+        "on_false": "no_rare_assessed_figure",
+        "on_unknown": "ignore",
+        "severity": "warn",
+        "message_key": "rule.inspected_profile_tables_rare",
+        "message_template": "At least one hue-table or output-clipping figure is above the 95th percentile of the reference profiles. Rarity is not a defect: review the figure in the inspection report.",
+        "std_entity": null,
+        "grounds": [
+          "CLM-000011"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "RUL-000017",
+      "kind": "rule",
+      "slug": "inspected_profile_low_coverage",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Too little of the grid was judged",
+      "summary": "The 3D detectors judged less than a tenth of the inspection grid.",
+      "body": {
+        "scope": "interpretation",
+        "predicate": {
+          "op": "lt",
+          "var": "inspected_representable_fraction",
+          "value": 0.1
+        },
+        "on_true": "detector_figures_not_informative",
+        "on_false": "detector_coverage_sufficient",
+        "on_unknown": "ignore",
+        "severity": "warn",
+        "message_key": "rule.inspected_profile_low_coverage",
+        "message_template": "The 3D detectors judged {inspected_representable_fraction} of the grid: zero conflicts certify nothing.",
+        "std_entity": null,
+        "grounds": [
+          "CLM-000012"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
       "entity_id": "DIA-000001",
       "kind": "diagnostic",
       "slug": "dark_patch_reference_mismatch",
@@ -8581,6 +9149,53 @@
       "review": {
         "reviewer": "jose",
         "reviewed_at": "2026-12-13T20:00:00Z",
+        "verification_level": "verified"
+      },
+      "ip_clearance": "proprietary_formalization"
+    },
+    {
+      "entity_id": "DIA-000009",
+      "kind": "diagnostic",
+      "slug": "profile_inspection_rare_figures",
+      "version": "1.0.0",
+      "canonical_lang": "en",
+      "status": "reviewed",
+      "visibility": "licensed",
+      "exposure": "decision_only",
+      "app_ids": [
+        "camera_calibration"
+      ],
+      "product_modules": [
+        "profile_forensics_kaas"
+      ],
+      "domains": [
+        "colorimetry"
+      ],
+      "label": "Inspected profile with figures rare among shipped profiles",
+      "summary": "Foldover, singular points, tone jumps, granularity or smoothness above what shipped profiles show.",
+      "body": {
+        "symptoms": [
+          "Foldover, singular kappa, tone jumps, granularity or smoothness figures above the 95th percentile"
+        ],
+        "causes": [
+          "overfitted_3d_lut",
+          "aggressive_look_table",
+          "noisy_or_sparse_training_patches",
+          "unsuited_tone_curve"
+        ],
+        "discriminating_checks": [
+          "For a DCP with tables, compare the smoothness figures with matrix_baseline in the report, which is the same profile without them",
+          "Read the by_lightness, by_chroma and by_hue zones of the affected detector",
+          "Compare with a profile of the same camera model before judging"
+        ],
+        "remedies": [
+          "Increase the smoothness regularization or reduce the table divisions and fit again",
+          "Review the training patches in the affected zone"
+        ]
+      },
+      "review": {
+        "reviewer": "jose",
+        "reviewed_at": "2026-12-24T00:00:00Z",
         "verification_level": "verified"
       },
       "ip_clearance": "proprietary_formalization"
@@ -9429,6 +10044,30 @@
       },
       "locator": "Metamorfoze Preservation Imaging Guidelines v1.0 (2012) §4.1",
       "verification_level": "verified"
+    },
+    {
+      "claim_id": "CLM-000011",
+      "chunk_id": null,
+      "claim_kind": "definition",
+      "canonical_lang": "en",
+      "statement": "The reference bands place an inspection figure among 1502 Adobe Standard DCP profiles inspected on a 9-node grid with the same detector versions. A position describes how rare a value is in that population; it is not an acceptance limit.",
+      "formal": null,
+      "locator": "camera_calibration experiment: tools/calibrate_inspection_bands.py, 2026-12-24",
+      "verification_level": "verified"
+    },
+    {
+      "claim_id": "CLM-000012",
+      "chunk_id": null,
+      "claim_kind": "definition",
+      "canonical_lang": "en",
+      "statement": "The 3D conflict detectors leave out the grid codes whose colour is not representable or is clipped on output (DCP profiles with tables or a tone curve); counts of zero on less than a tenth of the grid do not describe the profile.",
+      "formal": {
+        "var": "inspected_representable_fraction",
+        "op": "ge",
+        "value": 0.1
+      },
+      "locator": "camera_calibration inspection: representable mask of the 3D conflict detectors",
+      "verification_level": "verified"
     }
   ],
   "translations": [
@@ -9898,6 +10537,66 @@
       "method": "human",
       "reviewer": "jose",
       "reviewed_at": "2026-12-13T20:00:00Z",
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000013",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Al menos una cifra de inversión (foldover, puntos singulares, condición del jacobiano) supera el percentil 95 de los perfiles de referencia. Que sea raro no lo hace defectuoso: revise la cifra en el informe de inspección.",
+      "translated_from_sha": "e7f79a75be7969b0b71da75c7a6fb2b62725b9e7edd57f1aacbcc2e4854ee5d1",
+      "method": "human",
+      "reviewer": "jose",
+      "reviewed_at": "2026-12-24T00:00:00Z",
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000014",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Al menos una cifra de suavidad, tono o granularidad supera el percentil 95 de los perfiles de referencia. Que sea raro no lo hace defectuoso: revise la cifra en el informe de inspección.",
+      "translated_from_sha": "8e9616cd231793224b78c31b14c288b0c7c7f634d1861e4943fb25582b3ef3e7",
+      "method": "human",
+      "reviewer": "jose",
+      "reviewed_at": "2026-12-24T00:00:00Z",
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000015",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Al menos una cifra del eje neutro, del viaje de ida y vuelta o de las matrices supera el percentil 95 de los perfiles de referencia. Que sea raro no lo hace defectuoso: revise la cifra en el informe de inspección.",
+      "translated_from_sha": "eb7f3c03ccb7b6d0750256dd1c442628127addb58db35625d70d81d8492d6cae",
+      "method": "human",
+      "reviewer": "jose",
+      "reviewed_at": "2026-12-24T00:00:00Z",
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000016",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Al menos una cifra de las tablas de matiz o del recorte de salida supera el percentil 95 de los perfiles de referencia. Que sea raro no lo hace defectuoso: revise la cifra en el informe de inspección.",
+      "translated_from_sha": "707da1d79b6e67ad4aa3c6d550d8e7fbab188690038e0681abb6383dccbe93fa",
+      "method": "human",
+      "reviewer": "jose",
+      "reviewed_at": "2026-12-24T00:00:00Z",
+      "glossary_version": "1.0.0"
+    },
+    {
+      "entity_id": "RUL-000017",
+      "version": "1.0.0",
+      "field": "message_template",
+      "lang": "es",
+      "text": "Los detectores 3D han juzgado {inspected_representable_fraction} de la malla: que no haya conflictos no certifica nada.",
+      "translated_from_sha": "737029010d5e8a80d1726c97d973c75e96ad1894fd3675abf57b67920d1209da",
+      "method": "human",
+      "reviewer": "jose",
+      "reviewed_at": "2026-12-24T00:00:00Z",
       "glossary_version": "1.0.0"
     },
     {

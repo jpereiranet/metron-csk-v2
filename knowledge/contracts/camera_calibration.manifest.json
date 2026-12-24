@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:be42e1751c1878dbc361e103637e043389dae61a5663be20e82a757ab4108d5d",
+ "capability_digest": "sha256:13a64f83bf736258c38916793215806274b5ff01274e8a1bf8d48cef524d7920",
  "tools": [
   {
    "tool_name": "auto_calibrate_and_generate_profile",
@@ -1154,7 +1154,7 @@
      },
      "illuminant_mode": {
       "default": "SINGLE",
-      "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name.",
+      "description": "Modo de iluminantes DCP ('SINGLE' o 'DUAL'). DUAL exporta el par calculado en 2. Doble iluminante e ignora model_name; admite format DCP, CAL o DCP+CAL. CAL y DCP+CAL exigen tener cargada y preparada en la sesión una de las dos tomas del par.",
       "title": "Illuminant Mode",
       "type": "string"
      },
@@ -1999,6 +1999,123 @@
    ]
   },
   {
+   "tool_name": "inspect_profile_coverage",
+   "description": "Calcula qué parte de una paleta .pal y/o una carta CGATS (D50, 2°) queda dentro del gamut de un perfil: recuento, distancias, reparto por L*/C*/matiz y peores colores. Usa la envolvente convexa, así que la fracción dentro es un máximo.",
+   "stage": "inspection",
+   "read_only": true,
+   "autonomy": "read_only",
+   "idempotent": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "profile_path": {
+      "description": "Ruta al perfil .dcp, .icc o .icm.",
+      "minLength": 1,
+      "title": "Profile Path",
+      "type": "string"
+     },
+     "palette_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Paleta .pal en D50 / CIE 1931 2°.",
+      "title": "Palette Path"
+     },
+     "cgats_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Carta CGATS en D50 / CIE 1931 2°.",
+      "title": "Cgats Path"
+     },
+     "grid_size": {
+      "default": 11,
+      "description": "Muestreo de las caras del cubo RGB.",
+      "maximum": 25,
+      "minimum": 5,
+      "title": "Grid Size",
+      "type": "integer"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "profile_path"
+    ]
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage12",
+    "inspection",
+    "gamut3d",
+    "coverage"
+   ],
+   "ui_element_ids": [
+    "inspection.load_cgats_btn"
+   ]
+  },
+  {
    "tool_name": "inspect_profile_gamut_and_smoothness",
    "description": "Reconstruye el gamut 3D del perfil (SMGBD, Alpha Shape, Convex Hull, MCH) en CIELAB, CAM16-UCS o Jzazbz y calcula cobertura/GCI/Jaccard/Hausdorff frente a sRGB/AdobeRGB/ProPhotoRGB/Pointer1980 junto con hipótesis diagnósticas.",
    "stage": "inspection",
@@ -2216,166 +2333,6 @@
    ],
    "ui_element_ids": [
     "inspection.inspect_btn"
-   ]
-  },
-  {
-   "tool_name": "inspect_profile_with_rendered_image",
-   "description": "Cruza imagen revelada externamente (I), referencia CGATS (R) y predicción del perfil (P) usando ROI de Etapa 02: descompone ΔE00/ΔL*/ΔC'/ΔH', calcula cancelación rho/k, shading L09, ablación por capas DCP e hipótesis diagnósticas falsables.",
-   "stage": "inspection",
-   "read_only": true,
-   "autonomy": "read_only",
-   "idempotent": true,
-   "input_schema": {
-    "type": "object",
-    "properties": {
-     "profile_path": {
-      "description": "Ruta al perfil .dcp o .icc.",
-      "minLength": 1,
-      "title": "Profile Path",
-      "type": "string"
-     },
-     "rendered_image_path": {
-      "description": "Ruta a la imagen revelada (TIFF/PNG/JPEG) con carta colorimétrica.",
-      "minLength": 1,
-      "title": "Rendered Image Path",
-      "type": "string"
-     },
-     "cgats_path": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Ruta CGATS opcional (si no, usa CGATS en sesión o referencia integrada de la carta).",
-      "title": "Cgats Path"
-     },
-     "layout_id": {
-      "default": "classic",
-      "description": "Identificador de carta del catálogo (p. ej. 'classic').",
-      "title": "Layout Id",
-      "type": "string"
-     },
-     "roi_corners": {
-      "anyOf": [
-       {
-        "items": {
-         "items": {
-          "type": "number"
-         },
-         "type": "array"
-        },
-        "type": "array"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "4 esquinas [[x,y], ...] (TL, TR, BR, BL) en píxeles de la imagen revelada.",
-      "title": "Roi Corners"
-     },
-     "assumed_color_space": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "default": null,
-      "description": "Espacio explícito si la imagen carece de ICC embebido ('sRGB', 'AdobeRGB', 'ProPhotoRGB').",
-      "title": "Assumed Color Space"
-     },
-     "sampling_fraction": {
-      "default": 0.6,
-      "description": "Fracción interior de muestreo ROI por parche.",
-      "maximum": 0.9,
-      "minimum": 0.2,
-      "title": "Sampling Fraction",
-      "type": "number"
-     },
-     "orientation": {
-      "default": 0,
-      "description": "Orientación nominal de carta (0, 90, 180, 270).",
-      "title": "Orientation",
-      "type": "integer"
-     }
-    },
-    "additionalProperties": false,
-    "required": [
-     "profile_path",
-     "rendered_image_path"
-    ]
-   },
-   "output_schema": {
-    "type": "object",
-    "required": [
-     "ok",
-     "action",
-     "stage",
-     "summary",
-     "data"
-    ],
-    "properties": {
-     "ok": {
-      "type": "boolean"
-     },
-     "action": {
-      "type": "string"
-     },
-     "stage": {
-      "type": "string"
-     },
-     "summary": {
-      "type": "string"
-     },
-     "data": {
-      "type": "object"
-     },
-     "scientific_warnings": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "guardrail_notes": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "statuses": {
-      "type": "object"
-     },
-     "manual_gates": {
-      "type": "object"
-     },
-     "timestamp_utc": {
-      "type": "string"
-     }
-    }
-   },
-   "reads_writes": [
-    {
-     "var_name": "reference_loaded",
-     "mode": "reads"
-    }
-   ],
-   "outputs": [],
-   "errors": [],
-   "tags": [
-    "stage12",
-    "inspection",
-    "bridge",
-    "diagnostics"
-   ],
-   "ui_element_ids": [
-    "inspection.run_bridge_btn"
    ]
   },
   {
@@ -3780,6 +3737,273 @@
    ],
    "operation_ids": [
     "camera_calibration.mcp.run_stage_10_design_analysis"
+   ]
+  },
+  {
+   "tool_name": "set_inspection_view",
+   "description": "Lee o cambia lo que muestra el panel de inspección de la GUI: subpestaña, visor, visibilidad, opacidades, filtros de conflictos, paleta y CGATS. Sin argumentos solo devuelve el estado, incluido el perfil que tiene el usuario. No modifica datos científicos.",
+   "stage": "inspection",
+   "read_only": true,
+   "autonomy": "read_only",
+   "idempotent": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sub_view": {
+      "anyOf": [
+       {
+        "enum": [
+         "structure",
+         "gamut",
+         "smoothness",
+         "diagnostics"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Subpestaña de inspección a mostrar.",
+      "title": "Sub View"
+     },
+     "viewer_tab": {
+      "anyOf": [
+       {
+        "enum": [
+         "controls",
+         "projections"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Pestaña del visor 3D: controles o proyecciones y métricas.",
+      "title": "Viewer Tab"
+     },
+     "show_profile": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Show Profile"
+     },
+     "references": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "sRGB",
+          "AdobeRGB",
+          "ProPhotoRGB",
+          "Pointer1980"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Referencias visibles; las demás se ocultan.",
+      "title": "References"
+     },
+     "show_reference_faces": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Show Reference Faces"
+     },
+     "profile_opacity": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Opacity"
+     },
+     "reference_opacity": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reference Opacity"
+     },
+     "show_conflicts": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Show Conflicts"
+     },
+     "conflict_kinds": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "granularity",
+          "foldover",
+          "singular",
+          "tone_jump"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Tipos de conflicto visibles; los demás se ocultan.",
+      "title": "Conflict Kinds"
+     },
+     "show_palette": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Show Palette"
+     },
+     "show_cgats": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Show Cgats"
+     },
+     "palette_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Paleta .pal a cargar en el panel.",
+      "title": "Palette Path"
+     },
+     "cgats_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "CGATS a cargar en el panel.",
+      "title": "Cgats Path"
+     }
+    },
+    "additionalProperties": false
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage12",
+    "inspection",
+    "ui"
+   ],
+   "ui_element_ids": [
+    "inspection.gl_show_profile_chk"
    ]
   },
   {
@@ -6925,6 +7149,16 @@
     }
    },
    {
+    "ui_id": "dual.col_file",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "column_header",
+    "label_en": "File",
+    "translations": {
+     "es": "Fichero"
+    }
+   },
+   {
     "ui_id": "dual.col_neutral",
     "context": "DualIlluminantPanel",
     "stage_key": "dual",
@@ -7165,16 +7399,6 @@
     }
    },
    {
-    "ui_id": "dual.msg_matrices_title",
-    "context": "DualIlluminantPanel",
-    "stage_key": "dual",
-    "kind": "status_message",
-    "label_en": "Matrices written to the DCP",
-    "translations": {
-     "es": "Matrices que se escriben en el DCP"
-    }
-   },
-   {
     "ui_id": "dual.msg_neutral_order",
     "context": "DualIlluminantPanel",
     "stage_key": "dual",
@@ -7279,9 +7503,49 @@
     "context": "DualIlluminantPanel",
     "stage_key": "dual",
     "kind": "status_message",
-    "label_en": "Pair ready: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Export the DCP in 10. Export.",
+    "label_en": "Pair ready: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Export it as DCP or .cal in 10. Export.",
     "translations": {
-     "es": "Par listo: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Exporta el DCP en 10. Exportar."
+     "es": "Par listo: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Expórtalo como DCP o .cal en 10. Exportar."
+    }
+   },
+   {
+    "ui_id": "dual.summary_a_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Capture A",
+    "translations": {
+     "es": "Toma A"
+    }
+   },
+   {
+    "ui_id": "dual.summary_b_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Capture B",
+    "translations": {
+     "es": "Toma B"
+    }
+   },
+   {
+    "ui_id": "dual.summary_c_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Capture C",
+    "translations": {
+     "es": "Toma C"
+    }
+   },
+   {
+    "ui_id": "dual.summary_matrices_group",
+    "context": "DualIlluminantPanel",
+    "stage_key": "dual",
+    "kind": "group_box",
+    "label_en": "Matrices",
+    "translations": {
+     "es": "Matrices"
     }
    },
    {
@@ -7369,9 +7633,9 @@
     "context": "DualIlluminantPanel",
     "stage_key": "dual",
     "kind": "group_box",
-    "label_en": "Validation capture (optional, intermediate light)",
+    "label_en": "Capture C (validation, optional)",
     "translations": {
-     "es": "Toma de validación (opcional, luz intermedia)"
+     "es": "Toma C (validación, opcional)"
     }
    },
    {
@@ -7895,16 +8159,6 @@
     }
    },
    {
-    "ui_id": "highlighter.inspection.run_bridge_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Cross-check profile + rendered image",
-    "translations": {
-     "es": "Cruzar perfil + imagen revelada"
-    }
-   },
-   {
     "ui_id": "highlighter.inspection.space_combo",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
@@ -8385,26 +8639,6 @@
     }
    },
    {
-    "ui_id": "inspection.bridge_table_lbl",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Per-patch R / P / I table (DeltaE00, DeltaL*, DeltaC', DeltaH', CV%)",
-    "translations": {
-     "es": "Tabla R / P / I por parche (ΔE00, ΔL*, ΔC', ΔH', CV%)"
-    }
-   },
-   {
-    "ui_id": "inspection.browse_cgats_btn",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "action_button",
-    "label_en": "CGATS...",
-    "translations": {
-     "es": "CGATS..."
-    }
-   },
-   {
     "ui_id": "inspection.browse_profile_btn",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -8415,46 +8649,6 @@
     }
    },
    {
-    "ui_id": "inspection.browse_rendered_btn",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "action_button",
-    "label_en": "Image...",
-    "translations": {
-     "es": "Imagen..."
-    }
-   },
-   {
-    "ui_id": "inspection.cgats_lbl",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "CGATS:",
-    "translations": {
-     "es": "CGATS:"
-    }
-   },
-   {
-    "ui_id": "inspection.cgats_path_placeholder",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Optional if already loaded in 3.1...",
-    "translations": {
-     "es": "Opcional si ya está cargado en 3.1..."
-    }
-   },
-   {
-    "ui_id": "inspection.col_cancel_k",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "Cancel. k",
-    "translations": {
-     "es": "k cancel."
-    }
-   },
-   {
     "ui_id": "inspection.col_cov_pa",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -8462,36 +8656,6 @@
     "label_en": "Coverage pA",
     "translations": {
      "es": "Cobertura pA"
-    }
-   },
-   {
-    "ui_id": "inspection.col_de_pipeline",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "DeltaE00 Render",
-    "translations": {
-     "es": "ΔE00 Revel."
-    }
-   },
-   {
-    "ui_id": "inspection.col_de_profile",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "DeltaE00 Profile",
-    "translations": {
-     "es": "ΔE00 Perfil"
-    }
-   },
-   {
-    "ui_id": "inspection.col_de_total",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "DeltaE00 Total",
-    "translations": {
-     "es": "ΔE00 Total"
     }
    },
    {
@@ -8552,16 +8716,6 @@
     "label_en": "Noise amp.",
     "translations": {
      "es": "Amp. ruido"
-    }
-   },
-   {
-    "ui_id": "inspection.col_patch",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "Patch",
-    "translations": {
-     "es": "Parche"
     }
    },
    {
@@ -8685,33 +8839,13 @@
     }
    },
    {
-    "ui_id": "inspection.create_palette_btn",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "action_button",
-    "label_en": "Create palette",
-    "translations": {
-     "es": "Crear paleta"
-    }
-   },
-   {
-    "ui_id": "inspection.diag_bridge_line",
+    "ui_id": "inspection.coverage_inside",
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "\nR/P/I Bridge: DeltaE00 Total mean={mean:.2f} | P95={p95:.2f} | rho={rho}",
+    "label_en": "Inside profile gamut (hull): {parts}",
     "translations": {
-     "es": "\nPuente R/P/I: ΔE00 Total media={mean:.2f} | P95={p95:.2f} | rho={rho}"
-    }
-   },
-   {
-    "ui_id": "inspection.diag_dcp_ablation",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "\nDCP layer ablation:",
-    "translations": {
-     "es": "\nAblación por capas DCP:"
+     "es": "Dentro del gamut del perfil (envolvente): {parts}"
     }
    },
    {
@@ -8759,19 +8893,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "Falsifiable diagnostic hypotheses (lote_07 / L09 / DCP Ablation)",
+    "label_en": "Falsifiable profile diagnostic hypotheses",
     "translations": {
      "es": "Hipótesis diagnósticas falsables (lote_07 / L09 / Ablación DCP)"
-    }
-   },
-   {
-    "ui_id": "inspection.dlg_cgats_filter",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "CGATS references (*.txt *.cgats *.ti3 *.csv *.json);;All (*.*)",
-    "translations": {
-     "es": "Referencias CGATS (*.txt *.cgats *.ti3 *.csv *.json);;Todos (*.*)"
     }
    },
    {
@@ -8785,26 +8909,6 @@
     }
    },
    {
-    "ui_id": "inspection.dlg_rendered_filter",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Images (*.tif *.tiff *.png *.jpg *.jpeg);;All (*.*)",
-    "translations": {
-     "es": "Imágenes (*.tif *.tiff *.png *.jpg *.jpeg);;Todos (*.*)"
-    }
-   },
-   {
-    "ui_id": "inspection.dlg_select_cgats_title",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Select CGATS reference",
-    "translations": {
-     "es": "Seleccionar referencia CGATS"
-    }
-   },
-   {
     "ui_id": "inspection.dlg_select_profile_title",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -8812,26 +8916,6 @@
     "label_en": "Select DCP or ICC profile",
     "translations": {
      "es": "Seleccionar perfil DCP o ICC"
-    }
-   },
-   {
-    "ui_id": "inspection.dlg_select_rendered_title",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Select rendered image (ACR/Lightroom/Capture One)",
-    "translations": {
-     "es": "Seleccionar imagen revelada (ACR/Lightroom/Capture One)"
-    }
-   },
-   {
-    "ui_id": "inspection.err_missing_bridge_paths",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "status_message",
-    "label_en": "Specify both a profile path (.dcp/.icc) and a rendered image.",
-    "translations": {
-     "es": "Debes indicar ruta de perfil (.dcp/.icc) e imagen revelada."
     }
    },
    {
@@ -8955,13 +9039,13 @@
     }
    },
    {
-    "ui_id": "inspection.gl_show_palette_chk",
+    "ui_id": "inspection.gl_show_loaded_palette_chk",
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "checkbox",
-    "label_en": "Show generated palette in 3D",
+    "label_en": "Show palette in 3D",
     "translations": {
-     "es": "Mostrar paleta generada en 3D"
+     "es": "Mostrar paleta en 3D"
     }
    },
    {
@@ -8972,7 +9056,10 @@
     "label_en": "Analyzed profile",
     "translations": {
      "es": "Perfil analizado"
-    }
+    },
+    "mcp_tools": [
+     "set_inspection_view"
+    ]
    },
    {
     "ui_id": "inspection.gl_unavailable",
@@ -8982,36 +9069,6 @@
     "label_en": "OpenGL 3D viewer unavailable in this environment ({err}). Use the 2D side projections.",
     "translations": {
      "es": "Visor OpenGL 3D no disponible en este entorno ({err}). Usa las proyecciones 2D laterales."
-    }
-   },
-   {
-    "ui_id": "inspection.img_space_embedded",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Embedded ICC (strict)",
-    "translations": {
-     "es": "ICC embebido (estricto)"
-    }
-   },
-   {
-    "ui_id": "inspection.img_space_lbl",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Image space:",
-    "translations": {
-     "es": "Espacio imagen:"
-    }
-   },
-   {
-    "ui_id": "inspection.import_roi_btn",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "action_button",
-    "label_en": "Import ROI (1.1.2)",
-    "translations": {
-     "es": "Importar ROI (1.1.2)"
     }
    },
    {
@@ -9039,23 +9096,46 @@
     }
    },
    {
-    "ui_id": "inspection.loading_extract_palette",
+    "ui_id": "inspection.load_cgats_btn",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "action_button",
+    "label_en": "Load CGATS",
+    "translations": {
+     "es": "Cargar CGATS"
+    },
+    "mcp_tools": [
+     "inspect_profile_coverage"
+    ]
+   },
+   {
+    "ui_id": "inspection.load_cgats_title",
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "Extracting color palette from image...",
+    "label_en": "Load CGATS",
     "translations": {
-     "es": "Extrayendo paleta de colores de la imagen..."
+     "es": "Cargar CGATS"
     }
    },
    {
-    "ui_id": "inspection.log_cgats_error",
+    "ui_id": "inspection.load_palette_btn",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "action_button",
+    "label_en": "Load .pal",
+    "translations": {
+     "es": "Cargar .pal"
+    }
+   },
+   {
+    "ui_id": "inspection.load_palette_title",
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "CGATS error: {exc}",
+    "label_en": "Load palette",
     "translations": {
-     "es": "Error CGATS: {exc}"
+     "es": "Cargar paleta"
     }
    },
    {
@@ -9066,26 +9146,6 @@
     "label_en": "Error: {err}",
     "translations": {
      "es": "Error: {err}"
-    }
-   },
-   {
-    "ui_id": "inspection.log_image_error",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Image error: {exc}",
-    "translations": {
-     "es": "Error imagen: {exc}"
-    }
-   },
-   {
-    "ui_id": "inspection.log_manual_roi_imported",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Manual corners imported from 1.1.2.",
-    "translations": {
-     "es": "Esquinas manuales importadas desde 1.1.2."
     }
    },
    {
@@ -9109,46 +9169,6 @@
     }
    },
    {
-    "ui_id": "inspection.log_palette_error",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Palette error: {err}",
-    "translations": {
-     "es": "Error paleta: {err}"
-    }
-   },
-   {
-    "ui_id": "inspection.log_palette_generated",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Palette of {n_colors} colors generated from '{filename}'.",
-    "translations": {
-     "es": "Paleta de {n_colors} colores generada desde '{filename}'."
-    }
-   },
-   {
-    "ui_id": "inspection.log_roi_imported",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "ROI corners imported from 1.1.2.",
-    "translations": {
-     "es": "Esquinas ROI importadas desde 1.1.2."
-    }
-   },
-   {
-    "ui_id": "inspection.log_select_bridge_first",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Select a profile and a rendered image first.",
-    "translations": {
-     "es": "Selecciona perfil e imagen revelada primero."
-    }
-   },
-   {
     "ui_id": "inspection.log_select_profile_first",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -9156,16 +9176,6 @@
     "label_en": "Select a .dcp or .icc file first.",
     "translations": {
      "es": "Selecciona primero un archivo .dcp o .icc."
-    }
-   },
-   {
-    "ui_id": "inspection.log_select_rendered_for_palette",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Select a rendered image first to create the palette.",
-    "translations": {
-     "es": "Selecciona una imagen revelada primero para crear la paleta."
     }
    },
    {
@@ -9277,49 +9287,6 @@
     "translations": {
      "es": "Selecciona un archivo .dcp o .icc / .icm..."
     }
-   },
-   {
-    "ui_id": "inspection.rendered_img_lbl",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Rendered image:",
-    "translations": {
-     "es": "Imagen revelada:"
-    }
-   },
-   {
-    "ui_id": "inspection.rendered_path_placeholder",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Rendered TIFF/PNG/JPEG (ACR/LR/Capture One)...",
-    "translations": {
-     "es": "TIFF/PNG/JPEG revelado (ACR/LR/Capture One)..."
-    }
-   },
-   {
-    "ui_id": "inspection.roi_group",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "group_box",
-    "label_en": "ROI over Rendered Image (inherits 1.1.2)",
-    "translations": {
-     "es": "ROI sobre Imagen Revelada (hereda 1.1.2)"
-    }
-   },
-   {
-    "ui_id": "inspection.run_bridge_btn",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "action_button",
-    "label_en": "Analyze Profile + Image",
-    "translations": {
-     "es": "Analizar Perfil + Imagen"
-    },
-    "mcp_tools": [
-     "inspect_profile_with_rendered_image"
-    ]
    },
    {
     "ui_id": "inspection.space_lbl",
@@ -9492,66 +9459,6 @@
     }
    },
    {
-    "ui_id": "inspection.tab_bridge",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4 Profile + Image (ROI)",
-    "translations": {
-     "es": "11.2.4 Perfil + Imagen (ROI)"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_bridge_de",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4.3 Per-Patch DeltaE00 Chart (Result 11.1)",
-    "translations": {
-     "es": "11.2.4.3 Gráfico ΔE00 por parche (Resultado 11.1)"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_bridge_palette",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4.4 Color Palette (Result 11.1)",
-    "translations": {
-     "es": "11.2.4.4 Paleta de colores (Resultado 11.1)"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_bridge_preview",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4.1 Image / ROI Preview (Result 11.1)",
-    "translations": {
-     "es": "11.2.4.1 Preview Imagen / ROI (Resultado 11.1)"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_bridge_table",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4.2 Per-Patch R / P / I Table (Result 11.1)",
-    "translations": {
-     "es": "11.2.4.2 Tabla R / P / I por parche (Resultado 11.1)"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_diagnostics",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.5 Diagnostics (Result 11.1)",
-    "translations": {
-     "es": "11.2.5 Diagnóstico (Resultado 11.1)"
-    }
-   },
-   {
     "ui_id": "inspection.tab_gamut",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -9579,6 +9486,16 @@
     "label_en": "11.2.2.1 3D Viewer Controls",
     "translations": {
      "es": "11.2.2.1 Controles Visor 3D"
+    }
+   },
+   {
+    "ui_id": "inspection.tab_profile_diagnostics",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "tab",
+    "label_en": "11.2.4 Diagnostics",
+    "translations": {
+     "es": "11.2.4 Diagnóstico"
     }
    },
    {
@@ -11215,6 +11132,36 @@
     "label_en": "Save colorimetric profile",
     "translations": {
      "es": "Guardar perfil colorimétrico"
+    }
+   },
+   {
+    "ui_id": "profiles.err_dual_cal_differs",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "status_message",
+    "label_en": "The loaded capture is not prepared as in its file: repeat the preparation, or save its .col again and reload it in 2. Dual illuminant.",
+    "translations": {
+     "es": "La toma cargada no está preparada como en su fichero: repite la preparación, o vuelve a guardar su .col y cárgalo en 2. Doble iluminante."
+    }
+   },
+   {
+    "ui_id": "profiles.err_dual_cal_not_loaded",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "status_message",
+    "label_en": "The .cal of a pair also describes one of its captures: load one of the two images and process it up to 5. Colorimetry.",
+    "translations": {
+     "es": "El .cal de un par describe además una de sus tomas: carga una de las dos imágenes y procésala hasta 5. Colorimetría."
+    }
+   },
+   {
+    "ui_id": "profiles.err_dual_cal_not_prepared",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "status_message",
+    "label_en": "Press Prepare Dataset in 5. Colorimetry for the loaded capture.",
+    "translations": {
+     "es": "Pulsa Preparar Dataset en 5. Colorimetría para la toma cargada."
     }
    },
    {

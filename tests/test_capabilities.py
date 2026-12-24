@@ -249,10 +249,10 @@ def test_real_camera_calibration_manifest_ingests_cleanly() -> None:
     vocab, var_entities = load_vocabulary_yaml(VOCAB_PATH)
     manifest = json.loads(REAL_MANIFEST_PATH.read_text(encoding="utf-8"))
     assert validate_manifest(manifest, vocab=vocab) == []
-    assert len(manifest["tools"]) == 28
+    assert len(manifest["tools"]) == 29
 
     cap_entities = ingest_manifest(manifest, vocab, status="draft")
-    assert len(cap_entities) == 28
+    assert len(cap_entities) == 29
     assert check_manifest_coverage(manifest, cap_entities).ok is True
 
     issues = validate_release_bundle(

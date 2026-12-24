@@ -231,6 +231,43 @@ entities:
     reviewed_at: '2026-12-13T20:00:00Z'
     verification_level: verified
   ip_clearance: proprietary_formalization
+- entity_id: DIA-000009
+  kind: diagnostic
+  slug: profile_inspection_rare_figures
+  version: 1.0.0
+  canonical_lang: en
+  status: reviewed
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - profile_forensics_kaas
+  domains:
+  - colorimetry
+  label: Inspected profile with figures rare among shipped profiles
+  summary: Foldover, singular points, tone jumps, granularity or smoothness above what shipped profiles show.
+  body:
+    symptoms:
+    - Foldover, singular kappa, tone jumps, granularity or smoothness figures above the 95th percentile
+    causes:
+    - overfitted_3d_lut
+    - aggressive_look_table
+    - noisy_or_sparse_training_patches
+    - unsuited_tone_curve
+    discriminating_checks:
+    - For a DCP with tables, compare the smoothness figures with matrix_baseline in the report, which is the same
+      profile without them
+    - Read the by_lightness, by_chroma and by_hue zones of the affected detector
+    - Compare with a profile of the same camera model before judging
+    remedies:
+    - Increase the smoothness regularization or reduce the table divisions and fit again
+    - Review the training patches in the affected zone
+  review:
+    reviewer: jose
+    reviewed_at: '2026-12-24T00:00:00Z'
+    verification_level: verified
+  ip_clearance: proprietary_formalization
 translations:
 - entity_id: DIA-000001
   version: 1.0.0
