@@ -1,0 +1,62 @@
+id: DIA-900039
+version: "1.0.0"
+label: The lens in the .cal belongs to another capture configuration
+entity:
+  slug: lens_of_another_capture_configuration
+  summary: >-
+    A .cal is about to be written with a lens calibration made with another camera, another image
+    size or another focal length than the capture being calibrated.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Camera, image size or focal length of the chosen lens differ from those of the capture
+  causes:
+    - lens_left_chosen_from_an_earlier_session_or_setup
+  discriminating_checks:
+    - Compare the camera, image size and focal length of the lens with those of the capture
+  remedies:
+    - Choose the lens calibrated for this configuration, or calibrate it
+    - Remove the lens from the session and export without it
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_cal_written
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_mismatch
+        value: true
+  decider: user
+  question: >-
+    The .cal would carry a lens calibrated with another camera, image size or focal length than this
+    capture. Should the export stop so the lens can be changed or removed?
+  rationale: >-
+    A lens calibration describes one camera, one lens and one focal length. The raw developer applies
+    the lens of a .cal only to a capture of the same camera and image size whose focal length is
+    within 2 percent of it, so a lens of another configuration stays unused in the file and suggests
+    a correction that will not happen.
+  show:
+    - var: finding.request.export_stage_09_profile.lens_model
+      label: Chosen lens
+    - var: finding.request.export_stage_09_profile.lens_focal_mm
+      label: Focal length of the lens calibration (mm)
+    - var: finding.request.export_stage_09_profile.capture_focal_mm
+      label: Focal length of the capture (mm)
+    - var: finding.request.export_stage_09_profile.lens_camera_mismatch
+      label: Another camera
+    - var: finding.request.export_stage_09_profile.lens_size_mismatch
+      label: Another image size
+  recommended: change
+  delegable: false
+  options:
+    - id: change
+      label: Stop so the lens can be changed or removed with set_lens_calibration
+      actor: user
+    - id: keep
+      label: Export the .cal with this lens as it is
+      actor: agent

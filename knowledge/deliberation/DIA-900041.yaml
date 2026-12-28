@@ -1,0 +1,64 @@
+id: DIA-900041
+version: "1.0.0"
+label: The lens was fitted from few photographs
+entity:
+  slug: lens_fitted_from_few_photographs
+  summary: >-
+    A .cal is about to be written with a lens calibration fitted from fewer usable photographs than
+    the application asks for.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Fewer than ten usable photographs of the chart in the lens calibration
+  causes:
+    - short_series
+    - many_photographs_rejected_by_the_detection
+  discriminating_checks:
+    - Count the accepted photographs and read why the others were rejected
+    - Check the coverage map and how many views are tilted
+  remedies:
+    - Take 15 to 20 photographs that reach the four borders, at least a third of them tilted
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_cal_written
+        value: true
+      - op: between
+        var: finding.request.export_stage_09_profile.lens_views
+        min: 1
+        max: 9
+      # The two questions about a lens that will not be applied come first.
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_mismatch
+        value: false
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_not_for_raw
+        value: false
+  decider: user
+  question: >-
+    The lens was fitted from fewer than ten photographs. Should more be taken before the .cal is
+    written?
+  rationale: >-
+    With few views the chart may not reach the borders of the frame, where distortion is largest,
+    and with few tilted views the focal length is poorly determined. Ten is the minimum the
+    application reports as enough; 15 to 20 photographs are advised.
+  show:
+    - var: finding.request.export_stage_09_profile.lens_model
+      label: Chosen lens
+    - var: finding.request.export_stage_09_profile.lens_views
+      label: Photographs used in the fit
+  recommended: retake
+  delegable: false
+  options:
+    - id: retake
+      label: Stop so more photographs can be taken and the lens calibrated again
+      actor: user
+    - id: keep
+      label: Export the .cal with this lens
+      actor: agent

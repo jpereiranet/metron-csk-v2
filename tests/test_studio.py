@@ -43,3 +43,17 @@ def test_chunk_ids_change_with_the_revision(tmp_path: Path) -> None:
     (folder / "a.md").write_text("# A\n\notro", encoding="utf-8")
     _, chunks_v2 = to_rows(scan(tmp_path, _sources(), manifest_after(first))[0])
     assert chunks_v1[0]["chunk_id"] != chunks_v2[0]["chunk_id"]
+
+
+def test_split_markdown_takes_the_anchor_written_in_the_heading() -> None:
+    text = "## Granularity: how {#computation}\nuno\n## Otra {#computation}\ndos\n## Computation\ntres\n"
+    assert [(a, h) for a, h, _ in split_markdown(text)] == [
+        ("computation", "Granularity: how"),
+        ("computation_2", "Otra"),
+        ("computation_3", "Computation"),
+    ]
+
+
+def test_split_markdown_writes_a_hyphenated_anchor_in_snake_case() -> None:
+    text = "## Velo y reflejo {#velo-y-reflejo}\n\ntexto\n"
+    assert [(a, h) for a, h, _ in split_markdown(text)] == [("velo_y_reflejo", "Velo y reflejo")]

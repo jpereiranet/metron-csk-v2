@@ -429,6 +429,10 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 | `DIA-900032` | exportar | modelo no lineal que solo cabe aproximado, sin modelo matricial exacto, y el perfil se aleja del modelo más de 0,5 ΔE00 | escribir el perfil aproximado y dejar la diferencia en el `.cal` (también: parar para ajustar un modelo matricial) | no |
 | `DIA-900031` | curva tonal | estimar el EV o ajustar la curva desde los neutros, si el error de color global sube más de 1,0 ΔE00 | dejar fuera la corrección (también: aplicarla) | no |
 | `DIA-900038` | exportar en `DUAL` | las dos tomas no concuerdan con sus iluminantes, o una ajusta con ΔE00 medio > 3 | parar y revisar el par (también: exportar) | no |
+| `DIA-900039` | exportar con `.cal` | la lente elegida es de otra cámara, otro tamaño de imagen u otra focal (más de un 2 %) | parar para cambiarla o quitarla (también: exportar) | no |
+| `DIA-900040` | exportar con `.cal` | la lente se ajustó con JPEG o TIFF y no se puede aplicar a un RAW | parar para calibrar desde RAW (también: exportar) | no |
+| `DIA-900041` | exportar con `.cal` | la lente se ajustó con menos de diez fotografías | parar para hacer más (también: exportar) | no |
+| `DIA-900042` | exportar solo DCP | hay una lente válida elegida y el DCP no puede llevarla | escribir también el `.cal` (también: solo DCP) | sí |
 
 `DIA-900032` usa un hecho nuevo que la aplicación mide antes de exportar: la diferencia entre el DCP con tabla HueSatMap y el modelo (`profile_approximation_error_delta_e00`). Con la foto de prueba, `rpcc2` quedaba a 0,91 ΔE00 de media (1,77 en el peor parche) y `lut_2d` a 0,35; el error contra la carta de `rpcc2` subía de 1,08 a 1,38. El `.cal` registra esa diferencia (`profile.representation`), el error del perfil (`color_characterization.profile_metrics`) y los parámetros exactos del modelo (`color_characterization.model_parameters`). `DIA-900002` pasa a 1.3.0 y muestra la misma medida.
 
@@ -447,6 +451,10 @@ Los cuatro `DIA-90002[3-6]` se excluyen entre sí según el perfil que traiga el
 `DIA-900010`, `DIA-900011` y `DIA-900002` hablan de qué modelo exportar y sus condiciones se excluyen entre sí: sale como mucho una de las tres. `DIA-900002` 1.1.0 depende de hechos que publica la versión de la aplicación que incluye `mcp/request_facts.py`, así que la aplicación se actualiza antes de publicar la release.
 
 Cubiertos por `tests/test_camera_calibration_decision_points.py`. No se ha añadido tarea en `benchmarks/`: esos tests evalúan cada punto en sus umbrales contra el motor real.
+
+#### Lente (pestaña `10`)
+
+`DIA-900039` a `DIA-900042` actúan antes de `export_stage_09_profile` sobre los hechos `finding.request.export_stage_09_profile.lens_*` (`lens_export_facts` en `mcp/request_facts.py`). Describen la lente elegida en la sesión, se haya calibrado por MCP o en la interfaz, y sobreviven a la carga de otra captura. Los resultados de `calibrate_lens` no sirven para esto: se olvidan al cargar la captura. La tolerancia de focal es la de `raw-machine` y el mínimo de diez fotografías es el de la aplicación (`lens/detect.py`); si cambian allí, hay que revisar `DIA-900041` (el 2 % está en la aplicación, no en el punto). Como mucho sale una pregunta de lente: otra configuración, después no aplicable a RAW, después pocas fotografías. No cubren la cobertura del encuadre ni las vistas inclinadas, que el bloque de la lente no guarda.
 
 #### Doble iluminante (pestaña `2`), revisado el 2026-12-22
 

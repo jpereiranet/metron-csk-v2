@@ -1,0 +1,60 @@
+id: DIA-900042
+version: "1.0.0"
+label: The chosen lens would be left out of the export
+entity:
+  slug: chosen_lens_left_out_of_the_export
+  summary: >-
+    A DCP is about to be exported without a .cal while a lens calibration is chosen. A DCP cannot
+    carry it.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Lens chosen and export of a DCP alone
+  causes:
+    - export_format_cannot_hold_a_lens
+  discriminating_checks:
+    - Check whether the export writes a .cal
+  remedies:
+    - Write the .cal next to the DCP
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_selected
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_cal_can_be_added
+        value: true
+      # A lens that would not be applied is no reason to write another file.
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_mismatch
+        value: false
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_not_for_raw
+        value: false
+  decider: user
+  question: >-
+    A lens calibration is chosen, but a DCP cannot carry it. Should the .cal be written as well, so
+    the lens correction travels with the profile?
+  rationale: >-
+    Only the .cal holds the lens. Writing it next to the DCP leaves the DCP unchanged and lets the
+    raw developer correct distortion and lateral chromatic aberration.
+  show:
+    - var: finding.request.export_stage_09_profile.lens_model
+      label: Chosen lens
+  recommended: add_cal
+  delegable: true
+  options:
+    - id: add_cal
+      label: Also write the .cal, with the lens
+      actor: agent
+      arguments:
+        include_calibration_json: true
+    - id: dcp_only
+      label: Export the DCP alone
+      actor: agent

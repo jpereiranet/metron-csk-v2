@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 _HEADING_RE = re.compile(r"^#{1,2}\s+(.+?)\s*$")
+_ANCHOR_RE = re.compile(r"\s*\{#([A-Za-z0-9_-]+)\}$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,7 +57,11 @@ def scan(root: Path, sources: Sequence[Mapping[str, Any]], manifest: Mapping[str
 
 
 def split_markdown(text: str) -> list[tuple[str, str, str]]:
-    """Return ``(anchor, heading, content)`` per level-1/2 section, with unique generated anchors."""
+    """Return ``(anchor, heading, content)`` per level-1/2 section, with unique anchors.
+
+    A heading ending in ``{#name}`` takes that anchor and loses the mark; any other takes its own text.
+    Both are slugified: an anchor is ``snake_case`` even when the file writes it with hyphens.
+    """
     sections: list[tuple[str, list[str]]] = [("Introduction", [])]
     in_fence = False
     for line in text.splitlines():
@@ -68,14 +73,20 @@ def split_markdown(text: str) -> list[tuple[str, str, str]]:
         else:
             sections[-1][1].append(line)
     out: list[tuple[str, str, str]] = []
-    used: dict[str, int] = {}
+    taken: set[str] = set()
     for heading, lines in sections:
         content = "\n".join(lines).strip()
         if not content:
             continue
-        base = slugify(heading)
-        used[base] = used.get(base, 0) + 1
-        anchor = base if used[base] == 1 else f"{base}_{used[base]}"
+        explicit = _ANCHOR_RE.search(heading)
+        if explicit:
+            heading = heading[: explicit.start()]
+        base = slugify(explicit.group(1) if explicit else heading)
+        anchor, n = base, 1
+        while anchor in taken:
+            n += 1
+            anchor = f"{base}_{n}"
+        taken.add(anchor)
         out.append((anchor, heading, content))
     return out
 

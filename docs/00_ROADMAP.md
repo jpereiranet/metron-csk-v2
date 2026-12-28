@@ -312,6 +312,7 @@ Documentación: [DELIBERACION.md](DELIBERACION.md)
 
 - [x] Contrato resincronizado con la etapa 8 reescrita (`refine_calibration_model` CAP-000025 1.4.0)
 - [x] Resultado de la app con cobertura de paleta, `gain`, modelo base e ids de hipótesis (2026-12-21)
+- [ ] Publicar `DIA-900039` a `DIA-900042` (lente) con la aplicación actualizada antes (`lens_export_facts`)
 - [x] Reglas RUL-900201 y 900202, GOL-900200, MTH-900201 a 900203 y DIA-900034 a 900037 en `knowledge/` (ensayo de publicación correcto; sin publicar)
 - [x] Excepción del tope de 2,5 por un pico mayor de 3 (RUL-900201) y método de picos MTH-900201 ejecutable, probado con app simulada (`tests/test_domain_refinement.py`)
 - [x] `csk_run_refinement` en camera-calibrations (`GoalRunner.run_refinement`): arranca el objetivo con `refine.weighting` y los tres métodos son ejecutables (2026-12-21)

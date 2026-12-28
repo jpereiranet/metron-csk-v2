@@ -1,7 +1,8 @@
 """Build the base releases from the authored knowledge in ``knowledge/catalog``.
 
 ``knowledge/catalog/<app_id>/`` holds what people write: claims, standards, rules, diagnostics, report
-templates, goals and methods, with their translations. Capabilities and variables are generated from each
+templates, goals and methods, with their translations. Documents enter only once reviewed: see
+``metron_csk.authored_documents``. Capabilities and variables are generated from each
 application's manifest and state vocabulary. A step names its capability as ``capability:<tool name>``.
 
 A translation keeps the hash of the English text it was made from: after editing that text the translation is
@@ -20,6 +21,7 @@ from typing import Any
 
 import yaml
 
+from metron_csk.authored_documents import release_rows
 from metron_csk.capabilities.identity import REGISTRY_NAME, ingest_app_manifest, load_registry
 from metron_csk.capabilities.manifest import ingest_manifest
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
@@ -54,6 +56,7 @@ APPLICATIONS = (
 
 @dataclass(slots=True)
 class _Part:
+    app_id: str
     entities: list[dict[str, Any]]
     relations: list[dict[str, Any]]
     claims: list[dict[str, Any]]
@@ -119,6 +122,7 @@ def _load_application(app: _Application) -> _Part:
         if e["kind"] == "method"
     ]
     return _Part(
+        app_id=app.app_id,
         entities=[*variables, *capabilities, *authored],
         relations=relations,
         claims=list(_read(folder / "claims.yaml").get("claims", [])),
@@ -129,7 +133,7 @@ def _load_application(app: _Application) -> _Part:
 
 
 def _bundle(release_id: str, parts: list[_Part]) -> dict[str, Any]:
-    return {
+    bundle: dict[str, Any] = {
         "release_id": release_id,
         "channel": "production",
         "capability_digest": parts[0].manifest["capability_digest"],
@@ -139,6 +143,10 @@ def _bundle(release_id: str, parts: list[_Part]) -> dict[str, Any]:
         "claims": [c for part in parts for c in part.claims],
         "translations": [t for part in parts for t in part.translations],
     }
+    documents, chunks = release_rows([part.app_id for part in parts])
+    if documents:
+        bundle["documents"], bundle["chunks"] = documents, chunks
+    return bundle
 
 
 def build_reference_bundle() -> tuple[dict[str, Any], dict[str, Any], StateVocabulary]:

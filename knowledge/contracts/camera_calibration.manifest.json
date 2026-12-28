@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:13a64f83bf736258c38916793215806274b5ff01274e8a1bf8d48cef524d7920",
+ "capability_digest": "sha256:d4a1c5ba604e022cf438a95d162235794386006fc58ca26601ea3c96f8d37af1",
  "tools": [
   {
    "tool_name": "auto_calibrate_and_generate_profile",
@@ -273,6 +273,337 @@
    ]
   },
   {
+   "tool_name": "calibrate_lens",
+   "description": "Calibra la lente a partir de fotografías de una carta: distorsión y, en RAW, aberración cromática. Los JPEG/TIFF producen una lente no aplicable a RAW.",
+   "stage": "lens",
+   "read_only": false,
+   "autonomy": "reversible",
+   "idempotent": false,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Carpeta con las fotografías.",
+      "title": "Folder"
+     },
+     "image_paths": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Image Paths"
+     },
+     "chart_manifest": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Manifiesto .chart.json; sustituye a kind/columns/rows.",
+      "title": "Chart Manifest"
+     },
+     "kind": {
+      "anyOf": [
+       {
+        "enum": [
+         "checkerboard",
+         "charuco",
+         "circles",
+         "circles_asymmetric"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Kind"
+     },
+     "columns": {
+      "anyOf": [
+       {
+        "maximum": 60,
+        "minimum": 3,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Columns"
+     },
+     "rows": {
+      "anyOf": [
+       {
+        "maximum": 60,
+        "minimum": 3,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rows"
+     },
+     "dictionary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Dictionary"
+     },
+     "lens_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Por defecto, el del EXIF.",
+      "title": "Lens Model"
+     },
+     "lens_make": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Lens Make"
+     },
+     "mount": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mount"
+     },
+     "projection": {
+      "default": "rectilinear",
+      "enum": [
+       "rectilinear",
+       "fisheye"
+      ],
+      "title": "Projection",
+      "type": "string"
+     },
+     "focal_mm": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Por defecto, el del EXIF.",
+      "title": "Focal Mm"
+     },
+     "aperture": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Aperture"
+     },
+     "crop_factor": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Por defecto, el del EXIF.",
+      "title": "Crop Factor"
+     },
+     "camera_make": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Camera Make"
+     },
+     "camera_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Camera Model"
+     },
+     "fix_center": {
+      "default": false,
+      "title": "Fix Center",
+      "type": "boolean"
+     },
+     "measure_chromatic": {
+      "default": true,
+      "description": "Solo con fotografías RAW.",
+      "title": "Measure Chromatic",
+      "type": "boolean"
+     },
+     "screen_chart": {
+      "default": true,
+      "description": "La carta se mostró en una pantalla.",
+      "title": "Screen Chart",
+      "type": "boolean"
+     },
+     "output_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Archivo .lens.json opcional.",
+      "title": "Output Path"
+     },
+     "use_in_session": {
+      "default": true,
+      "description": "La lente irá en el próximo .cal exportado.",
+      "title": "Use In Session",
+      "type": "boolean"
+     },
+     "overwrite": {
+      "default": false,
+      "title": "Overwrite",
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [
+    {
+     "var_name": "lens_calibration",
+     "mode": "writes"
+    }
+   ],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage_lens",
+    "lens"
+   ],
+   "ui_element_ids": [
+    "lens_geometry.fit_btn"
+   ],
+   "operation_ids": [
+    "camera_calibration.mcp.calibrate_lens"
+   ]
+  },
+  {
    "tool_name": "clear_ui_highlights",
    "description": "Limpia los resaltados visuales aplicados por el agente en la GUI.",
    "stage": "general",
@@ -471,7 +802,7 @@
      },
      "fit_empirical_from_neutrals": {
       "default": false,
-      "description": "Ajustar curva tonal monótona empírica sobre los parches neutros de la carta.",
+      "description": "Ajustar curva tonal monótona empírica sobre los parches neutros de la carta. Obligatorio al elegir EMPIRICAL_NEUTRAL sin puntos; una curva ya ajustada se recalcula si cambia el EV.",
       "title": "Fit Empirical From Neutrals",
       "type": "boolean"
      },
@@ -599,7 +930,7 @@
     "tone_curve"
    ],
    "ui_element_ids": [
-    "tone_curve.sim_btn"
+    "tone_curve.tab_impact"
    ],
    "operation_ids": [
     "camera_calibration.mcp.configure_stage_08b_tone_curve",
@@ -1022,6 +1353,157 @@
    "operation_ids": [
     "camera_calibration.mcp.detect_stage_02_target",
     "camera_calibration.target.detect"
+   ]
+  },
+  {
+   "tool_name": "export_lens_chart",
+   "description": "Escribe una carta de lente (damero, ChArUco o discos) en PDF o PNG con su manifiesto.",
+   "stage": "lens",
+   "read_only": false,
+   "autonomy": "reversible",
+   "idempotent": false,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "output_path": {
+      "description": "Archivo .pdf o .png que se escribe.",
+      "title": "Output Path",
+      "type": "string"
+     },
+     "kind": {
+      "default": "checkerboard",
+      "enum": [
+       "checkerboard",
+       "charuco",
+       "circles",
+       "circles_asymmetric"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "columns": {
+      "default": 9,
+      "description": "Damero: esquinas interiores. ChArUco: casillas. Discos: discos por fila.",
+      "maximum": 60,
+      "minimum": 3,
+      "title": "Columns",
+      "type": "integer"
+     },
+     "rows": {
+      "default": 6,
+      "maximum": 60,
+      "minimum": 3,
+      "title": "Rows",
+      "type": "integer"
+     },
+     "dictionary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Solo ChArUco.",
+      "title": "Dictionary"
+     },
+     "paper": {
+      "default": "A4",
+      "enum": [
+       "A4",
+       "A3",
+       "A2",
+       "Letter"
+      ],
+      "title": "Paper",
+      "type": "string"
+     },
+     "square_mm": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Square Mm"
+     },
+     "overwrite": {
+      "default": false,
+      "title": "Overwrite",
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "output_path"
+    ]
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage_lens",
+    "lens"
+   ],
+   "ui_element_ids": [
+    "lens_charts.pdf_btn"
+   ],
+   "operation_ids": [
+    "camera_calibration.mcp.export_lens_chart"
    ]
   },
   {
@@ -1657,6 +2139,77 @@
    ]
   },
   {
+   "tool_name": "get_lens_calibration",
+   "description": "Lente que irá en el próximo .cal (panel 10. Lente), con sus diagnósticos.",
+   "stage": "lens",
+   "read_only": true,
+   "autonomy": "read_only",
+   "idempotent": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage_lens",
+    "lens"
+   ],
+   "ui_element_ids": [
+    "lens_profile.use_btn"
+   ]
+  },
+  {
    "tool_name": "get_scientific_analysis",
    "description": "Genera un diagnóstico científico profundo de lo que sucede en cada etapa: saturación/SNR/G1-G2 por parche, condicionamiento matricial, comparativa Train vs CV agrupada, sobreajuste, homogeneidad frente a exposición, peores parches Lab y recomendaciones de parámetros y exportación.",
    "stage": "analysis",
@@ -2117,7 +2670,7 @@
   },
   {
    "tool_name": "inspect_profile_gamut_and_smoothness",
-   "description": "Reconstruye el gamut 3D del perfil (SMGBD, Alpha Shape, Convex Hull, MCH) en CIELAB, CAM16-UCS o Jzazbz y calcula cobertura/GCI/Jaccard/Hausdorff frente a sRGB/AdobeRGB/ProPhotoRGB/Pointer1980 junto con hipótesis diagnósticas.",
+   "description": "Devuelve en una respuesta todo lo medido en un perfil, sin veredictos ni hipótesis: matrices, tablas, curva tonal, suavidad, topología, round-trip, conflictos 3D con sus cifras por indicador, posición frente a perfiles Adobe, gamut (volumen, cobertura, GCI, Jaccard, Hausdorff, bandas L* y matiz) y cobertura de paleta y carta.",
    "stage": "inspection",
    "read_only": true,
    "autonomy": "read_only",
@@ -2134,6 +2687,8 @@
      "reference_spaces": {
       "default": [
        "sRGB",
+       "AdobeRGB",
+       "ProPhotoRGB",
        "Pointer1980"
       ],
       "description": "Espacios de referencia ('sRGB', 'AdobeRGB', 'ProPhotoRGB', 'DisplayP3', 'Pointer1980').",
@@ -2170,6 +2725,32 @@
       "maximum": 15.0,
       "title": "Voxel Step",
       "type": "number"
+     },
+     "palette_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Paleta .pal en D50 / CIE 1931 2°.",
+      "title": "Palette Path"
+     },
+     "cgats_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Carta CGATS en D50 / CIE 1931 2°; sin ella se usa la de referencia de la sesión.",
+      "title": "Cgats Path"
      }
     },
     "additionalProperties": false,
@@ -2786,6 +3367,37 @@
       "title": "Force Virtual Flatfield Compensation",
       "type": "boolean"
      },
+     "veil_action": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Velo y reflejo (RADM02): 'diagnostic_only' o 'compensate_patch_samples', que resta la luz añadida a las muestras de la carta. Nunca se aplica a fotografías. Si se omite, se respeta la estrategia confirmada en la interfaz.",
+      "enum": [
+       "diagnostic_only",
+       "compensate_patch_samples",
+       null
+      ],
+      "title": "Veil Action"
+     },
+     "force_veil_compensation": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Restar el velo aunque la carta solo permita una estimación limitada (experimental).",
+      "title": "Force Veil Compensation"
+     },
      "independent_test_dataset_path": {
       "anyOf": [
        {
@@ -3090,7 +3702,7 @@
   },
   {
    "tool_name": "refine_calibration_model",
-   "description": "Ajusta la matriz 3x3 de un modelo como el panel '8. Refinamiento': se elige qué priorizar (media, equilibrado o peor parche) y, opcionalmente, dar más peso a una paleta o a los parches que fallan al revelar. Conserva el punto blanco si es posible. Exportar el resultado se hace como con cualquier modelo (10. Exportar).",
+   "description": "Ajusta la matriz 3x3 de un modelo como el panel '8. Refinamiento': se elige qué priorizar (media, equilibrado o peor parche) y, opcionalmente, dar más peso a una paleta o a los parches que fallan al revelar. Conserva el punto blanco si es posible. Exportar el resultado se hace como con cualquier modelo (11. Exportar).",
    "stage": "models",
    "read_only": false,
    "autonomy": "reversible",
@@ -3391,7 +4003,7 @@
   },
   {
    "tool_name": "run_stage_05_uniformity",
-   "description": "Ejecuta el diagnóstico de uniformidad espacial / Virtual Flat-Field (Etapa 05) sobre los parches muestreados y configura la estrategia opcional.",
+   "description": "Ejecuta los diagnósticos de caída de luz (Virtual Flat-Field) y de velo o reflejo (Etapa 05) sobre los parches muestreados y configura la estrategia opcional.",
    "stage": "uniformity",
    "read_only": false,
    "autonomy": "reversible",
@@ -3416,6 +4028,30 @@
       "default": false,
       "description": "Forzar compensación RGB experimental si aplica.",
       "title": "Force Compensation",
+      "type": "boolean"
+     },
+     "veil_action": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Estrategia opcional ante velo o reflejo ('diagnostic_only', 'compensate_patch_samples'). Solo afecta a las muestras de la carta.",
+      "enum": [
+       "diagnostic_only",
+       "compensate_patch_samples",
+       null
+      ],
+      "title": "Veil Action"
+     },
+     "force_veil_compensation": {
+      "default": false,
+      "description": "Forzar la resta del velo con una estimación limitada, si aplica.",
+      "title": "Force Veil Compensation",
       "type": "boolean"
      }
     },
@@ -3755,8 +4391,7 @@
         "enum": [
          "structure",
          "gamut",
-         "smoothness",
-         "diagnostics"
+         "smoothness"
         ],
         "type": "string"
        },
@@ -3773,7 +4408,8 @@
        {
         "enum": [
          "controls",
-         "projections"
+         "projections",
+         "statistics"
         ],
         "type": "string"
        },
@@ -3782,7 +4418,7 @@
        }
       ],
       "default": null,
-      "description": "Pestaña del visor 3D: controles o proyecciones y métricas.",
+      "description": "Pestaña del visor 3D: controles, proyecciones y métricas, o estadísticas.",
       "title": "Viewer Tab"
      },
      "show_profile": {
@@ -4004,6 +4640,136 @@
    ],
    "ui_element_ids": [
     "inspection.gl_show_profile_chk"
+   ]
+  },
+  {
+   "tool_name": "set_lens_calibration",
+   "description": "Elige o quita la lente del próximo .cal, o la añade a un .cal ya exportado.",
+   "stage": "lens",
+   "read_only": false,
+   "autonomy": "reversible",
+   "idempotent": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Lente de un .lens.json o .cal; sin él, la de la sesión.",
+      "title": "Source"
+     },
+     "remove": {
+      "default": false,
+      "description": "Quita la lente de la sesión.",
+      "title": "Remove",
+      "type": "boolean"
+     },
+     "add_to_cal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": ".cal existente al que añadirla.",
+      "title": "Add To Cal"
+     },
+     "output_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "El .cal que se escribe.",
+      "title": "Output Path"
+     },
+     "overwrite": {
+      "default": false,
+      "title": "Overwrite",
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "action",
+     "stage",
+     "summary",
+     "data"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "action": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "data": {
+      "type": "object"
+     },
+     "scientific_warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "guardrail_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "statuses": {
+      "type": "object"
+     },
+     "manual_gates": {
+      "type": "object"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     }
+    }
+   },
+   "reads_writes": [
+    {
+     "var_name": "lens_calibration",
+     "mode": "writes"
+    }
+   ],
+   "outputs": [],
+   "errors": [],
+   "tags": [
+    "stage_lens",
+    "lens"
+   ],
+   "ui_element_ids": [
+    "lens_profile.use_btn"
+   ],
+   "operation_ids": [
+    "camera_calibration.mcp.set_lens_calibration"
    ]
   },
   {
@@ -5409,6 +6175,36 @@
     "label_en": "Validation level: {level}",
     "translations": {
      "es": "Nivel de validación: {level}"
+    }
+   },
+   {
+    "ui_id": "analysis.sum_veil_forced",
+    "context": "AnalysisPanel",
+    "stage_key": "analysis",
+    "kind": "label",
+    "label_en": "Scored AFTER a forced veil subtraction ({pct:.1f} % of the local white)",
+    "translations": {
+     "es": "Calculado TRAS una resta de velo forzada ({pct:.1f} % del blanco local)"
+    }
+   },
+   {
+    "ui_id": "analysis.sum_veil_left",
+    "context": "AnalysisPanel",
+    "stage_key": "analysis",
+    "kind": "label",
+    "label_en": "WARNING: veil detected and not subtracted ({pct:.1f} % of the local white)",
+    "translations": {
+     "es": "AVISO: velo detectado y sin restar ({pct:.1f} % del blanco local)"
+    }
+   },
+   {
+    "ui_id": "analysis.sum_veil_subtracted",
+    "context": "AnalysisPanel",
+    "stage_key": "analysis",
+    "kind": "label",
+    "label_en": "Scored AFTER subtracting veil ({pct:.1f} % of the local white)",
+    "translations": {
+     "es": "Calculado TRAS restar el velo ({pct:.1f} % del blanco local)"
     }
    },
    {
@@ -7503,9 +8299,9 @@
     "context": "DualIlluminantPanel",
     "stage_key": "dual",
     "kind": "status_message",
-    "label_en": "Pair ready: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Export it as DCP or .cal in 10. Export.",
+    "label_en": "Pair ready: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Export it as DCP or .cal in 11. Export.",
     "translations": {
-     "es": "Par listo: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Expórtalo como DCP o .cal en 10. Exportar."
+     "es": "Par listo: {first} ({cct1:.0f} K) + {second} ({cct2:.0f} K). Expórtalo como DCP o .cal en 11. Exportar."
     }
    },
    {
@@ -8169,6 +8965,56 @@
     }
    },
    {
+    "ui_id": "highlighter.lens.chart_pdf_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Export the chart as PDF",
+    "translations": {
+     "es": "Exportar la carta en PDF"
+    }
+   },
+   {
+    "ui_id": "highlighter.lens.chromatic_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Measure chromatic aberration",
+    "translations": {
+     "es": "Medir la aberración cromática"
+    }
+   },
+   {
+    "ui_id": "highlighter.lens.detect_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Detect the chart",
+    "translations": {
+     "es": "Detectar la carta"
+    }
+   },
+   {
+    "ui_id": "highlighter.lens.fit_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Fit the lens geometry",
+    "translations": {
+     "es": "Ajustar la geometría de la lente"
+    }
+   },
+   {
+    "ui_id": "highlighter.lens.profile_use_btn",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "action_button",
+    "label_en": "Put the lens in the .cal",
+    "translations": {
+     "es": "Poner la lente en el .cal"
+    }
+   },
+   {
     "ui_id": "highlighter.models.advisor_btn",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
@@ -8549,6 +9395,16 @@
     }
    },
    {
+    "ui_id": "highlighter.tone_curve.impact_table",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "table",
+    "label_en": "Tone curve impact",
+    "translations": {
+     "es": "Impacto de la curva tonal"
+    }
+   },
+   {
     "ui_id": "highlighter.tone_curve.preset_combo",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
@@ -8559,23 +9415,13 @@
     }
    },
    {
-    "ui_id": "highlighter.tone_curve.sim_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Simulate tone curve",
-    "translations": {
-     "es": "Simular curva tonal"
-    }
-   },
-   {
     "ui_id": "highlighter.uniformity.analyze_vff_btn",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
     "kind": "action_button",
-    "label_en": "Analyze spatial uniformity",
+    "label_en": "Analyze uniformity and veil",
     "translations": {
-     "es": "Analizar uniformidad espacial"
+     "es": "Analizar uniformidad y velo"
     }
    },
    {
@@ -8589,13 +9435,63 @@
     }
    },
    {
+    "ui_id": "highlighter.uniformity.rb_veil_compensate",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "label",
+    "label_en": "Veil: subtract from the samples",
+    "translations": {
+     "es": "Velo: restar a las muestras"
+    }
+   },
+   {
+    "ui_id": "highlighter.uniformity.rb_veil_diagnostic",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "label",
+    "label_en": "Veil: diagnostic only",
+    "translations": {
+     "es": "Velo: solo diagnóstico"
+    }
+   },
+   {
     "ui_id": "highlighter.uniformity.strategy_box",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
     "kind": "label",
-    "label_en": "Illumination falloff strategy",
+    "label_en": "Correction strategies (falloff and veil)",
     "translations": {
-     "es": "Estrategia de caída de iluminación"
+     "es": "Estrategias de corrección (caída de luz y velo)"
+    }
+   },
+   {
+    "ui_id": "highlighter.uniformity.strategy_tabs",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "label",
+    "label_en": "Falloff and veil tabs",
+    "translations": {
+     "es": "Pestañas de caída de luz y velo"
+    }
+   },
+   {
+    "ui_id": "highlighter.uniformity.veil_badge_label",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "label",
+    "label_en": "Veil and glare indicator",
+    "translations": {
+     "es": "Indicador de velo y reflejo"
+    }
+   },
+   {
+    "ui_id": "highlighter.uniformity.veil_force_chk",
+    "context": "AgentUiHighlighter",
+    "stage_key": "highlighter",
+    "kind": "checkbox",
+    "label_en": "Force veil compensation",
+    "translations": {
+     "es": "Forzar la compensación de velo"
     }
    },
    {
@@ -8679,16 +9575,6 @@
     }
    },
    {
-    "ui_id": "inspection.col_interp_status",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "Interpretation / Status",
-    "translations": {
-     "es": "Interpretación / Estado"
-    }
-   },
-   {
     "ui_id": "inspection.col_matrix",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -8726,16 +9612,6 @@
     "label_en": "Reference",
     "translations": {
      "es": "Referencia"
-    }
-   },
-   {
-    "ui_id": "inspection.col_status",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "column_header",
-    "label_en": "Status",
-    "translations": {
-     "es": "Estado"
     }
    },
    {
@@ -8849,56 +9725,6 @@
     }
    },
    {
-    "ui_id": "inspection.diag_discriminating_test",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "  Discriminating test: {test}",
-    "translations": {
-     "es": "  Prueba discriminatoria: {test}"
-    }
-   },
-   {
-    "ui_id": "inspection.diag_evidence",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "  Evidence: {items}",
-    "translations": {
-     "es": "  Evidencia: {items}"
-    }
-   },
-   {
-    "ui_id": "inspection.diag_hdr_hypotheses",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "\n=== EVALUATED HYPOTHESES ===",
-    "translations": {
-     "es": "\n=== HIPÓTESIS EVALUADAS ==="
-    }
-   },
-   {
-    "ui_id": "inspection.diag_hdr_summary",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "=== DIAGNOSTIC SUMMARY (Falsifiable) ===",
-    "translations": {
-     "es": "=== RESUMEN DIAGNÓSTICO (Falsable) ==="
-    }
-   },
-   {
-    "ui_id": "inspection.diag_lbl",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "label",
-    "label_en": "Falsifiable profile diagnostic hypotheses",
-    "translations": {
-     "es": "Hipótesis diagnósticas falsables (lote_07 / L09 / Ablación DCP)"
-    }
-   },
-   {
     "ui_id": "inspection.dlg_profile_filter",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -8916,6 +9742,236 @@
     "label_en": "Select DCP or ICC profile",
     "translations": {
      "es": "Seleccionar perfil DCP o ICC"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_axis_by_chroma",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Chroma",
+    "translations": {
+     "es": "Croma"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_axis_by_hue",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Hue",
+    "translations": {
+     "es": "Matiz"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_axis_by_lightness",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Lightness",
+    "translations": {
+     "es": "Claridad"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_indicator",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Indicator",
+    "translations": {
+     "es": "Indicador"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_patches",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Near a chart patch",
+    "translations": {
+     "es": "Parches cerca"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_position",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Against Adobe profiles",
+    "translations": {
+     "es": "Frente a perfiles Adobe"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_stage",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Stage",
+    "translations": {
+     "es": "Etapa"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_value",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Value",
+    "translations": {
+     "es": "Valor"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_col_zone",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Concentrated in",
+    "translations": {
+     "es": "Se concentra en"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_data_mixed",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "partly",
+    "translations": {
+     "es": "en parte"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_data_no_patches",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "extrapolated",
+    "translations": {
+     "es": "extrapolado"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_data_patches",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "has data",
+    "translations": {
+     "es": "hay datos"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_coverage",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Grid judged",
+    "translations": {
+     "es": "Malla juzgada"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_foldover",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Foldover",
+    "translations": {
+     "es": "Foldover (pliegues)"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_granularity",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Granularity",
+    "translations": {
+     "es": "Granularidad"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_output_clipping",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Clipped by tables or curve",
+    "translations": {
+     "es": "Recortado por tablas o curva"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_singular",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Singularity (κ2)",
+    "translations": {
+     "es": "Singularidad (κ2)"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_smoothness",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Added local peaks",
+    "translations": {
+     "es": "Picos locales añadidos"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_name_tone_jump",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Neutral tone jumps",
+    "translations": {
+     "es": "Saltos tonales del neutro"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_pos_above_p95",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Rare (above p95)",
+    "translations": {
+     "es": "Raro (sobre p95)"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_pos_p75_to_p95",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "High (p75 to p95)",
+    "translations": {
+     "es": "Alto (p75 a p95)"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_pos_up_to_p75",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Common (up to p75)",
+    "translations": {
+     "es": "Habitual (hasta p75)"
+    }
+   },
+   {
+    "ui_id": "inspection.dt_stage_tone_curve",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "label",
+    "label_en": "Tone curve",
+    "translations": {
+     "es": "Curva tonal"
     }
    },
    {
@@ -8953,9 +10009,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "11.2.2.1.2 Singularities and 3D Granularity",
+    "label_en": "12.2.2.1.2 Singularities and 3D Granularity",
     "translations": {
-     "es": "11.2.2.1.2 Singularidades y Granularidad 3D"
+     "es": "12.2.2.1.2 Singularidades y Granularidad 3D"
     }
    },
    {
@@ -8963,9 +10019,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "11.2.2.1.1 3D Visibility and Opacity",
+    "label_en": "12.2.2.1.1 3D Visibility and Opacity",
     "translations": {
-     "es": "11.2.2.1.1 Visibilidad y Opacidad 3D"
+     "es": "12.2.2.1.1 Visibilidad y Opacidad 3D"
     }
    },
    {
@@ -8973,9 +10029,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "11.2.2.1.3 Palettes and CGATS Chart in 3D",
+    "label_en": "12.2.2.1.3 Palettes and CGATS Chart in 3D",
     "translations": {
-     "es": "11.2.2.1.3 Paletas y Carta CGATS en 3D"
+     "es": "12.2.2.1.3 Paletas y Carta CGATS en 3D"
     }
    },
    {
@@ -9153,9 +10209,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "No exported artifacts in 10. Export (10.1).",
+    "label_en": "No exported artifacts in 11. Export (11.1).",
     "translations": {
-     "es": "No hay artefactos exportados en 10. Exportar (10.1)."
+     "es": "No hay artefactos exportados en 11. Exportar (11.1)."
     }
    },
    {
@@ -9319,26 +10375,6 @@
     }
    },
    {
-    "ui_id": "inspection.status_idle",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "status_message",
-    "label_en": "Status: Not inspected",
-    "translations": {
-     "es": "Estado: Sin inspeccionar"
-    }
-   },
-   {
-    "ui_id": "inspection.status_inspected",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "status_message",
-    "label_en": "Status ({fmt}): {status}",
-    "translations": {
-     "es": "Estado ({fmt}): {status}"
-    }
-   },
-   {
     "ui_id": "inspection.summary_additivity_err",
     "context": "InspectionPanel",
     "stage_key": "inspection",
@@ -9463,9 +10499,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "tab",
-    "label_en": "11.2.2 3D Gamut Viewer",
+    "label_en": "12.2.2 3D Gamut Viewer",
     "translations": {
-     "es": "11.2.2 Visor 3D Gamut"
+     "es": "12.2.2 Visor 3D Gamut"
     }
    },
    {
@@ -9473,9 +10509,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "tab",
-    "label_en": "11.2.2.2 2D Projections and Metrics",
+    "label_en": "12.2.2.2 2D Projections and Metrics",
     "translations": {
-     "es": "11.2.2.2 Proyecciones 2D y Métricas"
+     "es": "12.2.2.2 Proyecciones 2D y Métricas"
     }
    },
    {
@@ -9483,19 +10519,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "tab",
-    "label_en": "11.2.2.1 3D Viewer Controls",
+    "label_en": "12.2.2.1 3D Viewer Controls",
     "translations": {
-     "es": "11.2.2.1 Controles Visor 3D"
-    }
-   },
-   {
-    "ui_id": "inspection.tab_profile_diagnostics",
-    "context": "InspectionPanel",
-    "stage_key": "inspection",
-    "kind": "tab",
-    "label_en": "11.2.4 Diagnostics",
-    "translations": {
-     "es": "11.2.4 Diagnóstico"
+     "es": "12.2.2.1 Controles Visor 3D"
     }
    },
    {
@@ -9503,9 +10529,19 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "tab",
-    "label_en": "11.2.3 Smoothness, Topology and Tone",
+    "label_en": "12.2.3 Smoothness, Topology and Tone",
     "translations": {
-     "es": "11.2.3 Smoothness, Topología y Tono"
+     "es": "12.2.3 Smoothness, Topología y Tono"
+    }
+   },
+   {
+    "ui_id": "inspection.tab_statistics",
+    "context": "InspectionPanel",
+    "stage_key": "inspection",
+    "kind": "tab",
+    "label_en": "12.2.2.3 Statistics",
+    "translations": {
+     "es": "12.2.2.3 Estadísticas"
     }
    },
    {
@@ -9513,9 +10549,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "tab",
-    "label_en": "11.2.1 Structure (DCP / ICC)",
+    "label_en": "12.2.1 Structure (DCP / ICC)",
     "translations": {
-     "es": "11.2.1 Estructura (DCP / ICC)"
+     "es": "12.2.1 Estructura (DCP / ICC)"
     }
    },
    {
@@ -9563,9 +10599,9 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "label",
-    "label_en": "11.1 Profile Inspector (.dcp / .icc) - Independent Audit",
+    "label_en": "12.1 Profile Inspector (.dcp / .icc) - Independent Audit",
     "translations": {
-     "es": "11.1 Inspector de Perfiles (.dcp / .icc) — Auditoría independiente"
+     "es": "12.1 Inspector de Perfiles (.dcp / .icc) — Auditoría independiente"
     }
    },
    {
@@ -9573,9 +10609,2179 @@
     "context": "InspectionPanel",
     "stage_key": "inspection",
     "kind": "action_button",
-    "label_en": "Use latest exported (10.1)",
+    "label_en": "Use latest exported (11.1)",
     "translations": {
-     "es": "Usar último exportado (10.1)"
+     "es": "Usar último exportado (11.1)"
+    }
+   },
+   {
+    "ui_id": "lens.aperture_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Aperture (f/)",
+    "translations": {
+     "es": "Apertura (f/)"
+    }
+   },
+   {
+    "ui_id": "lens.camera_make_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Camera maker",
+    "translations": {
+     "es": "Fabricante de la cámara"
+    }
+   },
+   {
+    "ui_id": "lens.camera_model_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Camera model",
+    "translations": {
+     "es": "Modelo de cámara"
+    }
+   },
+   {
+    "ui_id": "lens.clear_btn",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "action_button",
+    "label_en": "Clear",
+    "translations": {
+     "es": "Vaciar"
+    }
+   },
+   {
+    "ui_id": "lens.col_aperture",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "Aperture",
+    "translations": {
+     "es": "Apertura"
+    }
+   },
+   {
+    "ui_id": "lens.col_file",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "File",
+    "translations": {
+     "es": "Archivo"
+    }
+   },
+   {
+    "ui_id": "lens.col_focal",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "Focal",
+    "translations": {
+     "es": "Focal"
+    }
+   },
+   {
+    "ui_id": "lens.col_format",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "Format",
+    "translations": {
+     "es": "Formato"
+    }
+   },
+   {
+    "ui_id": "lens.col_lens",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "Lens",
+    "translations": {
+     "es": "Objetivo"
+    }
+   },
+   {
+    "ui_id": "lens.col_size",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "column_header",
+    "label_en": "Size",
+    "translations": {
+     "es": "Tamaño"
+    }
+   },
+   {
+    "ui_id": "lens.crop_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Crop factor",
+    "translations": {
+     "es": "Factor de recorte"
+    }
+   },
+   {
+    "ui_id": "lens.description_group",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "group_box",
+    "label_en": "Lens description",
+    "translations": {
+     "es": "Descripción del objetivo"
+    }
+   },
+   {
+    "ui_id": "lens.files_btn",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "action_button",
+    "label_en": "Add images…",
+    "translations": {
+     "es": "Añadir imágenes…"
+    }
+   },
+   {
+    "ui_id": "lens.filter_images",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Images ({patterns})",
+    "translations": {
+     "es": "Imágenes ({patterns})"
+    }
+   },
+   {
+    "ui_id": "lens.focal_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Focal length (mm)",
+    "translations": {
+     "es": "Distancia focal (mm)"
+    }
+   },
+   {
+    "ui_id": "lens.focus_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Focus distance (m)",
+    "translations": {
+     "es": "Distancia de enfoque (m)"
+    }
+   },
+   {
+    "ui_id": "lens.folder_btn",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "action_button",
+    "label_en": "Load folder…",
+    "translations": {
+     "es": "Cargar carpeta…"
+    }
+   },
+   {
+    "ui_id": "lens.lens_make_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Lens maker",
+    "translations": {
+     "es": "Fabricante del objetivo"
+    }
+   },
+   {
+    "ui_id": "lens.lens_model_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Lens model",
+    "translations": {
+     "es": "Modelo de objetivo"
+    }
+   },
+   {
+    "ui_id": "lens.load_group",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "group_box",
+    "label_en": "Images",
+    "translations": {
+     "es": "Imágenes"
+    }
+   },
+   {
+    "ui_id": "lens.mount_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Mount",
+    "translations": {
+     "es": "Montura"
+    }
+   },
+   {
+    "ui_id": "lens.msg_loaded",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "{count} images loaded.",
+    "translations": {
+     "es": "{count} imágenes cargadas."
+    }
+   },
+   {
+    "ui_id": "lens.msg_nothing_new",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "No new images to load.",
+    "translations": {
+     "es": "No hay imágenes nuevas que cargar."
+    }
+   },
+   {
+    "ui_id": "lens.msg_summary",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "{total} images, {included} included, {groups} capture configurations.",
+    "translations": {
+     "es": "{total} imágenes, {included} incluidas, {groups} configuraciones de captura."
+    }
+   },
+   {
+    "ui_id": "lens.opt_fisheye",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "option_label",
+    "label_en": "Fisheye",
+    "translations": {
+     "es": "Ojo de pez"
+    }
+   },
+   {
+    "ui_id": "lens.opt_rectilinear",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "option_label",
+    "label_en": "Rectilinear",
+    "translations": {
+     "es": "Rectilíneo"
+    }
+   },
+   {
+    "ui_id": "lens.projection_label",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "label",
+    "label_en": "Projection",
+    "translations": {
+     "es": "Proyección"
+    }
+   },
+   {
+    "ui_id": "lens.tab_charts",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.2 Charts",
+    "translations": {
+     "es": "10.2 Cartas"
+    }
+   },
+   {
+    "ui_id": "lens.tab_chromatic",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.6 Chromatic",
+    "translations": {
+     "es": "10.6 Cromática"
+    }
+   },
+   {
+    "ui_id": "lens.tab_data",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.1 Data",
+    "translations": {
+     "es": "10.1 Datos"
+    }
+   },
+   {
+    "ui_id": "lens.tab_detection",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.4 Detection",
+    "translations": {
+     "es": "10.4 Detección"
+    }
+   },
+   {
+    "ui_id": "lens.tab_geometry",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.5 Geometry",
+    "translations": {
+     "es": "10.5 Geometría"
+    }
+   },
+   {
+    "ui_id": "lens.tab_images",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.3 Images",
+    "translations": {
+     "es": "10.3 Imágenes"
+    }
+   },
+   {
+    "ui_id": "lens.tab_profile",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "tab",
+    "label_en": "10.7 Calibration file",
+    "translations": {
+     "es": "10.7 Archivo .cal"
+    }
+   },
+   {
+    "ui_id": "lens.title_choose_files",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "window_title",
+    "label_en": "Chart photographs",
+    "translations": {
+     "es": "Fotografías de la carta"
+    }
+   },
+   {
+    "ui_id": "lens.title_choose_folder",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "window_title",
+    "label_en": "Folder with chart photographs",
+    "translations": {
+     "es": "Carpeta con fotografías de la carta"
+    }
+   },
+   {
+    "ui_id": "lens.warn_mixed",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "The images have different focal lengths, apertures, sizes or lenses: each configuration must be fitted on its own.",
+    "translations": {
+     "es": "Las imágenes tienen focales, aperturas, tamaños u objetivos distintos: cada configuración se debe ajustar por separado."
+    }
+   },
+   {
+    "ui_id": "lens.warn_no_crop",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "The crop factor is missing.",
+    "translations": {
+     "es": "Falta el factor de recorte."
+    }
+   },
+   {
+    "ui_id": "lens.warn_no_focal",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "The focal length is missing.",
+    "translations": {
+     "es": "Falta la distancia focal."
+    }
+   },
+   {
+    "ui_id": "lens.warn_no_lens",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "The lens model is missing.",
+    "translations": {
+     "es": "Falta el modelo de objetivo."
+    }
+   },
+   {
+    "ui_id": "lens.warn_not_raw",
+    "context": "LensPanel",
+    "stage_key": "lens",
+    "kind": "status_message",
+    "label_en": "JPEG or TIFF images may already be corrected by the camera: the result will not be applicable to RAW files.",
+    "translations": {
+     "es": "Las imágenes JPEG o TIFF pueden venir ya corregidas por la cámara: el resultado no se podrá aplicar a archivos RAW."
+    }
+   },
+   {
+    "ui_id": "lens_charts.chart_group",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "group_box",
+    "label_en": "Chart",
+    "translations": {
+     "es": "Carta"
+    }
+   },
+   {
+    "ui_id": "lens_charts.corner_columns_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Inner corners, columns",
+    "translations": {
+     "es": "Esquinas interiores, columnas"
+    }
+   },
+   {
+    "ui_id": "lens_charts.corner_rows_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Inner corners, rows",
+    "translations": {
+     "es": "Esquinas interiores, filas"
+    }
+   },
+   {
+    "ui_id": "lens_charts.dictionary_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Dictionary",
+    "translations": {
+     "es": "Diccionario"
+    }
+   },
+   {
+    "ui_id": "lens_charts.disc_columns_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Discs per row",
+    "translations": {
+     "es": "Discos por fila"
+    }
+   },
+   {
+    "ui_id": "lens_charts.disc_rows_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Rows of discs",
+    "translations": {
+     "es": "Filas de discos"
+    }
+   },
+   {
+    "ui_id": "lens_charts.kind_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Type",
+    "translations": {
+     "es": "Tipo"
+    }
+   },
+   {
+    "ui_id": "lens_charts.manifest_btn",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "action_button",
+    "label_en": "Save manifest…",
+    "translations": {
+     "es": "Guardar manifiesto…"
+    }
+   },
+   {
+    "ui_id": "lens_charts.msg_hint",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "status_message",
+    "label_en": "Print at 100 %, without fitting to page, and keep the sheet flat. On a screen use a flat monitor, lower the brightness so white does not clip and avoid reflections. Any key or click closes the full screen.",
+    "translations": {
+     "es": "Imprima al 100 %, sin ajustar a página, y mantenga la hoja plana. En pantalla use un monitor plano, baje el brillo para que el blanco no se sature y evite reflejos. Cualquier tecla o clic cierra la pantalla completa."
+    }
+   },
+   {
+    "ui_id": "lens_charts.msg_no_fit",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "status_message",
+    "label_en": "Squares of that size do not fit on the paper.",
+    "translations": {
+     "es": "Casillas de ese tamaño no caben en el papel."
+    }
+   },
+   {
+    "ui_id": "lens_charts.msg_printed",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "status_message",
+    "label_en": "Printed on {paper}, one square is {size:.2f} mm.",
+    "translations": {
+     "es": "Impresa en {paper}, una casilla mide {size:.2f} mm."
+    }
+   },
+   {
+    "ui_id": "lens_charts.msg_saved",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "status_message",
+    "label_en": "Chart saved: {path}",
+    "translations": {
+     "es": "Carta guardada: {path}"
+    }
+   },
+   {
+    "ui_id": "lens_charts.opt_charuco",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "option_label",
+    "label_en": "ChArUco",
+    "translations": {
+     "es": "ChArUco"
+    }
+   },
+   {
+    "ui_id": "lens_charts.opt_checkerboard",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "option_label",
+    "label_en": "Checkerboard",
+    "translations": {
+     "es": "Damero"
+    }
+   },
+   {
+    "ui_id": "lens_charts.opt_circles",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "option_label",
+    "label_en": "Discs, symmetric",
+    "translations": {
+     "es": "Discos, simétrica"
+    }
+   },
+   {
+    "ui_id": "lens_charts.opt_circles_asymmetric",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "option_label",
+    "label_en": "Discs, asymmetric",
+    "translations": {
+     "es": "Discos, asimétrica"
+    }
+   },
+   {
+    "ui_id": "lens_charts.opt_fit",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "option_label",
+    "label_en": "Fit the paper",
+    "translations": {
+     "es": "Ajustar al papel"
+    }
+   },
+   {
+    "ui_id": "lens_charts.output_group",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "group_box",
+    "label_en": "Output",
+    "translations": {
+     "es": "Salida"
+    }
+   },
+   {
+    "ui_id": "lens_charts.paper_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Paper (PDF)",
+    "translations": {
+     "es": "Papel (PDF)"
+    }
+   },
+   {
+    "ui_id": "lens_charts.pdf_btn",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "action_button",
+    "label_en": "Save PDF to print…",
+    "translations": {
+     "es": "Guardar PDF para imprimir…"
+    },
+    "mcp_tools": [
+     "export_lens_chart"
+    ]
+   },
+   {
+    "ui_id": "lens_charts.png_btn",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "action_button",
+    "label_en": "Save PNG (screen resolution)…",
+    "translations": {
+     "es": "Guardar PNG (resolución del monitor)…"
+    }
+   },
+   {
+    "ui_id": "lens_charts.screen_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Screen",
+    "translations": {
+     "es": "Monitor"
+    }
+   },
+   {
+    "ui_id": "lens_charts.show_btn",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "action_button",
+    "label_en": "Show full screen",
+    "translations": {
+     "es": "Mostrar a pantalla completa"
+    }
+   },
+   {
+    "ui_id": "lens_charts.square_columns_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Squares, columns",
+    "translations": {
+     "es": "Casillas, columnas"
+    }
+   },
+   {
+    "ui_id": "lens_charts.square_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Square size (mm, optional)",
+    "translations": {
+     "es": "Lado de casilla (mm, opcional)"
+    }
+   },
+   {
+    "ui_id": "lens_charts.square_rows_label",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "label",
+    "label_en": "Squares, rows",
+    "translations": {
+     "es": "Casillas, filas"
+    }
+   },
+   {
+    "ui_id": "lens_charts.title_save",
+    "context": "LensChartsTab",
+    "stage_key": "lens_charts",
+    "kind": "window_title",
+    "label_en": "Save chart",
+    "translations": {
+     "es": "Guardar carta"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.chart_radius",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Distance from the centre (% of the corner)",
+    "translations": {
+     "es": "Distancia al centro (% de la esquina)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.chart_title",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Measured: shift relative to green",
+    "translations": {
+     "es": "Medido: desplazamiento respecto al verde"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.col_blue_after",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "column_header",
+    "label_en": "B−G after (px)",
+    "translations": {
+     "es": "B−G después (px)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.col_blue_before",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "column_header",
+    "label_en": "B−G before (px)",
+    "translations": {
+     "es": "B−G antes (px)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.col_radius",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "column_header",
+    "label_en": "Radius",
+    "translations": {
+     "es": "Radio"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.col_red_after",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "column_header",
+    "label_en": "R−G after (px)",
+    "translations": {
+     "es": "R−G después (px)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.col_red_before",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "column_header",
+    "label_en": "R−G before (px)",
+    "translations": {
+     "es": "R−G antes (px)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.explain",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "The lens magnifies each colour slightly differently, so a white point away from the centre is recorded in three places and edges show coloured fringes. The correction rescales red and blue, radius by radius, until they fall on green. Which colour goes outwards depends on the lens.",
+    "translations": {
+     "es": "El objetivo amplía cada color de forma ligeramente distinta, así que un punto blanco lejos del centro se registra en tres sitios y los bordes muestran franjas de color. La corrección reescala el rojo y el azul, radio a radio, hasta que caen sobre el verde. Qué color sale hacia fuera depende del objetivo."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.include_chk",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "checkbox",
+    "label_en": "Include it in the lens",
+    "translations": {
+     "es": "Incluirla en la lente"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.msg_channel",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "{channel}: {before} → {after} px; on photographs left out, {held} px; screen shift {shift} px.",
+    "translations": {
+     "es": "{channel}: {before} → {after} px; en fotografías excluidas, {held} px; desplazamiento de pantalla {shift} px."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.msg_fitted",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "Colour fringing fitted over {views} photographs.",
+    "translations": {
+     "es": "Aberración cromática ajustada con {views} fotografías."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.msg_no_geometry",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "Fit the geometry in 10.5 first.",
+    "translations": {
+     "es": "Ajuste antes la geometría en 10.5."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.msg_not_run",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "Chromatic aberration has not been measured. It needs RAW photographs.",
+    "translations": {
+     "es": "La aberración cromática no se ha medido. Necesita fotografías RAW."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.opt_blue",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "option_label",
+    "label_en": "Blue − green",
+    "translations": {
+     "es": "Azul − verde"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.opt_red",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "option_label",
+    "label_en": "Red − green",
+    "translations": {
+     "es": "Rojo − verde"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.run_btn",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "action_button",
+    "label_en": "Measure chromatic aberration",
+    "translations": {
+     "es": "Medir la aberración cromática"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.screen_chk",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "checkbox",
+    "label_en": "The chart was shown on a screen (separates the subpixel shift)",
+    "translations": {
+     "es": "La carta se mostró en una pantalla (separa el desplazamiento de los subpíxeles)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_blue",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Blue",
+    "translations": {
+     "es": "Azul"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_centre",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "centre: no fringe",
+    "translations": {
+     "es": "centro: sin borde"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_edge",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "towards the corners: the colours separate",
+    "translations": {
+     "es": "hacia las esquinas, los colores se separan"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_green",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Green (reference)",
+    "translations": {
+     "es": "Verde (referencia)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_red",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Red",
+    "translations": {
+     "es": "Rojo"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.sketch_title",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "label",
+    "label_en": "Lateral chromatic aberration (schematic, enlarged)",
+    "translations": {
+     "es": "Aberración cromática lateral (esquema, exagerado)"
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.warn_needs_raw",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "These photographs are not RAW: chromatic aberration cannot be measured on them. The rest of the calibration works.",
+    "translations": {
+     "es": "Estas fotografías no son RAW: en ellas no se puede medir la aberración cromática. El resto de la calibración funciona."
+    }
+   },
+   {
+    "ui_id": "lens_chromatic.warn_not_worth",
+    "context": "LensChromaticTab",
+    "stage_key": "lens_chromatic",
+    "kind": "status_message",
+    "label_en": "A correction would not predict new photographs better: none is stored.",
+    "translations": {
+     "es": "Corregirla no predeciría mejor fotografías nuevas: no se guarda."
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_corners",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "Corners",
+    "translations": {
+     "es": "Puntos"
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_edge",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "Edge (px)",
+    "translations": {
+     "es": "Borde (px)"
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_file",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "File",
+    "translations": {
+     "es": "Archivo"
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_square",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "Square (px)",
+    "translations": {
+     "es": "Casilla (px)"
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_status",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "State",
+    "translations": {
+     "es": "Estado"
+    }
+   },
+   {
+    "ui_id": "lens_detect.col_tilt",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "column_header",
+    "label_en": "Tilt",
+    "translations": {
+     "es": "Inclinación"
+    }
+   },
+   {
+    "ui_id": "lens_detect.columns_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Inner corners, columns",
+    "translations": {
+     "es": "Esquinas interiores, columnas"
+    }
+   },
+   {
+    "ui_id": "lens_detect.coverage_chk",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "checkbox",
+    "label_en": "Show coverage map",
+    "translations": {
+     "es": "Ver mapa de cobertura"
+    }
+   },
+   {
+    "ui_id": "lens_detect.dictionary_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Dictionary",
+    "translations": {
+     "es": "Diccionario"
+    }
+   },
+   {
+    "ui_id": "lens_detect.discs_columns_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Discs per row",
+    "translations": {
+     "es": "Discos por fila"
+    }
+   },
+   {
+    "ui_id": "lens_detect.discs_rows_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Rows of discs",
+    "translations": {
+     "es": "Filas de discos"
+    }
+   },
+   {
+    "ui_id": "lens_detect.grid_group",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "group_box",
+    "label_en": "Board",
+    "translations": {
+     "es": "Carta"
+    }
+   },
+   {
+    "ui_id": "lens_detect.kind_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Chart",
+    "translations": {
+     "es": "Tipo"
+    }
+   },
+   {
+    "ui_id": "lens_detect.manifest_btn",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "action_button",
+    "label_en": "Load chart manifest…",
+    "translations": {
+     "es": "Cargar manifiesto de carta…"
+    }
+   },
+   {
+    "ui_id": "lens_detect.msg_done",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Board found in {found} of {total} images; {accepted} accepted.",
+    "translations": {
+     "es": "Carta encontrada en {found} de {total} imágenes; {accepted} aceptadas."
+    }
+   },
+   {
+    "ui_id": "lens_detect.msg_kind",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Unknown chart kind.",
+    "translations": {
+     "es": "Tipo de carta desconocido."
+    }
+   },
+   {
+    "ui_id": "lens_detect.msg_no_images",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Load and include some photographs first.",
+    "translations": {
+     "es": "Cargue e incluya primero algunas fotografías."
+    }
+   },
+   {
+    "ui_id": "lens_detect.msg_not_run",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Detection has not run.",
+    "translations": {
+     "es": "La detección no se ha ejecutado."
+    }
+   },
+   {
+    "ui_id": "lens_detect.msg_summary",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "{accepted} of {total} views accepted · corners in {share:.0f} % of the frame · {tilted} tilted.",
+    "translations": {
+     "es": "{accepted} de {total} vistas aceptadas · puntos en el {share:.0f} % del encuadre · {tilted} inclinadas."
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_bottom",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "bottom",
+    "translations": {
+     "es": "inferior"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_checkerboard",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "Checkerboard",
+    "translations": {
+     "es": "Damero"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_circles",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "Discs, symmetric",
+    "translations": {
+     "es": "Discos, simétrica"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_circles_asymmetric",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "Discs, asymmetric",
+    "translations": {
+     "es": "Discos, asimétrica"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_left",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "left",
+    "translations": {
+     "es": "izquierdo"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_right",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "right",
+    "translations": {
+     "es": "derecho"
+    }
+   },
+   {
+    "ui_id": "lens_detect.opt_top",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "option_label",
+    "label_en": "top",
+    "translations": {
+     "es": "superior"
+    }
+   },
+   {
+    "ui_id": "lens_detect.rows_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Inner corners, rows",
+    "translations": {
+     "es": "Esquinas interiores, filas"
+    }
+   },
+   {
+    "ui_id": "lens_detect.run_btn",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "action_button",
+    "label_en": "Detect corners",
+    "translations": {
+     "es": "Detectar la carta"
+    }
+   },
+   {
+    "ui_id": "lens_detect.squares_columns_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Squares, columns",
+    "translations": {
+     "es": "Casillas, columnas"
+    }
+   },
+   {
+    "ui_id": "lens_detect.squares_rows_label",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "label",
+    "label_en": "Squares, rows",
+    "translations": {
+     "es": "Casillas, filas"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_blurred",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Blurred",
+    "translations": {
+     "es": "Desenfocada"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_clipped",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "White is clipped",
+    "translations": {
+     "es": "Blanco saturado"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_duplicate",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Same view as another",
+    "translations": {
+     "es": "Misma vista que otra"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_few_corners",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Too few corners",
+    "translations": {
+     "es": "Muy pocos puntos"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_not_found",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Not found: whole board visible? right grid?",
+    "translations": {
+     "es": "No hallado: ¿damero entero? ¿rejilla correcta?"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_not_found_charuco",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Not found: right squares and dictionary?",
+    "translations": {
+     "es": "No encontrada: ¿casillas y diccionario correctos?"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_ok",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Accepted",
+    "translations": {
+     "es": "Aceptada"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_other_size",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Different image size",
+    "translations": {
+     "es": "Otro tamaño de imagen"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_too_small",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Squares too small",
+    "translations": {
+     "es": "Casillas demasiado pequeñas"
+    }
+   },
+   {
+    "ui_id": "lens_detect.status_unreadable",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Cannot be read",
+    "translations": {
+     "es": "No se puede leer"
+    }
+   },
+   {
+    "ui_id": "lens_detect.title_manifest",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "window_title",
+    "label_en": "Chart manifest",
+    "translations": {
+     "es": "Manifiesto de carta"
+    }
+   },
+   {
+    "ui_id": "lens_detect.warn_edges",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "No corners near these borders: {edges}.",
+    "translations": {
+     "es": "No hay puntos cerca de estos bordes: {edges}."
+    }
+   },
+   {
+    "ui_id": "lens_detect.warn_few_views",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Few views: take at least {minimum}.",
+    "translations": {
+     "es": "Pocas vistas: haga al menos {minimum}."
+    }
+   },
+   {
+    "ui_id": "lens_detect.warn_little_tilt",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "Few tilted views: photograph the board at an angle.",
+    "translations": {
+     "es": "Pocas vistas inclinadas: fotografíe el damero en ángulo."
+    }
+   },
+   {
+    "ui_id": "lens_detect.warn_low_coverage",
+    "context": "LensDetectionTab",
+    "stage_key": "lens_detect",
+    "kind": "status_message",
+    "label_en": "The corners cover little of the frame.",
+    "translations": {
+     "es": "Las esquinas cubren poca parte del encuadre."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.center_chk",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "checkbox",
+    "label_en": "Keep the optical centre at the middle of the image",
+    "translations": {
+     "es": "Mantener el centro óptico en el centro de la imagen"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_file",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "File",
+    "translations": {
+     "es": "Archivo"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_max",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "Left out, max",
+    "translations": {
+     "es": "Excluida, máx."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_median",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "Left out, median",
+    "translations": {
+     "es": "Excluida, mediana"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_model",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "Model",
+    "translations": {
+     "es": "Modelo"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_rms",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "RMS (px)",
+    "translations": {
+     "es": "RMS (px)"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_valid",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "Invertible",
+    "translations": {
+     "es": "Invertible"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_view_held",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "Left out (px)",
+    "translations": {
+     "es": "Excluida (px)"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.col_view_rms",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "column_header",
+    "label_en": "RMS (px)",
+    "translations": {
+     "es": "RMS (px)"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.corrected_chk",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "checkbox",
+    "label_en": "Show corrected view",
+    "translations": {
+     "es": "Ver imagen corregida"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.fit_btn",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "action_button",
+    "label_en": "Fit geometry",
+    "translations": {
+     "es": "Ajustar geometría"
+    },
+    "mcp_tools": [
+     "calibrate_lens"
+    ]
+   },
+   {
+    "ui_id": "lens_geometry.fit_group",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "group_box",
+    "label_en": "Fit",
+    "translations": {
+     "es": "Ajuste"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.model_label",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "label",
+    "label_en": "Model",
+    "translations": {
+     "es": "Modelo"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_bend",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Bend of the board lines: {before} → {after} px.",
+    "translations": {
+     "es": "Curvatura de las líneas de la carta: {before} → {after} px."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_bias",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Disc centre bias removed: median {median} px, largest {largest} px.",
+    "translations": {
+     "es": "Sesgo del centro de los discos eliminado: mediana {median} px, máximo {largest} px."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_fitted",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Model {model}: RMS {rms} px over {views} views.",
+    "translations": {
+     "es": "Modelo {model}: RMS {rms} px en {views} vistas."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_mixed",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "The views mix capture configurations: include only one in 10.3.",
+    "translations": {
+     "es": "Las vistas mezclan configuraciones de captura: incluya solo una en 10.3."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_no_views",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Run the detection first: at least {minimum} accepted views are needed.",
+    "translations": {
+     "es": "Ejecute antes la detección: hacen falta al menos {minimum} vistas aceptadas."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_not_run",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "The lens has not been fitted.",
+    "translations": {
+     "es": "La lente no se ha ajustado."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_not_saved",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Not saved: {reason}",
+    "translations": {
+     "es": "No se ha guardado: {reason}"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_radius",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Corners reach {share} % of the radius to the frame corner.",
+    "translations": {
+     "es": "Los puntos detectados llegan al {share} % del radio hasta la esquina del encuadre."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_saved",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Lens saved to {name}.",
+    "translations": {
+     "es": "Lente guardada en {name}."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.msg_spread",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Leaving one view out moves fx by {fx} px and the centre by {cx}, {cy} px.",
+    "translations": {
+     "es": "Al excluir una vista, fx varía {fx} px y el centro {cx}, {cy} px."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.opt_auto",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "option_label",
+    "label_en": "Automatic ({model})",
+    "translations": {
+     "es": "Automático ({model})"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.opt_no",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "option_label",
+    "label_en": "No",
+    "translations": {
+     "es": "No"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.opt_yes",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "option_label",
+    "label_en": "Yes",
+    "translations": {
+     "es": "Sí"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.save_btn",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "action_button",
+    "label_en": "Save .lens.json…",
+    "translations": {
+     "es": "Guardar .lens.json…"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.title_save",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "window_title",
+    "label_en": "Save lens calibration",
+    "translations": {
+     "es": "Guardar calibración de lente"
+    }
+   },
+   {
+    "ui_id": "lens_geometry.warn_extrapolates",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Beyond that radius the correction is extrapolated.",
+    "translations": {
+     "es": "Más allá de ese radio la corrección se extrapola."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.warn_folds",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "The distortion folds over inside the frame: this model cannot be saved.",
+    "translations": {
+     "es": "La distorsión se pliega dentro del encuadre: este modelo no se puede guardar."
+    }
+   },
+   {
+    "ui_id": "lens_geometry.warn_forbidden",
+    "context": "LensGeometryTab",
+    "stage_key": "lens_geometry",
+    "kind": "status_message",
+    "label_en": "Fitted on JPEG or TIFF: the file is marked as not applicable to RAW.",
+    "translations": {
+     "es": "Ajustado con JPEG o TIFF: el archivo se marca como no aplicable a RAW."
+    }
+   },
+   {
+    "ui_id": "lens_profile.add_btn",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "action_button",
+    "label_en": "Add to an existing .cal…",
+    "translations": {
+     "es": "Añadir a un .cal existente…"
+    }
+   },
+   {
+    "ui_id": "lens_profile.group",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "label",
+    "label_en": "Lens of the .cal",
+    "translations": {
+     "es": "Lente del .cal"
+    }
+   },
+   {
+    "ui_id": "lens_profile.import_btn",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "action_button",
+    "label_en": "Import from .lens.json or .cal…",
+    "translations": {
+     "es": "Importar de .lens.json o .cal…"
+    }
+   },
+   {
+    "ui_id": "lens_profile.msg_added",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "Lens added to {name}.",
+    "translations": {
+     "es": "Lente añadida a {name}."
+    }
+   },
+   {
+    "ui_id": "lens_profile.msg_current",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "Lens in the next .cal: {lens} · {focal} mm · {width}×{height} px.",
+    "translations": {
+     "es": "Lente del próximo .cal: {lens} · {focal} mm · {width}×{height} px."
+    }
+   },
+   {
+    "ui_id": "lens_profile.msg_none",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "No lens chosen: the .cal will be written without one.",
+    "translations": {
+     "es": "No hay lente elegida: el .cal se escribirá sin ella."
+    }
+   },
+   {
+    "ui_id": "lens_profile.remove_btn",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "action_button",
+    "label_en": "Remove",
+    "translations": {
+     "es": "Quitar"
+    }
+   },
+   {
+    "ui_id": "lens_profile.title_add",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "window_title",
+    "label_en": "Calibration to add the lens to",
+    "translations": {
+     "es": "Calibración a la que añadir la lente"
+    }
+   },
+   {
+    "ui_id": "lens_profile.title_import",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "window_title",
+    "label_en": "Import a lens",
+    "translations": {
+     "es": "Importar una lente"
+    }
+   },
+   {
+    "ui_id": "lens_profile.use_btn",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "action_button",
+    "label_en": "Use the fitted lens",
+    "translations": {
+     "es": "Usar la lente ajustada"
+    },
+    "mcp_tools": [
+     "get_lens_calibration",
+     "set_lens_calibration"
+    ]
+   },
+   {
+    "ui_id": "lens_profile.warn_camera",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "Check: the camera of the lens differs from the camera of the calibration.",
+    "translations": {
+     "es": "Compruebe: la cámara de la lente no es la de la calibración."
+    }
+   },
+   {
+    "ui_id": "lens_profile.warn_forbidden",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "Fitted on JPEG or TIFF: the lens will not be applied to RAW.",
+    "translations": {
+     "es": "Ajustada con JPEG o TIFF: la lente no se aplicará a RAW."
+    }
+   },
+   {
+    "ui_id": "lens_profile.warn_replaced",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "The lens the file had was replaced.",
+    "translations": {
+     "es": "Se ha sustituido la lente que tenía el archivo."
+    }
+   },
+   {
+    "ui_id": "lens_profile.warn_size",
+    "context": "LensProfileTab",
+    "stage_key": "lens_profile",
+    "kind": "status_message",
+    "label_en": "Check: the image size of the lens differs from that of the calibration.",
+    "translations": {
+     "es": "Compruebe: el tamaño de imagen de la lente no es el de la calibración."
+    }
+   },
+   {
+    "ui_id": "lens_report.axis_radius",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Distance from the centre (% of the corner)",
+    "translations": {
+     "es": "Distancia al centro (% de la esquina)"
+    }
+   },
+   {
+    "ui_id": "lens_report.chart_chromatic",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Colour fringing: shift relative to green",
+    "translations": {
+     "es": "Franjas de color: desplazamiento respecto al verde"
+    }
+   },
+   {
+    "ui_id": "lens_report.chart_distortion",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Distortion: radial shift",
+    "translations": {
+     "es": "Distorsión: desplazamiento radial"
+    }
+   },
+   {
+    "ui_id": "lens_report.chromatic_corner",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "At the corner, red lands {red} px and blue {blue} px from green (positive: outwards).",
+    "translations": {
+     "es": "En la esquina, el rojo cae a {red} px y el azul a {blue} px del verde (positivo: hacia fuera)."
+    }
+   },
+   {
+    "ui_id": "lens_report.chromatic_residual",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Measured fringing before → after correcting: red {red_before} → {red_after} px, blue {blue_before} → {blue_after} px.",
+    "translations": {
+     "es": "Franja medida antes → después de corregir: rojo {red_before} → {red_after} px, azul {blue_before} → {blue_after} px."
+    }
+   },
+   {
+    "ui_id": "lens_report.empty",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "The charts appear once the lens is fitted (10.5) or imported.",
+    "translations": {
+     "es": "Los gráficos aparecen cuando la lente está ajustada (10.5) o importada."
+    }
+   },
+   {
+    "ui_id": "lens_report.grid_ideal",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "ideal",
+    "translations": {
+     "es": "ideal"
+    }
+   },
+   {
+    "ui_id": "lens_report.grid_recorded",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "recorded",
+    "translations": {
+     "es": "registrada"
+    }
+   },
+   {
+    "ui_id": "lens_report.grid_title",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "What the lens does to a grid (differences ×{factor})",
+    "translations": {
+     "es": "Lo que hace el objetivo a una cuadrícula (diferencias ×{factor})"
+    }
+   },
+   {
+    "ui_id": "lens_report.mark_extrapolated",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "extrapolated →",
+    "translations": {
+     "es": "extrapolado →"
+    }
+   },
+   {
+    "ui_id": "lens_report.no_chromatic",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Chromatic aberration is not part of this lens: it was not measured (10.6, RAW only) or correcting it did not help.",
+    "translations": {
+     "es": "La aberración cromática no forma parte de esta lente: no se midió (10.6, solo RAW) o corregirla no mejoraba."
+    }
+   },
+   {
+    "ui_id": "lens_report.note_forbidden",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "fitted on JPEG or TIFF",
+    "translations": {
+     "es": "ajustada con JPEG o TIFF"
+    }
+   },
+   {
+    "ui_id": "lens_report.note_held",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "{held} px on photographs left out",
+    "translations": {
+     "es": "{held} px en fotos reservadas"
+    }
+   },
+   {
+    "ui_id": "lens_report.note_lines",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "before → after correcting",
+    "translations": {
+     "es": "antes → después de corregir"
+    }
+   },
+   {
+    "ui_id": "lens_report.note_observed",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "up to {radius} % of the corner radius",
+    "translations": {
+     "es": "hasta el {radius} % del radio de la esquina"
+    }
+   },
+   {
+    "ui_id": "lens_report.series_blue",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Blue − green",
+    "translations": {
+     "es": "Azul − verde"
+    }
+   },
+   {
+    "ui_id": "lens_report.series_distortion",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Distortion",
+    "translations": {
+     "es": "Distorsión"
+    }
+   },
+   {
+    "ui_id": "lens_report.series_red",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Red − green",
+    "translations": {
+     "es": "Rojo − verde"
+    }
+   },
+   {
+    "ui_id": "lens_report.src_chosen",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Summary of the lens of the next .cal.",
+    "translations": {
+     "es": "Resumen de la lente del próximo .cal."
+    }
+   },
+   {
+    "ui_id": "lens_report.src_fitted",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Summary of the fitted lens, not yet chosen for the .cal.",
+    "translations": {
+     "es": "Resumen de la lente ajustada, todavía sin elegir para el .cal."
+    }
+   },
+   {
+    "ui_id": "lens_report.tab_chromatic",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "tab",
+    "label_en": "Chromatic aberration",
+    "translations": {
+     "es": "Aberración cromática"
+    }
+   },
+   {
+    "ui_id": "lens_report.tab_distortion",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "tab",
+    "label_en": "Distortion",
+    "translations": {
+     "es": "Distorsión"
+    }
+   },
+   {
+    "ui_id": "lens_report.tile_corner",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Distortion at the corner",
+    "translations": {
+     "es": "Distorsión en la esquina"
+    }
+   },
+   {
+    "ui_id": "lens_report.tile_data",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Data",
+    "translations": {
+     "es": "Datos"
+    }
+   },
+   {
+    "ui_id": "lens_report.tile_error",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Fit error",
+    "translations": {
+     "es": "Error del ajuste"
+    }
+   },
+   {
+    "ui_id": "lens_report.tile_lines",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Bending of straight lines",
+    "translations": {
+     "es": "Curvatura de las rectas"
+    }
+   },
+   {
+    "ui_id": "lens_report.tile_raw",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "On a RAW",
+    "translations": {
+     "es": "En un RAW"
+    }
+   },
+   {
+    "ui_id": "lens_report.value_no",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Not applied",
+    "translations": {
+     "es": "No se aplica"
+    }
+   },
+   {
+    "ui_id": "lens_report.value_views",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "{views} views",
+    "translations": {
+     "es": "{views} vistas"
+    }
+   },
+   {
+    "ui_id": "lens_report.value_yes",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Applicable",
+    "translations": {
+     "es": "Aplicable"
+    }
+   },
+   {
+    "ui_id": "lens_report.verdict_barrel",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Barrel distortion: straight lines bow outwards. Towards the corners the image is recorded closer to the centre than it should.",
+    "translations": {
+     "es": "Distorsión de barril: las rectas se curvan hacia fuera. Hacia las esquinas la imagen se registra más cerca del centro de lo debido."
+    }
+   },
+   {
+    "ui_id": "lens_report.verdict_none",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Distortion is below half a pixel: straight lines stay straight.",
+    "translations": {
+     "es": "La distorsión es menor de medio píxel: las rectas se mantienen rectas."
+    }
+   },
+   {
+    "ui_id": "lens_report.verdict_pincushion",
+    "context": "LensReport",
+    "stage_key": "lens_report",
+    "kind": "label",
+    "label_en": "Pincushion distortion: straight lines bow inwards. Towards the corners the image is recorded farther from the centre than it should.",
+    "translations": {
+     "es": "Distorsión de cojín: las rectas se curvan hacia dentro. Hacia las esquinas la imagen se registra más lejos del centro de lo debido."
     }
    },
    {
@@ -9629,6 +12835,156 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_about",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "About",
+    "translations": {
+     "es": "Acerca de"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_analyze_uniformity",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Analyze uniformity and veil",
+    "translations": {
+     "es": "Analizar uniformidad y velo"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_apply_adjustment",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Apply adjustment",
+    "translations": {
+     "es": "Aplicar ajuste"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_apply_metadata",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Apply metadata",
+    "translations": {
+     "es": "Aplicar metadatos"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_apply_scan_order",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Apply suggested order",
+    "translations": {
+     "es": "Aplicar orden sugerido"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_audit_sequence",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Audit sequence",
+    "translations": {
+     "es": "Auditar secuencia"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_builtin_reference",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Use built-in reference",
+    "translations": {
+     "es": "Usar referencia integrada"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chart_manifest_load",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load chart manifest...",
+    "translations": {
+     "es": "Cargar manifiesto de la carta..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chart_manifest_save",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save chart manifest...",
+    "translations": {
+     "es": "Guardar manifiesto de la carta..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chart_pdf",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save chart as PDF...",
+    "translations": {
+     "es": "Guardar carta en PDF..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chart_png",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save chart as PNG...",
+    "translations": {
+     "es": "Guardar carta en PNG..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chart_screen",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Show chart full screen",
+    "translations": {
+     "es": "Mostrar carta a pantalla completa"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_choose_output",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Choose output file...",
+    "translations": {
+     "es": "Elegir archivo de salida..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_chromatic",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Measure chromatic aberration",
+    "translations": {
+     "es": "Medir aberración cromática"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_clear_errors",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Remove patch errors",
+    "translations": {
+     "es": "Quitar errores por parche"
+    }
+   },
+   {
     "ui_id": "main_window.menu.action_clear_highlights",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9636,6 +12992,46 @@
     "label_en": "Clear agent highlights",
     "translations": {
      "es": "Limpiar resaltados del agente"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_clear_palette",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Remove palette",
+    "translations": {
+     "es": "Quitar paleta"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_clear_roi",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Clear ROI",
+    "translations": {
+     "es": "Limpiar ROI"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_clear_spectrum",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Remove illuminant spectrum",
+    "translations": {
+     "es": "Quitar espectro del iluminante"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_confirm_strategy",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Confirm strategy",
+    "translations": {
+     "es": "Confirmar estrategia"
     }
    },
    {
@@ -9649,6 +13045,96 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_detect_chart",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Detect ColorChecker",
+    "translations": {
+     "es": "Detectar ColorChecker"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_detect_corners",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Detect corners",
+    "translations": {
+     "es": "Detectar esquinas"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_dual_clear",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Clear pair",
+    "translations": {
+     "es": "Limpiar par"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_dual_compute",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Compute pair",
+    "translations": {
+     "es": "Calcular par"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_dual_load_a",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load illuminant A...",
+    "translations": {
+     "es": "Cargar iluminante A..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_dual_load_b",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load illuminant B...",
+    "translations": {
+     "es": "Cargar iluminante B..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_dual_load_validation",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load validation...",
+    "translations": {
+     "es": "Cargar validación..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_estimate_ev",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Estimate EV offset",
+    "translations": {
+     "es": "Estimar compensación EV"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_evaluate_models",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Evaluate and compare",
+    "translations": {
+     "es": "Evaluar y comparar"
+    }
+   },
+   {
     "ui_id": "main_window.menu.action_exit",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9659,6 +13145,56 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_export_profile",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Colour profile...",
+    "translations": {
+     "es": "Perfil de color..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_export_report",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Analysis report...",
+    "translations": {
+     "es": "Informe de análisis..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_export_verify",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Export and verify",
+    "translations": {
+     "es": "Exportar y verificar"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_fit_geometry",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Fit geometry",
+    "translations": {
+     "es": "Ajustar geometría"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_fit_models",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Fit and evaluate",
+    "translations": {
+     "es": "Ajustar y evaluar"
+    }
+   },
+   {
     "ui_id": "main_window.menu.action_follow_agent",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9666,6 +13202,56 @@
     "label_en": "Follow agent",
     "translations": {
      "es": "Seguir al agente"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_inspect_cgats",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load CGATS in 3D viewer...",
+    "translations": {
+     "es": "Cargar CGATS en el visor 3D..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_inspect_latest",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Use latest exported profile",
+    "translations": {
+     "es": "Usar el último perfil exportado"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_inspect_open",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Open profile...",
+    "translations": {
+     "es": "Abrir perfil..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_inspect_palette",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load palette in 3D viewer...",
+    "translations": {
+     "es": "Cargar paleta en el visor 3D..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_inspect_run",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Inspect profile",
+    "translations": {
+     "es": "Inspeccionar perfil"
     }
    },
    {
@@ -9689,6 +13275,136 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_lens_add_to_cal",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Add lens to an existing .cal...",
+    "translations": {
+     "es": "Añadir lente a un .cal existente..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_clear",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Clear images",
+    "translations": {
+     "es": "Limpiar imágenes"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_files",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Add images...",
+    "translations": {
+     "es": "Añadir imágenes..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_folder",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load image folder...",
+    "translations": {
+     "es": "Cargar carpeta de imágenes..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_import",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Import lens calibration...",
+    "translations": {
+     "es": "Importar calibración de lente..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_remove",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Remove lens calibration",
+    "translations": {
+     "es": "Quitar calibración de lente"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_lens_use_fitted",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Use the fitted lens",
+    "translations": {
+     "es": "Usar la lente ajustada"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_curve",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load JSON curve...",
+    "translations": {
+     "es": "Cargar curva JSON..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_errors",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load patch errors...",
+    "translations": {
+     "es": "Cargar errores por parche..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_palette",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load palette...",
+    "translations": {
+     "es": "Cargar paleta..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_spectrum",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load illuminant spectrum...",
+    "translations": {
+     "es": "Cargar espectro del iluminante..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_trc",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load ICC TRC...",
+    "translations": {
+     "es": "Cargar TRC ICC..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_load_validation",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Load independent validation...",
+    "translations": {
+     "es": "Cargar validación independiente..."
+    }
+   },
+   {
     "ui_id": "main_window.menu.action_mcp_toggle",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9696,6 +13412,156 @@
     "label_en": "Enable local MCP server",
     "translations": {
      "es": "Activar servidor MCP local"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_open_cgats",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "CGATS reference...",
+    "translations": {
+     "es": "Referencia CGATS..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_open_measurements",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Measurements (JSON)...",
+    "translations": {
+     "es": "Mediciones (JSON)..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_open_prepared",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Prepared dataset (.col / .cal)...",
+    "translations": {
+     "es": "Dataset preparado (.col / .cal)..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_open_radiometry",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Radiometric dataset...",
+    "translations": {
+     "es": "Dataset radiométrico..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_open_raw",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "RAW / TIFF image...",
+    "translations": {
+     "es": "Imagen RAW / TIFF..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_place_chart",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Place chart",
+    "translations": {
+     "es": "Colocar carta"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_prepare_dataset",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Prepare dataset",
+    "translations": {
+     "es": "Preparar dataset"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_preselect_models",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Preselect models",
+    "translations": {
+     "es": "Preseleccionar modelos"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_reset_curve",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Reset DCP curve to linear",
+    "translations": {
+     "es": "Restablecer curva DCP a lineal"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_reset_trc",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Reset ICC curve to linear",
+    "translations": {
+     "es": "Restablecer curva ICC a lineal"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_sample",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Sample patches",
+    "translations": {
+     "es": "Muestrear parches"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_save_curve",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save JSON curve...",
+    "translations": {
+     "es": "Guardar curva JSON..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_save_lens",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save lens calibration...",
+    "translations": {
+     "es": "Guardar calibración de la lente..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_save_prepared",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Prepared dataset (.col)...",
+    "translations": {
+     "es": "Dataset preparado (.col)..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_save_radiometry",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Radiometric dataset...",
+    "translations": {
+     "es": "Dataset radiométrico..."
     }
    },
    {
@@ -9709,6 +13575,26 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_save_trc",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save ICC TRC...",
+    "translations": {
+     "es": "Guardar TRC ICC..."
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_shortcuts",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Keyboard shortcuts",
+    "translations": {
+     "es": "Atajos de teclado"
+    }
+   },
+   {
     "ui_id": "main_window.menu.action_show_console",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9719,6 +13605,36 @@
     }
    },
    {
+    "ui_id": "main_window.menu.action_simulate",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Simulate adjustment",
+    "translations": {
+     "es": "Simular ajuste"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.action_stage_guide",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Guide for this stage",
+    "translations": {
+     "es": "Guía de esta etapa"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.export",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Export",
+    "translations": {
+     "es": "Exportar"
+    }
+   },
+   {
     "ui_id": "main_window.menu.file",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9726,6 +13642,26 @@
     "label_en": "File",
     "translations": {
      "es": "Archivo"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.go_to_stage",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Go to stage",
+    "translations": {
+     "es": "Ir a etapa"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.help",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Help",
+    "translations": {
+     "es": "Ayuda"
     }
    },
    {
@@ -9749,6 +13685,66 @@
     }
    },
    {
+    "ui_id": "main_window.menu.open",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Open",
+    "translations": {
+     "es": "Abrir"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.process",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Process",
+    "translations": {
+     "es": "Proceso"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.recent",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Recent",
+    "translations": {
+     "es": "Recientes"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.recent_clear",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Clear list",
+    "translations": {
+     "es": "Vaciar lista"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.recent_empty",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "(none)",
+    "translations": {
+     "es": "(ninguno)"
+    }
+   },
+   {
+    "ui_id": "main_window.menu.save",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "menu_action",
+    "label_en": "Save",
+    "translations": {
+     "es": "Guardar"
+    }
+   },
+   {
     "ui_id": "main_window.menu.view",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -9756,6 +13752,26 @@
     "label_en": "View",
     "translations": {
      "es": "Ver"
+    }
+   },
+   {
+    "ui_id": "main_window.msg_command_unavailable",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "status_message",
+    "label_en": "'{command}' is not available yet: complete the previous steps.",
+    "translations": {
+     "es": "«{command}» aún no está disponible: completa los pasos anteriores."
+    }
+   },
+   {
+    "ui_id": "main_window.msg_guide_missing",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "status_message",
+    "label_en": "The guide was not found: {path}",
+    "translations": {
+     "es": "No se ha encontrado la guía: {path}"
     }
    },
    {
@@ -9776,6 +13792,16 @@
     "label_en": "[MCP] Client configuration copied to clipboard:\n{config_json}",
     "translations": {
      "es": "[MCP] Configuración de cliente copiada al portapapeles:\n{config_json}"
+    }
+   },
+   {
+    "ui_id": "main_window.msg_recent_missing",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "status_message",
+    "label_en": "File no longer exists, removed from the list: {path}",
+    "translations": {
+     "es": "El archivo ya no existe y se ha quitado de la lista: {path}"
     }
    },
    {
@@ -10033,9 +14059,19 @@
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
     "kind": "tab",
-    "label_en": "11. Inspection",
+    "label_en": "12. Inspection",
     "translations": {
-     "es": "11. Inspección"
+     "es": "12. Inspección"
+    }
+   },
+   {
+    "ui_id": "main_window.tab_lens",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "tab",
+    "label_en": "10. Lens",
+    "translations": {
+     "es": "10. Lente"
     }
    },
    {
@@ -10053,9 +14089,9 @@
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
     "kind": "tab",
-    "label_en": "10. Export",
+    "label_en": "11. Export",
     "translations": {
-     "es": "10. Exportar"
+     "es": "11. Exportar"
     }
    },
    {
@@ -10155,7 +14191,7 @@
     "kind": "tooltip",
     "label_en": "11. DCP/ICC audit, 3D Gamut Viewer, Smoothness, and Profile+Image",
     "translations": {
-     "es": "11. Auditoría DCP/ICC, Visor 3D Gamut, Smoothness y Perfil+Imagen"
+     "es": "12. Auditoría DCP/ICC, Visor 3D Gamut, Smoothness y Perfil+Imagen"
     }
    },
    {
@@ -10189,6 +14225,16 @@
     }
    },
    {
+    "ui_id": "main_window.tooltip_lens",
+    "context": "CalibrationMainWindow",
+    "stage_key": "main_window",
+    "kind": "tooltip",
+    "label_en": "10. Lens calibration: chart photographs, distortion and chromatic aberration",
+    "translations": {
+     "es": "10. Calibración de lente: fotografías de carta, distorsión y aberración cromática"
+    }
+   },
+   {
     "ui_id": "main_window.tooltip_models",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -10203,9 +14249,9 @@
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
     "kind": "tooltip",
-    "label_en": "10. Profile export and round-trip verification",
+    "label_en": "11. Profile export and round-trip verification",
     "translations": {
-     "es": "10. Exportación de perfiles y verificación round-trip"
+     "es": "11. Exportación de perfiles y verificación round-trip"
     }
    },
    {
@@ -11089,9 +15135,9 @@
     "context": "ProfilesPanel",
     "stage_key": "profiles",
     "kind": "label",
-    "label_en": "10.1 Profile Export and Round-Trip Verification",
+    "label_en": "11.1 Profile Export and Round-Trip Verification",
     "translations": {
-     "es": "10.1 Exportación de Perfil y Verificación Round-Trip"
+     "es": "11.1 Exportación de Perfil y Verificación Round-Trip"
     }
    },
    {
@@ -11099,9 +15145,9 @@
     "context": "ProfilesPanel",
     "stage_key": "profiles",
     "kind": "label",
-    "label_en": "10.3 Debugging, Outputs, and Diagnostics",
+    "label_en": "11.3 Debugging, Outputs, and Diagnostics",
     "translations": {
-     "es": "10.3 Depuración, Salidas y Diagnóstico"
+     "es": "11.3 Depuración, Salidas y Diagnóstico"
     }
    },
    {
@@ -11312,9 +15358,49 @@
     "context": "ProfilesPanel",
     "stage_key": "profiles",
     "kind": "label",
-    "label_en": "10.2 Scientific Workflow and Active Tone Curve",
+    "label_en": "11.2 Scientific Workflow and Active Tone Curve",
     "translations": {
-     "es": "10.2 Flujo Científico y Curva Tonal Activa"
+     "es": "11.2 Flujo Científico y Curva Tonal Activa"
+    }
+   },
+   {
+    "ui_id": "profiles.lens_forbidden",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "label",
+    "label_en": "It was fitted on JPEG or TIFF and will not be applied to RAW.",
+    "translations": {
+     "es": "Se ajustó con JPEG o TIFF y no se aplicará a RAW."
+    }
+   },
+   {
+    "ui_id": "profiles.lens_included",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "label",
+    "label_en": "Lens: {lens}, written into the .cal.",
+    "translations": {
+     "es": "Lente: {lens}, se escribe en el .cal."
+    }
+   },
+   {
+    "ui_id": "profiles.lens_left_out",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "label",
+    "label_en": "Lens: {lens} is NOT written: only the .cal can hold it.",
+    "translations": {
+     "es": "Lente: {lens} NO se escribe: solo el .cal puede llevarla."
+    }
+   },
+   {
+    "ui_id": "profiles.lens_none",
+    "context": "ProfilesPanel",
+    "stage_key": "profiles",
+    "kind": "label",
+    "label_en": "Lens: none. Choose it in 10.7.",
+    "translations": {
+     "es": "Lente: ninguna. Se elige en 10.7."
     }
    },
    {
@@ -11635,6 +15721,326 @@
     "label_en": "TIFF -> ICC active (DCP/CAL disabled; use ICC, CUBE, or LUT2D)",
     "translations": {
      "es": "TIFF → ICC activo (DCP/CAL deshabilitados; usa ICC, CUBE o LUT2D)"
+    }
+   },
+   {
+    "ui_id": "project.busy",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "The agent is computing: try again when it ends.",
+    "translations": {
+     "es": "El agente está calculando: inténtelo cuando termine."
+    }
+   },
+   {
+    "ui_id": "project.changed",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Input changed since it was saved: {path}",
+    "translations": {
+     "es": "La entrada ha cambiado desde que se guardó: {path}"
+    }
+   },
+   {
+    "ui_id": "project.changed_ask",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "These files changed since the project was saved:\n{paths}\n\nRecalculate with them?",
+    "translations": {
+     "es": "Estos archivos han cambiado desde que se guardó el proyecto:\n{paths}\n\n¿Recalcular con ellos?"
+    }
+   },
+   {
+    "ui_id": "project.changed_title",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Changed files",
+    "translations": {
+     "es": "Archivos cambiados"
+    }
+   },
+   {
+    "ui_id": "project.dialog_open",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Open project",
+    "translations": {
+     "es": "Abrir proyecto"
+    }
+   },
+   {
+    "ui_id": "project.dialog_save",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Save project",
+    "translations": {
+     "es": "Guardar proyecto"
+    }
+   },
+   {
+    "ui_id": "project.differs",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "{model}: mean ΔE00 was {saved} when saved (version {version}) and is {now} now.",
+    "translations": {
+     "es": "{model}: el ΔE00 medio era {saved} al guardar (versión {version}) y ahora es {now}."
+    }
+   },
+   {
+    "ui_id": "project.filter",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Calibration project (*.ccproj)",
+    "translations": {
+     "es": "Proyecto de calibración (*.ccproj)"
+    }
+   },
+   {
+    "ui_id": "project.inputs",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "The project was not opened. {error}",
+    "translations": {
+     "es": "No se ha abierto el proyecto. {error}"
+    }
+   },
+   {
+    "ui_id": "project.locate",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Locate {name}",
+    "translations": {
+     "es": "Localizar {name}"
+    }
+   },
+   {
+    "ui_id": "project.menu_new",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "New project",
+    "translations": {
+     "es": "Nuevo proyecto"
+    }
+   },
+   {
+    "ui_id": "project.menu_open",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Open project...",
+    "translations": {
+     "es": "Abrir proyecto..."
+    }
+   },
+   {
+    "ui_id": "project.menu_review",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Open project for review...",
+    "translations": {
+     "es": "Abrir proyecto para revisar..."
+    }
+   },
+   {
+    "ui_id": "project.menu_save",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Save project",
+    "translations": {
+     "es": "Guardar proyecto"
+    }
+   },
+   {
+    "ui_id": "project.menu_save_as",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Save project as...",
+    "translations": {
+     "es": "Guardar proyecto como..."
+    }
+   },
+   {
+    "ui_id": "project.nothing",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "There is nothing to save: load a capture first.",
+    "translations": {
+     "es": "No hay nada que guardar: cargue antes una captura."
+    }
+   },
+   {
+    "ui_id": "project.reopened",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Project recalculated; it gives the saved results.",
+    "translations": {
+     "es": "Proyecto recalculado; da los resultados guardados."
+    }
+   },
+   {
+    "ui_id": "project.review",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Project opened for review. Saved results, NOT recalculated:",
+    "translations": {
+     "es": "Proyecto abierto para revisar. Resultados guardados, SIN recalcular:"
+    }
+   },
+   {
+    "ui_id": "project.review_model",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "{model}: ΔE00 mean {mean}, max {max}",
+    "translations": {
+     "es": "{model}: ΔE00 medio {mean}, máximo {max}"
+    }
+   },
+   {
+    "ui_id": "project.review_profile",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Exported profile: {path}",
+    "translations": {
+     "es": "Perfil exportado: {path}"
+    }
+   },
+   {
+    "ui_id": "project.review_warning",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Saved warning: {text}",
+    "translations": {
+     "es": "Aviso guardado: {text}"
+    }
+   },
+   {
+    "ui_id": "project.saved",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Project saved: {path}",
+    "translations": {
+     "es": "Proyecto guardado: {path}"
+    }
+   },
+   {
+    "ui_id": "project.step",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Recalculating: {stage}…",
+    "translations": {
+     "es": "Recalculando: {stage}…"
+    }
+   },
+   {
+    "ui_id": "project.stopped",
+    "context": "ProjectOpening",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "The project stopped at '{stage}': {error}",
+    "translations": {
+     "es": "El proyecto se ha detenido en «{stage}»: {error}"
+    }
+   },
+   {
+    "ui_id": "project.unsaved",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "There are unsaved changes. Save the project?",
+    "translations": {
+     "es": "Hay cambios sin guardar. ¿Guardar el proyecto?"
+    }
+   },
+   {
+    "ui_id": "project.unsaved_title",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Unsaved changes",
+    "translations": {
+     "es": "Cambios sin guardar"
+    }
+   },
+   {
+    "ui_id": "project.warn_external",
+    "context": "ProjectCollect",
+    "stage_key": "project",
+    "kind": "status_message",
+    "label_en": "Data read from a file is not saved in the project: reopening will not get past that step.",
+    "translations": {
+     "es": "Los datos leídos de un archivo no se guardan en el proyecto: la reapertura no pasará de ese paso."
+    }
+   },
+   {
+    "ui_id": "project.warn_spectrum",
+    "context": "ProjectCollect",
+    "stage_key": "project",
+    "kind": "status_message",
+    "label_en": "Saved, but reopening stops at 5. Colorimetry: a measured light spectrum is not repeated yet.",
+    "translations": {
+     "es": "Se guarda, pero la reapertura se detendrá en 5. Colorimetría: todavía no repite un espectro de luz medido."
+    }
+   },
+   {
+    "ui_id": "project.warn_two_files",
+    "context": "ProjectCollect",
+    "stage_key": "project",
+    "kind": "status_message",
+    "label_en": "Refinements weighted with different files: only the first file is saved.",
+    "translations": {
+     "es": "Hay refinamientos ponderados con archivos distintos: solo se guarda el primero."
+    }
+   },
+   {
+    "ui_id": "project.warn_validation",
+    "context": "ProjectCollect",
+    "stage_key": "project",
+    "kind": "status_message",
+    "label_en": "The independent validation set has no file of its own and is not saved.",
+    "translations": {
+     "es": "El conjunto de validación independiente no tiene archivo propio y no se guarda."
+    }
+   },
+   {
+    "ui_id": "project.warn_weight_file",
+    "context": "ProjectCollect",
+    "stage_key": "project",
+    "kind": "status_message",
+    "label_en": "The file that weighted a refinement is unknown: reopening will stop at 8. Refinement.",
+    "translations": {
+     "es": "No se conoce el archivo que ponderó un refinamiento: la reapertura se detendrá en 8. Refinamiento."
+    }
+   },
+   {
+    "ui_id": "project.warning_title",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Project",
+    "translations": {
+     "es": "Proyecto"
     }
    },
    {
@@ -12175,6 +16581,16 @@
     "label_en": "Independent test dataset (for 7.1) loaded: '{dataset_id}' ({count} patches).",
     "translations": {
      "es": "Conjunto de prueba independiente (para 7.1) cargado: '{dataset_id}' ({count} parches)."
+    }
+   },
+   {
+    "ui_id": "radio_color.log_lens_loaded",
+    "context": "RadioColorPanel",
+    "stage_key": "radio_color",
+    "kind": "label",
+    "label_en": "Lens '{lens}' taken from the file.",
+    "translations": {
+     "es": "Lente '{lens}' tomada del archivo."
     }
    },
    {
@@ -14084,9 +18500,9 @@
     "context": "RefinementPanel",
     "stage_key": "refinement",
     "kind": "status_message",
-    "label_en": "Applied: model '{name}' registered in the session. To measure it in imageQA, export it in 10. Export and choose it here as base model.",
+    "label_en": "Applied: model '{name}' registered in the session. To measure it in imageQA, export it in 11. Export and choose it here as base model.",
     "translations": {
-     "es": "Aplicado: modelo '{name}' registrado en la sesión. Para medirlo en imageQA, expórtelo en 10. Exportar y elíjalo aquí como modelo base."
+     "es": "Aplicado: modelo '{name}' registrado en la sesión. Para medirlo en imageQA, expórtelo en 11. Exportar y elíjalo aquí como modelo base."
     }
    },
    {
@@ -14344,9 +18760,9 @@
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
     "kind": "label",
-    "label_en": "9.1.2 DCP Tonal Parameters (DNG 1.7.1.0)",
+    "label_en": "9.1.2 DCP / CAL Tonal Parameters (DNG 1.7.1.0)",
     "translations": {
-     "es": "9.1.2 Parámetros Tonales DCP (DNG 1.7.1.0)"
+     "es": "9.1.2 Parámetros Tonales DCP / CAL (DNG 1.7.1.0)"
     }
    },
    {
@@ -14464,9 +18880,9 @@
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
     "kind": "action_button",
-    "label_en": "Estimate BaselineExposureOffset from neutrals",
+    "label_en": "Estimate from neutrals",
     "translations": {
-     "es": "Estimar BaselineExposureOffset desde neutros"
+     "es": "Estimar desde neutros"
     }
    },
    {
@@ -14477,16 +18893,6 @@
     "label_en": "JSON (*.json);;All files (*.*)",
     "translations": {
      "es": "JSON (*.json);;Todos (*.*)"
-    }
-   },
-   {
-    "ui_id": "tone_curve.fit_neutrals_btn",
-    "context": "ToneCurvePanel",
-    "stage_key": "tone_curve",
-    "kind": "action_button",
-    "label_en": "Fit empirical curve from neutrals (active model)",
-    "translations": {
-     "es": "Ajustar curva empírica desde neutros (modelo activo)"
     }
    },
    {
@@ -14620,6 +19026,106 @@
     }
    },
    {
+    "ui_id": "tone_curve.impact_col_diff",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Difference",
+    "translations": {
+     "es": "Diferencia"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_col_with",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "With curve + EV",
+    "translations": {
+     "es": "Con curva + EV"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_col_without",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Linear",
+    "translations": {
+     "es": "Lineal"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_icc",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Available simulation corresponds to the DCP tone curve.",
+    "translations": {
+     "es": "La simulación disponible corresponde a la curva DCP."
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_row_chromatic",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "ΔE00 chromatic (mean)",
+    "translations": {
+     "es": "ΔE00 cromáticos (media)"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_row_max",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "ΔE00 all (max)",
+    "translations": {
+     "es": "ΔE00 todos (máx.)"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_row_mean",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "ΔE00 all (mean)",
+    "translations": {
+     "es": "ΔE00 todos (media)"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_row_neutral",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "ΔE00 neutrals (mean)",
+    "translations": {
+     "es": "ΔE00 neutros (media)"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_row_rmse_l",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "RMSE L*",
+    "translations": {
+     "es": "RMSE L*"
+    }
+   },
+   {
+    "ui_id": "tone_curve.impact_status",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Model {model}, {count} patches.",
+    "translations": {
+     "es": "Modelo {model}, {count} parches."
+    }
+   },
+   {
     "ui_id": "tone_curve.load_icc_btn",
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
@@ -14680,16 +19186,6 @@
     }
    },
    {
-    "ui_id": "tone_curve.log_simulation_done",
-    "context": "ToneCurvePanel",
-    "stage_key": "tone_curve",
-    "kind": "label",
-    "label_en": "Simulation ({model}, {preset}): ΔE00 {de_before:.3f} → {de_after:.3f} | RMSE L* {dl_before:.3f} → {dl_after:.3f}.",
-    "translations": {
-     "es": "Simulación ({model}, {preset}): ΔE00 {de_before:.3f} → {de_after:.3f} | RMSE L* {dl_before:.3f} → {dl_after:.3f}."
-    }
-   },
-   {
     "ui_id": "tone_curve.msg_empirical_fit_report",
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
@@ -14707,6 +19203,66 @@
     "label_en": "BaselineExposureOffset estimate from neutrals ({model}):\n",
     "translations": {
      "es": "Estimación de BaselineExposureOffset desde neutros ({model}):\n"
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_light_compensated",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Light falloff compensated on the samples.",
+    "translations": {
+     "es": "Caída de luz compensada en las muestras."
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_uneven_light",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Uneven light on the chart, not compensated: no empirical curve or EV estimate. Compensate the samples in the uniformity stage.",
+    "translations": {
+     "es": "Luz desigual en la carta sin compensar: no hay curva empírica ni estimación de EV. Compensa las muestras en la etapa de uniformidad."
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_uneven_unconfirmed",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Large light falloff on the chart with an unreliable diagnosis: no empirical curve or EV estimate. Repeat the capture or force the compensation in the uniformity stage.",
+    "translations": {
+     "es": "Caída de luz grande en la carta con diagnóstico poco fiable: no hay curva empírica ni estimación de EV. Repite la captura o fuerza la compensación en la etapa de uniformidad."
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_unverified",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Light and veil not fully verified on this chart.",
+    "translations": {
+     "es": "Luz y velo sin verificar del todo en esta carta."
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_veil",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Likely veil on the chart, not subtracted: no empirical curve or EV estimate. Subtract it in the uniformity stage or repeat the capture.",
+    "translations": {
+     "es": "Velo probable en la carta sin restar: no hay curva empírica ni estimación de EV. Réstalo en la etapa de uniformidad o repite la captura."
+    }
+   },
+   {
+    "ui_id": "tone_curve.neutral_veil_subtracted",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "Veil subtracted from the samples.",
+    "translations": {
+     "es": "Velo restado de las muestras."
     }
    },
    {
@@ -14870,39 +19426,6 @@
     }
    },
    {
-    "ui_id": "tone_curve.sim_btn",
-    "context": "ToneCurvePanel",
-    "stage_key": "tone_curve",
-    "kind": "action_button",
-    "label_en": "Simulate ΔL* / ΔE00",
-    "translations": {
-     "es": "Simular ΔL* / ΔE00"
-    },
-    "mcp_tools": [
-     "configure_stage_08b_tone_curve"
-    ]
-   },
-   {
-    "ui_id": "tone_curve.sim_btn.tooltip_icc",
-    "context": "ToneCurvePanel",
-    "stage_key": "tone_curve",
-    "kind": "tooltip",
-    "label_en": "Available simulation corresponds to the DCP tone curve.",
-    "translations": {
-     "es": "La simulación disponible corresponde a la curva tonal DCP."
-    }
-   },
-   {
-    "ui_id": "tone_curve.sim_label",
-    "context": "ToneCurvePanel",
-    "stage_key": "tone_curve",
-    "kind": "label",
-    "label_en": "Tonal diagnostics and simulation:",
-    "translations": {
-     "es": "Diagnóstico tonal y simulación:"
-    }
-   },
-   {
     "ui_id": "tone_curve.status_icc_auto",
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
@@ -14927,9 +19450,19 @@
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
     "kind": "tab",
-    "label_en": "9.1 DCP",
+    "label_en": "9.1 DCP / CAL",
     "translations": {
-     "es": "9.1 DCP"
+     "es": "9.1 DCP / CAL"
+    }
+   },
+   {
+    "ui_id": "tone_curve.tab_detail",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "tab",
+    "label_en": "Detail",
+    "translations": {
+     "es": "Detalle"
     }
    },
    {
@@ -14941,6 +19474,19 @@
     "translations": {
      "es": "9.2 ICC"
     }
+   },
+   {
+    "ui_id": "tone_curve.tab_impact",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "tab",
+    "label_en": "Curve impact on the chart",
+    "translations": {
+     "es": "Impacto de la curva en la carta"
+    },
+    "mcp_tools": [
+     "configure_stage_08b_tone_curve"
+    ]
    },
    {
     "ui_id": "tone_curve.tab_nodes",
@@ -14957,9 +19503,9 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "action_button",
-    "label_en": "Analyze spatial uniformity",
+    "label_en": "Analyze uniformity and veil",
     "translations": {
-     "es": "Analizar uniformidad espacial"
+     "es": "Analizar uniformidad y velo"
     }
    },
    {
@@ -14970,6 +19516,66 @@
     "label_en": "Confirm strategy",
     "translations": {
      "es": "Confirmar estrategia"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_both",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Will apply: (sample − veil) × falloff gain",
+    "translations": {
+     "es": "Se aplicará: (muestra − velo) × ganancia de caída de luz"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_gain",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Will apply: sample × falloff gain",
+    "translations": {
+     "es": "Se aplicará: muestra × ganancia de caída de luz"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_none",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Will apply: samples unchanged",
+    "translations": {
+     "es": "Se aplicará: las muestras sin cambios"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_pending",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "press 'Confirm strategy' to apply the change",
+    "translations": {
+     "es": "pulse «Confirmar estrategia» para aplicar el cambio"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_veil",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Will apply: sample − veil",
+    "translations": {
+     "es": "Se aplicará: muestra − velo"
+    }
+   },
+   {
+    "ui_id": "uniformity.chain_weights",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "with patch weights",
+    "translations": {
+     "es": "con pesos por parche"
     }
    },
    {
@@ -15033,6 +19639,16 @@
     }
    },
    {
+    "ui_id": "uniformity.err_veil",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Veil analysis failed: {detail}",
+    "translations": {
+     "es": "Falló el análisis de velo: {detail}"
+    }
+   },
+   {
     "ui_id": "uniformity.info_box",
     "context": "UniformityPanel",
     "stage_key": "uniformity",
@@ -15047,9 +19663,9 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "label",
-    "label_en": "Analyzing spatial light falloff (Virtual Flat-Field)...",
+    "label_en": "Analyzing light falloff and veil...",
     "translations": {
-     "es": "Analizando caída espacial de iluminación (Virtual Flat-Field)..."
+     "es": "Analizando caída de luz y velo..."
     }
    },
    {
@@ -15057,9 +19673,9 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "label",
-    "label_en": "Analyzing spatial uniformity (RADM01_VIRTUAL_FLATFIELD)...",
+    "label_en": "Analyzing uniformity and veil (RADM01, RADM02)...",
     "translations": {
-     "es": "Analizando uniformidad espacial (RADM01_VIRTUAL_FLATFIELD)..."
+     "es": "Analizando uniformidad y velo (RADM01, RADM02)..."
     }
    },
    {
@@ -15173,6 +19789,236 @@
     }
    },
    {
+    "ui_id": "uniformity.msg_veil_ci",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "95% interval (green): {low:.1f}% to {high:.1f}%",
+    "translations": {
+     "es": "Intervalo del 95 % (verde): de {low:.1f} % a {high:.1f} %"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_dark_ratio",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Dark neutrals read {median:.1f}× what their reference predicts (maximum {peak:.1f}×)",
+    "translations": {
+     "es": "Los neutros oscuros miden {median:.1f}× lo que predice su referencia (máximo {peak:.1f}×)"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_diagnosis_only",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Diagnosis only: no sample is modified.",
+    "translations": {
+     "es": "Solo diagnóstico: no se modifica ninguna muestra."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_header",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "— Veil and glare (RADM02): {status} —",
+    "translations": {
+     "es": "— Velo y reflejo (RADM02): {status} —"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_inconclusive",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "The dark patches look anomalous, but the cause cannot be attributed reliably.",
+    "translations": {
+     "es": "Los parches oscuros presentan una anomalía, pero no se puede atribuir la causa con fiabilidad."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_likely",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Light is being added on top of the chart. Dark patches read too bright, so the light falloff result and the profile are unreliable.",
+    "translations": {
+     "es": "Se está añadiendo luz sobre la carta. Los parches oscuros salen demasiado claros, así que el resultado de caída de luz y el perfil no son fiables."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_model",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Model: {model} | Leave-one-out gain: {gain:.0f}%",
+    "translations": {
+     "es": "Modelo: {model} | Mejora dejando uno fuera: {gain:.0f} %"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_neutrals",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Neutral patches: {total} ({dark} dark)",
+    "translations": {
+     "es": "Parches neutros: {total} ({dark} oscuros)"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_none",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "No evidence of light added on top of the chart.",
+    "translations": {
+     "es": "No hay indicios de luz añadida sobre la carta."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_possible",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "There may be light added on top of the chart; the evidence is limited.",
+    "translations": {
+     "es": "Puede haber luz añadida sobre la carta; la evidencia es limitada."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_few_neutrals",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Too few neutral patches.",
+    "translations": {
+     "es": "Hay demasiado pocos parches neutros."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_few_tone_levels",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "The neutral patches span too few reflectance levels.",
+    "translations": {
+     "es": "Los parches neutros abarcan muy pocos niveles de reflectancia."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_ill_conditioned",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "These patches do not separate the light gradient from the veil.",
+    "translations": {
+     "es": "Con estos parches no se separan el gradiente de luz y el velo."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_negative_offset",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "The added term is negative: check the black level or the reference.",
+    "translations": {
+     "es": "El término añadido es negativo: revise el nivel de negro o la referencia."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_no_dark_neutral",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "There is no dark neutral patch.",
+    "translations": {
+     "es": "No hay ningún parche neutro oscuro."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_no_repeated_darks",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "No dark neutrals spread over the chart: only a constant veil is estimated.",
+    "translations": {
+     "es": "No hay neutros oscuros repartidos por la carta: solo se estima un velo constante."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_nonlinear",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "The data are not scene-linear.",
+    "translations": {
+     "es": "Los datos no son lineales de escena."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_single_row",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "The neutrals form a single row: added light cannot be told apart from the gradient.",
+    "translations": {
+     "es": "Los neutros están en una sola fila: la luz añadida no se separa del gradiente."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_too_few_to_fit",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Too few neutral patches to fit a model.",
+    "translations": {
+     "es": "Hay demasiado pocos neutros para ajustar un modelo."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_reason_would_go_negative",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Subtracting the estimate would leave some patch at or below zero.",
+    "translations": {
+     "es": "Restar la estimación dejaría algún parche en cero o menos."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_retake",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Retake the picture if you can: tilt the chart slightly and shade what it reflects with a black cloth or flag.",
+    "translations": {
+     "es": "Si puede, repita la toma: incline ligeramente la carta y tape con tela o bandera negra lo que se refleja en ella."
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_rgb",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Added light (R / G / B): {red:.1f}% / {green:.1f}% / {blue:.1f}% of the local white",
+    "translations": {
+     "es": "Luz añadida (R / G / B): {red:.1f} % / {green:.1f} % / {blue:.1f} % del blanco local"
+    }
+   },
+   {
+    "ui_id": "uniformity.msg_veil_will_subtract",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "It will be subtracted from the samples when the dataset is prepared in 5. Colorimetry. It only affects the chart characterization: photographs are never corrected.",
+    "translations": {
+     "es": "Se restará a las muestras al preparar el dataset en 5. Colorimetría. Solo afecta a la caracterización de la carta: las fotografías nunca se corrigen."
+    }
+   },
+   {
     "ui_id": "uniformity.opt_compensate",
     "context": "UniformityPanel",
     "stage_key": "uniformity",
@@ -15200,6 +20046,26 @@
     "label_en": "Diagnostic only",
     "translations": {
      "es": "Solo diagnóstico"
+    }
+   },
+   {
+    "ui_id": "uniformity.opt_veil_forced_then",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "option_label",
+    "label_en": "Subtract veil (forced), then: {falloff}",
+    "translations": {
+     "es": "Restar velo (forzado) y después: {falloff}"
+    }
+   },
+   {
+    "ui_id": "uniformity.opt_veil_then",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "option_label",
+    "label_en": "Subtract veil, then: {falloff}",
+    "translations": {
+     "es": "Restar velo y después: {falloff}"
     }
    },
    {
@@ -15233,6 +20099,26 @@
     }
    },
    {
+    "ui_id": "uniformity.rb_veil_compensate",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Subtract veil from the samples",
+    "translations": {
+     "es": "Restar el velo a las muestras"
+    }
+   },
+   {
+    "ui_id": "uniformity.rb_veil_diagnostic",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Diagnostic only",
+    "translations": {
+     "es": "Solo diagnóstico"
+    }
+   },
+   {
     "ui_id": "uniformity.rb_weights",
     "context": "UniformityPanel",
     "stage_key": "uniformity",
@@ -15240,6 +20126,16 @@
     "label_en": "Weight patches",
     "translations": {
      "es": "Ponderar parches"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_after_veil",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "after subtracting the veil",
+    "translations": {
+     "es": "tras restar el velo"
     }
    },
    {
@@ -15257,9 +20153,9 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "status_message",
-    "label_en": "Spatial uniformity: sampling/reference updated; click 'Analyze spatial uniformity'.",
+    "label_en": "Spatial uniformity: sampling/reference updated; click 'Analyze uniformity and veil'.",
     "translations": {
-     "es": "Uniformidad espacial: muestreo/referencia actualizados; pulsa 'Analizar uniformidad espacial'."
+     "es": "Uniformidad espacial: muestreo o referencia actualizados; pulse «Analizar uniformidad y velo»."
     }
    },
    {
@@ -15303,13 +20199,73 @@
     }
    },
    {
+    "ui_id": "uniformity.status_veil_badge",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Veil and glare: {status} · {pct:.1f}% of the local white",
+    "translations": {
+     "es": "Velo y reflejo: {status} · {pct:.1f} % del blanco local"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_veil_falloff_unreliable",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "light falloff unreliable",
+    "translations": {
+     "es": "caída de luz no fiable"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_veil_limited",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "limited test with this chart",
+    "translations": {
+     "es": "prueba limitada con esta carta"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_veil_pending",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Veil and glare: pending.",
+    "translations": {
+     "es": "Velo y reflejo: pendiente."
+    }
+   },
+   {
+    "ui_id": "uniformity.status_veil_to_subtract",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "to be subtracted",
+    "translations": {
+     "es": "se restará"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_veil_unavailable",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Veil and glare: {status} — this chart or data cannot estimate it.",
+    "translations": {
+     "es": "Velo y reflejo: {status} — con esta carta o estos datos no se puede estimar."
+    }
+   },
+   {
     "ui_id": "uniformity.step1_box",
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "label",
-    "label_en": "4.1 Spatial Uniformity Analysis (RADM01)",
+    "label_en": "4.1 Uniformity and Veil Analysis (RADM01, RADM02)",
     "translations": {
-     "es": "4.1 Análisis de Uniformidad Espacial (RADM01)"
+     "es": "4.1 Análisis de uniformidad y velo (RADM01, RADM02)"
     }
    },
    {
@@ -15317,9 +20273,49 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "label",
-    "label_en": "4.2 Illumination Falloff Strategy",
+    "label_en": "4.2 Correction Strategies",
     "translations": {
-     "es": "4.2 Estrategia de Caída de Iluminación"
+     "es": "4.2 Estrategias de corrección"
+    }
+   },
+   {
+    "ui_id": "uniformity.tab_falloff",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "tab",
+    "label_en": "Light falloff",
+    "translations": {
+     "es": "Caída de luz"
+    }
+   },
+   {
+    "ui_id": "uniformity.tab_veil",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "tab",
+    "label_en": "Veil and glare",
+    "translations": {
+     "es": "Velo y reflejo"
+    }
+   },
+   {
+    "ui_id": "uniformity.veil_force_chk",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "checkbox",
+    "label_en": "Force compensation",
+    "translations": {
+     "es": "Forzar compensación"
+    }
+   },
+   {
+    "ui_id": "uniformity.veil_force_tooltip",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Subtracts the veil although the analysis does not recommend it.\nEnabled only with 'Subtract veil from the samples' selected and an estimate\nabove zero that is not recommended. It stays disabled when the estimate is\nreliable (nothing to force) or there is no veil to subtract.",
+    "translations": {
+     "es": "Resta el velo aunque el análisis no lo recomiende.\nSolo se habilita con «Restar el velo a las muestras» marcado y una estimación\nmayor que cero que no esté recomendada. Permanece deshabilitado si la estimación\nes fiable (no hay nada que forzar) o si no hay velo que restar."
     }
    },
    {
@@ -15337,9 +20333,9 @@
     "context": "UniformityPanel",
     "stage_key": "uniformity",
     "kind": "label",
-    "label_en": "4.4 Virtual Flat-Field Map",
+    "label_en": "4.4 Maps",
     "translations": {
-     "es": "4.4 Mapa Virtual Flat-Field"
+     "es": "4.4 Mapas"
     }
    },
    {
@@ -15533,6 +20529,136 @@
     }
    },
    {
+    "ui_id": "widget.plots.veil_channel_blue",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Blue channel",
+    "translations": {
+     "es": "Canal azul"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_channel_green",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Green channel",
+    "translations": {
+     "es": "Canal verde"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_channel_red",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Red channel",
+    "translations": {
+     "es": "Canal rojo"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_kpi",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Status: {status} | Added light: {pct:.1f}% (green) | Model: {model}",
+    "translations": {
+     "es": "Estado: {status} | Luz añadida: {pct:.1f} % (verde) | Modelo: {model}"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_legend_corrected",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Veil subtracted (estimate)",
+    "translations": {
+     "es": "Restando el velo (estimación)"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_legend_ideal",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "No added light",
+    "translations": {
+     "es": "Sin luz añadida"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_legend_measured",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Measured",
+    "translations": {
+     "es": "Medido"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_map_title",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Added light (% of the local white)",
+    "translations": {
+     "es": "Luz añadida (% del blanco local)"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_no_estimate",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "No veil estimate to plot.",
+    "translations": {
+     "es": "No hay estimación de velo que dibujar."
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_pending",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Pending: click 'Analyze uniformity and veil' in 4.1.",
+    "translations": {
+     "es": "Pendiente: pulse «Analizar uniformidad y velo» en 4.1."
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_response_title",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Response of the neutral patches",
+    "translations": {
+     "es": "Respuesta de los parches neutros"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_response_x",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Reference reflectance (Y, white = 1)",
+    "translations": {
+     "es": "Reflectancia de referencia (Y, blanco = 1)"
+    }
+   },
+   {
+    "ui_id": "widget.plots.veil_response_y",
+    "context": "PlotsWidgets",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Camera signal / local white",
+    "translations": {
+     "es": "Señal de cámara / blanco local"
+    }
+   },
+   {
     "ui_id": "widget.plots.vff_auto_range_chk",
     "context": "PlotsWidgets",
     "stage_key": "widget",
@@ -15617,9 +20743,9 @@
     "context": "PlotsWidgets",
     "stage_key": "widget",
     "kind": "label",
-    "label_en": "Pending: click 'Analyze spatial uniformity' in 4.1 after completing 3. Sampling.",
+    "label_en": "Pending: click 'Analyze uniformity and veil' in 4.1 after completing 3. Sampling.",
     "translations": {
-     "es": "Pendiente: pulsa 'Analizar uniformidad espacial' en 4.1 tras completar 3. Muestreo."
+     "es": "Pendiente: pulse «Analizar uniformidad y velo» en 4.1 tras completar 3. Muestreo."
     }
    },
    {
@@ -15923,13 +21049,23 @@
     }
    },
    {
+    "ui_id": "widget.tone_curve.legend_patches",
+    "context": "ToneCurveEditorWidget",
+    "stage_key": "widget",
+    "kind": "label",
+    "label_en": "Chart patch: x = luminance predicted by the model (with EV), y = reference luminance. Above the dashed line it renders too dark; below, too light.",
+    "translations": {
+     "es": "Parche de la carta: x = luminancia que predice el modelo (con EV), y = luminancia de referencia. Sobre la línea discontinua sale oscuro; debajo, claro."
+    }
+   },
+   {
     "ui_id": "widget.tone_curve.status_diag",
     "context": "ToneCurveEditorWidget",
     "stage_key": "widget",
     "kind": "status_message",
-    "label_en": "Nodes: {n_points} | {monotonic} | Max linear dev.: {max_dev:.4f} | Drag endpoints: adjust gamma | Left-click: add/move node | Right-click: remove node.",
+    "label_en": "Nodes: {n_points} | {monotonic} | Max linear dev.: {max_dev:.4f} | Drag: move node | Left-click: add/move node | Right-click: remove node.",
     "translations": {
-     "es": "Nodos: {n_points} | {monotonic} | Desv. lineal máx.: {max_dev:.4f} | Arrastra extremos: ajusta gamma | Clic izq.: añadir/mover nodo | Clic der.: quitar nodo."
+     "es": "Nodos: {n_points} | {monotonic} | Desv. lineal máx.: {max_dev:.4f} | Arrastrar: mover nodo | Clic izq.: añadir/mover nodo | Clic der.: quitar nodo."
     }
    },
    {
@@ -15940,6 +21076,16 @@
     "label_en": "Monotonic OK",
     "translations": {
      "es": "Monotonía OK"
+    }
+   },
+   {
+    "ui_id": "widget.tone_curve.status_no_curve",
+    "context": "ToneCurveEditorWidget",
+    "stage_key": "widget",
+    "kind": "status_message",
+    "label_en": "No ProfileToneCurve tag: the raw converter applies its own curve.",
+    "translations": {
+     "es": "Sin etiqueta ProfileToneCurve: el revelador aplica su propia curva."
     }
    },
    {

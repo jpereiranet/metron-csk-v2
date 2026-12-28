@@ -29,3 +29,13 @@ al cargar el RAW por datos (saturación, tamaño efectivo, jacobiano, DoLP) que 
 - En `RAW_TO_DCP` no se comprueba el jacobiano. Se toma el flujo ICC como el que construye una LUT 3D; la
   aplicación no emite ni calcula `jacobian_min_det`, así que en `TIFF_TO_ICC` la exportación queda bloqueada.
 - La aplicación calcula el tamaño de Kish con pesos uniformes (número de parches).
+
+## Enmienda 2026-12-28
+
+Se retira `RUL-000006`: queda fuera del catálogo y del fichero de ámbitos. Su predicado usaba
+`jacobian_min_det`, que la aplicación no produce, y la alternativa dependía de un estado válido o inválido
+que las herramientas de inspección ya no devuelven. Ninguna regla comprueba el plegamiento antes de
+exportar. Sustituye lo que dicen sobre `RUL-000006` la tabla y los límites.
+
+También se retiran `RUL-000013..017` y `DIA-000009`, y no se añaden reglas ni diagnósticos para la
+inspección de perfiles: el agente interpreta las cifras de la aplicación con las fichas de análisis.

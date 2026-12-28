@@ -1,0 +1,56 @@
+id: DIA-900040
+version: "1.0.0"
+label: The lens was fitted from rendered images
+entity:
+  slug: lens_fitted_from_rendered_images
+  summary: >-
+    A .cal is about to be written with a lens calibration fitted from JPEG or TIFF photographs, which
+    is marked as not applicable to a raw image.
+  visibility: licensed
+  exposure: decision_only
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - The chosen lens calibration forbids its application
+  causes:
+    - lens_photographs_were_not_raw
+  discriminating_checks:
+    - Check the format of the photographs the lens was fitted from
+  remedies:
+    - Calibrate the lens from raw photographs of the chart
+deliberation:
+  before: [export_stage_09_profile]
+  when:
+    op: and
+    args:
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_cal_written
+        value: true
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_not_for_raw
+        value: true
+      # A lens of another configuration is asked about first.
+      - op: eq
+        var: finding.request.export_stage_09_profile.lens_mismatch
+        value: false
+  decider: user
+  question: >-
+    The lens was fitted from JPEG or TIFF photographs, so the .cal would carry it marked as not
+    applicable to a raw image. Should it be calibrated again from raw photographs first?
+  rationale: >-
+    A camera may already have corrected the distortion of the images it renders, so a lens fitted
+    from them does not describe the raw image. Lateral chromatic aberration is only measured from raw
+    photographs.
+  show:
+    - var: finding.request.export_stage_09_profile.lens_model
+      label: Chosen lens
+  recommended: recalibrate
+  delegable: false
+  options:
+    - id: recalibrate
+      label: Stop so the lens can be calibrated from raw photographs or removed
+      actor: user
+    - id: keep
+      label: Export the .cal with the lens marked as not applicable
+      actor: agent

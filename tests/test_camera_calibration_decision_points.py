@@ -647,3 +647,65 @@ def test_what_each_approximated_profile_answer_does(
 ) -> None:
     out = run("DIA-900032", EXPORT, approximated(), resolutions={"DIA-900032": option})
     assert (out["verdict"], out["arguments"]) == (verdict, arguments)
+
+
+# --- the lens of the .cal -------------------------------------------------------------------------------
+
+LENS_POINTS = [p for p in POINTS if p.entity_id in {f"DIA-9000{n}" for n in (39, 40, 41, 42)}]
+
+
+def lens(**changes: Any) -> dict[str, Any]:
+    base = {
+        "lens_selected": True,
+        "lens_cal_written": True,
+        "lens_cal_can_be_added": False,
+        "lens_views": 18,
+        "lens_mismatch": False,
+        "lens_not_for_raw": False,
+    }
+    return request(EXPORT, **{**base, **changes})
+
+
+DCP_ONLY = {"lens_cal_written": False, "lens_cal_can_be_added": True}
+
+
+@pytest.mark.parametrize(
+    ("facts", "asked"),
+    [
+        (lens(), []),
+        (lens(lens_mismatch=True), ["DIA-900039"]),
+        (lens(lens_not_for_raw=True), ["DIA-900040"]),
+        (lens(lens_views=9), ["DIA-900041"]),
+        (lens(lens_views=10), []),
+        # A lens file that does not say how many photographs it used.
+        (lens(lens_views=0), []),
+        (lens(lens_mismatch=True, lens_not_for_raw=True, lens_views=4), ["DIA-900039"]),
+        (lens(lens_not_for_raw=True, lens_views=4), ["DIA-900040"]),
+        (lens(**DCP_ONLY), ["DIA-900042"]),
+        (lens(**DCP_ONLY, lens_mismatch=True), []),
+        (lens(**DCP_ONLY, lens_not_for_raw=True), []),
+        (lens(**DCP_ONLY, lens_selected=False, lens_views=0), []),
+        (export(), []),
+    ],
+)
+def test_which_lens_question_is_asked(facts: dict[str, Any], asked: list[str]) -> None:
+    out = deliberate(LENS_POINTS, action=EXPORT, facts=facts, vocab=VOCAB)
+    assert [d["decision_id"] for d in out.get("decisions") or []] == asked, out
+
+
+@pytest.mark.parametrize(
+    ("point", "facts", "option", "verdict", "arguments"),
+    [
+        ("DIA-900039", lens(lens_mismatch=True), "change", "stop", {}),
+        ("DIA-900039", lens(lens_mismatch=True), "keep", "proceed", {}),
+        ("DIA-900040", lens(lens_not_for_raw=True), "recalibrate", "stop", {}),
+        ("DIA-900041", lens(lens_views=6), "retake", "stop", {}),
+        ("DIA-900042", lens(**DCP_ONLY), "add_cal", "proceed", {"include_calibration_json": True}),
+        ("DIA-900042", lens(**DCP_ONLY), "dcp_only", "proceed", {}),
+    ],
+)
+def test_what_each_lens_answer_does(
+    point: str, facts: dict[str, Any], option: str, verdict: str, arguments: dict[str, Any]
+) -> None:
+    out = run(point, EXPORT, facts, resolutions={point: option})
+    assert (out["verdict"], out["arguments"]) == (verdict, arguments), out
