@@ -1,0 +1,54 @@
+id: DIA-900047
+version: 1.0.0
+label: Step and plateau in the neutral patches
+entity:
+  slug: neutral_step_and_plateau
+  summary: Neutral patches of nearly the same tone came out very different.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Empirical tone curve with a flat stretch and a steep one
+  causes:
+  - uneven_light_veil_or_dirt
+  discriminating_checks:
+  - Review uniformity, veil and the chart surface
+  remedies:
+  - Keep an identity curve and repeat the capture
+deliberation:
+  before:
+  - configure_stage_08b_tone_curve
+  when:
+    op: and
+    args:
+    - op: eq
+      var: finding.request.configure_stage_08b_tone_curve.neutral_step_plateau
+      value: true
+    - op: eq
+      var: finding.request.configure_stage_08b_tone_curve.neutral_correction_requested
+      value: true
+  decider: user
+  question: The neutral patches disagree badly. Should a tone curve still be fitted to them?
+  rationale: A curve fitted to these neutrals follows the defect of the capture, not the response of the
+    camera (CLM-000106).
+  show:
+  - var: finding.request.configure_stage_08b_tone_curve.neutral_slope_min
+    label: Lowest slope of the curve
+  - var: finding.request.configure_stage_08b_tone_curve.neutral_slope_max
+    label: Highest slope of the curve
+  recommended: identity
+  delegable: false
+  options:
+  - id: identity
+    label: Do not fit the empirical curve
+    actor: agent
+    arguments:
+      fit_empirical_from_neutrals: false
+  - id: fit
+    label: Fit it anyway
+    actor: agent

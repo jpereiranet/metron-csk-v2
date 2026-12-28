@@ -1,54 +1,63 @@
 id: DIA-000003
-version: "1.3.0"
+version: 1.4.0
 label: Spatial irradiance gradient coupling
 deliberation:
-  before: [prepare_stage_05_06_dataset]
+  before:
+  - prepare_stage_05_06_dataset
   when:
     op: and
     args:
-      - op: eq
-        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
-        value: LIKELY_NONUNIFORMITY
-      - op: eq
-        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.correction_recommended
-        value: true
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.nonuniformity_status
+      value: LIKELY_NONUNIFORMITY
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.nonuniformity_correction_recommended
+      value: true
+    - op: not
+      arg:
+        op: or
+        args:
+        - op: eq
+          var: finding.request.prepare_stage_05_06_dataset.veil_status
+          value: LIKELY_VEIL
+        - op: eq
+          var: finding.request.prepare_stage_05_06_dataset.veil_status
+          value: POSSIBLE_VEIL
   decider: user
-  question: >-
-    The capture shows a spatial illumination gradient across the chart. If it is not handled,
+  question: The capture shows a spatial illumination gradient across the chart. If it is not handled,
     the colour model learns the shading as if it were colour. How should the calibration continue?
-  rationale: >-
-    A flat-field correction before fitting removes the gradient from the training data. It is
-    estimated from the chart itself, and a single capture cannot separate illumination from
-    lens vignetting, so a new capture under uniform light is preferable when it is feasible.
-    Weighting the patches leaves the measurements as they are and only tells the fit to trust
-    the worst lit patches less: it has an effect on weighted_ccm and on no other model.
+  rationale: 'A flat-field correction before fitting removes the gradient from the training data. It is
+    estimated from the chart itself, and a single capture cannot separate illumination from lens vignetting,
+    so a new capture under uniform light is preferable when it is feasible. Weighting the patches leaves
+    the measurements as they are and only tells the fit to trust the worst lit patches less: it has an
+    effect on weighted_ccm and on no other model.'
   show:
-    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.metrics.spatial_falloff_pct
-      label: Brightness falloff across the chart (%)
-    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.severity
-      label: Severity
-    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.pattern
-      label: Pattern of the gradient
-    - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.confidence
-      label: Confidence of the diagnosis
+  - var: finding.request.prepare_stage_05_06_dataset.nonuniformity_falloff_pct
+    label: Brightness falloff across the chart (%)
+  - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.severity
+    label: Severity
+  - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.pattern
+    label: Pattern of the gradient
+  - var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.confidence
+    label: Confidence of the diagnosis
   recommended: compensate
-  delegable: true
+  delegable: false
   options:
-    - id: compensate
-      label: Apply the flat-field correction to the patch samples and continue
-      actor: agent
-      arguments:
-        virtual_flatfield_action: compensate_patch_samples
-    - id: weights
-      label: Leave the measurements as they are and weight the patches (only weighted_ccm uses the weights)
-      actor: agent
-      arguments:
-        virtual_flatfield_action: inject_spatial_weights
-    - id: keep
-      label: Continue without correcting
-      actor: agent
-      arguments:
-        virtual_flatfield_action: diagnostic_only
-    - id: retake
-      label: Stop and photograph the chart again under uniform illumination
-      actor: user
+  - id: compensate
+    label: Apply the flat-field correction to the patch samples and continue
+    actor: agent
+    arguments:
+      virtual_flatfield_action: compensate_patch_samples
+  - id: weights
+    label: Leave the measurements as they are and weight the patches (only weighted_ccm uses the weights)
+    actor: agent
+    arguments:
+      virtual_flatfield_action: inject_spatial_weights
+  - id: keep
+    label: Continue without correcting
+    actor: agent
+    arguments:
+      virtual_flatfield_action: diagnostic_only
+  - id: retake
+    label: Stop and photograph the chart again under uniform illumination
+    actor: user

@@ -231,8 +231,14 @@ VFF = "finding.run_stage_05_uniformity.uniformity.virtual_flatfield."
 GRADIENT_POINTS = [p for p in POINTS if p.entity_id in {"DIA-000003", "DIA-900021", "DIA-900022"}]
 
 
-def gradient(status: str, recommended: bool, linear: bool = True) -> dict[str, Any]:
+def gradient(status: str, recommended: bool, linear: bool = True, veil: str = "NO_EVIDENCE") -> dict[str, Any]:
     return {
+        **request(
+            PREPARE,
+            nonuniformity_status=status,
+            nonuniformity_correction_recommended=recommended,
+            veil_status=veil,
+        ),
         VFF + "diagnosis.status": status,
         VFF + "diagnosis.correction_recommended": recommended,
         VFF + "scene_linear": linear,
@@ -250,6 +256,9 @@ def gradient(status: str, recommended: bool, linear: bool = True) -> dict[str, A
         (gradient("INCONCLUSIVE", False, linear=False), []),
         (gradient("NO_EVIDENCE", False), []),
         (gradient("INSUFFICIENT_DATA", False), []),
+        (gradient("LIKELY_NONUNIFORMITY", True, veil="INSUFFICIENT_DATA"), ["DIA-000003"]),
+        (gradient("LIKELY_NONUNIFORMITY", True, veil="LIKELY_VEIL"), []),
+        (gradient("LIKELY_NONUNIFORMITY", True, veil="POSSIBLE_VEIL"), []),
     ],
 )
 def test_which_gradient_question_is_asked(facts: dict[str, Any], asked: list[str]) -> None:
@@ -298,6 +307,23 @@ def test_an_agent_never_decides_alone_on_a_gradient_the_application_distrusts(
     point: str, facts: dict[str, Any]
 ) -> None:
     assert run(point, PREPARE, facts, autonomous=True)["verdict"] == "ask"
+
+
+@pytest.mark.parametrize(
+    ("point", "action", "facts", "arguments"),
+    [
+        ("DIA-900043", PREPARE, request(PREPARE, black_offset_pct=-1.5), {}),
+        ("DIA-900044", PREPARE, request(PREPARE, veil_status="LIKELY_VEIL", veil_can_be_subtracted=True), {}),
+        ("DIA-900045", PREPARE, request(PREPARE, veil_status="LIKELY_VEIL", veil_can_be_subtracted=False), {}),
+        ("DIA-900046", PREPARE, request(PREPARE, white_spread_pct=15.5), {}),
+        ("DIA-900047", "configure_stage_08b_tone_curve", request("configure_stage_08b_tone_curve", neutral_step_plateau=True, neutral_correction_requested=True), {}),
+    ],
+)
+def test_capture_defect_questions_are_left_to_the_user(
+    point: str, action: str, facts: dict[str, Any], arguments: dict[str, Any]
+) -> None:
+    assert run(point, action, facts, autonomous=True)["verdict"] == "ask"
+    assert run(point, action, {})["verdict"] == "proceed"
 
 
 # --- how the values of a TIFF are encoded -------------------------------------------------------------

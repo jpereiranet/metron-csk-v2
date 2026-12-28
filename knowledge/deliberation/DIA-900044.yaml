@@ -1,0 +1,60 @@
+id: DIA-900044
+version: 1.0.0
+label: Veil on the chart that can be subtracted
+entity:
+  slug: veil_on_chart_compensable
+  summary: Light added on top of the chart, by a veil or a reflection, lifts the dark patches.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Dark patches too light
+  causes:
+  - veiling_glare_or_reflection_on_the_chart
+  discriminating_checks:
+  - Compare the dark neutrals with their reference values
+  remedies:
+  - Photograph the chart again without reflections
+  - Subtract the veil from the chart samples
+deliberation:
+  before:
+  - prepare_stage_05_06_dataset
+  when:
+    op: and
+    args:
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.veil_status
+      value: LIKELY_VEIL
+    - op: eq
+      var: finding.request.prepare_stage_05_06_dataset.veil_can_be_subtracted
+      value: true
+  decider: user
+  question: Added light was found on the chart. It can be subtracted from the samples. How should the
+    calibration continue?
+  rationale: Added light makes the dark patches too light and the colour model learns it as colour. It
+    can also be reported as a light gradient, and forcing the gradient compensation then does not remove
+    it (CLM-000102 to CLM-000104). Subtracting corrects the chart samples only, never photographs.
+  show:
+  - var: finding.request.prepare_stage_05_06_dataset.veil_pct
+    label: Added light (% of local white)
+  recommended: retake
+  delegable: false
+  options:
+  - id: retake
+    label: Stop and photograph the chart again
+    actor: user
+  - id: subtract
+    label: Subtract the veil from the chart samples
+    actor: agent
+    arguments:
+      veil_action: compensate_patch_samples
+  - id: keep
+    label: Continue without subtracting
+    actor: agent
+    arguments:
+      veil_action: diagnostic_only
