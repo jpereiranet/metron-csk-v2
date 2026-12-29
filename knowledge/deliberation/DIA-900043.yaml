@@ -1,0 +1,52 @@
+id: DIA-900043
+version: 1.0.0
+label: Black level does not match the optical black
+entity:
+  slug: black_level_mismatch_with_optical_black
+  summary: The black level in use differs from the one measured on the masked pixels of the sensor.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Lifted or crushed shadows
+  - High colour error on dark patches
+  causes:
+  - declared_black_level_is_wrong
+  discriminating_checks:
+  - Compare the masked sensor margins with the black level in use
+  remedies:
+  - Correct the black level and measure the chart again
+deliberation:
+  before:
+  - prepare_stage_05_06_dataset
+  when:
+    op: or
+    args:
+    - op: gt
+      var: finding.request.prepare_stage_05_06_dataset.black_offset_pct
+      value: 1.0
+    - op: lt
+      var: finding.request.prepare_stage_05_06_dataset.black_offset_pct
+      value: -1.0
+  decider: user
+  question: The black level in use does not match the masked pixels of the sensor. How should the calibration
+    continue?
+  rationale: Every patch is measured against the black level, so an error there cannot be undone by the
+    colour model (CLM-000101).
+  show:
+  - var: finding.request.prepare_stage_05_06_dataset.black_offset_pct
+    label: Optical black minus black level in use (% of range)
+  recommended: stop
+  delegable: false
+  options:
+  - id: stop
+    label: Stop to correct the black level and measure again
+    actor: user
+  - id: keep
+    label: Continue with the current black level
+    actor: agent

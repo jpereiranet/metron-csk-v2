@@ -20,6 +20,9 @@ KNOWLEDGE = ROOT / "knowledge"
 STATUS = "finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status"
 
 
+REQUEST = "finding.request.prepare_stage_05_06_dataset."
+
+
 def _bundle() -> dict[str, Any]:
     path = KNOWLEDGE / "releases" / "m9_multiapp_bundle.json"
     bundle: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
@@ -106,6 +109,9 @@ def test_published_to_postgres_and_served_by_the_engine(pg_conn: psycopg.Connect
             STATUS: "LIKELY_NONUNIFORMITY",
             vff + "diagnosis.correction_recommended": True,
             vff + "scene_linear": True,
+            REQUEST + "nonuniformity_status": "LIKELY_NONUNIFORMITY",
+            REQUEST + "nonuniformity_correction_recommended": True,
+            REQUEST + "veil_status": "NO_EVIDENCE",
         }
         asked = engine.deliberate(sid, action, observations=observed)
         assert asked["verdict"] == "ask"
@@ -116,7 +122,7 @@ def test_published_to_postgres_and_served_by_the_engine(pg_conn: psycopg.Connect
         assert answered["arguments"] == {"virtual_flatfield_action": "compensate_patch_samples"}
 
         delegated = engine.deliberate(sid, action, autonomous=True)
-        assert delegated["applied"][0]["decided_by"] == "delegation"
+        assert delegated["verdict"] == "ask"
 
         stopped = engine.deliberate(sid, action, resolutions={"DIA-000003": "retake"})
         assert stopped["verdict"] == "stop"

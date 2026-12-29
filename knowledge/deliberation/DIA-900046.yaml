@@ -1,0 +1,45 @@
+id: DIA-900046
+version: 1.0.0
+label: White patches of the chart disagree
+entity:
+  slug: white_patches_disagree
+  summary: Copies of the same white patch of the chart measure very differently.
+  visibility: licensed
+  exposure: decision_only
+  app_ids:
+  - camera_calibration
+  product_modules:
+  - pro_calibration
+  domains:
+  - color_calibration
+  symptoms:
+  - Whites of one chart differ from each other
+  causes:
+  - uneven_light_dirt_or_reflection
+  discriminating_checks:
+  - Inspect the light and the chart surface
+  remedies:
+  - Clean the chart, even out the light and photograph it again
+deliberation:
+  before:
+  - prepare_stage_05_06_dataset
+  when:
+    op: gt
+    var: finding.request.prepare_stage_05_06_dataset.white_spread_pct
+    value: 8.0
+  decider: user
+  question: The white patches of the chart differ too much from each other. Should the capture be repeated?
+  rationale: The light, dirt or a reflection differ across the chart in a way the spatial diagnosis may
+    not report (CLM-000105).
+  show:
+  - var: finding.request.prepare_stage_05_06_dataset.white_spread_pct
+    label: Spread of the white patches (%)
+  recommended: retake
+  delegable: false
+  options:
+  - id: retake
+    label: Stop, check light and chart surface and photograph again
+    actor: user
+  - id: keep
+    label: Continue with this capture
+    actor: agent

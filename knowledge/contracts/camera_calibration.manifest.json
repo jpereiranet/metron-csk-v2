@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "app_id": "camera_calibration",
  "app_version": "0.1.0",
- "capability_digest": "sha256:d4a1c5ba604e022cf438a95d162235794386006fc58ca26601ea3c96f8d37af1",
+ "capability_digest": "sha256:ebf3e6fd3458a14ca1763e1c0f55ad8db0a4c13a9a7dd1a94deba36a240d601c",
  "tools": [
   {
    "tool_name": "auto_calibrate_and_generate_profile",
@@ -49,12 +49,6 @@
       "description": "Permitir CAT documentada si el iluminante CGATS difiere del de captura.",
       "title": "Allow Chromatic Adaptation",
       "type": "boolean"
-     },
-     "preset": {
-      "default": "GENERAL_PHOTOGRAPHY_ACR",
-      "description": "Perfil heurístico de caso de uso ('GENERAL_PHOTOGRAPHY_ACR', 'CULTURAL_HERITAGE_STRICT', 'STUDIO_CONTROLLED_LUT', 'LOW_LIGHT_NOISY').",
-      "title": "Preset",
-      "type": "string"
      },
      "candidate_models": {
       "anyOf": [
@@ -110,7 +104,7 @@
        }
       ],
       "default": null,
-      "description": "Criterio objetivo para elegir ganador (None = automático según preset).",
+      "description": "Criterio objetivo para elegir ganador (None = BALANCED).",
       "title": "Selection Criterion"
      },
      "format": {
@@ -154,7 +148,7 @@
        }
       ],
       "default": null,
-      "description": "Política de curva tonal (None = automático según preset).",
+      "description": "Política de curva tonal (None = LINEAR_IDENTITY).",
       "title": "Tone Curve Preset"
      },
      "estimate_ev_from_neutrals": {
@@ -1771,7 +1765,7 @@
        }
       ],
       "default": null,
-      "description": "Lista de modelos registrados a ajustar y comparar (p. ej. ['linear_ccm', 'white_preserving_ccm', 'weighted_ccm', 'regularized_ccm', 'rpcc2', 'pcc2']).",
+      "description": "Lista de modelos registrados a ajustar y comparar (None = 'lut_2d', 'perceptual_ccm' y 'linear_ccm').",
       "title": "Model Names"
      },
      "degree": {
@@ -1783,7 +1777,7 @@
       "type": "integer"
      },
      "regularization": {
-      "default": 0.001,
+      "default": 0.0001,
       "description": "Coeficiente de regularización λ / α para modelos regularizados, RPCC o LUT.",
       "maximum": 100.0,
       "minimum": 0.0,
@@ -3595,12 +3589,6 @@
    "input_schema": {
     "type": "object",
     "properties": {
-     "preset": {
-      "default": "GENERAL_PHOTOGRAPHY_ACR",
-      "description": "Perfil de uso ('GENERAL_PHOTOGRAPHY_ACR', 'CULTURAL_HERITAGE_STRICT', 'STUDIO_CONTROLLED_LUT', 'LOW_LIGHT_NOISY').",
-      "title": "Preset",
-      "type": "string"
-     },
      "target_format": {
       "anyOf": [
        {
@@ -3697,7 +3685,7 @@
     "preflight"
    ],
    "ui_element_ids": [
-    "models.advisor_btn"
+    "models.fit_btn"
    ]
   },
   {
@@ -9015,16 +9003,6 @@
     }
    },
    {
-    "ui_id": "highlighter.models.advisor_btn",
-    "context": "AgentUiHighlighter",
-    "stage_key": "highlighter",
-    "kind": "action_button",
-    "label_en": "Recommend plan (Advisor)",
-    "translations": {
-     "es": "Recomendar plan (Asesor)"
-    }
-   },
-   {
     "ui_id": "highlighter.models.criterion_combo",
     "context": "AgentUiHighlighter",
     "stage_key": "highlighter",
@@ -13485,16 +13463,6 @@
     }
    },
    {
-    "ui_id": "main_window.menu.action_preselect_models",
-    "context": "CalibrationMainWindow",
-    "stage_key": "main_window",
-    "kind": "menu_action",
-    "label_en": "Preselect models",
-    "translations": {
-     "es": "Preseleccionar modelos"
-    }
-   },
-   {
     "ui_id": "main_window.menu.action_reset_curve",
     "context": "CalibrationMainWindow",
     "stage_key": "main_window",
@@ -14325,29 +14293,6 @@
     }
    },
    {
-    "ui_id": "models.advisor_btn",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "action_button",
-    "label_en": "Heuristic preselection (Advisor)",
-    "translations": {
-     "es": "Preselección heurística (Asesor)"
-    },
-    "mcp_tools": [
-     "recommend_calibration_plan"
-    ]
-   },
-   {
-    "ui_id": "models.advisor_btn_short",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "label",
-    "label_en": "Preselect",
-    "translations": {
-     "es": "Preseleccionar"
-    }
-   },
-   {
     "ui_id": "models.col_cv_mean",
     "context": "ModelsPanel",
     "stage_key": "models",
@@ -14562,9 +14507,9 @@
     "context": "ModelsPanel",
     "stage_key": "models",
     "kind": "status_message",
-    "label_en": "No models selected. Choose at least one in 6.1 or click Preselect.",
+    "label_en": "No models selected. Choose at least one in 6.1.",
     "translations": {
-     "es": "Ningún modelo seleccionado. Elige al menos uno en 6.1 o pulsa Preseleccionar."
+     "es": "Ningún modelo seleccionado. Elige al menos uno en 6.1."
     }
    },
    {
@@ -14607,7 +14552,8 @@
      "es": "Ajustar modelos seleccionados"
     },
     "mcp_tools": [
-     "fit_and_compare_stage_07_models"
+     "fit_and_compare_stage_07_models",
+     "recommend_calibration_plan"
     ]
    },
    {
@@ -14828,26 +14774,6 @@
     "label_en": "Random seed:",
     "translations": {
      "es": "Semilla aleatoria:"
-    }
-   },
-   {
-    "ui_id": "models.status_advisor_missing_prepared",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "status_message",
-    "label_en": "RGB → XYZ data still needs to be prepared in 5. Colorimetry before fitting and evaluating.",
-    "translations": {
-     "es": "Falta preparar los datos RGB → XYZ en 5. Colorimetría antes de ajustar y evaluar."
-    }
-   },
-   {
-    "ui_id": "models.status_advisor_preselected",
-    "context": "ModelsPanel",
-    "stage_key": "models",
-    "kind": "status_message",
-    "label_en": "Preselected {count} model(s). {rationale}",
-    "translations": {
-     "es": "Preseleccionados {count} modelo(s). {rationale}"
     }
    },
    {
@@ -15871,6 +15797,26 @@
     "label_en": "Save project as...",
     "translations": {
      "es": "Guardar proyecto como..."
+    }
+   },
+   {
+    "ui_id": "project.nearby_ask",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "A calibration project was found in the image folder. Open it and restore its settings?\n\nThe project will reopen its saved input files.",
+    "translations": {
+     "es": "Se ha encontrado un proyecto de calibración en la carpeta de la imagen. ¿Desea abrirlo y recuperar sus ajustes?\n\nEl proyecto volverá a abrir sus archivos de entrada guardados."
+    }
+   },
+   {
+    "ui_id": "project.nearby_title",
+    "context": "ProjectActions",
+    "stage_key": "project",
+    "kind": "label",
+    "label_en": "Calibration project found",
+    "translations": {
+     "es": "Proyecto de calibración encontrado"
     }
    },
    {
@@ -19186,6 +19132,16 @@
     }
    },
    {
+    "ui_id": "tone_curve.log_step_plateau",
+    "context": "ToneCurvePanel",
+    "stage_key": "tone_curve",
+    "kind": "label",
+    "label_en": "WARNING: neutrals of the same level disagree badly (step and plateau). Check light, veil and dirt before using this curve.",
+    "translations": {
+     "es": "AVISO: los neutros de un mismo nivel discrepan mucho (escalón y meseta). Revisa luz, velo y suciedad antes de usar esta curva."
+    }
+   },
+   {
     "ui_id": "tone_curve.msg_empirical_fit_report",
     "context": "ToneCurvePanel",
     "stage_key": "tone_curve",
@@ -19516,6 +19472,16 @@
     "label_en": "Confirm strategy",
     "translations": {
      "es": "Confirmar estrategia"
+    }
+   },
+   {
+    "ui_id": "uniformity.capture_illum_lbl",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "label",
+    "label_en": "Capture illuminant: {name} (set in 5.1)",
+    "translations": {
+     "es": "Iluminante de captura: {name} (se fija en 5.1)"
     }
    },
    {
@@ -20146,6 +20112,16 @@
     "label_en": "Spatial uniformity: {status} — {detail}",
     "translations": {
      "es": "Uniformidad espacial: {status} — {detail}"
+    }
+   },
+   {
+    "ui_id": "uniformity.status_illuminant_changed",
+    "context": "UniformityPanel",
+    "stage_key": "uniformity",
+    "kind": "status_message",
+    "label_en": "Spatial uniformity: the capture illuminant changed; click 'Analyze uniformity and veil'.",
+    "translations": {
+     "es": "Uniformidad espacial: ha cambiado el iluminante de captura; pulse 'Analizar uniformidad y velo'."
     }
    },
    {
