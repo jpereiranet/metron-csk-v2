@@ -77,8 +77,19 @@ class _Accumulator:
         self.origin: str | None = None
         self.outcome: str | None = None
 
+    def _saves_again(self, episodes: list[Episode]) -> bool:
+        """True when all that followed a reached goal is reaching it again (a second export)."""
+        if not episodes or not self.steps:
+            return False
+        last = episodes[-1]
+        return (
+            (last.session_id, last.goal_id, last.outcome) == (self.session_id, self.goal, "success")
+            and self.outcome == "success"
+            and all(s.event.goal_outcome == "success" for s in self.steps)
+        )
+
     def flush_into(self, episodes: list[Episode]) -> None:
-        if self.steps or self.failed:
+        if (self.steps or self.failed) and not self._saves_again(episodes):
             final = self.outcome or ("failure" if self.failed and not self.steps else "unknown")
             episodes.append(
                 Episode(
@@ -155,6 +166,9 @@ def segment_episodes(
     ``operation_map`` (from the manifest) wins over the legacy table of ``pipeline``.
     Events that name no goal inherit the one in progress. Consecutive repetitions of the same tool are one
     step (a retry is not a second step). A tool that is not in ``known_tools`` is not a step.
+
+    Reaching a goal again right after reaching it, with nothing else in between, is not a new episode: it
+    would count as a whole run of the process made of its last step only.
     """
     known = set(known_tools) if known_tools is not None else None
     by_session: dict[str, list[TraceStepEvent]] = defaultdict(list)
@@ -214,7 +228,9 @@ def infer_tool_contracts(
 ) -> dict[str, ToolContract]:
     """Preconditions and effects per tool, from before/after state shared across sessions.
 
-    An effect is a variable that the tool changes to the *same* value in every execution. A precondition is a
+    An effect is a variable that holds the *same* value after every execution and that the tool changed to it
+    in more than half of its sessions: running a tool again finds the value already there, which does not
+    deny the effect. A precondition is a
     process-produced variable (one that some tool sets) holding the *same* value before every execution. A
     tool seen in fewer than ``min_sessions`` sessions gets no contract: one session proves nothing shared.
 
@@ -239,8 +255,15 @@ def infer_tool_contracts(
         sessions = {s.event.session_id for s in sts}
         if len(sessions) < min_sessions:
             continue
-        first, *rest = (effect_of(s) for s in sts)
-        effects[tool] = {k: v for k, v in first.items() if all(r.get(k, object()) == v for r in rest)}
+        changes = [(s.event.session_id, effect_of(s)) for s in sts]
+        found: dict[str, Any] = {}
+        for var in sorted({k for _, change in changes for k in change}):
+            value = next(change[var] for _, change in changes if var in change)
+            changed_in = {session for session, change in changes if var in change}
+            held = all(s.event.state_after.get(var, object()) == value for s in sts)
+            if held and len(changed_in) * 2 > len(sessions):
+                found[var] = value
+        effects[tool] = found
 
     # Only a value that some tool *sets* can be what enables another: ``x == False`` before the first tool of
     # the process is the starting state, not a requirement.

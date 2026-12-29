@@ -1,6 +1,8 @@
 # Analysis cards of the profile inspection (camera_calibration, tab 12)
 
-Status: **draft, not reviewed, not published**. One card per analysis under `camera_calibration/`. They describe
+Status: **reviewed by jose and published to `staging` on 2026-12-28** (release `2026.12.28-dev.2`). The released
+copies are in `knowledge/documents/`; this folder is where they are edited. One card per analysis under
+`camera_calibration/`. They describe
 what each figure means so that the agent makes the diagnosis; they give no pass or fail state.
 
 ## How the text reaches the agent
@@ -8,7 +10,7 @@ what each figure means so that the agent makes the diagnosis; they give no pass 
 No rule is needed: an agent asks for it. `csk_lookup` returns passages (at most 5, 900 characters each) and
 `csk_get("DOC-...")` returns a whole card. `tests/test_analysis_cards.py` checks both in memory.
 
-It does **not** arrive on production yet: no card has been reviewed.
+It does **not** arrive on production yet: the cards have been published to `staging` only.
 
 ## Review (by the person who has read the cards)
 
@@ -27,8 +29,8 @@ The first copies the cards to `knowledge/documents/` and records reviewer, date 
 of the pattern. A card edited later is released only after it is reviewed again, as a new version. Publishing
 the release is a further, separate step.
 
-The application is expected to return `DOC-analysis_cards-<file name>` beside each figure (its own change, in
-camera_calibration).
+The application returns `DOC-analysis_cards-<file name>` beside each figure
+(`inspection/analysis_cards.py` in camera_calibration).
 
 ## Sources
 

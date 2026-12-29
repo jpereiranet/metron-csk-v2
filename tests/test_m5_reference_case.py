@@ -42,6 +42,18 @@ def test_m5_methods_simulate_from_initial_state() -> None:
     assert sim2.final_facts["measurements_sampled"] is True
 
 
+def test_the_chart_can_be_confirmed_by_hand_when_detection_finds_nothing() -> None:
+    """Regression: confirmation required ``target_detected``, which manual corner marking never sets."""
+    bundle, _manifest, vocab = build_reference_bundle()
+    method = next(e for e in bundle["entities"] if e["entity_id"] == "MTH-000001")
+    detect = next(s for s in method["body"]["steps"] if s["step_id"] == "s02_detect")
+    detect["effects"] = [{"var": "target_detected", "set": False}]
+
+    sim = simulate_method_entity(method, {}, vocab)
+    assert sim.blocked_at is None
+    assert sim.final_facts["target_geometry_confirmed"] is True
+
+
 def test_m5_compliance_rules_fail_closed_and_evaluate() -> None:
     bundle, _manifest, _vocab = build_reference_bundle()
     rules_by_id = {e["entity_id"]: e for e in bundle["entities"] if e["kind"] == "rule"}

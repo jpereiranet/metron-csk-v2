@@ -100,6 +100,37 @@ def test_a_declared_outcome_closes_the_episode_and_the_next_one_starts_fresh() -
     assert [e.outcome for e in eps] == ["abandoned", "success"]
 
 
+def test_saving_again_after_the_goal_is_reached_is_not_a_new_episode() -> None:
+    """Regression: every re-export was a one-step episode, so every step of the mined method was optional."""
+    (e,) = episodes_of(
+        [
+            ev(1, "S", "load_stage_01_image"),
+            ev(2, "S", "generate_calibration_manifest", goal_outcome="success"),
+            ev(3, "S", "generate_calibration_manifest", goal_outcome="success"),
+            ev(4, "S", "export_stage_09_profile", goal_outcome="success"),
+        ]
+    )
+    assert e.tools == ("load_stage_01_image", "generate_calibration_manifest")
+
+
+def test_new_work_after_the_goal_is_reached_is_still_an_episode() -> None:
+    eps = episodes_of(
+        [
+            ev(1, "S", "export_stage_09_profile", goal_outcome="success"),
+            ev(2, "S", "fit_and_compare_stage_07_models"),
+            ev(3, "S", "export_stage_09_profile", goal_outcome="success"),
+            ev(4, "S", "export_stage_09_profile", goal_outcome="failure"),
+            ev(5, "T", "export_stage_09_profile", goal_outcome="success"),
+        ]
+    )
+    assert [(e.session_id, len(e.steps), e.outcome) for e in eps] == [
+        ("S", 1, "success"),
+        ("S", 2, "success"),
+        ("S", 1, "failure"),
+        ("T", 1, "success"),
+    ]
+
+
 def test_unknown_tools_are_not_steps_when_a_manifest_is_given() -> None:
     events = ingest_trace_events([ev(1, "S", "load_stage_01_image")])
     assert segment_episodes(events, known_tools=["detect_stage_02_target"]) == []
@@ -167,6 +198,46 @@ def test_varying_the_order_removes_a_coincidental_precondition() -> None:
     eps = _stateful(3) + _stateful(3, order=("a", "c", "b"))
     contracts = infer_tool_contracts(eps, VOCAB, min_sessions=3)
     assert "measurements_sampled" not in contracts["detect_stage_02_target"].preconditions
+
+
+def _sampling_runs(*runs: tuple[str, bool, bool]) -> list[Episode]:
+    """One execution per ``(session, measurements_sampled before, after)``."""
+    return episodes_of(
+        [
+            ev(
+                i,
+                session,
+                C if i % 2 else D,  # alternate so consecutive repetitions are not collapsed
+                state_before={"measurements_sampled": before},
+                state_after={"measurements_sampled": after},
+            )
+            for i, (session, before, after) in enumerate(runs, 1)
+        ]
+    )
+
+
+def test_running_a_tool_again_does_not_erase_its_effect() -> None:
+    """Regression: a second load found the fact already true, and the intersection of diffs dropped it."""
+    events = [
+        ev(
+            i,
+            session,
+            tool,
+            state_before={"reference_loaded": before},
+            state_after={"reference_loaded": True},
+        )
+        for i, (session, tool, before) in enumerate(
+            [("S0", C, False), ("S0", D, True), ("S0", C, True), ("S1", C, False), ("S2", C, False)], 1
+        )
+    ]
+    contracts = infer_tool_contracts(episodes_of(events), VOCAB, min_sessions=3)
+    assert contracts[C].effects == {"reference_loaded": True}
+
+
+def test_a_change_seen_in_a_minority_of_sessions_is_not_an_effect() -> None:
+    eps = _sampling_runs(("S0", False, True), ("S1", True, True), ("S2", True, True))
+    contracts = infer_tool_contracts(eps, VOCAB, min_sessions=2)
+    assert contracts[C].effects == {}
 
 
 # --- MP5: process ------------------------------------------------------------------------------
