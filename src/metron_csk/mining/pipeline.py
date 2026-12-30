@@ -69,7 +69,7 @@ _APP_OPERATION_TO_TOOL: dict[str, str | None] = {
     "camera_calibration.validation.compare": "run_stage_08_validation",
     "camera_calibration.tone_curve.configure": "configure_stage_08b_tone_curve",
     "camera_calibration.profile.export": "export_stage_09_profile",
-    "camera_calibration.cal_manifest.export": "generate_calibration_manifest",
+    "camera_calibration.cal_manifest.export": "export_stage_09_profile",
     "camera_calibration.validation.model": "run_stage_08_validation",
     "camera_calibration.metadata.override": None,
     "camera_calibration.advisor.plan": None,

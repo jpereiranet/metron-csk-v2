@@ -12,12 +12,14 @@ import pytest
 from benchmarks.mining_corpus import FORK_THRESHOLD, FORK_VAR, GENERATE_DEFAULTS, generate
 from benchmarks.mining_suite import mine_reference_candidate, run_mining_suite
 from metron_csk.capabilities.vocab_loader import load_vocabulary_yaml
+from metron_csk.logic import validate_predicate_against_vocabulary
 from metron_csk.mining import (
     DecisionPointSpec,
     Episode,
     K5ConfidenceTracker,
     MethodStats,
     assess_evidence,
+    build_candidate,
     compare_plan_to_execution,
     contrast_with_decision_points,
     deliberation_stats,
@@ -645,3 +647,137 @@ def test_alternative_ways_of_reaching_the_goal_are_one_mandatory_step() -> None:
     steps = candidate.entity["body"]["steps"]
     assert [s["capability_any_of"] for s in steps] == [["CAP-000001"], ["CAP-000002", "CAP-000003"]]
     assert not any(s.get("optional") for s in steps)
+
+
+# --- regressions: traces of 2026-12-30 ----------------------------------------------------------
+
+
+def _fit_then_validate(*model_sets: list[str]) -> list[Episode]:
+    """One session per set of models: the fit fills the list and the count, validation follows."""
+    fit, validate = "fit_and_compare_stage_07_models", "run_stage_08_validation"
+    eps: list[Episode] = []
+    for i, models in enumerate(model_sets):
+        empty: dict[str, Any] = {"fitted_models": [], "fitted_model_count": 0}
+        fitted: dict[str, Any] = {"fitted_models": models, "fitted_model_count": len(models)}
+        eps.extend(
+            episodes_of(
+                [
+                    ev(1, f"L{i}", fit, state_before=empty, state_after=fitted),
+                    ev(
+                        2,
+                        f"L{i}",
+                        validate,
+                        state_before=fitted,
+                        state_after={**fitted, "validated_models": models},
+                    ),
+                ]
+            )
+        )
+    return eps
+
+
+def test_a_list_or_count_precondition_asks_for_something_not_for_the_observed_value() -> None:
+    """Regression: the guard compared a list with ``eq``, which no predicate accepts."""
+    same = ["linear_ccm", "lut_2d", "perceptual_ccm"]
+    contracts = infer_tool_contracts(_fit_then_validate(same, same, same), VOCAB, min_sessions=3)
+    guard = contracts["run_stage_08_validation"].guard
+    assert guard == {
+        "op": "and",
+        "args": [
+            {"op": "ge", "var": "fitted_model_count", "value": 1},
+            {"op": "exists", "var": "fitted_models"},
+        ],
+    }
+    assert validate_predicate_against_vocabulary(guard, VOCAB) == []
+
+
+def test_a_fact_inherited_by_a_run_that_skips_its_producer_is_not_a_precondition() -> None:
+    """Regression: the application kept ``uniformity_checked`` from the previous capture."""
+    sample, check, prepare = (
+        "run_stage_04_sampling",
+        "run_stage_05_uniformity",
+        "prepare_stage_05_06_dataset",
+    )
+    eps: list[Episode] = []
+    for i, checks in enumerate((True, True, True, False)):
+        state = {"measurements_sampled": False, "uniformity_checked": not checks}
+        events: list[dict[str, Any]] = []
+        plan = [(sample, {"measurements_sampled": True})]
+        if checks:
+            plan.append((check, {"uniformity_checked": True}))
+        plan.append((prepare, {"prepared_dataset_available": True}))
+        for seq, (tool, effect) in enumerate(plan, 1):
+            after = {**state, **effect}
+            events.append(ev(seq, f"U{i}", tool, state_before=state, state_after=after))
+            state = after
+        eps.extend(episodes_of(events))
+    contracts = infer_tool_contracts(eps, VOCAB, min_sessions=3)
+    assert contracts[prepare].preconditions == {"measurements_sampled": True}
+
+
+def test_only_a_value_that_never_varied_is_proposed_as_default() -> None:
+    """Regression: the most frequent chart layout was proposed for every chart, and nulls as values."""
+    events: list[dict[str, Any]] = []
+    for i, layout in enumerate(["classic"] * 6 + ["sg"] * 2):
+        events.append(
+            ev(
+                1,
+                f"D{i}",
+                "detect_stage_02_target",
+                goal_id="GOL-000001",
+                goal_outcome="success",
+                arguments={"layout_id": layout, "observer": None, "estimator": "median"},
+            )
+        )
+    candidate = build_candidate(
+        episodes_of(events),
+        cap_by_tool={"detect_stage_02_target": "CAP-000006"},
+        vocab=VOCAB,
+        goal_id="GOL-000001",
+        method_id="MTH-999999",
+        slug="defaults",
+        label_en="Defaults",
+        applicability={"op": "eq", "var": "workflow_mode", "value": "RAW_TO_DCP"},
+    )
+    (step,) = candidate.entity["body"]["steps"]
+    assert step["default_args"] == {"estimator": "median"}
+
+
+def test_a_default_is_only_an_argument_the_tool_accepts() -> None:
+    """Regression: parameters of the application's screen were proposed as arguments of the tool."""
+    events = [
+        ev(
+            1,
+            f"E{i}",
+            "generate_calibration_manifest",
+            goal_id="GOL-000001",
+            goal_outcome="success",
+            arguments={"mode": "full", "lut_size": 17},
+        )
+        for i in range(8)
+    ]
+    candidate = build_candidate(
+        episodes_of(events),
+        cap_by_tool={"generate_calibration_manifest": "CAP-000010"},
+        vocab=VOCAB,
+        goal_id="GOL-000001",
+        method_id="MTH-999999",
+        slug="accepted",
+        label_en="Accepted",
+        applicability={"op": "eq", "var": "workflow_mode", "value": "RAW_TO_DCP"},
+        accepted_args={"generate_calibration_manifest": frozenset({"mode"})},
+    )
+    (step,) = candidate.entity["body"]["steps"]
+    assert step["default_args"] == {"mode": "full"}
+
+
+def test_the_legacy_table_agrees_with_the_operations_the_manifest_declares() -> None:
+    """Regression: the screen's ``.cal`` save was mapped to the tool that cannot choose the model."""
+    manifest = json.loads(
+        (ROOT / "knowledge" / "contracts" / "camera_calibration.manifest.json").read_text(encoding="utf-8")
+    )
+    declared = {op: t["tool_name"] for t in manifest["tools"] for op in t.get("operation_ids", [])}
+    assert declared["camera_calibration.cal_manifest.export"] == "export_stage_09_profile"
+    assert {
+        op: tool for op, tool in _APP_OPERATION_TO_TOOL.items() if op in declared and declared[op] != tool
+    } == {}

@@ -1,17 +1,17 @@
 id: DIA-900022
-version: "1.0.0"
-label: Doubtful illumination gradient
+version: "1.1.0"
+label: Inconclusive illumination gradient
 entity:
   slug: doubtful_illumination_gradient
   summary: >-
-    The spatial diagnosis finds a possible gradient or an inconclusive one, and does not recommend compensating it.
+    The spatial diagnosis is inconclusive and does not recommend compensating.
   visibility: licensed
   exposure: decision_only
   app_ids: [camera_calibration]
   product_modules: [pro_calibration]
   domains: [color_calibration]
   symptoms:
-    - Possible or inconclusive illumination gradient
+    - Inconclusive illumination gradient
   causes:
     - weak_or_conflicting_spatial_evidence
   discriminating_checks:
@@ -23,14 +23,9 @@ deliberation:
   when:
     op: and
     args:
-      - op: or
-        args:
-          - op: eq
-            var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
-            value: POSSIBLE_NONUNIFORMITY
-          - op: eq
-            var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
-            value: INCONCLUSIVE
+      - op: eq
+        var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.status
+        value: INCONCLUSIVE
       - op: eq
         var: finding.run_stage_05_uniformity.uniformity.virtual_flatfield.diagnosis.correction_recommended
         value: false

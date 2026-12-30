@@ -71,7 +71,7 @@ def test_the_session_is_one_episode_with_the_tools_in_order(completed):
     episodes = segment_episodes(ingest_trace_events(SESSION))
     assert len(episodes) == 1
     assert episodes[0].tools[0] == "load_stage_01_image"
-    assert episodes[0].tools[-1] == "generate_calibration_manifest"
+    assert episodes[0].tools[-1] == "export_stage_09_profile"
 
 
 def test_the_session_declares_no_goal_outcome():

@@ -22,6 +22,11 @@ from metron_csk.mining.pipeline import (
 
 OUTCOMES = ("success", "failure", "abandoned", "unknown")
 
+# What a precondition asks of a list or of a count: that there is something. The models or the number of them
+# that the recorded sessions happened to have are a choice of those sessions, not a requirement.
+_NOT_EMPTY = "<not empty>"
+_AT_LEAST_ONE = "<at least one>"
+
 
 @dataclass(frozen=True, slots=True)
 class Step:
@@ -213,10 +218,46 @@ class ToolContract:
     @property
     def guard(self) -> dict[str, Any] | None:
         """Preconditions as a predicate AST (``None`` when there is nothing to require)."""
-        eqs = [{"op": "eq", "var": v, "value": val} for v, val in sorted(self.preconditions.items())]
+        eqs = [_requirement(v, val) for v, val in sorted(self.preconditions.items())]
         if not eqs:
             return None
         return eqs[0] if len(eqs) == 1 else {"op": "and", "args": eqs}
+
+
+def _requirement(var: str, value: Any) -> dict[str, Any]:
+    if value == _NOT_EMPTY:
+        return {"op": "exists", "var": var}
+    if value == _AT_LEAST_ONE:
+        return {"op": "ge", "var": var, "value": 1}
+    return {"op": "eq", "var": var, "value": value}
+
+
+def _asked_of(var: str, value: Any) -> Any:
+    """The value a precondition compares: lists and counts are reduced to "there is something"."""
+    if isinstance(value, list):
+        return _NOT_EMPTY if value else value
+    if var.endswith("_count") and isinstance(value, int) and value >= 1:
+        return _AT_LEAST_ONE
+    return value
+
+
+def _inherited(
+    episodes: Sequence[Episode], effects: Mapping[str, Mapping[str, Any]], tool: str, required: set[str]
+) -> set[str]:
+    """Required variables that some run of ``tool`` shows to be unnecessary.
+
+    In that run the episode had already produced other requirements of the tool, so the process was under
+    way, but not this one: the value the tool found was left over from earlier work (an application that
+    does not clear it on a new input). An episode that produced none of them says nothing either way.
+    """
+    out: set[str] = set()
+    for ep in episodes:
+        produced: set[str] = set()
+        for st in ep.steps:
+            if st.tool == tool and produced & required:
+                out |= required - produced
+            produced |= set(effects.get(st.tool, {}))
+    return out
 
 
 def infer_tool_contracts(
@@ -233,6 +274,10 @@ def infer_tool_contracts(
     deny the effect. A precondition is a
     process-produced variable (one that some tool sets) holding the *same* value before every execution. A
     tool seen in fewer than ``min_sessions`` sessions gets no contract: one session proves nothing shared.
+
+    A list or a count is required to be non-empty, not to hold what the sessions happened to hold. A value
+    that a run found without its episode having produced it, while it produced other requirements, is not a
+    precondition (see ``_inherited``).
 
     Preconditions are reduced to a minimal set: one implied by what another precondition already requires, or
     already guaranteed by ``assumed`` (typically the applicability of the method), is dropped. What remains is
@@ -267,21 +312,24 @@ def infer_tool_contracts(
 
     # Only a value that some tool *sets* can be what enables another: ``x == False`` before the first tool of
     # the process is the starting state, not a requirement.
-    produced = {(k, repr(v)) for e in effects.values() for k, v in e.items()}
+    produced = {(k, repr(_asked_of(k, v))) for e in effects.values() for k, v in e.items()}
     produced_vars = {k for k, _ in produced}
     contracts: dict[str, ToolContract] = {}
     for tool, eff in effects.items():
         sts = runs[tool]
         pre: dict[str, Any] | None = None
         for s in sts:
+            asked = {k: _asked_of(k, v) for k, v in s.event.state_before.items()}
             seen = {
                 k: v
-                for k, v in s.event.state_before.items()
+                for k, v in asked.items()
                 if k in produced_vars and k in vocab and (k, repr(v)) in produced
             }
             pre = seen if pre is None else {k: v for k, v in pre.items() if seen.get(k, object()) == v}
         # A variable the tool itself sets cannot be what enables it.
         pre = {k: v for k, v in (pre or {}).items() if k not in eff}
+        leftover = _inherited(episodes, effects, tool, set(pre))
+        pre = {k: v for k, v in pre.items() if k not in leftover}
         contracts[tool] = ToolContract(
             tool=tool,
             executions=len(sts),
@@ -299,7 +347,7 @@ def _reduce_preconditions(
     producers: dict[Pair, list[str]] = defaultdict(list)
     for c in contracts.values():
         for k, v in c.effects.items():
-            producers[(k, repr(v))].append(c.tool)
+            producers[(k, repr(_asked_of(k, v)))].append(c.tool)
     direct: dict[str, set[Pair]] = {
         t: {(k, repr(v)) for k, v in c.preconditions.items()} for t, c in contracts.items()
     }

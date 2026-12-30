@@ -1,0 +1,25 @@
+id: DIA-900049
+version: "1.0.0"
+label: Which fitted model is saved in the profile
+entity:
+  slug: model_saved_in_the_profile
+  summary: >-
+    Laboratory criterion, not a norm, declared on 2026-12-30: when a single-capture camera profile is
+    saved, the model saved is the one that cross-validation recommends under the BALANCED criterion,
+    also when the Stage 08 validation on the training data ranks another model first.
+  visibility: licensed
+  exposure: full
+  app_ids: [camera_calibration]
+  product_modules: [pro_calibration]
+  domains: [color_calibration]
+  symptoms:
+    - Several models were fitted and one of them has to be saved in the profile
+  causes:
+    - cross_validation_and_training_validation_can_rank_different_models_first
+  discriminating_checks:
+    - Read the recommended model of the Stage 07 comparison
+  remedies:
+    - >-
+      Export that model by name. A decision point raised at export, such as an overfitted model or a
+      model that does not fit the format, is still answered by the user. A goal with its own accuracy
+      limits keeps its own selection rule.

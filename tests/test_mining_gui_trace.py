@@ -25,7 +25,7 @@ PERFORMED = [
     "prepare_stage_05_06_dataset",
     "fit_and_compare_stage_07_models",
     "run_stage_08_validation",
-    "generate_calibration_manifest",
+    "export_stage_09_profile",
 ]
 
 

@@ -254,6 +254,11 @@ def cmd_mine_corpus(args: argparse.Namespace) -> int:
         label_en=f"Mined method for {args.goal}",
         applicability={"op": "eq", "var": "workflow_mode", "value": args.workflow_mode},
         decision_specs=load_decision_point_specs(DELIBERATION_DIR),
+        accepted_args={
+            e["body"]["tool_name"]: frozenset(e["body"]["input_schema"].get("properties", {}))
+            for e in entities
+            if e["kind"] == "capability"
+        },
         min_sessions=args.min_sessions,
     )
     mining_review.save_candidate(cand, out)

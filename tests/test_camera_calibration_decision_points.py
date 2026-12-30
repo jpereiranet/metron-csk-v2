@@ -228,7 +228,7 @@ def test_decisions_reserved_for_the_user_are_asked_even_in_autonomous_mode(entit
 
 
 VFF = "finding.run_stage_05_uniformity.uniformity.virtual_flatfield."
-GRADIENT_POINTS = [p for p in POINTS if p.entity_id in {"DIA-000003", "DIA-900021", "DIA-900022"}]
+GRADIENT_POINTS = [p for p in POINTS if p.entity_id in {"DIA-000003", "DIA-900021", "DIA-900022", "DIA-900048"}]
 
 
 def gradient(status: str, recommended: bool, linear: bool = True, veil: str = "NO_EVIDENCE") -> dict[str, Any]:
@@ -251,7 +251,7 @@ def gradient(status: str, recommended: bool, linear: bool = True, veil: str = "N
         (gradient("LIKELY_NONUNIFORMITY", True), ["DIA-000003"]),
         (gradient("LIKELY_NONUNIFORMITY", False), ["DIA-900021"]),
         (gradient("LIKELY_NONUNIFORMITY", False, linear=False), ["DIA-900021"]),
-        (gradient("POSSIBLE_NONUNIFORMITY", False), ["DIA-900022"]),
+        (gradient("POSSIBLE_NONUNIFORMITY", False), ["DIA-900048"]),
         (gradient("INCONCLUSIVE", False), ["DIA-900022"]),
         (gradient("INCONCLUSIVE", False, linear=False), []),
         (gradient("NO_EVIDENCE", False), []),
@@ -285,8 +285,8 @@ FORCED = {
         ("DIA-900021", gradient("LIKELY_NONUNIFORMITY", False), "weights", "proceed",
          {"virtual_flatfield_action": "inject_spatial_weights"}),
         ("DIA-900021", gradient("LIKELY_NONUNIFORMITY", False), "force", "proceed", FORCED),
-        ("DIA-900022", gradient("POSSIBLE_NONUNIFORMITY", False), "force", "proceed", FORCED),
-        ("DIA-900022", gradient("POSSIBLE_NONUNIFORMITY", False), "retake", "stop", {}),
+        ("DIA-900048", gradient("POSSIBLE_NONUNIFORMITY", False), "force", "proceed", FORCED),
+        ("DIA-900048", gradient("POSSIBLE_NONUNIFORMITY", False), "retake", "stop", {}),
     ],
 )
 def test_what_each_gradient_answer_does(

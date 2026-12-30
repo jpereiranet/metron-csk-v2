@@ -418,7 +418,8 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 | `DIA-900019` | exportar | un parche supera 6 dE00 y el triple de la mediana | revisar ese parche | no |
 | `DIA-900020` | exportar | DCP con una curva tonal configurada | exportar en lineal | sí |
 | `DIA-900021` | preparar datos | gradiente probable, pero la aplicación no recomienda corregirlo | pesos (también: no corregir, repetir, forzar) | no |
-| `DIA-900022` | preparar datos | gradiente posible o no concluyente, con datos lineales | repetir la foto (también: no corregir, forzar) | no |
+| `DIA-900022` | preparar datos | gradiente no concluyente, con datos lineales | repetir la foto (también: no corregir, forzar) | no |
+| `DIA-900048` | preparar datos | gradiente posible, con datos lineales | no corregir: criterio del laboratorio, declarado el 2026-12-30 (también: repetir, forzar) | sí |
 | `DIA-900023` | preparar datos | TIFF sin codificación declarada, con perfil Adobe RGB | declarar gamma 563/256 (también: sRGB, lineal, parar) | no |
 | `DIA-900024` | preparar datos | TIFF sin codificación declarada, con perfil sRGB | declarar sRGB (también: lineal, parar) | no |
 | `DIA-900025` | preparar datos | TIFF sin codificación declarada, con perfil ProPhoto RGB | declarar gamma 1,8 (también: sRGB, lineal, parar) | no |
@@ -446,7 +447,7 @@ Para decidir sobre **la llamada en sí** se condiciona sobre `finding.request.<h
 
 Los cuatro `DIA-90002[3-6]` se excluyen entre sí según el perfil que traiga el TIFF. Una codificación sin declarar se lee como lineal: en un TIFF de 8 bits con perfil Adobe RGB, el error medio fue de 9,06 ΔE00 sin declararla y de 2,15 declarándola.
 
-`DIA-000003`, `DIA-900021` y `DIA-900022` se excluyen entre sí. Los pesos espaciales solo los lee `weighted_ccm`, y la aplicación lo añade al ajuste cuando se han aplicado.
+`DIA-000003`, `DIA-900021`, `DIA-900022` y `DIA-900048` se excluyen entre sí. Los pesos espaciales solo los lee `weighted_ccm`, y la aplicación lo añade al ajuste cuando se han aplicado.
 
 `DIA-900010`, `DIA-900011` y `DIA-900002` hablan de qué modelo exportar y sus condiciones se excluyen entre sí: sale como mucho una de las tres. `DIA-900002` 1.1.0 depende de hechos que publica la versión de la aplicación que incluye `mcp/request_facts.py`, así que la aplicación se actualiza antes de publicar la release.
 

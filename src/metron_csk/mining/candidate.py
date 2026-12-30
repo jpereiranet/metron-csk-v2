@@ -62,6 +62,11 @@ def _unify_goal_step(successful: Sequence[Episode]) -> tuple[list[Episode], tupl
     return renamed, alternatives
 
 
+def _can_be_default(value: Any) -> bool:
+    """Not an absent value, and not a path the recorder redacted."""
+    return value not in (None, "null") and not str(value).startswith("redacted://")
+
+
 def _negate(pred: dict[str, Any]) -> dict[str, Any]:
     return {"op": "not", "arg": pred}
 
@@ -77,6 +82,7 @@ def build_candidate(
     label_en: str,
     applicability: Mapping[str, Any],
     decision_specs: Sequence[DecisionPointSpec] = (),
+    accepted_args: Mapping[str, frozenset[str]] | None = None,
     min_sessions: int = 5,
     min_contract_sessions: int = 3,
     validation_fraction: float = 0.3,
@@ -126,7 +132,11 @@ def build_candidate(
         defaults: dict[str, Any] = {}
         for name, ps in parameter_profile(successful, tool).items():
             # Arguments of alternative tools are not interchangeable, so the merged step gets no defaults.
-            if tool != GOAL_STEP and ps.chosen and ps.choices and max(ps.choices.values()) / ps.chosen >= 0.6:
+            # A default is only what never varied: a frequent value of an argument that depends on the
+            # input, or on an open decision, would be wrong for the other cases.
+            # A trace can record the parameters of the application's screen, which the tool may not take.
+            taken = accepted_args is None or name in accepted_args.get(tool, frozenset())
+            if tool != GOAL_STEP and taken and len(ps.choices) == 1 and _can_be_default(ps.most_chosen):
                 defaults[name] = ps.most_chosen
             param_ranges.setdefault(tool, {})[name] = {
                 "chosen": ps.chosen,

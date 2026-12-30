@@ -159,3 +159,31 @@ Por eso la pantalla puede recomendar compensar y la preparación rechazarlo (6c5
 - **Doble diagnóstico, causa confirmada**: recalculando con los XYZ del fichero CGATS se obtienen las cifras de la etapa 05 (82ae06: 5,12 %; c8e5ef: 15,72 %) y con los XYZ preparados, las de la preparación (0 %). Decidido: manda el iluminante de captura.
 - **Doble diagnóstico, corregido** en `camera_calibration` (sin commit): la etapa 05 (pantalla y agente) calcula los XYZ como la preparación, el selector de iluminante está en ambas pantallas y un cambio descarta el diagnóstico. Un test comprueba que ambos momentos dan el mismo estado y las mismas métricas. No comprobado visualmente ni con una captura real. El manifiesto de la aplicación gana el argumento `capture_illuminant` en `run_stage_05_uniformity`.
 - **Siguiente:** grabar sesiones nuevas con ambas correcciones antes de publicar o validar `MTH-900005`.
+
+## 10. Paquete de diecisiete sesiones (grabadas el 2026-12-30)
+
+Flujo básico grabado con las correcciones de 9.4. Candidato: `MTH-900006` en `staging/mining/candidates/` (borrador; no se publica desde esa carpeta).
+
+### 10.1 Resultado
+
+Las 17 sesiones terminan con perfil guardado (`.cal`) y siguen el mismo orden: 10 pasos, evidencia `validated` (12 episodios para descubrir, 5 reservados), puerta de ejecutabilidad superada. Opcionales: detectar la carta (10 de 17) y diagnosticar uniformidad (16 de 17). Capturas distintas en CR2, CR3, NEF, FFF e IIQ; cartas Classic, Passport, SG y MINI. La detección automática solo se usó con `layout_id = classic`.
+
+### 10.2 Corregido en el minero (con tests de regresión)
+
+1. Una precondición sobre una lista o un recuento pide que haya algo (`exists`, `ge 1`), no el valor observado. Antes generaba `eq` con una lista y el candidato no pasaba la puerta.
+2. Un hecho que una ejecución encontró sin haberlo producido su episodio, habiendo producido otros requisitos, no es precondición. La aplicación conserva estado de la captura anterior (en 3458b2, `uniformity_checked` y `profile_exported` seguían en verdadero tras cargar otro RAW).
+3. Solo se propone por defecto un argumento que nunca varió, sin nulos ni rutas redactadas.
+
+### 10.3 Abierto
+
+- **Aplicación:** cargar un RAW debería invalidar los hechos derivados. `refinement.optimize` (13 sesiones) no está en el manifiesto; ningún perfil guardado usa el modelo refinado.
+- **Compensación espacial:** `LIKELY` 2 de 2 compensan; `NO_EVIDENCE` e `INCONCLUSIVE` ninguna; `POSSIBLE` 3 sí (forzada) y 3 no. **Criterio del laboratorio declarado el 2026-12-30:** con `POSSIBLE` solo se diagnostica (`DIA-900048`, sin publicar).
+- **Modelo guardado:** siempre el recomendado por validación cruzada, aunque la validación recomienda otro en al menos 5. Solo 2 de 17 constan como elección humana: no es evidencia de criterio. **Declarado como criterio del laboratorio el 2026-12-30** (`DIA-900049`, solo conocimiento: nada lo comprueba en la exportación).
+- **Paso de guardado, corregido:** la aplicación asociaba el guardado `.cal` de la pantalla a `generate_calibration_manifest`, que exige un DCP previo y no elige modelo. Ahora es `export_stage_09_profile` (manifiesto sincronizado, tabla antigua del minero y tests actualizados). Las mismas trazas dan `MTH-900006` con ese último paso; modelo y ruta no se fijan.
+- **Alcance de «éxito»:** perfil guardado y estructuralmente válido; validación sobre los datos de ajuste (`TRAINING_FIT`); un operador, un día.
+- `test_the_mined_method_is_equivalent_to_the_curated_one_on_the_suite` falla (acuerdo de guardas 0,67 < 0,70) antes y después de este cambio.
+- `server/app_src/` sigue sin sincronizar. `MTH-900003` sigue en `staging/mining/` y se publicaría.
+
+### 10.4 Aceptación (2026-12-30)
+
+Jose acepta `MTH-900006` (`staging/mining/`, `pending_visual_check`); `MTH-900003` pasa a `staging/mining/retired/`. Sin publicar.
