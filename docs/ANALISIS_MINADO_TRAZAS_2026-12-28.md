@@ -186,4 +186,4 @@ Las 17 sesiones terminan con perfil guardado (`.cal`) y siguen el mismo orden: 1
 
 ### 10.4 Aceptación (2026-12-30)
 
-Jose acepta `MTH-900006` (`staging/mining/`, `pending_visual_check`); `MTH-900003` pasa a `staging/mining/retired/`. Sin publicar.
+Jose acepta `MTH-900006` (`staging/mining/`, `pending_visual_check`); `MTH-900003` pasa a `staging/mining/retired/`. Publicado en el canal `staging` como `2026.12.30-dev.1`; producción no cambia.
