@@ -21,6 +21,7 @@ from metron_csk.mining.deliberation_trace import (
     parse_app_decisions,
     parse_deliberations,
 )
+from metron_csk.mining.evidence import is_evidence_directory, read_evidence_package
 from metron_csk.mining.gui_trace import load_session_directory
 
 # Canonical mapping from v1/v2 module_id or operation_id to camera_calibration tool names
@@ -162,7 +163,10 @@ class GateVerdict:
 def ingest_trace_events(events_source: Path | Sequence[Mapping[str, Any]]) -> list[TraceStepEvent]:
     """M0-M1: Ingest raw JSONL or event dicts into normalized ``TraceStepEvent`` objects."""
     if isinstance(events_source, Path) and events_source.is_dir():
-        raw_events = load_session_directory(events_source)
+        if is_evidence_directory(events_source):
+            raw_events = read_evidence_package(events_source).events
+        else:
+            raw_events = load_session_directory(events_source)
     elif isinstance(events_source, Path):
         raw_events = [
             json.loads(line)

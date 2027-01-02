@@ -37,6 +37,7 @@ from metron_csk.mining import (
 )
 from metron_csk.mining.goals import load_goal_aliases, map_episode_goals
 from metron_csk.mining.gui_trace import fact_alignment, load_confirmed_aliases
+from metron_csk.mining.lineage import chain_runs, find_packages
 from metron_csk.procedure_knowledge import add_procedure_knowledge, check_procedures
 from metron_csk.rule_gating import apply_rule_gating
 from metron_csk.store import apply_migrations, publish_release
@@ -273,6 +274,30 @@ def cmd_mine_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_lineage(args: argparse.Namespace) -> int:
+    """Which recorded runs, of one tool or several, belong to the same process."""
+    packages, issues = find_packages(Path(p) for p in args.paths)
+    for issue in issues:
+        print(f"WARNING   {issue}")
+    if not packages:
+        print("No evidence packages found.")
+        return 1
+    flows = chain_runs(packages)
+    shown = [f for f in flows if args.all or f.links]
+    print(f"{len(packages)} runs, {len(flows)} flows, {sum(bool(f.links) for f in flows)} with linked runs")
+    for flow in shown:
+        checked = "verified" if flow.verified else "NOT VERIFIED"
+        print(f"\n{flow.flow_id}  {' + '.join(flow.applications)}  ({checked})")
+        for run in flow.runs:
+            print(f"  run   {run.run_id}  {run.application} {run.application_version}")
+        for link in flow.links:
+            print(f"  file  {link.name} [{link.sha256[:12]}]  {link.producer[:8]} -> {link.consumer[:8]}")
+        for event in flow.events():
+            app = event["extensions"]["csk_m7"]["application"]
+            print(f"  {event['sequence']:>4}  {app}  {event['operation_id']}  {event['event_type']}")
+    return 0
+
+
 def _method_variables() -> set[str]:
     """Variables the curated methods rely on: what a trace must provide for their contracts to be minable."""
     bundle = json.loads(BASE_BUNDLE.read_text(encoding="utf-8"))
@@ -469,6 +494,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--min-sessions", type=int, default=5)
     p.add_argument("--out", default=str(CANDIDATES_DIR))
     p.set_defaults(fn=cmd_mine_corpus)
+    p = sub.add_parser("lineage", help="Chain evidence packages of several tools by their files")
+    p.add_argument("paths", nargs="+", help="Package folders, or folders that contain them")
+    p.add_argument("--all", action="store_true", help="Also show the runs linked to no other")
+    p.set_defaults(fn=cmd_lineage)
     p = sub.add_parser("trace-report", help="What a recorded session gives the miner and what it lacks")
     p.add_argument("path", help="Session directory (the one that contains canonical/events.jsonl)")
     p.add_argument("--verbose", action="store_true")
